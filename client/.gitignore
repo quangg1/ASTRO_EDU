@@ -64,3 +64,8 @@ next-env.d.ts
 !/public/sky/western_sky_culture/
 /public/sky/western_sky_culture/*
 !/public/sky/western_sky_culture/index.json
+
+# generated
+/public/basis/
+/.tmp/
+/assets-optimized/

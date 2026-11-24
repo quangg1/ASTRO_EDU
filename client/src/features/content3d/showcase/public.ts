@@ -12,6 +12,9 @@ export {
   resolveShowcaseOrbitPeriodSeconds,
   isShowcaseSatelliteEntity,
 } from './lib/showcaseCatalogRuntime'
+export * from './lib/entityLod'
+export * from './lib/gltfAssetCache'
+export * from './lib/stressEntities'
 export {
   PLANET_ACCENT,
   SHOWCASE_DEFAULT_ACCENT,
