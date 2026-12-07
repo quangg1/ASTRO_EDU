@@ -1,10 +1,11 @@
 'use client'
 
+import { AssetBoundary } from '@/components/3d/AssetBoundary'
 import { useFrame, useLoader, useThree } from '@react-three/fiber'
 import { Billboard, Html } from '@react-three/drei'
 import { useRef, useMemo, useLayoutEffect, useState, type RefObject } from 'react'
 import * as THREE from 'three'
-import { applyGlobeTextureQuality } from '@/features/content3d/earth/lib/planetTextureQuality'
+import { applyGlobeTextureQuality, useDistanceGlobeTexture } from '@/features/content3d/earth/lib/planetTextureQuality'
 import { getStaticAssetUrl } from '@/lib/apiConfig'
 import { sunData, type PlanetData } from '@/features/content3d/showcase/lib/solarSystemData'
 import { computeOrbitalPosition } from '@/features/content3d/showcase/lib/solarOrbitMath'
@@ -300,10 +301,7 @@ export function Sun({
   useMeshRaycastEnabled(meshRef, interactive)
   useMeshRaycastEnabled(meshGlowRef, interactive)
   const { gl } = useThree()
-  const texture = useLoader(THREE.TextureLoader, getStaticAssetUrl(sunData.texture)) as THREE.Texture
-  useLayoutEffect(() => {
-    if (!compactIcon) applyGlobeTextureQuality(texture, gl, { wrap: 'repeat' })
-  }, [texture, gl, compactIcon])
+  const texture = useDistanceGlobeTexture(getStaticAssetUrl(sunData.texture), meshRef, sunData.radius * radiusScale, 'repeat')
   useFrame((_, delta) => {
     if (compactIcon || !groupRef.current) return
     const spinSpeed = (spinTimeScale * (2 * Math.PI)) / SUN_SPIN_PERIOD
@@ -352,17 +350,28 @@ export function Sun({
   )
 }
 
-function PlanetRing({
-  inner,
-  outer,
-  texturePath,
-  interactive = true,
-}: {
+type PlanetRingProps = {
   inner: number
   outer: number
   texturePath: string
   interactive?: boolean
-}) {
+}
+
+/** Vòng lỗi texture thì chỉ ẩn vòng, hành tinh vẫn hiện. */
+function PlanetRing(props: PlanetRingProps) {
+  return (
+    <AssetBoundary label={props.texturePath}>
+      <PlanetRingImpl {...props} />
+    </AssetBoundary>
+  )
+}
+
+function PlanetRingImpl({
+  inner,
+  outer,
+  texturePath,
+  interactive = true,
+}: PlanetRingProps) {
   const ringMeshRef = useRef<THREE.Mesh>(null)
   useMeshRaycastEnabled(ringMeshRef, interactive)
   const { gl } = useThree()
@@ -405,10 +414,7 @@ function PlanetTexturedSphere({
   onHoverChange?: (hovered: boolean) => void
 }) {
   const { gl } = useThree()
-  const map = useLoader(THREE.TextureLoader, getStaticAssetUrl(data.texture)) as THREE.Texture
-  useLayoutEffect(() => {
-    applyGlobeTextureQuality(map, gl)
-  }, [map, gl])
+  const map = useDistanceGlobeTexture(getStaticAssetUrl(data.texture), bodyMeshRef, data.radius * bodyScale)
 
   return (
     <>

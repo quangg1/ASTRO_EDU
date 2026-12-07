@@ -159,6 +159,10 @@ export const Live2DAvatar = forwardRef<Live2DAvatarHandle, Props>(function Live2
           autoDensity: true,
         })
 
+        // Avatar nhỏ ở góc: 30 FPS là đủ mượt, đỡ ~một nửa CPU so với chạy theo tần số màn hình (144 Hz).
+        app.ticker.maxFPS = 30
+        PIXI.Ticker.shared.maxFPS = 30
+
         const canvas = app.view as HTMLCanvasElement
         canvas.style.width = '100%'
         canvas.style.height = '100%'

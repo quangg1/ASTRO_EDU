@@ -19,6 +19,12 @@ export function initKtx2Support(gl: THREE.WebGLRenderer) {
   ktx2 = new KTX2Loader().setTranscoderPath(BASIS_TRANSCODER_PATH).detectSupport(gl)
 }
 
+/** KTX2Loader dùng chung (GLB + texture hành tinh). */
+export function getKtx2Loader(gl: THREE.WebGLRenderer): KTX2Loader {
+  initKtx2Support(gl)
+  return ktx2 as KTX2Loader
+}
+
 /** Truyền vào tham số `extendLoader` của useGLTF. Draco + Meshopt drei đã bật sẵn. */
 export function extendGltfLoader(loader: GLTFLoader) {
   if (ktx2) loader.setKTX2Loader(ktx2)

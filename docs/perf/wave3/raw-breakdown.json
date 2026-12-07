@@ -1,0 +1,74 @@
+[
+ {
+  "mode": "old",
+  "name": "solar",
+  "rafMsPerS": 126.8,
+  "scriptMsPerS": 137,
+  "ft": {
+   "entities": 4.3,
+   "lod": 0.3,
+   "labels": 4.6,
+   "localOrbits": 0.2
+  }
+ },
+ {
+  "mode": "old",
+  "name": "iss",
+  "rafMsPerS": 192,
+  "scriptMsPerS": 206,
+  "ft": {
+   "localOrbits": 0.6,
+   "entities": 5.9,
+   "labels": 7.4,
+   "lod": 0.5
+  }
+ },
+ {
+  "mode": "old",
+  "name": "jupiter",
+  "rafMsPerS": 219,
+  "scriptMsPerS": 229,
+  "ft": {
+   "entities": 5,
+   "lod": 0.4,
+   "labels": 5.4,
+   "localOrbits": 0.3
+  }
+ },
+ {
+  "mode": "new",
+  "name": "solar",
+  "rafMsPerS": 43.5,
+  "scriptMsPerS": 57,
+  "ft": {
+   "entities": 1,
+   "lod": 0.1,
+   "localOrbits": 0,
+   "labels": 0.9
+  }
+ },
+ {
+  "mode": "new",
+  "name": "iss",
+  "rafMsPerS": 40.2,
+  "scriptMsPerS": 53,
+  "ft": {
+   "localOrbits": 0.3,
+   "entities": 1.1,
+   "labels": 0.8,
+   "lod": 0.2
+  }
+ },
+ {
+  "mode": "new",
+  "name": "jupiter",
+  "rafMsPerS": 45,
+  "scriptMsPerS": 59,
+  "ft": {
+   "entities": 0.9,
+   "lod": 0.1,
+   "localOrbits": 0.1,
+   "labels": 1
+  }
+ }
+]

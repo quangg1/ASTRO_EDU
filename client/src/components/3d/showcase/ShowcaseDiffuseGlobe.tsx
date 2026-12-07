@@ -4,7 +4,12 @@ import type { MeshProps } from '@react-three/fiber'
 import { useEffect, useRef, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { applyGlobeTextureQuality } from '@/features/content3d/earth/lib/planetTextureQuality'
+import {
+  globeScreenPx,
+  hiLodDecision,
+  loadGlobeTexture,
+  type GlobeTextureVariant,
+} from '@/features/content3d/earth/lib/planetTextureQuality'
 import { resolveMediaUrl } from '@/lib/apiConfig'
 import type { ShowcaseOrbitEntity } from '@/features/content3d/showcase/lib/showcaseEntities'
 import { resolveShowcaseEntitySpinPeriod } from '@/features/content3d/showcase/lib/showcaseEntities'
@@ -27,45 +32,13 @@ function disposeBundle(b: TextureBundle) {
 }
 
 /** Cùng pipeline load diffuse như `ShowcaseEntityMesh` (studio / CDN). */
-export function loadShowcaseDiffuseTexture(resolvedUrl: string, gl: THREE.WebGLRenderer): Promise<THREE.Texture | null> {
-  if (!resolvedUrl) return Promise.resolve(null)
-  return new Promise((resolve) => {
-    let finished = false
-    const loader = new THREE.TextureLoader()
-    loader.setCrossOrigin('anonymous')
-    const assetVersion = (typeof process !== 'undefined' && process.env.NEXT_PUBLIC_ASSET_VERSION) || ''
-    const base =
-      /^https?:\/\//i.test(resolvedUrl) || resolvedUrl.startsWith('http')
-        ? resolvedUrl
-        : assetVersion
-          ? `${resolvedUrl}${resolvedUrl.includes('?') ? '&' : '?'}v=${encodeURIComponent(assetVersion)}`
-          : resolvedUrl
-    const done = (tex: THREE.Texture | null) => {
-      if (finished) {
-        tex?.dispose()
-        return
-      }
-      finished = true
-      if (tex) applyGlobeTextureQuality(tex, gl)
-      resolve(tex)
-    }
-    loader.load(
-      base,
-      (t) => done(t),
-      undefined,
-      () => {
-        loader.load(
-          `${resolvedUrl}${resolvedUrl.includes('?') ? '&' : '?'}cb=${Date.now()}`,
-          (t2) => done(t2),
-          undefined,
-          () => {
-            console.error('[ShowcaseDiffuseGlobe] Texture load failed:', resolvedUrl)
-            done(null)
-          },
-        )
-      },
-    )
-  })
+export function loadShowcaseDiffuseTexture(
+  resolvedUrl: string,
+  gl: THREE.WebGLRenderer,
+  /** 'lo' = bản KTX2 thấp (khi xa); không có KTX2 thì luôn là JPG gốc. */
+  variant: GlobeTextureVariant = 'hi',
+): Promise<THREE.Texture | null> {
+  return loadGlobeTexture(resolvedUrl, gl, variant)
 }
 
 export type ShowcaseDiffuseGlobeProps = {
@@ -102,6 +75,11 @@ export function ShowcaseDiffuseGlobe({
   const worldPosRef = useRef(new THREE.Vector3())
   const spinPeriod = spinPeriodProp ?? resolveShowcaseEntitySpinPeriod(entity)
   const [bundle, setBundle] = useState<TextureBundle>(emptyBundle)
+  /** Bản KTX2 độ phân giải cao của diffuse, chỉ giữ khi camera gần. */
+  const [hiMap, setHiMap] = useState<THREE.Texture | null>(null)
+  const lod = useRef({ url: '', loading: false, failed: false, tick: 0, alive: true })
+  const tmpPos = useRef(new THREE.Vector3())
+  const tmpScale = useRef(new THREE.Vector3())
 
   const diffuseKey = entity.remoteTextureUrl?.trim() || entity.texturePath || ''
   const normalKey = entity.remoteNormalMapUrl?.trim() || ''
@@ -119,7 +97,7 @@ export function ShowcaseDiffuseGlobe({
 
     void (async () => {
       const [map, normalMap, specularMap, cloud] = await Promise.all([
-        diffuseResolved ? loadShowcaseDiffuseTexture(diffuseResolved, gl) : Promise.resolve(null),
+        diffuseResolved ? loadShowcaseDiffuseTexture(diffuseResolved, gl, 'lo') : Promise.resolve(null),
         normalKey ? loadShowcaseDiffuseTexture(resolveMediaUrl(normalKey), gl) : Promise.resolve(null),
         specKey ? loadShowcaseDiffuseTexture(resolveMediaUrl(specKey), gl) : Promise.resolve(null),
         cloudKey ? loadShowcaseDiffuseTexture(resolveMediaUrl(cloudKey), gl) : Promise.resolve(null),
@@ -130,6 +108,13 @@ export function ShowcaseDiffuseGlobe({
         specularMap?.dispose()
         cloud?.dispose()
         return
+      }
+      // Chỉ bản KTX2 mới có bản cao để đổi sang; JPG gốc thì giữ nguyên.
+      lod.current = {
+        ...lod.current,
+        url: (map as THREE.CompressedTexture | null)?.isCompressedTexture ? diffuseResolved : '',
+        loading: false,
+        failed: false,
       }
       setBundle({ map, normalMap, specularMap, cloud })
     })()
@@ -158,10 +143,44 @@ export function ShowcaseDiffuseGlobe({
               ? '#b48a5a'
               : entity.color
 
+  useEffect(() => {
+    lod.current.alive = true
+    return () => {
+      lod.current.alive = false
+    }
+  }, [])
+  useEffect(() => () => hiMap?.dispose(), [hiMap])
+  // Đổi diffuse thì bỏ bản cao cũ.
+  useEffect(() => () => setHiMap(null), [diffuseKey, entity.texturePath])
+
   useFrame(({ camera }, delta) => {
     const spin = spinRef.current
     if (spin && spinPeriod > 0 && !active) {
       spin.rotation.y += delta * spinTimeScale * ((2 * Math.PI) / spinPeriod)
+    }
+    const L = lod.current
+    const loTex = bundle.map
+    if (L.url && loTex && rootRef.current && !L.loading && !L.failed && (++L.tick & 7) === 0) {
+      rootRef.current.getWorldPosition(tmpPos.current)
+      rootRef.current.getWorldScale(tmpScale.current)
+      const px = globeScreenPx(gl, camera, tmpPos.current, radius * tmpScale.current.x)
+      const loW = (loTex.image as { width?: number } | undefined)?.width ?? 2048
+      const act = hiLodDecision(px, loW, hiMap !== null)
+      if (act === 'drop') {
+        setHiMap(null)
+      } else if (act === 'load') {
+        L.loading = true
+        const url = L.url
+        void loadShowcaseDiffuseTexture(url, gl, 'hi').then((t) => {
+          L.loading = false
+          if (!t) {
+            L.failed = true
+            return
+          }
+          if (L.alive && L.url === url) setHiMap(t)
+          else t.dispose()
+        })
+      }
     }
     if (skipDistanceBasedScale) return
     const root = rootRef.current
@@ -183,14 +202,14 @@ export function ShowcaseDiffuseGlobe({
         <sphereGeometry args={[radius, 96, 88]} />
         {bundle.map || bundle.normalMap || bundle.specularMap ? (
           <meshPhongMaterial
-            map={bundle.map || undefined}
+            map={hiMap || bundle.map || undefined}
             normalMap={bundle.normalMap || undefined}
             specularMap={bundle.specularMap || undefined}
             color={bundle.map ? '#ffffff' : entity.color}
             specular={0xb8b8c8}
             shininess={24}
             emissive={bundle.map ? '#ffffff' : '#000000'}
-            emissiveMap={bundle.map || undefined}
+            emissiveMap={hiMap || bundle.map || undefined}
             emissiveIntensity={bundle.map ? 0.38 : 0}
             transparent={visualOpacity < 0.999}
             opacity={visualOpacity}

@@ -27,9 +27,11 @@ export function resolveShowcaseEntityCloseupDistance(
   const entityId = String(entity?.id || '')
 
   if (hasModel) {
-    const bodySize = resolveCraftModelBodySceneSize(entity)
-    const meshDiameter = bodySize * 2.4 * 1.35
-    return THREE.MathUtils.clamp(meshDiameter * 2.35, 0.22, 0.55)
+    // Đường kính thật của GLB khi active (xem ShowcaseModelEntityMesh): max(size*2.4, 0.42) × modelScale × 1.35.
+    // Trước đây dùng sàn 0.16 bỏ qua modelScale nhỏ (0.1) → camera xa ~10× so với tàu, chỉ thấy sao.
+    const meshDiameter = Math.max(size * 2.4, 0.42) * scale * 1.35
+    // shortcut: sàn 0.2 = OrbitControls.minDistance (ShowcaseScene); tàu rất nhỏ hơn nữa cần hạ minDistance.
+    return THREE.MathUtils.clamp(meshDiameter * 3.5, 0.2, 0.55)
   }
 
   if (entityId.startsWith('sc-') || kind === 'craft') {

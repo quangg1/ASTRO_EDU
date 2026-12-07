@@ -55,6 +55,7 @@ function resolveApiProxyOrigin() {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+
   reactStrictMode: true,
   transpilePackages: ['@galaxies/contracts', 'three'],
 
@@ -131,6 +132,8 @@ const nextConfig = {
     const csp = [
       "default-src 'self'",
       "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://www.youtube.com https://s.ytimg.com",
+      // Draco/KTX2 loader (three.js) chạy decoder trong Web Worker tạo từ blob: — thiếu dòng này GLB nén Draco không giải mã được.
+      "worker-src 'self' blob:",
       "style-src 'self' 'unsafe-inline' https:",
       `img-src ${imgSrc.join(' ')}`,
       `connect-src ${connectSrc.join(' ')}`,

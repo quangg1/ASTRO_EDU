@@ -16,5 +16,8 @@
     "rag:reindex-full": "cd services/api && npm run rag:reindex-full",
     "diagrams:uc": "node scripts/generate-uc-diagram.mjs",
     "diagrams:seq": "node scripts/generate-seq-diagrams.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.1"
   }
 }

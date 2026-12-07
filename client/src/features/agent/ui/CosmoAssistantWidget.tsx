@@ -101,6 +101,12 @@ function CosmoAssistantInner() {
   const pageAgent = pageAgentStore ?? pageAgentReact
   const { mode, course, requestAgentOpen, setRequestAgentOpen } = useTutorContextStore()
   const [open, setOpen] = useState(false)
+  // Hoãn tải Pixi + Live2D 3 giây sau khi mount, để không tranh main thread với cảnh 3D lúc khởi động.
+  const [avatarIdle, setAvatarIdle] = useState(false)
+  useEffect(() => {
+    const id = window.setTimeout(() => setAvatarIdle(true), 3000)
+    return () => window.clearTimeout(id)
+  }, [])
   const [pos, setPos] = useState({ x: 0, y: 0 })
   const [dragging, setDragging] = useState(false)
   const dragStart = useRef({ x: 0, y: 0, px: 0, py: 0 })
@@ -458,7 +464,7 @@ function CosmoAssistantInner() {
         data-cosmo-assistant-fab
         data-explore-tour="cosmo-fab"
       >
-        {!open && (
+        {!open && avatarIdle && (
           <Live2DAvatar
             ref={avatarRef}
             onClick={() => setOpen(true)}

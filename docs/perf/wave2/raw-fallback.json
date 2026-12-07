@@ -1,0 +1,800 @@
+[
+ {
+  "name": "solar_default",
+  "texReq": [
+   {
+    "u": "8k_saturn_ring_alpha.png",
+    "s": 200,
+    "t": 1268
+   },
+   {
+    "u": "8k_sun.jpg",
+    "s": 200,
+    "t": 1357
+   },
+   {
+    "u": "2k_uranus.jpg",
+    "s": 200,
+    "t": 3486
+   },
+   {
+    "u": "8k_earth_daymap.jpg",
+    "s": 200,
+    "t": 3537
+   },
+   {
+    "u": "8k_mercury.jpg",
+    "s": 200,
+    "t": 3565
+   }
+  ],
+  "consoleErr": [
+   "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-3LJKTP2LGL' violates the following Content Security Policy directive: \"script-src 'self' 'unsa",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-3LJKTP2LGL' violates the following Content Security Policy directive: \"script-src 'self' 'unsa",
+   "Permissions policy violation: Geolocation access has been blocked because of a permissions policy applied to the current document. See https://crbug.com/4143482",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "tCanvasMs": 608,
+  "nav": {
+   "dcl": 195.5,
+   "load": 341.90000000037253
+  },
+  "frames": 866,
+  "fps": 144.19154498075997,
+  "p50": 7,
+  "p95": 8.599999999627471,
+  "p99": 9.300000000745058,
+  "max": 10.199999999254942,
+  "dcPerFrame": 11.953810623556581,
+  "triPerFrame": 5663.652424942264,
+  "texUploadMB": 501.22288513183594,
+  "storMB": 426.6666717529297,
+  "residentMB": 426.6666717529297,
+  "canvasPx": [
+   1280,
+   664
+  ],
+  "info": null,
+  "hud": {
+   "fps": 29.4,
+   "p50": 34.7,
+   "p95": 35.6,
+   "p99": 38.6,
+   "calls": 19,
+   "triangles": 25192,
+   "points": 25500,
+   "lines": 1672,
+   "geometries": 33,
+   "textures": 2,
+   "programs": 7,
+   "dpr": 1,
+   "canvas": [
+    1280,
+    664
+   ]
+  },
+  "dpr": 1,
+  "heapMB": 71.15281295776367,
+  "dom": 306,
+  "labels": 20,
+  "cpu": {
+   "scriptMsPerS": 68.74124458049268,
+   "taskMsPerS": 162.27082123133223,
+   "layoutMsPerS": 0.568759366407716
+  },
+  "netTransferMB": 1.223236083984375,
+  "decodedMB": 4.3932952880859375,
+  "nres": 97,
+  "big": [
+   {
+    "u": "5051-11e61bd7869aa976.js",
+    "s": 224285,
+    "d": 882771,
+    "t": 124.5
+   },
+   {
+    "u": "b536a0f1-6dfba779157cc56b.js",
+    "s": 167409,
+    "d": 674478,
+    "t": 73
+   },
+   {
+    "u": "170-d2e3f20135a17ff4.js",
+    "s": 125695,
+    "d": 383431,
+    "t": 73.30000000074506
+   },
+   {
+    "u": "8787.c9ea66b54216d90f.js",
+    "s": 64783,
+    "d": 239832,
+    "t": 15.400000000372529
+   },
+   {
+    "u": "live2dcubismcore.min.js",
+    "s": 62462,
+    "d": 207163,
+    "t": 16.09999999962747
+   },
+   {
+    "u": "4883-7e29281ff8b2c0f2.js",
+    "s": 59658,
+    "d": 181567,
+    "t": 53.09999999962747
+   }
+  ]
+ },
+ {
+  "name": "iss",
+  "texReq": [
+   {
+    "u": "8k_saturn_ring_alpha.png",
+    "s": 200,
+    "t": 1049
+   },
+   {
+    "u": "8k_sun.jpg",
+    "s": 200,
+    "t": 1182
+   },
+   {
+    "u": "2k_uranus.jpg",
+    "s": 200,
+    "t": 7820
+   },
+   {
+    "u": "8k_mercury.jpg",
+    "s": 200,
+    "t": 7861
+   },
+   {
+    "u": "8k_earth_daymap.jpg",
+    "s": 200,
+    "t": 7875
+   }
+  ],
+  "consoleErr": [
+   "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-3LJKTP2LGL' violates the following Content Security Policy directive: \"script-src 'self' 'unsa",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-3LJKTP2LGL' violates the following Content Security Policy directive: \"script-src 'self' 'unsa",
+   "Permissions policy violation: Geolocation access has been blocked because of a permissions policy applied to the current document. See https://crbug.com/4143482",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "tCanvasMs": 448,
+  "nav": {
+   "dcl": 60.30000000074506,
+   "load": 210.40000000037253
+  },
+  "frames": 865,
+  "fps": 144.0010654414001,
+  "p50": 6.900000000372529,
+  "p95": 9.400000000372529,
+  "p99": 10.799999998882413,
+  "max": 12.200000001117587,
+  "dcPerFrame": 13.433526011560694,
+  "triPerFrame": 7255.9653179190755,
+  "texUploadMB": 501.22288513183594,
+  "storMB": 341.33333587646484,
+  "residentMB": 341.33333587646484,
+  "canvasPx": [
+   1280,
+   664
+  ],
+  "info": null,
+  "hud": {
+   "fps": 30.3,
+   "p50": 34.7,
+   "p95": 35.6,
+   "p99": 40.2,
+   "calls": 22,
+   "triangles": 31610,
+   "points": 25503,
+   "lines": 1672,
+   "geometries": 35,
+   "textures": 1,
+   "programs": 8,
+   "dpr": 1,
+   "canvas": [
+    1280,
+    664
+   ]
+  },
+  "dpr": 1,
+  "heapMB": 65.67252540588379,
+  "dom": 298,
+  "labels": 20,
+  "cpu": {
+   "scriptMsPerS": 105.77936846382354,
+   "taskMsPerS": 217.0096555809458,
+   "layoutMsPerS": 1.0594673142460709
+  },
+  "netTransferMB": 1.1930723190307617,
+  "decodedMB": 4.27794075012207,
+  "nres": 92,
+  "big": [
+   {
+    "u": "5051-11e61bd7869aa976.js",
+    "s": 224285,
+    "d": 882771,
+    "t": 132.60000000149012
+   },
+   {
+    "u": "b536a0f1-6dfba779157cc56b.js",
+    "s": 167409,
+    "d": 674478,
+    "t": 66.5
+   },
+   {
+    "u": "170-d2e3f20135a17ff4.js",
+    "s": 125695,
+    "d": 383431,
+    "t": 72
+   },
+   {
+    "u": "8787.c9ea66b54216d90f.js",
+    "s": 64783,
+    "d": 239832,
+    "t": 33.09999999962747
+   },
+   {
+    "u": "live2dcubismcore.min.js",
+    "s": 62462,
+    "d": 207163,
+    "t": 35.59999999962747
+   },
+   {
+    "u": "4883-7e29281ff8b2c0f2.js",
+    "s": 59658,
+    "d": 181567,
+    "t": 56.59999999962747
+   }
+  ]
+ },
+ {
+  "name": "juno",
+  "texReq": [
+   {
+    "u": "8k_saturn_ring_alpha.png",
+    "s": 200,
+    "t": 793
+   },
+   {
+    "u": "8k_sun.jpg",
+    "s": 200,
+    "t": 955
+   },
+   {
+    "u": "2k_uranus.jpg",
+    "s": 200,
+    "t": 7702
+   },
+   {
+    "u": "8k_mercury.jpg",
+    "s": 200,
+    "t": 7755
+   },
+   {
+    "u": "8k_earth_daymap.jpg",
+    "s": 200,
+    "t": 7780
+   }
+  ],
+  "consoleErr": [
+   "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-3LJKTP2LGL' violates the following Content Security Policy directive: \"script-src 'self' 'unsa",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-3LJKTP2LGL' violates the following Content Security Policy directive: \"script-src 'self' 'unsa",
+   "Permissions policy violation: Geolocation access has been blocked because of a permissions policy applied to the current document. See https://crbug.com/4143482",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "tCanvasMs": 467,
+  "nav": {
+   "dcl": 53.90000000037253,
+   "load": 209.2000000011176
+  },
+  "frames": 863,
+  "fps": 143.70639268644246,
+  "p50": 7,
+  "p95": 9.299999998882413,
+  "p99": 10.800000000745058,
+  "max": 17.700000001117587,
+  "dcPerFrame": 15.853997682502897,
+  "triPerFrame": 6709.250289687138,
+  "texUploadMB": 501.22288513183594,
+  "storMB": 0,
+  "residentMB": 0,
+  "canvasPx": [
+   1280,
+   664
+  ],
+  "info": null,
+  "hud": {
+   "fps": 29.3,
+   "p50": 34.7,
+   "p95": 35.9,
+   "p99": 39.8,
+   "calls": 33,
+   "triangles": 29856,
+   "points": 25501,
+   "lines": 1427,
+   "geometries": 55,
+   "textures": 0,
+   "programs": 8,
+   "dpr": 1,
+   "canvas": [
+    1280,
+    664
+   ]
+  },
+  "dpr": 1,
+  "heapMB": 53.334227561950684,
+  "dom": 301,
+  "labels": 22,
+  "cpu": {
+   "scriptMsPerS": 87.52431147801272,
+   "taskMsPerS": 177.1467288455755,
+   "layoutMsPerS": 0.5828441131249551
+  },
+  "netTransferMB": 1.1930723190307617,
+  "decodedMB": 4.27794075012207,
+  "nres": 92,
+  "big": [
+   {
+    "u": "5051-11e61bd7869aa976.js",
+    "s": 224285,
+    "d": 882771,
+    "t": 131.90000000037253
+   },
+   {
+    "u": "b536a0f1-6dfba779157cc56b.js",
+    "s": 167409,
+    "d": 674478,
+    "t": 69.90000000037253
+   },
+   {
+    "u": "170-d2e3f20135a17ff4.js",
+    "s": 125695,
+    "d": 383431,
+    "t": 91.40000000037253
+   },
+   {
+    "u": "8787.c9ea66b54216d90f.js",
+    "s": 64783,
+    "d": 239832,
+    "t": 23.5
+   },
+   {
+    "u": "live2dcubismcore.min.js",
+    "s": 62462,
+    "d": 207163,
+    "t": 23.09999999962747
+   },
+   {
+    "u": "4883-7e29281ff8b2c0f2.js",
+    "s": 59658,
+    "d": 181567,
+    "t": 59
+   }
+  ]
+ },
+ {
+  "name": "jupiter",
+  "texReq": [
+   {
+    "u": "8k_sun.jpg",
+    "s": 200,
+    "t": 938
+   },
+   {
+    "u": "8k_saturn_ring_alpha.png",
+    "s": 200,
+    "t": 1048
+   },
+   {
+    "u": "2k_uranus.jpg",
+    "s": 200,
+    "t": 5150
+   },
+   {
+    "u": "8k_mercury.jpg",
+    "s": 200,
+    "t": 5151
+   },
+   {
+    "u": "8k_earth_daymap.jpg",
+    "s": 200,
+    "t": 5151
+   }
+  ],
+  "consoleErr": [
+   "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-3LJKTP2LGL' violates the following Content Security Policy directive: \"script-src 'self' 'unsa",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-3LJKTP2LGL' violates the following Content Security Policy directive: \"script-src 'self' 'unsa",
+   "Permissions policy violation: Geolocation access has been blocked because of a permissions policy applied to the current document. See https://crbug.com/4143482",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "tCanvasMs": 564,
+  "nav": {
+   "dcl": 59.69999999925494,
+   "load": 194.69999999925494
+  },
+  "frames": 862,
+  "fps": 143.59247722011185,
+  "p50": 6.900000000372529,
+  "p95": 9.199999999254942,
+  "p99": 10.799999998882413,
+  "max": 14.300000000745058,
+  "dcPerFrame": 15.58352668213457,
+  "triPerFrame": 7908.665893271462,
+  "texUploadMB": 501.22288513183594,
+  "storMB": 426.6666717529297,
+  "residentMB": 426.6666717529297,
+  "canvasPx": [
+   1280,
+   664
+  ],
+  "info": null,
+  "hud": {
+   "fps": 29.4,
+   "p50": 34.7,
+   "p95": 36.9,
+   "p99": 40.7,
+   "calls": 35,
+   "triangles": 36040,
+   "points": 25500,
+   "lines": 2045,
+   "geometries": 31,
+   "textures": 2,
+   "programs": 7,
+   "dpr": 1,
+   "canvas": [
+    1280,
+    664
+   ]
+  },
+  "dpr": 1,
+  "heapMB": 58.059861183166504,
+  "dom": 251,
+  "labels": 20,
+  "cpu": {
+   "scriptMsPerS": 89.2900265234696,
+   "taskMsPerS": 193.67138838089738,
+   "layoutMsPerS": 0.5175635661859357
+  },
+  "netTransferMB": 1.1930723190307617,
+  "decodedMB": 4.27794075012207,
+  "nres": 87,
+  "big": [
+   {
+    "u": "5051-11e61bd7869aa976.js",
+    "s": 224285,
+    "d": 882771,
+    "t": 118.60000000149012
+   },
+   {
+    "u": "b536a0f1-6dfba779157cc56b.js",
+    "s": 167409,
+    "d": 674478,
+    "t": 62.69999999925494
+   },
+   {
+    "u": "170-d2e3f20135a17ff4.js",
+    "s": 125695,
+    "d": 383431,
+    "t": 68.19999999925494
+   },
+   {
+    "u": "8787.c9ea66b54216d90f.js",
+    "s": 64783,
+    "d": 239832,
+    "t": 19.100000001490116
+   },
+   {
+    "u": "live2dcubismcore.min.js",
+    "s": 62462,
+    "d": 207163,
+    "t": 21.700000001117587
+   },
+   {
+    "u": "4883-7e29281ff8b2c0f2.js",
+    "s": 59658,
+    "d": 181567,
+    "t": 50.90000000037253
+   }
+  ]
+ },
+ {
+  "name": "solar_1080p_dpr2",
+  "texReq": [
+   {
+    "u": "8k_saturn_ring_alpha.png",
+    "s": 200,
+    "t": 873
+   },
+   {
+    "u": "8k_sun.jpg",
+    "s": 200,
+    "t": 1110
+   },
+   {
+    "u": "2k_uranus.jpg",
+    "s": 200,
+    "t": 7424
+   },
+   {
+    "u": "8k_earth_daymap.jpg",
+    "s": 200,
+    "t": 7425
+   },
+   {
+    "u": "8k_mercury.jpg",
+    "s": 200,
+    "t": 7425
+   }
+  ],
+  "consoleErr": [
+   "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-3LJKTP2LGL' violates the following Content Security Policy directive: \"script-src 'self' 'unsa",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-3LJKTP2LGL' violates the following Content Security Policy directive: \"script-src 'self' 'unsa",
+   "Permissions policy violation: Geolocation access has been blocked because of a permissions policy applied to the current document. See https://crbug.com/4143482",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "tCanvasMs": 492,
+  "nav": {
+   "dcl": 54.90000000037253,
+   "load": 222.80000000074506
+  },
+  "frames": 863,
+  "fps": 143.68485897902823,
+  "p50": 7,
+  "p95": 9.399999998509884,
+  "p99": 10.699999999254942,
+  "max": 15.599999999627471,
+  "dcPerFrame": 12.80648899188876,
+  "triPerFrame": 5738.819235225956,
+  "texUploadMB": 501.22288513183594,
+  "storMB": 426.6666717529297,
+  "residentMB": 426.6666717529297,
+  "canvasPx": [
+   2880,
+   1536
+  ],
+  "info": null,
+  "hud": {
+   "fps": 29.4,
+   "p50": 34.7,
+   "p95": 36.4,
+   "p99": 39.3,
+   "calls": 19,
+   "triangles": 25192,
+   "points": 25500,
+   "lines": 1672,
+   "geometries": 27,
+   "textures": 2,
+   "programs": 7,
+   "dpr": 1.5,
+   "canvas": [
+    2880,
+    1536
+   ]
+  },
+  "dpr": 2,
+  "heapMB": 52.302430152893066,
+  "dom": 305,
+  "labels": 20,
+  "cpu": {
+   "scriptMsPerS": 105.62860502714763,
+   "taskMsPerS": 231.5195032613394,
+   "layoutMsPerS": 1.1234203044836266
+  },
+  "netTransferMB": 1.223236083984375,
+  "decodedMB": 4.3932952880859375,
+  "nres": 97,
+  "big": [
+   {
+    "u": "5051-11e61bd7869aa976.js",
+    "s": 224285,
+    "d": 882771,
+    "t": 131.90000000037253
+   },
+   {
+    "u": "b536a0f1-6dfba779157cc56b.js",
+    "s": 167409,
+    "d": 674478,
+    "t": 64.19999999925494
+   },
+   {
+    "u": "170-d2e3f20135a17ff4.js",
+    "s": 125695,
+    "d": 383431,
+    "t": 71.20000000111759
+   },
+   {
+    "u": "8787.c9ea66b54216d90f.js",
+    "s": 64783,
+    "d": 239832,
+    "t": 20.09999999962747
+   },
+   {
+    "u": "live2dcubismcore.min.js",
+    "s": 62462,
+    "d": 207163,
+    "t": 14.599999999627471
+   },
+   {
+    "u": "4883-7e29281ff8b2c0f2.js",
+    "s": 59658,
+    "d": 181567,
+    "t": 60.19999999925494
+   }
+  ]
+ },
+ {
+  "name": "iss_1080p_dpr2",
+  "texReq": [
+   {
+    "u": "8k_saturn_ring_alpha.png",
+    "s": 200,
+    "t": 842
+   },
+   {
+    "u": "8k_sun.jpg",
+    "s": 200,
+    "t": 1059
+   },
+   {
+    "u": "2k_uranus.jpg",
+    "s": 200,
+    "t": 6183
+   },
+   {
+    "u": "8k_mercury.jpg",
+    "s": 200,
+    "t": 6196
+   },
+   {
+    "u": "8k_earth_daymap.jpg",
+    "s": 200,
+    "t": 6217
+   }
+  ],
+  "consoleErr": [
+   "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-3LJKTP2LGL' violates the following Content Security Policy directive: \"script-src 'self' 'unsa",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-3LJKTP2LGL' violates the following Content Security Policy directive: \"script-src 'self' 'unsa",
+   "Permissions policy violation: Geolocation access has been blocked because of a permissions policy applied to the current document. See https://crbug.com/4143482",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "tCanvasMs": 457,
+  "nav": {
+   "dcl": 56.90000000037253,
+   "load": 210.19999999925494
+  },
+  "frames": 788,
+  "fps": 131.32020131321016,
+  "p50": 7,
+  "p95": 14.199999999254942,
+  "p99": 16.90000000037253,
+  "max": 21.59999999962747,
+  "dcPerFrame": 16.48984771573604,
+  "triPerFrame": 7838.2982233502535,
+  "texUploadMB": 501.22288513183594,
+  "storMB": 341.33333587646484,
+  "residentMB": 341.33333587646484,
+  "canvasPx": [
+   2880,
+   1536
+  ],
+  "info": null,
+  "hud": {
+   "fps": 29.3,
+   "p50": 35.5,
+   "p95": 43,
+   "p99": 44.3,
+   "calls": 19,
+   "triangles": 31410,
+   "points": 25503,
+   "lines": 1672,
+   "geometries": 37,
+   "textures": 1,
+   "programs": 8,
+   "dpr": 1.5,
+   "canvas": [
+    2880,
+    1536
+   ]
+  },
+  "dpr": 2,
+  "heapMB": 57.61844062805176,
+  "dom": 298,
+  "labels": 20,
+  "cpu": {
+   "scriptMsPerS": 125.17917947035426,
+   "taskMsPerS": 247.2490314240999,
+   "layoutMsPerS": 1.1799968648793235
+  },
+  "netTransferMB": 1.1926031112670898,
+  "decodedMB": 4.277646064758301,
+  "nres": 91,
+  "big": [
+   {
+    "u": "5051-11e61bd7869aa976.js",
+    "s": 224285,
+    "d": 882771,
+    "t": 132.7999999988824
+   },
+   {
+    "u": "b536a0f1-6dfba779157cc56b.js",
+    "s": 167409,
+    "d": 674478,
+    "t": 66.90000000037253
+   },
+   {
+    "u": "170-d2e3f20135a17ff4.js",
+    "s": 125695,
+    "d": 383431,
+    "t": 67.40000000037253
+   },
+   {
+    "u": "8787.c9ea66b54216d90f.js",
+    "s": 64783,
+    "d": 239832,
+    "t": 22.5
+   },
+   {
+    "u": "live2dcubismcore.min.js",
+    "s": 62462,
+    "d": 207163,
+    "t": 30.699999999254942
+   },
+   {
+    "u": "4883-7e29281ff8b2c0f2.js",
+    "s": 59658,
+    "d": 181567,
+    "t": 57.79999999888241
+   }
+  ]
+ }
+]

@@ -2,7 +2,7 @@
 
 import { useRef, useMemo, useState, useEffect, useCallback } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { OrbitControls, Stars, Preload } from '@react-three/drei'
+import { OrbitControls, Stars, PerformanceMonitor } from '@react-three/drei'
 import { Suspense } from 'react'
 import * as THREE from 'three'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
@@ -14,8 +14,10 @@ import {
   type ShowcaseOrbitEntity,
 } from '@/features/content3d/showcase/lib/showcaseEntities'
 import { OrbitPath } from '@/components/3d/OrbitPath'
+import { AssetBoundary } from '@/components/3d/AssetBoundary'
 import { Planet, Sun } from '@/components/3d/planetBodies'
 import { ExploreEntityFx } from '@/components/3d/ExploreEntityFx'
+import { ShowcasePerfHud, isPerfHudEnabled } from '@/components/3d/showcase/ShowcasePerfHud'
 import { ShowcaseLighting } from '@/components/3d/showcase/ShowcaseLighting'
 import { ShowcaseEntityLayer } from '@/components/3d/showcase/ShowcaseEntityLayer'
 import {
@@ -33,6 +35,70 @@ import {
 } from '@/features/content3d/showcase/public'
 import { useShowcaseCatalogGen } from '@/features/content3d/showcase/public'
 import { buildPlanetShowcaseEntity } from '@/features/content3d/showcase/lib/mergeShowcaseCatalog'
+
+/** Đứng yên (không kéo/cuộn/chạm, camera không đổi) thì render ~30 Hz; có tương tác thì render mỗi khung. */
+const IDLE_RENDER_INTERVAL_MS = 1000 / 30
+const IDLE_AFTER_MS = 1500
+/** Lần cuối vòng render ở chế độ đứng yên (dùng để PerformanceMonitor không hạ DPR vì FPS thấp giả). */
+const frameActivity = { idleAt: 0 }
+
+/**
+ * Canvas chạy frameloop="demand".
+ * - Mỗi khung (useFrame, chạy sau camera manager và OrbitControls): camera đổi vị trí/hướng → invalidate() ngay.
+ * - Sự kiện chuột/chạm/phím và mọi thay đổi store showcase → coi là đang tương tác.
+ * - Vòng rAF riêng: đang tương tác thì render mỗi khung; đứng yên > 1.5 s thì ~30 Hz (không bao giờ đứng hình).
+ * Thời gian mô phỏng dùng delta của useFrame nên quỹ đạo vẫn đúng tốc độ khi khung thưa.
+ */
+function IdleFrameDriver() {
+  const invalidate = useThree((s) => s.invalidate)
+  const camera = useThree((s) => s.camera)
+  const gl = useThree((s) => s.gl)
+  const lastActiveRef = useRef(performance.now())
+  const prevPos = useRef(new THREE.Vector3(NaN, NaN, NaN))
+  const prevQuat = useRef(new THREE.Quaternion())
+  useFrame(() => {
+    if (
+      prevPos.current.distanceToSquared(camera.position) > 1e-12 ||
+      !(prevPos.current.x === prevPos.current.x) ||
+      1 - Math.abs(prevQuat.current.dot(camera.quaternion)) > 1e-10
+    ) {
+      prevPos.current.copy(camera.position)
+      prevQuat.current.copy(camera.quaternion)
+      lastActiveRef.current = performance.now()
+      invalidate()
+    }
+  })
+  useEffect(() => {
+    let raf = 0
+    let lastRender = 0
+    const wake = () => {
+      lastActiveRef.current = performance.now()
+    }
+    const el = gl.domElement
+    const evs = ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'touchstart', 'touchmove'] as const
+    evs.forEach((e) => el.addEventListener(e, wake, { passive: true }))
+    window.addEventListener('keydown', wake)
+    const unsub = useShowcaseStore.subscribe(wake)
+    const loop = (now: number) => {
+      raf = requestAnimationFrame(loop)
+      const idle = now - lastActiveRef.current > IDLE_AFTER_MS
+      if (idle) frameActivity.idleAt = now
+      if (!idle || now - lastRender >= IDLE_RENDER_INTERVAL_MS - 2) {
+        lastRender = now
+        // Khi đang tương tác xin 2 khung: tránh lệch pha với vòng R3F (chỉ 1 khung → render mỗi 2 rAF).
+        invalidate(idle ? 1 : 2)
+      }
+    }
+    raf = requestAnimationFrame(loop)
+    return () => {
+      cancelAnimationFrame(raf)
+      evs.forEach((e) => el.removeEventListener(e, wake))
+      window.removeEventListener('keydown', wake)
+      unsub()
+    }
+  }, [invalidate, camera, gl])
+  return null
+}
 
 function sanitizeControlsCamera(c: OrbitControlsImpl) {
   const p = c.object.position
@@ -327,20 +393,22 @@ function ShowcaseSceneContent({
         )
       })}
 
-      <Sun
-        visible
-        compactIcon={sunCompactIcon}
-        interactive
-        onSelect={() => {
-          setSelection(null)
-        }}
-      />
+      <AssetBoundary label="sun">
+        <Sun
+          visible
+          compactIcon={sunCompactIcon}
+          interactive
+          onSelect={() => {
+            setSelection(null)
+          }}
+        />
+      </AssetBoundary>
       {runtimePlanetsData.map((data, i) => {
         const isContextPlanet = contextPlanetName ? data.name === contextPlanetName : false
         const isFocusPlanet = isContextPlanet || effectiveSelectedIndex === i
         return (
+        <AssetBoundary key={data.name} label={data.name}>
         <Planet
-          key={data.name}
           data={data}
           index={i}
           positionRef={planetPositionsRef}
@@ -363,6 +431,7 @@ function ShowcaseSceneContent({
           }}
           onPlanetSelect={onPlanetSelect}
         />
+        </AssetBoundary>
         )
       })}
 
@@ -468,12 +537,21 @@ export default function ShowcaseScene({
     useShowcaseStore.getState().setFocusedEntity(null)
   }, [])
 
+  // Độ phân giải động: trần = min(devicePixelRatio, 1.5); PerformanceMonitor hạ xuống 1 khi khung chậm (chỉ chạy khi trần > 1).
+  // MSAA tắt khi màn DPR >= 1.5 (pixel đủ dày, tiết kiệm fill-rate); không đổi được sau khi tạo context.
+  const [{ dprCap, msaa }] = useState(() => {
+    const d = typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1
+    return { dprCap: Math.min(d, 1.5), msaa: d < 1.5 }
+  })
+  const [dpr, setDpr] = useState(dprCap)
+
   return (
     <Canvas
+      frameloop="demand"
       camera={{ position: [0, 19, 58], fov: 45 }}
-      dpr={[1, 2]}
+      dpr={dpr}
       gl={{
-        antialias: true,
+        antialias: msaa,
         alpha: false,
         powerPreference: 'high-performance',
         stencil: false,
@@ -500,8 +578,20 @@ export default function ShowcaseScene({
           orbitEntities={orbitEntities}
           showcaseContent={showcaseContent}
         />
-        <Preload all />
       </Suspense>
+      {dprCap > 1 && (
+        <PerformanceMonitor
+          // Khi đứng yên vòng render chỉ ~30 Hz (IdleFrameDriver) → FPS đo được thấp giả.
+          // Chỉ hạ DPR khi đã render đủ tốc độ liên tục > 3 s; tăng thì luôn được.
+          onDecline={() => {
+            if (performance.now() - frameActivity.idleAt < 3000) return
+            setDpr((d) => Math.max(1, Math.round((d - 0.25) * 100) / 100))
+          }}
+          onIncline={() => setDpr((d) => Math.min(dprCap, Math.round((d + 0.25) * 100) / 100))}
+        />
+      )}
+      <IdleFrameDriver />
+      {isPerfHudEnabled() && <ShowcasePerfHud />}
     </Canvas>
   )
 }

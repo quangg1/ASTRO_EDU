@@ -16,6 +16,7 @@ import {
   type ShowcaseOrbitEntity,
 } from '@/features/content3d/showcase/lib/showcaseEntities'
 import { OrbitPath } from '@/components/3d/OrbitPath'
+import { AssetBoundary } from '@/components/3d/AssetBoundary'
 import { ShowcaseEntityMesh } from '@/components/3d/showcase/ShowcaseEntityMesh'
 import {
   assignLod,
@@ -47,6 +48,11 @@ import {
   resolveCraftModelBodySceneSize,
   showcaseEntityHasModel,
 } from '@/features/content3d/showcase/lib/showcaseCameraFraming'
+
+/** Cập nhật nhãn do ShowcaseEntityLayer gọi một vòng chung (~24 Hz) thay vì mỗi nhãn một useFrame. */
+type LabelUpdater = (ctx: { camera: THREE.Camera; width: number; height: number; frustum: THREE.Frustum }) => void
+type LabelRegistry = Map<object, LabelUpdater>
+const LABEL_TICK_SECONDS = 1 / 24
 
 const AU_IN_KM = 149_597_870.7
 /** BASE scale: 1 AU = BASE_AU scene units (single source of truth). */
@@ -243,12 +249,10 @@ export function ShowcaseEntityLayer({
 
   const preloadGroup = useShowcaseStore((s) => s.preloadGroup)
   const cameraDistanceToSun = useShowcaseStore((s) => s.cameraDistanceToSun)
-  const labelCollisionRef = useRef<{ frame: number; points: Array<{ x: number; y: number }> }>({
-    frame: -1,
-    points: [],
-  })
+  const labelCollisionRef = useRef<{ points: Array<{ x: number; y: number }> }>({ points: [] })
   const cycleLoggedRef = useRef<Set<string>>(new Set())
-  const collisionFrameRef = useRef(0)
+  const labelRegistryRef = useRef<LabelRegistry>(new Map())
+  const labelAccumRef = useRef(0)
   const parentIndexByName = useMemo(
     () => new Map(planetsData.map((p, idx) => [p.name, idx] as const)),
     [],
@@ -329,9 +333,6 @@ export function ShowcaseEntityLayer({
 
   useFrame((_, dt) => {
     if (!visible) return
-    collisionFrameRef.current += 1
-    labelCollisionRef.current.frame = collisionFrameRef.current
-    labelCollisionRef.current.points = []
     for (const entity of sortedEntitiesRef.current) {
       if (!computeIdsRef.current.has(entity.id)) continue
       validPosRef.current.delete(entity.id)
@@ -451,6 +452,20 @@ export function ShowcaseEntityLayer({
       groupsRef.current.get(entity.id)?.position.copy(g)
       onPositionUpdate?.(entity.id, g)
     }
+
+
+    // Nhãn: một vòng chung ~24 Hz; vật ngoài frustum bị ẩn và không tính.
+    labelAccumRef.current += dt
+    if (labelAccumRef.current < LABEL_TICK_SECONDS) return
+    labelAccumRef.current = 0
+    const registry = labelRegistryRef.current
+    if (registry.size === 0) return
+    const cam = camera as THREE.PerspectiveCamera
+    projScreenRef.current.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)
+    frustumRef.current.setFromProjectionMatrix(projScreenRef.current)
+    labelCollisionRef.current.points = []
+    const ctx = { camera: cam, width: viewportSize.width, height: viewportSize.height, frustum: frustumRef.current }
+    registry.forEach((update) => update(ctx))
   })
 
   const visibleEntities = useMemo(() => {
@@ -575,7 +590,8 @@ export function ShowcaseEntityLayer({
         onSelectEntity={onSelectEntity}
       />
       {mountedEntities.map((entity) => (
-        <Suspense key={entity.id} fallback={null}>
+        <AssetBoundary key={entity.id} label={entity.id}>
+        <Suspense fallback={null}>
           <ShowcaseEntityRow
             entity={entity}
             tier={lod.tiers.get(entity.id) ?? 'globe'}
@@ -588,12 +604,13 @@ export function ShowcaseEntityLayer({
             groupsRef={groupsRef}
             onSelectEntity={onSelectEntity}
             collisionStateRef={labelCollisionRef}
-            frameRef={collisionFrameRef}
+            labelRegistryRef={labelRegistryRef}
             revealAlpha={revealAlpha}
             satelliteLayout={satelliteLayout}
             systemFocusMode={systemFocusMode}
           />
         </Suspense>
+        </AssetBoundary>
       ))}
     </group>
   )
@@ -612,7 +629,7 @@ function ShowcaseEntityNametag({
   occluderPosition,
   occluderRadius = 0,
   collisionStateRef,
-  frameRef,
+  labelRegistryRef,
 }: {
   anchorRef: React.RefObject<THREE.Group | null>
   label: string
@@ -624,11 +641,9 @@ function ShowcaseEntityNametag({
   visualOpacity?: number
   occluderPosition?: THREE.Vector3 | null
   occluderRadius?: number
-  collisionStateRef: React.MutableRefObject<{ frame: number; points: Array<{ x: number; y: number }> }>
-  frameRef: React.MutableRefObject<number>
+  collisionStateRef: React.MutableRefObject<{ points: Array<{ x: number; y: number }> }>
+  labelRegistryRef: React.MutableRefObject<LabelRegistry>
 }) {
-  const { camera, size } = useThree()
-  const tick = useRef(0)
   const divRef = useRef<HTMLDivElement | null>(null)
   const wrapperRef = useRef<HTMLDivElement | null>(null)
   const wpRef = useRef(new THREE.Vector3())
@@ -656,15 +671,25 @@ function ShowcaseEntityNametag({
     return closestSq <= r * r
   }
 
-  useFrame(() => {
+  const latest = useRef({ active, activeItemId, meshLift, visualOpacity, occluderPosition, occluderRadius })
+  latest.current = { active, activeItemId, meshLift, visualOpacity, occluderPosition, occluderRadius }
+
+  useEffect(() => {
+    const key = {}
+    const registry = labelRegistryRef.current
+    registry.set(key, (ctx) => {
+    const { active, activeItemId, meshLift, visualOpacity, occluderPosition, occluderRadius } = latest.current
+    const camera = ctx.camera
     const g = anchorRef.current
     const div = divRef.current
     const wrapper = wrapperRef.current
     if (!g || !div || !wrapper) return
-    tick.current += 1
-    if (tick.current % 2 !== 0) return
     const wp = wpRef.current
     g.getWorldPosition(wp)
+    if (!active && !ctx.frustum.containsPoint(wp)) {
+      wrapper.style.display = 'none'
+      return
+    }
     const d = camera.position.distanceTo(wp)
     const r = Math.max(0.12, meshLift / 1.58)
     const nearHideStart = Math.max(0.6, r * 1.15)
@@ -678,12 +703,8 @@ function ShowcaseEntityNametag({
     const labelK = nearK * farK
     const base = active ? 1 : activeItemId ? 0.76 : 0.9
     const ndc = ndcRef.current.copy(wp).project(camera)
-    const sx = (ndc.x * 0.5 + 0.5) * size.width
-    const sy = (-ndc.y * 0.5 + 0.5) * size.height
-    if (collisionStateRef.current.frame !== frameRef.current) {
-      collisionStateRef.current.frame = frameRef.current
-      collisionStateRef.current.points = []
-    }
+    const sx = (ndc.x * 0.5 + 0.5) * ctx.width
+    const sy = (-ndc.y * 0.5 + 0.5) * ctx.height
     const collisionRadius = 24
     const applyCollisionCull = true
     const collisionHidden =
@@ -704,9 +725,13 @@ function ShowcaseEntityNametag({
     wrapper.style.display = hidden ? 'none' : ''
     div.style.fontSize = active ? '12px' : '11px'
     div.style.setProperty('--dot-display', active ? 'none' : 'inline-flex')
-  })
+    })
+    return () => {
+      registry.delete(key)
+    }
+  }, [anchorRef, collisionStateRef, labelRegistryRef])
   return (
-    <Html position={[0, meshLift, 0]} center occlude>
+    <Html position={[0, meshLift, 0]} center>
       <div ref={wrapperRef}>
       <div
         ref={divRef}
@@ -898,7 +923,7 @@ function ShowcaseEntityRow({
   groupsRef,
   onSelectEntity,
   collisionStateRef,
-  frameRef,
+  labelRegistryRef,
   revealAlpha,
   satelliteLayout,
   systemFocusMode = false,
@@ -914,8 +939,8 @@ function ShowcaseEntityRow({
   planetPositionsRef: React.MutableRefObject<THREE.Vector3[]>
   groupsRef: React.MutableRefObject<Map<string, THREE.Group>>
   onSelectEntity?: (id: string) => void
-  collisionStateRef: React.MutableRefObject<{ frame: number; points: Array<{ x: number; y: number }> }>
-  frameRef: React.MutableRefObject<number>
+  collisionStateRef: React.MutableRefObject<{ points: Array<{ x: number; y: number }> }>
+  labelRegistryRef: React.MutableRefObject<LabelRegistry>
   revealAlpha: number
   systemFocusMode?: boolean
 }) {
@@ -1064,7 +1089,7 @@ function ShowcaseEntityRow({
           occluderPosition={nametagOccluderPosition}
           occluderRadius={nametagOccluderRadius}
           collisionStateRef={collisionStateRef}
-          frameRef={frameRef}
+          labelRegistryRef={labelRegistryRef}
           onSelect={() => onSelectEntity?.(entity.id)}
         />
         ) : null}

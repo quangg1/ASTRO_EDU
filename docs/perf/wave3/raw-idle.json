@@ -1,0 +1,64 @@
+[
+ {
+  "mode": "old",
+  "gpuIdlePct": [
+   "1, 11.47, 1492",
+   "1, 11.36, 1492",
+   "1, 11.55, 1492",
+   "1, 11.39, 1492",
+   "1, 11.42, 1492"
+  ],
+  "idleRendersPerS": 29,
+  "dragRendersPerS": 141,
+  "idleAfterDrag": 31,
+  "flyRendersPerS": 132,
+  "issIdle": 30,
+  "errors": [
+   "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-3LJKTP2LGL' violates the following Content Security Policy directive: \"script-src 'self' 'unsa",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Permissions policy violation: Geolocation access has been blocked because of a permissions policy applied to the current document. See https://crbug.com/4143482",
+   "Loading the script 'https://astro-edu-media.s3.ap-southeast-1.amazonaws.com/live2d/scripts/live2dcubismcore.min.js' violates the following Content Security Poli"
+  ]
+ },
+ {
+  "mode": "new",
+  "gpuIdlePct": [
+   "1, 11.42, 1492",
+   "1, 11.28, 1492",
+   "0, 11.33, 1492",
+   "1, 11.45, 1492",
+   "1, 11.32, 1492"
+  ],
+  "idleRendersPerS": 29,
+  "dragRendersPerS": 140,
+  "idleAfterDrag": 32,
+  "flyRendersPerS": 27,
+  "issIdle": 31,
+  "errors": [
+   "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-3LJKTP2LGL' violates the following Content Security Policy directive: \"script-src 'self' 'unsa",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Permissions policy violation: Geolocation access has been blocked because of a permissions policy applied to the current document. See https://crbug.com/4143482",
+   "Loading the script 'https://astro-edu-media.s3.ap-southeast-1.amazonaws.com/live2d/scripts/live2dcubismcore.min.js' violates the following Content Security Poli"
+  ]
+ },
+ {
+  "mode": "no-page-gpu",
+  "gpu": [
+   "1, 11.39, 1492",
+   "1, 11.39, 1492"
+  ]
+ },
+ {
+  "mode": "ring404",
+  "crashed": false,
+  "renders": 30,
+  "errors": [
+   "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-3LJKTP2LGL' violates the following Content Security Policy directive: \"script-src 'self' 'unsa",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "Permissions policy violation: Geolocation access has been blocked because of a permissions policy applied to the current document. See https://crbug.com/4143482",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Error: Could not load https://astro-edu-media.s3.ap-southeast-1.amazonaws.com/textures/8k_saturn_ring_alpha.png: undefined\n    at http://127.0.0.1:3191/_next/st",
+   "Loading the script 'https://astro-edu-media.s3.ap-southeast-1.amazonaws.com/live2d/scripts/live2dcubismcore.min.js' violates the following Content Security Poli"
+  ]
+ }
+]
