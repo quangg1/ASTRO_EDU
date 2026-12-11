@@ -65,6 +65,7 @@ export type ExploreSkySlice = {
   openSkyForEntity: (entityId: string) => void
   openSolarForTarget: (targetId: string, solarEntityId?: string | null) => void
   setSkyTimePreset: (preset: import('@/features/explore/public').SkyTimePreset) => void
+  setSkyLocation?: (loc: import('@/features/explore/public').SkyLocation) => void
   jumpToSkyEvent: (
     event: Pick<
       import('@/features/astronomy-calendar/types').AstronomyCalendarEvent,

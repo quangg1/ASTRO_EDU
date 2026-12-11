@@ -15,6 +15,12 @@ import {
   skyTimeForPreset,
   type SkyTimePreset,
   normalizeSkyTargetId,
+  resolveObserverTimeZoneFromParams,
+  resolveSkyTimePreset,
+  saveSkyLocation,
+  skyLocationToParams,
+  SKY_LOCATION_PARAM_KEYS,
+  type SkyLocation,
 } from '@/features/explore/public'
 import type { AstronomyCalendarEvent } from '@/features/astronomy-calendar/types'
 
@@ -122,8 +128,28 @@ export function useExploreViewNavigation({
       if (preset === 'live') {
         next.delete('time')
       } else {
-        next.set('time', formatObserverTimeParam(skyTimeForPreset(preset)))
+        const tz = resolveObserverTimeZoneFromParams(searchParams)
+        next.set('time', formatObserverTimeParam(skyTimeForPreset(preset, new Date(), tz)))
       }
+      const qs = next.toString()
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
+    },
+    [searchParams, pathname, router],
+  )
+
+  /** Đổi nơi quan sát: lưu localStorage + ghi URL; giữ buổi Sáng/Chiều/Tối theo giờ địa phương mới. */
+  const setSkyLocation = useCallback(
+    (loc: SkyLocation) => {
+      saveSkyLocation(loc)
+      const next = new URLSearchParams(searchParams.toString())
+      for (const k of SKY_LOCATION_PARAM_KEYS) next.delete(k)
+      for (const [k, v] of Object.entries(skyLocationToParams(loc))) next.set(k, v)
+      next.set('view', 'sky')
+      const preset = resolveSkyTimePreset(searchParams)
+      if (preset !== 'live') {
+        next.set('time', formatObserverTimeParam(skyTimeForPreset(preset, new Date(), loc.timeZone)))
+      }
+      for (const k of EXPLORE_SOLAR_ONLY_PARAMS) next.delete(k)
       const qs = next.toString()
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
     },
@@ -185,6 +211,7 @@ export function useExploreViewNavigation({
     openSkyForEntity,
     openSolarForTarget,
     setSkyTimePreset,
+    setSkyLocation,
     jumpToSkyEvent,
   }
 }

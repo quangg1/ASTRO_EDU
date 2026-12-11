@@ -1,11 +1,20 @@
 /** Observer location & time — Alt/Az qua astronomy-engine. */
 
 import { equatorialToHorizontalAe } from './skyAstronomy'
+import type { SkyLightPollution } from './skyStarStyle'
 import {
-  magLimitForPollution,
-  parseSkyLightPollution,
-  type SkyLightPollution,
-} from './skyStarStyle'
+  bortleToLightPollution,
+  bortleToMagLimit,
+  defaultSkyLocation,
+  deviceTimeZone,
+  isValidTimeZone,
+  parseBortleParam,
+  resolveSkyLocationFromParams,
+  skyLocationDisplayName,
+  zonedParts,
+  zonedWallTimeToDate,
+  type SkyLocation,
+} from './skyLocation'
 
 export type { SkyLightPollution }
 
@@ -15,12 +24,17 @@ export type SkyObserver = {
   at: Date
   /** `?pollution=dark|suburban|urban` — giới hạn cấp sao hiển thị. */
   lightPollution: SkyLightPollution
-  /** Cấp sao tối đa (6.5 đêm tối, 3.0 thành phố). */
+  /** Cấp sao tối đa (≈7 trời tối hoàn hảo, ≈3.8 trung tâm đô thị) — suy từ Bortle. */
   magLimit: number
+  /** IANA time zone của nơi quan sát — đồng hồ HUD, preset Sáng/Chiều/Tối. */
+  timeZone?: string
+  /** Thang Bortle 1–9. */
+  bortle?: number
+  /** Preset trong `SKY_OBSERVING_SITES` (null = tọa độ tự do). */
+  siteId?: string | null
+  /** Tên nơi quan sát để hiển thị. */
+  placeName?: string
 }
-
-const DEFAULT_LAT = 10.8
-const DEFAULT_LON = 106.66
 
 /** Thời điểm quan sát mặc định khi không có `?time=` — giờ thực trên máy người dùng. */
 export function defaultSkyObserverTime(): Date {
@@ -79,16 +93,25 @@ const SKY_TIME_PRESET_HOURS: Record<Exclude<SkyTimePreset, 'live'>, number> = {
   evening: 21,
 }
 
-/** Giờ địa phương cho preset sáng / chiều / tối. */
+/**
+ * Giờ địa phương cho preset sáng / chiều / tối — theo múi giờ nơi quan sát
+ * (mặc định múi giờ thiết bị).
+ */
 export function skyTimeForPreset(
   preset: Exclude<SkyTimePreset, 'live'>,
   now = new Date(),
+  timeZone?: string | null,
 ): Date {
-  const d = new Date(now)
-  d.setSeconds(0, 0)
-  if (preset === 'evening' && d.getHours() < 5) d.setDate(d.getDate() - 1)
-  d.setHours(SKY_TIME_PRESET_HOURS[preset], 0, 0, 0)
-  return d
+  const tz = isValidTimeZone(timeZone) ? timeZone : deviceTimeZone()
+  const p = zonedParts(now, tz)
+  let { year, month, day } = p
+  if (preset === 'evening' && p.hour < 5) {
+    const prev = new Date(Date.UTC(year, month - 1, day - 1))
+    year = prev.getUTCFullYear()
+    month = prev.getUTCMonth() + 1
+    day = prev.getUTCDate()
+  }
+  return zonedWallTimeToDate(year, month, day, SKY_TIME_PRESET_HOURS[preset], 0, tz)
 }
 
 /** @deprecated Dùng `skyTimeForPreset('evening')`. */
@@ -104,52 +127,59 @@ export function resolveSkyTimePreset(
   const at = parseObserverTimeParam(params.get('time'))
   if (!at) return 'live'
 
-  const mins = at.getHours() * 60 + at.getMinutes()
+  const tz = resolveSkyLocationFromParams(params)?.timeZone ?? deviceTimeZone()
+  const local = zonedParts(at, tz)
+  const mins = local.hour * 60 + local.minute
   for (const preset of ['morning', 'afternoon', 'evening'] as const) {
     const target = SKY_TIME_PRESET_HOURS[preset] * 60
     if (Math.abs(mins - target) <= 60) return preset
   }
 
-  const h = at.getHours()
+  const h = local.hour
   if (h >= 5 && h < 11) return 'morning'
   if (h >= 11 && h < 17) return 'afternoon'
   return 'evening'
 }
 
+/** Ghép nơi quan sát (preset / tọa độ) + thời điểm thành `SkyObserver`. */
+export function skyObserverFromLocation(loc: SkyLocation, at: Date): SkyObserver {
+  return {
+    latDeg: loc.latDeg,
+    lonDeg: loc.lonDeg,
+    at,
+    lightPollution: bortleToLightPollution(loc.bortle),
+    magLimit: bortleToMagLimit(loc.bortle),
+    timeZone: loc.timeZone,
+    bortle: loc.bortle,
+    siteId: loc.siteId,
+    placeName: skyLocationDisplayName(loc),
+  }
+}
+
+/**
+ * `?site=` / `?lat=&lon=` / `?bortle=` / `?tz=` / `?time=` → observer.
+ * Khi URL không có nơi quan sát: dùng `fallbackLocation` (localStorage) rồi tới TP.HCM.
+ */
 export function parseSkyObserverFromSearchParams(
   params: URLSearchParams | { get: (k: string) => string | null },
+  fallbackLocation?: SkyLocation | null,
 ): SkyObserver {
-  const latRaw = params.get('lat')
-  const lonRaw = params.get('lon')
-  const timeRaw = params.get('time')
-
-  let latDeg = DEFAULT_LAT
-  let lonDeg = DEFAULT_LON
-  if (latRaw != null && lonRaw != null) {
-    const lat = Number(latRaw)
-    const lon = Number(lonRaw)
-    if (Number.isFinite(lat) && Number.isFinite(lon)) {
-      latDeg = Math.max(-90, Math.min(90, lat))
-      lonDeg = lon
-    }
+  let loc = resolveSkyLocationFromParams(params) ?? fallbackLocation ?? defaultSkyLocation()
+  if (!resolveSkyLocationFromParams(params)) {
+    const bortle = parseBortleParam(params)
+    if (bortle != null) loc = { ...loc, bortle }
   }
 
   let at = defaultSkyObserverTime()
-  const parsedAt = parseObserverTimeParam(timeRaw)
+  const parsedAt = parseObserverTimeParam(params.get('time'))
   if (parsedAt) at = parsedAt
 
-  const lightPollution = parseSkyLightPollution(
-    params.get('pollution') ?? params.get('bortle'),
-  )
+  return skyObserverFromLocation(loc, at)
+}
 
-  return {
-    latDeg,
-    lonDeg,
-    at,
-    lightPollution,
-    
-    magLimit: magLimitForPollution(lightPollution),
-  }
+/** Tên nơi quan sát (preset) hoặc tọa độ ngắn. */
+export function formatObserverPlaceLabel(obs: SkyObserver): string {
+  return obs.placeName?.trim() || formatObserverLocationShort(obs)
 }
 
 export function formatObserverLocationShort(obs: SkyObserver): string {

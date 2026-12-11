@@ -25,6 +25,7 @@ import {
   EXPLORE_SOLAR_ONLY_PARAMS,
   isConstellationTargetId,
   resolveSolarEntityIdForTarget,
+  skyLocationToParams,
 } from '@/features/explore/public'
 
 /** Composes explore orchestration hooks — keeps `page.tsx` thin. */
@@ -68,16 +69,16 @@ export function useExplorePage() {
     if (!skyObserver.observerResolved) return
 
     const sp = mode.searchParams
-    const hasLat = sp.get('lat')
-    const hasLon = sp.get('lon')
-    if (hasLat && hasLon) return
+    if (sp.get('lat') && sp.get('lon')) return
 
-    const { observer } = skyObserver
+    // URL chưa có nơi quan sát (hoặc chỉ có `?site=`) → ghi đủ site/lat/lon/bortle/tz để link chia sẻ được.
     const next = new URLSearchParams(sp.toString())
     next.set('view', 'sky')
-    if (!hasLat) next.set('lat', String(Number(observer.latDeg.toFixed(4))))
-    if (!hasLon) next.set('lon', String(Number(observer.lonDeg.toFixed(4))))
-    if (mode.skyActiveTargetId) next.set('target', mode.skyActiveTargetId)
+    for (const [k, v] of Object.entries(skyLocationToParams(skyObserver.skyLocation))) {
+      if (!next.get(k)) next.set(k, v)
+    }
+    // Giữ `target` trên URL (state có thể chưa kịp đồng bộ ở lần render đầu).
+    if (!next.get('target') && mode.skyActiveTargetId) next.set('target', mode.skyActiveTargetId)
     for (const k of EXPLORE_SOLAR_ONLY_PARAMS) next.delete(k)
 
     const qs = next.toString()
@@ -93,8 +94,7 @@ export function useExplorePage() {
     mode.searchParams,
     mode.skyActiveTargetId,
     skyObserver.observerResolved,
-    skyObserver.observer.latDeg,
-    skyObserver.observer.lonDeg,
+    skyObserver.skyLocation,
   ])
 
   const sky = useExploreSkyCatalog(mode.skyActiveTargetId)

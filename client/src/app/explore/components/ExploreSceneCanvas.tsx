@@ -19,7 +19,7 @@ const SharedSceneCanvas = dynamic(
 )
 const SkyPlanetariumScene = dynamic(
   () => import('@/components/3d/sky/SkyPlanetariumScene').then((m) => m.SkyPlanetariumScene),
-  { ssr: false, loading: () => <Loading /> },
+  { ssr: false, loading: () => <Loading message="Đang mở bầu trời sao…" /> },
 )
 
 // Nội dung cảnh (không Canvas) — chỉ tải khi cảnh được mở lần đầu.
@@ -156,7 +156,7 @@ export function ExploreSceneCanvas({
         </SharedSceneCanvas>
       )}
       {sceneId === 'sky' && (
-        <Suspense fallback={<Loading />}>
+        <Suspense fallback={<Loading message="Đang mở bầu trời sao…" />}>
           <SkyPlanetariumScene
             targets={skyTargets}
             pinnedTargetId={skyActiveTargetId}

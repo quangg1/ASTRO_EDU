@@ -19,7 +19,7 @@ export const EXPLORE_SOLAR_ONLY_PARAMS = [
 ] as const
 
 /** Tham số chỉ dùng cho view sky — xóa khi vào solar. */
-export const EXPLORE_SKY_ONLY_PARAMS = ['target', 'lat', 'lon', 'time'] as const
+export const EXPLORE_SKY_ONLY_PARAMS = ['target', 'lat', 'lon', 'time', 'site', 'tz'] as const
 
 export function normalizeSkyTargetId(raw: string | null | undefined): string {
   const t = String(raw || '').trim()
@@ -90,6 +90,8 @@ export function mergeExplorePreservedParams(
     'time',
     'pollution',
     'bortle',
+    'site',
+    'tz',
   ] as const) {
     const v = current.get(key)
     if (v && !out.has(key)) out.set(key, v)

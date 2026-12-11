@@ -12,11 +12,11 @@ export function CTASection() {
   const isLoggedIn = checked && !!user
   const primaryHref = isLoggedIn ? '/my-courses' : '/register'
   const primaryLabel = isLoggedIn ? 'Tiếp tục học' : 'Đăng ký miễn phí'
-  const secondaryHref = isLoggedIn ? '/dashboard' : '/courses'
-  const secondaryLabel = isLoggedIn ? 'Mở bảng điều khiển' : 'Tìm hiểu thêm'
+  const secondaryHref = isLoggedIn ? '/dashboard' : '/explore?view=sky'
+  const secondaryLabel = isLoggedIn ? 'Mở bảng điều khiển' : 'Ngắm sao trước, đăng ký sau'
   const leadText = isLoggedIn
     ? 'Tiếp tục lộ trình học của bạn ngay hôm nay: quay lại khóa học đang học hoặc mở dashboard để theo dõi tiến độ.'
-    : 'Tham gia cùng 50,000+ người yêu thiên văn. Miễn phí để bắt đầu hành trình khám phá vũ trụ.'
+    : 'Tạo tài khoản miễn phí để lưu tiến độ học, sưu tầm tem hộ chiếu vũ trụ và hỏi gia sư Cosmo bất cứ lúc nào.'
 
   return (
     <section className="py-20 md:py-28 relative overflow-hidden">
@@ -36,7 +36,7 @@ export function CTASection() {
         >
           <CornerBrackets corners={['tr', 'bl']} />
 
-          <SectionEyebrow text="// ready for launch" align="center" className="mb-5" />
+          <SectionEyebrow text="// sẵn sàng cất cánh" align="center" className="mb-5" />
 
           <h2
             className="hud-em font-heading text-4xl md:text-6xl lg:text-[clamp(48px,6vw,80px)] font-medium text-white mb-6 leading-[1] tracking-[-0.03em]"
@@ -76,7 +76,7 @@ export function CTASection() {
           </div>
 
           <p className="hud-mono hud-mono-sm text-white/40">
-            không cần thẻ tín dụng · hủy bất kỳ lúc nào · 50,000+ học viên tin tưởng
+            miễn phí để bắt đầu · không cần thẻ tín dụng · học bằng tiếng Việt
           </p>
         </motion.div>
       </div>

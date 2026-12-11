@@ -1,0 +1,173 @@
+'use client'
+
+import { useState } from 'react'
+import { BookOpen, ChevronDown, ChevronUp, Compass, MoonStar, Sun } from 'lucide-react'
+import {
+  describeVisibilityVi,
+  getConstellationGuideVi,
+  skyTargetDisplayNames,
+  type SkyExploreTarget,
+  type SkyObserver,
+} from '@/features/explore/public'
+import type { SkyTargetVisibilityInfo } from '../hooks/useSkyTargetVisibility'
+
+type Props = {
+  target: SkyExploreTarget | null
+  targetId: string
+  fallbackLabel: string
+  observer: SkyObserver
+  info: SkyTargetVisibilityInfo | null
+  /** Mặt Trời đang cao (> −6°) ở nơi quan sát. */
+  daylight: boolean
+  placeLabel: string
+  learnOpen: boolean
+  onOpenLearn: () => void
+  onOpenCatalog: () => void
+  onOpenLocation: () => void
+  onShowEvening: () => void
+}
+
+function firstSentence(s: string): string {
+  const m = s.match(/^.*?[.!?](\s|$)/)
+  return (m ? m[0] : s).trim()
+}
+
+/** “Mình đang nhìn gì?” — thẻ mục tiêu đang chọn + trạng thái nhìn thấy tại nơi quan sát. */
+export function ExploreSkyTargetCard({
+  target,
+  targetId,
+  fallbackLabel,
+  observer,
+  info,
+  daylight,
+  placeLabel,
+  learnOpen,
+  onOpenLearn,
+  onOpenCatalog,
+  onOpenLocation,
+  onShowEvening,
+}: Props) {
+  const [collapsed, setCollapsed] = useState(false)
+  const names = target ? skyTargetDisplayNames(target) : { primary: fallbackLabel, secondary: null }
+  const guide = getConstellationGuideVi(targetId)
+  const kindLabel =
+    target?.kind === 'constellation'
+      ? target.zodiac
+        ? 'Chòm sao hoàng đạo'
+        : 'Chòm sao'
+      : target?.kind === 'body'
+        ? targetId === 'planet-moon'
+          ? 'Vệ tinh'
+          : targetId === 'planet-sun'
+            ? 'Ngôi sao'
+            : 'Hành tinh'
+        : 'Thiên thể'
+
+  const v = info?.visibility
+  const status = v ? describeVisibilityVi(v, observer) : 'Đang tính vị trí…'
+  const dot = !v
+    ? 'bg-slate-500'
+    : v.kind === 'never'
+      ? 'bg-rose-400'
+      : v.aboveHorizon
+        ? v.altDeg < 15
+          ? 'bg-amber-300'
+          : 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]'
+        : 'bg-slate-500'
+
+  return (
+    <section
+      aria-label="Đang xem"
+      className={`pointer-events-auto fixed left-2 right-2 top-[6.4rem] z-[22] rounded-2xl border border-white/10 bg-[#060a14]/80 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-md transition-opacity sm:left-4 sm:right-auto sm:top-[4.6rem] sm:w-[20.5rem] ${
+        learnOpen ? 'max-sm:hidden' : ''
+      }`}
+    >
+      <div className="flex items-start gap-2 px-3.5 pb-2 pt-3">
+        <div className="min-w-0 flex-1">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-300/80">
+            Đang xem · {kindLabel}
+          </p>
+          <h2 className="mt-0.5 truncate text-lg font-semibold leading-tight text-white">{names.primary}</h2>
+          {names.secondary ? (
+            <p className="truncate text-[11px] text-slate-400">{names.secondary}</p>
+          ) : null}
+        </div>
+        <button
+          type="button"
+          onClick={() => setCollapsed((c) => !c)}
+          className="mt-0.5 shrink-0 rounded-lg p-1 text-slate-400 transition hover:bg-white/5 hover:text-white"
+          aria-label={collapsed ? 'Mở rộng thẻ' : 'Thu gọn thẻ'}
+          aria-expanded={!collapsed}
+        >
+          {collapsed ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
+        </button>
+      </div>
+
+      <p className="flex items-center gap-2 px-3.5 text-xs text-slate-200">
+        <span className={`h-2 w-2 shrink-0 rounded-full ${dot}`} aria-hidden />
+        <span className="min-w-0">
+          <button
+            type="button"
+            onClick={onOpenLocation}
+            className="inline-flex items-center gap-0.5 text-slate-400 underline decoration-dotted underline-offset-2 transition hover:text-sky-200"
+            title="Đổi nơi quan sát"
+          >
+            Tại {placeLabel}
+            <ChevronDown className="h-3 w-3" />
+          </button>
+          <span className="text-slate-400">: </span>
+          {status}
+        </span>
+      </p>
+
+      {!collapsed ? (
+        <>
+          {daylight ? (
+            <div className="mx-3.5 mt-2.5 flex items-start gap-2 rounded-xl border border-amber-300/20 bg-amber-500/[0.08] px-2.5 py-2">
+              <Sun className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
+              <div className="min-w-0 text-[11px] leading-relaxed text-amber-50/90">
+                Trời đang sáng — ánh Mặt Trời che mất các vì sao. Đường nối chòm sao vẫn hiện mờ để bạn biết
+                chúng ở đâu.
+                <button
+                  type="button"
+                  onClick={onShowEvening}
+                  className="mt-1 flex items-center gap-1 font-semibold text-amber-200 underline-offset-2 hover:underline"
+                >
+                  <MoonStar className="h-3 w-3" />
+                  Xem bầu trời lúc 21:00 tối nay
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {guide ? (
+            <p className="mt-2 hidden px-3.5 text-[11px] leading-relaxed text-slate-400 sm:block">
+              {firstSentence(guide.storyVi)}
+            </p>
+          ) : null}
+
+          <div className="flex gap-2 px-3.5 pb-3 pt-2.5">
+            <button
+              type="button"
+              onClick={onOpenLearn}
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 transition hover:bg-white/90"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              {target?.kind === 'constellation' ? 'Câu chuyện & cách tìm' : 'Tìm hiểu thêm'}
+            </button>
+            <button
+              type="button"
+              onClick={onOpenCatalog}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs text-slate-200 transition hover:bg-white/10"
+            >
+              <Compass className="h-3.5 w-3.5" />
+              Đổi
+            </button>
+          </div>
+        </>
+      ) : (
+        <div className="h-2.5" />
+      )}
+    </section>
+  )
+}

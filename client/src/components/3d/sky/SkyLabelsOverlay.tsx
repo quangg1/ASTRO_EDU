@@ -40,7 +40,11 @@ export function SkyLabelsOverlay({
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       {labels.map((lb) => {
         if (lb.altDeg != null && lb.altDeg < 0 && !allowBelowHorizon) return null
-        if (nightVisibility < 0.04 && lb.emphasis !== 'cardinal') return null
+        const isCardinal = lb.emphasis === 'cardinal'
+        // Ban ngày: vẫn giữ nhãn chòm đang chọn (và sao của nó) để người học biết chúng ở đâu.
+        const keepInDaylight = isCardinal || lb.emphasis === 'constellation' || lb.forceShow
+        const vis = isCardinal ? 1 : keepInDaylight ? Math.max(nightVisibility, 0.85) : nightVisibility
+        if (vis < 0.04) return null
         const p = stereographicScreenPercent(lb.dir, view, fovDeg, aspect)
         if (!p) return null
         const selected = lb.selected ?? lb.emphasis !== 'cardinal'
@@ -50,17 +54,18 @@ export function SkyLabelsOverlay({
           lb.altDeg != null && lb.altDeg < 0
             ? Math.max(0.22, 1 + lb.altDeg / 28)
             : 1
-        const fade =
-          (nearHorizon && lb.altDeg != null
-            ? Math.max(0.15, lb.altDeg / 12)
-            : 1) * belowFade * nightVisibility
+        const fade = isCardinal
+          ? 0.95
+          : (nearHorizon && lb.altDeg != null ? Math.max(0.15, lb.altDeg / 12) : 1) * belowFade * vis
         return (
           <span
             key={lb.id}
             className={
-              lb.emphasis === 'cardinal'
-                ? 'absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[11px] font-bold tracking-wide text-red-500 drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]'
-                : selected
+              isCardinal
+                ? 'absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-black/45 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-rose-300 drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]'
+                : lb.emphasis === 'constellation'
+                  ? 'absolute -translate-x-1/2 whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.18em] text-sky-200 drop-shadow-[0_1px_6px_rgba(0,0,0,1)]'
+                  : selected
                   ? 'absolute -translate-x-1/2 whitespace-nowrap text-[11px] font-semibold tracking-tight text-amber-50 drop-shadow-[0_1px_4px_rgba(0,0,0,1)]'
                   : 'absolute -translate-x-1/2 whitespace-nowrap text-[10px] font-medium text-white/90'
             }
@@ -68,9 +73,9 @@ export function SkyLabelsOverlay({
               left: `${p.leftPct}%`,
               top: `${p.topPct}%`,
               opacity: fade,
-              zIndex: nearHorizon ? 5 : 20,
+              zIndex: isCardinal ? 25 : nearHorizon ? 5 : 20,
               transform:
-                lb.emphasis === 'cardinal'
+                isCardinal
                   ? 'translate(-50%, -50%)'
                   : `translate(-50%, calc(-100% - ${selected ? 6 : 4}px))`,
             }}

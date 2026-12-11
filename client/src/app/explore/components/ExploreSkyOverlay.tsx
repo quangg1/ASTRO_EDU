@@ -1,30 +1,31 @@
 'use client'
 
-import { useMemo, useState } from 'react'
-import {
-  Cloud,
-  Compass,
-  GraduationCap,
-  MapPin,
-  Sparkles,
-  Sun,
-  Telescope,
-} from 'lucide-react'
+import { useCallback, useMemo, useState } from 'react'
+import { ChevronDown, Cloud, Compass, GraduationCap, MapPin, Sparkles, Sun, Telescope } from 'lucide-react'
 import {
   countSkyHudEvents,
   ExploreSkyCalendarPanel,
 } from '@/features/astronomy-calendar/public'
 import { useUpcomingAstronomyCalendar } from '@/features/astronomy-calendar/public'
-import { computeSunSkyState, showScreenWeatherLayers } from '@/features/explore/public'
-import { getSkyTargetLabel, resolveSolarEntityIdForTarget } from '@/features/explore/public'
-import { SkyHudSheet } from '@/features/explore/public'
+import {
+  computeSunSkyState,
+  showScreenWeatherLayers,
+  getSkyTargetLabel,
+  resolveSolarEntityIdForTarget,
+  skyLocationDisplayName,
+  timeZoneOffsetMinutes,
+} from '@/features/explore/public'
 import type { ExplorePageModel } from '../hooks/useExplorePage'
 import { ExploreViewToggle } from './ExploreViewToggle'
 import { ExploreBridgeQuiz } from './ExploreBridgeQuiz'
 import { useExplorePanelLearning } from '../hooks/useExplorePanelLearning'
+import { useSkyTargetVisibility } from '../hooks/useSkyTargetVisibility'
 import { ExploreSkyHudClock } from './ExploreSkyHudClock'
 import { ExploreSkyLearnPanel } from './ExploreSkyLearnPanel'
-import { ExploreJourneyCta } from './ExploreJourneyCta'
+import { ExploreSkyCatalogSheet } from './ExploreSkyCatalogSheet'
+import { ExploreSkyLocationPicker, BortleBadge } from './ExploreSkyLocationPicker'
+import { ExploreSkyTargetCard } from './ExploreSkyTargetCard'
+import { ExploreSkyWelcome } from './ExploreSkyWelcome'
 
 type Props = Pick<
   ExplorePageModel,
@@ -56,6 +57,10 @@ type Props = Pick<
   | 'bridgeEntityId'
   | 'locationLabel'
   | 'observer'
+  | 'skyLocation'
+  | 'setSkyLocation'
+  | 'ephemerisBodies'
+  | 'westernCultureReady'
   | 'skyTimePreset'
   | 'setSkyTimePreset'
   | 'skyWeather'
@@ -94,6 +99,10 @@ export function ExploreSkyOverlay(props: Props) {
     bridgeEntityId,
     locationLabel,
     observer,
+    skyLocation,
+    setSkyLocation,
+    ephemerisBodies,
+    westernCultureReady,
     skyTimePreset,
     setSkyTimePreset,
     skyWeather,
@@ -101,18 +110,25 @@ export function ExploreSkyOverlay(props: Props) {
   } = props
 
   const [hudTab, setHudTab] = useState<HudTab>('none')
+  const [locationOpen, setLocationOpen] = useState(false)
   const sunSky = computeSunSkyState(observer)
   const showWeatherClouds = showScreenWeatherLayers(sunSky)
+  const daylight = sunSky.altDeg > 0
   const label = getSkyTargetLabel(activeSkyTarget, skyActiveTargetId)
   const solarId = resolveSolarEntityIdForTarget(activeSkyTarget)
+  const placeLabel = skyLocationDisplayName(skyLocation) || locationLabel
+  const visibility = useSkyTargetVisibility(skyActiveTargetId, activeSkyTarget, observer, ephemerisBodies)
 
+  const tzOffsetMinutes = observer.timeZone
+    ? timeZoneOffsetMinutes(observer.at, observer.timeZone)
+    : -observer.at.getTimezoneOffset()
   const calendarQuery = useMemo(
     () => ({
       lat: observer.latDeg,
       lon: observer.lonDeg,
-      tzOffsetMinutes: -observer.at.getTimezoneOffset(),
+      tzOffsetMinutes,
     }),
-    [observer.latDeg, observer.lonDeg, observer.at],
+    [observer.latDeg, observer.lonDeg, tzOffsetMinutes],
   )
 
   const { data: eventsData, loading: eventsLoading } = useUpcomingAstronomyCalendar({
@@ -139,6 +155,7 @@ export function ExploreSkyOverlay(props: Props) {
   })
 
   const toggleTab = (tab: HudTab) => setHudTab((t) => (t === tab ? 'none' : tab))
+  const closeLocation = useCallback(() => setLocationOpen(false), [])
 
   return (
     <>
@@ -158,7 +175,22 @@ export function ExploreSkyOverlay(props: Props) {
         </div>
       </div>
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[24] pb-3 pt-20">
+      <ExploreSkyTargetCard
+        target={activeSkyTarget}
+        targetId={skyActiveTargetId}
+        fallbackLabel={label}
+        observer={observer}
+        info={visibility}
+        daylight={daylight}
+        placeLabel={placeLabel}
+        learnOpen={hudTab === 'learn'}
+        onOpenLearn={() => setHudTab('learn')}
+        onOpenCatalog={() => setHudTab('objects')}
+        onOpenLocation={() => setLocationOpen(true)}
+        onShowEvening={() => setSkyTimePreset('evening')}
+      />
+
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[24] pb-[calc(4.5rem+env(safe-area-inset-bottom))] pt-20 md:pb-3">
         <div
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent"
           aria-hidden
@@ -173,105 +205,66 @@ export function ExploreSkyOverlay(props: Props) {
           onJumpToEvent={jumpToSkyEvent}
         />
 
-        <SkyHudSheet
+        <ExploreSkyCatalogSheet
           open={hudTab === 'objects'}
           onClose={() => setHudTab('none')}
-          subtitle="La bàn"
-          title={label}
-          maxHeightClass="max-h-[min(34vh,300px)]"
-        >
-          <div className="space-y-3">
-            <section>
-              <p className="mb-1.5 px-1 text-[10px] font-medium uppercase tracking-wider text-slate-500">
-                Chòm sao
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {constellationTargets.map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => selectSkyTarget(t.id)}
-                    className={`rounded-full px-2.5 py-1 text-[11px] transition ${
-                      t.id === skyActiveTargetId
-                        ? 'bg-sky-500/25 text-sky-100 ring-1 ring-sky-400/40'
-                        : 'bg-white/[0.04] text-slate-300 hover:bg-white/10'
-                    }`}
-                  >
-                    {t.nameVi.replace(/^Chòm sao /, '')}
-                  </button>
-                ))}
-              </div>
-            </section>
-            <section>
-              <p className="mb-1.5 px-1 text-[10px] font-medium uppercase tracking-wider text-slate-500">
-                Hành tinh
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {bodyTargets.map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => selectSkyTarget(t.id)}
-                    className={`rounded-full px-2.5 py-1 text-[11px] transition ${
-                      t.id === skyActiveTargetId
-                        ? 'bg-amber-500/20 text-amber-100 ring-1 ring-amber-400/35'
-                        : 'bg-white/[0.04] text-slate-300 hover:bg-white/10'
-                    }`}
-                  >
-                    {t.nameVi}
-                  </button>
-                ))}
-              </div>
-            </section>
-            {solarId && activeResolved ? (
-              <button
-                type="button"
-                onClick={() => openSolarForTarget(skyActiveTargetId, solarId)}
-                className="w-full rounded-xl border border-cyan-400/25 bg-cyan-950/25 px-3 py-2 text-left text-xs text-cyan-100 hover:bg-cyan-900/35"
-              >
-                Mở {activeResolved.displayName ?? solarId} trong hệ Mặt Trời 3D →
-              </button>
-            ) : null}
-          </div>
-        </SkyHudSheet>
+          constellationTargets={constellationTargets}
+          bodyTargets={bodyTargets}
+          activeId={skyActiveTargetId}
+          observer={observer}
+          ephemerisBodies={ephemerisBodies}
+          loadingConstellations={!westernCultureReady}
+          onSelect={(id) => {
+            selectSkyTarget(id)
+            setHudTab('none')
+          }}
+        />
 
-        <div className="pointer-events-auto relative mx-auto flex w-[min(40rem,calc(100vw-0.75rem))] items-end justify-between gap-2 px-1">
-          <div className="flex min-w-0 max-w-[42%] flex-col gap-0.5 rounded-xl border border-white/[0.08] bg-black/60 px-2.5 py-2 backdrop-blur-md">
-            <div className="flex min-w-0 items-center gap-1.5">
-              <MapPin className="h-3 w-3 shrink-0 text-sky-300/70" />
-              <span className="truncate text-[11px] text-slate-200">{locationLabel}</span>
-            </div>
-            {skyWeatherLoading ? (
-              <span className="text-[10px] text-slate-600">Thời tiết…</span>
-            ) : skyWeather ? (
-              <span className="flex items-center gap-1 truncate text-[10px] text-slate-500">
-                <Cloud className="h-3 w-3 shrink-0" />
-                {skyWeather.labelVi}
-                {showWeatherClouds ? ` · ${skyWeather.cloudCoverPct}% mây` : ' · đêm'}
-              </span>
-            ) : null}
-          </div>
+        <div className="pointer-events-auto relative mx-auto flex w-[min(42rem,calc(100vw-0.75rem))] flex-wrap items-end justify-between gap-2 px-1 max-sm:pr-[4.75rem] sm:flex-nowrap">
+          <button
+            type="button"
+            onClick={() => setLocationOpen(true)}
+            className="group hidden min-w-0 flex-col items-start gap-1 sm:flex sm:max-w-[40%] rounded-xl border border-white/[0.1] bg-black/65 px-2.5 py-2 text-left backdrop-blur-md transition hover:border-sky-400/40 hover:bg-black/75"
+            aria-label={`Nơi quan sát: ${placeLabel}. Bấm để đổi địa điểm`}
+          >
+            <span className="flex w-full min-w-0 items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-sky-300" />
+              <span className="truncate text-[12px] font-medium text-slate-100">{placeLabel}</span>
+              <ChevronDown className="h-3 w-3 shrink-0 text-slate-500 group-hover:text-slate-300" />
+            </span>
+            <span className="flex min-w-0 items-center gap-1.5">
+              <BortleBadge bortle={skyLocation.bortle} compact />
+              {skyWeatherLoading ? null : skyWeather ? (
+                <span className="hidden items-center gap-1 truncate text-[10px] text-slate-500 sm:flex">
+                  <Cloud className="h-3 w-3 shrink-0" />
+                  {showWeatherClouds ? `${skyWeather.cloudCoverPct}% mây` : skyWeather.labelVi}
+                </span>
+              ) : null}
+            </span>
+          </button>
 
-          <div className="flex items-center gap-0.5 rounded-2xl border border-white/[0.08] bg-black/65 p-1 backdrop-blur-md">
+          <div className="order-first flex items-center gap-0.5 max-sm:w-full max-sm:justify-around rounded-2xl border border-white/[0.08] bg-black/65 p-1 backdrop-blur-md sm:order-none">
             {(
               [
-                { id: 'events' as const, icon: Telescope, title: 'Sự kiện quan sát', badge: eventBadge },
-                { id: 'objects' as const, icon: Sparkles, title: 'Chòm & hành tinh', badge: 0 },
-                { id: 'learn' as const, icon: GraduationCap, title: 'Bài học', badge: 0 },
+                { id: 'events' as const, icon: Telescope, title: 'Sự kiện', badge: eventBadge },
+                { id: 'objects' as const, icon: Sparkles, title: 'Chòm sao', badge: 0 },
+                { id: 'learn' as const, icon: GraduationCap, title: 'Học', badge: 0 },
               ] as const
             ).map(({ id, icon: Icon, title, badge }) => (
               <button
                 key={id}
                 type="button"
                 title={title}
+                aria-pressed={hudTab === id}
                 onClick={() => toggleTab(id)}
-                className={`relative flex h-10 w-10 items-center justify-center rounded-xl transition ${
+                className={`relative flex h-11 w-12 flex-col items-center justify-center gap-0.5 rounded-xl transition ${
                   hudTab === id
                     ? 'bg-sky-500/20 text-sky-100 ring-1 ring-sky-400/30'
                     : 'text-slate-400 hover:bg-white/[0.06] hover:text-slate-200'
                 }`}
               >
-                <Icon className="h-[18px] w-[18px]" />
+                <Icon className="h-[17px] w-[17px]" />
+                <span className="text-[9px] font-medium leading-none">{title}</span>
                 {badge > 0 ? (
                   <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-sky-500 px-1 text-[9px] font-bold text-white">
                     {badge > 9 ? '9+' : badge}
@@ -287,7 +280,7 @@ export function ExploreSkyOverlay(props: Props) {
             ) : null}
           </div>
 
-          <div className="shrink-0 rounded-xl border border-white/[0.08] bg-black/60 px-2 py-1.5 backdrop-blur-md">
+          <div className="shrink-0 rounded-xl border border-white/[0.08] bg-black/65 px-2 py-1.5 backdrop-blur-md max-sm:flex-1">
             <ExploreSkyHudClock
               observer={observer}
               skyTimePreset={skyTimePreset}
@@ -296,27 +289,30 @@ export function ExploreSkyOverlay(props: Props) {
           </div>
         </div>
 
-        <p className="pointer-events-none relative mt-2 text-center text-[10px] text-slate-600 px-4">
-          <Compass className="mr-1 inline h-3 w-3 opacity-50" />
-          Kéo để xoay · Cuộn để zoom
+        <p className="pointer-events-none relative mt-2 hidden px-4 text-center text-[10px] text-slate-500 sm:block">
+          <Compass className="mr-1 inline h-3 w-3 opacity-60" />
+          Kéo để xoay · Cuộn hoặc nút +/− để phóng to · Chạm vào sao để xem tên
         </p>
       </div>
-
-      <ExploreJourneyCta
-        entityLabel={label}
-        lessonHref={effectiveLessonLinks[0]?.href}
-        lessonTitle={effectiveLessonLinks[0]?.title}
-        exploreHref={`/explore?view=sky&target=${encodeURIComponent(skyActiveTargetId || '')}`}
-      />
 
       <ExploreSkyLearnPanel
         open={hudTab === 'learn'}
         onClose={() => setHudTab('none')}
         target={activeSkyTarget}
+        targetId={skyActiveTargetId}
         title={label}
         museumLabelVi={museumLabelVi}
         panelLearning={panelLearning}
         loggedIn={Boolean(user)}
+        observer={observer}
+        placeLabel={placeLabel}
+        info={visibility}
+        onOpenLocation={() => setLocationOpen(true)}
+        lesson={
+          effectiveLessonLinks[0]?.href
+            ? { href: effectiveLessonLinks[0].href, title: effectiveLessonLinks[0].title }
+            : null
+        }
         lessonProgress={
           effectiveLessonLinks.length > 0
             ? {
@@ -328,23 +324,25 @@ export function ExploreSkyOverlay(props: Props) {
         solarLink={
           solarId && activeResolved
             ? {
-                label: `Mở ${activeResolved.displayName ?? solarId} trong hệ Mặt Trời 3D →`,
+                label: `Mở ${activeResolved.displayName ?? solarId} trong Hệ Mặt Trời 3D →`,
                 onOpen: () => openSolarForTarget(skyActiveTargetId, solarId),
               }
             : null
         }
       />
 
-      {hudTab !== 'learn' && effectiveLessonLinks.length > 0 ? (
-        <button
-          type="button"
-          onClick={() => setHudTab('learn')}
-          className="pointer-events-auto fixed bottom-[4.75rem] right-[max(0.75rem,calc(50%-20rem))] z-[23] flex items-center gap-1 rounded-full border border-violet-400/20 bg-[#100e18]/80 px-3 py-1.5 text-[10px] text-violet-100 backdrop-blur-md hover:bg-[#161228]/90"
-        >
-          <GraduationCap className="h-3.5 w-3.5" />
-          Bài học · {bridgeVisitedLessonsForEntity}/{effectiveLessonLinks.length}
-        </button>
-      ) : null}
+      <ExploreSkyLocationPicker
+        open={locationOpen}
+        onClose={closeLocation}
+        current={skyLocation}
+        onApply={(loc) => setSkyLocation(loc)}
+      />
+
+      <ExploreSkyWelcome
+        placeLabel={placeLabel}
+        onPickLocation={() => setLocationOpen(true)}
+        onOpenCatalog={() => setHudTab('objects')}
+      />
 
       <ExploreBridgeQuiz
         open={bridgeQuizPromptOpen}

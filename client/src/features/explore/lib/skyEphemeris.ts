@@ -2,6 +2,7 @@
 
 import { computeEphemerisFromAstronomy } from './skyAstronomy'
 import type { SkyObserver } from './skyObserver'
+import { formatUtcOffsetLabel, isValidTimeZone, timeZoneOffsetMinutes } from './skyLocation'
 
 export type SkyEphemerisBody = {
   id: string
@@ -36,13 +37,20 @@ export function findEphemerisBody(
   return bodies.find((b) => b.id === targetId)
 }
 
-export function observerTimeLabel(obs: SkyObserver): { time: string; date: string } {
+/** Giờ & ngày theo múi giờ nơi quan sát (nếu có) — không phải múi giờ máy. */
+export function observerTimeLabel(obs: SkyObserver): { time: string; date: string; zone: string } {
+  const timeZone = isValidTimeZone(obs.timeZone) ? obs.timeZone : undefined
+  const zone = timeZone
+    ? formatUtcOffsetLabel(timeZoneOffsetMinutes(obs.at, timeZone))
+    : formatUtcOffsetLabel(-obs.at.getTimezoneOffset())
   return {
     time: obs.at.toLocaleTimeString('vi-VN', {
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',
+      timeZone,
     }),
-    date: obs.at.toLocaleDateString('vi-VN'),
+    date: obs.at.toLocaleDateString('vi-VN', { timeZone }),
+    zone,
   }
 }

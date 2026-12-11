@@ -1,10 +1,10 @@
 import { LandingPageChrome } from '@/components/landing/LandingPageChrome'
 import { SpaceHeroSection } from '@/components/landing/SpaceHeroSection'
-import { SpacePillarsSection } from '@/components/landing/SpacePillarsSection'
+import { LandingFeaturesSection } from '@/components/landing/LandingFeaturesSection'
+import { LandingSkySitesSection } from '@/components/landing/LandingSkySitesSection'
 import { SpaceLpPreviewSection } from '@/components/landing/SpaceLpPreviewSection'
 import { CoursesSection } from '@/components/landing/CoursesSection'
-import { StatsSection } from '@/components/landing/StatsSection'
-import { TestimonialsSection } from '@/components/landing/TestimonialsSection'
+import { LandingAudienceSection } from '@/components/landing/LandingAudienceSection'
 import { CTASection } from '@/components/landing/CTASection'
 import { LandingFooter } from '@/components/landing/LandingFooter'
 import { fetchPublicCoursesServer, fetchLearningPathModulesServer } from '@/lib/server/coursesServer'
@@ -18,13 +18,15 @@ export default async function HomePage() {
     <main className="min-h-screen space-premium relative isolate" style={{ background: 'var(--sp-bg)' }}>
       <LandingPageChrome />
       <SpaceHeroSection />
-      <SpacePillarsSection />
-      <SpaceLpPreviewSection modules={modules} />
-      <div id="courses" className="relative bg-ds-base border-t border-white/[0.06]">
-        <CoursesSection courses={courses} loading={false} />
-      </div>
-      <StatsSection />
-      <TestimonialsSection />
+      <LandingFeaturesSection />
+      <LandingSkySitesSection />
+      {modules.length > 0 ? <SpaceLpPreviewSection modules={modules} /> : null}
+      {courses.length > 0 ? (
+        <div id="courses" className="relative bg-ds-base border-t border-white/[0.06]">
+          <CoursesSection courses={courses} loading={false} />
+        </div>
+      ) : null}
+      <LandingAudienceSection />
       <CTASection />
       <LandingFooter />
     </main>

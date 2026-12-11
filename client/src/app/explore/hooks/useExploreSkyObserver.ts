@@ -2,62 +2,49 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import {
-  parseSkyObserverFromSearchParams,
-  formatObserverLocationShort,
+  parseObserverTimeParam,
+  skyObserverFromLocation,
+  formatObserverPlaceLabel,
   isObserverTimePinned,
   resolveSkyTimePreset,
   type SkyObserver,
   type SkyTimePreset,
   computeSkyEphemerisBodies,
   observerTimeLabel,
+  defaultSkyLocation,
+  loadStoredSkyLocation,
+  resolveSkyLocationFromParams,
+  sameSkyLocationCoords,
+  type SkyLocation,
 } from '@/features/explore/public'
 
-type GeoState =
-  | { status: 'pending' }
-  | { status: 'ok'; latDeg: number; lonDeg: number }
-  | { status: 'denied' }
+type StoredState = { status: 'pending' } | { status: 'ready'; loc: SkyLocation | null }
 
-function hasUrlLatLon(
-  params: URLSearchParams | { get: (k: string) => string | null },
-): boolean {
-  const latRaw = params.get('lat')
-  const lonRaw = params.get('lon')
-  if (latRaw == null || lonRaw == null) return false
-  const lat = Number(latRaw)
-  const lon = Number(lonRaw)
-  return Number.isFinite(lat) && Number.isFinite(lon)
-}
-
+/**
+ * Nơi quan sát: URL (`site`/`lat`/`lon`/`bortle`/`tz`) → lựa chọn đã lưu (localStorage) → TP.HCM.
+ * Không tự xin quyền vị trí — chỉ khi người dùng bấm “Vị trí của tôi” trong bộ chọn địa điểm.
+ */
 export function useExploreSkyObserver(
   searchParams: URLSearchParams | { get: (k: string) => string | null },
 ) {
-  const urlHasLatLon = hasUrlLatLon(searchParams)
-
-  const [geo, setGeo] = useState<GeoState>(() =>
-    urlHasLatLon ? { status: 'denied' } : { status: 'pending' },
+  const locKey = ['site', 'lat', 'lon', 'bortle', 'pollution', 'tz']
+    .map((k) => searchParams.get(k) ?? '')
+    .join('|')
+  const urlLocation = useMemo(
+    () => resolveSkyLocationFromParams(searchParams),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [locKey],
   )
 
+  const [stored, setStored] = useState<StoredState>({ status: 'pending' })
+
   useEffect(() => {
-    if (urlHasLatLon) return
-    if (!navigator.geolocation) {
-      setGeo({ status: 'denied' })
-      return
-    }
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setGeo({
-          status: 'ok',
-          latDeg: pos.coords.latitude,
-          lonDeg: pos.coords.longitude,
-        })
-      },
-      () => setGeo({ status: 'denied' }),
-      { maximumAge: 300_000, timeout: 12_000 },
-    )
-  }, [urlHasLatLon])
+    setStored({ status: 'ready', loc: loadStoredSkyLocation() })
+  }, [])
 
   const timePinned = useMemo(
     () => isObserverTimePinned(searchParams),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [searchParams.get('time')],
   )
 
@@ -71,42 +58,57 @@ export function useExploreSkyObserver(
     return () => clearInterval(id)
   }, [timePinned])
 
+  const storedLoc = stored.status === 'ready' ? stored.loc : null
+
+  /** Nơi quan sát đang dùng — giữ tên “Vị trí của tôi” nếu URL trùng tọa độ đã lưu. */
+  const skyLocation = useMemo((): SkyLocation => {
+    if (urlLocation) {
+      if (
+        storedLoc &&
+        !urlLocation.siteId &&
+        !storedLoc.siteId &&
+        sameSkyLocationCoords(urlLocation, storedLoc)
+      ) {
+        return { ...urlLocation, name: storedLoc.name, source: storedLoc.source, timeZone: storedLoc.timeZone }
+      }
+      return urlLocation
+    }
+    return storedLoc ?? defaultSkyLocation()
+  }, [urlLocation, storedLoc])
+
   const observer = useMemo((): SkyObserver => {
-    const base = parseSkyObserverFromSearchParams(searchParams)
-    const latDeg =
-      urlHasLatLon ? base.latDeg : geo.status === 'ok' ? geo.latDeg : base.latDeg
-    const lonDeg =
-      urlHasLatLon ? base.lonDeg : geo.status === 'ok' ? geo.lonDeg : base.lonDeg
-    const at = timePinned ? base.at : liveNow
-    return { ...base, latDeg, lonDeg, at }
-  }, [
-    searchParams,
-    searchParams.get('lat'),
-    searchParams.get('lon'),
-    searchParams.get('pollution'),
-    searchParams.get('bortle'),
-    urlHasLatLon,
-    geo,
-    timePinned,
-    liveNow.getTime(),
-  ])
+    const pinnedAt = timePinned ? parseObserverTimeParam(searchParams.get('time')) : null
+    return skyObserverFromLocation(skyLocation, pinnedAt ?? liveNow)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams.get('time'), skyLocation, timePinned, liveNow.getTime()])
 
-  /** Sẵn sàng ghi URL — đã có lat/lon trên URL hoặc geolocation xong (ok / bị từ chối). */
-  const observerResolved = urlHasLatLon || geo.status !== 'pending'
+  /** Sẵn sàng ghi URL — URL đã có nơi quan sát hoặc đã đọc xong localStorage. */
+  const observerResolved = Boolean(urlLocation) || stored.status === 'ready'
 
-  const locationLabel = useMemo(() => formatObserverLocationShort(observer), [observer])
+  const locationLabel = useMemo(() => formatObserverPlaceLabel(observer), [observer])
   const timeLabels = useMemo(() => observerTimeLabel(observer), [observer])
   const ephemerisBodies = useMemo(
     () => computeSkyEphemerisBodies(observer.at),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [observer.at.getTime()],
   )
 
   const skyTimePreset = useMemo(
     (): SkyTimePreset => resolveSkyTimePreset(searchParams),
-    [searchParams.get('time')],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [searchParams.get('time'), locKey],
   )
 
-  return { observer, locationLabel, timeLabels, ephemerisBodies, observerResolved, timePinned, skyTimePreset }
+  return {
+    observer,
+    skyLocation,
+    locationLabel,
+    timeLabels,
+    ephemerisBodies,
+    observerResolved,
+    timePinned,
+    skyTimePreset,
+  }
 }
 
 export type { SkyObserver }

@@ -9,11 +9,14 @@ import { Canvas, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 
 import type { SkyExploreTarget } from '@/features/explore/public'
+import { milkyWayVisibilityForBortle, skyTargetDisplayNames } from '@/features/explore/public'
+import { Crosshair, Minus, Plus } from 'lucide-react'
 
 import {
 
   equatorialToHorizontal,
   equatorialToSceneVector,
+  horizontalToUnitVector,
   isAboveHorizon,
   type SkyObserver,
 
@@ -397,7 +400,7 @@ function FisheyeSky({
         texture={milkyWay}
         fovDeg={fovDeg}
         observer={observer}
-        nightVisibility={starVis}
+        nightVisibility={starVis * milkyWayVisibilityForBortle(observer.bortle ?? 3)}
       />
 
       {landscapeLoaded && landscapeTex ? (
@@ -420,8 +423,8 @@ function FisheyeSky({
         <StereographicLineSegments
           key={`const-${constellationId}-${idx}`}
           geometry={geom}
-          color="#b8d4f0"
-          opacity={0.88 * starVis}
+          color={starVis > 0.3 ? '#b8d4f0' : '#ffffff'}
+          opacity={0.88 * Math.max(starVis, 0.6)}
           renderOrder={SKY_RENDER_ORDER.constellationLines}
         />
       ))}
@@ -510,6 +513,18 @@ function FisheyeSky({
 function clampFovDeg(deg: number): number {
   return Math.max(SKY_FOV_MIN_DEG, Math.min(SKY_FOV_MAX_DEG, deg))
 }
+
+/** Tên riêng (Betelgeuse, Rigil Kentaurus) — không phải ký hiệu Flamsteed/Bayer như “54Chi1Ori”. */
+function isProperStarName(name: string): boolean {
+  return /^[A-Z][a-z]+(?: [A-Z][a-z]+)?$/.test(name.trim())
+}
+
+const CARDINALS: Array<{ id: string; text: string; azDeg: number }> = [
+  { id: 'n', text: 'Bắc', azDeg: 0 },
+  { id: 'e', text: 'Đông', azDeg: 90 },
+  { id: 's', text: 'Nam', azDeg: 180 },
+  { id: 'w', text: 'Tây', azDeg: 270 },
+]
 
 export function SkyPlanetariumScene(props: Props) {
   const sunSky = useMemo(() => computeSunSkyState(props.observer), [props.observer])
@@ -622,6 +637,7 @@ export function SkyPlanetariumScene(props: Props) {
 
 
   const focusTargetId = props.sceneHighlightId ?? props.pinnedTargetId
+  const [recenterNonce, setRecenterNonce] = useState(0)
 
   const observerFocusKey = `${props.observer.latDeg}|${props.observer.lonDeg}|${props.observer.at.getTime()}`
   const focusSnapKeyRef = useRef<string | null>(null)
@@ -631,7 +647,7 @@ export function SkyPlanetariumScene(props: Props) {
       focusSnapKeyRef.current = null
       return
     }
-    const snapKey = `${focusTargetId}|${observerFocusKey}`
+    const snapKey = `${focusTargetId}|${observerFocusKey}|${recenterNonce}`
     if (focusSnapKeyRef.current === snapKey) return
 
     const dir = resolveSkyTargetSceneDirection(focusTargetId, {
@@ -644,7 +660,7 @@ export function SkyPlanetariumScene(props: Props) {
 
     focusSnapKeyRef.current = snapKey
     setView(skyViewStateFromSceneDirection(dir))
-  }, [focusTargetId, observerFocusKey, props.targets, props.ephemerisBodies, catalogLabeled, props.observer])
+  }, [focusTargetId, observerFocusKey, recenterNonce, props.targets, props.ephemerisBodies, catalogLabeled, props.observer])
 
   const labelCandidates = useMemo((): LabelCandidate[] => {
     const active = focusTargetId
@@ -674,6 +690,8 @@ export function SkyPlanetariumScene(props: Props) {
           props.sceneHighlightId === mappedId
         const dir = equatorialToSceneVector(node.raDeg, node.decDeg, props.observer)
         const altDeg = Math.asin(Math.min(1, Math.max(-1, dir[1]))) * (180 / Math.PI)
+        // Chỉ ép hiện tên riêng của sao sáng — ký hiệu kiểu “54Chi1Ori” chỉ hiện khi còn chỗ / khi zoom.
+        const proper = isProperStarName(name)
         out.push({
           id: `lbl-${node.id}`,
           text: name,
@@ -681,9 +699,9 @@ export function SkyPlanetariumScene(props: Props) {
           emphasis: 'star',
           mag: node.mag,
           altDeg,
-          priority: 160 + Math.max(0, 4 - node.mag) * 10 + (isStarPicked ? 200 : 0),
+          priority: (proper ? 160 : 90) + Math.max(0, 4 - node.mag) * 10 + (isStarPicked ? 200 : 0),
           selected: isStarPicked,
-          forceShow: true,
+          forceShow: isStarPicked || (proper && node.mag <= 3.5),
         })
       }
     }
@@ -745,7 +763,7 @@ export function SkyPlanetariumScene(props: Props) {
         const hor = equatorialToHorizontal(t.raDeg, t.decDeg, props.observer)
         out.push({
           id: `lbl-${constellationId}`,
-          text: t.nameVi,
+          text: skyTargetDisplayNames(t).primary,
           dir: equatorialToSceneVector(t.raDeg, t.decDeg, props.observer),
           emphasis: 'constellation',
           altDeg: hor.altDeg,
@@ -753,6 +771,19 @@ export function SkyPlanetariumScene(props: Props) {
           selected: !props.sceneHighlightId,
         })
       }
+    }
+
+    for (const c of CARDINALS) {
+      out.push({
+        id: `lbl-cardinal-${c.id}`,
+        text: c.text,
+        dir: horizontalToUnitVector(0, (c.azDeg * Math.PI) / 180),
+        emphasis: 'cardinal',
+        altDeg: 0,
+        priority: 300,
+        selected: false,
+        forceShow: true,
+      })
     }
 
     return out
@@ -888,8 +919,41 @@ export function SkyPlanetariumScene(props: Props) {
           aspect={aspect}
         />
 
-        <div className="pointer-events-none absolute right-3 top-3 z-30 rounded-md bg-black/55 px-2 py-1 font-mono text-[10px] text-white/70 tabular-nums">
-          FOV {Math.round(fovDeg)}°
+        <div className="absolute right-2 top-1/2 z-30 flex -translate-y-1/2 flex-col items-center gap-1 rounded-2xl border border-white/10 bg-black/55 p-1 backdrop-blur-md sm:right-3">
+          <button
+            type="button"
+            onClick={() => setFovDeg((d) => clampFovDeg(d * 0.8))}
+            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-200 transition hover:bg-white/10"
+            aria-label="Phóng to"
+            title="Phóng to"
+          >
+            <Plus className="h-4 w-4" />
+          </button>
+          <span className="font-mono text-[9px] tabular-nums text-white/55" title="Trường nhìn (FOV)">
+            {Math.round(fovDeg)}°
+          </span>
+          <button
+            type="button"
+            onClick={() => setFovDeg((d) => clampFovDeg(d * 1.25))}
+            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-200 transition hover:bg-white/10"
+            aria-label="Thu nhỏ"
+            title="Thu nhỏ"
+          >
+            <Minus className="h-4 w-4" />
+          </button>
+          <span className="my-0.5 h-px w-6 bg-white/10" aria-hidden />
+          <button
+            type="button"
+            onClick={() => {
+              setFovDeg(SKY_FOV_DEFAULT_DEG)
+              setRecenterNonce((n) => n + 1)
+            }}
+            className="flex h-9 w-9 items-center justify-center rounded-xl text-sky-200 transition hover:bg-white/10"
+            aria-label="Quay về mục tiêu đang xem"
+            title="Quay về mục tiêu đang xem"
+          >
+            <Crosshair className="h-4 w-4" />
+          </button>
         </div>
 
     </div>

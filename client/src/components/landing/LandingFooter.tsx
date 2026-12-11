@@ -10,6 +10,8 @@ const NAV_COLS = [
       { label: 'Tất cả khóa học', href: '/courses' },
       { label: 'Hướng dẫn', href: '/tutorial' },
       { label: 'Khám phá 3D', href: '/explore' },
+      { label: 'La bàn chòm sao', href: '/explore?view=sky' },
+      { label: 'Lịch thiên văn', href: '/calendar' },
       { label: 'Cộng đồng', href: '/community' },
     ],
   },

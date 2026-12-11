@@ -29,6 +29,9 @@ export {
 } from './lib/westernSkyCulture'
 export type { SkyObserver, SkyTimePreset } from './lib/skyObserver'
 export {
+  equatorialToHorizontal,
+  formatObserverPlaceLabel,
+  skyObserverFromLocation,
   formatObserverLocationShort,
   formatObserverTimeParam,
   isObserverTimePinned,
@@ -37,7 +40,71 @@ export {
   resolveSkyTimePreset,
   skyTimeForPreset,
 } from './lib/skyObserver'
-export { computeSkyEphemerisBodies, observerTimeLabel } from './lib/skyEphemeris'
+export {
+  computeSkyEphemerisBodies,
+  observerTimeLabel,
+  type SkyEphemerisBody,
+} from './lib/skyEphemeris'
+export {
+  SKY_OBSERVING_SITES,
+  SKY_OBSERVING_SITE_GROUP_LABEL_VI,
+  DEFAULT_SKY_OBSERVING_SITE_ID,
+  getSkyObservingSite,
+  type SkyObservingSite,
+  type SkyObservingSiteGroup,
+} from './data/skyObservingSites'
+export {
+  SKY_LOCATION_PARAM_KEYS,
+  bortleLabelVi,
+  bortleToMagLimit,
+  bortleTone,
+  clampBortle,
+  customSkyLocation,
+  defaultSkyLocation,
+  deviceTimeZone,
+  formatLatLonVi,
+  formatUtcOffsetLabel,
+  hasSkyLocationParams,
+  loadStoredSkyLocation,
+  milkyWayVisibilityForBortle,
+  resolveObserverTimeZoneFromParams,
+  resolveSkyLocationFromParams,
+  saveSkyLocation,
+  sameSkyLocationCoords,
+  skyLocationDisplayName,
+  skyLocationFromSite,
+  skyLocationToParams,
+  timeZoneOffsetMinutes,
+  type SkyLocation,
+  type SkyLocationSource,
+} from './lib/skyLocation'
+export {
+  bestEveningMonths,
+  computeBodyVisibility,
+  computeFixedTargetVisibility,
+  describeVisibilityVi,
+  directionNameVi,
+  formatMonthRangesVi,
+  formatSkyClockVi,
+  isSolarSystemSkyTarget,
+  latitudeVisibilityVi,
+  type SkyTargetVisibility,
+} from './lib/skyVisibility'
+export {
+  CONSTELLATION_NAME_VI,
+  STAR_NAME_VI,
+  getConstellationGuideVi,
+  getConstellationNameVi,
+  isFeaturedConstellation,
+  type ConstellationGuideVi,
+} from './data/constellationGuideVi'
+export {
+  foldVi,
+  skyTargetBrightestStars,
+  skyTargetDisplayNames,
+  type SkyTargetDisplayNames,
+  type SkyTargetStarInfo,
+} from './lib/skyTargetNames'
 export { computeSunSkyState } from './lib/skyAstronomy'
 export { showScreenWeatherLayers } from './lib/skyTimeMode'
 export {
