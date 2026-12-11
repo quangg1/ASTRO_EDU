@@ -1,0 +1,354 @@
+{
+  "note": "Ánh xạ bài Lộ trình → concept thật (concepts.json) + entity 3D (catalog). Soạn tay theo tiêu đề bài, 2026-12-11; người biên soạn duyệt rồi chạy `npm run graph:backfill -- --apply-json` hoặc `--apply-db`. Khóa bài: <nodeId>/<b|e|r><thứ tự>. Bài không ghi riêng dùng concepts/entities của node. Entity đầu tiên là primaryEntityId. 'sun' là node đồ thị (Mặt Trời), không có trong catalog.",
+  "nodes": {
+    "astronomy-what-is": {
+      "concepts": ["astronomy", "telescope", "spectroscopy"],
+      "lessons": {
+        "b0": { "concepts": ["astronomy", "zodiac", "constellation"] },
+        "b1": { "concepts": ["astronomy", "astrochemistry", "cosmology"] },
+        "e0": { "concepts": ["astronomy", "telescope", "ephemeris"] },
+        "e1": { "concepts": ["astronomy", "spectroscopy", "telescope"] },
+        "r0": { "concepts": ["astronomy", "parallax"] },
+        "r1": { "concepts": ["astronomy", "apparent_magnitude", "absolute_magnitude"] }
+      }
+    },
+    "universe-scale": {
+      "concepts": ["astronomical_unit", "light_year", "parsec"],
+      "lessons": {
+        "b0": { "concepts": ["astronomical_unit", "light_year", "galaxy"], "entities": ["planet-earth", "sun"] },
+        "e0": { "concepts": ["astronomical_unit", "light_year", "parsec", "kiloparsec"] },
+        "r0": { "concepts": ["magnitude", "light_year", "parsec"] },
+        "r1": { "concepts": ["astronomical_unit", "light_year"] }
+      }
+    },
+    "hierarchical-structure": {
+      "concepts": ["planet", "star", "galaxy", "local_group"],
+      "lessons": {
+        "e0": { "concepts": ["galaxy", "local_group", "virgo_cluster"] },
+        "r0": { "concepts": ["galaxy", "virgo_cluster", "cosmology", "dark_matter"] }
+      }
+    },
+    "day-night": {
+      "concepts": ["rotation", "axis", "sidereal_day"],
+      "entities": ["planet-earth"],
+      "lessons": {
+        "b0": { "concepts": ["rotation", "axis", "terminator"] },
+        "e0": { "concepts": ["axial_inclination", "obliquity", "equinox", "vernal_equinox"] },
+        "r0": { "concepts": ["sidereal_day", "celestial_sphere", "universal_time"] }
+      }
+    },
+    "moon-phases": {
+      "concepts": ["phase", "lunation", "new_moon", "lunar_month"],
+      "entities": ["moon-luna", "planet-earth"],
+      "lessons": {
+        "b0": { "concepts": ["phase", "new_moon", "lunar_month"] },
+        "e0": { "concepts": ["phase", "lunation", "elongation", "terminator"] },
+        "r0": { "concepts": ["phase", "elongation", "quadrature"] }
+      }
+    },
+    "eclipses": {
+      "concepts": ["eclipse", "solar_eclipse", "lunar_eclipse", "umbra", "penumbra"],
+      "entities": ["moon-luna", "planet-earth"],
+      "lessons": {
+        "e0": { "concepts": ["eclipse", "inclination", "new_moon", "solar_eclipse", "lunar_eclipse"] },
+        "r0": { "concepts": ["umbra", "penumbra", "eclipse"] }
+      }
+    },
+    "coordinate-systems": {
+      "concepts": ["celestial_sphere", "altitude", "azimuth", "right_ascension", "declination"],
+      "lessons": {
+        "b0": { "concepts": ["altitude", "azimuth", "zenith", "nadir", "meridian"] },
+        "e0": { "concepts": ["right_ascension", "declination", "celestial_equator", "celestial_pole", "celestial_sphere"] },
+        "r0": { "concepts": ["right_ascension", "declination", "altitude", "azimuth", "hour_angle"] }
+      }
+    },
+    "astronomical-time": {
+      "concepts": ["sidereal_day", "universal_time", "meridian"],
+      "lessons": {
+        "b0": { "concepts": ["meridian", "rotation"] },
+        "e0": { "concepts": ["sidereal_day", "rotation", "meridian"] },
+        "r0": { "concepts": ["universal_time", "julian_date"] }
+      }
+    },
+    "what-is-light": {
+      "concepts": ["electromagnetic_radiation", "wavelength", "photon"],
+      "lessons": {
+        "b0": { "concepts": ["wavelength", "visible_light", "electromagnetic_spectrum"] },
+        "e0": { "concepts": ["photon", "electron_volt", "frequency"] },
+        "r0": { "concepts": ["photon", "wavelength", "electromagnetic_radiation"] }
+      }
+    },
+    "spectrum": {
+      "concepts": ["spectrum", "spectral_line", "spectroscopy"],
+      "lessons": {
+        "b0": { "concepts": ["spectrum", "visible_light", "white_light"] },
+        "e0": { "concepts": ["absorption_spectrum", "spectral_line", "emission_nebula"] },
+        "r0": { "concepts": ["spectroscopy", "spectral_line", "radial_velocity", "doppler_effect"] }
+      }
+    },
+    "doppler": {
+      "concepts": ["doppler_effect", "redshift", "blueshift"],
+      "lessons": {
+        "b0": { "concepts": ["doppler_effect", "frequency", "wavelength"] },
+        "e0": { "concepts": ["redshift", "blueshift", "radial_velocity"] },
+        "r0": { "concepts": ["redshift", "doppler_effect", "hubbles_law"] }
+      }
+    },
+    "telescopes": {
+      "concepts": ["telescope", "aperture", "eyepiece"],
+      "lessons": {
+        "b0": { "concepts": ["telescope", "aperture", "eyepiece", "finder"] },
+        "e0": { "concepts": ["aperture", "arc_second", "chromatic_aberration"] },
+        "r0": { "concepts": ["telescope", "aperture", "arc_second"] }
+      }
+    },
+    "multi-wavelength": {
+      "concepts": ["electromagnetic_spectrum", "infrared", "x_ray", "ultraviolet"],
+      "lessons": {
+        "b0": { "concepts": ["electromagnetic_spectrum", "x_ray", "infrared", "gamma_ray"], "entities": ["sc-hubble", "sc-jwst"] },
+        "e0": { "concepts": ["infrared", "dust_grains", "interstellar_medium"], "entities": ["sc-jwst"] },
+        "r0": { "concepts": ["atmosphere", "electromagnetic_spectrum", "infrared", "ultraviolet"] }
+      }
+    },
+    "the-sun": {
+      "concepts": ["star", "photosphere", "nuclear_fusion", "solar_wind"],
+      "entities": ["sun", "sc-parker_solar_probe"],
+      "lessons": {
+        "b0": { "concepts": ["star", "luminosity", "solar_wind", "heliosphere"] },
+        "e0": { "concepts": ["photosphere", "convection_zone", "chromosphere", "corona"] },
+        "r0": { "concepts": ["nuclear_fusion", "thermonuclear_fusion", "neutrino", "proton"] }
+      }
+    },
+    "planets": {
+      "concepts": ["planet", "terrestrial_planet", "jovian_planet"],
+      "entities": ["planet-earth", "planet-mercury", "planet-venus", "planet-mars", "planet-jupiter", "planet-saturn", "planet-uranus", "planet-neptune"],
+      "lessons": {
+        "b0": { "concepts": ["planet", "major_planet", "inferior_planet", "superior_planets"] },
+        "e0": { "concepts": ["terrestrial_planet", "jovian_planet", "density"], "entities": ["planet-earth", "planet-jupiter", "planet-neptune"] },
+        "r0": { "concepts": ["planetesimal", "accretion", "solar_nebula"], "entities": ["planet-jupiter", "planet-saturn"] }
+      }
+    },
+    "orbits": {
+      "concepts": ["orbit", "gravity", "orbital_period"],
+      "entities": ["planet-jupiter", "planet-saturn"],
+      "lessons": {
+        "b0": { "concepts": ["orbit", "orbital_period", "heliocentric_model", "gravity"], "entities": ["planet-earth", "planet-jupiter", "planet-saturn"] },
+        "e0": { "concepts": ["keplers_first_law", "keplers_second_law", "keplers_third_law", "ellipse", "perihelion", "aphelion"], "entities": ["planet-mars", "comet-halley"] },
+        "r0": { "concepts": ["perturb", "kirkwood_gaps", "barycenter", "lagrange_point", "trojan_satellites"], "entities": ["planet-jupiter", "planet-saturn", "sc-lucy"] }
+      }
+    },
+    "small-bodies": {
+      "concepts": ["asteroid", "comet", "minor_planet"],
+      "lessons": {
+        "b0": { "concepts": ["comet", "asteroid", "coma", "meteor"], "entities": ["comet-halley", "asteroid-bennu", "comet-67p"] },
+        "e0": { "concepts": ["kuiper_belt", "minor_planet"], "entities": ["dwarf-pluto", "moon-charon", "dwarf-eris", "dwarf-makemake", "dwarf-haumea"] },
+        "r0": { "concepts": ["oort_cloud", "comet", "orbital_period"], "entities": ["comet-halebopp", "comet-halley"] }
+      }
+    },
+    "solar-system-formation": {
+      "concepts": ["solar_nebula", "accretion", "planetesimal", "disk"],
+      "entities": ["sun"],
+      "lessons": {
+        "b0": { "concepts": ["solar_nebula", "molecular_cloud", "gravity"] },
+        "e0": { "concepts": ["accretion", "disk", "planetesimal"] },
+        "r0": { "concepts": ["rotation", "solar_nebula", "disk"] }
+      }
+    },
+    "what-is-a-star": {
+      "concepts": ["star", "luminosity", "plasma"],
+      "entities": ["sun"],
+      "lessons": {
+        "e0": { "concepts": ["luminosity", "mass", "hr_diagram", "kelvin"] },
+        "r0": { "concepts": ["gravity", "star", "nuclear_fusion"] }
+      }
+    },
+    "stellar-energy": {
+      "concepts": ["nuclear_fusion", "thermonuclear_fusion", "hydrogen", "helium"],
+      "entities": ["sun"],
+      "lessons": {
+        "r0": { "concepts": ["proton", "nuclear_fusion", "neutrino", "helium"] }
+      }
+    },
+    "hr-diagram": {
+      "concepts": ["hr_diagram", "luminosity", "absolute_magnitude"],
+      "lessons": {
+        "e0": { "concepts": ["hr_diagram", "dwarf_star", "red_giant", "supergiant"] },
+        "r0": { "concepts": ["hr_diagram", "evolved_star", "luminosity"] }
+      }
+    },
+    "stellar-lifecycle": {
+      "concepts": ["protostar", "red_giant", "planetary_nebula", "supernova"],
+      "lessons": {
+        "b0": { "concepts": ["protostar", "star", "white_dwarf", "supernova"] },
+        "e0": { "concepts": ["red_giant", "helium", "hydrogen"] },
+        "r0": { "concepts": ["evolved_star", "hr_diagram", "nuclear_fusion"] }
+      }
+    },
+    "stellar-remnants": {
+      "concepts": ["white_dwarf", "neutron_star", "black_hole"],
+      "lessons": {
+        "b0": { "concepts": ["white_dwarf", "planetary_nebula"] },
+        "e0": { "concepts": ["neutron_star", "pulsar", "supernova_remnant"] },
+        "r0": { "concepts": ["black_hole", "event_horizon", "singularity"] }
+      }
+    },
+    "galaxies": {
+      "concepts": ["galaxy", "spiral_galaxy", "elliptical_galaxy"],
+      "lessons": {
+        "b0": { "concepts": ["galaxy", "interstellar_medium", "dust_grains"] },
+        "e0": { "concepts": ["spiral_galaxy", "elliptical_galaxy", "irregular_galaxy", "lenticular_galaxy"] },
+        "r0": { "concepts": ["dark_matter", "galactic_halo"] }
+      }
+    },
+    "big-bang": {
+      "concepts": ["big_bang", "cosmology"],
+      "lessons": {
+        "e0": { "concepts": ["big_bang", "hydrogen", "helium", "redshift"] }
+      }
+    },
+    "expansion": {
+      "concepts": ["hubbles_law", "redshift", "cosmology"]
+    },
+    "dark-matter": {
+      "concepts": ["dark_matter", "gravitational_lens", "galactic_halo"],
+      "lessons": {
+        "r0": { "concepts": ["dark_matter", "neutrino"] }
+      }
+    },
+    "dark-energy": {
+      "concepts": ["cosmology", "hubbles_law", "redshift"],
+      "lessons": {
+        "e0": { "concepts": ["supernova", "redshift", "hubbles_law"] }
+      }
+    },
+    "fate-of-universe": {
+      "concepts": ["cosmology", "big_bang"],
+      "lessons": {
+        "r0": { "concepts": ["cosmology", "absolute_zero", "kelvin"] }
+      }
+    },
+    "exoplanet-detection": {
+      "concepts": ["transit", "radial_velocity", "planet"],
+      "lessons": {
+        "b0": { "concepts": ["transit", "planet"] },
+        "b1": { "concepts": ["radial_velocity", "doppler_effect", "barycenter"] },
+        "b2": { "concepts": ["luminosity", "telescope", "planet"] },
+        "e0": { "concepts": ["transit", "planet"] },
+        "e1": { "concepts": ["radial_velocity", "mass", "doppler_effect"] },
+        "e2": { "concepts": ["gravitational_lens"] },
+        "r0": { "concepts": ["transit", "binary_stars"] },
+        "r1": { "concepts": ["mass", "density"] },
+        "r2": { "concepts": ["telescope", "infrared"], "entities": ["sc-jwst"] }
+      }
+    },
+    "habitable-zone": {
+      "concepts": ["extraterrestrial", "atmosphere", "luminosity"],
+      "lessons": {
+        "b0": { "concepts": ["extraterrestrial", "luminosity", "star"], "entities": ["planet-earth", "planet-venus", "planet-mars"] },
+        "b1": { "concepts": ["dwarf_star", "luminosity"] },
+        "b2": { "concepts": ["extraterrestrial", "atmosphere"], "entities": ["moon-europa", "moon-enceladus"] },
+        "e0": { "concepts": ["luminosity", "albedo_feature", "atmosphere"] },
+        "e1": { "concepts": ["synchronous_rotation", "tidal_forces"], "entities": ["moon-luna"] },
+        "e2": { "concepts": ["greenhouse_effect", "atmosphere"], "entities": ["planet-venus", "planet-earth"] },
+        "r0": { "concepts": ["atmosphere", "greenhouse_effect"] },
+        "r1": { "concepts": ["extraterrestrial", "tidal_heating"], "entities": ["moon-europa", "moon-enceladus"] },
+        "r2": { "concepts": ["extraterrestrial", "spectroscopy", "atmosphere"] }
+      }
+    },
+    "exoplanet-atmospheres": {
+      "concepts": ["atmosphere", "absorption_spectrum", "spectroscopy", "transit"],
+      "lessons": {
+        "b2": { "concepts": ["jovian_planet", "atmosphere"] },
+        "e2": { "concepts": ["infrared", "spectroscopy", "transit"], "entities": ["sc-jwst"] },
+        "r1": { "concepts": ["atmosphere", "ultraviolet", "ionization"] }
+      }
+    },
+    "famous-exoplanets": {
+      "concepts": ["planet", "transit", "terrestrial_planet"],
+      "lessons": {
+        "b0": { "concepts": ["transit", "dwarf_star", "terrestrial_planet"] },
+        "b1": { "concepts": ["alpha_centauri", "dwarf_star", "radial_velocity"] },
+        "e1": { "concepts": ["tidal_forces", "tidal_heating", "synchronous_rotation"] },
+        "e2": { "concepts": ["radial_velocity", "doppler_effect"] }
+      }
+    },
+    "exoplanet-formation": {
+      "concepts": ["accretion", "planetesimal", "disk", "jovian_planet"],
+      "lessons": {
+        "b2": { "concepts": ["perturb", "orbit", "jovian_planet"] },
+        "e2": { "concepts": ["star", "planetesimal"] },
+        "r2": { "concepts": ["disk", "accretion", "perturb"] }
+      }
+    },
+    "rockets-launch": {
+      "concepts": ["escape_velocity", "orbit", "newtons_third_law", "gravity"],
+      "lessons": {
+        "b0": { "concepts": ["escape_velocity", "orbit", "gravity"], "entities": ["planet-earth"] },
+        "b1": { "concepts": ["newtons_third_law", "mass"] },
+        "b2": { "concepts": ["geosynchronous_orbit", "satellite", "orbit"], "entities": ["sc-iss"] },
+        "e0": { "concepts": ["orbit", "ellipse", "perihelion", "aphelion"], "entities": ["planet-mars"] },
+        "e1": { "concepts": ["gravity", "orbit"], "entities": ["sc-voyager2", "sc-cassini"] },
+        "e2": { "concepts": ["newtons_third_law", "mass"] },
+        "r0": { "concepts": ["orbit", "orbital_period", "conjunction"], "entities": ["planet-mars"] },
+        "r1": { "concepts": ["van_allen_belts", "radiation_belt", "magnetosphere"], "entities": ["planet-earth"] },
+        "r2": { "concepts": ["ion", "newtons_third_law"], "entities": ["sc-dawn", "sc-deep_space_1"] }
+      }
+    },
+    "robotic-missions": {
+      "concepts": ["satellite", "orbit"],
+      "lessons": {
+        "b0": { "concepts": ["heliopause", "heliosphere"], "entities": ["sc-voyager1", "sc-voyager2"] },
+        "b1": { "concepts": ["terrestrial_planet", "crater"], "entities": ["sc-perseverance", "sc-ingenuity", "planet-mars"] },
+        "b2": { "concepts": ["magnetosphere", "aurora", "jovian_planet"], "entities": ["sc-juno", "planet-jupiter"] },
+        "e0": { "concepts": ["luminosity", "radiation"], "entities": ["sc-juno", "sc-voyager1"] },
+        "e1": { "concepts": ["astronomical_unit", "electromagnetic_radiation"], "entities": ["sc-perseverance"] },
+        "e2": { "concepts": ["asteroid", "carbonaceous_chondrite"], "entities": ["sc-osiris_rex", "asteroid-bennu", "asteroid-itokawa"] },
+        "r0": { "concepts": ["extraterrestrial"], "entities": ["planet-mars", "moon-europa"] },
+        "r1": { "concepts": ["cosmic_ray", "radiation"], "entities": ["sc-voyager1", "sc-cassini"] },
+        "r2": { "concepts": ["terrestrial_planet"], "entities": ["sc-perseverance", "planet-mars"] }
+      }
+    },
+    "human-spaceflight": {
+      "concepts": ["orbit", "gravity", "atmosphere"],
+      "lessons": {
+        "b0": { "concepts": ["satellite", "orbit"], "entities": ["sc-iss"] },
+        "b1": { "concepts": ["orbit", "mare"], "entities": ["sc-artemis1", "sc-artemis2", "moon-luna"] },
+        "b2": { "concepts": ["atmosphere", "radiation", "bar"] },
+        "e0": { "concepts": ["gravity", "satellite"], "entities": ["sc-iss"] },
+        "e1": { "concepts": ["atmosphere"], "entities": ["sc-iss"] },
+        "e2": { "concepts": ["atmosphere", "escape_velocity"], "entities": ["sc-artemis1"] },
+        "r0": { "concepts": ["cosmic_ray", "solar_flare", "radiation"], "entities": ["planet-mars"] },
+        "r1": { "concepts": ["atmosphere"], "entities": ["sc-iss"] },
+        "r2": { "concepts": ["gravity"], "entities": ["sc-iss"] }
+      }
+    },
+    "space-telescopes": {
+      "concepts": ["telescope", "electromagnetic_spectrum"],
+      "lessons": {
+        "b0": { "concepts": ["telescope", "visible_light", "ultraviolet"], "entities": ["sc-hubble"] },
+        "b1": { "concepts": ["infrared", "telescope", "lagrange_point"], "entities": ["sc-jwst"] },
+        "b2": { "concepts": ["atmosphere", "electromagnetic_spectrum"], "entities": ["sc-hubble"] },
+        "e0": { "concepts": ["aperture", "arc_second"], "entities": ["sc-hubble", "sc-jwst"] },
+        "e1": { "concepts": ["infrared", "kelvin"], "entities": ["sc-jwst"] },
+        "e2": { "concepts": ["parallax", "proper_motion"] },
+        "r0": { "concepts": ["telescope", "infrared"], "entities": ["sc-jwst"] },
+        "r1": { "concepts": ["telescope", "extraterrestrial"] },
+        "r2": { "concepts": ["telescope", "atmosphere"] }
+      }
+    },
+    "future-exploration": {
+      "concepts": ["satellite", "orbit"],
+      "lessons": {
+        "b0": { "concepts": ["escape_velocity", "orbit"], "entities": ["moon-luna", "sc-artemis1"] },
+        "b1": { "concepts": ["atmosphere", "terrestrial_planet"], "entities": ["planet-mars"] },
+        "b2": { "concepts": ["asteroid", "main_belt", "iron_meteorite"], "entities": ["asteroid-psyche", "sc-psyche"] },
+        "e0": { "concepts": ["mare", "terrestrial_planet"], "entities": ["moon-luna", "planet-mars"] },
+        "e1": { "concepts": ["satellite"] },
+        "e2": { "concepts": ["satellite", "geosynchronous_orbit"] },
+        "r0": { "concepts": ["alpha_centauri", "light_year"] },
+        "r1": { "concepts": ["extraterrestrial"], "entities": ["planet-mars"] },
+        "r2": { "concepts": ["satellite"] }
+      }
+    }
+  }
+}

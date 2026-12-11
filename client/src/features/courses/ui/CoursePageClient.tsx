@@ -28,6 +28,7 @@ import { LessonContentBody } from '@/features/courses/ui/LessonContentBody'
 import { trackEvent } from '@/lib/analytics'
 import { trackCourseBehavior } from '@/features/courses/lib/courseBehavior'
 import { ScrollFriendlySceneFrame } from '@/components/3d/ScrollFriendlySceneFrame'
+import { RelatedRail, courseLessonUrn } from '@/features/graph/public'
 
 const EarthScene = dynamic(() => import('@/components/3d/EarthScene'), { ssr: false, loading: () => <Loading /> })
 
@@ -683,6 +684,12 @@ export function CoursePageClient({
                 ) : selectedLesson.type === 'text' ? (
                   <>
                     <LessonContentBody lesson={selectedLesson} />
+                    <RelatedRail
+                      urn={courseLessonUrn(slug, selectedLesson.slug)}
+                      title="Liên quan tới bài này"
+                      exclude={['path']}
+                      className="mx-6 mb-6 rounded-2xl border border-ds-border bg-ds-surface/30 p-4"
+                    />
                     {nextLesson && (
                       <div className="px-6 pb-6">
                         <button

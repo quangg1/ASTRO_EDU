@@ -111,6 +111,7 @@ export function ShowcaseEntityPanel({
   learningStepsSlot,
   conceptChipsSlot,
   crossViewSlot,
+  relatedSlot,
 }: {
   item: ResolvedNasaCatalogItem | null
   orbit: ShowcaseOrbitEntity | null
@@ -133,6 +134,8 @@ export function ShowcaseEntityPanel({
   conceptChipsSlot?: ReactNode
   /** Explore: chuyển sang La bàn chòm sao / hệ Mặt Trời. */
   crossViewSlot?: ReactNode
+  /** Explore: "Liên quan" từ đồ thị tri thức (bài học, khái niệm, thiên thể lân cận). */
+  relatedSlot?: ReactNode
 }) {
   const { t } = useT()
   const tabs = useMemo(() => {
@@ -353,6 +356,7 @@ export function ShowcaseEntityPanel({
                   ))}
                 </div>
               ) : null)}
+            {relatedSlot ? <div className="border-t border-white/[0.06] pt-3">{relatedSlot}</div> : null}
           </>
         ) : null}
 

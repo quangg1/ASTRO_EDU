@@ -20,6 +20,7 @@ import {
   recordPostSourceOpen,
 } from '@/features/community/public'
 import { canModerate } from '@/lib/roles'
+import { RelatedRail, lpLessonUrn, urnOf } from '@/features/graph/public'
 import { PostMarkdown, CommentThread } from '@/features/community/public'
 
 function formatDate(date?: string): string {
@@ -348,6 +349,16 @@ export default function PostPage() {
             )}
           </div>
         </article>
+
+        {post.learningLessonId ? (
+          <RelatedRail
+            urn={urnOf('post', post._id)}
+            fallbackUrn={lpLessonUrn(post.learningLessonId)}
+            title="Bài học & khái niệm liên quan"
+            exclude={['path', 'post']}
+            className="mt-8 rounded-2xl border border-ds-border bg-ds-surface/30 p-4"
+          />
+        ) : null}
 
         <section className="mt-8">
           <h2 className="text-lg font-semibold text-white mb-4">Bình luận</h2>

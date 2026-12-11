@@ -13,6 +13,7 @@ const authRouter = require('./features/auth');
 const { coursesRouter, tutorialsRouter } = require('./features/courses');
 const { learningPathRouter } = require('./features/learning-path');
 const { conceptsRouter } = require('./features/concepts');
+const { graphRouter } = require('./features/graph');
 const {
   showcaseEntitiesRouter,
   showcaseCatalogRouter,
@@ -65,6 +66,7 @@ app.use('/api/courses', coursesRouter);
 app.use('/api/tutorials', tutorialsRouter);
 app.use('/api/learning-path', learningPathRouter);
 app.use('/api/concepts', conceptsRouter);
+app.use('/api/graph', graphRouter);
 app.use('/api/showcase-entities', showcaseEntitiesRouter);
 app.use('/api/showcase-catalog', showcaseCatalogRouter);
 app.use('/api/showcase-orbits', showcaseOrbitsJplRouter);
@@ -181,6 +183,7 @@ async function start() {
 ║  /api/courses   - courses, enroll, progress, editor           ║
 ║  /api/tutorials - tutorials, categories, editor               ║
 ║  /api/learning-path - curriculum (public + editor)            ║
+║  /api/graph     - knowledge graph (neighbors, search)          ║
 ║  /api/payments  - checkout-quote, checkout, confirm, orders  ║
 ║  /api/notifications - inbox + WebSocket push                ║
 ║  /api/forums    - forums, posts                               ║

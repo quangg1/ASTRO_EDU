@@ -12,8 +12,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "fundamentals",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "apparent_magnitude",
+      "parsec"
+    ],
+    "related": [
+      "luminosity"
+    ],
     "examples": [
       "Mặt Trời có độ sáng tuyệt đối +4.8",
       "So sánh độ sáng thật giữa các sao"
@@ -33,7 +38,9 @@
     ],
     "domain": "physics",
     "subdomain": "thermodynamics",
-    "prerequisites": [],
+    "prerequisites": [
+      "kelvin"
+    ],
     "related": [],
     "examples": [
       "Trong phòng thí nghiệm, người ta chỉ có thể tiến gần absolute zero chứ không đạt tới hoàn toàn",
@@ -54,7 +61,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "spectral_line"
+    ],
     "related": [],
     "examples": [
       "Phổ của Mặt Trời có vạch hấp thụ"
@@ -72,8 +81,12 @@
     ],
     "domain": "physics",
     "subdomain": "mechanics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "gravity"
+    ],
+    "related": [
+      "disk"
+    ],
     "examples": [
       "Bụi của tinh vân mặt trời liên kết với nhau trở thành mảnh thiên thạch dạng cầu và những tiền hành tinh liên kết để trở thành hành tinh."
     ],
@@ -89,7 +102,10 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "stone_meteorite",
+      "differentiated"
+    ],
     "related": [],
     "examples": [
       "Một số achondrite có nguồn gốc từ Sao Hỏa",
@@ -110,8 +126,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "galactic_nucleus",
+      "black_hole"
+    ],
+    "related": [
+      "quasar"
+    ],
     "examples": [],
     "published": true
   },
@@ -149,7 +170,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "binary_stars",
+      "light_year"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -165,8 +189,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "zenith"
+    ],
+    "related": [
+      "azimuth"
+    ],
     "examples": [
       "Mặt Trời buổi trưa có altitude cao nhất trong ngày",
       "Sao gần đường chân trời → altitude thấp"
@@ -202,7 +230,9 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "matter"
+    ],
     "related": [],
     "examples": [
       "Khi vật chất gặp phản vật chất → hủy nhau và tạo năng lượng lớn"
@@ -222,7 +252,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "hemisphere"
+    ],
     "related": [],
     "examples": [
       "Bắc cực ↔ Nam cực",
@@ -240,7 +272,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "apoapsis",
+      "binary_stars"
+    ],
     "related": [],
     "examples": [
       "Một sao trong hệ đôi di chuyển chậm nhất tại apastron",
@@ -259,8 +294,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "telescope"
+    ],
+    "related": [
+      "arc_second"
+    ],
     "examples": [
       "Khẩu độ kính thiên văn",
       "Ống kính máy ảnh"
@@ -278,7 +317,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "apoapsis"
+    ],
     "related": [],
     "examples": [
       "Trái Đất ở aphelion vào khoảng tháng 7",
@@ -297,7 +338,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "ellipse",
+      "orbit"
+    ],
     "related": [],
     "examples": [
       "Vệ tinh xa Trái Đất",
@@ -316,7 +360,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "apoapsis"
+    ],
     "related": [],
     "examples": [
       "Mặt Trăng ở apogee",
@@ -337,8 +383,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "fundamentals",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "magnitude"
+    ],
+    "related": [
+      "visual_magnitude"
+    ],
     "examples": [
       "Sao Sirius có apparent magnitude rất thấp (rất sáng)",
       "Sao xa dù sáng mạnh vẫn có thể nhìn mờ"
@@ -379,7 +429,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "fundamentals",
-    "prerequisites": [],
+    "prerequisites": [
+      "arc_degree"
+    ],
     "related": [],
     "examples": [
       "60 phút = 1 độ",
@@ -400,7 +452,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "fundamentals",
-    "prerequisites": [],
+    "prerequisites": [
+      "arc_minute"
+    ],
     "related": [],
     "examples": [
       "Độ phân giải kính thiên văn đo bằng arcsecond",
@@ -419,8 +473,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "minor_planet"
+    ],
+    "related": [
+      "comet",
+      "meteorite"
+    ],
     "examples": [
       "Vành đai asteroid chứa hàng triệu vật thể",
       "Một số asteroid có thể va vào Trái Đất"
@@ -438,7 +497,10 @@
     ],
     "domain": "chemistry",
     "subdomain": "astrochemistry",
-    "prerequisites": [],
+    "prerequisites": [
+      "spectroscopy",
+      "molecular_cloud"
+    ],
     "related": [],
     "examples": [
       "Phát hiện phân tử hữu cơ trong không gian",
@@ -459,8 +521,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "fundamentals",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "astronomy"
+    ],
+    "related": [
+      "light_year",
+      "kilometer"
+    ],
     "examples": [
       "Trái Đất cách Mặt Trời ≈ 1 AU",
       "Sao Hỏa ≈ 1.5 AU"
@@ -496,8 +563,12 @@
     ],
     "domain": "chemistry",
     "subdomain": "atmospheric-chemistry",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "gravity"
+    ],
+    "related": [
+      "greenhouse_effect"
+    ],
     "examples": [
       "Trái Đất có khí quyển giúp duy trì sự sống",
       "Sao Kim có khí quyển dày gây hiệu ứng nhà kính mạnh"
@@ -515,8 +586,14 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "magnetosphere",
+      "solar_wind"
+    ],
+    "related": [
+      "aurora_borealis",
+      "aurora_australis"
+    ],
     "examples": [
       "Bắc cực quang",
       "Nam cực quang"
@@ -536,7 +613,9 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "aurora"
+    ],
     "related": [],
     "examples": [
       "Cực quang Nam Cực",
@@ -557,7 +636,9 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "aurora"
+    ],
     "related": [],
     "examples": [
       "Cực quang ở Na Uy",
@@ -578,7 +659,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "equinox"
+    ],
     "related": [],
     "examples": [
       "22/9",
@@ -599,8 +682,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "axis"
+    ],
+    "related": [
+      "obliquity"
+    ],
     "examples": [
       "Trái Đất 23.5°",
       "Gây ra mùa"
@@ -619,7 +706,9 @@
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "rotation"
+    ],
     "examples": [
       "Trục Trái Đất",
       "Trục quay sao"
@@ -637,7 +726,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "altitude"
+    ],
     "related": [],
     "examples": [
       "Hướng Đông 90°",
@@ -656,7 +747,9 @@
     "domain": "chemistry",
     "subdomain": "atmospheric-chemistry",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "millibar"
+    ],
     "examples": [
       "Áp suất khí quyển",
       "Đơn vị đo áp suất"
@@ -674,7 +767,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "mass",
+      "orbit"
+    ],
     "related": [],
     "examples": [
       "Trái Đất–Mặt Trăng quay quanh barycenter",
@@ -693,7 +789,9 @@
     ],
     "domain": "chemistry",
     "subdomain": "geochemistry",
-    "prerequisites": [],
+    "prerequisites": [
+      "lava"
+    ],
     "related": [],
     "examples": [
       "Đá núi lửa Hawaii",
@@ -714,7 +812,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "hubbles_law",
+      "cosmology"
+    ],
     "related": [],
     "examples": [
       "Sự giãn nở vũ trụ",
@@ -735,8 +836,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "star",
+      "barycenter"
+    ],
+    "related": [
+      "double_star"
+    ],
     "examples": [
       "Alpha Centauri",
       "Hệ sao đôi"
@@ -756,8 +862,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "escape_velocity",
+      "supernova"
+    ],
+    "related": [
+      "event_horizon"
+    ],
     "examples": [
       "Lỗ đen Sagittarius A*",
       "Event horizon"
@@ -774,7 +885,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "doppler_effect"
+    ],
     "related": [],
     "examples": [
       "Thiên hà Andromeda đang tiến về phía Ngân Hà với tốc độ ~110 km/s — có blueshift rõ ràng",
@@ -793,7 +906,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "fireball"
+    ],
     "related": [],
     "examples": [
       "Sao băng sáng",
@@ -812,7 +927,9 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "volcano"
+    ],
     "related": [],
     "examples": [
       "Caldera Yellowstone",
@@ -832,7 +949,9 @@
     ],
     "domain": "chemistry",
     "subdomain": "geochemistry",
-    "prerequisites": [],
+    "prerequisites": [
+      "chondrite"
+    ],
     "related": [],
     "examples": [
       "Thiên thạch giàu carbon",
@@ -853,7 +972,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "celestial_sphere"
+    ],
     "related": [],
     "examples": [
       "Đường xích đạo trên bầu trời",
@@ -874,7 +995,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "celestial_sphere",
+      "axis"
+    ],
     "related": [],
     "examples": [
       "Sao Bắc Cực",
@@ -895,7 +1019,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "astronomy"
+    ],
     "related": [],
     "examples": [
       "Bản đồ sao",
@@ -914,7 +1040,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "variable_star",
+      "absolute_magnitude"
+    ],
     "related": [],
     "examples": [
       "Cepheid dùng đo khoảng cách",
@@ -951,8 +1080,12 @@
     ],
     "domain": "chemistry",
     "subdomain": "geochemistry",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "stone_meteorite"
+    ],
+    "related": [
+      "chondrule"
+    ],
     "examples": [
       "Thiên thạch nguyên thủy",
       "Vật chất ban đầu"
@@ -969,7 +1102,9 @@
     ],
     "domain": "chemistry",
     "subdomain": "geochemistry",
-    "prerequisites": [],
+    "prerequisites": [
+      "chondrite"
+    ],
     "related": [],
     "examples": [
       "Hạt cầu trong thiên thạch",
@@ -990,7 +1125,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "telescope",
+      "wavelength"
+    ],
     "related": [],
     "examples": [
       "Viền màu kính rẻ",
@@ -1009,7 +1147,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "photosphere"
+    ],
     "related": [],
     "examples": [
       "Lớp đỏ Mặt Trời",
@@ -1030,7 +1170,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "celestial_pole",
+      "declination"
+    ],
     "related": [],
     "examples": [
       "Sao Bắc Cực",
@@ -1049,7 +1192,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "comet"
+    ],
     "related": [],
     "examples": [
       "Đầu sao chổi Halley",
@@ -1068,8 +1213,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "minor_planet",
+      "ellipse"
+    ],
+    "related": [
+      "coma"
+    ],
     "examples": [
       "Sao chổi Halley",
       "Đuôi sao chổi"
@@ -1087,8 +1237,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "heliocentric_model"
+    ],
+    "related": [
+      "opposition"
+    ],
     "examples": [
       "Sao Kim gần Mặt Trăng",
       "Hai hành tinh gần nhau"
@@ -1106,7 +1260,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "celestial_sphere"
+    ],
     "related": [],
     "examples": [
       "Orion",
@@ -1126,7 +1282,9 @@
     "domain": "astronomy",
     "subdomain": "stellar-physics",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "convection_zone"
+    ],
     "examples": [
       "Nước sôi",
       "Khí nóng bay lên"
@@ -1146,7 +1304,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "convection",
+      "star"
+    ],
     "related": [],
     "examples": [
       "Vùng đối lưu Mặt Trời",
@@ -1165,8 +1326,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "chromosphere"
+    ],
+    "related": [
+      "solar_wind"
+    ],
     "examples": [
       "Nhật thực toàn phần",
       "Vầng sáng Mặt Trời"
@@ -1186,7 +1351,10 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "corona",
+      "solar_flare"
+    ],
     "related": [],
     "examples": [
       "CME ảnh hưởng Trái Đất",
@@ -1207,8 +1375,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "proton"
+    ],
+    "related": [
+      "radiation"
+    ],
     "examples": [
       "Proton năng lượng cao",
       "Bức xạ vũ trụ"
@@ -1228,7 +1400,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "big_bang"
+    ],
     "related": [],
     "examples": [
       "Lý thuyết Big Bang",
@@ -1247,7 +1421,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "galaxy",
+      "hubbles_law"
+    ],
     "related": [],
     "examples": [
       "Lý thuyết Big Bang",
@@ -1268,7 +1445,9 @@
     "domain": "geology",
     "subdomain": "planetary-geology",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "ejecta"
+    ],
     "examples": [
       "Hố trên Mặt Trăng",
       "Miệng núi lửa"
@@ -1307,7 +1486,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "gravity",
+      "galaxy"
+    ],
     "related": [],
     "examples": [
       "Quỹ đạo thiên hà",
@@ -1326,7 +1508,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "celestial_equator"
+    ],
     "related": [],
     "examples": [
       "Sao Bắc Cực (Polaris) có xích vĩ δ ≈ +89"
@@ -1344,7 +1528,9 @@
     ],
     "domain": "physics",
     "subdomain": "mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "mass"
+    ],
     "related": [],
     "examples": [
       "Nước = 1",
@@ -1363,7 +1549,10 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "density",
+      "planetesimal"
+    ],
     "related": [],
     "examples": [
       "Nhân Trái Đất",
@@ -1382,7 +1571,10 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "solar_nebula",
+      "rotation"
+    ],
     "related": [],
     "examples": [
       "Đĩa Mặt Trời",
@@ -1403,8 +1595,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "wavelength",
+      "frequency"
+    ],
+    "related": [
+      "radial_velocity"
+    ],
     "examples": [
       "Radar Doppler đo vận tốc xe đua tương tự như đo vận tốc ngôi sao",
       "Đo tốc độ quay của các ngôi sao — một phía rời xa (redshift) và phía kia đến gần (blueshift)"
@@ -1424,7 +1621,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "asteroid",
+      "barycenter"
+    ],
     "related": [],
     "examples": [
       "Hệ asteroid đôi",
@@ -1445,7 +1645,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "star"
+    ],
     "related": [],
     "examples": [
       "Sao đôi",
@@ -1467,7 +1669,9 @@
     "domain": "chemistry",
     "subdomain": "astrochemistry",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "interstellar_medium"
+    ],
     "examples": [
       "Dải tối Ngân Hà",
       "Tinh vân tối"
@@ -1487,7 +1691,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "hr_diagram"
+    ],
     "related": [],
     "examples": [
       "Sao lùn đỏ là những ngôi sao có trình tự chính có khối lượng thấp",
@@ -1507,7 +1713,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "orbit",
+      "umbra"
+    ],
     "related": [],
     "examples": [
       "Nhật thực",
@@ -1526,7 +1735,9 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "crater"
+    ],
     "related": [],
     "examples": [
       "Vành ejecta",
@@ -1547,8 +1758,12 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "wavelength"
+    ],
+    "related": [
+      "photon"
+    ],
     "examples": [
       "Ánh sáng",
       "Tia X"
@@ -1568,7 +1783,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "electromagnetic_radiation",
+      "wavelength"
+    ],
     "related": [],
     "examples": [
       "Tia X",
@@ -1587,7 +1805,9 @@
     "domain": "physics",
     "subdomain": "electromagnetism",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "proton"
+    ],
     "examples": [
       "Nguyên tử",
       "Dòng điện"
@@ -1627,8 +1847,13 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "photon"
+    ],
+    "related": [
+      "kev",
+      "mev"
+    ],
     "examples": [
       "1 eV",
       "Năng lượng photon"
@@ -1647,7 +1872,9 @@
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "keplers_first_law"
+    ],
     "examples": [
       "Quỹ đạo Trái Đất",
       "Luật Kepler"
@@ -1667,7 +1894,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "galaxy"
+    ],
     "related": [],
     "examples": [
       "Thiên hà elip",
@@ -1686,7 +1915,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "inferior_planet"
+    ],
     "related": [],
     "examples": [
       "Sao Kim buổi tối",
@@ -1707,8 +1938,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "nebula",
+      "ionization"
+    ],
+    "related": [
+      "h_ii_region"
+    ],
     "examples": [
       "Tinh vân Orion",
       "Tinh vân đỏ"
@@ -1784,8 +2020,14 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "axial_inclination",
+      "celestial_equator"
+    ],
+    "related": [
+      "vernal_equinox",
+      "autumnal_equinox"
+    ],
     "examples": [
       "21/3",
       "23/9"
@@ -1823,7 +2065,10 @@
     ],
     "domain": "physics",
     "subdomain": "mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "gravity",
+      "orbit"
+    ],
     "related": [],
     "examples": [
       "Tên lửa rời Trái Đất",
@@ -1844,7 +2089,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "black_hole"
+    ],
     "related": [],
     "examples": [
       "Lỗ đen",
@@ -1865,7 +2112,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "hr_diagram"
+    ],
     "related": [],
     "examples": [
       "Sao khổng lồ đỏ",
@@ -1884,7 +2133,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "galaxy"
+    ],
     "related": [],
     "examples": [
       "Thiên hà xa",
@@ -1903,7 +2154,10 @@
     ],
     "domain": "biology",
     "subdomain": "ecology",
-    "prerequisites": [],
+    "prerequisites": [
+      "planet",
+      "atmosphere"
+    ],
     "related": [],
     "examples": [
       "Sự sống ngoài hành tinh",
@@ -1922,8 +2176,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "telescope"
+    ],
+    "related": [
+      "finder"
+    ],
     "examples": [
       "Thị kính 10mm",
       "Phóng đại"
@@ -1941,7 +2199,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "photosphere"
+    ],
     "related": [],
     "examples": [
       "Vệt sáng",
@@ -1960,7 +2220,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "prominence"
+    ],
     "related": [],
     "examples": [
       "Filament đen",
@@ -1979,7 +2241,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "telescope"
+    ],
     "related": [],
     "examples": [
       "Finder telescope",
@@ -1998,8 +2262,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "meteor"
+    ],
+    "related": [
+      "bolide"
+    ],
     "examples": [
       "Bolide lớn",
       "Sao băng sáng"
@@ -2019,7 +2287,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "solar_flare"
+    ],
     "related": [],
     "examples": [
       "Solar flare",
@@ -2040,7 +2310,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "dwarf_star",
+      "solar_flare"
+    ],
     "related": [],
     "examples": [
       "Sao lùn đỏ",
@@ -2079,7 +2352,10 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "electron",
+      "ionization"
+    ],
     "related": [],
     "examples": [
       "Plasma",
@@ -2098,8 +2374,12 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "wavelength"
+    ],
+    "related": [
+      "hertz"
+    ],
     "examples": [
       "Hz",
       "Sóng radio"
@@ -2117,8 +2397,12 @@
     ],
     "domain": "physics",
     "subdomain": "thermodynamics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "nucleus"
+    ],
+    "related": [
+      "nuclear_fusion"
+    ],
     "examples": [
       "Mặt Trời",
       "Hydrogen → Helium"
@@ -2138,8 +2422,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "galaxy"
+    ],
+    "related": [
+      "dark_matter"
+    ],
     "examples": [
       "Halo Ngân Hà",
       "Sao cổ"
@@ -2159,8 +2447,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "galaxy"
+    ],
+    "related": [
+      "active_galactic_nucleus"
+    ],
     "examples": [
       "Trung tâm Ngân Hà",
       "Lỗ đen"
@@ -2178,8 +2470,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "star",
+      "light_year"
+    ],
+    "related": [
+      "galactic_nucleus"
+    ],
     "examples": [
       "Ngân Hà",
       "Andromeda"
@@ -2199,7 +2496,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "satellite",
+      "jovian_planet"
+    ],
     "related": [],
     "examples": [
       "Io",
@@ -2220,7 +2520,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "electromagnetic_spectrum"
+    ],
     "related": [],
     "examples": [
       "Gamma burst",
@@ -2242,7 +2544,9 @@
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "heliocentric_model"
+    ],
     "examples": [
       "Mô hình của Ptolemy"
     ],
@@ -2261,7 +2565,10 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "magnetosphere",
+      "coronal_mass_ejections"
+    ],
     "related": [],
     "examples": [
       "Cực quang mạnh",
@@ -2282,7 +2589,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "satellite",
+      "sidereal_day"
+    ],
     "related": [],
     "examples": [
       "Vệ tinh TV",
@@ -2303,7 +2613,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "molecular_cloud"
+    ],
     "related": [],
     "examples": [
       "Orion cloud",
@@ -2324,7 +2636,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "star",
+      "galactic_halo"
+    ],
     "related": [],
     "examples": [
       "M13",
@@ -2343,7 +2658,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "convection_zone",
+      "photosphere"
+    ],
     "related": [],
     "examples": [
       "Hạt mặt trời",
@@ -2364,8 +2682,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "gravity",
+      "galaxy"
+    ],
+    "related": [
+      "dark_matter"
+    ],
     "examples": [
       "Einstein ring",
       "Ảnh đôi"
@@ -2383,8 +2706,12 @@
     ],
     "domain": "physics",
     "subdomain": "mechanics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "mass"
+    ],
+    "related": [
+      "newtons_second_law"
+    ],
     "examples": [
       "Trái Đất hút vật",
       "Quỹ đạo hành tinh"
@@ -2404,7 +2731,10 @@
     ],
     "domain": "chemistry",
     "subdomain": "atmospheric-chemistry",
-    "prerequisites": [],
+    "prerequisites": [
+      "atmosphere",
+      "infrared"
+    ],
     "related": [],
     "examples": [
       "CO₂ giữ nhiệt",
@@ -2425,7 +2755,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "emission_nebula",
+      "hydrogen"
+    ],
     "related": [],
     "examples": [
       "Tinh vân đỏ",
@@ -2444,7 +2777,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "heliocentric_model"
+    ],
     "related": [],
     "examples": [
       "Mô hình Copernicus",
@@ -2465,8 +2800,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "geocentric_model"
+    ],
+    "related": [
+      "heliocentric"
+    ],
     "examples": [
       "Sao Kim có các pha (như Mặt Trăng) — bằng chứng trực tiếp nó quay quanh Mặt Trời",
       "Chuyển động nghịch hành của Sao Hỏa được giải thích tự nhiên vì Trái Đất vượt qua nó"
@@ -2483,7 +2822,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "heliosphere",
+      "interstellar_medium"
+    ],
     "related": [],
     "examples": [
       "Rìa hệ Mặt Trời",
@@ -2502,8 +2844,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "solar_wind"
+    ],
+    "related": [
+      "heliopause"
+    ],
     "examples": [
       "Bao quanh hệ Mặt Trời",
       "Gió mặt trời"
@@ -2521,7 +2867,10 @@
     ],
     "domain": "chemistry",
     "subdomain": "astrochemistry",
-    "prerequisites": [],
+    "prerequisites": [
+      "hydrogen",
+      "nucleus"
+    ],
     "related": [],
     "examples": [
       "25% Mặt Trời",
@@ -2541,7 +2890,9 @@
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "celestial_equator"
+    ],
     "examples": [
       "Bắc bán cầu",
       "Nam bán cầu"
@@ -2558,7 +2909,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "fundamentals",
-    "prerequisites": [],
+    "prerequisites": [
+      "frequency"
+    ],
     "related": [],
     "examples": [
       "1 Hz",
@@ -2579,8 +2932,12 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "magma"
+    ],
+    "related": [
+      "shield_volcano"
+    ],
     "examples": [
       "Hawaii",
       "Plume mantle"
@@ -2600,7 +2957,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "right_ascension",
+      "meridian"
+    ],
     "related": [],
     "examples": [
       "Định vị sao",
@@ -2621,7 +2981,11 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "luminosity",
+      "absolute_magnitude",
+      "kelvin"
+    ],
     "related": [],
     "examples": [
       "Main sequence",
@@ -2642,7 +3006,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "redshift",
+      "galaxy"
+    ],
     "related": [],
     "examples": [
       "Giãn nở vũ trụ",
@@ -2661,7 +3028,9 @@
     ],
     "domain": "chemistry",
     "subdomain": "astrochemistry",
-    "prerequisites": [],
+    "prerequisites": [
+      "proton"
+    ],
     "related": [],
     "examples": [
       "75% Mặt Trời",
@@ -2682,7 +3051,10 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "plasma",
+      "magnetic_field"
+    ],
     "related": [],
     "examples": [
       "Plasma sóng",
@@ -2701,7 +3073,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "galaxy"
+    ],
     "related": [],
     "examples": [
       "Ngân Hà + Andromeda",
@@ -2722,7 +3096,9 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "crater"
+    ],
     "related": [],
     "examples": [
       "Hạt cầu từ va chạm thiên thạch",
@@ -2741,7 +3117,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "orbit"
+    ],
     "related": [],
     "examples": [
       "Độ nghiêng quỹ đạo Sao Hỏa",
@@ -2762,8 +3140,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "heliocentric_model",
+      "planet"
+    ],
+    "related": [
+      "superior_planets"
+    ],
     "examples": [
       "Sao Kim",
       "Sao Thủy"
@@ -2781,7 +3164,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "electromagnetic_spectrum"
+    ],
     "related": [],
     "examples": [
       "Camera hồng ngoại",
@@ -2802,7 +3187,10 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "magnetic_field",
+      "solar_wind"
+    ],
     "related": [],
     "examples": [
       "Gió Mặt Trời mang từ trường",
@@ -2823,7 +3211,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "hydrogen",
+      "dust_grains"
+    ],
     "related": [],
     "examples": [
       "Bụi liên sao",
@@ -2842,7 +3233,9 @@
     "domain": "physics",
     "subdomain": "electromagnetism",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "ionization"
+    ],
     "examples": [
       "Na+",
       "Cl-"
@@ -2860,7 +3253,10 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "ion",
+      "electron"
+    ],
     "related": [],
     "examples": [
       "Ion hóa bởi tia UV",
@@ -2879,7 +3275,10 @@
     ],
     "domain": "chemistry",
     "subdomain": "atmospheric-chemistry",
-    "prerequisites": [],
+    "prerequisites": [
+      "atmosphere",
+      "ionization"
+    ],
     "related": [],
     "examples": [
       "Phản xạ sóng radio",
@@ -2900,7 +3299,10 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "meteorite",
+      "differentiated"
+    ],
     "related": [],
     "examples": [
       "Thiên thạch kim loại",
@@ -2921,7 +3323,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "galaxy"
+    ],
     "related": [],
     "examples": [
       "Đám mây Magellanic",
@@ -2940,7 +3344,9 @@
     ],
     "domain": "chemistry",
     "subdomain": "astrochemistry",
-    "prerequisites": [],
+    "prerequisites": [
+      "nucleus"
+    ],
     "related": [],
     "examples": [
       "Carbon-12",
@@ -2961,7 +3367,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "planet",
+      "density"
+    ],
     "related": [],
     "examples": [
       "Sao Mộc",
@@ -2982,7 +3391,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "fundamentals",
-    "prerequisites": [],
+    "prerequisites": [
+      "universal_time"
+    ],
     "related": [],
     "examples": [
       "JD trong thiên văn",
@@ -3021,7 +3432,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "ellipse",
+      "orbit"
+    ],
     "related": [],
     "examples": [
       "Quỹ đạo Trái Đất là elip nhẹ"
@@ -3041,7 +3455,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "keplers_first_law"
+    ],
     "related": [],
     "examples": [
       "Sao chổi tăng tốc khi đến gần Mặt Trời"
@@ -3061,7 +3477,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "keplers_second_law",
+      "orbital_period"
+    ],
     "related": [],
     "examples": [
       "Sao Hải Vương quay lâu hơn Trái Đất"
@@ -3078,7 +3497,9 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "electron_volt"
+    ],
     "related": [],
     "examples": [
       "1 keV",
@@ -3115,7 +3536,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "fundamentals",
-    "prerequisites": [],
+    "prerequisites": [
+      "parsec"
+    ],
     "related": [],
     "examples": [
       "Khoảng cách thiên hà",
@@ -3135,7 +3558,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "main_belt",
+      "perturb"
+    ],
     "related": [],
     "examples": [
       "Khoảng trống asteroid",
@@ -3156,8 +3582,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "minor_planet",
+      "orbit"
+    ],
+    "related": [
+      "oort_cloud"
+    ],
     "examples": [
       "Pluto",
       "Vật thể băng"
@@ -3177,8 +3608,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "barycenter",
+      "gravity"
+    ],
+    "related": [
+      "trojan_satellites"
+    ],
     "examples": [
       "L1",
       "L4"
@@ -3196,7 +3632,9 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "magma"
+    ],
     "related": [],
     "examples": [
       "Núi lửa phun",
@@ -3217,7 +3655,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "spiral_galaxy",
+      "elliptical_galaxy"
+    ],
     "related": [],
     "examples": [
       "Galaxy S0",
@@ -3236,7 +3677,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "synchronous_rotation"
+    ],
     "related": [],
     "examples": [
       "Nhìn thấy 59% Mặt Trăng",
@@ -3257,8 +3700,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "fundamentals",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "astronomical_unit"
+    ],
+    "related": [
+      "parsec"
+    ],
     "examples": [
       "Mặt Trời cách Trái Đất ≈ 8 phút ánh sáng",
       "Ngôi sao gần nhất ≈ 4.3 năm ánh sáng"
@@ -3297,8 +3744,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "galaxy"
+    ],
+    "related": [
+      "virgo_cluster"
+    ],
     "examples": [
       "Ngân Hà",
       "Andromeda"
@@ -3316,8 +3767,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "star"
+    ],
+    "related": [
+      "absolute_magnitude"
+    ],
     "examples": [
       "Độ sáng sao",
       "Công suất phát xạ"
@@ -3337,7 +3792,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "eclipse"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -3355,7 +3812,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "lunation"
+    ],
     "related": [],
     "examples": [
       "Chu kỳ Mặt Trăng",
@@ -3374,8 +3833,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "phase",
+      "new_moon"
+    ],
+    "related": [
+      "lunar_month"
+    ],
     "examples": [
       "Chu kỳ trăng",
       "29.5 ngày"
@@ -3395,8 +3859,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "irregular_galaxy"
+    ],
+    "related": [
+      "local_group"
+    ],
     "examples": [
       "LMC",
       "SMC"
@@ -3414,7 +3882,9 @@
     "domain": "geology",
     "subdomain": "planetary-geology",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "lava"
+    ],
     "examples": [
       "Dung nham",
       "Magma"
@@ -3435,7 +3905,10 @@
     "domain": "physics",
     "subdomain": "electromagnetism",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "magnetic_field_lines",
+      "magnetic_pole"
+    ],
     "examples": [
       "Từ trường Trái Đất",
       "Nam châm"
@@ -3455,7 +3928,9 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "magnetic_field"
+    ],
     "related": [],
     "examples": [
       "Đường cong từ",
@@ -3476,7 +3951,9 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "magnetic_field"
+    ],
     "related": [],
     "examples": [
       "Bắc từ",
@@ -3495,7 +3972,10 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "magnetic_field",
+      "solar_wind"
+    ],
     "related": [],
     "examples": [
       "Từ quyển Trái Đất",
@@ -3514,7 +3994,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "fundamentals",
-    "prerequisites": [],
+    "prerequisites": [
+      "astronomy"
+    ],
     "related": [],
     "examples": [
       "Sao Sirius",
@@ -3535,8 +4017,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "asteroid"
+    ],
+    "related": [
+      "kirkwood_gaps"
+    ],
     "examples": [
       "Asteroid belt",
       "Ceres"
@@ -3556,7 +4042,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "planet"
+    ],
     "related": [],
     "examples": [
       "Sao Mộc",
@@ -3574,8 +4062,13 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "lava",
+      "crater"
+    ],
+    "related": [
+      "terra"
+    ],
     "examples": [
       "Mare Imbrium",
       "Vùng tối Mặt Trăng"
@@ -3594,7 +4087,9 @@
     "domain": "physics",
     "subdomain": "mechanics",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "density"
+    ],
     "examples": [
       "Khối lượng Trái Đất",
       "Đơn vị kg"
@@ -3613,7 +4108,10 @@
     "domain": "physics",
     "subdomain": "mechanics",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "mass",
+      "antimatter"
+    ],
     "examples": [
       "Nguyên tử",
       "Chất"
@@ -3649,7 +4147,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "zenith",
+      "celestial_pole"
+    ],
     "related": [],
     "examples": [
       "Đường kinh tuyến",
@@ -3691,7 +4192,9 @@
     ],
     "domain": "chemistry",
     "subdomain": "geochemistry",
-    "prerequisites": [],
+    "prerequisites": [
+      "crystalline"
+    ],
     "related": [],
     "examples": [
       "Đá cẩm thạch",
@@ -3710,8 +4213,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "atmosphere"
+    ],
+    "related": [
+      "meteorite",
+      "fireball"
+    ],
     "examples": [
       "Sao băng",
       "Vệt sáng"
@@ -3731,8 +4239,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "meteor",
+      "comet"
+    ],
+    "related": [
+      "radiant"
+    ],
     "examples": [
       "Perseids",
       "Leonids"
@@ -3750,7 +4263,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "meteor",
+      "asteroid"
+    ],
     "related": [],
     "examples": [
       "Thiên thạch sắt",
@@ -3768,7 +4284,9 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "electron_volt"
+    ],
     "related": [],
     "examples": [
       "1 MeV",
@@ -3787,7 +4305,9 @@
     ],
     "domain": "chemistry",
     "subdomain": "atmospheric-chemistry",
-    "prerequisites": [],
+    "prerequisites": [
+      "bar"
+    ],
     "related": [],
     "examples": [
       "Áp suất khí quyển",
@@ -3808,8 +4328,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "planet"
+    ],
+    "related": [
+      "asteroid"
+    ],
     "examples": [
       "Asteroid",
       "Ceres"
@@ -3829,8 +4353,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "interstellar_medium"
+    ],
+    "related": [
+      "giant_molecular_cloud"
+    ],
     "examples": [
       "Orion cloud",
       "Vùng tạo sao"
@@ -3848,7 +4376,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "zenith"
+    ],
     "related": [],
     "examples": [
       "Điểm dưới chân",
@@ -3867,8 +4397,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "interstellar_medium"
+    ],
+    "related": [
+      "emission_nebula",
+      "reflection_nebula"
+    ],
     "examples": [
       "Orion nebula",
       "Tinh vân"
@@ -3885,7 +4420,9 @@
     ],
     "domain": "physics",
     "subdomain": "thermodynamics",
-    "prerequisites": [],
+    "prerequisites": [
+      "nuclear_fusion"
+    ],
     "related": [],
     "examples": [
       "Neutrino Mặt Trời",
@@ -3904,7 +4441,9 @@
     "domain": "physics",
     "subdomain": "thermodynamics",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "proton"
+    ],
     "examples": [
       "Hạt nhân",
       "Nguyên tử"
@@ -3924,8 +4463,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "supernova",
+      "neutron"
+    ],
+    "related": [
+      "pulsar"
+    ],
     "examples": [
       "Pulsar",
       "Sao neutron"
@@ -3945,7 +4489,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "phase"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -3963,7 +4509,9 @@
     ],
     "domain": "physics",
     "subdomain": "mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "mass"
+    ],
     "related": [],
     "examples": [
       "Quán tính",
@@ -3984,7 +4532,9 @@
     ],
     "domain": "physics",
     "subdomain": "mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "newtons_first_law"
+    ],
     "related": [],
     "examples": [
       "F=ma",
@@ -4005,7 +4555,9 @@
     ],
     "domain": "physics",
     "subdomain": "mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "newtons_second_law"
+    ],
     "related": [],
     "examples": [
       "Lực và phản lực",
@@ -4042,7 +4594,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "white_dwarf",
+      "binary_stars"
+    ],
     "related": [],
     "examples": [
       "Nova",
@@ -4063,8 +4618,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "fusion",
+      "hydrogen"
+    ],
+    "related": [
+      "thermonuclear_fusion"
+    ],
     "examples": [
       "Mặt Trời",
       "Fusion"
@@ -4082,7 +4642,10 @@
     ],
     "domain": "chemistry",
     "subdomain": "astrochemistry",
-    "prerequisites": [],
+    "prerequisites": [
+      "proton",
+      "neutron"
+    ],
     "related": [],
     "examples": [
       "Hạt nhân nguyên tử",
@@ -4101,7 +4664,10 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "rotation",
+      "jovian_planet"
+    ],
     "related": [],
     "examples": [
       "Sao Thổ",
@@ -4120,7 +4686,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "axial_inclination"
+    ],
     "related": [],
     "examples": [
       "23.5°",
@@ -4139,7 +4707,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "eclipse"
+    ],
     "related": [],
     "examples": [
       "Mặt Trăng che sao",
@@ -4160,8 +4730,12 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "crater"
+    ],
+    "related": [
+      "young"
+    ],
     "examples": [
       "Sao Thủy",
       "Callisto"
@@ -4181,7 +4755,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "kuiper_belt",
+      "comet"
+    ],
     "related": [],
     "examples": [
       "Nguồn sao chổi",
@@ -4202,7 +4779,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "star",
+      "molecular_cloud"
+    ],
     "related": [],
     "examples": [
       "Pleiades",
@@ -4221,7 +4801,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "superior_planets"
+    ],
     "related": [],
     "examples": [
       "Sao Hỏa sáng",
@@ -4240,8 +4822,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "gravity"
+    ],
+    "related": [
+      "orbital_period"
+    ],
     "examples": [
       "Mặt Trăng quay quanh Trái Đất",
       "Trái Đất quay quanh Mặt Trời"
@@ -4261,7 +4847,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "orbit"
+    ],
     "related": [],
     "examples": [
       "1 năm",
@@ -4296,7 +4884,9 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "crater"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4311,7 +4901,9 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "stony_iron"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4327,8 +4919,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "astronomical_unit",
+      "arc_second"
+    ],
+    "related": [
+      "proper_motion"
+    ],
     "examples": [],
     "published": true
   },
@@ -4342,8 +4939,14 @@
     ],
     "domain": "astronomy",
     "subdomain": "fundamentals",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "light_year",
+      "parallax",
+      "arc_second"
+    ],
+    "related": [
+      "kiloparsec"
+    ],
     "examples": [],
     "published": true
   },
@@ -4358,7 +4961,9 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "caldera"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4376,7 +4981,9 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "crater"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4392,7 +4999,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "umbra"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4408,8 +5017,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "ellipse",
+      "orbit"
+    ],
+    "related": [
+      "apoapsis"
+    ],
     "examples": [],
     "published": true
   },
@@ -4424,8 +5038,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "periapsis"
+    ],
+    "related": [
+      "apogee"
+    ],
     "examples": [],
     "published": true
   },
@@ -4440,8 +5058,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "periapsis"
+    ],
+    "related": [
+      "aphelion"
+    ],
     "examples": [],
     "published": true
   },
@@ -4456,7 +5078,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "orbit",
+      "gravity"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4472,8 +5097,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "orbit",
+      "elongation"
+    ],
+    "related": [
+      "terminator"
+    ],
     "examples": [],
     "published": true
   },
@@ -4487,8 +5117,12 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "electromagnetic_radiation"
+    ],
+    "related": [
+      "electron_volt"
+    ],
     "examples": [],
     "published": true
   },
@@ -4503,8 +5137,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "star"
+    ],
+    "related": [
+      "sunspot",
+      "granulation"
+    ],
     "examples": [],
     "published": true
   },
@@ -4519,8 +5158,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "orbit"
+    ],
+    "related": [
+      "star"
+    ],
     "examples": [],
     "published": true
   },
@@ -4537,8 +5180,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "red_giant"
+    ],
+    "related": [
+      "white_dwarf"
+    ],
     "examples": [],
     "published": true
   },
@@ -4552,7 +5199,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "accretion",
+      "solar_nebula"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4567,7 +5217,9 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "ionization"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4599,7 +5251,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "axis",
+      "equinox"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4615,8 +5270,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "chromosphere",
+      "magnetic_field"
+    ],
+    "related": [
+      "filament"
+    ],
     "examples": [],
     "published": true
   },
@@ -4633,8 +5293,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "parallax"
+    ],
+    "related": [
+      "radial_velocity"
+    ],
     "examples": [],
     "published": true
   },
@@ -4649,7 +5313,9 @@
     "domain": "physics",
     "subdomain": "electromagnetism",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "neutron"
+    ],
     "examples": [],
     "published": true
   },
@@ -4664,7 +5330,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "molecular_cloud",
+      "gravity"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4679,7 +5348,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "neutron_star",
+      "magnetic_field"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4695,7 +5367,9 @@
     ],
     "domain": "chemistry",
     "subdomain": "geochemistry",
-    "prerequisites": [],
+    "prerequisites": [
+      "lava"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4711,7 +5385,9 @@
     ],
     "domain": "geology",
     "subdomain": "volcanology",
-    "prerequisites": [],
+    "prerequisites": [
+      "volcano"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4727,7 +5403,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "elongation"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4742,7 +5420,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "active_galactic_nucleus",
+      "redshift"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4760,7 +5441,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "doppler_effect",
+      "spectral_line"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4776,7 +5460,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "meteor_shower"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4792,7 +5478,9 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "electromagnetic_radiation"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4810,8 +5498,12 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "magnetosphere"
+    ],
+    "related": [
+      "van_allen_belts"
+    ],
     "examples": [],
     "published": true
   },
@@ -4828,7 +5520,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "active_galactic_nucleus"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4846,8 +5540,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "hr_diagram",
+      "helium"
+    ],
+    "related": [
+      "evolved_star"
+    ],
     "examples": [],
     "published": true
   },
@@ -4862,8 +5561,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "doppler_effect"
+    ],
+    "related": [
+      "blueshift"
+    ],
     "examples": [],
     "published": true
   },
@@ -4880,7 +5583,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "nebula",
+      "dust_grains"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4896,7 +5602,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "orbit",
+      "rotation"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4912,7 +5621,9 @@
     ],
     "domain": "geology",
     "subdomain": "tectonics",
-    "prerequisites": [],
+    "prerequisites": [
+      "tectonic"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4930,8 +5641,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "celestial_equator",
+      "vernal_equinox"
+    ],
+    "related": [
+      "declination"
+    ],
     "examples": [],
     "published": true
   },
@@ -4948,7 +5664,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "tidal_forces",
+      "density"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4964,7 +5683,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "axis"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4980,7 +5701,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "orbit"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -4998,7 +5721,10 @@
     ],
     "domain": "geology",
     "subdomain": "volcanology",
-    "prerequisites": [],
+    "prerequisites": [
+      "volcano",
+      "basalt"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -5016,7 +5742,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "rotation"
+    ],
     "related": [],
     "examples": [
       "Kính thiên văn tự động dùng ngày sao để theo dõi sao chính xác",
@@ -5035,7 +5763,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "event_horizon"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -5053,7 +5783,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "sunspot"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -5071,8 +5803,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "eclipse",
+      "new_moon"
+    ],
+    "related": [
+      "corona"
+    ],
     "examples": [],
     "published": true
   },
@@ -5089,8 +5826,14 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "sunspot",
+      "magnetic_field"
+    ],
+    "related": [
+      "flare_solar",
+      "coronal_mass_ejections"
+    ],
     "examples": [],
     "published": true
   },
@@ -5107,7 +5850,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "molecular_cloud",
+      "gravity"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -5125,7 +5871,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "corona",
+      "plasma"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -5143,7 +5892,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "spectrum",
+      "photon"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -5159,7 +5911,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "spectrum",
+      "spectral_line"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -5175,8 +5930,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "visible_light"
+    ],
+    "related": [
+      "spectroscopy"
+    ],
     "examples": [],
     "published": true
   },
@@ -5193,7 +5952,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "galaxy"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -5209,8 +5970,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "gravity",
+      "nuclear_fusion"
+    ],
+    "related": [
+      "luminosity"
+    ],
     "examples": [],
     "published": true
   },
@@ -5227,8 +5993,12 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "meteorite"
+    ],
+    "related": [
+      "chondrite"
+    ],
     "examples": [
       "Thiên thạch rơi xuống sa mạc Sahara",
       "Mẫu đá thiên thạch tìm thấy ở Nam Cực"
@@ -5248,8 +6018,13 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "stone_meteorite",
+      "iron_meteorite"
+    ],
+    "related": [
+      "pallasite"
+    ],
     "examples": [
       "Thiên thạch pallasite có tinh thể olivin",
       "Mẫu thiên thạch chứa cả kim loại và đá"
@@ -5267,7 +6042,9 @@
     ],
     "domain": "chemistry",
     "subdomain": "atmospheric-chemistry",
-    "prerequisites": [],
+    "prerequisites": [
+      "troposphere"
+    ],
     "related": [],
     "examples": [
       "Máy bay phản lực bay trong tầng bình lưu",
@@ -5286,7 +6063,9 @@
     ],
     "domain": "geology",
     "subdomain": "tectonics",
-    "prerequisites": [],
+    "prerequisites": [
+      "tectonic"
+    ],
     "related": [],
     "examples": [
       "Mảng Thái Bình Dương chìm dưới Nhật Bản",
@@ -5305,8 +6084,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "photosphere",
+      "magnetic_field"
+    ],
+    "related": [
+      "solar_cycle"
+    ],
     "examples": [
       "Quan sát vết đen bằng kính lọc Mặt Trời",
       "Chu kỳ vết đen ~11 năm"
@@ -5324,7 +6108,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "hr_diagram"
+    ],
     "related": [],
     "examples": [
       "Sao Betelgeuse",
@@ -5345,7 +6131,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "conjunction",
+      "inferior_planet"
+    ],
     "related": [],
     "examples": [
       "Sao Hỏa nằm phía sau Mặt Trời",
@@ -5366,7 +6155,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "heliocentric_model",
+      "planet"
+    ],
     "related": [],
     "examples": [
       "Sao Mộc và Sao Thổ",
@@ -5385,8 +6177,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "supergiant",
+      "nuclear_fusion"
+    ],
+    "related": [
+      "supernova_remnant"
+    ],
     "examples": [],
     "published": true
   },
@@ -5403,7 +6200,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "supernova"
+    ],
     "related": [],
     "examples": [
       "Tinh vân Con Cua",
@@ -5424,7 +6223,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "rotation",
+      "tidal_forces"
+    ],
     "related": [],
     "examples": [
       "Mặt Trăng luôn một mặt hướng về Trái Đất",
@@ -5444,7 +6246,10 @@
     "domain": "geology",
     "subdomain": "tectonics",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "subduction",
+      "rift"
+    ],
     "examples": [
       "Động đất do kiến tạo",
       "Dãy Himalaya hình thành"
@@ -5461,7 +6266,9 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "impact_melt_spherule"
+    ],
     "related": [],
     "examples": [
       "Tektite ở Việt Nam",
@@ -5480,8 +6287,14 @@
     ],
     "domain": "astronomy",
     "subdomain": "fundamentals",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "astronomy",
+      "visible_light"
+    ],
+    "related": [
+      "aperture",
+      "eyepiece"
+    ],
     "examples": [],
     "published": true
   },
@@ -5497,7 +6310,9 @@
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "phase"
+    ],
     "examples": [
       "Đường sáng-tối trên Mặt Trăng",
       "Hoàng hôn trên Sao Hỏa"
@@ -5515,7 +6330,9 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "crater"
+    ],
     "related": [],
     "examples": [
       "Lục địa Á-Âu",
@@ -5534,7 +6351,9 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "terrestrial_planet"
+    ],
     "related": [],
     "examples": [
       "Sinh vật terrestrial",
@@ -5555,8 +6374,13 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "planet",
+      "density"
+    ],
+    "related": [
+      "terrestrial"
+    ],
     "examples": [],
     "published": true
   },
@@ -5573,7 +6397,10 @@
     ],
     "domain": "physics",
     "subdomain": "thermodynamics",
-    "prerequisites": [],
+    "prerequisites": [
+      "nuclear_fusion",
+      "kelvin"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -5591,7 +6418,9 @@
     ],
     "domain": "geology",
     "subdomain": "tectonics",
-    "prerequisites": [],
+    "prerequisites": [
+      "gravity"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -5609,7 +6438,9 @@
     ],
     "domain": "geology",
     "subdomain": "tectonics",
-    "prerequisites": [],
+    "prerequisites": [
+      "tidal_forces"
+    ],
     "related": [],
     "examples": [
       "Io nóng do tidal heating",
@@ -5649,7 +6480,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "occultation"
+    ],
     "related": [],
     "examples": [
       "Sao Kim đi qua Mặt Trời",
@@ -5670,7 +6503,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "orbital-mechanics",
-    "prerequisites": [],
+    "prerequisites": [
+      "lagrange_point"
+    ],
     "related": [],
     "examples": [
       "Telesto",
@@ -5689,8 +6524,12 @@
     ],
     "domain": "chemistry",
     "subdomain": "atmospheric-chemistry",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "atmosphere"
+    ],
+    "related": [
+      "stratosphere"
+    ],
     "examples": [
       "Mây và mưa",
       "Thời tiết Trái Đất"
@@ -5708,7 +6547,9 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "pyroclastic"
+    ],
     "related": [],
     "examples": [
       "Đá tuff ở Ý",
@@ -5727,7 +6568,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "electromagnetic_spectrum"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -5744,7 +6587,9 @@
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "penumbra"
+    ],
     "examples": [
       "Nhật thực toàn phần",
       "Bóng tối Mặt Trăng"
@@ -5764,7 +6609,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "fundamentals",
-    "prerequisites": [],
+    "prerequisites": [
+      "sidereal_day"
+    ],
     "related": [],
     "examples": [
       "UTC trong GPS",
@@ -5783,7 +6630,9 @@
     "domain": "geology",
     "subdomain": "planetary-geology",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "rift"
+    ],
     "examples": [
       "Vallis trên Sao Hỏa",
       "Thung lũng sinuous"
@@ -5803,7 +6652,9 @@
     ],
     "domain": "physics",
     "subdomain": "electromagnetism",
-    "prerequisites": [],
+    "prerequisites": [
+      "radiation_belt"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -5821,8 +6672,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "luminosity"
+    ],
+    "related": [
+      "cepheid"
+    ],
     "examples": [],
     "published": true
   },
@@ -5855,7 +6710,9 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "volcano"
+    ],
     "related": [],
     "examples": [
       "Miệng núi lửa Etna",
@@ -5876,7 +6733,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "equinox"
+    ],
     "related": [],
     "examples": [
       "20/3 mỗi năm",
@@ -5897,7 +6756,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "galactic-cosmology",
-    "prerequisites": [],
+    "prerequisites": [
+      "local_group"
+    ],
     "related": [],
     "examples": [
       "Cụm thiên hà Virgo",
@@ -5918,8 +6779,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "electromagnetic_spectrum"
+    ],
+    "related": [
+      "white_light"
+    ],
     "examples": [
       "Cầu vồng",
       "Ánh sáng Mặt Trời"
@@ -5939,7 +6804,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "apparent_magnitude"
+    ],
     "related": [],
     "examples": [
       "Sao Sirius rất sáng",
@@ -5958,8 +6825,12 @@
     ],
     "domain": "geology",
     "subdomain": "volcanology",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "magma"
+    ],
+    "related": [
+      "vent"
+    ],
     "examples": [
       "Núi lửa Hawaii",
       "Núi lửa Sao Hỏa"
@@ -5978,7 +6849,9 @@
     "domain": "astronomy",
     "subdomain": "fundamentals",
     "prerequisites": [],
-    "related": [],
+    "related": [
+      "frequency"
+    ],
     "examples": [
       "Sóng ánh sáng",
       "Sóng radio"
@@ -5998,7 +6871,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
+    "prerequisites": [
+      "red_giant",
+      "density"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -6016,7 +6892,9 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "visible_light"
+    ],
     "related": [],
     "examples": [
       "Ánh sáng Mặt Trời",
@@ -6037,8 +6915,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "stellar-physics",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "supergiant"
+    ],
+    "related": [
+      "solar_wind"
+    ],
     "examples": [
       "Sao WR 104",
       "Sao nóng cực mạnh"
@@ -6058,8 +6940,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "electromagnetic_spectrum"
+    ],
+    "related": [
+      "x_ray_astronomy"
+    ],
     "examples": [],
     "published": true
   },
@@ -6076,8 +6962,13 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "x_ray",
+      "telescope"
+    ],
+    "related": [
+      "x_ray_star"
+    ],
     "examples": [
       "Kính Chandra",
       "Quan sát lỗ đen"
@@ -6097,7 +6988,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "x_ray_astronomy",
+      "neutron_star"
+    ],
     "related": [],
     "examples": [
       "Hệ nhị phân phát tia X",
@@ -6116,7 +7010,9 @@
     ],
     "domain": "geology",
     "subdomain": "planetary-geology",
-    "prerequisites": [],
+    "prerequisites": [
+      "old_surface"
+    ],
     "related": [],
     "examples": [
       "Bề mặt Trái Đất",
@@ -6135,8 +7031,12 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
-    "related": [],
+    "prerequisites": [
+      "celestial_sphere"
+    ],
+    "related": [
+      "nadir"
+    ],
     "examples": [
       "Điểm trên đầu lúc đứng ngoài trời",
       "Quan sát thiên văn"
@@ -6154,7 +7054,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "positional-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "constellation",
+      "celestial_sphere"
+    ],
     "related": [],
     "examples": [],
     "published": true
@@ -6172,7 +7075,10 @@
     ],
     "domain": "astronomy",
     "subdomain": "observational-astronomy",
-    "prerequisites": [],
+    "prerequisites": [
+      "dust_grains",
+      "visible_light"
+    ],
     "related": [],
     "examples": [],
     "published": true

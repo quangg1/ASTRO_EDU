@@ -159,7 +159,8 @@ function resolveEntityLearningLinks({ entityId, panelConfig, modules, hintConcep
  * @param {{ entities: Array<{entityId: string, nameVi?: string, panelConfig?: object}>, modules: object[], courseLessons?: object[] }} input
  */
 function buildLearningLinkCoverage({ entities, modules, courseLessons }) {
-  const knownIds = new Set();
+  // 'sun' là node đồ thị (Mặt Trời luôn có trong cảnh), không nằm trong catalog.
+  const knownIds = new Set(['sun']);
   const rows = (Array.isArray(entities) ? entities : []).map((entity) => {
     const entityId = String(entity?.entityId || '').trim();
     knownIds.add(entityId);

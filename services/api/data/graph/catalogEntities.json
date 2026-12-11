@@ -1,0 +1,427 @@
+{
+  "note": "Bản sao gọn catalog 3D (client/src/data/showcaseCatalogBundle.json) để API dựng đồ thị khi DB chưa seed catalog, và để script kiểm tra entity id. Sinh lại: node scripts/graph-backfill.js --sync-catalog.",
+  "entities": [
+    {
+      "id": "planet-mercury",
+      "name": "Mercury",
+      "group": "planets_moons",
+      "linkedPlanetName": "Mercury"
+    },
+    {
+      "id": "planet-venus",
+      "name": "Venus",
+      "group": "planets_moons",
+      "linkedPlanetName": "Venus"
+    },
+    {
+      "id": "planet-earth",
+      "name": "Earth",
+      "group": "planets_moons",
+      "linkedPlanetName": "Earth"
+    },
+    {
+      "id": "planet-mars",
+      "name": "Mars",
+      "group": "planets_moons",
+      "linkedPlanetName": "Mars"
+    },
+    {
+      "id": "planet-jupiter",
+      "name": "Jupiter",
+      "group": "planets_moons",
+      "linkedPlanetName": "Jupiter"
+    },
+    {
+      "id": "planet-saturn",
+      "name": "Saturn",
+      "group": "planets_moons",
+      "linkedPlanetName": "Saturn"
+    },
+    {
+      "id": "planet-uranus",
+      "name": "Uranus",
+      "group": "planets_moons",
+      "linkedPlanetName": "Uranus"
+    },
+    {
+      "id": "planet-neptune",
+      "name": "Neptune",
+      "group": "planets_moons",
+      "linkedPlanetName": "Neptune"
+    },
+    {
+      "id": "moon-luna",
+      "name": "Moon",
+      "group": "planets_moons",
+      "linkedPlanetName": "Earth"
+    },
+    {
+      "id": "moon-phobos",
+      "name": "Phobos",
+      "group": "planets_moons",
+      "linkedPlanetName": "Mars"
+    },
+    {
+      "id": "moon-deimos",
+      "name": "Deimos",
+      "group": "planets_moons",
+      "linkedPlanetName": "Mars"
+    },
+    {
+      "id": "moon-io",
+      "name": "Io",
+      "group": "planets_moons",
+      "linkedPlanetName": "Jupiter"
+    },
+    {
+      "id": "moon-europa",
+      "name": "Europa",
+      "group": "planets_moons",
+      "linkedPlanetName": "Jupiter"
+    },
+    {
+      "id": "moon-ganymede",
+      "name": "Ganymede",
+      "group": "planets_moons",
+      "linkedPlanetName": "Jupiter"
+    },
+    {
+      "id": "moon-callisto",
+      "name": "Callisto",
+      "group": "planets_moons",
+      "linkedPlanetName": "Jupiter"
+    },
+    {
+      "id": "moon-mimas",
+      "name": "Mimas",
+      "group": "planets_moons",
+      "linkedPlanetName": "Saturn"
+    },
+    {
+      "id": "moon-enceladus",
+      "name": "Enceladus",
+      "group": "planets_moons",
+      "linkedPlanetName": "Saturn"
+    },
+    {
+      "id": "moon-tethys",
+      "name": "Tethys",
+      "group": "planets_moons",
+      "linkedPlanetName": "Saturn"
+    },
+    {
+      "id": "moon-dione",
+      "name": "Dione",
+      "group": "planets_moons",
+      "linkedPlanetName": "Saturn"
+    },
+    {
+      "id": "moon-rhea",
+      "name": "Rhea",
+      "group": "planets_moons",
+      "linkedPlanetName": "Saturn"
+    },
+    {
+      "id": "moon-titan",
+      "name": "Titan",
+      "group": "planets_moons",
+      "linkedPlanetName": "Saturn"
+    },
+    {
+      "id": "moon-iapetus",
+      "name": "Iapetus",
+      "group": "planets_moons",
+      "linkedPlanetName": "Saturn"
+    },
+    {
+      "id": "moon-miranda",
+      "name": "Miranda",
+      "group": "planets_moons",
+      "linkedPlanetName": "Uranus"
+    },
+    {
+      "id": "moon-ariel",
+      "name": "Ariel",
+      "group": "planets_moons",
+      "linkedPlanetName": "Uranus"
+    },
+    {
+      "id": "moon-umbriel",
+      "name": "Umbriel",
+      "group": "planets_moons",
+      "linkedPlanetName": "Uranus"
+    },
+    {
+      "id": "moon-titania",
+      "name": "Titania",
+      "group": "planets_moons",
+      "linkedPlanetName": "Uranus"
+    },
+    {
+      "id": "moon-oberon",
+      "name": "Oberon",
+      "group": "planets_moons",
+      "linkedPlanetName": "Uranus"
+    },
+    {
+      "id": "moon-triton",
+      "name": "Triton",
+      "group": "planets_moons",
+      "linkedPlanetName": "Neptune"
+    },
+    {
+      "id": "dwarf-pluto",
+      "name": "Pluto",
+      "group": "dwarf_asteroids"
+    },
+    {
+      "id": "moon-charon",
+      "name": "Charon",
+      "group": "dwarf_asteroids"
+    },
+    {
+      "id": "dwarf-ceres",
+      "name": "Ceres",
+      "group": "dwarf_asteroids"
+    },
+    {
+      "id": "dwarf-eris",
+      "name": "Eris",
+      "group": "dwarf_asteroids"
+    },
+    {
+      "id": "dwarf-haumea",
+      "name": "Haumea",
+      "group": "dwarf_asteroids"
+    },
+    {
+      "id": "dwarf-makemake",
+      "name": "Makemake",
+      "group": "dwarf_asteroids"
+    },
+    {
+      "id": "asteroid-bennu",
+      "name": "Bennu",
+      "group": "dwarf_asteroids"
+    },
+    {
+      "id": "asteroid-psyche",
+      "name": "Psyche",
+      "group": "dwarf_asteroids"
+    },
+    {
+      "id": "comet-halley",
+      "name": "Halley",
+      "group": "comets"
+    },
+    {
+      "id": "comet-tempel1",
+      "name": "Tempel 1",
+      "group": "comets"
+    },
+    {
+      "id": "comet-67p",
+      "name": "67P/C-G",
+      "group": "comets"
+    },
+    {
+      "id": "comet-halebopp",
+      "name": "Hale-Bopp",
+      "group": "comets"
+    },
+    {
+      "id": "comet-encke",
+      "name": "Encke",
+      "group": "comets"
+    },
+    {
+      "id": "sc-voyager1",
+      "name": "Voyager 1",
+      "group": "spacecraft"
+    },
+    {
+      "id": "sc-voyager2",
+      "name": "Voyager 2",
+      "group": "spacecraft"
+    },
+    {
+      "id": "sc-juno",
+      "name": "Juno",
+      "group": "spacecraft",
+      "linkedPlanetName": "Jupiter"
+    },
+    {
+      "id": "sc-cassini",
+      "name": "Cassini",
+      "group": "spacecraft",
+      "linkedPlanetName": "Saturn"
+    },
+    {
+      "id": "sc-galileo",
+      "name": "Galileo",
+      "group": "spacecraft",
+      "linkedPlanetName": "Jupiter"
+    },
+    {
+      "id": "sc-pioneer10",
+      "name": "Pioneer 10",
+      "group": "spacecraft"
+    },
+    {
+      "id": "sc-lucy",
+      "name": "Lucy",
+      "group": "spacecraft"
+    },
+    {
+      "id": "sc-psyche",
+      "name": "Psyche Mission",
+      "group": "spacecraft"
+    },
+    {
+      "id": "sc-artemis1",
+      "name": "Artemis I",
+      "group": "spacecraft",
+      "linkedPlanetName": "Earth"
+    },
+    {
+      "id": "sc-artemis2",
+      "name": "Artemis II",
+      "group": "spacecraft",
+      "linkedPlanetName": "Earth"
+    },
+    {
+      "id": "sc-iss",
+      "name": "International Space Station",
+      "group": "spacecraft",
+      "linkedPlanetName": "Earth"
+    },
+    {
+      "id": "sc-jwst",
+      "name": "James Webb Space Telescope",
+      "group": "spacecraft",
+      "linkedPlanetName": "Earth"
+    },
+    {
+      "id": "sc-hubble",
+      "name": "Hubble Space Telescope",
+      "group": "spacecraft",
+      "linkedPlanetName": "Earth"
+    },
+    {
+      "id": "sc-dscovr",
+      "name": "DSCOVR",
+      "group": "spacecraft",
+      "linkedPlanetName": "Earth"
+    },
+    {
+      "id": "sc-mro",
+      "name": "Mars Reconnaissance Orbiter",
+      "group": "spacecraft",
+      "linkedPlanetName": "Mars"
+    },
+    {
+      "id": "sc-mars_odyssey",
+      "name": "Mars Odyssey",
+      "group": "spacecraft",
+      "linkedPlanetName": "Mars"
+    },
+    {
+      "id": "sc-mars_global_surveyor",
+      "name": "Mars Global Surveyor",
+      "group": "spacecraft",
+      "linkedPlanetName": "Mars"
+    },
+    {
+      "id": "sc-magellan",
+      "name": "Magellan",
+      "group": "spacecraft",
+      "linkedPlanetName": "Venus"
+    },
+    {
+      "id": "sc-messenger",
+      "name": "MESSENGER",
+      "group": "spacecraft",
+      "linkedPlanetName": "Mercury"
+    },
+    {
+      "id": "sc-lro",
+      "name": "Lunar Reconnaissance Orbiter",
+      "group": "spacecraft",
+      "linkedPlanetName": "Earth"
+    },
+    {
+      "id": "sc-ladee",
+      "name": "LADEE",
+      "group": "spacecraft",
+      "linkedPlanetName": "Earth"
+    },
+    {
+      "id": "sc-parker_solar_probe",
+      "name": "Parker Solar Probe",
+      "group": "spacecraft"
+    },
+    {
+      "id": "sc-osiris_rex",
+      "name": "OSIRIS-REx",
+      "group": "spacecraft"
+    },
+    {
+      "id": "sc-dawn",
+      "name": "Dawn",
+      "group": "spacecraft"
+    },
+    {
+      "id": "sc-deep_space_1",
+      "name": "Deep Space 1",
+      "group": "spacecraft"
+    },
+    {
+      "id": "sc-stardust",
+      "name": "Stardust",
+      "group": "spacecraft"
+    },
+    {
+      "id": "sc-perseverance",
+      "name": "Perseverance",
+      "group": "spacecraft",
+      "linkedPlanetName": "Mars"
+    },
+    {
+      "id": "sc-ingenuity",
+      "name": "Ingenuity",
+      "group": "spacecraft",
+      "linkedPlanetName": "Mars"
+    },
+    {
+      "id": "sc-apollo_lunar_module",
+      "name": "Apollo Lunar Module",
+      "group": "spacecraft",
+      "linkedPlanetName": "Earth"
+    },
+    {
+      "id": "asteroid-eros",
+      "name": "Eros",
+      "group": "dwarf_asteroids"
+    },
+    {
+      "id": "asteroid-itokawa",
+      "name": "Itokawa",
+      "group": "dwarf_asteroids"
+    },
+    {
+      "id": "asteroid-vesta",
+      "name": "Vesta",
+      "group": "dwarf_asteroids"
+    },
+    {
+      "id": "asteroid-toutatis",
+      "name": "Toutatis",
+      "group": "dwarf_asteroids"
+    },
+    {
+      "id": "asteroid-kleopatra",
+      "name": "Kleopatra",
+      "group": "dwarf_asteroids"
+    }
+  ]
+}

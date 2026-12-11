@@ -22,7 +22,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 | `/calendar` | 19 | astronomy-calendar | /api/astronomy-calendar | — |
 | `/community/[slug]` | 1026 | auth, community, onboarding | /api/admin, /api/comments, /api/community, /api/forums, /api/news, /api/onboarding, /api/posts | MISSING |
 | `/community` | 308 | community | /api/comments, /api/community, /api/forums, /api/news, /api/posts | — |
-| `/community/post/[id]` | 371 | auth, community | /api/admin, /api/comments, /api/community, /api/forums, /api/news, /api/posts | — |
+| `/community/post/[id]` | 382 | auth, community, graph | /api/admin, /api/comments, /api/community, /api/forums, /api/graph, /api/news, /api/posts | — |
 | `/community/search` | 148 | community | /api/comments, /api/community, /api/forums, /api/news, /api/posts | — |
 | `/community/tags/[tag]` | 52 | community | /api/comments, /api/community, /api/forums, /api/news, /api/posts | — |
 | `/cosmos` | 157 | onboarding | /api/onboarding | — |
@@ -218,11 +218,11 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 ### `/community/post/[id]`
 
-- **page:** `src/app/community/post/[id]/page.tsx` (371 lines)
-- **features:** `auth`, `community`
-- **entry:** `@/features/auth/public`, `@/features/community/public`
+- **page:** `src/app/community/post/[id]/page.tsx` (382 lines)
+- **features:** `auth`, `community`, `graph`
+- **entry:** `@/features/auth/public`, `@/features/community/public`, `@/features/graph/public`
 - **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
-- **backend:** `/api/admin` (admin), `/api/comments` (community), `/api/community` (community), `/api/forums` (community), `/api/news` (community), `/api/posts` (community)
+- **backend:** `/api/admin` (admin), `/api/comments` (community), `/api/community` (community), `/api/forums` (community), `/api/graph` (graph), `/api/news` (community), `/api/posts` (community)
 
 ### `/community/search`
 

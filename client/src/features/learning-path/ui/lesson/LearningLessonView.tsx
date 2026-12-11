@@ -13,6 +13,7 @@ import type {
   LessonItem,
 } from '@/features/learning-path/data/learningPathCurriculum'
 import { DEPTH_META, getLessonNeighbors, getLessonById } from '@/features/learning-path/data/learningPathCurriculum'
+import { RelatedRail, lpLessonUrn } from '@/features/graph/public'
 import {
   buildLessonSectionTocNavItems,
   groupLessonSectionTocItems,
@@ -933,6 +934,13 @@ export function LearningLessonView({
         {(done || mastered) && !(recallGateActive && !mastered) ? (
           <LessonNextStepPanel lessonId={lesson.id} lessonTitle={lesson.titleVi || lesson.title} />
         ) : null}
+
+        <RelatedRail
+          urn={lpLessonUrn(lesson.id)}
+          title="Liên quan tới bài này"
+          exclude={['path']}
+          className="mb-10 rounded-2xl border border-ds-border bg-ds-surface/30 p-4 sm:p-5"
+        />
 
         <nav className="flex flex-col sm:flex-row gap-4 sm:justify-between">
           {prev ? (

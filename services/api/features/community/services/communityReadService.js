@@ -106,6 +106,22 @@ async function listPostsForRagIndex({ discussionLimit = 500, newsLimit = 300 } =
   };
 }
 
+/**
+ * Thảo luận gắn với bài Lộ trình (learningLessonId) — nguồn cạnh "mentions" của đồ thị tri thức.
+ */
+async function listLessonDiscussionPosts({ limit = 2000 } = {}) {
+  const posts = await postRepository.findMany(
+    { learningLessonId: { $nin: [null, ''] }, isHidden: { $ne: true } },
+    { sort: { voteCount: -1, createdAt: -1 }, limit: Math.min(5000, Math.max(1, limit)) },
+  );
+  return posts.map((p) => ({
+    id: String(p._id),
+    title: String(p.title || ''),
+    learningLessonId: String(p.learningLessonId || ''),
+    forumName: p.contextTitle ? String(p.contextTitle) : '',
+  }));
+}
+
 function countPostsByAuthor(authorId) {
   if (!authorId) return Promise.resolve(0);
   return postRepository.count({ authorId: String(authorId) });
@@ -121,6 +137,7 @@ module.exports = {
   listVisiblePostsByIds,
   listTopDiscussionThreads,
   listPostsForRagIndex,
+  listLessonDiscussionPosts,
   countPostsByAuthor,
   countCommentsByAuthor,
 };

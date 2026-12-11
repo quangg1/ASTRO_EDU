@@ -17,6 +17,7 @@ import {
   X,
 } from 'lucide-react'
 import { useAuthStore } from '@/features/auth/public'
+import { EVENT_TYPE_CONCEPTS, RelatedRail, urnOf } from '@/features/graph/public'
 import type { AstronomyCalendarEvent, AstronomyEventEngagement } from '../types'
 import { remindAstronomyEvent } from '../api/astronomyCalendarApi'
 import { eventKindLabel, checkInHintVi } from '../lib/eventUi'
@@ -221,6 +222,15 @@ export function AstronomyEventDetailSheet({ event, open, onClose }: Props) {
               </p>
             </section>
           ) : null}
+
+          <RelatedRail
+            urn={urnOf('event', event.id)}
+            fallbackUrn={urnOf('concept', EVENT_TYPE_CONCEPTS[event.type]?.[0])}
+            title="Hiểu sâu hơn"
+            variant="panel"
+            kinds={['lesson', 'concept', 'entity']}
+            className="mt-5"
+          />
 
           <div className="mt-6 flex flex-wrap gap-2">
             <Link

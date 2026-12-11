@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { RelatedRail, urnOf } from '@/features/graph/public'
 import ForceGraph2D, { type ForceGraphMethods } from 'react-force-graph-2d'
 import * as d3 from 'd3-force'
 import { loadLessonCompletion, useLearningPath } from '@/features/learning-path/public'
@@ -869,6 +870,14 @@ export default function KnowledgeStarMap() {
                       </button>
                     ) : null}
                   </section>
+
+                  <RelatedRail
+                    urn={urnOf('concept', selectedConcept.id)}
+                    title="Học & thấy ở đâu"
+                    variant="panel"
+                    kinds={['lesson', 'entity', 'event', 'post']}
+                    className="border-t border-ds-border pt-4"
+                  />
 
                   {viewMode === 'full' ? (
                     <button

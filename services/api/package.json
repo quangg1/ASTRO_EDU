@@ -24,7 +24,8 @@
     "purge-news": "node scripts/purge-news-posts.js",
     "cleanup:assignment-staging": "node features/courses/workers/cleanupOrphanUploads.js",
     "index:lp-rag": "node scripts/index-lp-lessons-rag.js",
-    "rag:reindex-full": "node scripts/rebuild-project-rag.js"
+    "rag:reindex-full": "node scripts/rebuild-project-rag.js",
+    "graph:backfill": "node scripts/graph-backfill.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1009.0",

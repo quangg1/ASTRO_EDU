@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useMemo, useState } from 'react'
+import { RelatedRail, urnOf } from '@/features/graph/public'
 import { ShowcaseEntityPanel } from '@/components/3d/showcase/ShowcaseEntityPanel'
 import {
   listShowcaseSatellitesForPlanet,
@@ -451,6 +452,11 @@ export function ExploreShowcaseOverlay(props: Props) {
                 onStepAction={panelLearning.onStepAction}
                 loggedIn={Boolean(user)}
               />
+            }
+            relatedSlot={
+              activeResolved ? (
+                <RelatedRail urn={urnOf('entity', showcaseActiveItemId)} variant="panel" exclude={['path']} />
+              ) : null
             }
             conceptChipsSlot={
               <ExploreConceptChips

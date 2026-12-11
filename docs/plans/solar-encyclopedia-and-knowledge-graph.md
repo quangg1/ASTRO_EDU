@@ -72,6 +72,18 @@ article:planet-saturn        journey:saturn-rings          constellation:ori
 3. Course lesson schema thêm `conceptIds`, `sceneContext` (dùng chung schema với LP).
 4. Earth: gộp `?stage=` và `?history=1`; stage/fossil → cạnh `illustrates` tới concept địa chất/sinh học.
 
+### A.5 Trạng thái P3 (2026-12-11) — đã làm
+
+| Phần | Ở đâu |
+|---|---|
+| URN, `KnowledgeEdge`, projector, chỉ mục + hàng xóm + tìm kiếm (hàm thuần, dùng chung API/client/script) | `packages/contracts/src/{urn,knowledgeGraph,graphProjectors}.ts` |
+| `/api/graph/neighbors`, `/search`, `/snapshot`, `/edges` (Studio) + model `KnowledgeEdge`; cache 5 phút, mỗi nguồn hỏng chỉ mất phần của nó | `services/api/features/graph/` |
+| Backfill: 181/181 bài LP có concept thật (524 liên kết, bỏ `astronomy_fundamentals`), 75 bài có cảnh 3D (sửa bài Mặt Trời → `sun`); 517 cạnh prerequisite/related cho concept (không vòng) | `services/api/data/graph/*.json`, `scripts/graph-backfill.js` (`--apply-json` đã chạy; **DB đang chạy cần `--apply-db`**) |
+| `<RelatedRail urn>`: API trước, lỗi thì snapshot tĩnh `public/data/graph/v1/graph.json` (627 node, 1535 cạnh, 29 KB gzip) | `client/src/features/graph/`, `npm run build:graph-snapshot` |
+| Gắn ở: bài Lộ trình, bài Khóa học, panel thiên thể Explore, bản đồ sao (concept), chi tiết sự kiện lịch, bài thảo luận | — |
+
+Chưa làm: hàng chờ duyệt `ai-suggested` trong Studio, `/search` dùng `/api/graph/search`, `<ConceptTerm>` inline, URN cho saved items / gem reason, nút Earth `stage`/fossil, chòm sao.
+
 ---
 
 ## B. Bách khoa Hệ Mặt Trời + hệ thống học

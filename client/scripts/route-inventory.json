@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T11:23:14.128Z",
+  "generatedAt": "2026-12-11T07:47:32.006Z",
   "routes": [
     {
       "route": "/admin/astronomy-calendar",
@@ -1709,15 +1709,17 @@
     {
       "route": "/community/post/[id]",
       "page": "src/app/community/post/[id]/page.tsx",
-      "lineCount": 371,
+      "lineCount": 382,
       "hasTrace": false,
       "features": [
         "auth",
-        "community"
+        "community",
+        "graph"
       ],
       "entryPoints": [
         "@/features/auth/public",
-        "@/features/community/public"
+        "@/features/community/public",
+        "@/features/graph/public"
       ],
       "apiFiles": [
         "src/features/auth/api/authApi.ts",
@@ -1726,7 +1728,8 @@
         "src/features/auth/api/teacherApplicationsApi.ts",
         "src/features/auth/api/teacherProfileApi.ts",
         "src/features/community/api/communityApi.ts",
-        "src/features/community/api/moderationApi.ts"
+        "src/features/community/api/moderationApi.ts",
+        "src/features/graph/api/graphApi.ts"
       ],
       "apiPaths": [
         "/api/admin/teacher-applications",
@@ -1758,6 +1761,7 @@
         "/cv-reviewed",
         "/forums",
         "/forums/",
+        "/graph",
         "/helpful",
         "/hidden",
         "/news",
@@ -1775,12 +1779,14 @@
         "/api/comments",
         "/api/community",
         "/api/forums",
+        "/api/graph",
         "/api/news",
         "/api/posts"
       ],
       "backendFeatures": [
         "admin",
-        "community"
+        "community",
+        "graph"
       ]
     },
     {
@@ -3021,10 +3027,12 @@
         "/explore/contextual-quiz/",
         "/explore/learning-links/",
         "/explore/learning-links/by-lesson",
+        "/explore/learning-links/coverage",
         "/gems",
         "/gems/shop/bootstrap",
         "/gems/shop/catalog",
         "/jpl",
+        "/learn/",
         "/learner-tiers",
         "/learning-path",
         "/lessons/",
@@ -3481,7 +3489,7 @@
     {
       "route": "/",
       "page": "src/app/page.tsx",
-      "lineCount": 33,
+      "lineCount": 35,
       "hasTrace": false,
       "features": [],
       "entryPoints": [],
@@ -3882,14 +3890,16 @@
     {
       "route": "/studio/[slug]",
       "page": "src/app/studio/[slug]/page.tsx",
-      "lineCount": 919,
+      "lineCount": 927,
       "hasTrace": false,
       "features": [
         "auth",
+        "content3d/showcase",
         "courses"
       ],
       "entryPoints": [
         "@/features/auth/public",
+        "@/features/content3d/showcase/public",
         "@/features/courses/public"
       ],
       "apiFiles": [
@@ -3898,6 +3908,11 @@
         "src/features/auth/api/teacherApplicationMediaApi.ts",
         "src/features/auth/api/teacherApplicationsApi.ts",
         "src/features/auth/api/teacherProfileApi.ts",
+        "src/features/content3d/showcase/api/entityLearningLinksApi.ts",
+        "src/features/content3d/showcase/api/exploreContextualQuizApi.ts",
+        "src/features/content3d/showcase/api/showcaseCatalogApi.ts",
+        "src/features/content3d/showcase/api/showcaseEntitiesApi.ts",
+        "src/features/content3d/showcase/api/showcaseOrbitsApi.ts",
         "src/features/courses/api/cohortApi.ts",
         "src/features/courses/api/coursesApi.ts"
       ],
@@ -3946,8 +3961,14 @@
         "/editor/all",
         "/enroll",
         "/exam/",
+        "/explore/contextual-quiz/",
+        "/explore/learning-links/",
+        "/explore/learning-links/by-lesson",
+        "/explore/learning-links/coverage",
         "/grade",
         "/home",
+        "/jpl",
+        "/learn/",
         "/progress",
         "/progress/complete",
         "/quiz-attempts",
@@ -3956,11 +3977,15 @@
         "/schedules/apply-weekly",
         "/schedules/copy-from",
         "/session",
+        "/showcase-catalog",
+        "/showcase-entities",
+        "/showcase-orbits",
         "/staging-files",
         "/submissions",
         "/submissions/",
         "/submit",
         "/syllabus",
+        "/sync-entity",
         "/tracks",
         "/tracks/",
         "/tutorials",
@@ -3974,10 +3999,16 @@
       "backendMounts": [
         "/api/admin",
         "/api/courses",
+        "/api/explore/contextual-quiz",
+        "/api/explore/learning-links",
+        "/api/showcase-catalog",
+        "/api/showcase-entities",
+        "/api/showcase-orbits",
         "/api/tutorials"
       ],
       "backendFeatures": [
         "admin",
+        "content3d",
         "courses"
       ]
     },
@@ -4065,6 +4096,49 @@
       ]
     },
     {
+      "route": "/studio/learning-links",
+      "page": "src/app/studio/learning-links/page.tsx",
+      "lineCount": 6,
+      "hasTrace": false,
+      "features": [
+        "content3d/showcase"
+      ],
+      "entryPoints": [
+        "@/features/content3d/showcase/public"
+      ],
+      "apiFiles": [
+        "src/features/content3d/showcase/api/entityLearningLinksApi.ts",
+        "src/features/content3d/showcase/api/exploreContextualQuizApi.ts",
+        "src/features/content3d/showcase/api/showcaseCatalogApi.ts",
+        "src/features/content3d/showcase/api/showcaseEntitiesApi.ts",
+        "src/features/content3d/showcase/api/showcaseOrbitsApi.ts"
+      ],
+      "apiPaths": [
+        "/editor",
+        "/editor/",
+        "/explore/contextual-quiz/",
+        "/explore/learning-links/",
+        "/explore/learning-links/by-lesson",
+        "/explore/learning-links/coverage",
+        "/jpl",
+        "/learn/",
+        "/showcase-catalog",
+        "/showcase-entities",
+        "/showcase-orbits",
+        "/sync-entity"
+      ],
+      "backendMounts": [
+        "/api/explore/contextual-quiz",
+        "/api/explore/learning-links",
+        "/api/showcase-catalog",
+        "/api/showcase-entities",
+        "/api/showcase-orbits"
+      ],
+      "backendFeatures": [
+        "content3d"
+      ]
+    },
+    {
       "route": "/studio/learning-path",
       "page": "src/app/studio/learning-path/page.tsx",
       "lineCount": 6,
@@ -4099,7 +4173,7 @@
     {
       "route": "/studio",
       "page": "src/app/studio/page.tsx",
-      "lineCount": 744,
+      "lineCount": 771,
       "hasTrace": false,
       "features": [
         "auth",
@@ -4222,7 +4296,9 @@
         "/explore/contextual-quiz/",
         "/explore/learning-links/",
         "/explore/learning-links/by-lesson",
+        "/explore/learning-links/coverage",
         "/jpl",
+        "/learn/",
         "/showcase-catalog",
         "/showcase-entities",
         "/showcase-orbits",
@@ -4296,9 +4372,11 @@
         "/explore/contextual-quiz/",
         "/explore/learning-links/",
         "/explore/learning-links/by-lesson",
+        "/explore/learning-links/coverage",
         "/explore/passport",
         "/explore/sky-targets",
         "/jpl",
+        "/learn/",
         "/learning-path",
         "/lessons/",
         "/recall-quiz",
