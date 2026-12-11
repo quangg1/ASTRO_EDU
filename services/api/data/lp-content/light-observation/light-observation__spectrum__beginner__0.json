@@ -1,0 +1,140 @@
+{
+  "id": "light-observation__spectrum__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ một tia sáng đến cả dải cầu vồng",
+      "html": "<p>Sau cơn mưa, những giọt nước lơ lửng trong không khí biến ánh nắng thành cầu vồng. NASA mô tả mỗi giọt nước ở đó hoạt động như một lăng kính thuỷ tinh nhỏ: nó tách chùm sáng thành các màu thành phần. Điều bạn thấy trên bầu trời chính là một <strong>quang phổ (spectrum)</strong>, tức dải các màu mà một nguồn sáng chứa.</p><p>Việc nghiên cứu ánh sáng bằng cách tách nó ra như vậy bắt đầu từ Isaac Newton, trong thế kỷ 17, và đến nay là công cụ chính của thiên văn học. Vì sao? Vì không ai bay tới ngôi sao để lấy mẫu; ánh sáng là thứ duy nhất ta nhận được, và quang phổ của nó chứa gần như mọi thông tin ta có. Bài này bắt đầu với dạng quang phổ đơn giản nhất: dải màu liên tục.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Ánh sáng trắng thực chất là hỗn hợp của nhiều màu, và lăng kính chỉ tách chúng ra.",
+        "Các màu trong dải ánh sáng thấy được xếp theo bước sóng như thế nào.",
+        "Quang phổ liên tục là gì, và vật nào tạo ra nó.",
+        "Nhiệt độ của một vật quyết định ánh sáng nó phát ra, nhờ đó ta đo được nhiệt độ của sao từ xa."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ánh sáng trắng không “trắng” như ta tưởng",
+      "html": "<p><strong>Ánh sáng trắng</strong> là ánh sáng chứa đủ mọi màu của vùng nhìn thấy, trộn lẫn với nhau nên mắt ta thấy là trắng. Ánh sáng Mặt Trời thuộc loại này. Khi chùm sáng trắng đi qua lăng kính, mỗi màu ứng với một bước sóng khác nhau và bị lệch hướng khác nhau, nên các màu tách ra thành dải. Lăng kính không tạo ra màu mới; nó chỉ phơi bày những màu đã có sẵn trong ánh sáng. Ngoài lăng kính, người ta còn dùng cách tử nhiễu xạ (một tấm có hàng nghìn vạch khắc rất mịn) để cùng mục đích đó.</p><p>Dải màu này chính là phần <strong>ánh sáng thấy được</strong> của quang phổ, khoảng từ 380 đến 700 nm theo NASA (các nguồn khác đẩy giới hạn đỏ tới 750–780 nm, vì mắt người nhạy giảm dần ở đầu này).</p>"
+    },
+    {
+      "type": "image",
+      "title": "Dải màu của ánh sáng thấy được",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Linear_visible_spectrum.svg",
+      "caption": "Dải ánh sáng thấy được từ 380 đến 750 nm, các khoảng màu lấy theo CRC Handbook. Ảnh: Gringer, Wikimedia Commons (phạm vi công cộng).",
+      "imageWidthPct": 100
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Các màu xếp theo bước sóng",
+      "html": "<p>Mỗi màu ứng với một khoảng bước sóng. Theo bảng màu trong ảnh trên: tím khoảng 380–450 nm, lam 450–495 nm, lục 495–570 nm, vàng 570–590 nm, cam 590–620 nm, đỏ 620–750 nm. Các ranh giới này chỉ là quy ước gần đúng, vì màu chuyển dần từ màu này sang màu khác. Đây là điểm khác với hình dung quen thuộc về “bảy sắc cầu vồng”: thực tế quang phổ là một dải <strong>liên tục</strong>, có vô số sắc độ giữa hai màu bất kỳ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quang phổ liên tục: vật nóng phát ra mọi màu",
+      "html": "<p>Khi một vật rắn, lỏng hoặc khí rất đặc bị đun nóng, nó phát sáng ở mọi bước sóng; quang phổ thu được là một dải mượt, không bị đứt đoạn, gọi là <strong>quang phổ liên tục</strong>. Bóng đèn dây tóc và các ngôi sao đều là những ví dụ. Theo NASA, dải màu mà ngôi sao phát ra phụ thuộc vào nhiệt độ của nó: một ngôi sao 8.000 K trông xanh hơn và sáng hơn một ngôi sao 3.000 K, vốn đỏ hơn và mờ hơn.</p><p>Quy luật này đảo ngược trực giác thường ngày: trong đời sống ta gán màu đỏ với “nóng”, nhưng với sao, <strong>xanh mới là nóng hơn</strong>. Có thể ước lượng bước sóng mà vật phát sáng mạnh nhất bằng cách chia một hằng số cho nhiệt độ: bước sóng đỉnh ≈ 2.898.000 ÷ T, với kết quả tính bằng nanômét và T tính bằng kenvin (K).</p><h4>Ví dụ: Mặt Trời và cơ thể người</h4><p>Mặt Trời có nhiệt độ bề mặt hiệu dụng khoảng 5.778 K, cho bước sóng đỉnh 2.898.000 ÷ 5.778 ≈ <strong>501 nm</strong>, nằm ở vùng lục. Dù vậy Mặt Trời trông trắng, không phải lục, vì nó phát cả đủ các màu khác với cường độ xấp xỉ; trộn lại là trắng. Cơ thể người khoảng 300 K cho bước sóng đỉnh ≈ 9.700 nm (9,7 µm), tức hồng ngoại: mắt ta không thấy, nhưng camera hồng ngoại thấy được ta.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "title": "Bước sóng phát sáng mạnh nhất (nm) theo nhiệt độ vật (K) — tính theo Wien",
+      "caption": "Nguồn: tính theo định luật dịch chuyển Wien, bước sóng đỉnh = 2.897.771,955 nm·K ÷ T (Wikipedia, Wien's displacement law).",
+      "chartData": [
+        {
+          "x": 3000,
+          "y": 966
+        },
+        {
+          "x": 4000,
+          "y": 724
+        },
+        {
+          "x": 5000,
+          "y": 580
+        },
+        {
+          "x": 6000,
+          "y": 483
+        },
+        {
+          "x": 8000,
+          "y": 362
+        },
+        {
+          "x": 10000,
+          "y": 290
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc biểu đồ",
+      "html": "<p>Đường đi xuống từ trái sang phải: vật càng nóng, đỉnh phát sáng càng dịch về bước sóng ngắn. Ở 3.000 K đỉnh nằm ở khoảng 966 nm, thuộc hồng ngoại gần, nên một ngôi sao như vậy phát nhiều năng lượng ở vùng mắt không thấy và phần nhìn thấy nghiêng về đỏ. Ở 8.000 K đỉnh là 362 nm, trong tử ngoại, nhưng phần đuôi của quang phổ vẫn trải qua lam nên sao trông xanh trắng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Lăng kính tạo ra màu.” Không đúng: ánh sáng trắng đã chứa sẵn các màu, lăng kính chỉ tách chúng theo bước sóng. “Cầu vồng có đúng bảy màu.” Quang phổ là một dải liên tục; việc chia thành bảy hay sáu màu chỉ là quy ước. “Sao đỏ nóng hơn sao xanh.” Ngược lại: sao xanh nóng hơn sao đỏ."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Quang phổ là dải các màu (bước sóng) mà một nguồn sáng chứa; lăng kính hoặc cách tử nhiễu xạ dùng để tách ánh sáng.",
+        "Ánh sáng trắng là hỗn hợp của mọi màu thấy được; khoảng thấy được là khoảng 380–700 nm.",
+        "Vật rắn, lỏng hoặc khí đặc nóng phát quang phổ liên tục, không đứt đoạn.",
+        "Nhiệt độ càng cao, đỉnh phát sáng càng về bước sóng ngắn: sao xanh nóng hơn sao đỏ; Mặt Trời (≈ 5.778 K) có đỉnh ≈ 501 nm."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Visible Light: <a href=\"https://science.nasa.gov/ems/09_visiblelight/\">https://science.nasa.gov/ems/09_visiblelight/</a></li><li>NASA Webb — Spectroscopy 101: Types of Spectra and Spectroscopy: <a href=\"https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-types-of-spectra-and-spectroscopy\">https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-types-of-spectra-and-spectroscopy</a></li><li>NASA Science — Hubble: Spectroscopy: <a href=\"https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-spectroscopy/\">https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-spectroscopy/</a></li><li>Wikipedia — Wien's displacement law: <a href=\"https://en.wikipedia.org/wiki/Wien%27s_displacement_law\">https://en.wikipedia.org/wiki/Wien%27s_displacement_law</a></li><li>Wikimedia Commons — Linear visible spectrum: <a href=\"https://commons.wikimedia.org/wiki/File:Linear_visible_spectrum.svg\">https://commons.wikimedia.org/wiki/File:Linear_visible_spectrum.svg</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Visible Light",
+      "url": "https://science.nasa.gov/ems/09_visiblelight/"
+    },
+    {
+      "label": "NASA Webb — Spectroscopy 101: Types of Spectra and Spectroscopy",
+      "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-types-of-spectra-and-spectroscopy"
+    },
+    {
+      "label": "NASA Science — Hubble: Spectroscopy",
+      "url": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-spectroscopy/"
+    },
+    {
+      "label": "Wikipedia — Wien's displacement law",
+      "url": "https://en.wikipedia.org/wiki/Wien%27s_displacement_law"
+    },
+    {
+      "label": "Wikimedia Commons — Linear visible spectrum",
+      "url": "https://commons.wikimedia.org/wiki/File:Linear_visible_spectrum.svg"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 964,
+  "images": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Linear_visible_spectrum.svg",
+      "credit": "Gringer / Wikimedia Commons",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linear_visible_spectrum.svg"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "id": "light-observation__multi-wavelength__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một cột nước dày mười mét trên đầu bạn",
+      "html": "<p>Ở mực nước biển, cột không khí phía trên mỗi centimét vuông có khối lượng khoảng 1,03 kg — tương đương một cột nước cao khoảng 10 m. Một photon từ vũ trụ muốn tới mặt đất phải xuyên qua lớp “tấm chắn” ấy. Hầu hết đều không qua nổi: tia gamma, tia X, phần lớn tia cực tím và nhiều dải hồng ngoại bị hấp thụ hoặc tán xạ, còn sóng radio dài bị phản xạ ngược lên. Chỉ ở một số khoảng bước sóng, <strong>khí quyển</strong> (Atmosphere) gần như trong suốt; các khoảng ấy được gọi là <strong>cửa sổ khí quyển</strong> (atmospheric windows).</p><p>Bài này định lượng hoá hình ảnh đó: dùng định luật hấp thụ và số liệu thật để chỉ ra vì sao tia X, tia gamma buộc phải quan sát từ trên cao, vì sao radio có “ngưỡng dưới”, và hồng ngoại phụ thuộc vào lượng hơi nước ra sao.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Các cơ chế vật lý tạo nên cửa sổ khí quyển ở từng đoạn của quang phổ điện từ.",
+        "Tính độ dày quang học của cột khí quyển từ hệ số suy giảm khối lượng (NIST) và hiểu vì sao tia X, gamma không tới được mặt đất.",
+        "Tính tần số cắt của tầng điện li và ảnh hưởng của khối khí (airmass) lên cường độ quan sát từ mặt đất.",
+        "Nhận ra giới hạn của mô hình: hơi nước, độ cao, mùa và thời tiết làm cửa sổ “mở” hay “đóng”."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cơ chế: vì sao cửa sổ nằm ở đó?",
+      "html": "<p>Theo NASA, bức xạ điện từ bị phản xạ hoặc hấp thụ chủ yếu bởi vài loại khí trong khí quyển, quan trọng nhất là hơi nước, CO₂ và ôzôn; vùng bước sóng nào đi xuyên qua được thì gọi là cửa sổ. Phía năng lượng cao, tia gamma, tia X và một phần <strong>tia cực tím</strong> là bức xạ ion hoá: chúng đủ năng lượng đánh bật electron khỏi nguyên tử, nên bị các nguyên tử và phân tử khí hấp thụ mạnh. Cũng theo NASA, khoảng 95% UV-B bị ôzôn hấp thụ, còn UV-C gần như bị hấp thụ hoàn toàn.</p><p>Ở giữa, vùng quang học và hồng ngoại gần có những khoảng trong suốt, nhưng <strong>tia hồng ngoại</strong> bị hơi nước và CO₂ cắt thành nhiều khe hẹp do các dịch chuyển dao động–quay của phân tử. Về phía sóng dài, radio đi qua được cả mây và mưa (nên là cửa sổ rộng), nhưng ở bước sóng milimét và dưới milimét hơi nước lại hấp thụ trở lại, còn ở tần số rất thấp, tầng điện li phản xạ sóng. Ba cơ chế — hấp thụ ion hoá, hấp thụ phân tử, phản xạ plasma — nằm ở ba phía khác nhau của quang phổ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phía năng lượng cao: bức tường hấp thụ",
+      "html": "<p>Suy giảm của chùm photon hẹp qua một lớp vật chất tuân theo định luật Beer–Lambert. Với khí quyển phẳng, nhìn thẳng đứng, độ dày quang học τ bằng hệ số suy giảm khối lượng μ/ρ (đơn vị cm²/g, phụ thuộc năng lượng photon) nhân với khối lượng cột khí Σ (g/cm²). Σ lấy từ áp suất mực nước biển P₀ chia cho gia tốc trọng trường g.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ dày quang học của cột khí quyển thẳng đứng",
+      "latex": "\\begin{gathered} \\frac{I}{I_0} = e^{-\\tau}, \\qquad \\tau = \\frac{\\mu}{\\rho}\\,\\Sigma \\\\ \\Sigma = \\frac{P_0}{g} = \\frac{101\\,325\\ \\mathrm{Pa}}{9{,}80665\\ \\mathrm{m\\,s^{-2}}} \\approx 1{,}033\\times 10^{4}\\ \\mathrm{kg\\,m^{-2}} = 1033\\ \\mathrm{g\\,cm^{-2}} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ có lời giải: tia X 10 keV và tia gamma 10 MeV",
+      "html": "<p>Bảng suy giảm khối lượng của NIST cho không khí khô gần mực nước biển cho các giá trị μ/ρ: 3.606 cm²/g ở 1 keV; 5,120 cm²/g ở 10 keV; 0,1541 cm²/g ở 100 keV; 0,06358 cm²/g ở 1 MeV; 0,02045 cm²/g ở 10 MeV. Nhân với Σ = 1033 g/cm² ta được độ dày quang học (biểu đồ dưới đây vẽ log₁₀τ).</p><p><strong>Tia X 10 keV:</strong> τ = 5,120 × 1033 ≈ 5.290, nên I/I₀ = e<sup>−5290</sup> ≈ 10<sup>−2300</sup> — nghĩa là bằng không trên mọi phương diện thực tế. Chỉ cần khối lượng cột khí Σ = 1/(μ/ρ) ≈ 0,2 g/cm² (chỉ cỡ một phần năm nghìn khối lượng toàn cột) là cường độ đã giảm e lần.</p><p><strong>Tia gamma 10 MeV:</strong> τ = 0,02045 × 1033 ≈ 21,1, nên I/I₀ = e<sup>−21,1</sup> ≈ 7×10<sup>−10</sup>. Đây là bức xạ xuyên thấu nhất trong dãy số liệu, nhưng vẫn gần như không còn photon nào tới mặt đất (cần Σ ≈ 49 g/cm² để giảm e lần). Lưu ý: bảng NIST là hệ số suy giảm tổng cho chùm hẹp; mô hình khí quyển đồng nhất phẳng chỉ cho bậc độ lớn.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "title": "log₁₀ của độ dày quang học τ của cột khí quyển thẳng đứng theo năng lượng photon — tính từ NIST (μ/ρ) × 1033 g/cm²",
+      "caption": "Nguồn: NIST — X-Ray Mass Attenuation Coefficients, Air (Dry, Near Sea Level); τ = (μ/ρ)·Σ với Σ = 1033 g/cm². Trục y: log₁₀τ.",
+      "chartData": [
+        {
+          "x": "1 keV",
+          "y": 6.57
+        },
+        {
+          "x": "10 keV",
+          "y": 3.72
+        },
+        {
+          "x": "100 keV",
+          "y": 2.2
+        },
+        {
+          "x": "1 MeV",
+          "y": 1.82
+        },
+        {
+          "x": "10 MeV",
+          "y": 1.32
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phía sóng dài: tầng điện li và tần số cắt",
+      "html": "<p>Ở dải radio, vật cản không phải hấp thụ mà là plasma. Tầng điện li chứa electron tự do với mật độ n<sub>e</sub>; sóng có tần số thấp hơn tần số plasma của lớp có mật độ cực đại sẽ bị phản xạ thay vì đi lên. Đó là <em>tần số tới hạn</em> (critical frequency) f<sub>c</sub>, được tính xấp xỉ bằng 8,98·√n<sub>e</sub> (Hz, n<sub>e</sub> tính bằng m<sup>−3</sup>).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Tần số cắt của tầng điện li",
+      "latex": "\\begin{gathered} f_c = \\frac{1}{2\\pi}\\sqrt{\\frac{n_e\\, e^2}{\\varepsilon_0\\, m_e}} \\approx 8{,}98\\,\\sqrt{n_e}\\ \\mathrm{Hz}\\quad (n_e\\ \\text{tính bằng}\\ \\mathrm{m^{-3}}) \\\\ n_e = 10^{12}\\ \\mathrm{m^{-3}} \\;\\Rightarrow\\; f_c \\approx 8{,}98\\times 10^{6}\\ \\mathrm{Hz} \\approx 9\\ \\mathrm{MHz} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Diễn giải và giới hạn",
+      "html": "<p>Với n<sub>e</sub> = 10<sup>12</sup> m<sup>−3</sup> (giá trị mẫu cho tầng F ban ngày), tần số cắt cỡ 9 MHz, tương ứng bước sóng khoảng 33 m. Mọi nguồn vũ trụ phát ở tần số thấp hơn mức này đều bị che. Con số thực thay đổi theo giờ, vị trí và hoạt động Mặt Trời, vì n<sub>e</sub> thay đổi — nên “ngưỡng dưới” của radio là một khoảng vài MHz tới mười mấy MHz chứ không phải một vạch cố định. Đây là lý do các thí nghiệm radio tần số rất thấp được đề xuất đặt ngoài tầng điện li.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cửa sổ quang học và hồng ngoại: hơi nước và khối khí",
+      "html": "<p>Ở dải quang học và hồng ngoại gần, dù khí quyển trong suốt, nó vẫn làm mờ nguồn sáng, và mức mờ tăng khi nhìn xa khỏi thiên đỉnh. Nếu z là góc thiên đỉnh, đường đi qua khí quyển dài gấp X = sec z lần so với nhìn thẳng đứng (xấp xỉ phẳng, đúng cho z không quá lớn). Độ tắt dần tính theo cấp sao là k·X, với k là hệ số tắt dần trên một khối khí (mag/airmass).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Khối khí và độ tắt dần của khí quyển",
+      "latex": "\\begin{gathered} X \\approx \\sec z, \\qquad m = m_0 + k\\,X, \\qquad \\frac{I}{I_0} = 10^{-0{,}4\\,k\\,X} \\\\ k_V = 0{,}111\\ \\mathrm{mag/airmass},\\ z = 60^\\circ \\Rightarrow X = 2 \\Rightarrow \\frac{I}{I_0} = 10^{-0{,}4\\times 0{,}111\\times 2} \\approx 0{,}82 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Số đo thực tế tại Mauna Kea",
+      "html": "<p>Giá trị tại đỉnh Mauna Kea (trung vị 1980–1996, theo Krisciunas và cộng sự 1987): k = 0,111 ở băng V (0,55 µm), 0,102 ở J (1,25 µm), 0,059 ở H (1,65 µm), 0,088 ở K (2,2 µm) — đơn vị mag/airmass. Ở đây hồng ngoại gần trong suốt tương đương, thậm chí hơn ánh sáng nhìn thấy, nhờ lượng hơi nước rất thấp. Nguồn cũng cảnh báo giá trị ở J có thể bị đánh giá thấp vì băng J nằm sát vùng hấp thụ của hơi nước.</p><p>Thử kéo thanh trượt: với k<sub>V</sub> = 0,111 mag/airmass, f(x) là phần ánh sáng đến được kính khi nhìn ở khối khí x.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Hệ số tắt dần của khí quyển ở Mauna Kea (trung vị, mag/airmass) — Krisciunas 1987, UKIRT/Keck",
+      "caption": "Nguồn: Mauna Kea summit extinction values (12/1980–5/1996), bản sao của trang JACH/UKIRT dựa trên Krisciunas et al., PASP 99, 887 (1987), qua Keck Observatory.",
+      "chartData": [
+        {
+          "x": "V (0,55 µm)",
+          "y": 0.111
+        },
+        {
+          "x": "J (1,25 µm)",
+          "y": 0.102
+        },
+        {
+          "x": "H (1,65 µm)",
+          "y": 0.059
+        },
+        {
+          "x": "K (2,2 µm)",
+          "y": 0.088
+        }
+      ]
+    },
+    {
+      "type": "slider",
+      "title": "Phần ánh sáng V tới kính ở Mauna Kea: 10^(−0,4·0,111·X)",
+      "sliderMin": 1,
+      "sliderMax": 5,
+      "sliderStep": 0.1,
+      "sliderFormula": "Math.pow(10, -0.0444*x)",
+      "sliderLabel": "Khối khí X",
+      "sliderUnit": "airmass (f là tỉ số I/I₀ ở băng V)"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hơi nước quyết định cửa sổ hồng ngoại và milimét",
+      "html": "<p>Ở bước sóng hồng ngoại xa, milimét và dưới milimét, hơi nước là thủ phạm chính. Đại lượng quan trọng là lượng hơi nước có thể kết tủa (precipitable water vapour, PWV): nếu ngưng tụ toàn bộ hơi nước trong cột khí, nó tạo thành lớp nước dày bao nhiêu milimét. Do đó các đài lớn được xây ở nơi cao và khô. ALMA nằm trên cao nguyên Chajnantor ở Chile, độ cao 5.000 m. Theo trang thời tiết của ALMA, từ tháng 4 đến tháng 12 hơn một nửa thời gian PWV dưới 1 mm; trung vị nhiều năm (2007–2010) là 3,3 mm vào tháng 3 nhưng chỉ 0,65 mm vào tháng 8. Những số này biến thiên mạnh theo năm: tháng 3/2010 trung vị chỉ 1,8 mm.</p><p>Hệ quả: một băng tần ALMA cao có thể “mở” vào tháng 8 và “đóng” vào tháng 3. Cửa sổ khí quyển vì thế không phải thuộc tính cố định của bước sóng mà là hàm của độ cao, mùa, thời tiết và hàm lượng nước. Khi cần quan sát những băng bị chặn hẳn, giải pháp duy nhất là đưa kính lên quỹ đạo, như Hubble hay Webb.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Cửa sổ khí quyển là các lỗ hổng cố định trên phổ.” Không: ranh giới phụ thuộc độ cao, góc nhìn (khối khí), lượng hơi nước (PWV) và mùa; một băng có thể trong suốt đêm này và bị chặn đêm khác. “Tia gamma bị khí quyển chặn nên không thể phát hiện từ mặt đất.” Chưa đúng: tia gamma năng lượng rất cao va vào khí quyển tạo thác hạt phát ánh sáng Cherenkov, và các kính Cherenkov mặt đất ghi nhận ánh sáng này — tức dùng khí quyển như một phần của máy dò, không phải thấy trực tiếp photon gamma. “Số μ/ρ của NIST là hệ số của cả khí quyển thật.” Cũng không: nó là số liệu cho không khí khô gần mực nước biển; mô hình đồng nhất chỉ cho bậc độ lớn."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Cửa sổ khí quyển là các khoảng bước sóng mà khí quyển (hơi nước, CO₂, ôzôn, tầng điện li) cho photon đi qua; ba cơ chế chặn: hấp thụ ion hoá, hấp thụ phân tử, phản xạ plasma.",
+        "Với tia X, gamma, τ = (μ/ρ)Σ rất lớn (ví dụ τ ≈ 5.290 ở 10 keV và ≈ 21 ở 10 MeV, Σ ≈ 1033 g/cm²): không photon nào xuống được mặt đất.",
+        "Tầng điện li đặt tần số cắt f_c ≈ 8,98√n_e Hz — cỡ vài đến mười mấy MHz — nên radio rất thấp cần quan sát ngoài tầng điện li.",
+        "Ở hồng ngoại và milimét, PWV, độ cao và mùa quyết định độ trong suốt (ALMA: PWV trung vị 0,65 mm tháng 8, 3,3 mm tháng 3) nên cửa sổ không cố định."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Introduction to the Electromagnetic Spectrum: <a href=\"https://science.nasa.gov/ems/01_intro/\">https://science.nasa.gov/ems/01_intro/</a></li><li>NIST — X-Ray Mass Attenuation Coefficients, Air (Dry, Near Sea Level): <a href=\"https://physics.nist.gov/PhysRefData/XrayMassCoef/ComTab/air.html\">https://physics.nist.gov/PhysRefData/XrayMassCoef/ComTab/air.html</a></li><li>Wikipedia — Critical frequency (tầng điện li): <a href=\"https://en.wikipedia.org/wiki/Critical_frequency\">https://en.wikipedia.org/wiki/Critical_frequency</a></li><li>Keck Observatory — Mauna Kea extinction values (Krisciunas et al. 1987): <a href=\"https://www2.keck.hawaii.edu/inst/common/exts.html\">https://www2.keck.hawaii.edu/inst/common/exts.html</a></li><li>ALMA Science Portal — Weather overview: <a href=\"https://almascience.eso.org/about-alma/weather/overview\">https://almascience.eso.org/about-alma/weather/overview</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Introduction to the Electromagnetic Spectrum",
+      "url": "https://science.nasa.gov/ems/01_intro/"
+    },
+    {
+      "label": "NIST — X-Ray Mass Attenuation Coefficients, Air (Dry, Near Sea Level)",
+      "url": "https://physics.nist.gov/PhysRefData/XrayMassCoef/ComTab/air.html"
+    },
+    {
+      "label": "Wikipedia — Critical frequency",
+      "url": "https://en.wikipedia.org/wiki/Critical_frequency"
+    },
+    {
+      "label": "Keck Observatory — Mauna Kea extinction values (Krisciunas et al. 1987)",
+      "url": "https://www2.keck.hawaii.edu/inst/common/exts.html"
+    },
+    {
+      "label": "ALMA Science Portal — Weather overview",
+      "url": "https://almascience.eso.org/about-alma/weather/overview"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1663
+}

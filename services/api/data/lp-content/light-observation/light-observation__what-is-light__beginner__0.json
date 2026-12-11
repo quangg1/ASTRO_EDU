@@ -1,0 +1,120 @@
+{
+  "id": "light-observation__what-is-light__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ánh sáng là một con sóng đi qua khoảng trống",
+      "html": "<p>Âm thanh cần không khí để truyền đi, còn ánh sáng từ các vì sao thì băng qua hàng chục nghìn tỉ kilômét chân không hoặc hơn thế mà vẫn tới được mắt bạn. Vậy thứ gì “rung” để mang ánh sáng đi? Không cần vật chất nào cả: ánh sáng là dao động của điện trường và từ trường, và hai trường này tự duy trì nhau khi lan trong không gian trống.</p><p>Điều quan trọng nhất để hiểu ánh sáng trong thiên văn là một con số: <strong>bước sóng</strong>. Nó quyết định ánh sáng có màu gì, thậm chí có nhìn thấy được hay không.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Bước sóng và tần số là gì, và chúng liên hệ với nhau thế nào qua tốc độ ánh sáng.",
+        "Vì sao mắt ta thấy màu sắc, và dải ánh sáng thấy được hẹp đến mức nào.",
+        "Quang phổ điện từ trải từ sóng radio đến tia gamma ra sao.",
+        "Vì sao các nhà thiên văn cần nhiều loại kính thiên văn cho nhiều loại ánh sáng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bước sóng: khoảng cách giữa hai đỉnh sóng",
+      "html": "<p>Hãy tưởng tượng bạn quăng một viên sỏi xuống ao: những vòng tròn lan ra, và khoảng cách giữa hai đỉnh sóng liền nhau chính là <strong>bước sóng (wavelength)</strong>. Với ánh sáng cũng vậy: bước sóng là khoảng cách giữa hai đỉnh liền kề của sóng điện từ. Còn <strong>tần số (frequency)</strong> là số đỉnh sóng đi qua một điểm trong mỗi giây, đo bằng héc (Hz), trong đó 1 Hz là một dao động mỗi giây.</p><p>Hai đại lượng này gắn chặt với nhau. Ánh sáng luôn đi với cùng một tốc độ trong chân không, khoảng 299.792 km/s. Vì thế sóng nào có bước sóng ngắn thì phải dao động nhanh hơn (tần số cao), và ngược lại: <strong>tốc độ = bước sóng × tần số</strong>.</p><p>Bước sóng của ánh sáng nhỏ đến khó tưởng tượng. Ánh sáng đỏ có bước sóng khoảng 700 nanômét (1 nm = một phần tỉ mét), tức khoảng 0,0007 mm. Chia 1 mm cho 0,0007 mm, bạn sẽ thấy trong chiều dài một milimét có chừng 1.400 sóng ánh sáng đỏ nối đuôi nhau.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Màu sắc chỉ là bước sóng",
+      "html": "<p><strong>Ánh sáng thấy được (visible light)</strong> là phần ánh sáng mắt người cảm nhận được, nằm trong khoảng từ 380 đến 700 nm theo NASA (một số tài liệu của NASA kéo dải này tới 750–780 nm, vì ranh giới đỏ thẫm khá mờ). Mỗi bước sóng trong dải đó cho ta một màu: đỏ có bước sóng dài nhất, khoảng 700 nm; tím ngắn nhất, khoảng 380 nm; cam, vàng, lục, lam nằm giữa hai đầu. Não bộ của bạn đọc sự khác biệt về bước sóng và gọi đó là “màu”.</p><p>Vậy “màu” không phải thuộc tính có sẵn của ánh sáng, mà là cách mắt và não diễn giải một con số vật lý.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Tần số của ánh sáng theo bước sóng: f(x) = tần số (THz), x là bước sóng (nm)",
+      "sliderMin": 380,
+      "sliderMax": 750,
+      "sliderStep": 10,
+      "sliderFormula": "299792.458/x",
+      "sliderLabel": "Bước sóng (nm)",
+      "sliderUnit": "nm"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc con số từ thanh trượt",
+      "html": "<p>Ở 700 nm (đỏ), kết quả khoảng 428 THz, tức 428 nghìn tỉ dao động mỗi giây (1 THz = 10¹² Hz). Ở 380 nm (tím): khoảng 789 THz, nhanh gần gấp đôi.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quang phổ điện từ: ánh sáng thấy được chỉ là một khe hẹp",
+      "html": "<p>Ánh sáng thấy được chỉ là một phần rất nhỏ của <strong>quang phổ điện từ (electromagnetic spectrum)</strong>, dải toàn bộ các loại sóng điện từ. Theo đồ thị của NASA, các vùng có bước sóng xấp xỉ như sau:</p><ul><li>Sóng radio: từ khoảng 10 cm đến 10 m (và còn dài hơn)</li><li>Vi sóng: 0,3 mm đến 10 cm</li><li>Hồng ngoại: 780 nm đến 0,3 mm</li><li>Ánh sáng thấy được: 380 đến 780 nm</li><li>Tử ngoại: 10 đến 380 nm</li><li>Tia X: 0,01 đến 10 nm</li><li>Tia gamma: ngắn hơn 0,01 nm</li></ul><p>Sóng ở đầu dài nhất có bước sóng có thể lớn hơn đường kính Trái Đất, còn ở đầu ngắn nhất chỉ bằng một phần nhỏ kích thước nguyên tử. Một ví dụ quen thuộc: sóng đài FM tần số 100 MHz (100 triệu Hz) có bước sóng bằng 299.792.458 ÷ 100.000.000 ≈ <strong>3 m</strong>, dài hơn ánh sáng đỏ khoảng bốn triệu lần.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Quang phổ điện từ theo bước sóng và năng lượng",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA16698/PIA16698~medium.jpg",
+      "caption": "Sơ đồ quang phổ điện từ từ hồng ngoại đến tia gamma, với dải ánh sáng thấy được là khe nhỏ nhiều màu. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 85
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao thiên văn học cần nhiều “con mắt”",
+      "html": "<p>Mỗi loại ánh sáng kể một câu chuyện khác nhau. Đài quan sát Động lực học Mặt Trời (SDO) của NASA quan sát Mặt Trời ở mười bước sóng khác nhau vì mỗi bước sóng làm lộ ra những đặc điểm khác nhau của ngôi sao này. Vật nóng hơn thì phát ra năng lượng chủ yếu ở bước sóng ngắn hơn, nên ta cần tia X để thấy khí cực nóng và hồng ngoại để thấy vật ấm.</p><p>Có một khó khăn: bầu khí quyển Trái Đất hấp thụ phần lớn các loại sóng điện từ, đặc biệt là hơi nước, CO₂ và ôzôn. Ánh sáng thấy được và một số vi sóng xuyên qua khá tốt (đó là các “cửa sổ khí quyển”), còn tia X và tia gamma bị chặn lại, nên kính thiên văn quan sát chúng phải được đặt ngoài không gian.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Hai bước sóng, hai bức tranh về Mặt Trời",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA22724/PIA22724~medium.jpg",
+      "caption": "Mặt Trời chụp gần như cùng lúc ở hai bước sóng cực tím cực ngắn khác nhau, mỗi bước sóng làm lộ những cấu trúc khác nhau. Ảnh: NASA/GSFC/Solar Dynamics Observatory (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 85
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Ánh sáng cần môi trường để truyền như âm thanh.” Không đúng: sóng ánh sáng gồm điện trường và từ trường nên truyền được cả trong chân không. Hiểu nhầm khác: “chỉ ánh sáng ta nhìn thấy mới là ánh sáng.” Sóng radio, tia X hay tia gamma cũng là sóng điện từ giống hệt, chỉ khác bước sóng; mắt người đơn giản không cảm nhận được chúng. Và “màu nằm trong bản thân ánh sáng” cũng chưa chính xác: thứ vật lý có thật là bước sóng, còn màu là cảm giác do mắt và não tạo ra."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Ánh sáng là sóng điện từ, truyền được trong chân không với tốc độ khoảng 299.792 km/s.",
+        "Bước sóng là khoảng cách giữa hai đỉnh sóng; tốc độ = bước sóng × tần số, nên bước sóng ngắn nghĩa là tần số cao.",
+        "Ánh sáng thấy được chiếm khoảng 380–700 nm: đỏ ở đầu bước sóng dài, tím ở đầu bước sóng ngắn.",
+        "Quang phổ điện từ trải từ sóng radio dài hàng mét đến tia gamma ngắn hơn nguyên tử; thiên văn học dùng cả dải này.",
+        "Khí quyển Trái Đất chặn nhiều loại sóng, nên một số kính thiên văn phải bay ngoài không gian."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Visible Light: <a href=\"https://science.nasa.gov/ems/09_visiblelight/\">https://science.nasa.gov/ems/09_visiblelight/</a></li><li>NASA Science — Anatomy of an Electromagnetic Wave: <a href=\"https://science.nasa.gov/ems/02_anatomy/\">https://science.nasa.gov/ems/02_anatomy/</a></li><li>NASA Science — Introduction to the Electromagnetic Spectrum: <a href=\"https://science.nasa.gov/ems/01_intro/\">https://science.nasa.gov/ems/01_intro/</a></li><li>NASA Webb — Spectroscopy 101: Light and Matter: <a href=\"https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-light-and-matter\">https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-light-and-matter</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Visible Light",
+      "url": "https://science.nasa.gov/ems/09_visiblelight/"
+    },
+    {
+      "label": "NASA Science — Anatomy of an Electromagnetic Wave",
+      "url": "https://science.nasa.gov/ems/02_anatomy/"
+    },
+    {
+      "label": "NASA Science — Introduction to the Electromagnetic Spectrum",
+      "url": "https://science.nasa.gov/ems/01_intro/"
+    },
+    {
+      "label": "NASA Webb — Spectroscopy 101: Light and Matter",
+      "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-light-and-matter"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1082
+}

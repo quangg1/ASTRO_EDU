@@ -1,0 +1,173 @@
+{
+  "id": "light-observation__spectrum__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nguyên tố tìm thấy ở Mặt Trời trước khi tìm thấy trên Trái Đất",
+      "html": "<p>Ngày 18/8/1868, trong lúc nhật thực toàn phần ở Ấn Độ, nhà thiên văn Pháp Jules Janssen thấy một vạch sáng màu vàng ở bước sóng 587,49 nm trong quang phổ của lớp khí quanh Mặt Trời. Hai tháng sau, Norman Lockyer thấy cùng vạch ấy và kết luận nó thuộc một nguyên tố chưa ai biết trên Trái Đất; ông đặt tên theo tiếng Hy Lạp <em>helios</em> (Mặt Trời). Phải đến ngày 26/3/1895, William Ramsay mới tách được heli ngay trên Trái Đất, 27 năm sau.</p><p>Làm sao biết một ngôi sao chứa nguyên tố gì mà không cần chạm vào nó? Bí quyết là các <strong>đường quang phổ (vạch phổ)</strong>, những “chữ ký” mà mỗi nguyên tố để lại trong ánh sáng. Bài này giải thích chữ ký ấy sinh ra thế nào và cách đọc nó.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Ba loại quang phổ (liên tục, phát xạ, hấp thu) và điều kiện vật lý tạo ra mỗi loại.",
+        "Vì sao mỗi nguyên tố có bộ vạch riêng, và cách tính các vạch của hiđrô (dãy Balmer) bằng công thức Rydberg.",
+        "Cách đọc quang phổ hấp thu của Mặt Trời (vạch Fraunhofer) và quang phổ của tinh vân phát xạ.",
+        "Câu chuyện “nebulium”: một nguyên tố tưởng tượng được giải thích bằng vật lý của khí loãng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ba loại quang phổ, ba hoàn cảnh vật lý",
+      "html": "<p>Theo cách phân loại của Kirchhoff, quang phổ phụ thuộc vào trạng thái của nguồn sáng:</p><ul><li><strong>Quang phổ liên tục</strong> do vật nóng và đặc (như lõi sao hoặc dây tóc bóng đèn) phát ra: mọi màu có mặt.</li><li><strong>Quang phổ phát xạ</strong> do khí nóng, loãng phát ra: nền gần như tối, chỉ có vài vạch màu sáng ở những bước sóng xác định. Nguyên nhân là các nguyên tử bị kích thích, ví dụ bởi ánh sáng sao, và phát lại năng lượng.</li><li><strong>Quang phổ hấp thu (absorption spectrum)</strong> thu được khi ánh sáng liên tục đi qua khí lạnh hơn: nguyên tử trong khí hấp thu đúng những bước sóng ấy và để lại các vạch tối trên dải màu.</li></ul><p>Điểm quan trọng: vạch phát xạ và vạch hấp thu của cùng một nguyên tố nằm đúng ở cùng các bước sóng. Cường độ vạch còn cho biết lượng chất, nhiệt độ và mật độ của khí.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao mỗi nguyên tố có bộ vạch riêng",
+      "html": "<p>Electron trong nguyên tử chỉ chiếm được một số mức năng lượng nhất định. Khi nhảy từ mức cao xuống mức thấp, nguyên tử phát một photon có năng lượng đúng bằng hiệu hai mức; khi hấp thu một photon có đúng năng lượng ấy, nó nhảy ngược lên. Mỗi nguyên tố có bộ mức năng lượng riêng, nên có bộ bước sóng riêng, và đó là lý do ta dùng vạch phổ như “dấu vân tay”.</p><p>Với hiđrô, các vạch nhìn thấy đến từ electron rơi xuống mức 2, tạo nên <strong>dãy Balmer</strong>. Bước sóng của chúng cho bởi công thức Rydberg, với n = 3, 4, 5, …:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Công thức Rydberg cho dãy Balmer",
+      "latex": "\\frac{1}{\\lambda} = R\\left(\\frac{1}{2^2} - \\frac{1}{n^2}\\right), \\qquad R = 10\\,973\\,731{,}57\\ \\text{m}^{-1}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: tính vạch Hα",
+      "html": "<p>Với n = 3: 1/λ = R × (1/4 − 1/9) = R × 5/36, nên λ = 36 ÷ (5 × 10.973.731,57) ≈ 6,561 × 10⁻⁷ m = <strong>656,1 nm</strong>, màu đỏ. Giá trị đo được trong không khí là 656,279 nm; chênh khoảng 0,03% vì R ở trên dành cho hạt nhân có khối lượng vô hạn và vì phép đo trong không khí. Năng lượng photon tương ứng ≈ 1.239,84 ÷ 656,28 ≈ 1,89 eV. Với n = 4, 5, 6 ta được các vạch lam, chàm, tím như biểu đồ và thanh trượt bên dưới.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Bước sóng vạch Balmer f(x) (nm) theo số nguyên n = x (tính từ công thức Rydberg, trong chân không)",
+      "sliderMin": 3,
+      "sliderMax": 20,
+      "sliderStep": 1,
+      "sliderFormula": "1000000000/(10973731.57*(0.25-1/(x*x)))",
+      "sliderLabel": "Mức trên n",
+      "sliderUnit": ""
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Bước sóng đo được của 4 vạch Balmer nhìn thấy (nm, trong không khí) — Wikipedia, Balmer series",
+      "caption": "Nguồn: Wikipedia — Balmer series (bước sóng trong không khí).",
+      "chartData": [
+        {
+          "x": "Hα (3→2)",
+          "y": 656.279
+        },
+        {
+          "x": "Hβ (4→2)",
+          "y": 486.135
+        },
+        {
+          "x": "Hγ (5→2)",
+          "y": 434.047
+        },
+        {
+          "x": "Hδ (6→2)",
+          "y": 410.173
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc kết quả",
+      "html": "<p>Khi n tăng, các vạch dày dần và hội tụ về giới hạn dãy ở 364,5 nm (n → ∞), đầu tử ngoại của dãy. Thanh trượt cho ra 656,1 nm ở n = 3 và 379,7 nm ở n = 10, phù hợp với các số đo thực nghiệm ở trên cho tới khoảng 0,03%.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Quang phổ phát xạ của hiđrô trong vùng nhìn thấy",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Emission_spectrum-H.svg",
+      "caption": "Bốn vạch sáng của hiđrô (các vạch Hα, Hβ, Hγ, Hδ) trên nền tối. Ảnh: Merikanto, Adrignola, Wikimedia Commons (CC0).",
+      "imageWidthPct": 100
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quang phổ hấp thu của Mặt Trời: vạch Fraunhofer",
+      "html": "<p>Năm 1802, William Wollaston là người đầu tiên chú ý những vạch tối trong quang phổ Mặt Trời. Năm 1814, Joseph von Fraunhofer phát hiện lại chúng một cách độc lập và đo bước sóng; ông lập bản đồ hơn 570 vạch và gọi các vạch nổi bật nhất bằng các chữ A đến K. Đến 1859–1860, Gustav Kirchhoff và Robert Bunsen nhận ra nhiều vạch tối trùng với vạch phát xạ của các nguyên tố nung nóng, và kết luận: chúng sinh ra do khí quyển Mặt Trời hấp thu ánh sáng từ lớp sâu hơn nóng hơn. Một số vạch khác là vạch “telluric” do ôxy trong khí quyển Trái Đất hấp thu.</p><p>Một vài vạch dễ nhớ: natri D₁ 589,592 nm và D₂ 588,995 nm; canxi ion hoá (Ca⁺) K 393,366 nm và H 396,847 nm; magiê 518,362 nm; sắt 527,039 nm; và các vạch hiđrô Hα 656,281 nm, Hβ 486,134 nm, Hγ 434,047 nm. Vạch heli D₃ 587,562 nm chính là vạch mà Janssen và Lockyer thấy năm 1868.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Quang phổ Mặt Trời với các vạch Fraunhofer",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Fraunhofer_lines.svg",
+      "caption": "Quang phổ liên tục của Mặt Trời với các vạch hấp thu Fraunhofer (chữ cái A–K) theo thang bước sóng (nm). Ảnh: Wikimedia Commons (phạm vi công cộng).",
+      "imageWidthPct": 100
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tinh vân phát xạ và chuyện “nebulium”",
+      "html": "<p><strong>Tinh vân phát xạ</strong> là đám khí bị ion hoá phát sáng, thường nhờ tia tử ngoại năng lượng cao từ một ngôi sao nóng ở gần. Quang phổ của chúng là quang phổ phát xạ: nền tối và các vạch sáng. Ví dụ trong tài liệu của NASA: khí nóng trong Tinh vân Cua Nam có vạch phát xạ của ôxy, hiđrô, nitơ và lưu huỳnh; độ sáng tương đối của các vạch cho biết nhiệt độ, mật độ và tỉ lệ nguyên tố trong tinh vân.</p><p>Năm 1864, William Huggins thấy hai vạch lục rất mạnh ở 495,9 nm và 500,7 nm trong quang phổ tinh vân, nhưng chúng không trùng nguyên tố nào đã biết, nên người ta đề xuất một nguyên tố mới tên “nebulium”. Phải đến năm 1927, Ira Bowen chỉ ra đó là các chuyển mức “bị cấm” của ôxy mất hai electron (O²⁺). Khí tinh vân loãng hơn nhiều so với chân không tốt nhất ở phòng thí nghiệm, nên nguyên tử có đủ thời gian để phát ra các photon này trước khi va chạm; ở khí đặc, các chuyển mức đó bị dập tắt. Photon 500,7 nm mang 1.239,84 ÷ 500,7 ≈ 2,48 eV.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Vạch hấp thu là chỗ nguyên tố đó không có mặt.” Ngược lại: vạch tối xuất hiện chính vì nguyên tố đó có trong khí và hấp thu đúng các bước sóng ấy. Hiểu nhầm khác: “mỗi nguyên tố chỉ có một vạch.” Hiđrô có cả một dãy vạch, và natri có cả cặp D₁/D₂. Và “nebulium là nguyên tố mới”: đó là ôxy ở điều kiện khí rất loãng, một ví dụ cho thấy điều kiện vật lý ảnh hưởng đến quang phổ."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Quang phổ liên tục đến từ vật nóng đặc; khí nóng loãng cho quang phổ phát xạ; khí lạnh trước nguồn sáng nóng cho quang phổ hấp thu.",
+        "Mỗi nguyên tố có bộ đường quang phổ riêng vì các mức năng lượng electron là gián đoạn; vạch phát xạ và hấp thu của cùng nguyên tố nằm cùng bước sóng.",
+        "Hiđrô: dãy Balmer, 1/λ = R(1/4 − 1/n²); Hα = 656,279 nm, Hβ = 486,135 nm.",
+        "Vạch Fraunhofer cho phép đọc thành phần khí quyển Mặt Trời; heli được phát hiện ở Mặt Trời năm 1868, trên Trái Đất năm 1895.",
+        "Tinh vân phát xạ cho vạch sáng; vạch 500,7 nm là ôxy O²⁺ ở khí rất loãng, không phải “nebulium”."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Webb — Spectroscopy 101: Types of Spectra and Spectroscopy: <a href=\"https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-types-of-spectra-and-spectroscopy\">https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-types-of-spectra-and-spectroscopy</a></li><li>Wikipedia — Fraunhofer lines: <a href=\"https://en.wikipedia.org/wiki/Fraunhofer_lines\">https://en.wikipedia.org/wiki/Fraunhofer_lines</a></li><li>Wikipedia — Balmer series: <a href=\"https://en.wikipedia.org/wiki/Balmer_series\">https://en.wikipedia.org/wiki/Balmer_series</a></li><li>Wikipedia — Nebulium: <a href=\"https://en.wikipedia.org/wiki/Nebulium\">https://en.wikipedia.org/wiki/Nebulium</a></li><li>Wikipedia — Helium (lịch sử phát hiện): <a href=\"https://en.wikipedia.org/wiki/Helium\">https://en.wikipedia.org/wiki/Helium</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Webb — Spectroscopy 101: Types of Spectra and Spectroscopy",
+      "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-types-of-spectra-and-spectroscopy"
+    },
+    {
+      "label": "Wikipedia — Fraunhofer lines",
+      "url": "https://en.wikipedia.org/wiki/Fraunhofer_lines"
+    },
+    {
+      "label": "Wikipedia — Balmer series",
+      "url": "https://en.wikipedia.org/wiki/Balmer_series"
+    },
+    {
+      "label": "Wikipedia — Nebulium",
+      "url": "https://en.wikipedia.org/wiki/Nebulium"
+    },
+    {
+      "label": "Wikipedia — Helium (lịch sử phát hiện)",
+      "url": "https://en.wikipedia.org/wiki/Helium"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1291,
+  "images": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Emission_spectrum-H.svg",
+      "credit": "Merikanto, Adrignola / Wikimedia Commons",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emission_spectrum-H.svg"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Fraunhofer_lines.svg",
+      "credit": "Wikimedia Commons (Fraunhofer lines; nl:Gebruiker:MaureenV, Phrood)",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fraunhofer_lines.svg"
+    }
+  ]
+}

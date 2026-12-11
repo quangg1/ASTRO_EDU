@@ -1,0 +1,145 @@
+{
+  "id": "light-observation__what-is-light__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ánh sáng đến từng “gói” một",
+      "html": "<p>Mỗi mét vuông đón ánh nắng ở khoảng cách Trái Đất nhận khoảng 1.361 W. Nếu tạm coi toàn bộ là ánh sáng lục và chia công suất cho năng lượng của một hạt ánh sáng lục, bạn được cỡ 4 × 10²¹ hạt mỗi giây trên mỗi mét vuông (ước lượng bậc độ lớn). Con số khổng lồ ấy giải thích vì sao ánh sáng thường ngày trông liền mạch, giống một dòng chảy. Nhưng ở mức rất yếu, như ánh sáng từ một thiên hà mờ rơi vào cảm biến của kính thiên văn, từng “gói” năng lượng hiện ra riêng lẻ.</p><p>Những gói đó là <strong>photon</strong>. Bài này đi từ bước sóng sang năng lượng: bạn sẽ biết một photon mang bao nhiêu năng lượng, tính nó bằng đơn vị electron volt, và hiểu vì sao ánh sáng đỏ yếu không thể làm văng electron khỏi kim loại dù sáng đến mấy.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Hệ thức Planck–Einstein: năng lượng photon tỉ lệ thuận với tần số và tỉ lệ nghịch với bước sóng.",
+        "Electron volt (eV) là gì và cách đổi nhanh từ bước sóng (nm) sang năng lượng (eV).",
+        "Hiệu ứng quang điện và ngưỡng tần số: vì sao cường độ không thay thế được tần số.",
+        "Photon có động lượng dù không có khối lượng, và đó là nguyên lý của buồm Mặt Trời."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Photon: năng lượng tỉ lệ với tần số",
+      "html": "<p>Năm 1900, Max Planck cho rằng vật chất trao đổi năng lượng với bức xạ theo từng phần nguyên vẹn. Năm 1905, Albert Einstein đi xa hơn: bản thân ánh sáng mang năng lượng theo từng lượng tử, mà ngày nay gọi là <strong>photon</strong> (cái tên do Gilbert Lewis phổ biến năm 1926). Năng lượng của một photon chỉ phụ thuộc <strong>tần số</strong> của nó, theo hệ thức bên dưới, trong đó <em>h</em> là hằng số Planck, bằng đúng 6,62607015 × 10⁻³⁴ J·s theo định nghĩa SI hiện nay (NIST, CODATA 2022), còn <em>f</em> là tần số.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Hệ thức Planck–Einstein",
+      "latex": "E = h f = \\frac{h c}{\\lambda}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Electron volt: đơn vị vừa vặn cho photon",
+      "html": "<p>Đơn vị jun quá lớn so với một photon (cỡ 10⁻¹⁹ J), nên người ta dùng <strong>electron volt (eV)</strong>: năng lượng một electron thu được khi đi qua hiệu điện thế 1 vôn, bằng đúng 1,602176634 × 10⁻¹⁹ J. Đổi h sang eV, ta có h ≈ 4,1357 × 10⁻¹⁵ eV·s, và tích <em>hc</em> ≈ <strong>1.239,84 eV·nm</strong>. Từ đó, quy tắc nhẩm: <strong>E (eV) ≈ 1.240 ÷ λ (nm)</strong>.</p><h4>Ví dụ: ba màu và một vạch</h4><p>Ánh sáng đỏ 700 nm: E = 1.239,84 ÷ 700 ≈ 1,77 eV. Ánh sáng lục 550 nm: ≈ 2,25 eV, tức 2,254 × 1,602 × 10⁻¹⁹ ≈ 3,61 × 10⁻¹⁹ J (con số dùng ở đầu bài). Ánh sáng tím 400 nm: ≈ 3,10 eV. Vạch Hα của hiđrô (656,28 nm, màu đỏ) có E ≈ 1,89 eV. Photon đỏ yếu hơn photon tím chỉ gần hai lần, nhưng như phần dưới cho thấy, sự khác biệt đó đủ để quyết định có xảy ra một hiện tượng hay không.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Năng lượng photon f(x) (eV) theo bước sóng x (nm)",
+      "sliderMin": 100,
+      "sliderMax": 2000,
+      "sliderStep": 10,
+      "sliderFormula": "1239.84/x",
+      "sliderLabel": "Bước sóng (nm)",
+      "sliderUnit": "nm"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Thử với thanh trượt",
+      "html": "<p>Kết quả f(x) là năng lượng của một photon, tính bằng eV. Ở 100 nm (tử ngoại) được 12,4 eV; ở 2.000 nm (hồng ngoại) chỉ 0,62 eV. Hãy so sánh với biểu đồ quang phổ điện từ ở bài trước: thang năng lượng và thang bước sóng chạy ngược chiều nhau, nên tia X (bước sóng cỡ 1 nm) mang cỡ 1,2 keV, hơn photon ánh sáng thấy được hàng trăm lần.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hiệu ứng quang điện: tần số quyết định, cường độ thì không",
+      "html": "<p>Khi ánh sáng chiếu lên một kim loại, nó có thể làm bật electron ra, như Hertz thấy năm 1887. Nhưng thí nghiệm cho kết quả lạ lùng với lý thuyết sóng. Lenard năm 1902 nhận thấy động năng của electron không phụ thuộc cường độ sáng; tăng cường độ chỉ làm số electron tăng. Với mỗi kim loại có một <strong>ngưỡng tần số</strong>: dưới ngưỡng ấy không electron nào thoát ra, dù chiếu rất sáng và rất lâu, còn trên ngưỡng thì electron bật ra gần như tức thì (trễ dưới 10⁻⁹ giây).</p><p>Einstein giải thích: mỗi electron nhận năng lượng của <em>một</em> photon. Electron muốn thoát khỏi kim loại cần ít nhất một năng lượng gọi là <strong>công thoát</strong> W; phần dư biến thành động năng. Đó là lý do Einstein nhận Nobel Vật lý năm 1921.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Phương trình Einstein cho hiệu ứng quang điện",
+      "latex": "K_{\\max} = h f - W \\qquad \\Rightarrow \\qquad \\lambda_{\\text{ngưỡng}} = \\frac{h c}{W}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có số: ánh sáng nào làm bật electron?",
+      "html": "<p>Công thoát của vài kim loại (tham khảo Wikipedia; giá trị phụ thuộc bề mặt): xesi 1,95 eV, kali 2,29 eV, natri 2,75 eV. Bước sóng ngưỡng λ = 1.239,84 ÷ W cho 636 nm với xesi, 541 nm với kali và 451 nm với natri (biểu đồ dưới đây, tính từ công thức).</p><p>Lấy natri. Chiếu ánh sáng tím 400 nm (3,10 eV): K<sub>max</sub> = 3,10 − 2,75 ≈ <strong>0,35 eV</strong>, electron bật ra. Chiếu ánh sáng đỏ 700 nm (1,77 eV): thấp hơn 2,75 eV, <strong>không electron nào bật ra</strong>, dù bạn dùng đèn mạnh gấp nghìn lần. Với xesi thì ánh sáng đỏ 700 nm không đủ, nhưng ánh sáng cam 600 nm (2,07 eV) đã đủ.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Bước sóng ngưỡng quang điện (nm) tính từ công thoát — Wikipedia; công thức hc/W",
+      "caption": "Nguồn: công thoát từ Wikipedia (Work function); bước sóng ngưỡng tính bằng λ = hc/W với hc = 1.239,84 eV·nm.",
+      "chartData": [
+        {
+          "x": "Xesi (1,95 eV)",
+          "y": 636
+        },
+        {
+          "x": "Kali (2,29 eV)",
+          "y": 541
+        },
+        {
+          "x": "Natri (2,75 eV)",
+          "y": 451
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Động lượng của photon và buồm Mặt Trời",
+      "html": "<p>Photon không có khối lượng nghỉ (giới hạn thực nghiệm là dưới 10⁻¹⁸ eV/c²), nhưng vẫn có <strong>động lượng</strong> p = h ÷ λ. Einstein chỉ ra điều này năm 1909 và 1916, rồi thí nghiệm của Compton (1922–1923) xác nhận. Photon lục 550 nm có p = 6,626 × 10⁻³⁴ ÷ 5,5 × 10⁻⁷ ≈ 1,2 × 10⁻²⁷ kg·m/s, rất nhỏ; nhưng nhiều photon cộng lại tạo nên <strong>áp suất bức xạ</strong>: P = I ÷ c với bề mặt hấp thụ hoàn toàn và P = 2I ÷ c với gương phản xạ hoàn toàn.</p><p>Với I = 1.361 W/m² và c = 299.792.458 m/s, ta được P ≈ 4,5 µPa (hấp thụ) và ≈ 9,1 µPa (phản xạ). Một cánh buồm gương diện tích 100 m² ở khoảng cách Trái Đất chịu lực ≈ 9,1 × 10⁻⁶ × 100 ≈ <strong>0,9 mN</strong>, tương đương trọng lượng của vật nặng khoảng 0,09 g. Nhỏ, nhưng không có ma sát, không cần nhiên liệu; lực ấy tác động liên tục nên tàu có thể đổi tốc độ rất đáng kể sau nhiều tháng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Ánh sáng càng sáng thì electron bật ra càng nhanh.” Không đúng: cường độ chỉ quyết định có bao nhiêu photon (và bao nhiêu electron), còn động năng cực đại của electron phụ thuộc tần số. Hiểu nhầm khác: “photon là viên bi nhỏ xíu có kích thước.” Photon là lượng tử của trường điện từ, không phải quả bóng; không có hình ảnh đơn giản nào đúng cho mọi tình huống. Và “không có khối lượng thì không có động lượng” cũng sai: p = h/λ."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Photon là lượng tử ánh sáng; năng lượng E = hf = hc/λ, với h = 6,62607015 × 10⁻³⁴ J·s.",
+        "Quy tắc nhẩm: E (eV) ≈ 1.240 ÷ λ (nm); ánh sáng thấy được có 1,6–3,3 eV mỗi photon.",
+        "Hiệu ứng quang điện có ngưỡng tần số: K_max = hf − W; tăng cường độ không thay được tần số.",
+        "Photon có động lượng p = h/λ; áp suất bức xạ của ánh nắng ở Trái Đất cỡ 4,5–9 µPa, đủ làm cánh buồm Mặt Trời tăng tốc dần."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NIST — Planck constant (CODATA 2022): <a href=\"https://physics.nist.gov/cgi-bin/cuu/Value?h\">https://physics.nist.gov/cgi-bin/cuu/Value?h</a></li><li>Wikipedia — Photon: <a href=\"https://en.wikipedia.org/wiki/Photon\">https://en.wikipedia.org/wiki/Photon</a></li><li>Wikipedia — Photoelectric effect: <a href=\"https://en.wikipedia.org/wiki/Photoelectric_effect\">https://en.wikipedia.org/wiki/Photoelectric_effect</a></li><li>Wikipedia — Work function: <a href=\"https://en.wikipedia.org/wiki/Work_function\">https://en.wikipedia.org/wiki/Work_function</a></li><li>Wikipedia — Radiation pressure: <a href=\"https://en.wikipedia.org/wiki/Radiation_pressure\">https://en.wikipedia.org/wiki/Radiation_pressure</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NIST — Planck constant (CODATA 2022)",
+      "url": "https://physics.nist.gov/cgi-bin/cuu/Value?h"
+    },
+    {
+      "label": "Wikipedia — Photon",
+      "url": "https://en.wikipedia.org/wiki/Photon"
+    },
+    {
+      "label": "Wikipedia — Photoelectric effect",
+      "url": "https://en.wikipedia.org/wiki/Photoelectric_effect"
+    },
+    {
+      "label": "Wikipedia — Work function",
+      "url": "https://en.wikipedia.org/wiki/Work_function"
+    },
+    {
+      "label": "Wikipedia — Radiation pressure",
+      "url": "https://en.wikipedia.org/wiki/Radiation_pressure"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1259
+}

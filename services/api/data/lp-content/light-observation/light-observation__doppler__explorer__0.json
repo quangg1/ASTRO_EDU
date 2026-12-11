@@ -1,0 +1,118 @@
+{
+  "id": "light-observation__doppler__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đo tốc độ của một ngôi sao bằng… màu sắc",
+      "html": "<p>Sao Barnard (Barnard’s Star) là một sao lùn đỏ cách ta chỉ vài năm ánh sáng, và nó đang lao về phía Hệ Mặt Trời với vận tốc cỡ 110 km/s. Không ai cần gửi tàu đến đó để biết điều này. Chỉ cần tách ánh sáng của nó thành quang phổ, tìm một vạch hiđrô quen thuộc và đo xem vạch ấy nằm lệch khỏi vị trí “chuẩn” bao nhiêu: lệch khoảng 0,24 nanômét về phía bước sóng ngắn.</p><p>Bài trước cho thấy tiếng còi đổi giọng khi nguồn chuyển động. Ở đây ta biến trực giác đó thành phép đo: từ độ lệch của vạch quang phổ suy ra vận tốc, rồi dùng nó để phát hiện cả những hành tinh quay quanh sao khác.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Dịch chuyển về đỏ (redshift) và blueshift là gì, và dấu của vận tốc dài cho ta biết điều gì.",
+        "Công thức Δλ/λ = v/c cho chuyển động chậm, cùng cách tính vận tốc từ một vạch quang phổ.",
+        "Vì sao phương pháp “sao lắc lư” phát hiện được hành tinh, với độ dịch chỉ cỡ vài phần tỉ.",
+        "Những giới hạn: chỉ đo được thành phần chuyển động dọc theo đường nhìn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ vạch quang phổ đến vận tốc dài",
+      "html": "<p>Mỗi nguyên tố hấp thụ hoặc phát xạ ánh sáng ở những bước sóng riêng, cố định trong phòng thí nghiệm, tạo thành một “dấu vân tay” gồm các vạch. Hiệu ứng Doppler không làm thay đổi hình dạng của mẫu vạch ấy; nó dời <em>cả mẫu</em> sang đỏ hoặc sang xanh. Nhờ nhận ra mẫu, ta biết đó là nguyên tố nào; nhờ độ dời, ta biết nguồn chuyển động nhanh cỡ nào.</p><p>Nếu chuyển động hoàn toàn dọc theo đường nhìn, và tốc độ nhỏ hơn nhiều so với tốc độ ánh sáng c, độ dịch bước sóng thỏa mãn Δλ/λ = v/c. Ở đây λ là bước sóng phát ra (đo trong phòng thí nghiệm), Δλ là hiệu giữa bước sóng quan sát được và λ, còn <strong>vận tốc dài</strong> (radial velocity) v là thành phần vận tốc dọc theo đường nhìn. Quy ước: v dương nếu nguồn rời xa, âm nếu lại gần. Nếu nguồn rời xa, vạch bị dời về phía bước sóng dài — <strong>dịch chuyển về đỏ</strong> (redshift); nếu lại gần thì vạch bị dời về phía bước sóng ngắn — <strong>blueshift</strong> (dịch chuyển về xanh). Người ta cũng định nghĩa độ dịch chuyển về đỏ z = Δλ/λ, nên khi chuyển động chậm thì v ≈ c·z.</p><h4>Ví dụ 1: đám khí hiđrô</h4><p>Vạch Hα của hiđrô có bước sóng phát ra 656,3 nm. Giả sử ta đo được 656,6 nm. Khi đó Δλ = 0,3 nm, và v = c × Δλ/λ = 299.792 km/s × 0,3 ÷ 656,3 ≈ 137 km/s. Dấu dương cho biết đám khí đang rời xa. Sách giáo khoa OpenStax làm đúng phép tính này và làm tròn thành 140 km/s.</p><h4>Ví dụ 2: sao Barnard</h4><p>Vận tốc dài của sao Barnard khoảng −110,5 km/s (dấu âm: lại gần). Độ dịch của Hα là Δλ = 656,3 × (−110,5) ÷ 299.792 ≈ −0,242 nm; vạch rơi vào khoảng 656,06 nm thay vì 656,3 nm. Độ lệch cỡ một phần nghìn bước sóng — nhỏ, nhưng máy quang phổ đo được dễ dàng. Hãy dùng thanh trượt để thấy độ dịch thay đổi theo vận tốc.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Độ dịch bước sóng Δλ của vạch Hα (nm) theo vận tốc dài — λ = 656,3 nm; v âm là lại gần",
+      "sliderMin": -300,
+      "sliderMax": 300,
+      "sliderStep": 5,
+      "sliderFormula": "656.3*x/299792.458",
+      "sliderLabel": "Vận tốc dài v (km/s)",
+      "sliderUnit": "nm"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phát hiện hành tinh nhờ độ lắc của sao",
+      "html": "<p>Hành tinh không đứng yên quanh sao: cả hai cùng quay quanh khối tâm chung. Vì sao nặng hơn nhiều, nó chỉ lắc nhẹ — nhưng cái lắc ấy đủ để tạo ra một dịch chuyển Doppler tuần hoàn: lúc sao lùi ra xa thì quang phổ hơi đỏ, lúc sao tiến lại gần thì hơi xanh. Đây là phương pháp <strong>vận tốc xuyên tâm</strong> (radial velocity), hay “phương pháp lắc”, đã tìm ra hành tinh quanh sao thường (51 Pegasi b, 1995).</p><p>Những tín hiệu này cực kỳ nhỏ. Theo bảng tổng hợp trên Wikipedia (Doppler spectroscopy), Sao Mộc làm Mặt Trời đổi vận tốc khoảng 12,4 m/s trong chu kỳ 12 năm, còn Trái Đất chỉ gây ra khoảng 0,09 m/s; hành tinh nóng 51 Pegasi b làm sao chủ của nó dao động cỡ 55,9 m/s. Máy quang phổ HARPS nhận ra thay đổi nhỏ tới 0,3 m/s, các máy thế hệ mới như ESPRESSO đạt sai số dưới 0,1 m/s.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Proxima Centauri tiến lùi theo nhịp 11,2 ngày",
+      "imageUrl": "https://cdn.eso.org/images/screen/eso1629d.jpg",
+      "caption": "Vận tốc dài của Proxima Centauri (km/h) theo thời gian trong nửa đầu năm 2016, đo bằng HARPS: các chấm đỏ là số liệu, đường xanh là mô hình hành tinh. Ảnh: ESO/G. Anglada-Escudé (CC BY 4.0).",
+      "imageWidthPct": 90
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có số: hành tinh quanh Proxima Centauri",
+      "html": "<p>Theo ESO, Proxima Centauri tiến lại gần rồi lùi ra xa với tốc độ cỡ 5 km/h — tốc độ đi bộ của con người, khoảng 1,4 m/s — theo chu kỳ 11,2 ngày. Từ đó suy ra một hành tinh có khối lượng tối thiểu 1,3 lần Trái Đất, quay cách sao khoảng 7 triệu km.</p><p>Hãy tính độ dịch. Tỉ số v/c = 1,4 ÷ 299.792.458 ≈ 4,7 × 10⁻⁹. Với vạch Hα, Δλ ≈ 656,3 nm × 4,7 × 10⁻⁹ ≈ 3 × 10⁻⁶ nm, tức cỡ 3 × 10⁻¹⁵ m — cỡ kích thước một hạt nhân nguyên tử. Vì vậy phải theo dõi qua nhiều tháng và loại bỏ dữ liệu lúc sao bùng nổ (flare): hoạt động của sao có thể bắt chước tín hiệu hành tinh.</p><p>Một lưu ý quan trọng: phương pháp này chỉ cho <em>khối lượng tối thiểu</em>, vì ta không biết quỹ đạo nghiêng bao nhiêu so với đường nhìn — hành tinh nặng hơn vẫn cho tín hiệu y hệt nếu quỹ đạo gần như nằm ngang tầm nhìn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chỉ thấy chuyển động “tới – lui”",
+      "html": "<p>Hiệu ứng Doppler chỉ cho thấy phần vận tốc dọc theo đường nhìn. Một ngôi sao chạy ngang bầu trời không gây ra dịch chuyển nào; muốn biết chuyển động ngang, phải so vị trí sao sau nhiều năm. Vì vậy vận tốc dài chỉ là một mảnh của vận tốc thật. Với sao Barnard, tổng vận tốc không gian lớn hơn con số −110 km/s vì nó còn có chuyển động ngang đáng kể.</p><p>Một giới hạn khác: trong quang phổ liên tục (không có vạch), sao hầu như không đổi màu trừ khi tốc độ lên tới hàng chục nghìn km/s. Cái đo chính xác được là vị trí các vạch hấp thụ, chứ không phải “màu tổng thể” của sao.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Sao đang blueshift thì trông xanh hơn bằng mắt thường.” Không: với tốc độ cỡ 100 km/s, màu tổng thể gần như không đổi; chỉ các vạch quang phổ bị dời, và cần máy quang phổ để thấy. “Phương pháp lắc cho biết kích thước hành tinh”: sai, nó cho khối lượng tối thiểu và chu kỳ quỹ đạo. “Mọi dịch chuyển về đỏ đều do chuyển động ra xa như xe cứu thương”: đúng với sao gần, nhưng với thiên hà rất xa, độ dịch lớn còn do chính không gian giãn nở — chủ đề của bài nâng cao tiếp theo."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Hiệu ứng Doppler dời cả mẫu vạch quang phổ: dịch chuyển về đỏ khi nguồn rời xa, blueshift khi lại gần.",
+        "Với chuyển động chậm, Δλ/λ = v/c; vận tốc dài v dương là rời xa, âm là lại gần, và chỉ đo được thành phần dọc đường nhìn.",
+        "Sao Barnard (−110,5 km/s) làm vạch Hα lệch khoảng −0,24 nm; Proxima Centauri (±1,4 m/s) chỉ lệch cỡ 10⁻⁶ nm.",
+        "Phương pháp vận tốc xuyên tâm tìm hành tinh qua độ lắc tuần hoàn của sao, nhưng chỉ cho khối lượng tối thiểu."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>OpenStax Astronomy — The Doppler Effect: <a href=\"https://openstax.org/books/astronomy/pages/5-6-the-doppler-effect\">https://openstax.org/books/astronomy/pages/5-6-the-doppler-effect</a></li><li>ESO — Pale Red Dot: Proxima b (eso1629): <a href=\"https://www.eso.org/public/news/eso1629/\">https://www.eso.org/public/news/eso1629/</a></li><li>Wikipedia — Doppler spectroscopy: <a href=\"https://en.wikipedia.org/wiki/Doppler_spectroscopy\">https://en.wikipedia.org/wiki/Doppler_spectroscopy</a></li><li>Wikipedia — Barnard’s Star: <a href=\"https://en.wikipedia.org/wiki/Barnard%27s_Star\">https://en.wikipedia.org/wiki/Barnard%27s_Star</a></li><li>The Planetary Society — The radial-velocity method: <a href=\"https://www.planetary.org/articles/color-shifting-stars-the-radial-velocity-method\">https://www.planetary.org/articles/color-shifting-stars-the-radial-velocity-method</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "OpenStax Astronomy — The Doppler Effect",
+      "url": "https://openstax.org/books/astronomy/pages/5-6-the-doppler-effect"
+    },
+    {
+      "label": "ESO — Pale Red Dot: Proxima b (eso1629)",
+      "url": "https://www.eso.org/public/news/eso1629/"
+    },
+    {
+      "label": "Wikipedia — Doppler spectroscopy",
+      "url": "https://en.wikipedia.org/wiki/Doppler_spectroscopy"
+    },
+    {
+      "label": "Wikipedia — Barnard's Star",
+      "url": "https://en.wikipedia.org/wiki/Barnard%27s_Star"
+    },
+    {
+      "label": "The Planetary Society — The radial-velocity method",
+      "url": "https://www.planetary.org/articles/color-shifting-stars-the-radial-velocity-method"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1275,
+  "images": [
+    {
+      "url": "https://cdn.eso.org/images/screen/eso1629d.jpg",
+      "credit": "ESO/G. Anglada-Escudé",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://www.eso.org/public/images/eso1629d/"
+    }
+  ]
+}

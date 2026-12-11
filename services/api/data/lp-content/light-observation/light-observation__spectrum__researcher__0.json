@@ -1,0 +1,173 @@
+{
+  "id": "light-observation__spectrum__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đo một phần mười picômét",
+      "html": "<p>Một hành tinh cỡ nửa Sao Mộc quay sát ngôi sao 51 Pegasi kéo ngôi sao lắc đi lắc lại với vận tốc cỡ 56 m/s. Ở bước sóng 550 nm, vận tốc ấy dịch một đường quang phổ chỉ khoảng 0,10 pm (10⁻¹³ m), trong khi một phần tử phân giải của máy quang phổ HARPS rộng khoảng 4,8 pm, gấp gần 47 lần. Nghĩa là tín hiệu nhỏ hơn cả độ rộng nhỏ nhất mà máy phân biệt được, vậy mà năm 1995 người ta đã phát hiện được hành tinh đầu tiên quanh một ngôi sao giống Mặt Trời bằng cách này.</p><p>Bài này mô tả <strong>quang phổ học (spectroscopy)</strong> ở mức định lượng: một đường quang phổ mang những gì, <strong>hiệu ứng Doppler</strong> chuyển dịch chuyển vị thành <strong>vận tốc dài</strong> ra sao, vì sao có giới hạn độ chính xác, và vì sao một số kết luận phải thận trọng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Một đường quang phổ mang ba loại thông tin: vị trí (nhận dạng, vận tốc), độ rộng (nhiệt độ, áp suất, chuyển động) và độ sâu (lượng chất).",
+        "Công thức Doppler cổ điển và tương đối tính cho độ dịch đỏ z, kèm ví dụ số với dữ liệu NASA.",
+        "Độ rộng Doppler nhiệt của một vạch, và khi nào nó che lấp chuyển động bạn muốn đo.",
+        "Phương pháp vận tốc dài tìm ngoại hành tinh: tính khối lượng tối thiểu từ K, P, a và các giới hạn của nó."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một đường quang phổ nói được những gì",
+      "html": "<p>Ba đặc trưng của một <strong>đường quang phổ (spectral line)</strong> mang ba loại thông tin độc lập:</p><ul><li><strong>Vị trí</strong> (bước sóng tâm vạch): cho biết nguyên tố và ion, và qua độ lệch so với bước sóng đo trong phòng thí nghiệm, cho biết vận tốc dọc theo tầm nhìn.</li><li><strong>Độ rộng và dạng vạch</strong>: sinh ra do thời gian sống của trạng thái kích thích (giãn rộng tự nhiên, dạng Lorentz), chuyển động nhiệt (giãn rộng Doppler, dạng Gauss), va chạm (giãn rộng áp suất), và chuyển động vĩ mô như quay của sao. Các cơ chế độc lập chồng lên nhau (tích chập); Doppler nhiệt cộng giãn rộng va chạm cho dạng Voigt.</li><li><strong>Độ sâu hay cường độ</strong>: cho biết lượng chất, nhiệt độ và mật độ của khí.</li></ul><p>Hubble cho ví dụ rõ về độ rộng: vạch của sao lùn trắng rộng hơn vạch của Mặt Trời vì áp suất ở đó rất lớn, và sao lùn trắng đặc hơn vật chất trên Trái Đất khoảng một triệu lần. Khả năng phân tách các vạch của máy quang phổ được đo bằng <em>công suất phân giải</em> R = λ/Δλ, trong đó Δλ là khoảng bước sóng nhỏ nhất còn tách được; HARPS đạt R = 115.000.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Doppler: từ độ dịch bước sóng đến vận tốc",
+      "html": "<p>Độ dịch đỏ z là sự thay đổi tương đối của bước sóng, với λ₀ là bước sóng đứng yên (trong phòng thí nghiệm) và λ<sub>obs</sub> là bước sóng quan sát. Quy ước dấu: z dương là dịch đỏ, nguồn lùi xa; z âm là dịch xanh, nguồn lại gần. Với vận tốc nhỏ so với c, z ≈ v/c; ở vận tốc lớn phải dùng công thức tương đối tính cho chuyển động dọc theo tầm nhìn.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ dịch đỏ và vận tốc dài",
+      "latex": "z = \\frac{\\lambda_{\\text{obs}} - \\lambda_0}{\\lambda_0}, \\qquad 1 + z = \\sqrt{\\frac{1 + v/c}{1 - v/c}} \\approx 1 + \\frac{v}{c} \\quad (v \\ll c)"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ có số: hai dữ liệu của Hubble",
+      "html": "<p>Theo NASA, sao và khí quay quanh hố đen trong thiên hà M84 chuyển động với vận tốc khoảng 880.000 dặm/giờ, tức 880.000 × 0,44704 ≈ 393 km/s. Với vạch Hα (λ₀ = 656,281 nm trong không khí): Δλ = λ₀ × v/c = 656,281 × 393,4 ÷ 299.792 ≈ <strong>0,86 nm</strong>; z ≈ 1,31 × 10⁻³. Vì một bên hố đen chạy lại gần và bên kia lùi xa, vạch bị dịch xanh ở một phía và dịch đỏ ở phía kia.</p><p>Dòng thoát ra từ thiên hà Markarian 817 có vận tốc khoảng 9 triệu dặm/giờ ≈ 4.023 km/s, nên v/c ≈ 0,01342. Công thức gần đúng cho z ≈ 0,01342; công thức tương đối tính cho z ≈ 0,01350, khác khoảng 0,7%. Hα bị dịch cỡ 656,281 × 0,0134 ≈ 8,8 nm. Ở vận tốc thấp cỡ km/s thì sai khác này không đáng kể; ở vận tốc cỡ phần trăm c thì cần giữ.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Vận tốc dài f(x) (km/s, dương = lùi xa) từ bước sóng quan sát x (nm) của vạch Hα (λ₀ = 656,281 nm)",
+      "sliderMin": 655.5,
+      "sliderMax": 657.5,
+      "sliderStep": 0.05,
+      "sliderFormula": "299792.458*(x-656.281)/656.281",
+      "sliderLabel": "Bước sóng quan sát của Hα (nm)",
+      "sliderUnit": "nm"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Dùng thanh trượt",
+      "html": "<p>Ở x = 656,90 nm kết quả ≈ 283 km/s (lùi xa); ở x = 656,00 nm kết quả ≈ −128 km/s (lại gần). Mỗi 0,05 nm thay đổi ứng với khoảng 23 km/s, một con số hữu ích để nhớ cho Hα. Công thức trên là gần đúng bậc nhất, chỉ dùng cho v ≪ c.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Độ rộng Doppler nhiệt: khi chuyển động nhiệt che lấp tín hiệu",
+      "html": "<p>Các nguyên tử trong khí chuyển động nhiệt hỗn loạn, mỗi nguyên tử bị Doppler dịch theo vận tốc riêng, nên vạch bị giãn thành dạng Gauss. Độ rộng đầy đủ ở nửa cực đại (FWHM) của vạch phụ thuộc nhiệt độ T, khối lượng nguyên tử m và hằng số Boltzmann k<sub>B</sub> = 1,380649 × 10⁻²³ J/K:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ rộng Doppler nhiệt (FWHM)",
+      "latex": "\\frac{\\Delta\\lambda_D}{\\lambda_0} = \\frac{\\Delta v_D}{c} = \\sqrt{\\frac{8\\,k_B T \\ln 2}{m c^2}}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: hiđrô ở 10⁴ K",
+      "html": "<p>Lấy T = 10⁴ K (giả định điển hình cho khí ion hoá trong tinh vân), m = m<sub>p</sub> + m<sub>e</sub> ≈ 1,6735 × 10⁻²⁷ kg (m<sub>p</sub> = 1,67262 × 10⁻²⁷ kg theo CODATA 2022). Δv<sub>D</sub> = √(8 × 1,380649 × 10⁻²³ × 10⁴ × 0,6931 ÷ 1,6735 × 10⁻²⁷) ≈ 2,14 × 10⁴ m/s = <strong>21,4 km/s</strong>, tương ứng Δλ ≈ 656,281 × 21,4 ÷ 299.792 ≈ 0,047 nm ở Hα. Để thấy vạch này tách rõ phải có R ≳ c/Δv<sub>D</sub> ≈ 14.000. Biểu đồ cho thấy Δv<sub>D</sub> tỉ lệ √T: nóng gấp 100 lần thì vạch rộng gấp 10 lần.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Độ rộng Doppler nhiệt FWHM của vạch hiđrô (km/s) theo nhiệt độ — tính từ công thức",
+      "caption": "Nguồn: tính theo Δv = √(8 k_B T ln2 / m) với m = khối lượng nguyên tử hiđrô, k_B = 1,380649 × 10⁻²³ J/K (NIST, CODATA 2022).",
+      "chartData": [
+        {
+          "x": "100 K",
+          "y": 2.14
+        },
+        {
+          "x": "1.000 K",
+          "y": 6.76
+        },
+        {
+          "x": "10.000 K",
+          "y": 21.4
+        },
+        {
+          "x": "100.000 K",
+          "y": 67.6
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vận tốc dài tìm ngoại hành tinh",
+      "html": "<p>Hành tinh và ngôi sao quay quanh khối tâm chung, nên ngôi sao lắc nhẹ: vận tốc dài của nó dao động với biên độ K. Theo Wikipedia, 51 Pegasi b có K = 55,9 m/s, chu kỳ 4,23 ngày, bán trục lớn 0,05 AU (bản công bố gốc năm 1995 ghi biên độ gần 60 m/s). Nguyên lý: động lượng bảo toàn nên M<sub>p</sub>V<sub>p</sub> = M<sub>★</sub>V<sub>★</sub>. Vì ta chỉ đo thành phần dọc tầm nhìn, K = V<sub>★</sub> sin i, với i là góc nghiêng quỹ đạo, nên cái ta thu được là <strong>khối lượng tối thiểu</strong> M<sub>p</sub> sin i.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Khối lượng tối thiểu của hành tinh từ K, P, a",
+      "latex": "M_p \\sin i \\approx M_\\star \\frac{K}{V_p}, \\qquad V_p = \\frac{2\\pi a}{P}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: 51 Pegasi b",
+      "html": "<p>Giả sử M<sub>★</sub> ≈ 1 M<sub>☉</sub> = 1,99 × 10³⁰ kg. Tốc độ quỹ đạo: V<sub>p</sub> = 2π × 0,05 × 1,496 × 10¹¹ m ÷ (4,23 × 86.400 s) ≈ 1,29 × 10⁵ m/s = 129 km/s. Do đó M<sub>p</sub> sin i ≈ 1,99 × 10³⁰ × 55,9 ÷ 1,286 × 10⁵ ≈ <strong>8,6 × 10²⁶ kg ≈ 0,46 khối lượng Sao Mộc</strong> (M<sub>J</sub> = 1,898 × 10²⁷ kg), phù hợp với giá trị khoảng 0,5 M<sub>J</sub> trong các tổng quan. Độ dịch bước sóng: Δλ = 550 nm × 55,9 ÷ 299.792.458 ≈ 1,03 × 10⁻⁴ nm = 0,103 pm, tức 1,9 × 10⁻⁷ của bước sóng.</p><p>Vì sao đo được tín hiệu nhỏ hơn một phần tử phân giải? Vì ta không dựa vào một vạch: HARPS thu cả dải 378–691 nm với nhiều vạch cùng lúc, và khi đủ photon thì tâm vạch được xác định tốt hơn độ rộng của nó rất nhiều. ESO nêu độ chính xác toàn cục khoảng 1 m/s cho sao từ loại G trở về phía lạnh hơn và quay chậm (v sin i dưới 2 km/s), với sai số do nhiễu photon cỡ 0,9 m/s cho một sao G2V cấp sao 6 trong phơi sáng 1 phút.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn hiện nay: hướng tới cm/s",
+      "html": "<p>Để so sánh: Sao Mộc làm Mặt Trời lắc khoảng 12,4 m/s trong chu kỳ gần 12 năm, còn Trái Đất chỉ gây ra khoảng 0,089 m/s (cỡ 9 cm/s). Muốn thấy một Trái Đất quanh một sao giống Mặt Trời thì cần độ chính xác cỡ chục cm/s liên tục trong nhiều năm. Máy ESPRESSO đặt mục tiêu 10 cm/s; một nghiên cứu năm 2025 báo cáo độ chính xác tốt hơn 10 cm/s trên các thang thời gian ngắn (dưới một giờ), nhưng khoảng 20–30 cm/s trên một năm và khoảng 40 cm/s trên 3,5 năm.</p><p>Nghiên cứu ấy cũng chỉ ra rào cản chính không còn là máy: dao động và hoạt động của chính ngôi sao tạo nhiễu cỡ vài chục cm/s ở một số sao, nên dữ liệu ESPRESSO riêng lẻ chưa xác nhận hành tinh quanh ba sao được xét. Ngoài ra, một phép đo thực tế còn phải trừ chuyển động của Trái Đất quanh Mặt Trời (khoảng 30 km/s) và hiệu chuẩn bước sóng rất kỹ; khối lượng thật còn chưa biết khi chưa biết sin i, mà thiên văn đo vị trí (astrometry) có thể giúp ràng buộc.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Vận tốc đo bằng Doppler là vận tốc thật của vật.” Chỉ là thành phần dọc tầm nhìn; chuyển động ngang không làm dịch bước sóng ở bậc nhất. “Máy phân giải Δλ thì không đo được độ dịch nhỏ hơn Δλ.” Không đúng: tâm vạch có thể xác định tốt hơn độ rộng vạch nhiều lần khi đủ photon và hiệu chuẩn tốt, như ví dụ 51 Pegasi b. Và “vạch rộng là do máy mờ”: độ rộng còn do nhiệt độ, áp suất và chuyển động của khí, nên bản thân nó là thông tin vật lý."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Một đường quang phổ cho nhận dạng và vận tốc (vị trí), nhiệt độ/áp suất/chuyển động (độ rộng), lượng chất (độ sâu).",
+        "Doppler: z = (λ_obs − λ₀)/λ₀ ≈ v/c cho v ≪ c; dạng tương đối tính 1 + z = √[(1 + v/c)/(1 − v/c)].",
+        "Độ rộng Doppler nhiệt Δv = √(8 k_B T ln2/m): ≈ 21,4 km/s cho hiđrô ở 10⁴ K.",
+        "Với K = 55,9 m/s, 51 Pegasi b có khối lượng tối thiểu ≈ 0,46 M_J; sin i chưa biết nên chỉ có cận dưới.",
+        "Giới hạn hiện nay cỡ 10–40 cm/s, bị chi phối nhiều bởi hoạt động của sao hơn là bởi máy."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Wikipedia — Doppler spectroscopy: <a href=\"https://en.wikipedia.org/wiki/Doppler_spectroscopy\">https://en.wikipedia.org/wiki/Doppler_spectroscopy</a></li><li>ESO — HARPS overview: <a href=\"https://www.eso.org/sci/facilities/lasilla/instruments/harps/overview.html\">https://www.eso.org/sci/facilities/lasilla/instruments/harps/overview.html</a></li><li>arXiv:2507.07514 — ESPRESSO radial-velocity precision study: <a href=\"https://arxiv.org/abs/2507.07514\">https://arxiv.org/abs/2507.07514</a></li><li>NASA Science — Hubble: Spectroscopy: <a href=\"https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-spectroscopy/\">https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-spectroscopy/</a></li><li>Wikipedia — Redshift: <a href=\"https://en.wikipedia.org/wiki/Redshift\">https://en.wikipedia.org/wiki/Redshift</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Wikipedia — Doppler spectroscopy",
+      "url": "https://en.wikipedia.org/wiki/Doppler_spectroscopy"
+    },
+    {
+      "label": "ESO — HARPS overview",
+      "url": "https://www.eso.org/sci/facilities/lasilla/instruments/harps/overview.html"
+    },
+    {
+      "label": "arXiv:2507.07514 — ESPRESSO radial-velocity precision study",
+      "url": "https://arxiv.org/abs/2507.07514"
+    },
+    {
+      "label": "NASA Science — Hubble: Spectroscopy",
+      "url": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-spectroscopy/"
+    },
+    {
+      "label": "Wikipedia — Redshift",
+      "url": "https://en.wikipedia.org/wiki/Redshift"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1733
+}

@@ -1,0 +1,148 @@
+{
+  "id": "light-observation__doppler__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khi z = 14 không có nghĩa là 0,99c",
+      "html": "<p>Năm 2024, quang phổ do kính JWST thu được cho thấy một thiên hà có dịch chuyển về đỏ z = 14,32 (+0,08/−0,20). Nếu áp dụng máy móc công thức Doppler tương đối tính, ta sẽ kết luận nó “chạy ra xa” với tốc độ 0,9915c. Con số ấy có đúng không? Câu trả lời phụ thuộc vào việc bạn đang hỏi điều gì: vận tốc của một nguồn trong không-thời gian phẳng, hay sự giãn nở của vũ trụ.</p><p>Bài này xây dựng công thức Doppler tương đối tính cho chuyển động dọc theo đường nhìn, mở rộng cho hướng bất kỳ, chỉ ra khi nào phép xấp xỉ v ≈ cz vỡ ra, và giải thích vì sao với các thiên hà xa thì <strong>dịch chuyển về đỏ</strong> không còn là Hiệu Ứng Doppler theo nghĩa thông thường.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Suy ra công thức Doppler tương đối tính dọc đường nhìn và đảo nó để tính β từ z.",
+        "Công thức tổng quát với góc và hiệu ứng Doppler ngang (giãn nở thời gian), kèm ví dụ SS 433.",
+        "Tính ví dụ số cho quasar 3C 273 và thấy sai lệch giữa v ≈ cz với kết quả tương đối tính.",
+        "Phân biệt dịch chuyển Doppler, dịch chuyển hấp dẫn và dịch chuyển về đỏ do giãn nở vũ trụ; mối liên hệ với Định luật Hubble."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Doppler tương đối tính dọc theo đường nhìn",
+      "html": "<p>Xét nguồn phát xung ánh sáng với chu kỳ T<sub>s</sub> đo trong hệ quy chiếu của nguồn, chuyển động rời xa người quan sát với tốc độ v = βc. Trong hệ của người quan sát, đồng hồ của nguồn chậm đi: khoảng thời gian giữa hai lần phát là γT<sub>s</sub>, với γ = 1/√(1 − β²). Trong khoảng đó nguồn lùi thêm một đoạn βcγT<sub>s</sub>, nên xung thứ hai phải đi xa hơn và đến muộn thêm βγT<sub>s</sub>. Cộng hai hiệu ứng ta được khoảng thời gian giữa hai xung đến nơi, trình bày dưới đây. Khác với trường hợp cổ điển của sóng âm, kết quả chỉ phụ thuộc vào vận tốc tương đối vì ánh sáng không cần môi trường truyền.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Suy ra công thức Doppler tương đối tính (nguồn rời xa)",
+      "latex": "\\begin{gathered} T_{\\text{đo}} = \\gamma T_s + \\beta\\gamma T_s = \\gamma(1+\\beta)\\,T_s \\\\ \\frac{\\nu_{\\text{đo}}}{\\nu_s} = \\frac{1}{\\gamma(1+\\beta)} = \\sqrt{\\frac{1-\\beta}{1+\\beta}} \\\\ 1+z \\equiv \\frac{\\lambda_{\\text{đo}}}{\\lambda_s} = \\sqrt{\\frac{1+\\beta}{1-\\beta}}, \\qquad \\beta = \\frac{v}{c} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đảo công thức và giới hạn v ≈ cz",
+      "html": "<p>Trong quan sát, ta đo z và muốn tìm β. Bình phương hai vế rồi giải ra β cho kết quả dưới đây, kèm khai triển theo lũy thừa của β. Với z nhỏ, v ≈ cz đúng ở bậc nhất; sai số tương đối đầu tiên là cỡ z/2. Jason Wright (2019) lưu ý rằng ngay cả công thức Doppler tương đối tính một chiều cũng không đủ chính xác khi cần độ chính xác dưới khoảng 10 m/s, vì nó không phân biệt chuyển động nguồn với chuyển động người quan sát và không đúng ở số hạng bậc hai; ông khuyến nghị nếu chuyển z thành vận tốc mà không quy đổi chặt chẽ thì nên nói rõ đó chỉ là xấp xỉ v ≈ cz.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Từ z suy ra β, và khai triển cho z nhỏ",
+      "latex": "\\begin{gathered} \\beta = \\frac{(1+z)^2 - 1}{(1+z)^2 + 1} \\\\ z = \\beta + \\tfrac{1}{2}\\beta^2 + \\tfrac{1}{2}\\beta^3 + \\cdots \\;\\Rightarrow\\; \\beta \\approx z - \\tfrac{1}{2}z^2 \\end{gathered}"
+    },
+    {
+      "type": "slider",
+      "title": "β = v/c từ z theo công thức Doppler tương đối tính (β = 1 là tốc độ ánh sáng)",
+      "sliderMin": 0,
+      "sliderMax": 15,
+      "sliderStep": 0.05,
+      "sliderFormula": "((1+x)^2-1)/((1+x)^2+1)",
+      "sliderLabel": "Dịch chuyển về đỏ z",
+      "sliderUnit": "(β)"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có lời giải: quasar 3C 273",
+      "html": "<p>3C 273 là quasar đầu tiên được nhận ra: Maarten Schmidt năm 1963 cho thấy quang phổ lạ của nó chính là các vạch hiđrô dịch về đỏ với z = 0,158 (NED: 0,158339 ± 0,000067). Hãy lấy z = 0,158.</p><ul><li>Xấp xỉ cổ điển: v ≈ cz = 0,158 × 299.792 km/s ≈ <strong>47.367 km/s</strong>.</li><li>Tương đối tính: (1 + z)² = 1,158² = 1,34096. β = (1,34096 − 1) ÷ (1,34096 + 1) = 0,34096 ÷ 2,34096 ≈ <strong>0,1457</strong>, tức v ≈ 0,1457 × 299.792 ≈ <strong>43.665 km/s</strong>.</li><li>Chênh lệch: (47.367 − 43.665) ÷ 43.665 ≈ 8,5%. Khai triển nhanh cho kết quả tương tự: β ≈ z − z²/2 = 0,158 − 0,0125 = 0,1455.</li><li>Kiểm tra vạch: Hβ có bước sóng phát ra 486,1 nm sẽ được thấy ở 486,1 × 1,158 ≈ <strong>562,9 nm</strong> — nằm trong vùng nhìn thấy, màu lục-vàng.</li></ul><p>Còn với z = 14,32 ở phần mở đầu, công thức cho (15,32² − 1) ÷ (15,32² + 1) ≈ 0,9915. Con số nhỏ hơn 1 chỉ vì bản thân công thức luôn cho β &lt; 1, chứ không có nghĩa thiên hà thật sự chạy với 0,99c trong không gian.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hướng bất kỳ và hiệu ứng Doppler ngang",
+      "html": "<p>Khi nguồn không chuyển động đúng dọc đường nhìn, ta gọi α là góc giữa vận tốc của nguồn và hướng từ nguồn tới người quan sát, đo trong hệ của người quan sát. Công thức tổng quát dưới đây cho α = 0 (nguồn lao thẳng tới) kết quả blueshift tối đa, α = π (rời xa) cho kết quả như ở trên, còn α = π/2 thì vẫn còn một dịch chuyển về đỏ nhỏ, đó là <strong>hiệu ứng Doppler ngang</strong>. Hiệu ứng này không có tương ứng cổ điển: nó là dấu vết thuần túy của giãn nở thời gian. Thí nghiệm Ives–Stilwell (1938) là một trong những kiểm chứng đầu tiên, dùng chùm ion nhanh để đo cả hai dịch chuyển dọc và so sánh với dự đoán của thuyết tương đối hẹp.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Công thức Doppler tổng quát với góc α",
+      "latex": "\\begin{gathered} 1+z = \\gamma\\,(1-\\beta\\cos\\alpha) \\\\ \\alpha = 0:\\; 1+z=\\sqrt{\\tfrac{1-\\beta}{1+\\beta}} \\\\ \\alpha = \\tfrac{\\pi}{2}:\\; z=\\gamma-1\\approx \\tfrac{1}{2}\\beta^2 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ SS 433: dịch chuyển về đỏ ngay cả khi “không rời xa”",
+      "html": "<p>SS 433 là hệ vi quasar có hai tia vật chất phóng ra với tốc độ 26% tốc độ ánh sáng. Vì các tia tiến động, chúng lúc hướng về phía ta, lúc hướng ra xa, nên quang phổ thấy đồng thời các vạch dịch xanh lẫn dịch đỏ. Khi trừ đi phần dịch do chuyển động, vẫn còn một dịch chuyển về đỏ dư, quy đổi ra cỡ 12.000 km/s — theo mô tả trên Wikipedia, nó không phải vận tốc thật của hệ mà do giãn nở thời gian.</p><p>Hãy kiểm tra bậc độ lớn. Với β = 0,26: γ = 1/√(1 − 0,0676) ≈ 1,0356, nên z<sub>ngang</sub> = γ − 1 ≈ 0,0356, tương ứng cz ≈ 10.700 km/s. Hai con số cùng bậc độ lớn (cỡ 10⁴ km/s); phần chênh lệch có thể đến từ việc β chỉ là giá trị xấp xỉ và từ các đóng góp khác, nên ở đây ta chỉ so bậc độ lớn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dịch chuyển về đỏ vũ trụ học: không phải Doppler",
+      "html": "<p>Với thiên hà ở xa, nguyên nhân chính của dịch chuyển về đỏ không phải là chuyển động trong một không gian cố định. Không gian giãn nở, và ánh sáng bị kéo dài theo: nếu a(t) là hệ số tỉ lệ của vũ trụ thì 1 + z = a(t<sub>0</sub>)/a(t<sub>phát</sub>). Ở z nhỏ, quan hệ này trùng với Định luật Hubble: z ≈ H<sub>0</sub>D/c, nghĩa là ta vẫn có thể “quy ước” v = cz thành vận tốc lùi xa. Nhưng khi z lớn, hai khái niệm tách khỏi nhau. Davis và Lineweaver (2004) chỉ ra rằng ta quan sát được những thiên hà có vận tốc lùi xa luôn lớn hơn c mà không vi phạm thuyết tương đối hẹp, và loại bỏ cách hiểu độ dịch vũ trụ học như Doppler tương đối hẹp ở mức tin cậy 23 sigma bằng dữ liệu siêu tân tinh.</p><p>Ví dụ: với H<sub>0</sub> ≈ 70 km/s/Mpc (xấp xỉ), bán kính Hubble c/H<sub>0</sub> ≈ 299.792 ÷ 70 ≈ 4.300 Mpc, cỡ 14 tỉ năm ánh sáng. Thiên hà ở khoảng cách riêng lớn hơn thế có vận tốc lùi xa vượt c, điều này không mâu thuẫn với thuyết tương đối vì bán kính Hubble không cố định theo thời gian, và ánh sáng từ chúng vẫn có thể tới được ta.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Dịch chuyển về đỏ vũ trụ học và vận tốc lùi xa",
+      "latex": "\\begin{gathered} 1+z = \\frac{a(t_0)}{a(t_{\\text{phát}})} \\\\ v_{\\text{lùi}} = H_0\\,D_{\\text{riêng}} \\;>\\; c \\quad\\text{khi}\\quad D_{\\text{riêng}} > \\frac{c}{H_0} \\end{gathered}"
+    },
+    {
+      "type": "image",
+      "title": "Thiên hà từng xa nhất xác nhận bằng quang phổ (z = 7,7)",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000731/GSFC_20171208_Archive_e000731~medium.jpg",
+      "caption": "Thiên hà trong ảnh Hubble/CANDELS, từng là thiên hà xa nhất được xác nhận bằng quang phổ, với dịch chuyển về đỏ z = 7,7 đo bằng kính Keck; màu xanh là màu giả. Ảnh: NASA, ESA, P. Oesch (Yale U.) (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 55
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Những giới hạn khi đo",
+      "html": "<p>Ngoài hai cách hiểu trên còn có dịch chuyển hấp dẫn: ánh sáng thoát khỏi giếng thế bị dịch về đỏ. Với Mặt Trời, độ dịch cỡ GM/(Rc²) ≈ 2 × 10⁻⁶, tương đương khoảng 0,6 km/s — lớn hơn rất nhiều so với tín hiệu 12 m/s do Sao Mộc gây ra, nên phải được tách ra cẩn thận. Chuyển động đối lưu trên bề mặt sao và đốm sao cũng gây nhiễu, như bài trước đã nhắc. Còn ở thang vũ trụ học, vận tốc riêng của thiên hà (do hấp dẫn cục bộ) cộng vào độ dịch vũ trụ học nên chỉ có thể bỏ qua khi z đủ lớn.</p><p>Về độ bất định: z = 14,32 có sai số +0,08/−0,20 vì quang phổ của thiên hà ấy cho thấy bước nhảy Lyman-α chứ không có vạch phát xạ mạnh nào; việc xác nhận bằng một vạch phát xạ rõ ràng thường cho sai số nhỏ hơn. Danh sách kỷ lục khoảng cách cũng liên tục được cập nhật, nên giá trị z nêu ở đây là con số công bố vào năm 2024, không nhất thiết còn là cao nhất.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Dịch chuyển về đỏ luôn là Doppler, và v = cz luôn đúng.” Sai: v ≈ cz chỉ là xấp xỉ khi z nhỏ; ở z lớn, công thức tương đối tính vẫn không áp dụng được cho dịch chuyển vũ trụ học. “Vận tốc lùi xa không thể vượt c.” Sai: giới hạn c áp dụng cho chuyển động trong không-thời gian cục bộ, không phải tốc độ giãn nở của không gian. “Hiệu ứng Doppler ngang là ảo ảnh quang học.” Sai: nó là hệ quả trực tiếp của giãn nở thời gian và đã được kiểm chứng bằng thực nghiệm."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Doppler tương đối tính dọc đường nhìn: 1 + z = √[(1 + β)/(1 − β)], đảo lại β = [(1 + z)² − 1]/[(1 + z)² + 1].",
+        "Với z nhỏ, v ≈ cz chỉ đúng bậc nhất: tại z = 0,158 (3C 273) sai lệch khoảng 8,5% so với β = 0,1457.",
+        "Công thức tổng quát 1 + z = γ(1 − β cos α) chứa hiệu ứng Doppler ngang z = γ − 1, một hệ quả của giãn nở thời gian (như ở SS 433).",
+        "Dịch chuyển về đỏ vũ trụ học đến từ sự giãn nở của không gian (1 + z = a₀/a<sub>phát</sub>), không phải Doppler của nguồn đang chạy; vận tốc lùi xa có thể vượt c."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Davis &amp; Lineweaver — Expanding Confusion (arXiv): <a href=\"https://arxiv.org/abs/astro-ph/0310808\">https://arxiv.org/abs/astro-ph/0310808</a></li><li>Carniani et al. — JADES z ≈ 14 (arXiv, Nature 2024): <a href=\"https://arxiv.org/abs/2405.18485\">https://arxiv.org/abs/2405.18485</a></li><li>Wright — The 1D Relativistic Doppler Formula in Precise RV Work (arXiv): <a href=\"https://arxiv.org/abs/1812.06748\">https://arxiv.org/abs/1812.06748</a></li><li>Wikipedia — Relativistic Doppler effect: <a href=\"https://en.wikipedia.org/wiki/Relativistic_Doppler_effect\">https://en.wikipedia.org/wiki/Relativistic_Doppler_effect</a></li><li>Wikipedia — 3C 273: <a href=\"https://en.wikipedia.org/wiki/3C_273\">https://en.wikipedia.org/wiki/3C_273</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Davis & Lineweaver — Expanding Confusion (arXiv)",
+      "url": "https://arxiv.org/abs/astro-ph/0310808"
+    },
+    {
+      "label": "Carniani et al. — JADES z ≈ 14 (arXiv, Nature 2024)",
+      "url": "https://arxiv.org/abs/2405.18485"
+    },
+    {
+      "label": "Wright — The 1D Relativistic Doppler Formula in Precise RV Work (arXiv)",
+      "url": "https://arxiv.org/abs/1812.06748"
+    },
+    {
+      "label": "Wikipedia — Relativistic Doppler effect",
+      "url": "https://en.wikipedia.org/wiki/Relativistic_Doppler_effect"
+    },
+    {
+      "label": "Wikipedia — 3C 273",
+      "url": "https://en.wikipedia.org/wiki/3C_273"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1720
+}

@@ -1,0 +1,94 @@
+{
+  "id": "light-observation__telescopes__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chiếc xô hứng ánh sáng",
+      "html": "<p>Năm 1610, Galileo hướng một ống đơn giản gắn thấu kính — ông gọi là “spyglass” — lên bầu trời, và nhìn thấy những thứ chưa ai thấy trước đó bằng mắt thường. Điều kỳ lạ là cái ống ấy không hề “mang” bầu trời lại gần. Nó làm một việc đơn giản hơn nhiều: hứng được nhiều ánh sáng hơn đồng tử của bạn.</p><p>Hãy nghĩ đến trời mưa. Một cái chén nhỏ và một cái chậu rộng đặt ngoài sân: sau mười phút, chậu đầy nước hơn hẳn vì nó có miệng rộng hơn. Kính viễn vọng cũng vậy; ánh sáng của sao xa là “những hạt mưa” cực thưa, và kính càng rộng thì hứng được càng nhiều.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Kính viễn vọng là gì và “độ mở” (aperture) nói lên điều gì.",
+        "Vì sao gấp đôi độ mở thì hứng được ánh sáng gấp bốn lần, và cách so sánh với con mắt.",
+        "Vai trò của thị kính và kính ngắm trong một chiếc kính thiên văn thông thường.",
+        "Vì sao độ phóng đại không phải thứ quan trọng nhất."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Độ mở: miệng của chiếc xô",
+      "html": "<p>Một <strong>kính viễn vọng</strong> (telescope) có một bộ phận chính, gọi là vật kính hay gương chính, làm nhiệm vụ gom ánh sáng. Đường kính của bộ phận ấy chính là <strong>độ mở</strong> (aperture). Lượng ánh sáng gom được tỉ lệ với diện tích của miệng kính, tức tỉ lệ với bình phương độ mở. Theo sách giáo khoa OpenStax, một gương 4 m thu nhiều ánh sáng gấp 16 lần gương 1 m, chứ không phải gấp 4 lần.</p><p>Để thấy sức mạnh của quy luật này, hãy so với mắt. Trong bóng tối, đồng tử giãn rộng khoảng 3–8 mm tùy người, và độ giãn tối đa giảm dần theo tuổi. Ta lấy con số tròn 7 mm cho một người trẻ. Từ đó, số lần ánh sáng gom được hơn mắt trần là (độ mở ÷ 7 mm)².</p><ul><li>Ống kính 70 mm: (70 ÷ 7)² = 10² = <strong>100 lần</strong>.</li><li>Kính 203 mm (loại 8 inch của người chơi nghiệp dư): (203 ÷ 7)² ≈ <strong>840 lần</strong>.</li><li>Gương chính 2,4 m của Kính viễn vọng Không gian Hubble: (2.400 ÷ 7)² ≈ <strong>117.000 lần</strong>.</li></ul><p>Nhiều ánh sáng hơn nghĩa là nhìn thấy các vật mờ hơn, và có thể nhìn lâu hơn để cộng dồn ánh sáng trên cảm biến. Hãy thử kéo độ mở ở thanh trượt.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Ánh sáng gom được so với mắt (số lần), nếu đồng tử mắt là 7 mm",
+      "sliderMin": 7,
+      "sliderMax": 300,
+      "sliderStep": 1,
+      "sliderFormula": "(x/7)^2",
+      "sliderLabel": "Độ mở của kính (mm)",
+      "sliderUnit": "lần"
+    },
+    {
+      "type": "image",
+      "title": "Gương chính 2,4 m của Hubble đang được mài",
+      "imageUrl": "https://images-assets.nasa.gov/image/7995584/7995584~medium.jpg",
+      "caption": "Gương chính đường kính 8 foot (khoảng 2,4 m) của Kính viễn vọng Không gian Hubble đang được mài tại xưởng quang học Perkin-Elmer (ảnh lưu trữ NASA/MSFC, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thấu kính, gương, thị kính và kính ngắm",
+      "html": "<p>Kính của Galileo là <em>kính khúc xạ</em>: dùng thấu kính để hội tụ ánh sáng. Năm 1668, Isaac Newton chế tạo chiếc <em>kính phản xạ</em> thành công đầu tiên, dùng gương lõm làm gương chính. Gương không bị lỗi bên trong khối thủy tinh như thấu kính và rẻ hơn khi khẩu độ lớn, nên hầu hết kính thiên văn cỡ lớn ngày nay là kính phản xạ. Ví dụ mỗi kính của Đài Keck có độ mở 10 m, ghép từ 36 gương lục giác, mỗi gương rộng 1,8 m.</p><p>Vật kính hay gương chính tạo ra một hình ảnh nhỏ, sáng. Để nhìn nó bằng mắt, ta cần <strong>thị kính</strong> (eyepiece): một thấu kính phụ phóng to hình ảnh ấy. Đổi sang thị kính khác sẽ đổi độ phóng đại. Còn <strong>kính ngắm</strong> (finder) là một ống nhỏ, độ phóng đại thấp, gắn lên ống chính: nó cho vùng nhìn rộng nên dễ tìm đúng vị trí sao hay hành tinh rồi mới đưa ống lớn vào đó.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Kính tốt là kính phóng đại được nhiều nhất.” Không đúng: OpenStax nhấn mạnh độ phóng đại không phải tiêu chí để chọn kính, vì ta chỉ cần đổi thị kính là đổi được nó; điều quyết định là độ mở. Phóng đại quá mức chỉ làm hình mờ và rung hơn. “Kính lớn hơn thì ‘kéo’ sao lại gần hơn”: không, sao vẫn ở nguyên chỗ cũ, kính chỉ gom nhiều ánh sáng hơn để ta thấy được các sao mờ hơn."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Kính viễn vọng trước hết là chiếc xô hứng ánh sáng: độ mở càng lớn, ánh sáng gom được càng nhiều (tỉ lệ với bình phương độ mở).",
+        "So với đồng tử khoảng 7 mm, kính 70 mm gom gấp 100 lần, kính 203 mm gấp khoảng 840 lần, gương Hubble 2,4 m gấp khoảng 117.000 lần.",
+        "Thị kính phóng to hình ảnh và đổi thị kính là đổi độ phóng đại; kính ngắm giúp nhắm vào đúng vật cần xem.",
+        "Độ mở, chứ không phải độ phóng đại, mới là yếu tố quan trọng để nhìn xa và rõ hơn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>OpenStax Astronomy — Telescopes: <a href=\"https://openstax.org/books/astronomy-2e/pages/6-1-telescopes\">https://openstax.org/books/astronomy-2e/pages/6-1-telescopes</a></li><li>OpenStax Astronomy — Telescopes Today (Keck): <a href=\"https://openstax.org/books/astronomy-2e/pages/6-2-telescopes-today\">https://openstax.org/books/astronomy-2e/pages/6-2-telescopes-today</a></li><li>NASA Science — Hubble Design: <a href=\"https://science.nasa.gov/mission/hubble/observatory/design/\">https://science.nasa.gov/mission/hubble/observatory/design/</a></li><li>Wikipedia — Pupil: <a href=\"https://en.wikipedia.org/wiki/Pupil\">https://en.wikipedia.org/wiki/Pupil</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "OpenStax Astronomy — Telescopes",
+      "url": "https://openstax.org/books/astronomy-2e/pages/6-1-telescopes"
+    },
+    {
+      "label": "OpenStax Astronomy — Telescopes Today (Keck)",
+      "url": "https://openstax.org/books/astronomy-2e/pages/6-2-telescopes-today"
+    },
+    {
+      "label": "NASA Science — Hubble Design",
+      "url": "https://science.nasa.gov/mission/hubble/observatory/design/"
+    },
+    {
+      "label": "Wikipedia — Pupil",
+      "url": "https://en.wikipedia.org/wiki/Pupil"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 790
+}

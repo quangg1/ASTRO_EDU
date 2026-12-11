@@ -1,0 +1,161 @@
+{
+  "id": "light-observation__multi-wavelength__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tâm Ngân Hà bị che bởi một lớp “sương mù”",
+      "html": "<p>Ngay giữa Ngân Hà có một hố đen siêu khối lượng và một đám sao dày đặc, nhưng bạn không thể chụp chúng bằng kính quang học: giữa chúng ta và tâm thiên hà là một chặng đường rất dài đầy khí và <strong>bụi vũ trụ</strong> (dust grains) — những hạt rắn li ti trôi lơ lửng trong <strong>môi trường giữa các vì sao</strong> (interstellar medium). Bụi chỉ là một phần rất nhỏ khối lượng của môi trường ấy, nhưng nó hấp thụ và tán xạ ánh sáng hiệu quả đến mức gần như nuốt trọn ánh sáng nhìn thấy từ phía tâm.</p><p>Điều thú vị là cùng lớp bụi ấy lại gần như “trong suốt” với <strong>tia hồng ngoại</strong>. Bài này giải thích vì sao, và vì sao nhiệt độ của vật thể quyết định ta phải nhìn ở kênh nào.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao bụi vũ trụ làm mờ ánh sáng nhìn thấy nhiều hơn hẳn hồng ngoại, và cách đo độ mờ bằng cấp sao (magnitude).",
+        "Tính được hệ số làm mờ ánh sáng khi biết độ tắt dần, kèm số liệu thật về tâm Ngân Hà.",
+        "Dùng định luật Wien để đoán một vật phát sáng mạnh nhất ở bước sóng nào khi biết nhiệt độ của nó.",
+        "Vì sao kính James Webb phải làm lạnh sâu và vì sao bụi lạnh “chỉ hiện ra” ở hồng ngoại xa."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bụi chặn ánh sáng ngắn nhiều hơn ánh sáng dài",
+      "html": "<p>Hạt bụi nhỏ hơn micrômét, tức cùng cỡ hoặc nhỏ hơn bước sóng của ánh sáng nhìn thấy (khoảng nửa micrômét). Một hạt bụi cản ánh sáng mạnh nhất khi kích thước của nó gần bằng bước sóng; với sóng dài hơn nhiều, hạt “lọt lưới” và ánh sáng đi qua dễ dàng. Hiệu ứng tổng hợp gọi là <em>sự tắt dần</em> (extinction): ánh sáng sao bị bụi hấp thụ hoặc tán xạ khỏi tia nhìn. Vì tắt dần mạnh hơn ở bước sóng ngắn, ánh sáng sao đi qua bụi trở nên đỏ hơn (hiện tượng “đỏ hoá”).</p><p>Các nhà thiên văn đo sự tắt dần bằng cấp sao: <em>A</em><sub>λ</sub> là số cấp sao mà một ngôi sao bị mờ đi ở bước sóng λ. Hãy xem số đo thực tế theo hướng tâm Ngân Hà của Nishiyama và cộng sự (2008): nếu lấy độ tắt dần ở băng V (ánh sáng nhìn thấy, 0,55 µm) làm 1, thì ở các băng hồng ngoại gần chỉ còn như biểu đồ dưới đây. Băng K<sub>s</sub> (khoảng 2,2 µm) bị mờ chỉ bằng 1/16 so với băng V.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Độ tắt dần tương đối A(λ)/A(V) theo hướng tâm Ngân Hà — Nishiyama và cộng sự 2008",
+      "caption": "Nguồn: Nishiyama et al. 2008, ApJ, arXiv:0802.3559 — A(V):A(J):A(H):A(Ks) = 1 : 0,188 : 0,108 : 0,062. Bước sóng băng lấy xấp xỉ.",
+      "chartData": [
+        {
+          "x": "V (≈0,55 µm)",
+          "y": 1
+        },
+        {
+          "x": "J (≈1,25 µm)",
+          "y": 0.188
+        },
+        {
+          "x": "H (≈1,65 µm)",
+          "y": 0.108
+        },
+        {
+          "x": "Ks (≈2,2 µm)",
+          "y": 0.062
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có số: ánh sáng từ tâm Ngân Hà còn lại bao nhiêu?",
+      "html": "<p>Cấp sao là thang logarit: mờ đi <em>A</em> cấp sao nghĩa là dòng sáng giảm đi 10<sup>0,4·A</sup> lần. Schödel và cộng sự (2010) đo độ tắt dần băng K<sub>s</sub> về phía tâm Ngân Hà khoảng <em>A</em><sub>Ks</sub> ≈ 2,5 cấp sao (trung bình quanh parsec trung tâm khoảng 3).</p><p><strong>Bước 1.</strong> Ở băng K<sub>s</sub>: 10<sup>0,4×2,5</sup> = 10<sup>1</sup> = 10. Vậy ánh sáng hồng ngoại gần bị mờ khoảng <strong>10 lần</strong> — vẫn quan sát được bằng kính lớn.</p><p><strong>Bước 2.</strong> Dùng tỉ số <em>A</em><sub>V</sub>/<em>A</em><sub>Ks</sub> ≈ 16 (Nishiyama 2008): <em>A</em><sub>V</sub> ≈ 16 × 2,5 = 40 cấp sao.</p><p><strong>Bước 3.</strong> Ở băng V: 10<sup>0,4×40</sup> = 10<sup>16</sup>. Ánh sáng nhìn thấy bị mờ tới cỡ <strong>mười triệu tỉ lần</strong> — tức là không còn gì để chụp. Lưu ý: tỉ số <em>A</em><sub>V</sub>/<em>A</em><sub>Ks</sub> trong các nghiên cứu dao động từ khoảng 9 đến khoảng 29, nên con số 10<sup>16</sup> chỉ nên hiểu là bậc độ lớn.</p><p>Hãy tự thử với thanh trượt: kéo độ tắt dần từ 2,5 (hồng ngoại gần) tới 40 (ánh sáng nhìn thấy), và đọc hệ số làm mờ f(x) = 10<sup>0,4x</sup>.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Hệ số làm mờ ánh sáng 10^(0,4·A) theo độ tắt dần A (cấp sao)",
+      "sliderMin": 0,
+      "sliderMax": 40,
+      "sliderStep": 0.5,
+      "sliderFormula": "Math.pow(10, 0.4*x)",
+      "sliderLabel": "Độ tắt dần A",
+      "sliderUnit": "cấp sao (f là số lần ánh sáng bị mờ)"
+    },
+    {
+      "type": "image",
+      "title": "Hồng ngoại xuyên bụi: “Vách đá Vũ trụ” trong Tinh vân Carina",
+      "imageUrl": "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~medium.jpg",
+      "caption": "“Cosmic Cliffs” — rìa vùng tạo sao NGC 3324 ở Tinh vân Carina (cách khoảng 7.600 năm ánh sáng) trong ảnh hồng ngoại cận của camera NIRCam trên kính James Webb. Webb hé lộ hàng trăm ngôi sao trước đó bị bụi che khuất. Ảnh: NASA, ESA, CSA, STScI (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 75
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhiệt độ quyết định kênh quan sát: định luật Wien",
+      "html": "<p>Mọi vật có nhiệt độ đều phát bức xạ nhiệt, và với một vật đen lý tưởng, bước sóng mà nó phát mạnh nhất tỉ lệ nghịch với nhiệt độ — vật càng nóng, bước sóng đỉnh càng ngắn. Đó là <strong>định luật dịch chuyển Wien</strong>. Hằng số Wien b = 2,897 771 955… × 10⁻³ m·K (giá trị chính xác theo NIST, CODATA).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Định luật dịch chuyển Wien",
+      "latex": "\\lambda_{\\max} = \\frac{b}{T}, \\qquad b = 2{,}898 \\times 10^{-3}\\ \\mathrm{m\\,K}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ba ví dụ: bước sóng đỉnh của các vật khác nhau",
+      "html": "<p>Ở đây λ<sub>max</sub> tính bằng mét, T bằng kelvin.</p><ul><li><strong>Quang quyển Mặt Trời</strong>, T ≈ 5.772 K: λ<sub>max</sub> = 2,898×10⁻³ ÷ 5.772 ≈ 5,02×10⁻⁷ m ≈ <strong>502 nm</strong> — giữa dải ánh sáng nhìn thấy.</li><li><strong>Bụi lạnh</strong>, giả sử T = 30 K: λ<sub>max</sub> = 2,898×10⁻³ ÷ 30 ≈ 9,7×10⁻⁵ m ≈ <strong>97 µm</strong> — hồng ngoại xa. Bụi ở đây hầu như vô hình trong ánh sáng nhìn thấy nhưng sáng rõ ở bước sóng này.</li><li><strong>Khí cực nóng</strong>, T = 10⁷ K: λ<sub>max</sub> = 2,898×10⁻³ ÷ 10⁷ ≈ 2,9×10⁻¹⁰ m ≈ <strong>0,29 nm</strong> — nằm trong dải tia X (NASA: tia X có bước sóng khoảng 0,03–3 nm).</li></ul><p>Thanh trượt dưới đây cho bạn thử các nhiệt độ khác: f(x) là bước sóng đỉnh tính bằng micrômét.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Bước sóng đỉnh theo định luật Wien: λ_max = 2897,77 / T (µm)",
+      "sliderMin": 10,
+      "sliderMax": 6000,
+      "sliderStep": 10,
+      "sliderFormula": "2897.77/x",
+      "sliderLabel": "Nhiệt độ T",
+      "sliderUnit": "K (f là λ_max tính bằng µm)"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao Webb phải rất lạnh, và vì sao nhiều kênh bổ sung nhau",
+      "html": "<p>Một vật ở nhiệt độ phòng, khoảng 300 K, có λ<sub>max</sub> = 2,898×10⁻³ ÷ 300 ≈ 9,7 µm — ngay trong dải làm việc của Webb. Nếu kính tự nóng, bản thân nó sẽ “phát sáng” hồng ngoại át cả nguồn sao mờ. Vì thế Webb được che nắng ở điểm L2, cách Trái Đất khoảng 1,5 triệu km; theo ESA, kính và các thiết bị nguội xuống −233 °C, riêng thiết bị hồng ngoại trung MIRI còn lạnh hơn, tới −266 °C. Webb quan sát khoảng 0,6–28 µm, đủ phủ cả hồng ngoại gần xuyên bụi lẫn hồng ngoại trung phát ra từ bụi ấm.</p><p>Mỗi nhiệt độ thuộc về một kênh, nên chỉ một kênh sẽ bỏ sót phần lớn câu chuyện. Hồng ngoại gần nhìn xuyên bụi tới các ngôi sao nằm phía sau; hồng ngoại trung và xa nhìn thẳng vào bụi như một nguồn sáng; tia X nhìn khí cực nóng. Ghép chúng lại cho ta cả khối lượng sao lẫn môi trường nuôi sao.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Hồng ngoại nhìn xuyên mọi thứ.” Không: hồng ngoại chỉ bị bụi làm mờ ít hơn rất nhiều (ở băng Ks khoảng 1/16 so với băng V theo số đo hướng tâm Ngân Hà), nhưng lõi các đám mây dày vẫn có thể chắn cả hồng ngoại gần. “Bụi chỉ là vật cản.” Cũng không: bụi hấp thụ ánh sáng sao, ấm lên rồi tự phát hồng ngoại — nên nó vừa che vừa là nguồn sáng, và là nơi sinh ra sao và hành tinh mới. “Định luật Wien cho đúng nhiệt độ mọi vật.” Cũng chưa chắc: nó chỉ áp dụng cho bức xạ gần vật đen; bụi thật phát phổ rộng, nên giá trị 97 µm ở trên chỉ là ước lượng bậc độ lớn."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → James Webb (JWST) để xem kính nằm ở điểm L2, xa Trái Đất khoảng 1,5 triệu km, phía sau tấm chắn nắng. Hãy quan sát vị trí của kính so với Trái Đất và Mặt Trời: tấm chắn nắng giữ cho kính ở phía tối, nơi nó có thể nguội đi."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Bụi vũ trụ hấp thụ và tán xạ ánh sáng ngắn mạnh hơn ánh sáng dài, nên hồng ngoại xuyên bụi tốt hơn ánh sáng nhìn thấy.",
+        "Theo hướng tâm Ngân Hà, A_Ks ≈ 2,5 cấp sao nghĩa là mờ khoảng 10 lần; ở băng V, mờ tới cỡ 10¹⁶ lần (bậc độ lớn).",
+        "Định luật Wien λ_max = b/T: Mặt Trời ≈ 502 nm, bụi lạnh 30 K ≈ 97 µm, khí 10⁷ K ≈ 0,29 nm (tia X).",
+        "Webb phải lạnh (−233 °C) để không tự phát hồng ngoại; nhiều kênh ghép lại cho bức tranh đầy đủ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Schödel và cộng sự 2010, “Peering through the veil” (arXiv): <a href=\"https://arxiv.org/abs/0912.1273\">https://arxiv.org/abs/0912.1273</a></li><li>Nishiyama và cộng sự 2008, Interstellar Extinction Law toward the Galactic Center II (arXiv): <a href=\"https://arxiv.org/abs/0802.3559\">https://arxiv.org/abs/0802.3559</a></li><li>NIST — Wien wavelength displacement law constant: <a href=\"https://physics.nist.gov/cgi-bin/cuu/Value?bwien\">https://physics.nist.gov/cgi-bin/cuu/Value?bwien</a></li><li>ESA — Webb factsheet: <a href=\"https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_factsheet\">https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_factsheet</a></li><li>NASA Science — Infrared Waves: <a href=\"https://science.nasa.gov/ems/07_infraredwaves/\">https://science.nasa.gov/ems/07_infraredwaves/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Schödel et al. 2010 — Peering through the veil (arXiv:0912.1273)",
+      "url": "https://arxiv.org/abs/0912.1273"
+    },
+    {
+      "label": "Nishiyama et al. 2008 — Interstellar Extinction Law toward the Galactic Center II (arXiv:0802.3559)",
+      "url": "https://arxiv.org/abs/0802.3559"
+    },
+    {
+      "label": "NIST — Wien wavelength displacement law constant",
+      "url": "https://physics.nist.gov/cgi-bin/cuu/Value?bwien"
+    },
+    {
+      "label": "ESA — Webb factsheet",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_factsheet"
+    },
+    {
+      "label": "NASA Science — Infrared Waves",
+      "url": "https://science.nasa.gov/ems/07_infraredwaves/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1361
+}

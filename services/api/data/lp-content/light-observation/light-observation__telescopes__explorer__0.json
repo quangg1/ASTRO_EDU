@@ -1,0 +1,115 @@
+{
+  "id": "light-observation__telescopes__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai vật cách nhau bao xa thì còn nhìn thấy là hai?",
+      "html": "<p>Gom nhiều ánh sáng giúp ta thấy những vật mờ. Nhưng còn một câu hỏi khác, không kém phần quan trọng: hai ngôi sao, hay hai miệng núi lửa, nằm sát nhau đến mức nào thì kính vẫn tách được chúng thành hai vật riêng? Đó là <em>độ phân giải</em> góc, và nó cũng do độ mở quyết định, nhưng theo một quy luật khác với độ sáng.</p><p>Một con số cho thấy ý nghĩa của nó: theo giới hạn nhiễu xạ mà ta sẽ tính dưới đây, gương 2,4 m của Hubble đủ để tách hai vật cách nhau chừng một trăm mét trên bề mặt Mặt Trăng — dù chúng ở xa 384.400 km.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Giây cung (arcsecond) là gì và cách đổi nó sang radian.",
+        "Giới hạn Rayleigh θ ≈ 1,22 λ/D: vì sao độ mở lớn và bước sóng ngắn cho ảnh sắc nét hơn.",
+        "Tính giới hạn nhiễu xạ của mắt, kính 100 mm, Hubble và Webb bằng số liệu thật.",
+        "Hai kẻ phá bĩnh ảnh: khí quyển (seeing) và quang sai màu của thấu kính."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giây: đơn vị của những góc nhỏ",
+      "html": "<p>Góc nhìn của các vật thiên văn rất nhỏ, nên người ta chia nhỏ độ. Một độ chia thành 60 phút cung, mỗi phút cung chia thành 60 <strong>giây</strong> cung (arcsecond, ký hiệu ″): 1° = 3.600″. Đổi sang radian, 1″ = π/648.000 ≈ 4,848 × 10⁻⁶ rad. Theo xấp xỉ góc nhỏ, một vật rộng 1 m nhìn từ cách xa 206 km (khoảng 206.265 m) có kích thước góc 1″.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn Rayleigh",
+      "html": "<p>Ánh sáng là sóng, nên khi đi qua một lỗ tròn (miệng kính, đường kính D, tức độ mở) nó bị nhiễu xạ: một ngôi sao điểm không tạo ra một chấm mà một vệt tròn nhòe có viền. Hai vệt chồng nhau nhiều quá thì ta không còn phân biệt được hai nguồn. Theo tiêu chuẩn Rayleigh, hai nguồn còn được tách khi khoảng cách góc giữa chúng không nhỏ hơn giá trị trình bày dưới đây. Ở đây λ là bước sóng quan sát và D là độ mở, cùng đơn vị với nhau (mét), θ tính bằng radian; hệ số 1,22 đến từ nghiệm đầu tiên của hàm Bessel bậc nhất.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Giới hạn nhiễu xạ Rayleigh và đổi đơn vị",
+      "latex": "\\theta_{\\text{rad}} \\approx 1{,}22\\,\\frac{\\lambda}{D}, \\qquad \\theta_{\\text{giây cung}} =\\theta_{\\text{rad}} \\times 206\\,265"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tính bằng số: mắt, kính nhỏ, Hubble, Webb",
+      "html": "<p>Ta lấy λ = 550 nm (ánh sáng lục, nơi mắt nhạy nhất).</p><ul><li><strong>Mắt</strong> với đồng tử 7 mm: θ = 1,22 × 550 × 10⁻⁹ ÷ 0,007 ≈ 9,6 × 10⁻⁵ rad ≈ <strong>19,8″</strong>. Con số này khớp với ước lượng lý thuyết khoảng 20″ trong tài liệu; thực tế mắt thường chỉ tách được cỡ 60″, vì còn những giới hạn khác của chính con mắt.</li><li><strong>Kính 100 mm</strong>: θ = 1,22 × 550 × 10⁻⁹ ÷ 0,1 = 6,71 × 10⁻⁶ rad ≈ <strong>1,38″</strong>. Giới hạn Dawes thực nghiệm cho cặp sao đôi, 4,56″ chia cho độ mở tính bằng inch (100 mm ≈ 3,94 inch), cho khoảng 1,16″ — hẹp hơn Rayleigh một chút.</li><li><strong>Hubble</strong>, D = 2,4 m: θ = 1,22 × 550 × 10⁻⁹ ÷ 2,4 ≈ 2,80 × 10⁻⁷ rad ≈ <strong>0,058″</strong>. NASA nêu Hubble tách được các vật cỡ 0,05″, khoảng mười lần tốt hơn những gì kính mặt đất thường đạt. Nhân với khoảng cách tới Mặt Trăng: 2,80 × 10⁻⁷ × 384.400 km ≈ 0,107 km, tức khoảng <strong>107 m</strong>.</li><li><strong>Webb</strong>, D = 6,5 m, quan sát ở λ = 2 μm (hồng ngoại): θ = 1,22 × 2 × 10⁻⁶ ÷ 6,5 ≈ 3,75 × 10⁻⁷ rad ≈ <strong>0,077″</strong>. Gương lớn gấp hơn 2,7 lần Hubble, nhưng bước sóng dài hơn khoảng 3,6 lần nên ảnh hồng ngoại của Webb không sắc hơn ảnh nhìn thấy của Hubble; ở cùng bước sóng thì Webb sắc nét hơn.</li></ul><p>Hãy dùng thanh trượt để thay đổi độ mở và quan sát giới hạn ở bước sóng 550 nm.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Giới hạn Rayleigh θ (giây cung) ở λ = 550 nm theo độ mở D",
+      "sliderMin": 0.005,
+      "sliderMax": 10,
+      "sliderStep": 0.005,
+      "sliderFormula": "1.22*0.00000055/x*206265",
+      "sliderLabel": "Độ mở D (m)",
+      "sliderUnit": "giây cung (″)"
+    },
+    {
+      "type": "image",
+      "title": "Gương chính Webb gồm 18 mảnh lục giác",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000422/GSFC_20171208_Archive_e000422~medium.jpg",
+      "caption": "Gương chính của Kính viễn vọng Không gian James Webb, gồm 18 mảnh lục giác đã lắp ráp xong, trong phòng sạch (ảnh NASA, phạm vi công cộng). Mỗi mảnh rộng 1,32 m; cả gương có đường kính 6,5 m.",
+      "imageWidthPct": 75
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khí quyển và quang sai màu",
+      "html": "<p>Giới hạn Rayleigh chỉ là lý tưởng. Với kính đặt dưới đáy khí quyển, các luồng không khí xáo động làm ảnh nhòe — gọi là “bad seeing”. Theo OpenStax, phương pháp truyền thống trên mặt đất thường chỉ đạt cỡ vài phần mười giây cung, và chỉ khi dùng quang học thích nghi (adaptive optics) mới đạt 0,1″ hoặc tốt hơn trong hồng ngoại, tương đương độ phân giải Hubble đạt trong ánh sáng nhìn thấy. Một kính đặt trên Mauna Kea có độ mở 10 m, theo lý thuyết nhiễu xạ ở 550 nm là 0,0138″, nhưng thực tế bị seeing chặn lại ở mức tệ hơn nhiều. Chính vì vậy một gương nhỏ trong không gian có thể sắc hơn một gương lớn trên mặt đất.</p><p>Một nhiễu khác nằm trong chính chiếc kính. Ở <strong>kính khúc xạ</strong>, chiết suất của thủy tinh phụ thuộc vào bước sóng, nên các màu hội tụ ở những điểm hơi khác nhau: ảnh có viền màu và bị mờ. Hiện tượng đó gọi là <strong>quang sai màu</strong> (chromatic aberration). Thế kỷ 17 từng chế tạo kính khúc xạ cực dài để giảm quang sai này; sau đó người ta ghép thấu kính từ hai loại thủy tinh (achromatic doublet) hoặc nhiều thấu kính hơn (apochromat) để hạn chế. Gương không có quang sai màu — một lý do chính khiến các kính lớn hiện nay đều là kính phản xạ.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Độ phân giải càng cao khi phóng đại càng nhiều.” Không đúng: phóng đại vượt quá giới hạn nhiễu xạ chỉ làm to ảnh nhòe, không thêm chi tiết. “Kính lớn nhất luôn cho ảnh sắc nhất.” Không: kính mặt đất bị khí quyển giới hạn, còn Hubble 2,4 m vượt trội nhờ ở trên khí quyển. “Gương Webb lớn gấp 2,7 lần Hubble nên ảnh luôn sắc gấp 2,7 lần.” Cũng sai: giới hạn còn tỉ lệ thuận với bước sóng, và Webb quan sát ở hồng ngoại, bước sóng dài hơn nhiều — đó là cái giá để thấy những thiên hà rất xa có ánh sáng bị dịch về đỏ."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Giới hạn Rayleigh θ ≈ 1,22 λ/D (rad): độ mở D càng lớn và bước sóng λ càng ngắn thì phân giải càng tốt; 1″ ≈ 4,848 × 10⁻⁶ rad.",
+        "Ở 550 nm: mắt (7 mm) ≈ 19,8″, kính 100 mm ≈ 1,38″, Hubble (2,4 m) ≈ 0,058″ — tương ứng khoảng 107 m trên Mặt Trăng.",
+        "Webb (6,5 m, 2 μm) có giới hạn khoảng 0,077″ vì quan sát ở bước sóng dài hơn nhiều.",
+        "Khí quyển (seeing) và quang sai màu của thấu kính khiến thực tế kém hơn lý thuyết; kính phản xạ không bị quang sai màu."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Wikipedia — Angular resolution: <a href=\"https://en.wikipedia.org/wiki/Angular_resolution\">https://en.wikipedia.org/wiki/Angular_resolution</a></li><li>NASA Science — Hubble Design: <a href=\"https://science.nasa.gov/mission/hubble/observatory/design/\">https://science.nasa.gov/mission/hubble/observatory/design/</a></li><li>NASA Science — Webb's Mirrors: <a href=\"https://science.nasa.gov/mission/webb/webbs-mirrors/\">https://science.nasa.gov/mission/webb/webbs-mirrors/</a></li><li>OpenStax Astronomy — Telescopes Today: <a href=\"https://openstax.org/books/astronomy-2e/pages/6-2-telescopes-today\">https://openstax.org/books/astronomy-2e/pages/6-2-telescopes-today</a></li><li>Wikipedia — Chromatic aberration: <a href=\"https://en.wikipedia.org/wiki/Chromatic_aberration\">https://en.wikipedia.org/wiki/Chromatic_aberration</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Wikipedia — Angular resolution",
+      "url": "https://en.wikipedia.org/wiki/Angular_resolution"
+    },
+    {
+      "label": "NASA Science — Hubble Design",
+      "url": "https://science.nasa.gov/mission/hubble/observatory/design/"
+    },
+    {
+      "label": "NASA Science — Webb's Mirrors",
+      "url": "https://science.nasa.gov/mission/webb/webbs-mirrors/"
+    },
+    {
+      "label": "OpenStax Astronomy — Telescopes Today",
+      "url": "https://openstax.org/books/astronomy-2e/pages/6-2-telescopes-today"
+    },
+    {
+      "label": "Wikipedia — Chromatic aberration",
+      "url": "https://en.wikipedia.org/wiki/Chromatic_aberration"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1142
+}

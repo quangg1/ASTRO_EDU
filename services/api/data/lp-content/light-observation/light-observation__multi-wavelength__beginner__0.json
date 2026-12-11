@@ -1,0 +1,100 @@
+{
+  "id": "light-observation__multi-wavelength__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một xác sao, nhiều khuôn mặt",
+      "html": "<p>Ở khoảng cách 10.000 năm ánh sáng, trong chòm sao Cassiopeia, một ngôi sao khổng lồ đã nổ tung. Tàn dư của vụ nổ, gọi là Cassiopeia A, vẫn đang giãn nở. Nếu chỉ dùng một kính thiên văn quang học, bạn gần như chỉ thấy những sợi khí rất mờ và vài ngôi sao nền. Nhưng chụp cùng vật thể ấy bằng kính hồng ngoại, kính tia X hay kính radio, ta nhận được những bức ảnh hoàn toàn khác nhau — mỗi bức kể một câu chuyện riêng.</p><p>Lý do: ánh sáng mắt ta thấy chỉ là một phần rất nhỏ của một dải rộng hơn nhiều.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Quang phổ điện từ là gì và vì sao mắt người chỉ thấy một khoảnh nhỏ của nó.",
+        "Radio, hồng ngoại, ánh sáng nhìn thấy, tia X và tia gamma mỗi loại cho biết điều gì về vũ trụ.",
+        "Vì sao một số kênh phải quan sát từ ngoài khí quyển, và vì sao người ta ghép nhiều ảnh lại với nhau.",
+        "Ảnh “giả màu” trong tin tức thiên văn nghĩa là gì."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ánh sáng là một dải dài, mắt ta chỉ thấy một khúc",
+      "html": "<p>Năng lượng điện từ truyền đi dưới dạng sóng. Toàn bộ dải sóng ấy được gọi là <strong>quang phổ điện từ</strong> (electromagnetic spectrum): từ sóng radio rất dài, qua vi sóng, <strong>tia hồng ngoại</strong>, ánh sáng nhìn thấy, tia cực tím, <strong>tia X</strong>, cho tới <strong>tia gamma</strong> rất ngắn. Theo NASA, sóng radio có bước sóng từ cỡ một quả bóng đá tới lớn hơn cả hành tinh chúng ta, còn tia X có bước sóng chỉ từ 0,03 đến 3 nanômét — nhỏ cỡ một nguyên tử.</p><p>Quy luật chung: bước sóng càng ngắn thì năng lượng mỗi hạt ánh sáng càng lớn, và vật phát ra nó thường càng nóng, càng dữ dội. Vật nguội chỉ phát hồng ngoại; vùng khí hàng triệu độ phát tia X; tia gamma đến từ những nơi khắc nghiệt nhất, như vụ nổ sao hay vùng quanh hố đen.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Cassiopeia A qua ba kính thiên văn vũ trụ",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA03519/PIA03519~medium.jpg",
+      "caption": "Tàn dư siêu tân tinh Cassiopeia A (cách khoảng 10.000 năm ánh sáng) trong ảnh giả màu ghép từ ba Đài quan sát lớn của NASA: hồng ngoại (Spitzer) màu đỏ, ánh sáng nhìn thấy (Hubble) màu vàng, tia X (Chandra) màu lục và lam. Ảnh: NASA/JPL-Caltech/STScI/CXC/SAO (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 65
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mỗi kênh một câu chuyện",
+      "html": "<p><strong>Radio.</strong> Năm 1932, Karl Jansky ở Bell Labs phát hiện sao và các vật thể khác trong không gian cũng phát ra sóng radio. Radio xuyên qua mây, mưa và ánh nắng, nên kính thiên văn radio quan sát được cả ban ngày. Chúng cho thấy khí lạnh, xung sao, vùng sinh sao và các quasar (nguồn radio giống sao, có cái phát năng lượng gấp khoảng 1.000 lần cả dải Ngân Hà).</p><p><strong>Hồng ngoại.</strong> Con người cảm nhận hồng ngoại như nhiệt. Sóng hồng ngoại dài hơn ánh sáng nhìn thấy nên xuyên qua các đám khí và bụi dày dễ hơn, hé lộ những ngôi sao đang hình thành mà kính quang học không thấy. Kính Spitzer của NASA từng đếm gần 2.300 đĩa tạo hành tinh trong Tinh vân Orion nhờ ánh hồng ngoại của bụi ấm quanh chúng.</p><p><strong>Tia X.</strong> Tia X phát ra từ vật thể nóng hàng triệu độ C, như xung sao, tàn dư siêu tân tinh và đĩa vật chất quanh hố đen. Trong Cassiopeia A, tia X của Chandra cho thấy khí nóng khoảng mười triệu độ C, tạo ra khi vật chất vụ nổ đâm vào khí bụi xung quanh.</p><p><strong>Tia gamma.</strong> Đây là loại sóng ngắn nhất và mạnh nhất. Các vụ bùng nổ tia gamma là sự kiện phát sáng mạnh nhất kể từ Vụ Nổ Lớn: trong 10 giây chúng có thể giải phóng nhiều năng lượng hơn Mặt Trời phát ra trong cả 10 tỉ năm tuổi thọ dự kiến.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao phải ghép nhiều kênh, và vì sao phải lên không gian?",
+      "html": "<p>Khí quyển Trái Đất che chắn cho sự sống: tia gamma, tia X và một phần tia cực tím đều bị chặn lại. Điều đó tốt cho chúng ta nhưng bất tiện cho thiên văn học, vì muốn “thấy” những kênh năng lượng cao ấy, kính thiên văn phải đặt phía trên khí quyển — như Chandra (tia X), Fermi (tia gamma) hay Hubble. Hồng ngoại cũng bị hơi nước và khí CO₂ hấp thụ đáng kể, nên Webb, một kính chuyên hồng ngoại, được đặt ngoài không gian.</p><p>Mỗi kênh đều có điểm mù, nên các nhà thiên văn ghép chúng lại. Trong ảnh Cassiopeia A, tia X cho thấy khí cực nóng, hồng ngoại cho thấy bụi nguội hơn, còn ảnh quang học cho thấy các sợi khí và sao nền.</p><h4>Ví dụ: vì sao radio cần cả một mảng ăng-ten?</h4><p>Sóng radio dài nên một đĩa radio phải rất lớn mới chụp được ảnh sắc nét. Kính Parkes có đĩa rộng 64 m nhưng ảnh không sắc hơn một kính quang học nhỏ ở sân sau nhà bạn. Giải pháp là nối nhiều đĩa nhỏ thành một mảng: Very Large Array ở New Mexico gồm 27 ăng-ten xếp hình chữ Y rộng tới 36 km và hoạt động như một kính có “khẩu độ” cỡ ấy — lớn hơn đĩa Parkes hơn 500 lần.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Màu trong ảnh Webb hay Chandra là màu thật.” Không hẳn: tia X, hồng ngoại hay radio mắt ta không thấy, nên các nhà khoa học gán màu (giả màu) cho từng dải bước sóng để phân biệt. Hiểu nhầm khác: “Kính tia X dùng gương như kính thường.” Sai: tia X xuyên thấu nên chỉ phản xạ khi lướt qua gương đặt nghiêng rất thấp, như viên đạn nảy lên khi sượt qua tường."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Hubble rồi chuyển sang James Webb (JWST): Hubble nhìn chủ yếu ở cực tím, ánh sáng nhìn thấy và cận hồng ngoại, còn Webb chuyên về hồng ngoại. Hãy quan sát vị trí quỹ đạo của từng kính so với Trái Đất."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Quang phổ điện từ trải từ sóng radio rất dài tới tia gamma rất ngắn; ánh sáng nhìn thấy chỉ là một khúc nhỏ.",
+        "Radio, hồng ngoại, tia X và tia gamma mỗi loại lộ ra những vật thể khác nhau: khí lạnh và xung sao, bụi ấm, khí nóng hàng triệu độ, và các sự kiện dữ dội nhất.",
+        "Khí quyển chặn tia X và tia gamma (và nhiều hồng ngoại), nên cần kính thiên văn trên quỹ đạo.",
+        "Ảnh đa bước sóng là ảnh giả màu ghép nhiều kênh để thấy toàn cảnh một vật thể."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Introduction to the Electromagnetic Spectrum: <a href=\"https://science.nasa.gov/ems/01_intro/\">https://science.nasa.gov/ems/01_intro/</a></li><li>NASA Science — Radio Waves: <a href=\"https://science.nasa.gov/ems/05_radiowaves/\">https://science.nasa.gov/ems/05_radiowaves/</a></li><li>NASA Science — Infrared Waves: <a href=\"https://science.nasa.gov/ems/07_infraredwaves/\">https://science.nasa.gov/ems/07_infraredwaves/</a></li><li>NASA Science — X-Rays: <a href=\"https://science.nasa.gov/ems/11_xrays/\">https://science.nasa.gov/ems/11_xrays/</a></li><li>NASA Science — Gamma Rays: <a href=\"https://science.nasa.gov/ems/12_gammarays/\">https://science.nasa.gov/ems/12_gammarays/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Introduction to the Electromagnetic Spectrum",
+      "url": "https://science.nasa.gov/ems/01_intro/"
+    },
+    {
+      "label": "NASA Science — Radio Waves",
+      "url": "https://science.nasa.gov/ems/05_radiowaves/"
+    },
+    {
+      "label": "NASA Science — Infrared Waves",
+      "url": "https://science.nasa.gov/ems/07_infraredwaves/"
+    },
+    {
+      "label": "NASA Science — X-Rays",
+      "url": "https://science.nasa.gov/ems/11_xrays/"
+    },
+    {
+      "label": "NASA Science — Gamma Rays",
+      "url": "https://science.nasa.gov/ems/12_gammarays/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1079
+}

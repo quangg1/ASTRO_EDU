@@ -1,0 +1,190 @@
+{
+  "id": "light-observation__what-is-light__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Không có thí nghiệm nào “chứng minh” cả sóng lẫn hạt",
+      "html": "<p>Năm 1986, Grangier, Roger và Aspect đo số lần hai máy dò, đặt sau một gương bán mạ, cùng báo tín hiệu khi nhận một xung ánh sáng yếu. Một trường sóng cổ điển, dù yếu đến đâu, buộc tham số tương quan của họ không nhỏ hơn 1; kết quả họ thu được nhỏ hơn giới hạn đó nhiều lần. Một bản làm lại bằng nguồn hiện đại cho giá trị 0,0188 ± 0,0067 chỉ sau 5 phút đo.</p><p>Điều đáng chú ý là các thí nghiệm khác về ánh sáng, từ giao thoa của Young đến hiệu ứng quang điện, lại không buộc ta phải lượng tử hoá ánh sáng theo cùng cách. Bài này xếp các thí nghiệm kinh điển theo đúng thứ tự: mỗi thí nghiệm loại trừ mô hình nào, và mô hình nào vẫn sống sót. Nó là bước tiếp theo sau khi bạn đã biết <strong>photon</strong> có năng lượng hf và động lượng h/λ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Giao thoa hai khe cho thấy tính sóng của bức xạ điện từ, và cách tính khoảng vân từ bước sóng.",
+        "Hiệu ứng quang điện và tán xạ Compton: điều chúng chứng tỏ và điều chúng chưa chứng tỏ về photon.",
+        "Suy dẫn độ dịch bước sóng Compton từ bảo toàn năng lượng và động lượng, kèm ví dụ số.",
+        "Hàm tương quan bậc hai g⁽²⁾(0) là phép thử trực tiếp cho tính “hạt” của ánh sáng, và các giới hạn của kết luận."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mô hình sóng: giao thoa của Young",
+      "html": "<p>Năm 1801, Thomas Young trình bày thí nghiệm ánh sáng qua hai khe hẹp tạo ra các vân sáng tối xen kẽ, và dùng nó để bảo vệ bản chất sóng của ánh sáng. Với hai khe cách nhau d, bước sóng λ, màn đặt cách khe một đoạn z (z ≫ d), các vân cách nhau một khoảng w; góc giữa các vân là θ ≈ λ/d. Một khoảng vân cỡ milimét đủ để thấy bằng mắt, vì λ chỉ cỡ nửa micromét.</p><p>Ví dụ có số: d = 0,5 mm, λ = 0,6 µm, z = 1 m cho w = 1 × 0,6 × 10⁻⁶ ÷ 0,5 × 10⁻³ = <strong>1,2 mm</strong>. Giao thoa là bằng chứng mạnh cho tính chất sóng của <strong>bức xạ điện từ</strong>, nhưng chỉ nói về cách ánh sáng lan truyền, chưa nói gì về cách nó được hấp thụ.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Khoảng vân giao thoa hai khe",
+      "latex": "w = \\frac{z\\,\\lambda}{d}, \\qquad \\theta_f \\approx \\frac{\\lambda}{d}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hiệu ứng quang điện: một dấu hiệu về hạt, nhưng chưa quyết định",
+      "html": "<p>Phương trình Einstein cho K<sub>max</sub> = hf − W, trong đó W là công thoát. Nếu đo hiệu điện thế hãm V₀ (hiệu điện thế ngược vừa đủ chặn electron nhanh nhất), ta có V₀ = (h/e)(f − f₀) với f₀ = W/h là tần số ngưỡng. Đồ thị V₀ theo f là đường thẳng có hệ số góc <strong>h/e ≈ 4,1357 × 10⁻¹⁵ V·s, không phụ thuộc kim loại</strong>. Millikan năm 1914 xác nhận đúng quan hệ tuyến tính này.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Hiệu điện thế hãm theo tần số",
+      "latex": "V_0 = \\frac{h}{e}\\,(f - f_0), \\qquad f_0 = \\frac{W}{h}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: hệ số góc không phụ thuộc kim loại",
+      "html": "<p>Lấy natri với W = 2,75 eV (giá trị tham khảo, phụ thuộc bề mặt). Ánh sáng 300 nm (f = 999,3 THz, E = 4,133 eV) cho K<sub>max</sub> = 1,383 eV, nên V₀ = 1,383 V. Ánh sáng 400 nm (f = 749,5 THz, E = 3,100 eV) cho K<sub>max</sub> = 0,350 eV, V₀ = 0,350 V. Hệ số góc = (1,383 − 0,350) V ÷ (249,8 × 10¹² Hz) ≈ 4,136 × 10⁻¹⁵ V·s, đúng bằng h/e. Công thoát W không xuất hiện trong hệ số góc, chỉ làm dịch đường thẳng.</p><p>Tuy vậy, kết luận “ánh sáng gồm hạt” từ đây không hoàn toàn chặt. Lamb và Scully (1969) tính hiệu ứng quang điện với ánh sáng là trường điện từ cổ điển còn chất bị lượng tử hoá, và vẫn thu được electron bật ra từng cái một với các đặc điểm chính. Mức độ thoả đáng của cách tính ấy vẫn còn tranh luận; dù thế, nó cho thấy hiệu ứng quang điện chứng tỏ <em>sự lượng tử hoá của sự hấp thụ</em> chứ chưa tự nó chứng minh photon.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tán xạ Compton: photon va chạm như hạt có động lượng",
+      "html": "<p>Năm 1923, Arthur Compton cho tia X tán xạ trên electron và thấy tia tán xạ có bước sóng dài hơn, mức dịch phụ thuộc góc tán xạ nhưng không phụ thuộc bước sóng tới. Mô hình sóng cổ điển (electron dao động và bức xạ lại cùng tần số) không giải thích được. Coi photon là hạt có năng lượng hc/λ và động lượng h/λ va chạm đàn hồi với electron đứng yên, ta suy ra kết quả sau.</p><p>Gọi p và p′ là động lượng photon trước và sau tán xạ, θ là góc tán xạ, m là khối lượng electron. Bảo toàn động lượng cho p<sub>e</sub>² = p² + p′² − 2pp′cosθ; bảo toàn năng lượng cho (pc + mc² − p′c)² = p<sub>e</sub>²c² + m²c⁴. Thế p<sub>e</sub> vào rồi rút gọn:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Suy dẫn độ dịch Compton",
+      "latex": "\\begin{gathered} (pc + mc^2 - p'c)^2 = (p^2 + p'^2 - 2pp'\\cos\\theta)\\,c^2 + m^2c^4 \\\\ (p - p')^2 c^2 + 2(p - p')\\,mc^3 = (p^2 + p'^2 - 2pp'\\cos\\theta)\\,c^2 \\\\ (p - p')\\,mc = pp'(1 - \\cos\\theta) \\\\ \\frac{1}{p'} - \\frac{1}{p} = \\frac{1 - \\cos\\theta}{mc} \\\\ \\lambda' - \\lambda = \\frac{h}{m c}\\,(1 - \\cos\\theta) \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bước sóng Compton và ví dụ tính số",
+      "html": "<p>Đại lượng h/(mc) được gọi là bước sóng Compton của electron, bằng 2,42631023538(76) × 10⁻¹² m theo CODATA 2022 (NIST), tức khoảng 2,426 pm. Độ dịch đạt cực đại 2 × 2,426 = 4,853 pm ở θ = 180°.</p><p><strong>Ví dụ.</strong> Tia X có λ = 0,0700 nm, năng lượng photon E = 1.239,84 ÷ 0,0700 ≈ 17.712 eV. Tán xạ θ = 90°: Δλ = 2,426 pm, nên λ′ = 0,07243 nm, E′ ≈ 17.119 eV; electron nhận ≈ 593 eV. Ở θ = 180°: Δλ = 4,853 pm, λ′ = 0,07485 nm, E′ ≈ 16.564 eV; electron nhận ≈ 1.148 eV. Độ dịch tương đối Δλ/λ chỉ cỡ 3,5% đến 6,9%. Với ánh sáng lục 500 nm, Δλ/λ chỉ ≈ 5 × 10⁻⁶ ở θ = 90°, nhỏ hơn khoảng bảy nghìn lần, nên rất khó đo: đó là lý do Compton dùng tia X.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "title": "Độ dịch bước sóng Compton Δλ (pm) theo góc tán xạ (độ) — tính từ công thức",
+      "caption": "Nguồn: tính theo Δλ = (h/mc)(1 − cosθ) với h/mc = 2,42631 pm (NIST, CODATA 2022).",
+      "chartData": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 30,
+          "y": 0.325
+        },
+        {
+          "x": 60,
+          "y": 1.213
+        },
+        {
+          "x": 90,
+          "y": 2.426
+        },
+        {
+          "x": 120,
+          "y": 3.639
+        },
+        {
+          "x": 150,
+          "y": 4.528
+        },
+        {
+          "x": 180,
+          "y": 4.853
+        }
+      ]
+    },
+    {
+      "type": "slider",
+      "title": "Độ dịch Compton f(x) (pm) theo góc tán xạ x (độ)",
+      "sliderMin": 0,
+      "sliderMax": 180,
+      "sliderStep": 5,
+      "sliderFormula": "2.42631*(1-Math.cos(x*Math.PI/180))",
+      "sliderLabel": "Góc tán xạ (độ)",
+      "sliderUnit": "°"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phép thử rõ ràng nhất: hàm tương quan bậc hai",
+      "html": "<p>Muốn buộc phải có photon, cần một đại lượng mà mọi trường cổ điển đều không thể làm nhỏ hơn một ngưỡng. Đó là <strong>g⁽²⁾(0)</strong>, xác suất tương đối để hai photon đến cùng lúc: với cường độ I(t), g⁽²⁾(τ) = ⟨I(t)I(t+τ)⟩ ÷ ⟨I(t)⟩². Ánh sáng laser lý tưởng có g⁽²⁾ = 1; ánh sáng nhiệt có g⁽²⁾(0) = 2 (các photon “chụm” lại); với mọi trường cổ điển g⁽²⁾(0) ≥ 1. Một nguồn photon đơn lẻ thật sự có g⁽²⁾(0) = 0, vì ⟨n(n−1)⟩ = 0 khi mỗi lần chỉ có tối đa một photon.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Hàm tương quan bậc hai",
+      "latex": "g^{(2)}(0) = \\frac{\\langle I^2 \\rangle}{\\langle I \\rangle^2} \\;\\ge\\; 1 \\ \\text{(cổ điển)}, \\qquad g^{(2)}(0) = \\frac{\\langle n(n-1) \\rangle}{\\langle n \\rangle^2} \\ \\text{(lượng tử)}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Từ lý thuyết đến phép đo",
+      "html": "<p>Grangier, Roger và Aspect (Europhysics Letters, 1986) dùng nguồn nguyên tử phát hai photon nối tiếp, dùng photon thứ nhất làm tín hiệu báo trước. Giá trị tham số phản tương quan α = g⁽²⁾(0) họ đo nhỏ hơn giới hạn cổ điển nhiều lần. Bản làm lại bằng nguồn chuyển đổi tham số xuống (parametric down-conversion) đạt khoảng 100.000 lần đếm mỗi giây ở mỗi máy dò và 8.000 lần trùng phùng mỗi giây, cho α = 0,0188 ± 0,0067, vi phạm giới hạn cổ điển 146 độ lệch chuẩn, rất gần với giá trị α = 0 của một trạng thái photon đơn. Hiện tượng này gọi là <em>phản bó chùm</em> (antibunching).</p><p>Cần thận trọng: công trình mở rộng ghi nhận rằng thời gian chết của máy dò có thể làm sai g⁽²⁾(0); có thể hiệu chỉnh bằng chuẩn hoá lại số đếm, nhưng tốt nhất là dùng điện tử nhanh, không có thời gian chết. Vì vậy một con số g⁽²⁾(0) chỉ đáng tin khi kèm cách xử lý hiệu ứng này.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giao thoa từng photon và sóng vật chất",
+      "html": "<p>G. I. Taylor năm 1909 lặp lại giao thoa với ánh sáng yếu đến mức các sự kiện phát và hấp thụ photon gần như không chồng lấn; vân vẫn hình thành khi tích luỹ đủ lâu. Với electron, Merli, Missiroli và Pozzi (công bố năm 1976) cho thấy vân giao thoa hình thành thống kê từ từng electron một. Mỗi sự kiện ghi nhận là một điểm tại một vị trí; chỉ khi cộng nhiều sự kiện, mẫu sóng mới hiện ra.</p><p>De Broglie (1924) đề xuất vật chất cũng có tính sóng, được Davisson–Germer và G. P. Thomson xác nhận với electron năm 1927. Các thí nghiệm sau này mở rộng tới phân tử lớn: danh mục tham khảo của bài Wikipedia về thí nghiệm hai khe dẫn cả công trình “Quantum superposition of molecules beyond 25 kDa” (Nature Physics 15, 2019).</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn của hình ảnh “sóng–hạt”",
+      "html": "<p>Cụm “lưỡng tính sóng–hạt” là cách nói tắt lịch sử. Khung lý thuyết hiện đại coi ánh sáng là các kích thích lượng tử của trường điện từ: trên đường lan truyền, nó cho giao thoa kiểu sóng; khi tương tác với từng nguyên tử hay máy dò, ta ghi nhận các sự kiện riêng lẻ. Không có thí nghiệm nào ở đây cho thấy ánh sáng “vừa là sóng vừa là hạt” trong cùng một phép đo.</p><p>Hệ quả cho thiên văn học: máy dò của kính thiên văn là máy đếm photon; khi nguồn rất yếu, nhiễu ngẫu nhiên đến từ chính số photon đếm được (nhiễu Poisson), và độ chính xác phép đo đồng nghĩa với việc thu được càng nhiều photon càng tốt. Ngược lại, việc ghép nhiều kính thiên văn bằng giao thoa dựa hoàn toàn vào tính sóng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Hiệu ứng quang điện chứng minh photon tồn tại.” Phải cẩn thận: nó chứng tỏ sự trao đổi năng lượng theo từng phần, nhưng mô hình bán cổ điển (trường cổ điển, chất lượng tử) vẫn mô tả được; phép thử trực tiếp là phản bó chùm g⁽²⁾(0) < 1. Hiểu nhầm khác: “giao thoa từng photon chứng tỏ một photon đi qua cả hai khe như một con sóng.” Cách nói ấy là diễn giải, không phải kết quả đo: thứ ta đo là các điểm đến riêng lẻ tạo thành mẫu vân. Và “photon là quả bóng nhỏ có quỹ đạo” là hình ảnh không được thí nghiệm nào ủng hộ."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Giao thoa Young (w = zλ/d) chứng tỏ tính sóng của bức xạ điện từ khi lan truyền.",
+        "Hiệu ứng quang điện (V₀ = (h/e)(f − f₀), hệ số góc h/e) chứng tỏ sự hấp thụ theo lượng tử, nhưng mô hình bán cổ điển vẫn giải thích được.",
+        "Tán xạ Compton Δλ = (h/mc)(1 − cosθ), với h/mc ≈ 2,426 pm, cho thấy photon mang động lượng h/λ.",
+        "Phản bó chùm g⁽²⁾(0) < 1 là phép thử trực tiếp nhất cho photon đơn lẻ; cần xử lý cẩn thận thời gian chết của máy dò.",
+        "“Sóng–hạt” là cách nói tắt: trường lượng tử cho cả hai biểu hiện tuỳ phép đo."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NIST — Compton wavelength (CODATA 2022): <a href=\"https://physics.nist.gov/cgi-bin/cuu/Value?ecomwl\">https://physics.nist.gov/cgi-bin/cuu/Value?ecomwl</a></li><li>Wikipedia — Photoelectric effect: <a href=\"https://en.wikipedia.org/wiki/Photoelectric_effect\">https://en.wikipedia.org/wiki/Photoelectric_effect</a></li><li>Wikipedia — Double-slit experiment: <a href=\"https://en.wikipedia.org/wiki/Double-slit_experiment\">https://en.wikipedia.org/wiki/Double-slit_experiment</a></li><li>Reed College — Photon anticorrelation experiment (replication of Grangier, Roger and Aspect): <a href=\"https://people.reed.edu/~beckm/QM/grangier/grangier.html\">https://people.reed.edu/~beckm/QM/grangier/grangier.html</a></li><li>NASA NTRS — Lamb and Scully, The photoelectric effect without photons (1969): <a href=\"https://ntrs.nasa.gov/citations/19690054849\">https://ntrs.nasa.gov/citations/19690054849</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NIST — Compton wavelength (CODATA 2022)",
+      "url": "https://physics.nist.gov/cgi-bin/cuu/Value?ecomwl"
+    },
+    {
+      "label": "Wikipedia — Photoelectric effect",
+      "url": "https://en.wikipedia.org/wiki/Photoelectric_effect"
+    },
+    {
+      "label": "Wikipedia — Double-slit experiment",
+      "url": "https://en.wikipedia.org/wiki/Double-slit_experiment"
+    },
+    {
+      "label": "Reed College — Photon anticorrelation experiment (replication of Grangier, Roger and Aspect)",
+      "url": "https://people.reed.edu/~beckm/QM/grangier/grangier.html"
+    },
+    {
+      "label": "NASA NTRS — Lamb and Scully, The photoelectric effect without photons (1969)",
+      "url": "https://ntrs.nasa.gov/citations/19690054849"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1837
+}

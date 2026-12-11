@@ -1,0 +1,138 @@
+{
+  "id": "light-observation__telescopes__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chiếc gương rộng bằng nửa Trái Đất",
+      "html": "<p>Năm 2019, Event Horizon Telescope công bố ảnh đầu tiên của bóng tối quanh hố đen siêu khối lượng ở tâm M87: một vành sáng có đường kính góc chỉ 42 ± 3 micro-giây cung (μas), quan sát ở bước sóng 1,3 mm. Nếu muốn chụp nó bằng một kính viễn vọng đơn lẻ, giới hạn Rayleigh cho biết đường kính gương cần thiết: D = 1,22λ/θ = 1,22 × 1,3 × 10⁻³ m ÷ (42 × 4,848 × 10⁻¹² rad) ≈ 7,8 × 10⁶ m, tức khoảng 7.800 km — hơn nửa đường kính Trái Đất. Không ai làm được một gương như thế.</p><p>Lối thoát là <strong>giao thoa kế</strong> (interferometry): thay vì một khẩu độ khổng lồ, ta dùng nhiều kính nhỏ rải xa nhau và ghép tín hiệu của chúng. Bài này đi từ định lý van Cittert–Zernike đến các ví dụ số của ALMA, VLTI và EHT.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao độ phân giải của giao thoa kế do đường nền B quyết định (θ ~ λ/B), còn độ nhạy do tổng diện tích thu.",
+        "Độ khả kiến (visibility), định lý van Cittert–Zernike và vai trò của mặt phẳng (u, v).",
+        "Suy ra θ = 1,22λ/B từ độ khả kiến của một đĩa đồng nhất; áp dụng cho Betelgeuse năm 1920.",
+        "Tính độ phân giải của ALMA, VLTI và EHT; những giới hạn thực tế của kỹ thuật này."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Độ phân giải theo đường nền",
+      "html": "<p>Một kính viễn vọng đơn có độ phân giải cỡ 1,22λ/D, với D là độ mở. Với giao thoa kế, hai hay nhiều kính đặt cách nhau một đoạn B (đường nền, baseline); tín hiệu từ chúng được kết hợp sao cho độ phân giải xấp xỉ bằng độ phân giải của một kính đơn có độ mở bằng B. Nói cách khác, <em>độ phân giải</em> tuân theo B, còn <em>lượng ánh sáng gom được</em> vẫn chỉ là tổng diện tích các kính nhỏ — nhỏ hơn nhiều so với một gương lấp đầy cả đường kính B. Vì vậy giao thoa kế thích hợp với nguồn sáng.</p><p>Ví dụ về quy mô: theo ESO, giao thoa kế VLTI kết hợp bốn kính 8,2 m (Unit Telescope) với đường nền tối đa 130 m, hoặc bốn kính phụ 1,8 m (Auxiliary Telescope) với đường nền tối đa 200 m, cho độ phân giải tương đương một kính đường kính 130 m hay 200 m. ESO ghi nhận chi tiết mịn hơn khoảng 17 lần so với một kính 8,2 m đơn lẻ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Độ khả kiến và định lý van Cittert–Zernike",
+      "html": "<p>Mỗi cặp kính cho một số phức gọi là <strong>độ khả kiến</strong> (visibility), đo mức tương quan của trường điện từ ở hai vị trí. Theo định lý van Cittert–Zernike, với nguồn ở xa và không kết hợp (incoherent), độ khả kiến chính là biến đổi Fourier hai chiều của phân bố độ sáng trên bầu trời I(l, m). Ở đây (l, m) là các cosin chỉ phương trên bầu trời, còn (u, v) là thành phần của vectơ đường nền đo bằng đơn vị bước sóng, tức B<sub>x</sub>/λ và B<sub>y</sub>/λ. Mỗi cặp kính lấy mẫu một điểm trong mặt phẳng (u, v); nhiều cặp và sự quay của Trái Đất làm đường nền thay đổi hướng trong đêm, tích lũy dần các điểm — kỹ thuật này gọi là <strong>tổng hợp khẩu độ</strong> (aperture synthesis).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Định lý van Cittert–Zernike",
+      "latex": "\\begin{gathered} V(u,v) = \\iint I(l,m)\\, e^{-2\\pi i\\,(ul+vm)}\\, dl\\, dm \\\\ u = \\frac{B_x}{\\lambda},\\quad v = \\frac{B_y}{\\lambda} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đĩa đồng nhất và giới hạn 1,22λ/B",
+      "html": "<p>Xét ngôi sao là một đĩa sáng đồng nhất có đường kính góc θ. Biên độ độ khả kiến của nó là hàm Airy 2J<sub>1</sub>(x)/x, trong đó x = πBθ/λ và J<sub>1</sub> là hàm Bessel bậc nhất. Khi tăng B, biên độ giảm dần và lần đầu tiên bằng không (các vân biến mất) tại nghiệm đầu tiên của J<sub>1</sub>, x ≈ 3,832. Suy ra θ = (3,832/π)·λ/B ≈ 1,22λ/B — chính là hệ số trong giới hạn Rayleigh. Như vậy đo đường nền B<sub>0</sub> khiến vân biến mất cho trực tiếp đường kính sao: θ = 1,22λ/B<sub>0</sub>.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ khả kiến của đĩa đồng nhất",
+      "latex": "\\begin{gathered} |V(B)| = \\left|\\frac{2J_1(x)}{x}\\right|, \\quad x = \\frac{\\pi B \\theta}{\\lambda} \\\\ J_1(x)=0 \\text{ lần đầu tại } x \\approx 3{,}832 \\;\\Rightarrow\\; \\theta = \\frac{3{,}832}{\\pi}\\,\\frac{\\lambda}{B_0} \\approx 1{,}22\\,\\frac{\\lambda}{B_0} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ lịch sử: Betelgeuse năm 1920",
+      "html": "<p>Ngày 13/12/1920, Michelson và Pease gắn một giao thoa kế dài 6 m lên kính 2,5 m ở Mount Wilson và đo đường kính góc đĩa đồng nhất của Betelgeuse: 0,047″ — lần đầu tiên một ngôi sao ngoài Mặt Trời có kích thước góc được đo. Giả sử họ làm việc ở λ ≈ 575 nm (giá trị giả định, để minh họa). Đổi 0,047″ = 0,047 × 4,848 × 10⁻⁶ ≈ 2,28 × 10⁻⁷ rad. Khi đó đường nền làm vân biến mất là B<sub>0</sub> = 1,22 × 575 × 10⁻⁹ ÷ 2,28 × 10⁻⁷ ≈ <strong>3,1 m</strong> — đúng bậc độ lớn mà khung 6 m của dụng cụ có thể quét tới. Các phép đo hiện đại ở hồng ngoại gần cho đường kính góc quang quyển Betelgeuse cỡ 42–43 mas (đĩa làm tối rìa); sai khác với 0,047″ đến từ bước sóng, hiệu ứng làm tối rìa và khí quyển mở rộng của sao.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Độ phân giải θ = 1,22λ/B (mili-giây cung) tại λ = 2,2 μm theo đường nền B",
+      "sliderMin": 8,
+      "sliderMax": 200,
+      "sliderStep": 1,
+      "sliderFormula": "1.22*0.0000022/x*206264806",
+      "sliderLabel": "Đường nền B (m)",
+      "sliderUnit": "mas"
+    },
+    {
+      "type": "image",
+      "title": "Hai vòm Keck trên Mauna Kea",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA04494/PIA04494~small.jpg",
+      "caption": "Hai kính 10 m của Đài W. M. Keck trên đỉnh Mauna Kea, Hawaii, được nối với nhau thành Keck Interferometer. Ảnh: NASA/JPL (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có lời giải: ALMA và EHT",
+      "html": "<p><strong>ALMA, Band 10.</strong> ESO báo cáo năm 2023 rằng ALMA với đường nền tối đa 16 km đạt độ phân giải 5 mili-giây cung ở băng tần tới 950 GHz. Hãy kiểm tra: λ = c/ν = 3,0 × 10⁸ ÷ 9,5 × 10¹¹ ≈ 3,16 × 10⁻⁴ m; θ = 1,22 × 3,16 × 10⁻⁴ ÷ 1,6 × 10⁴ ≈ 2,41 × 10⁻⁸ rad ≈ 5,0 mas — khớp với giá trị công bố.</p><p><strong>EHT.</strong> Đường nền tối đa giữa hai trạm trên Trái Đất không vượt quá đường kính Trái Đất, 12.742 km. Tại λ = 1,3 mm, λ/B ≈ 1,3 × 10⁻³ ÷ 1,2742 × 10⁷ ≈ 1,0 × 10⁻¹⁰ rad ≈ 21 μas; nhân với 1,22 ra khoảng 26 μas. Vành M87* đo được 42 μas, chỉ lớn hơn độ phân giải ấy khoảng 1,6–2 lần — nên ảnh “chụp” được vẫn chỉ vừa đủ rõ để thấy cấu trúc vành.</p><p>Số cặp kính cũng quan trọng: N kính cho tối đa N(N − 1)/2 đường nền; với 66 ăng-ten của ALMA là 66 × 65 ÷ 2 = 2.145 cặp, nên lấp đầy mặt phẳng (u, v) nhanh hơn nhiều so với một cặp kính như thí nghiệm năm 1920.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Ví dụ ALMA Band 10: kiểm tra độ phân giải 5 mas",
+      "latex": "\\begin{gathered} \\lambda = \\frac{c}{\\nu} = \\frac{2{,}998\\times10^{8}}{9{,}5\\times10^{11}} \\approx 3{,}16\\times10^{-4}\\ \\text{m} \\\\ \\theta \\approx 1{,}22\\,\\frac{\\lambda}{B} = 1{,}22\\times\\frac{3{,}16\\times10^{-4}}{1{,}6\\times10^{4}} \\approx 2{,}41\\times10^{-8}\\ \\text{rad} \\approx 5{,}0\\ \\text{mas} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn và hướng nghiên cứu hiện nay",
+      "html": "<p><strong>Lấy mẫu không đầy đủ.</strong> Số điểm (u, v) luôn hữu hạn, nên ảnh không được xác định duy nhất: các thuật toán như CLEAN hay cực đại entropy (Maximum Entropy) phải dựa trên giả định về nguồn, và ảnh tái tạo có thể thay đổi theo giả định ấy. Cấu trúc lớn mà không có đường nền ngắn đủ sẽ bị “bỏ sót” (resolved out).</p><p><strong>Ở bước sóng quang học.</strong> Khí quyển làm pha của sóng dao động nhanh, nên cần theo dõi vân (fringe tracking) liên tục; các đường dẫn ánh sáng phải được cân bằng với sai số chỉ bằng một phần nhỏ của bước sóng. Cộng với diện tích thu nhỏ, giao thoa kế quang học chủ yếu quan sát sao và nhân thiên hà hoạt động sáng.</p><p><strong>Nghiên cứu hiện nay.</strong> Theo ESO, VLTI chạy các thiết bị GRAVITY+, GRAVITY, MATISSE, NAOMI và PIONIER ở vùng hồng ngoại gần và trung, được dùng để quan sát sao trẻ và già, vùng quanh hố đen ở tâm Ngân Hà và nhân thiên hà hoạt động. Với EHT, bài báo năm 2019 báo cáo vành 42 ± 3 μas và khối lượng hố đen (6,5 ± 0,7) × 10⁹ khối lượng Mặt Trời; ước lượng khối lượng này phụ thuộc mô hình, không chỉ vào kích thước vành.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Hai kính nối với nhau gom ánh sáng như một gương rộng bằng khoảng cách giữa chúng.” Không đúng: giao thoa kế chỉ có độ phân giải của đường kính B; lượng ánh sáng vẫn chỉ bằng tổng diện tích các kính thành phần, nên rất khó quan sát vật mờ. “Hai kính cho ra ngay một bức ảnh.” Cũng không: mỗi cặp kính chỉ cho một thành phần Fourier; cần nhiều đường nền và thuật toán tái tạo. “Độ phân giải của EHT là vô hạn nhờ ghép kính toàn cầu.” Sai: nó bị chặn ở cỡ λ/B với B không vượt đường kính Trái Đất."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Giao thoa kế có độ phân giải ~1,22λ/B với B là đường nền, nhưng lượng ánh sáng chỉ bằng tổng diện tích các kính thành phần.",
+        "Theo van Cittert–Zernike, độ khả kiến là biến đổi Fourier của phân bố độ sáng; mỗi cặp kính lấy mẫu một điểm trong mặt phẳng (u, v).",
+        "Đĩa đồng nhất cho |V| = |2J₁(x)/x|, x = πBθ/λ, vân biến mất đầu tiên khi θ = 1,22λ/B; ví dụ: Betelgeuse 0,047″ ứng với B ≈ 3,1 m ở 575 nm (λ giả định).",
+        "ALMA với B = 16 km ở 950 GHz cho ≈ 5 mas; EHT với B ≲ 12.742 km ở 1,3 mm cho cỡ 21–26 μas, nên vành M87* (42 μas) chỉ lớn hơn độ phân giải ấy khoảng 1,6–2 lần.",
+        "Giới hạn: lấy mẫu (u, v) thưa gây mơ hồ khi tái tạo ảnh; ở quang học, khí quyển và độ nhạy hạn chế đối tượng quan sát."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>ESO — Very Large Telescope Interferometer: <a href=\"https://www.eso.org/public/teles-instr/paranal-observatory/vlt/vlti/\">https://www.eso.org/public/teles-instr/paranal-observatory/vlt/vlti/</a></li><li>ESO — ALMA Band 10 long baseline (ann23019): <a href=\"https://eso.org/public/announcements/ann23019\">https://eso.org/public/announcements/ann23019</a></li><li>EHT Collaboration — First M87 EHT Results I (arXiv): <a href=\"https://arxiv.org/abs/1906.11238\">https://arxiv.org/abs/1906.11238</a></li><li>Wikipedia — Van Cittert–Zernike theorem: <a href=\"https://en.wikipedia.org/wiki/Van_Cittert%E2%80%93Zernike_theorem\">https://en.wikipedia.org/wiki/Van_Cittert%E2%80%93Zernike_theorem</a></li><li>Wikipedia — Betelgeuse: <a href=\"https://en.wikipedia.org/wiki/Betelgeuse\">https://en.wikipedia.org/wiki/Betelgeuse</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "ESO — Very Large Telescope Interferometer",
+      "url": "https://www.eso.org/public/teles-instr/paranal-observatory/vlt/vlti/"
+    },
+    {
+      "label": "ESO — ALMA Band 10 long baseline (ann23019)",
+      "url": "https://eso.org/public/announcements/ann23019"
+    },
+    {
+      "label": "EHT Collaboration — First M87 EHT Results I (arXiv)",
+      "url": "https://arxiv.org/abs/1906.11238"
+    },
+    {
+      "label": "Wikipedia — Van Cittert–Zernike theorem",
+      "url": "https://en.wikipedia.org/wiki/Van_Cittert%E2%80%93Zernike_theorem"
+    },
+    {
+      "label": "Wikipedia — Betelgeuse",
+      "url": "https://en.wikipedia.org/wiki/Betelgeuse"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1570
+}

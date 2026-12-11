@@ -1,0 +1,93 @@
+{
+  "id": "light-observation__doppler__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tiếng còi đổi giọng khi xe lao qua",
+      "html": "<p>Bạn đứng bên lề đường. Từ xa, một chiếc xe cứu thương hú còi lao tới: tiếng còi cao và the thé. Nó vụt qua trước mặt, và ngay khoảnh khắc đó giọng còi bỗng trầm xuống rồi nhỏ dần. Người lái xe thì không nghe thấy gì thay đổi: với anh ta, còi vẫn kêu một nốt.</p><p>Vậy cái gì đã đổi? Không phải chiếc còi, mà là <em>mối quan hệ chuyển động</em> giữa còi và tai bạn. Hiện tượng này gọi là <strong>Hiệu Ứng Doppler</strong>, và các nhà thiên văn dùng đúng nguyên lý ấy với ánh sáng để biết một ngôi sao hay thiên hà đang lao về phía ta hay chạy khỏi ta — mà không cần chạm vào chúng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Tần số và bước sóng là gì, và vì sao chúng quyết định độ cao thấp của âm thanh.",
+        "Vì sao nguồn sóng chuyển động lại làm tần số mà người nghe nhận được thay đổi.",
+        "Cách tính từng bước tiếng còi xe cứu thương cao lên hay thấp đi bao nhiêu.",
+        "Ánh sáng cũng đổi “màu” theo cùng nguyên lý, và vì sao ta không thấy xe ô tô đổi màu."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sóng, tần số và bước sóng",
+      "html": "<p>Âm thanh là một <strong>sóng</strong>: còi làm không khí lúc nén lúc giãn, và những chỗ nén – giãn ấy lan ra mọi hướng. Hai đại lượng mô tả sóng:</p><ul><li><strong>Tần số (frequency)</strong>: số lần dao động mỗi giây, tính bằng hertz (Hz). Còi phát 700 Hz nghĩa là 700 lần nén–giãn mỗi giây.</li><li><strong>Bước sóng (wavelength)</strong>: khoảng cách giữa hai đỉnh sóng liên tiếp, tính bằng mét.</li></ul><p>Tần số cao là âm “cao” (the thé), tần số thấp là âm “trầm”. Trong không khí, sóng âm truyền với tốc độ gần như cố định — NASA nêu khoảng 761 dặm/giờ ở mực nước biển trong điều kiện chuẩn, xấp xỉ <strong>340 m/s</strong>. Ba đại lượng liên hệ nhau: bước sóng = tốc độ ÷ tần số. Với còi 700 Hz, bước sóng là 340 ÷ 700 ≈ 0,486 m.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao xe lao tới thì còi the thé hơn?",
+      "html": "<p>Hãy tưởng tượng một người vừa đi bộ về phía bạn vừa tung một quả bóng mỗi giây. Mỗi quả bóng sau xuất phát từ chỗ gần bạn hơn quả trước, nên các quả bóng đến tay bạn <em>dày hơn</em> một giây một quả. Nếu anh ta đi xa dần, bóng đến thưa ra.</p><p>Sóng âm hoạt động y như vậy. Mỗi đỉnh sóng, sau khi rời còi, tự lan đi với tốc độ riêng trong không khí và không bị xe kéo theo; xe chỉ thay đổi <em>nơi phát ra đỉnh sóng kế tiếp</em>. Xe tiến lại gần thì các đỉnh sóng bị dồn sát: bước sóng ngắn lại, tần số cao lên. Xe đi ra xa thì các đỉnh sóng bị kéo giãn: bước sóng dài ra, tần số thấp xuống. Người ngồi trong xe đi cùng chiếc còi nên không thấy gì đổi.</p><h4>Ví dụ: xe cứu thương chạy 72 km/h</h4><p>Giả sử còi phát đúng 700 Hz và xe chạy 72 km/h, tức 72 ÷ 3,6 = <strong>20 m/s</strong>. Tốc độ âm thanh lấy 340 m/s.</p><ul><li>Xe lao tới: tần số nghe được = 700 × 340 ÷ (340 − 20) = 700 × 340 ÷ 320 ≈ <strong>744 Hz</strong>. Bước sóng còn (340 − 20) ÷ 700 ≈ 0,457 m.</li><li>Xe đi ra xa: tần số nghe được = 700 × 340 ÷ (340 + 20) = 700 × 340 ÷ 360 ≈ <strong>661 Hz</strong>. Bước sóng thành (340 + 20) ÷ 700 ≈ 0,514 m.</li></ul><p>Chênh lệch 744 − 661 ≈ 83 Hz đủ để tai nhận ra rõ một khoảng tụt giọng, dù xe chỉ chạy bằng khoảng 6% tốc độ âm thanh. Hãy thử đổi tốc độ xe ở thanh trượt dưới đây.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Tần số nghe được khi xe lao TỚI (Hz) — còi 700 Hz, tốc độ âm thanh 340 m/s",
+      "sliderMin": 0,
+      "sliderMax": 100,
+      "sliderStep": 1,
+      "sliderFormula": "700*340/(340-x)",
+      "sliderLabel": "Tốc độ của xe (m/s)",
+      "sliderUnit": "Hz"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ tiếng còi đến ánh sáng của thiên thể",
+      "html": "<p>Ánh sáng cũng là một sóng, và “màu” của nó do bước sóng quyết định: ánh sáng đỏ có bước sóng dài hơn ánh sáng xanh. NASA nêu rõ hiệu ứng Doppler áp dụng cho mọi loại sóng, gồm cả âm thanh lẫn ánh sáng. Nguồn sáng lao về phía ta thì bước sóng bị rút ngắn, ánh sáng dịch về phía xanh; nguồn chạy ra xa thì bước sóng bị kéo dài, ánh sáng dịch về phía đỏ (dịch chuyển về đỏ).</p><p>Đó là cách các nhà thiên văn đo chuyển động của sao và thiên hà. Thiên hà Tiên Nữ (Andromeda), chẳng hạn, đang lao về phía Ngân Hà với tốc độ khoảng 250.000 dặm/giờ (xấp xỉ 110 km/s theo NASA), đo bằng hiệu ứng Doppler của ánh sáng sao.</p><p>Vậy sao ta không thấy ô tô đổi màu? Vì ánh sáng đi 299.792.458 m/s còn xe chỉ 20 m/s, tỉ số giữa hai tốc độ chỉ cỡ 0,00000007 — màu đổi quá nhỏ để mắt nhận ra. Chỉ với sao và thiên hà chuyển động hàng chục đến hàng nghìn km/s, độ dịch mới đủ lớn để máy quang phổ đo được.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Còi xe thật sự đổi nốt khi xe chạy qua.” Không đúng: còi vẫn phát cùng một tần số, người ngồi trên xe nghe một nốt không đổi; chỉ người đứng ngoài nghe đổi, vì tần số tai nhận được phụ thuộc chuyển động tương đối. “Hiệu ứng Doppler chỉ có với âm thanh” cũng sai: nó xảy ra với mọi loại sóng, kể cả ánh sáng. Và “xe lao tới nên tiếng to hơn, vì thế the thé hơn” là nhầm độ to (biên độ) với độ cao (tần số)."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Tần số là số dao động mỗi giây, bước sóng là khoảng cách giữa hai đỉnh sóng; trong không khí, bước sóng = tốc độ ÷ tần số.",
+        "Nguồn chuyển động làm các đỉnh sóng dồn lại phía trước (tần số cao hơn) và giãn ra phía sau (tần số thấp hơn): đó là Hiệu Ứng Doppler.",
+        "Với còi 700 Hz và xe 20 m/s, tần số nghe được xấp xỉ 744 Hz khi xe tới và 661 Hz khi xe đi.",
+        "Ánh sáng cũng bị dịch về xanh khi nguồn lại gần và dịch về đỏ khi nguồn rời xa — nền tảng để đo chuyển động của sao và thiên hà."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Imagine the Universe — Doppler shift: <a href=\"https://imagine.gsfc.nasa.gov/features/yba/M31_velocity/spectrum/doppler.html\">https://imagine.gsfc.nasa.gov/features/yba/M31_velocity/spectrum/doppler.html</a></li><li>NASA Glenn — Speed of Sound: <a href=\"https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/speed-of-sound-interactive/\">https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/speed-of-sound-interactive/</a></li><li>NASA Science — Hubble: Milky Way and Andromeda: <a href=\"https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision-with-andromeda-galaxy\">https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision-with-andromeda-galaxy</a></li><li>OpenStax Astronomy — The Doppler Effect: <a href=\"https://openstax.org/books/astronomy/pages/5-6-the-doppler-effect\">https://openstax.org/books/astronomy/pages/5-6-the-doppler-effect</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Imagine the Universe — Doppler shift",
+      "url": "https://imagine.gsfc.nasa.gov/features/yba/M31_velocity/spectrum/doppler.html"
+    },
+    {
+      "label": "NASA Glenn — Speed of Sound",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/speed-of-sound-interactive/"
+    },
+    {
+      "label": "NASA Science — Hubble: Milky Way and Andromeda",
+      "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision-with-andromeda-galaxy"
+    },
+    {
+      "label": "OpenStax Astronomy — The Doppler Effect",
+      "url": "https://openstax.org/books/astronomy/pages/5-6-the-doppler-effect"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1078
+}
