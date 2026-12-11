@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T10:16:34.817Z",
+  "generatedAt": "2026-12-11T11:41:30.368Z",
   "routes": [
     {
       "route": "/admin/astronomy-calendar",
@@ -2709,7 +2709,7 @@
     {
       "route": "/dashboard",
       "page": "src/app/dashboard/page.tsx",
-      "lineCount": 541,
+      "lineCount": 544,
       "hasTrace": false,
       "features": [
         "astronomy-calendar",
@@ -3489,7 +3489,7 @@
     {
       "route": "/",
       "page": "src/app/page.tsx",
-      "lineCount": 35,
+      "lineCount": 37,
       "hasTrace": false,
       "features": [],
       "entryPoints": [],
@@ -3513,7 +3513,7 @@
     {
       "route": "/profile",
       "page": "src/app/profile/page.tsx",
-      "lineCount": 750,
+      "lineCount": 751,
       "hasTrace": false,
       "features": [
         "auth",
@@ -3683,7 +3683,7 @@
     {
       "route": "/search",
       "page": "src/app/search/page.tsx",
-      "lineCount": 729,
+      "lineCount": 731,
       "hasTrace": false,
       "features": [
         "community",

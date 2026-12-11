@@ -8,10 +8,12 @@ import { LandingAudienceSection } from '@/components/landing/LandingAudienceSect
 import { CTASection } from '@/components/landing/CTASection'
 import { LandingFooter } from '@/components/landing/LandingFooter'
 import { fetchPublicCoursesServer, fetchLearningPathModulesServer } from '@/lib/server/coursesServer'
+import { FEATURE_COURSES } from '@/lib/featureFlags'
 
 export default async function HomePage() {
   const [courses, modules] = await Promise.all([
-    fetchPublicCoursesServer(),
+    // Khóa học đang tạm tắt — khỏi gọi API.
+    FEATURE_COURSES ? fetchPublicCoursesServer() : Promise.resolve([]),
     fetchLearningPathModulesServer(),
   ])
   return (

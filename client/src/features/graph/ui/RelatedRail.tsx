@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import type { NeighborGroup, NeighborItem, UrnKind } from '@galaxies/contracts'
 import { useRelated } from '../hooks/useRelated'
+import { FEATURE_COURSES, isCourseLearnerHref } from '@/lib/featureFlags'
 
 const KIND_ICON: Record<UrnKind, ComponentType<{ className?: string }>> = {
   article: Library,
@@ -84,9 +85,11 @@ export function RelatedRail({
   const primary = useRelated(urn, { kinds, limitPerGroup: 24 })
   const fallback = useRelated(primary.status === 'empty' ? fallbackUrn : null, { kinds, limitPerGroup: 24 })
   const { status, data } = primary.status === 'empty' && fallbackUrn ? fallback : primary
-  const groups = (data?.groups ?? []).filter(
-    (g) => !exclude?.includes(g.kind) && (!kinds?.length || kinds.includes(g.kind)),
-  )
+  const groups = (data?.groups ?? [])
+    .filter((g) => !exclude?.includes(g.kind) && (!kinds?.length || kinds.includes(g.kind)))
+    // Khóa học đang tạm tắt → bỏ bài khóa học (link /courses/… sẽ bị chuyển hướng).
+    .map((g) => (FEATURE_COURSES ? g : { ...g, items: g.items.filter((i) => !isCourseLearnerHref(i.href)) }))
+    .filter((g) => g.items.length > 0)
 
   if (status === 'idle' || status === 'empty' || (status === 'ready' && groups.length === 0)) return null
   if (status === 'loading' && !groups.length) {

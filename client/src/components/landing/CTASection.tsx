@@ -4,17 +4,20 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Sparkles, Telescope } from 'lucide-react'
 import { ButtonLink, CosmicBackdrop } from '@/design-system'
 import { useAuthStore } from '@/features/auth/public'
+import { FEATURE_COURSES } from '@/lib/featureFlags'
 
 export function CTASection() {
   const { user, checked } = useAuthStore()
   const reduce = useReducedMotion()
   const isLoggedIn = checked && !!user
-  const primaryHref = isLoggedIn ? '/my-courses' : '/register'
+  const primaryHref = isLoggedIn ? (FEATURE_COURSES ? '/my-courses' : '/tutorial') : '/register'
   const primaryLabel = isLoggedIn ? 'Tiếp tục học' : 'Đăng ký miễn phí'
   const secondaryHref = isLoggedIn ? '/dashboard' : '/explore?view=sky'
   const secondaryLabel = isLoggedIn ? 'Mở bảng điều khiển' : 'Ngắm sao trước, đăng ký sau'
   const leadText = isLoggedIn
-    ? 'Tiếp tục lộ trình học của bạn ngay hôm nay: quay lại khóa học đang học hoặc mở bảng điều khiển để theo dõi tiến độ.'
+    ? FEATURE_COURSES
+      ? 'Tiếp tục lộ trình học của bạn ngay hôm nay: quay lại khóa học đang học hoặc mở bảng điều khiển để theo dõi tiến độ.'
+      : 'Tiếp tục lộ trình học của bạn ngay hôm nay: quay lại bài đang học hoặc mở bảng điều khiển để theo dõi tiến độ.'
     : 'Tạo tài khoản miễn phí để lưu tiến độ học, sưu tầm tem hộ chiếu vũ trụ và hỏi gia sư Cosmo bất cứ lúc nào.'
 
   return (

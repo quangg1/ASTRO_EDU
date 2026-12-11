@@ -37,7 +37,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 | `/courses/[slug]` | 44 | courses | /api/courses, /api/tutorials | — |
 | `/courses` | 536 | courses | /api/courses, /api/tutorials | MISSING |
 | `/dashboard/moderate` | 414 | auth | /api/admin | MISSING |
-| `/dashboard` | 541 | astronomy-calendar, auth, learning-path, onboarding, rewards | /api/admin, /api/astronomy-calendar, /api/concepts, /api/gems, /api/learning-path, /api/onboarding, /api/showcase | MISSING |
+| `/dashboard` | 544 | astronomy-calendar, auth, learning-path, onboarding, rewards | /api/admin, /api/astronomy-calendar, /api/concepts, /api/gems, /api/learning-path, /api/onboarding, /api/showcase | MISSING |
 | `/dashboard/saved` | 10 | saved | /api/users | — |
 | `/explore` | 20 | — | — | yes |
 | `/forgot-password` | 89 | auth | /api/admin | — |
@@ -51,12 +51,12 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 | `/my-orders` | 12 | payment | /api/admin, /api/payments | — |
 | `/notifications` | 135 | auth, notifications | /api/admin, /api/notifications | — |
 | `/onboarding` | 6 | onboarding | /api/onboarding | — |
-| `/` | 35 | — | — | — |
+| `/` | 37 | — | — | — |
 | `/payment/return` | 77 | — | — | — |
-| `/profile` | 750 | auth, rewards, users | /api/admin, /api/gems, /api/showcase, /api/users | MISSING |
+| `/profile` | 751 | auth, rewards, users | /api/admin, /api/gems, /api/showcase, /api/users | MISSING |
 | `/register` | 315 | auth | /api/admin | — |
 | `/reset-password` | 124 | auth | /api/admin | — |
-| `/search` | 729 | community, courses | /api/comments, /api/community, /api/courses, /api/forums, /api/news, /api/posts, /api/tutorials | MISSING |
+| `/search` | 731 | community, courses | /api/comments, /api/community, /api/courses, /api/forums, /api/news, /api/posts, /api/tutorials | MISSING |
 | `/studio/[slug]/cohorts` | 62 | auth, courses | /api/admin, /api/courses, /api/tutorials | — |
 | `/studio/[slug]` | 927 | auth, content3d/showcase, courses | /api/admin, /api/courses, /api/explore/contextual-quiz, /api/explore/learning-links, /api/showcase-catalog, /api/showcase-entities, /api/showcase-orbits, /api/tutorials | MISSING |
 | `/studio/astronomy-calendar` | 40 | astronomy-calendar, auth | /api/admin, /api/astronomy-calendar | — |
@@ -340,7 +340,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 ### `/dashboard`
 
-- **page:** `src/app/dashboard/page.tsx` (541 lines)
+- **page:** `src/app/dashboard/page.tsx` (544 lines)
 - **features:** `astronomy-calendar`, `auth`, `learning-path`, `onboarding`, `rewards`
 - **entry:** `@/features/astronomy-calendar/public`, `@/features/auth/public`, `@/features/learning-path/public`, `@/features/onboarding/public`, `@/features/rewards/public`
 - **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/astronomy-calendar`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`
@@ -455,7 +455,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 ### `/`
 
-- **page:** `src/app/page.tsx` (35 lines)
+- **page:** `src/app/page.tsx` (37 lines)
 - **features:** —
 - **entry:** —
 
@@ -467,7 +467,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 ### `/profile`
 
-- **page:** `src/app/profile/page.tsx` (750 lines)
+- **page:** `src/app/profile/page.tsx` (751 lines)
 - **features:** `auth`, `rewards`, `users`
 - **entry:** `@/features/auth/public`, `@/features/rewards/public`, `@/features/users/public`
 - **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
@@ -492,7 +492,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 ### `/search`
 
-- **page:** `src/app/search/page.tsx` (729 lines)
+- **page:** `src/app/search/page.tsx` (731 lines)
 - **features:** `community`, `courses`
 - **entry:** `@/features/community/public`, `@/features/courses/public`
 - **api paths (sampled):** `/analytics`, `/announcements`, `/announcements/`, `/assignment/`, `/attempts`, `/attempts/`, `/attempts/active`, `/categories`, `/checkpoint`, `/cohort/`, `/cohorts`, `/cohorts/enroll`

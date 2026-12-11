@@ -1,4 +1,5 @@
 import { viText } from '@/messages/vi'
+import { FEATURE_COURSES, isCourseLearnerHref } from '@/lib/featureFlags'
 
 export type NavGroup = 'learning' | 'community' | 'rewards' | 'account'
 export type NavSurface = 'headerPrimary' | 'headerDesktop' | 'headerMobileMenu' | 'mobileBottom' | 'dashboardSidebar'
@@ -57,7 +58,9 @@ export const NAV_ITEMS: NavItemConfig[] = [
 ]
 
 export function navItemsForSurface(surface: NavSurface): NavItemConfig[] {
-  return NAV_ITEMS.filter((item) => item.surfaces.includes(surface))
+  return NAV_ITEMS.filter(
+    (item) => item.surfaces.includes(surface) && (FEATURE_COURSES || !isCourseLearnerHref(item.href)),
+  )
 }
 
 export function navShortLabel(item: NavItemConfig): string {

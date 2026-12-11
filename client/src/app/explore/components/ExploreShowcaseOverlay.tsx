@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { BookMarked, Clapperboard, HelpCircle, LayoutGrid, Telescope, X } from 'lucide-react'
 import { RelatedRail, urnOf } from '@/features/graph/public'
 import { AnchorList } from '@/features/anchors/public'
+import { FEATURE_COURSES } from '@/lib/featureFlags'
 import { ShowcaseEntityPanel } from '@/components/3d/showcase/ShowcaseEntityPanel'
 import {
   listShowcaseSatellitesForPlanet,
@@ -443,7 +444,7 @@ export function ExploreShowcaseOverlay(props: Props) {
             museumLabelVi={museumLabelVi}
             conceptChips={effectiveConceptCards}
             learningLinks={effectiveLessonLinks}
-            courseLessonLinks={courseLessonLinks}
+            courseLessonLinks={FEATURE_COURSES ? courseLessonLinks : []}
             panelConfig={effectivePanelConfig ?? undefined}
             gamification={enrichedGamification}
             hasDeepHistory={Boolean(activeResolved && activeEntityHasDeepHistory)}

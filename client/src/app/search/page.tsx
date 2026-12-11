@@ -7,6 +7,7 @@ import { fetchCourses, type Course } from '@/features/courses/public'
 import { searchCommunityPosts, newsPostHref, type Post } from '@/features/community/public'
 import { DEPTH_ORDER, LEARNING_MODULES } from '@/data/learningPathCurriculum'
 import { SearchParamsSuspense } from '@/components/layout/SearchParamsSuspense'
+import { FEATURE_COURSES } from '@/lib/featureFlags'
 
 function searchLearningPath(query: string) {
   const q = query.trim().toLowerCase()
@@ -162,7 +163,8 @@ function SearchPageContent() {
   }, [debouncedQ, router, searchParams])
 
   useEffect(() => {
-    if (!debouncedQ.trim()) {
+    // Khóa học đang tạm tắt — không tìm trong catalog khóa.
+    if (!debouncedQ.trim() || !FEATURE_COURSES) {
       setCourses([])
       return
     }

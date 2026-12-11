@@ -12,6 +12,7 @@ import {
 } from '@/features/users/public'
 import { AvatarDecorationPicker, useEquippedDecoration } from '@/features/rewards/public'
 import { useLiveClock } from '@/hooks/useLiveClock'
+import { FEATURE_COURSES } from '@/lib/featureFlags'
 
 // ── Design primitives ──────────────────────────────────────────────────────────
 
@@ -285,7 +286,7 @@ export default function ProfilePage() {
         {/* ── Role tabs ── */}
         <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
           {/* My Learning — always shown, active style */}
-          <Link href="/my-courses" style={{
+          <Link href={FEATURE_COURSES ? '/my-courses' : '/tutorial'} style={{
             ...mono, padding: '10px 20px', textDecoration: 'none',
             background: 'rgba(126,231,255,0.1)', border: '1px solid rgba(126,231,255,0.45)',
             color: 'var(--color-accent)', fontSize: 11, letterSpacing: '0.12em',

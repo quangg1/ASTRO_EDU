@@ -26,6 +26,7 @@ import {
 } from '@/features/onboarding/public'
 import { TonightSkyPanel } from '@/features/astronomy-calendar/public'
 import { useLearnerNextAction } from '@/features/learning-path/public'
+import { FEATURE_COURSES } from '@/lib/featureFlags'
 
 const chamfer = (cut = 18) => ({
   clipPath: `polygon(${cut}px 0,100% 0,100% calc(100% - ${cut}px),calc(100% - ${cut}px) 100%,0 100%,0 ${cut}px)`,
@@ -397,10 +398,12 @@ export default function DashboardOverviewPage() {
               >
                 <BookOpen size={14} strokeWidth={1.6} style={{ color: 'var(--color-accent)' }} />
               </div>
-              <h2 className="text-sm font-semibold" style={{ color: 'var(--color-text-primary)' }}>Khóa học của tôi</h2>
+              <h2 className="text-sm font-semibold" style={{ color: 'var(--color-text-primary)' }}>
+                {FEATURE_COURSES ? 'Khóa học của tôi' : 'Việc học của tôi'}
+              </h2>
             </div>
             <Link
-              href="/my-courses"
+              href={FEATURE_COURSES ? '/my-courses' : '/tutorial'}
               className="dash-mono text-[10px] uppercase flex items-center gap-0.5 transition-colors"
               style={{ color: 'var(--color-accent)', letterSpacing: '0.12em', textDecoration: 'underline', textDecorationColor: 'rgba(126,231,255,0.3)' }}
             >

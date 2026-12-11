@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { SiteLogo } from '@/components/ui/SiteLogo'
+import { FEATURE_COURSES } from '@/lib/featureFlags'
 
 const NAV_COLS = [
   {
@@ -18,7 +19,7 @@ const NAV_COLS = [
     title: 'Học tập',
     links: [
       { label: 'Lộ trình học', href: '/tutorial' },
-      { label: 'Tất cả khóa học', href: '/courses' },
+      ...(FEATURE_COURSES ? [{ label: 'Tất cả khóa học', href: '/courses' }] : []),
       { label: 'Cộng đồng', href: '/community' },
       { label: 'Tìm kiếm', href: '/search' },
     ],
