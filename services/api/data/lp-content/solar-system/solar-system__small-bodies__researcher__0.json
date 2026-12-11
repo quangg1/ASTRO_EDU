@@ -1,0 +1,179 @@
+{
+  "id": "solar-system__small-bodies__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một bể chứa chưa ai từng nhìn thấy",
+      "html": "<p>Theo NASA, chưa có bức ảnh trực tiếp nào về <strong>Đám mây Oort</strong>: nó quá xa và quá thưa để quan sát. Vậy mà các nhà thiên văn tin vào nó từ năm 1950, khi Jan Oort nhận xét rằng quỹ đạo của các sao chổi mới đến thăm có một đặc điểm thống kê kỳ lạ: năng lượng của chúng tập trung ở một giá trị rất nhỏ, tương ứng với những quỹ đạo dài hàng chục nghìn đơn vị thiên văn.</p><p>Bài này đi từ dấu vết thống kê đó đến cơ học của việc đưa một vật từ rìa Hệ Mặt Trời vào vùng của các hành tinh, rồi tới những mô hình hình thành hiện đại và những gì còn chưa biết.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao sự tập trung của 1/a ở giá trị nhỏ là bằng chứng gián tiếp cho Đám mây Oort.",
+        "Dùng định luật Kepler III và bảo toàn mômen động lượng để tính chu kỳ và cú hích cần thiết để đưa một sao chổi vào vùng hành tinh.",
+        "Mô hình hình thành hiện đại (Vokrouhlický, Nesvorný, Dones 2019): số vật thể, vai trò của thủy triều thiên hà và sao đi qua, hiệu ứng phai mờ.",
+        "Đối chiếu số liệu thật: sao chổi Hale-Bopp và Halley, đồng thời nhận ra giới hạn kiến thức hiện nay."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dấu vết thống kê: đỉnh Oort",
+      "html": "<p>Với một sao chổi trên quỹ đạo elip có bán trục lớn a, đại lượng 1/a tỉ lệ thuận với năng lượng liên kết trên mỗi đơn vị khối lượng. Oort nhận thấy phân bố của sao chổi chu kỳ dài theo 1/a có một đỉnh nhọn ở 1/a ≤ 10⁻⁴ AU⁻¹, tức a ≳ 10.000 AU — gọi là “đỉnh Oort” (Oort spike). Trong mô hình hiện đại, khoảng 37% sao chổi chu kỳ dài quan sát được nằm trong đỉnh này (định nghĩa a ≳ 15.000 AU). Hướng tới của chúng gần như đẳng hướng, không tập trung gần mặt phẳng hành tinh như sao chổi họ Sao Mộc — điều dẫn tới ý tưởng về một vỏ cầu bao quanh Mặt Trời.</p><p>Các số liệu NASA mô tả vùng này khá thận trọng: Đám mây Oort có biên trong khoảng 2.000–5.000 AU, biên ngoài khoảng 10.000–100.000 AU, chứa có thể hàng trăm tỉ hay thậm chí hàng nghìn tỉ vật thể băng. Tàu Voyager 1 sẽ mất khoảng 300 năm mới chạm tới biên trong, và có thể khoảng 30.000 năm để ra khỏi biên ngoài. Sao chổi chu kỳ dài có thể mất tới 30 triệu năm cho một vòng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chu kỳ quỹ đạo ở rìa Hệ Mặt Trời",
+      "html": "<p>Với Mặt Trời làm vật trung tâm, định luật Kepler III dùng nguyên dạng (T tính bằng năm, a bằng AU). Hãy xem nó dẫn tới điều gì ở cỡ vài chục nghìn AU.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Chu kỳ quỹ đạo của vật có bán trục lớn a lớn (đơn vị: năm, AU)",
+      "latex": "\\begin{gathered} T = a^{3/2} \\\\ a = 2\\times10^{4}\\ \\text{AU} \\Rightarrow T \\approx 2.8\\times10^{6}\\ \\text{năm}, \\qquad a = 5\\times10^{4}\\ \\text{AU} \\Rightarrow T \\approx 1.1\\times10^{7}\\ \\text{năm}, \\qquad a = 10^{5}\\ \\text{AU} \\Rightarrow T \\approx 3.2\\times10^{7}\\ \\text{năm} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ có lời giải: vài triệu năm cho một vòng",
+      "html": "<p>Với a = 20.000 AU: a<sup>3/2</sup> = 20.000 × √20.000 ≈ 20.000 × 141,4 ≈ 2,83 × 10⁶ năm. Với a = 100.000 AU (rìa ngoài): T ≈ 3,2 × 10⁷ năm — khớp với mức “tới 30 triệu năm” của NASA cho sao chổi chu kỳ dài. Một vật nằm yên trong đám mây ở a = 20.000 AU đã hoàn thành cỡ 4,6 × 10⁹ ÷ 2,83 × 10⁶ ≈ 1.600 vòng suốt tuổi của hệ; còn sao chổi chu kỳ dài đi vào vùng hành tinh thì phần lớn chỉ quan sát được một lần.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cần một cú hích nhỏ đến mức nào để rơi vào",
+      "html": "<p>Ở r = 50.000 AU, tốc độ tròn là v = 29,78 km/s × √(1 AU / r) ≈ <strong>0,133 km/s</strong> (133 m/s, cỡ 480 km/h) — chậm hơn rất nhiều so với tốc độ 29,8 km/s của Trái Đất. Chính vì vậy, những nhiễu loạn rất nhỏ cũng đủ biến đổi quỹ đạo lớn. Để một vật từ đó tiến vào vùng của các hành tinh (cận nhật q ≲ 5 AU), quỹ đạo phải gần như thẳng — tức mômen động lượng h = r·v<sub>t</sub> phải rất nhỏ, trong đó v<sub>t</sub> là thành phần vận tốc vuông góc với bán kính.</p><p>Với quỹ đạo gần parabol, cận nhật liên hệ với mômen động lượng theo q ≈ h²/(2GM). Ta suy ra điều kiện cho v<sub>t</sub>:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Điều kiện vào “nón mất mát” (loss cone) cho q ≲ 5 AU tại r = 50.000 AU",
+      "latex": "q \\simeq \\frac{(r\\,v_t)^{2}}{2GM_\\odot} \\;\\Rightarrow\\; v_t \\lesssim \\frac{\\sqrt{2GM_\\odot\\,q}}{r} = \\frac{29.78\\ \\text{km/s} \\times \\sqrt{2\\times5}}{5\\times10^{4}} \\approx 1.9\\times10^{-3}\\ \\text{km/s}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc kết quả",
+      "html": "<p>Chỉ khi thành phần vận tốc vuông góc không vượt quá khoảng <strong>1,9 m/s</strong> — tức chừng 1,4% tốc độ quỹ đạo 133 m/s — vật mới đi tới cận nhật dưới 5 AU. Vùng quỹ đạo thỏa điều kiện hẹp này gọi là nón mất mát. Vokrouhlický và cộng sự (2019) lưu ý rằng thủy triều thiên hà chỉ lấp đầy nón này hiệu quả khi a ≳ 30.000 AU; các quỹ đạo vượt khoảng 40.000 AU trở nên hỗn loạn và bị các sao đi ngang trộn lẫn; còn Sao Mộc và Sao Thổ loại bỏ nhanh các quỹ đạo của đám mây trong trước khi chúng tới được cận nhật trong quỹ đạo Sao Mộc. Ban đầu người ta nhấn mạnh thủy triều, nhưng các phân tích sau cho thấy thủy triều và sao đi ngang có vai trò tương đương hoặc cộng hưởng với nhau.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Sao chổi Christensen từ Đám mây Oort (NEOWISE)",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA20118/PIA20118~small.jpg",
+      "caption": "Sao chổi C/2006 W3 (Christensen), một sao chổi từ Đám mây Oort, chụp bằng tia hồng ngoại của tàu NEOWISE khi nó cách Trái Đất khoảng 600 triệu km (4/2010). Đây là ảnh của sao chổi, không phải của chính Đám mây Oort. Ảnh: NASA/JPL-Caltech (phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mô hình hình thành hiện đại",
+      "html": "<p>Vokrouhlický, Nesvorný và Dones (2019) dựng mô hình tiến hóa của sao chổi chu kỳ dài (LPC), xuất phát từ một đĩa vật thể lớn ngoài Sao Hải Vương bị các hành tinh khổng lồ đang di cư làm phân tán. Hầu hết vật bị ràng buộc rơi vào Đám mây Oort, nơi thủy triều thiên hà và sao đi ngang gửi một phần trở lại vùng hành tinh. Trong mô phỏng của họ, ban đầu có 1 triệu vật; sau 4,5 tỉ năm còn khoảng 51.000, trong đó khoảng 4.600 ở đĩa phân tán, khoảng 21.500 ở đám mây Oort trong (a &lt; 15.000 AU) và khoảng 24.300 ở đám mây Oort ngoài (a &gt; 15.000 AU). Như vậy chỉ cỡ (21.500 + 24.300)/10⁶ ≈ 4,6% vật thể ban đầu kết thúc trong Đám mây Oort.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "pie",
+      "title": "Mô phỏng: số vật thể còn lại sau 4,5 tỉ năm theo vùng (từ 1 triệu vật ban đầu) — Vokrouhlický và cộng sự 2019",
+      "caption": "Nguồn: Vokrouhlický, Nesvorný, Dones (2019), AJ 157, 181 — kết quả mô phỏng (khoảng 51.000 vật còn lại, trong đó ba nhóm này chiếm phần lớn).",
+      "chartData": [
+        {
+          "name": "Đĩa phân tán",
+          "value": 4600
+        },
+        {
+          "name": "Oort trong (a < 15.000 AU)",
+          "value": 21500
+        },
+        {
+          "name": "Oort ngoài (a > 15.000 AU)",
+          "value": 24300
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hiệu ứng phai mờ và những gì quan sát được",
+      "html": "<p>Dữ liệu chỉ bao gồm những sao chổi đủ sáng để thấy. Sao chổi mới đến lần đầu thường sáng rực nhưng nhanh chóng mất chất bay hơi, nên phải đưa vào mô hình một hệ số phai mờ. Nhóm tác giả dùng luật lũy thừa của Whipple, với κ = 0,6 (+0,1/−0,2) cho kết quả khớp tốt nhất với phân bố bán trục lớn quan sát được.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Luật phai mờ lũy thừa (Whipple)",
+      "latex": "\\Phi_n = n^{-\\kappa}, \\qquad \\kappa = 0.6 \\;\\Rightarrow\\; \\Phi_5 = 5^{-0.6} \\approx 0.38, \\quad \\Phi_{10} = 10^{-0.6} \\approx 0.25"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Những phát hiện và độ bất định",
+      "html": "<p>Mô hình dự đoán thông lượng sao chổi chu kỳ dài thấp hơn quan sát khoảng một nửa (hệ số ≈ 2), và số lượng cận nhật tăng dốc ở quãng q ≳ 15 AU, nơi tính đẳng hướng của mặt phẳng quỹ đạo bị phá vỡ. Dữ liệu hiện nay chỉ lấy mẫu phần Đám mây Oort ngoài (a ≳ 10⁴ AU), và sao chổi có vẻ trở nên hoạt động nhờ băng nước thăng hoa ở q ≤ 3 AU. Các cuộc khảo sát tương lai phát hiện được cận nhật ở trên 15 AU sẽ cho biết thêm về cấu trúc của đám mây.</p><p>Nói cách khác: tổng số vật thể, hình dạng và biên ngoài của Đám mây Oort <em>chưa đo được</em>; các giá trị lấy từ mô hình, và dải ước lượng của NASA trải qua nhiều bậc độ lớn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai mẫu quỹ đạo: Hale-Bopp và Halley",
+      "html": "<p>Số liệu từ Cơ sở dữ liệu vật thể nhỏ của JPL: sao chổi C/1995 O1 (Hale-Bopp) có a ≈ 177 AU, e ≈ 0,995, q ≈ 0,891 AU, i ≈ 89,3° (gần vuông góc với mặt phẳng hành tinh), viễn nhật ≈ 354 AU và nhân rộng khoảng 60 km (theo Fernández 2002 như JPL ghi). Chu kỳ ≈ 863.000 ngày ≈ 2.360 năm; kiểm tra Kepler: 177<sup>1,5</sup> ≈ 2.355 năm. Nghĩa là quỹ đạo hiện tại chỉ còn cỡ nghìn năm, không phải cỡ triệu năm điển hình của đám mây ngoài — nhiều khả năng do các hành tinh đã làm thay đổi nó. Vì thế để suy nguồn gốc, các nghiên cứu cần tính “quỹ đạo gốc” trước khi bị nhiễu loạn.</p><p>Halley khác hẳn: a ≈ 17,9 AU, e ≈ 0,968, chu kỳ ≈ 75,8 năm, nghiêng 162° — tức chuyển động ngược chiều các hành tinh. Vì Halley đã trải qua nhiều biến đổi quỹ đạo, Vokrouhlický và cộng sự cho rằng sao chổi chu kỳ dài là chất chỉ thị tốt hơn cho Đám mây Oort so với nhóm kiểu Halley.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Sao chổi Hale-Bopp qua Kính thiên văn Hubble",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA01289/PIA01289~small.jpg",
+      "caption": "Sao chổi Hale-Bopp (C/1995 O1) do Kính thiên văn Hubble chụp. Ảnh: NASA/JPL/STScI (phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "Một: “Đám mây Oort đã được quan sát”. NASA nói rõ chưa có ảnh trực tiếp; những gì ta thấy là các sao chổi được cho là xuất phát từ đó. Hai: “Đám mây Oort là một đĩa phẳng như Vành đai Kuiper”. Hướng tới của sao chổi chu kỳ dài gần như đẳng hướng nên người ta hình dung một vỏ cầu; Vành đai Kuiper mới nằm gần mặt phẳng hành tinh. Ba: “Quỹ đạo hyperbol nghĩa là sao chổi đến từ ngoài Hệ Mặt Trời”. Quỹ đạo tính tại một thời điểm có thể nhìn như hyperbol hoặc parabol do nhiễu loạn từ các hành tinh; muốn kết luận về nguồn gốc phải tính quỹ đạo gốc. Bốn: “Sao chổi Halley chắc chắn từ Đám mây Oort tới”. Quỹ đạo của sao chổi kiểu Halley đã tiến hóa nhiều nên khó truy nguồn; vì vậy các tác giả dùng sao chổi chu kỳ dài làm chỉ thị chính."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → sao chổi Hale-Bopp để xem quỹ đạo gần như vuông góc với mặt phẳng hành tinh (i ≈ 89°) và kéo dài hàng trăm AU, sau đó chuyển sang Halley để so sánh với quỹ đạo nghiêng 162° (ngược chiều) có kích thước nhỏ hơn rất nhiều. Hãy ước lượng bằng mắt tỉ lệ kích thước hai quỹ đạo và kiểm tra bằng T = a^1,5."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Đám mây Oort được suy ra gián tiếp từ đỉnh của sao chổi chu kỳ dài ở 1/a ≤ 10⁻⁴ AU⁻¹ và hướng tới đẳng hướng; chưa có ảnh trực tiếp.",
+        "Kepler III cho T = a^1,5: a = 20.000 AU ứng với ~2,8 triệu năm; a = 100.000 AU ứng với ~32 triệu năm.",
+        "Ở r = 50.000 AU, để vào vùng hành tinh (q ≲ 5 AU) vận tốc vuông góc phải ≲ 1,9 m/s; thủy triều thiên hà và sao đi ngang cung cấp các cú hích nhỏ đó.",
+        "Mô phỏng 2019: chỉ ≈ 4,6% vật thể ban đầu kết thúc trong Đám mây Oort; mô hình dự đoán thông lượng thấp hơn quan sát khoảng 2 lần.",
+        "Quỹ đạo hiện tại có thể đã bị biến đổi (Hale-Bopp ~2.360 năm); số lượng, biên và cấu trúc của đám mây vẫn còn bất định."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Vokrouhlický, Nesvorný, Dones — Origin and evolution of long-period comets (AJ 157, 181, 2019): <a href=\"https://arxiv.org/abs/1904.00728\">https://arxiv.org/abs/1904.00728</a></li><li>NASA Science — Oort Cloud Facts: <a href=\"https://science.nasa.gov/solar-system/oort-cloud/facts/\">https://science.nasa.gov/solar-system/oort-cloud/facts/</a></li><li>NASA Science — Comets Facts: <a href=\"https://science.nasa.gov/solar-system/comets/facts/\">https://science.nasa.gov/solar-system/comets/facts/</a></li><li>NASA Science — 1P/Halley: <a href=\"https://science.nasa.gov/solar-system/comets/1p-halley/\">https://science.nasa.gov/solar-system/comets/1p-halley/</a></li><li>NASA/JPL — Small-Body Database Lookup: <a href=\"https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html\">https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Vokrouhlický, Nesvorný, Dones — Origin and evolution of long-period comets (AJ 157, 181, 2019)",
+      "url": "https://arxiv.org/abs/1904.00728"
+    },
+    {
+      "label": "NASA Science — Oort Cloud Facts",
+      "url": "https://science.nasa.gov/solar-system/oort-cloud/facts/"
+    },
+    {
+      "label": "NASA Science — Comets Facts",
+      "url": "https://science.nasa.gov/solar-system/comets/facts/"
+    },
+    {
+      "label": "NASA Science — 1P/Halley",
+      "url": "https://science.nasa.gov/solar-system/comets/1p-halley/"
+    },
+    {
+      "label": "NASA/JPL — Small-Body Database Lookup",
+      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1848
+}

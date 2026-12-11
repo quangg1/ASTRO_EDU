@@ -1,0 +1,162 @@
+{
+  "id": "solar-system__the-sun__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một lò phản ứng chậm đến mức khó tin",
+      "html": "<p>Mỗi giây Mặt Trời biến đổi hơn 600 tỉ kg hiđrô thành heli, vậy mà theo NASA, năng lượng sinh ra trên mỗi kilôgam vật chất chỉ khoảng 0,19 mW/kg. Cơ thể người, với chuyển hóa cỡ 100 W cho khoảng 70 kg, toả nhiệt trên mỗi kilôgam nhiều hơn hàng nghìn lần. Mặt Trời nổi bật không phải vì “nóng dữ dội trên từng gam”, mà vì có quá nhiều vật chất, và vì phản ứng của nó bị một nút thắt vật lý lượng tử kìm lại.</p><p>Hai điều khiến Mặt Trời ổn định suốt 4,6 tỉ năm là: hạt nhân hiđrô phải <em>xuyên hầm</em> qua hàng rào điện, và lực hấp dẫn cân bằng chính xác với áp suất nhiệt. Bài này viết lại cả hai bằng công thức, tính từng bước ra con số, và cho thấy những đo đạc neutrino hiện đại kiểm tra bức tranh ấy tới mức nào.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao phản ứng nhiệt hạch ở 15,7 triệu K chỉ xảy ra nhờ hiệu ứng đường hầm, và cách tính đỉnh Gamow cùng độ nhạy theo nhiệt độ (≈ T⁴).",
+        "Chuỗi proton–proton (pp): các bước, năng lượng 26,73 MeV và phần neutrino mang đi.",
+        "Cách từ độ trưng suy ra tốc độ phản ứng và thông lượng neutrino ở Trái Đất, rồi so với kết quả Borexino.",
+        "Cân bằng thủy tĩnh: phương trình, ước lượng áp suất tâm, ước lượng nhiệt độ bằng định lý virial và cơ chế “bộ điều nhiệt” tự ổn định."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hàng rào Coulomb và hiệu ứng đường hầm",
+      "html": "<p>Hai <strong>proton</strong> muốn hợp nhất phải tiến tới cỡ 1 fm (10⁻¹⁵ m), nơi lực hạt nhân mạnh thắng lực đẩy tĩnh điện. Thế năng đẩy ở khoảng cách ấy cỡ 1,44 MeV. Trong khi đó, nhiệt độ ở tâm Mặt Trời (T = 1,571×10⁷ K, theo mô hình trong NASA Sun Fact Sheet) cho kT = 8,617×10⁻⁵ eV/K × 1,571×10⁷ K ≈ 1,35 keV. Tỉ số ≈ 1.060, và theo phân bố Maxwell–Boltzmann xác suất hạt có năng lượng cao như vậy cỡ e<sup>−1000</sup>: nhỏ đến mức không một proton nào trong cả Mặt Trời làm được theo cách “cổ điển”.</p><p>Phản ứng vẫn xảy ra vì proton có tính chất sóng: xác suất chui qua hàng rào khác không (hiệu ứng đường hầm). Xác suất xuyên hầm tăng theo năng lượng, trong khi số hạt có năng lượng cao giảm theo hàm mũ. Tích của hai hàm đó có một cực đại hẹp, gọi là <strong>đỉnh Gamow</strong>, nơi phần lớn phản ứng xảy ra.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Năng lượng Gamow, đỉnh Gamow và hệ số τ",
+      "latex": "\\begin{gathered} E_G = 2\\,m_r c^2\\,(\\pi\\alpha Z_1 Z_2)^2 \\;\\Rightarrow\\; E_G(pp)= m_p c^2(\\pi\\alpha)^2 \\approx 493\\ \\text{keV} \\\\ E_0 = \\left(\\frac{E_G\\,(kT)^2}{4}\\right)^{1/3} \\approx \\left(\\frac{493\\times 1{,}354^2}{4}\\right)^{1/3} \\approx 6{,}1\\ \\text{keV} \\\\ \\tau = \\frac{3E_0}{kT} = 3\\left(\\frac{E_G}{4kT}\\right)^{1/3} \\approx 13{,}5,\\qquad e^{-\\tau}\\approx 1{,}4\\times 10^{-6} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc kết quả",
+      "html": "<p>Ở đây m<sub>r</sub> = m<sub>p</sub>/2 là khối lượng rút gọn của cặp proton, α ≈ 1/137 là hằng số cấu trúc tinh tế, Z₁ = Z₂ = 1. Đỉnh Gamow nằm ở E₀ ≈ 6,1 keV, tức khoảng 4,5 lần kT: phản ứng chủ yếu do các proton ở “đuôi” phân bố năng lượng, nhưng chúng vẫn thấp hơn hàng rào cỡ 240 lần. Cái giá phải trả là thừa số e<sup>−τ</sup> ≈ 1,4×10⁻⁶ trong tốc độ phản ứng — chưa kể nút thắt thứ hai: bước đầu tiên của chuỗi còn phải thông qua tương tác yếu (xem dưới).</p><p>Độ nhạy theo nhiệt độ cũng suy ra được. Tốc độ phản ứng ∝ T<sup>−2/3</sup>·e<sup>−τ</sup> với τ ∝ T<sup>−1/3</sup>, nên d ln(tốc độ)/d ln T = (τ − 2)/3. Với τ = 13,5, số mũ ν ≈ 3,8, tức tốc độ phản ứng pp ∝ T⁴ trong lân cận nhiệt độ lõi. Đây là một xấp xỉ cục bộ: ν phụ thuộc T.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Tốc độ phản ứng pp tương đối (so với T = 15,71 triệu K) theo nhiệt độ lõi T (triệu K), với ν ≈ 3,83",
+      "sliderMin": 10,
+      "sliderMax": 20,
+      "sliderStep": 0.1,
+      "sliderFormula": "Math.pow(x/15.71,3.83)",
+      "sliderLabel": "Nhiệt độ lõi T (triệu K) → tốc độ tương đối (T = 15,71 triệu K cho kết quả 1)",
+      "sliderUnit": "lần"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chuỗi proton–proton và vai trò của neutrino",
+      "html": "<p>Nhánh chủ đạo (pp-I) gồm ba bước: p + p → ²H + e⁺ + ν<sub>e</sub> (hai lần), ²H + p → ³He + γ (hai lần), rồi ³He + ³He → ⁴He + 2p. Bốn proton thành một hạt nhân ⁴He, hai positron (bị huỷ với electron, thêm năng lượng) và hai <strong>neutrino</strong>. Bước đầu tiên đi qua <em>tương tác yếu</em> — một proton phải biến thành nơtron ngay trong lúc đang xuyên hầm — nên cực kỳ hiếm: phần lớn các lần va chạm chỉ làm hai proton tán xạ khỏi nhau. Tiết diện của nó nhỏ đến mức không thể đo trong phòng thí nghiệm ở năng lượng cỡ keV; giá trị chấp nhận được lấy từ lý thuyết, và Adelberger và cộng sự (2011) tổng hợp các giá trị khuyến nghị cho cả chuỗi. Chính nút thắt này làm cho một proton trung bình ở lõi phải chờ cỡ tỉ năm mới hợp nhất, và là lý do Mặt Trời sáng ổn định lâu đến vậy.</p><p>Theo mô hình Mặt Trời chuẩn, nhánh pp-I tạo ra phần lớn (khoảng 83%) hạt nhân heli; pp-II khoảng 17%; pp-III chỉ cỡ vài phần vạn nhưng sinh ra neutrino năng lượng cao (tới khoảng 14 MeV). Chu trình CNO (cacbon–nitơ–ôxi) đóng góp cỡ 1% năng lượng của Mặt Trời; ở nhiệt độ trên khoảng 20 triệu K, như trong lõi các sao nặng hơn, CNO mới chiếm ưu thế.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Cân bằng năng lượng của Mặt Trời",
+      "latex": "\\begin{gathered} 4\\,{}^{1}\\mathrm{H}\\to {}^{4}\\mathrm{He}:\\quad Q=\\left[4(1{,}007825)-4{,}002603\\right]\\mathrm{u}\\,c^2 = 0{,}028697\\times 931{,}494 \\approx 26{,}73\\ \\text{MeV} \\\\ \\frac{\\Delta m}{4m} \\approx \\frac{0{,}028697}{4{,}0313} \\approx 0{,}71\\% \\\\ \\dot N_{\\mathrm{He}} = \\frac{L_\\odot}{Q\\,(1-f_\\nu)} \\approx \\frac{3{,}828\\times 10^{26}\\ \\text{W}}{(26{,}73\\times 1{,}602\\times 10^{-13}\\ \\text{J})\\times 0{,}978} \\approx 9{,}1\\times 10^{37}\\ \\text{s}^{-1} \\\\ \\Phi_\\nu = \\frac{2\\dot N_{\\mathrm{He}}}{4\\pi (1\\ \\text{AU})^2} \\approx \\frac{1{,}83\\times 10^{38}}{2{,}81\\times 10^{27}\\ \\text{cm}^2} \\approx 6{,}5\\times 10^{10}\\ \\text{cm}^{-2}\\,\\text{s}^{-1} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính số và kiểm chứng",
+      "html": "<p>Ký hiệu: L<sub>☉</sub> = 3,828×10²⁶ W (NASA Sun Fact Sheet), f<sub>ν</sub> ≈ 0,022 là phần năng lượng neutrino mang đi trong nhánh pp-I (khoảng 0,59 MeV trên 26,73 MeV), 1 AU = 1,496×10¹³ cm, và mỗi hạt nhân ⁴He sinh ra hai neutrino. Dòng 2: khối lượng hao hụt là 0,71% khối lượng bốn proton — chính là 0,7% quen thuộc. Dòng 3: tốc độ tạo heli khoảng 9×10³⁷ hạt mỗi giây, tương ứng 6,1×10¹¹ kg hiđrô mỗi giây (≈ 610 triệu tấn). Dòng 4: thông lượng neutrino ở Trái Đất cỡ 6,5×10¹⁰ trên mỗi cm² mỗi giây — mỗi giây có chừng 65 tỉ neutrino đi qua một móng tay bạn.</p><p>Kết quả này khớp với phép đo: các công bố của Borexino cho thông lượng neutrino pp (đã quy về lúc sinh ra ở Mặt Trời, tức đã tính xác suất sống sót khi neutrino đổi “hương”) cỡ (6–7)×10¹⁰ cm⁻²s⁻¹. Một phép tính chỉ dùng độ trưng quang học và nhiệt hạch hiđrô đã tiên đoán đúng một đại lượng đo hoàn toàn độc lập. Hơn nữa, ánh sáng nhìn thấy mang thông tin của lõi từ hàng trăm nghìn năm trước (NASA ước tính cỡ 170.000 năm khuếch tán), còn neutrino bay thẳng khỏi lõi trong vài giây và tới Trái Đất sau cỡ 8 phút, cho ta bức ảnh gần như “trực tiếp” về nhiệt hạch hiện nay.</p><p>Độ bền: nếu chỉ khoảng 10% khối lượng (phần lõi) với 70% là hiđrô tham gia, thời gian sống nhiệt hạch ước tính là 0,0071 × 0,1 × 0,7 × M<sub>☉</sub>c²/L<sub>☉</sub> ≈ 7×10⁹ năm, cùng bậc với tuổi thọ sao dãy chính khoảng 10 tỉ năm.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Tốc độ đếm neutrino Mặt Trời của Borexino (số đếm/ngày/100 tấn) — Borexino Collaboration, Nature 2018",
+      "caption": "Nguồn: Borexino Collaboration, Comprehensive measurement of pp-chain solar neutrinos (arXiv:1707.09279), Phase-II: pp 134, ⁷Be 48,3, pep 2,43 số đếm/ngày/100 tấn (giá trị trung tâm; sai số thống kê ±10, ±1,1, ±0,36).",
+      "chartData": [
+        {
+          "x": "pp",
+          "y": 134
+        },
+        {
+          "x": "⁷Be",
+          "y": 48.3
+        },
+        {
+          "x": "pep",
+          "y": 2.43
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cân bằng thủy tĩnh: vì sao Mặt Trời không nổ cũng không sụp",
+      "html": "<p>Mỗi lớp vỏ cầu mỏng trong Mặt Trời chịu hai lực ngược nhau: hấp dẫn kéo vào (do khối lượng m(r) bên trong) và chênh lệch áp suất đẩy ra. Ở trạng thái cân bằng, hai lực triệt tiêu và ta có phương trình <em>cân bằng thủy tĩnh</em>, cùng phương trình khối lượng. Mặt Trời là chất khí/plasma lý tưởng hầu hết, nên áp suất là P = ρkT/(μm<sub>u</sub>) với μ ≈ 0,6 là khối lượng phân tử trung bình tính theo m<sub>u</sub> (tại lõi μ lớn hơn vì hiđrô đã thành heli).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Cân bằng thủy tĩnh và các ước lượng cấp độ lớn",
+      "latex": "\\begin{gathered} \\frac{dP}{dr} = -\\frac{G\\,m(r)\\,\\rho(r)}{r^{2}},\\qquad \\frac{dm}{dr}=4\\pi r^{2}\\rho(r) \\\\ P_c \\ge \\int_0^{M}\\frac{G\\,m}{4\\pi r^{4}}\\,dm \\ge \\frac{G M_\\odot^{2}}{8\\pi R_\\odot^{4}} \\approx 4{,}5\\times 10^{13}\\ \\text{Pa}\\ (\\approx 4{,}5\\times 10^{8}\\ \\text{bar}) \\\\ \\bar T \\approx \\frac{1}{5}\\,\\frac{G M_\\odot\\,\\mu m_u}{k R_\\odot} \\approx \\frac{1}{5}\\,\\frac{(1{,}327\\times 10^{20})(0{,}6\\times 1{,}6605\\times 10^{-27})}{(1{,}381\\times 10^{-23})(6{,}957\\times 10^{8})} \\approx 2{,}8\\times 10^{6}\\ \\text{K} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Giải nghĩa ước lượng và cơ chế tự điều chỉnh",
+      "html": "<p>Dòng 2 dùng r ≤ R để thay mẫu số, cho ra một <em>cận dưới</em> chặt của áp suất tâm: khoảng 4,5×10⁸ bar. Mô hình đầy đủ trong NASA Sun Fact Sheet cho 2,477×10¹¹ bar, lớn hơn khoảng 550 lần, vì khối lượng riêng ở tâm (≈ 162 g/cm³) gấp hơn 100 lần khối lượng riêng trung bình (1,41 g/cm³). Dòng 3 là định lý virial áp dụng cho khối cầu đều (2K + U = 0, thế năng U = −(3/5)GM²/R): nhiệt độ trung bình cỡ 3 triệu K, cùng bậc 10⁶–10⁷ K với nhiệt độ tâm 15,7 triệu K và đủ cho thấy vì sao nhiệt hạch phải xảy ra: sức nặng của chính Mặt Trời <em>buộc</em> khí phải nóng cỡ triệu độ để chống sụp.</p><p>Cân bằng này tự ổn định như một bộ điều nhiệt. Giả sử phản ứng tạm thời mạnh lên: lõi nóng hơn, áp suất tăng, lõi nở ra và nguội đi, tốc độ phản ứng (∝ T⁴) giảm trở lại. Ngược lại, nếu lõi co lại thì nóng lên và phản ứng tăng để đẩy nó ra. Gốc rễ là tính chất “nhiệt dung âm” của hệ tự hấp dẫn: theo định lý virial, mất năng lượng thì co lại và nóng lên, nhận thêm năng lượng thì nở ra và nguội đi. Vì thế Mặt Trời không nổ như một lò phản ứng chạy tự do.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn của mô hình và nghiên cứu hiện nay",
+      "html": "<p>Các phép tính trên là xấp xỉ cấp độ lớn; mô hình Mặt Trời chuẩn thật sự giải đồng thời các phương trình cấu trúc, truyền năng lượng và biến đổi thành phần hóa học, với đầu vào là tiết diện hạt nhân và độ mờ (opacity) của vật chất. Có ba điểm mở đáng chú ý.</p><ul><li><strong>CNO:</strong> năm 2020, Borexino lần đầu cho bằng chứng thực nghiệm về neutrino từ chu trình CNO trong Mặt Trời, khớp với mức đóng góp cỡ 1% mà mô hình dự đoán. Thông lượng CNO phụ thuộc lượng cacbon và nitơ ở lõi, nên về nguyên tắc đây là cách đo độc lập hàm lượng nguyên tố nặng ở sâu bên trong; độ chính xác hiện nay còn hạn chế.</li><li><strong>“Bài toán độ kim loại”:</strong> khi các nhà thiên văn hạ ước tính hàm lượng nguyên tố nặng ở bề mặt, mô hình Mặt Trời không còn khớp với vận tốc âm và độ sâu vùng đối lưu do địa chấn học Mặt Trời đo được. Basu &amp; Antia (2008) kết luận các đo địa chấn nghiêng về giá trị hàm lượng cao hơn, và các cách “chữa” bằng cách đổi dữ liệu vật lý khác đều gặp khó. Vấn đề này vẫn chưa ngã ngũ.</li><li><strong>Tiết diện nhiệt hạch:</strong> tiết diện của bước pp không đo trực tiếp được nên dựa vào lý thuyết; Adelberger và cộng sự (2011) tổng hợp giá trị khuyến nghị cùng sai số, và sai số ấy truyền vào dự đoán độ trưng neutrino.</li></ul><p>Cũng nên nhớ <strong>neutrino đổi “hương”</strong> trên đường tới Trái Đất; ban đầu các máy dò chỉ nhạy với electron-neutrino nên thấy ít hơn dự đoán (“bài toán neutrino Mặt Trời”), và sau này giải thích bằng dao động neutrino. Vì vậy mọi so sánh thông lượng phải tính hệ số sống sót của neutrino ở từng năng lượng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Mặt Trời nóng tới mức proton va chạm vào nhau đủ mạnh để vượt hàng rào Coulomb.” Không đúng: ở 15,7 triệu K, năng lượng nhiệt chỉ cỡ 1,35 keV, nhỏ hơn hàng rào cỡ 1.000 lần. Phản ứng xảy ra nhờ hiệu ứng đường hầm lượng tử. Hiểu nhầm khác: “Vì phản ứng nhiệt hạch tăng khi nóng lên, Mặt Trời có thể chạy trốn thành vụ nổ.” Thực ra cân bằng thủy tĩnh phản hồi âm: nóng lên làm lõi nở ra và nguội đi. Và “neutrino làm mất phần lớn năng lượng” cũng sai: chỉ khoảng 2% năng lượng (ở nhánh chủ đạo) bị neutrino mang đi."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trời để so sánh kích thước ngôi sao với quỹ đạo các hành tinh, rồi chọn Parker Solar Probe (sc-parker_solar_probe): tàu này đo gió và nhật hoa — các sản phẩm của tầng ngoài mà lõi nhiệt hạch nuôi sống. Hãy tự hỏi: lõi chỉ rộng cỡ 0,2 bán kính Mặt Trời, vậy 99% thể tích ta thấy là gì?"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Hàng rào Coulomb cỡ 1,44 MeV, nhiệt năng lõi chỉ ≈ 1,35 keV: phản ứng chỉ xảy ra nhờ hiệu ứng đường hầm; đỉnh Gamow E₀ ≈ 6,1 keV, τ ≈ 13,5, tốc độ ∝ T⁴.",
+        "Chuỗi pp biến 4p thành ⁴He, giải phóng 26,73 MeV (0,71% khối lượng), neutrino mang đi cỡ 2%; từ L☉ suy ra ≈ 9×10³⁷ ⁴He/s và thông lượng neutrino ≈ 6,5×10¹⁰ cm⁻²s⁻¹ ở Trái Đất, khớp với Borexino.",
+        "Cân bằng thủy tĩnh dP/dr = −Gmρ/r² giải thích vì sao lõi phải nóng cỡ triệu độ và vì sao nhiệt hạch tự điều chỉnh, không nổ.",
+        "Các câu hỏi mở: đóng góp CNO, “bài toán độ kim loại” và sai số tiết diện hạt nhân."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li><li>Adelberger et al. (2011), Solar fusion cross sections II, Rev. Mod. Phys. 83: <a href=\"https://arxiv.org/abs/1004.2318\">https://arxiv.org/abs/1004.2318</a></li><li>Borexino Collaboration (2018), Comprehensive measurement of pp-chain solar neutrinos: <a href=\"https://arxiv.org/abs/1707.09279\">https://arxiv.org/abs/1707.09279</a></li><li>Borexino Collaboration (2020), Experimental evidence of neutrinos produced in the CNO fusion cycle in the Sun: <a href=\"https://arxiv.org/abs/2006.15115\">https://arxiv.org/abs/2006.15115</a></li><li>Basu &amp; Antia (2008), Helioseismology and Solar Abundances, Physics Reports 457: <a href=\"https://arxiv.org/abs/0711.4590\">https://arxiv.org/abs/0711.4590</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Sun Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+    },
+    {
+      "label": "Adelberger et al. (2011), Solar fusion cross sections II, Rev. Mod. Phys. 83",
+      "url": "https://arxiv.org/abs/1004.2318"
+    },
+    {
+      "label": "Borexino Collaboration (2018), Comprehensive measurement of pp-chain solar neutrinos",
+      "url": "https://arxiv.org/abs/1707.09279"
+    },
+    {
+      "label": "Borexino Collaboration (2020), Experimental evidence of neutrinos produced in the CNO fusion cycle in the Sun",
+      "url": "https://arxiv.org/abs/2006.15115"
+    },
+    {
+      "label": "Basu & Antia (2008), Helioseismology and Solar Abundances, Physics Reports 457",
+      "url": "https://arxiv.org/abs/0711.4590"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 2139
+}

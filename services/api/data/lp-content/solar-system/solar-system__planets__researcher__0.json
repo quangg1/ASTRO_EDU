@@ -1,0 +1,192 @@
+{
+  "id": "solar-system__planets__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cuộc đua với đồng hồ của đĩa khí",
+      "html": "<p>Sao Mộc nặng gần 318 lần Trái Đất, và phần lớn khối lượng của nó là hiđrô và heli — chất khí mà chỉ tồn tại trong đĩa quanh Mặt Trời trẻ trong vài triệu năm. Nếu lõi của nó chưa đủ lớn khi khí biến mất thì nó sẽ không bao giờ trở thành hành tinh khổng lồ. Các phép đo đồng vị trong thiên thạch gợi ý lõi Sao Mộc đã đạt cỡ 20 lần khối lượng Trái Đất trong vòng chưa tới một triệu năm kể từ khi Hệ Mặt Trời bắt đầu.</p><p>Làm thế nào những hạt bụi cỡ micron lớn lên thành một thế giới như vậy trong thời gian ngắn thế? Bài này đi qua bộ khung mà các mô hình hình thành hành tinh dựa vào — <strong>sự tăng trưởng</strong> (accretion) theo từng giai đoạn, rồi dịch chuyển quỹ đạo — kèm phép tính cụ thể, và nói rõ chỗ nào đã chắc, chỗ nào còn là giả thuyết.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Bối cảnh: tinh vân Mặt Trời, đĩa tiền hành tinh và “đồng hồ” 1–10 triệu năm của chất khí.",
+        "Cách tính tiết diện va chạm có hội tụ hấp dẫn và vì sao vật lớn lớn nhanh hơn, cùng bán kính Hill giới hạn vùng thống trị của một hành tinh.",
+        "Hai kịch bản tạo lõi khổng lồ: tăng trưởng từ planetesimal và từ “sỏi” (pebble), với ngưỡng lõi cỡ 10 lần khối lượng Trái Đất.",
+        "Vai trò của dịch chuyển quỹ đạo (mô hình Grand Tack) và những điểm mô hình còn bất định."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ tinh vân Mặt Trời tới các planetesimal",
+      "html": "<p>Khoảng 4,57 tỉ năm trước (hạt CAI, những vật rắn cổ nhất trong thiên thạch, cho tuổi cỡ 4.567 triệu năm), <strong>tinh vân Mặt Trời</strong> sụp đổ và để lại Mặt Trời non cùng một đĩa khí và bụi quay quanh. Đĩa chủ yếu là khí, còn bụi chỉ chiếm cỡ 1% khối lượng (tỉ lệ điển hình), nhưng chính bụi là nguyên liệu của hành tinh đá và lõi hành tinh khổng lồ. Chất khí tồn tại trong thời gian khoảng 1 tới 10 triệu năm trước khi tiêu tan (theo Lambrechts &amp; Johansen); với Sao Mộc và Sao Thổ, thời hạn này là giới hạn cứng.</p><p>Quá trình lớn lên đi qua mấy bước. Bụi dính vào nhau thành hạt cỡ mm–cm, rồi nhờ các cơ chế như bất ổn định dòng (streaming instability), chúng tập trung và sụp đổ thành <strong>planetesimal</strong> cỡ vài km tới hàng trăm km. Từ đây, hấp dẫn đảm nhận vai trò chính: các planetesimal va chạm và hợp nhất thành phôi hành tinh. Raymond &amp; Morbidelli (bài tổng quan 2020) xem các giai đoạn này (đĩa, sinh planetesimal, tăng trưởng phôi, dịch chuyển, nạp khí) là những cơ chế cốt lõi và ghi nhận nhiều khâu còn gây tranh luận.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Đĩa tiền hành tinh quanh sao HL Tauri",
+      "imageUrl": "https://cdn.eso.org/images/screen/eso1436a.jpg",
+      "caption": "Ảnh ALMA của đĩa tiền hành tinh quanh sao trẻ HL Tauri (cách chừng 450 năm ánh sáng): các vòng sáng và khe tối là cấu trúc mà các nhà thiên văn cho rằng có thể liên quan tới hành tinh đang hình thành. Ảnh: ALMA (ESO/NAOJ/NRAO), CC BY 4.0.",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sự tăng trưởng và hội tụ hấp dẫn",
+      "html": "<p>Khi hai vật đi gần nhau, lực hấp dẫn bẻ cong quỹ đạo và làm tiết diện va chạm hiệu dụng lớn hơn diện tích hình học. Hệ số khuếch đại này được suy ra trực tiếp từ bảo toàn năng lượng và mômen động lượng.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Tiết diện va chạm có hội tụ hấp dẫn",
+      "latex": "\\begin{gathered} \\tfrac12 v^2 = \\tfrac12 v_R^2 - \\frac{GM}{R},\\qquad b\\,v = R\\,v_R \\\\ \\Rightarrow\\; b^2 = R^2\\left(1+\\frac{v_{\\rm esc}^2}{v^2}\\right),\\qquad v_{\\rm esc}^2=\\frac{2GM}{R} \\\\ \\sigma_{\\rm eff}=\\pi b^2=\\pi R^2\\,F_g,\\qquad F_g = 1+\\frac{v_{\\rm esc}^2}{v^2} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính số: vật lớn “giàu thêm” nhanh hơn",
+      "html": "<p>Trong đó M, R là khối lượng và bán kính vật bị va; v là vận tốc tương đối khi còn ở xa; v<sub>R</sub> là vận tốc lúc chạm bề mặt; b là tham số va chạm tối đa để còn chạm tới bề mặt (b = bán kính “mục tiêu” hiệu dụng); v<sub>esc</sub> là vận tốc thoát. Dòng 1 là hai định luật bảo toàn; dòng 2 là kết quả khi khử v<sub>R</sub>.</p><p>Lấy một phôi bán kính R = 1.000 km, khối lượng riêng 3.000 kg/m³ (giả định cho đá). Khối lượng M = (4/3)πR³ρ ≈ 1,26×10²² kg, nên v<sub>esc</sub> = √(2GM/R) ≈ 1.295 m/s. Nếu vận tốc tương đối là v = 100 m/s thì F<sub>g</sub> = 1 + (1.295/100)² ≈ 169: tiết diện lớn hơn gấp khoảng 170 lần so với hình học. Với một planetesimal 1 km (R = 500 m, cùng khối lượng riêng), v<sub>esc</sub> chỉ ≈ 0,65 m/s, nên F<sub>g</sub> ≈ 1 trừ khi v rất nhỏ. Kết luận: vật càng lớn càng thu hút thêm vật chất mạnh hơn, dẫn tới tăng trưởng thoát ly (runaway) với một ít phôi chiếm ưu thế. Vận tốc tương đối thấp (đĩa “lạnh”) làm hiệu ứng mạnh hơn nữa; thanh trượt cho thấy F<sub>g</sub> theo v.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Hệ số hội tụ hấp dẫn F_g của phôi bán kính 1.000 km (v_esc ≈ 1.295 m/s) theo vận tốc tương đối v (m/s)",
+      "sliderMin": 20,
+      "sliderMax": 2000,
+      "sliderStep": 10,
+      "sliderFormula": "1+Math.pow(1295/x,2)",
+      "sliderLabel": "Vận tốc tương đối v (m/s) → F_g = 1 + (v_esc/v)²",
+      "sliderUnit": "lần diện tích hình học"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bán kính Hill và giới hạn tăng trưởng",
+      "html": "<p>Phôi chỉ lớn nhờ chất liệu trong “vùng ảnh hưởng” của nó. Vùng đó được đo bằng <em>bán kính Hill</em>: khoảng cách mà hấp dẫn của hành tinh (khối lượng m, cách Mặt Trời a) còn thắng thủy triều của Mặt Trời. Khi các phôi đã hút sạch vật chất trong dải vài lần bán kính Hill quanh quỹ đạo, tăng trưởng chậm lại — đây là ý niệm về khối lượng “cô lập”.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Bán kính Hill của Sao Mộc và Trái Đất",
+      "latex": "\\begin{gathered} R_H \\simeq a\\left(\\frac{m}{3M_\\odot}\\right)^{1/3} \\\\ a_{\\rm J}=5{,}204\\ \\text{AU},\\ \\frac{m_{\\rm J}}{M_\\odot}=9{,}545\\times10^{-4}\\ \\Rightarrow\\ R_{H,\\rm J} = 5{,}204\\,(3{,}18\\times10^{-4})^{1/3}\\approx 0{,}355\\ \\text{AU}\\approx 5{,}3\\times10^{7}\\ \\text{km} \\\\ R_{H,\\oplus}=(1{,}0\\times10^{-6})^{1/3}\\ \\text{AU}\\approx 0{,}0100\\ \\text{AU}\\approx 1{,}5\\times10^{6}\\ \\text{km} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ý nghĩa của các con số",
+      "html": "<p>Ký hiệu: chỉ số J là Sao Mộc, ⊕ là Trái Đất. Dữ liệu quỹ đạo và khối lượng lấy từ NASA Planetary Fact Sheet (Sao Mộc 1.898×10²⁴ kg, 778,5 triệu km ≈ 5,204 AU; khối lượng Mặt Trời 1,9884×10³⁰ kg). Bán kính Hill của Sao Mộc ≈ 0,355 AU, bằng khoảng 760 bán kính chính nó — hấp dẫn của Sao Mộc thống trị một vùng rộng gấp hàng trăm lần kích thước hành tinh. Với Trái Đất vùng này chỉ khoảng 1,5 triệu km, cỡ bốn lần khoảng cách Trái Đất – Mặt Trăng. Vùng thống trị rộng ấy là lý do một lõi cỡ 10 lần khối lượng Trái Đất có thể giữ lại khí xung quanh thay vì để khí trôi qua.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Lõi khổng lồ: planetesimal hay sỏi?",
+      "html": "<p>Mô hình tăng trưởng lõi (core accretion) cho rằng hành tinh khổng lồ trước hết tạo một lõi rắn cỡ 10 lần khối lượng Trái Đất, đủ để giữ một lớp khí bao quanh, sau đó khí bị hút vào ngày càng nhanh. Vấn đề là thời gian. Theo Lambrechts &amp; Johansen (2012), lõi phải thành hình trước khi khí tan trong khoảng 1–10 triệu năm, và nếu chỉ nhờ va chạm planetesimal thì quá chậm, nhất là ở xa Mặt Trời.</p><p>Lối thoát được đề xuất là <strong>tăng trưởng nhờ sỏi</strong> (pebble accretion): các hạt cỡ cm bị lực cản khí làm mất mômen động lượng, và khi bay qua một phôi đủ lớn, chúng bị hút vào. Theo các tính toán của hai tác giả, so với việc chỉ nhờ hội tụ hấp dẫn planetesimal, cơ chế này rút ngắn thời gian tạo lõi khoảng 30–1.000 lần ở 5 AU và 100–10.000 lần ở 50 AU, với điều kiện lượng bụi tập trung đủ lớn và hạt đã lớn tới cỡ mm–cm.</p><p>Có bằng chứng thực nghiệm cho thấy Sao Mộc hình thành sớm: đồng vị molypden và vonfram trong thiên thạch sắt chia thiên thạch thành hai nhóm “di truyền” tách biệt từ khoảng 1 tới 3–4 triệu năm sau khi Hệ Mặt Trời bắt đầu. Kruijer và cộng sự (2017) cho rằng khe trống do Sao Mộc mở ra là lời giải thích hợp lý nhất, và suy ra lõi của nó đạt cỡ 20 lần khối lượng Trái Đất trong chưa tới 1 triệu năm, rồi tăng chậm hơn tới khoảng 50 lần ở 3–4 triệu năm. Đây là suy luận gián tiếp, không phải đo trực tiếp.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Khối lượng bốn hành tinh khổng lồ (lần khối lượng Trái Đất) và ngưỡng lõi ≈ 10 — NASA Fact Sheet; Lambrechts & Johansen 2012",
+      "caption": "Nguồn: NASA Goddard (NSSDCA) Planetary Fact Sheet (khối lượng chia cho 5,972×10²⁴ kg); ngưỡng lõi ≈ 10 lần khối lượng Trái Đất theo Lambrechts & Johansen (2012).",
+      "chartData": [
+        {
+          "x": "Lõi tới hạn (≈)",
+          "y": 10
+        },
+        {
+          "x": "Sao Thiên Vương",
+          "y": 14.5
+        },
+        {
+          "x": "Sao Hải Vương",
+          "y": 17.1
+        },
+        {
+          "x": "Sao Thổ",
+          "y": 95.1
+        },
+        {
+          "x": "Sao Mộc",
+          "y": 317.8
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc biểu đồ",
+      "html": "<p>Sao Thiên Vương và Sao Hải Vương nặng chỉ khoảng 15–17 lần Trái Đất, chỉ hơn ngưỡng lõi một chút. Một cách giải thích thường được nêu (là giả thuyết, chưa phải kết luận) là chúng lớn lên chậm ở vùng xa Mặt Trời và chỉ kịp nạp rất ít khí trước khi đĩa tan, khác Sao Mộc và Sao Thổ đã vượt qua ngưỡng đó sớm và nạp một lượng khí khổng lồ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dịch chuyển quỹ đạo và Grand Tack",
+      "html": "<p>Hành tinh không đứng yên tại nơi sinh. Tương tác với khí trong đĩa làm quỹ đạo thay đổi (dịch chuyển, migration); đây là cơ chế nối các giai đoạn trong tổng quan của Raymond &amp; Morbidelli. Walsh và cộng sự (2011) đề xuất kịch bản <strong>Grand Tack</strong>: Sao Mộc dịch chuyển vào trong tới khoảng 1,5 AU, rồi đổi chiều và dịch chuyển ra ngoài (theo mô hình, khi Sao Thổ hình thành và bị bắt vào cộng hưởng với Sao Mộc). Thời gian dịch chuyển do khí khoảng 100.000 năm, còn Sao Mộc và Sao Thổ hình thành trong vài triệu năm.</p><p>Lợi thế của kịch bản này là nó giải thích đồng thời nhiều quan sát: Sao Mộc ở 1,5 AU cắt đĩa planetesimal ở khoảng 1 AU, nên vật chất để dựng Sao Hỏa ít (Sao Hỏa nhỏ); các hành tinh đá tăng trưởng thêm 30–50 triệu năm; vành đai tiểu hành tinh bị Sao Mộc quét rỗng rồi nạp lại từ cả vùng trong lẫn vùng ngoài các hành tinh khổng lồ, tạo ra sự pha trộn thành phần như ta thấy. Về sau, tương tác giữa các hành tinh khổng lồ với đĩa planetesimal còn được cho là đã làm quỹ đạo của chúng bất ổn định (mô hình Nice, Tsiganis và cộng sự 2005, trong đó Sao Mộc và Sao Thổ đi qua cộng hưởng 1:2), góp phần định hình cấu trúc quỹ đạo hiện nay.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn và nghiên cứu hiện nay",
+      "html": "<p>Các phép tính trong bài là mô hình đơn giản, đủ để nắm bậc độ lớn nhưng chưa thay thế mô phỏng đầy đủ. Một số điểm cần phân biệt:</p><ul><li><strong>Đã vững chắc:</strong> tuổi Hệ Mặt Trời cỡ 4,57 tỉ năm; sự tồn tại của đĩa tiền hành tinh có khe và vòng (quan sát bằng ALMA); đĩa khí tồn tại cỡ triệu năm.</li><li><strong>Được ủng hộ nhưng còn tranh luận:</strong> tăng trưởng nhờ sỏi là cách nhanh nhất để dựng lõi ở xa; kết quả phụ thuộc mạnh vào lượng sỏi, kích thước hạt và cách planetesimal hình thành.</li><li><strong>Một kịch bản trong nhiều kịch bản:</strong> Grand Tack giải thích tốt khối lượng Sao Hỏa và vành đai tiểu hành tinh, nhưng không phải mọi mô hình cùng chấp nhận. Raymond &amp; Morbidelli nhấn mạnh việc xác định mô hình nào có thể bị bác bỏ bằng quan sát.</li><li><strong>Đo gián tiếp:</strong> tuổi lõi Sao Mộc suy ra từ đồng vị thiên thạch, kèm các giả định về thiên thạch và về khe trống trong đĩa.</li></ul>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Các hành tinh hình thành đúng tại chỗ chúng đang ở.” Không chắc: nhiều mô hình cho rằng Sao Mộc, và có thể cả các hành tinh khác, đã dịch chuyển quỹ đạo đáng kể. Hiểu nhầm khác: “Hành tinh hình thành khi một khối vật chất sụp đổ cùng lúc.” Hành tinh đá thực ra lớn dần từ bụi → hạt → planetesimal → phôi qua nhiều triệu năm. Và “Grand Tack là sự thật đã được chứng minh” cũng sai: đó là một mô hình, được ủng hộ nhưng chưa phải kết luận cuối cùng."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Sao Mộc, rồi sang Sao Thổ. So vị trí hiện nay của Sao Mộc (5,2 AU) với vùng 1,5 AU mà theo Grand Tack nó từng đi tới, và hình dung vùng thống trị 0,355 AU (bán kính Hill) quanh nó: lớn cỡ nào so với khoảng cách tới Sao Thổ?"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Hành tinh lớn lên từ đĩa khí–bụi (tinh vân Mặt Trời) qua các bước: bụi → hạt → planetesimal → phôi → hành tinh, trong thời hạn 1–10 triệu năm của chất khí.",
+        "Hội tụ hấp dẫn: F_g = 1 + (v_esc/v)²; phôi 1.000 km tăng tiết diện ~170 lần ở v = 100 m/s, nên vật lớn lớn nhanh hơn; bán kính Hill của Sao Mộc ≈ 0,355 AU.",
+        "Lõi khổng lồ cần ≈ 10 lần khối lượng Trái Đất trước khi nạp khí; tăng trưởng nhờ sỏi rút ngắn thời gian 30–1.000 lần ở 5 AU; lõi Sao Mộc được suy ra đã lớn rất sớm (< 1 triệu năm).",
+        "Dịch chuyển quỹ đạo (Grand Tack) giải thích khối lượng Sao Hỏa và vành đai tiểu hành tinh, nhưng vẫn là một mô hình giữa nhiều mô hình."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Raymond &amp; Morbidelli (2020, arXiv), Planet formation: key mechanisms and global models: <a href=\"https://arxiv.org/abs/2002.05756\">https://arxiv.org/abs/2002.05756</a></li><li>Lambrechts &amp; Johansen (2012), Rapid growth of gas-giant cores by pebble accretion: <a href=\"https://arxiv.org/abs/1205.3030\">https://arxiv.org/abs/1205.3030</a></li><li>Walsh et al. (2011), A low mass for Mars from Jupiter's early gas-driven migration, Nature 475: <a href=\"https://arxiv.org/abs/1201.5177\">https://arxiv.org/abs/1201.5177</a></li><li>Kruijer et al. (2017), Age of Jupiter inferred from the distinct genetics and formation times of meteorites, PNAS: <a href=\"https://pubmed.ncbi.nlm.nih.gov/28607079/\">https://pubmed.ncbi.nlm.nih.gov/28607079/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "label": "Raymond & Morbidelli (2020, arXiv), Planet formation: key mechanisms and global models",
+      "url": "https://arxiv.org/abs/2002.05756"
+    },
+    {
+      "label": "Lambrechts & Johansen (2012), Rapid growth of gas-giant cores by pebble accretion",
+      "url": "https://arxiv.org/abs/1205.3030"
+    },
+    {
+      "label": "Walsh et al. (2011), A low mass for Mars from Jupiter's early gas-driven migration",
+      "url": "https://arxiv.org/abs/1201.5177"
+    },
+    {
+      "label": "Kruijer et al. (2017), Age of Jupiter inferred from the distinct genetics and formation times of meteorites",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28607079/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 2089,
+  "images": [
+    {
+      "url": "https://cdn.eso.org/images/screen/eso1436a.jpg",
+      "credit": "ALMA (ESO/NAOJ/NRAO)",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://www.eso.org/public/images/eso1436a/"
+    }
+  ]
+}

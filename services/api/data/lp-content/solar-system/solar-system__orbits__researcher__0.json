@@ -1,0 +1,389 @@
+{
+  "id": "solar-system__orbits__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hệ Mặt Trời có thật sự ổn định?",
+      "html": "<p>Định luật Kepler cho một đáp án đẹp khi chỉ có hai vật: mỗi hành tinh vẽ một elip vĩnh viễn. Nhưng Hệ Mặt Trời có Mặt Trời, tám hành tinh và hàng triệu vật thể nhỏ, mỗi vật kéo mọi vật còn lại. Với từ ba vật trở lên, bài toán nói chung không có nghiệm đóng, và quỹ đạo thực chỉ còn là elip theo nghĩa xấp xỉ, từng đoạn một.</p><p>Một bài tổng quan nổi tiếng về chủ đề này kết luận bằng một câu hóm hỉnh: “The solar system is not stable; it is just old!” (Lecar và cộng sự, 2001). Bài này đi từ phương trình N vật đến những dấu vết quan sát được của nó — khe hở trong vành đai tiểu hành tinh, vệ tinh Trojan, và thời gian hỗn loạn khoảng 5 triệu năm của các hành tinh trong.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Viết và giải thích phương trình N vật, và vì sao nhiễu loạn từ các hành tinh làm xáo trộn quỹ đạo mà vẫn giữ trật tự chung.",
+        "Tính tâm khối chung của cặp Mặt Trời – Sao Mộc và biết nó nằm ngoài bề mặt Mặt Trời.",
+        "Dự đoán vị trí các Kirkwood Gaps từ cộng hưởng chuyển động trung bình, rồi đối chiếu với dữ liệu tiểu hành tinh thật.",
+        "Hiểu điều kiện ổn định của các điểm Lagrange L4/L5, và ý nghĩa của thời gian Lyapunov ≈ 5 triệu năm."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phương trình N vật và nhiễu loạn",
+      "html": "<p>Với N vật điểm, gia tốc của vật i là tổng lực hấp dẫn của mọi vật còn lại chia cho khối lượng. Đây là hệ phương trình vi phân phi tuyến; ngoài vài trường hợp đặc biệt, nó chỉ giải được bằng số.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Phương trình chuyển động N vật (Newton)",
+      "latex": "\\ddot{\\mathbf r}_i = -G \\sum_{j \\ne i} m_j\\, \\frac{\\mathbf r_i - \\mathbf r_j}{\\left|\\mathbf r_i - \\mathbf r_j\\right|^{3}}, \\qquad i = 1, \\dots, N"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Làm xáo trộn quỹ đạo: bài toán Kepler cộng thêm số hạng nhiễu",
+      "html": "<p>Vì Mặt Trời nặng hơn mọi hành tinh ít nhất khoảng 1.000 lần, ta coi chuyển động của một hành tinh là bài toán Kepler với Mặt Trời, cộng thêm một số hạng nhỏ do hành tinh thứ hai (khối lượng m′) gây ra. Số hạng này gồm lực trực tiếp lên hành tinh trừ đi lực kéo lên chính Mặt Trời (đại lượng được tính trong hệ quy chiếu gắn với Mặt Trời). Đó là cách các hành tinh <strong>làm xáo trộn quỹ đạo</strong> (perturb) nhau.</p><p>Nhiễu loạn không chỉ là chuyện lý thuyết: năm 1846, Le Verrier tính vị trí và khối lượng của một hành tinh chưa biết để giải thích sai lệch trong chuyển động của Sao Thiên Vương, và Galle tìm thấy Sao Hải Vương ngay đêm đầu tiên theo dự đoán — hành tinh đầu tiên được định vị bằng tính toán.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Chuyển động nhật tâm của một hành tinh dưới nhiễu loạn của hành tinh thứ hai",
+      "latex": "\\ddot{\\mathbf r} = -\\frac{G M_\\odot\\, \\mathbf r}{r^{3}} \\;+\\; G m' \\left( \\frac{\\mathbf r' - \\mathbf r}{\\left|\\mathbf r' - \\mathbf r\\right|^{3}} - \\frac{\\mathbf r'}{r'^{3}} \\right)"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tâm khối chung: Mặt Trời cũng đang quay",
+      "html": "<p>Mọi cặp vật đều quay quanh <strong>tâm khối chung</strong> (barycenter) của chúng. Với cặp Mặt Trời – Sao Mộc, tâm khối nằm trên đường nối hai vật, cách tâm Mặt Trời một đoạn bằng khoảng cách Sao Mộc nhân với tỉ số khối lượng.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Khoảng cách từ tâm Mặt Trời đến tâm khối chung Mặt Trời – Sao Mộc",
+      "latex": "d = a_J\\, \\frac{M_J}{M_\\odot + M_J} \\approx \\frac{778.5 \\times 10^{6}\\ \\text{km}}{1 + 1047.6} \\approx 7.42 \\times 10^{5}\\ \\text{km}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ có lời giải: tâm khối chung nằm ở đâu?",
+      "html": "<p>Dữ liệu NASA: khoảng cách trung bình Mặt Trời – Sao Mộc a<sub>J</sub> = 778,5 triệu km; khối lượng Sao Mộc 1,898 × 10²⁷ kg, Mặt Trời khoảng 1,988 × 10³⁰ kg, nên M<sub>☉</sub>/M<sub>J</sub> ≈ 1.047,6. Thay vào công thức: d ≈ 778,5 × 10⁶ ÷ 1.048,6 ≈ <strong>7,42 × 10⁵ km</strong>. Bán kính Mặt Trời là 695.700 km, nên d ≈ 1,07 bán kính Mặt Trời: tâm khối chung nằm ngay <em>ngoài</em> bề mặt Mặt Trời.</p><p>Hệ quả đo được: trong chu kỳ 4.331 ngày, Mặt Trời vạch một vòng quanh tâm khối với tốc độ v = 2πd/T ≈ 12,5 m/s. Đây chính là loại tín hiệu dao động tốc độ mà phương pháp vận tốc xuyên tâm dùng để tìm ngoại hành tinh quanh các sao khác.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cộng hưởng và Kirkwood Gaps",
+      "html": "<p>Hai vật ở trạng thái <em>cộng hưởng chuyển động trung bình</em> khi tỉ số chu kỳ của chúng xấp xỉ một phân số nguyên nhỏ. Khi đó các nhiễu loạn lặp lại đúng pha qua từng chu kỳ nên tác động cộng dồn thay vì triệt tiêu. Một ví dụ ngay trong các hành tinh: 5 chu kỳ Sao Mộc (5 × 4.331 = 21.655 ngày) chỉ khác 2 chu kỳ Sao Thổ (2 × 10.747 = 21.494 ngày) khoảng 0,75% — gần cộng hưởng 5:2.</p><p>Trong vành đai tiểu hành tinh, hiệu ứng này khoét ra các <strong>Kirkwood Gaps</strong>: những khoảng bán trục lớn thưa thớt tiểu hành tinh. Wisdom (1982) chỉ ra bằng tích phân số rằng một vật ở cộng hưởng 3:1 có thể giữ độ lệch tâm thấp (dưới 0,05) cả triệu năm rồi bất ngờ vọt lên trên 0,3 — đủ để cắt qua quỹ đạo Sao Hỏa và bị loại khỏi vùng đó. Các tổng quan về sau (Lecar và cộng sự, 2001) cho thấy các khe hở sinh ra từ sự chồng lấn của các cộng hưởng.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Vị trí cộng hưởng p:q với Sao Mộc (định luật Kepler III)",
+      "latex": "\\begin{gathered} \\frac{T_a}{T_J} = \\frac{q}{p} \\;\\Longrightarrow\\; a_{\\text{res}} = a_J \\left(\\frac{q}{p}\\right)^{2/3} \\\\ a_{3:1} = 5.204\\,\\left(\\tfrac{1}{3}\\right)^{2/3} \\approx 2.50\\ \\text{AU}, \\qquad a_{2:1} = 5.204\\,\\left(\\tfrac{1}{2}\\right)^{2/3} \\approx 3.28\\ \\text{AU} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Thử tự tính vị trí cộng hưởng",
+      "html": "<p>Trong thanh trượt, x là tỉ số T<sub>Mộc</sub>/T<sub>tiểu hành tinh</sub> (ví dụ x = 3 là cộng hưởng 3:1), kết quả f(x) là bán trục lớn tương ứng tính bằng AU, với a<sub>Mộc</sub> = 778,5 ÷ 149,6 ≈ 5,204 AU. Thử x = 3 (≈ 2,50 AU), x = 2,5 (≈ 2,83 AU), x = 2 (≈ 3,28 AU) và x = 1,5 (≈ 3,97 AU).</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Bán trục lớn a (AU) của cộng hưởng với Sao Mộc theo tỉ số chu kỳ x",
+      "sliderMin": 1,
+      "sliderMax": 4,
+      "sliderStep": 0.1,
+      "sliderFormula": "5.204 * Math.pow(1 / x, 2 / 3)",
+      "sliderLabel": "Tỉ số chu kỳ T(Sao Mộc) / T(tiểu hành tinh)",
+      "sliderUnit": "AU"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Số tiểu hành tinh sáng (H < 13) theo bán trục lớn a (AU, ô rộng 0,04 AU) — JPL Small-Body Database",
+      "caption": "Nguồn: NASA/JPL Small-Body Database (truy vấn ngày 11/12/2026): 6.123 tiểu hành tinh lớp MBA và OMB có độ sáng tuyệt đối H < 13 (cỡ vài km trở lên), a từ 2,2 đến 4,1 AU.",
+      "chartData": [
+        {
+          "x": 2.22,
+          "y": 144
+        },
+        {
+          "x": 2.26,
+          "y": 87
+        },
+        {
+          "x": 2.3,
+          "y": 46
+        },
+        {
+          "x": 2.34,
+          "y": 67
+        },
+        {
+          "x": 2.38,
+          "y": 121
+        },
+        {
+          "x": 2.42,
+          "y": 100
+        },
+        {
+          "x": 2.46,
+          "y": 83
+        },
+        {
+          "x": 2.5,
+          "y": 15
+        },
+        {
+          "x": 2.54,
+          "y": 162
+        },
+        {
+          "x": 2.58,
+          "y": 246
+        },
+        {
+          "x": 2.62,
+          "y": 292
+        },
+        {
+          "x": 2.66,
+          "y": 278
+        },
+        {
+          "x": 2.7,
+          "y": 160
+        },
+        {
+          "x": 2.74,
+          "y": 196
+        },
+        {
+          "x": 2.78,
+          "y": 272
+        },
+        {
+          "x": 2.82,
+          "y": 78
+        },
+        {
+          "x": 2.86,
+          "y": 192
+        },
+        {
+          "x": 2.9,
+          "y": 173
+        },
+        {
+          "x": 2.94,
+          "y": 81
+        },
+        {
+          "x": 2.98,
+          "y": 217
+        },
+        {
+          "x": 3.02,
+          "y": 574
+        },
+        {
+          "x": 3.06,
+          "y": 231
+        },
+        {
+          "x": 3.1,
+          "y": 368
+        },
+        {
+          "x": 3.14,
+          "y": 580
+        },
+        {
+          "x": 3.18,
+          "y": 618
+        },
+        {
+          "x": 3.22,
+          "y": 312
+        },
+        {
+          "x": 3.26,
+          "y": 41
+        },
+        {
+          "x": 3.3,
+          "y": 1
+        },
+        {
+          "x": 3.34,
+          "y": 22
+        },
+        {
+          "x": 3.38,
+          "y": 41
+        },
+        {
+          "x": 3.42,
+          "y": 50
+        },
+        {
+          "x": 3.46,
+          "y": 10
+        },
+        {
+          "x": 3.5,
+          "y": 11
+        },
+        {
+          "x": 3.54,
+          "y": 9
+        },
+        {
+          "x": 3.58,
+          "y": 2
+        },
+        {
+          "x": 3.62,
+          "y": 3
+        },
+        {
+          "x": 3.66,
+          "y": 2
+        },
+        {
+          "x": 3.7,
+          "y": 0
+        },
+        {
+          "x": 3.74,
+          "y": 2
+        },
+        {
+          "x": 3.78,
+          "y": 0
+        },
+        {
+          "x": 3.82,
+          "y": 0
+        },
+        {
+          "x": 3.86,
+          "y": 2
+        },
+        {
+          "x": 3.9,
+          "y": 6
+        },
+        {
+          "x": 3.94,
+          "y": 72
+        },
+        {
+          "x": 3.98,
+          "y": 98
+        },
+        {
+          "x": 4.02,
+          "y": 12
+        },
+        {
+          "x": 4.06,
+          "y": 0
+        },
+        {
+          "x": 4.1,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc biểu đồ dữ liệu thật",
+      "html": "<p>Biểu đồ trên dựng từ dữ liệu quỹ đạo của chính các tiểu hành tinh (trục ngang: bán trục lớn; trục dọc: số tiểu hành tinh trong mỗi ô rộng 0,04 AU). Bạn thấy ba vết lõm ở a ≈ 2,50 (chỉ 15 vật, so với 162 vật ngay bên cạnh), 2,82 và 2,94 AU — đúng chỗ các cộng hưởng 3:1, 5:2 và 7:3 (a ≈ 2,50; 2,82; 2,96 AU) với Sao Mộc; và khe 2:1 ở a ≈ 3,28 AU gần như trống rỗng (1 vật). Ngược lại, tại a ≈ 3,97 AU — vị trí tính được cho cộng hưởng 3:2 — lại có một cụm đông đúc (khoảng 170 vật), thường gọi là nhóm Hilda. Cộng hưởng không phải lúc nào cũng quét sạch: tùy hình học, nó có thể gây hỗn loạn (khe hở) hoặc bắt giữ ổn định (cụm).</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Điểm Lagrange và vệ tinh Trojan",
+      "html": "<p>Trong bài toán ba vật hạn chế (một vật thử khối lượng không đáng kể trong trường của hai vật lớn quay tròn quanh nhau) có năm <strong>điểm Lagrange</strong> L1–L5, nơi vật thử có thể đứng yên trong hệ quy chiếu quay cùng cặp vật lớn. L4 và L5 nằm ở đỉnh hai tam giác đều dựng trên đoạn nối hai vật lớn, đi trước và đi sau Sao Mộc 60° trên quỹ đạo. Đáng chú ý là chúng ổn định (tuyến tính) khi tỉ số khối lượng của hai vật lớn thỏa điều kiện sau, do Routh nêu ra:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Điều kiện ổn định của L4/L5 (tỉ số khối lượng hai vật lớn)",
+      "latex": "\\frac{M_1}{M_2} > \\frac{25 + \\sqrt{621}}{2} \\approx 24.96"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: Sao Mộc có giữ nổi vệ tinh Trojan?",
+      "html": "<p>Với Mặt Trời – Sao Mộc, M<sub>☉</sub>/M<sub>J</sub> ≈ 1.048, lớn hơn 24,96 hàng chục lần nên L4/L5 rất ổn định. (Địa – Nguyệt: tỉ số khoảng 81, cũng thỏa.) Các tiểu hành tinh mắc kẹt quanh L4/L5 của Sao Mộc gọi là <strong>vệ tinh Trojan</strong> (Trojan), dù về bản chất chúng là tiểu hành tinh quay quanh Mặt Trời chứ không phải vệ tinh của Sao Mộc. Theo cơ sở dữ liệu JPL, đến 11/12/2026 có <strong>16.814</strong> tiểu hành tinh thuộc lớp Trojan của Sao Mộc, với bán trục lớn trung vị 5,204 AU — đúng bằng a<sub>J</sub> — và 90% nằm trong khoảng 5,11–5,30 AU.</p><p>Tàu <a href=\"https://science.nasa.gov/mission/lucy/\">Lucy</a> của NASA, phóng ngày 16/10/2021, sẽ ghé Eurybates (8/2027), Polymele (9/2027), Leucus (4/2028), Orus (11/2028) và cặp Patroclus–Menoetius (3/2033) để so sánh các vật thể được cho là còn lại từ buổi đầu của hệ hành tinh.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Hai đàn Trojan trên quỹ đạo Sao Mộc",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA16211/PIA16211~medium.jpg",
+      "caption": "Minh hoạ của nghệ sĩ về các tiểu hành tinh Trojan của Sao Mộc đi trước và đi sau hành tinh trên quỹ đạo (không phải ảnh chụp, không theo tỉ lệ). Ảnh: NASA/JPL-Caltech (phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hỗn loạn nhẹ: thời gian Lyapunov 5 triệu năm",
+      "html": "<p>Hai quỹ đạo khởi đầu chỉ khác nhau một chút sẽ tách xa nhau theo hàm mũ với hệ số 1/τ, trong đó τ là <em>thời gian Lyapunov</em>. Với các hành tinh trong, tính toán chính xác của Mogavero, Hoang và Laskar (2023) cho τ chỉ khoảng 5 triệu năm — nghĩa là quỹ đạo của chúng <em>hỗn loạn</em>.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Phân kỳ hàm mũ và thời gian mất khả năng dự đoán",
+      "latex": "\\begin{gathered} \\delta(t) \\approx \\delta_0\\, e^{t/\\tau}, \\qquad \\tau \\approx 5\\ \\text{Myr} \\\\ t = \\tau \\ln\\!\\left(\\frac{\\delta}{\\delta_0}\\right) = 5 \\ln\\!\\left(\\frac{1.5 \\times 10^{11}\\ \\text{m}}{1\\ \\text{m}}\\right) \\approx 5 \\times 25.7 \\approx 129\\ \\text{Myr} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ý nghĩa của con số, và giới hạn của nó",
+      "html": "<p>Giả sử ta biết vị trí Trái Đất sai 1 m. Nếu sai số tăng hoàn toàn theo hàm mũ, nó đạt cỡ 1 AU (1,5 × 10¹¹ m) sau khoảng <strong>129 triệu năm</strong>. Biết chính xác hơn 100 lần (sai 1 cm) chỉ kéo dài thêm ~23 triệu năm (≈ 152 triệu năm). Vì vậy, dự đoán chi tiết quỹ đạo vượt vài chục đến một trăm triệu năm là bất khả thi về nguyên tắc. (Đây là mô hình lý tưởng: sai số thực sẽ bão hòa và τ phụ thuộc mô hình.)</p><p>Hỗn loạn không có nghĩa là sắp tan vỡ. Mô phỏng 20 tỉ năm của Batygin và Laughlin (2008) không thấy bất ổn nghiêm trọng; họ chỉ tìm được những nhánh dẫn đến Sao Thủy rơi vào Mặt Trời sau khoảng 1,26 tỉ năm hoặc va chạm Sao Kim sau khoảng 862 triệu năm. Các tính toán khác (Laskar và Gastineau, 2009) ước tính xác suất Sao Thủy bị đẩy khỏi hệ trong thời gian sống còn lại của Mặt Trời khoảng 1%. Các hành tinh ngoài (Sao Mộc đến Sao Hải Vương) không cho thấy bất ổn trong 24 tỉ năm tích phân. Khoảng cách gần bốn bậc độ lớn giữa thời gian Lyapunov (5 triệu năm) và thời gian bất ổn thật sự vẫn chưa được giải thích đầy đủ.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "Một: “Hỗn loạn nghĩa là Hệ Mặt Trời sắp rối tung”. Không: thời gian Lyapunov 5 triệu năm chỉ nói rằng ta không dự đoán chi tiết được xa hơn cỡ trăm triệu năm; các mô phỏng không thấy bất ổn nghiêm trọng trong hàng tỉ năm. Hai: “Điểm Lagrange là chỗ không có lực hấp dẫn”. Ngược lại, ở đó lực hấp dẫn của hai vật lớn và lực quán tính ly tâm triệt tiêu trong hệ quy chiếu quay; vật vẫn chịu cả hai lực. Ba: “Kirkwood Gaps là những vùng trống hoàn toàn”. Dữ liệu cho thấy vẫn còn một ít vật (15 vật ở khe 3:1 trong biểu đồ trên), và mật độ trong không gian thực rất thưa — các khe là chỗ thiếu hụt thống kê, không phải khe hở nhìn thấy được. Bốn: “Trojan quay quanh Sao Mộc”. Chúng quay quanh Mặt Trời, cùng chu kỳ với Sao Mộc."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Sao Mộc để quan sát vị trí của các vệ tinh Trojan phía trước và phía sau hành tinh, rồi chuyển sang Sao Thổ để so sánh chu kỳ (4.331 ngày và 10.747 ngày — tỉ số gần 5:2). Tìm tàu Lucy trong cảnh để thấy quỹ đạo của nó đi qua hai đàn Trojan."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Bài toán N vật không có nghiệm tổng quát; hành tinh được mô hình hóa như bài toán Kepler cộng nhiễu loạn từ các hành tinh khác.",
+        "Tâm khối chung Mặt Trời – Sao Mộc cách tâm Mặt Trời ≈ 7,4 × 10⁵ km (≈ 1,07 bán kính Mặt Trời); Mặt Trời dao động ≈ 12,5 m/s quanh nó.",
+        "Cộng hưởng với Sao Mộc đặt tại a = a_J(q/p)^(2/3): 3:1 ≈ 2,50 AU, 5:2 ≈ 2,82 AU, 2:1 ≈ 3,28 AU khoét ra Kirkwood Gaps; cộng hưởng 3:2 (≈ 3,97 AU) lại giữ nhóm Hilda.",
+        "L4/L5 ổn định khi M₁/M₂ > 24,96; Sao Mộc có 16.814 Trojan được biết (JPL, 11/2026) và tàu Lucy đang thăm dò chúng.",
+        "Hỗn loạn với τ ≈ 5 triệu năm giới hạn khả năng dự đoán chi tiết, nhưng các mô phỏng vẫn cho thấy hệ ổn định thống kê trong thời gian rất dài."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Lecar, Franklin, Holman, Murray — Chaos in the Solar System (ARA&amp;A 2001): <a href=\"https://arxiv.org/abs/astro-ph/0111600\">https://arxiv.org/abs/astro-ph/0111600</a></li><li>Mogavero, Hoang, Laskar — Timescales of Chaos in the Inner Solar System (PRX 2023): <a href=\"https://arxiv.org/abs/2305.01683\">https://arxiv.org/abs/2305.01683</a></li><li>Batygin, Laughlin — On the Dynamical Stability of the Solar System (2008): <a href=\"https://arxiv.org/abs/0804.1946\">https://arxiv.org/abs/0804.1946</a></li><li>NASA Goddard (NSSDCA) — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html</a></li><li>NASA/JPL — Small-Body Database Query: <a href=\"https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html\">https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Lecar, Franklin, Holman, Murray — Chaos in the Solar System (ARA&A 2001)",
+      "url": "https://arxiv.org/abs/astro-ph/0111600"
+    },
+    {
+      "label": "Mogavero, Hoang, Laskar — Timescales of Chaos in the Inner Solar System (PRX 2023)",
+      "url": "https://arxiv.org/abs/2305.01683"
+    },
+    {
+      "label": "Batygin, Laughlin — On the Dynamical Stability of the Solar System (2008)",
+      "url": "https://arxiv.org/abs/0804.1946"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html"
+    },
+    {
+      "label": "NASA/JPL — Small-Body Database Query",
+      "url": "https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 2028
+}

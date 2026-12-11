@@ -1,0 +1,179 @@
+{
+  "id": "solar-system__orbits__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một vật, hai tốc độ chênh nhau 60 lần",
+      "html": "<p>Tháng 2/1986, sao chổi Halley đi qua điểm gần Mặt Trời nhất, chỉ cách khoảng 87,8 triệu km — nằm trong quỹ đạo Sao Kim — và lao đi với tốc độ khoảng 54 km/s. Còn ở đoạn xa nhất của quỹ đạo — bên ngoài Sao Hải Vương, như hiện nay — nó chỉ nhích khoảng 1 km/s (0,9 km/s ở đúng điểm viễn nhật). Cùng một vật thể, cùng một Mặt Trời, vậy mà tốc độ chênh nhau cỡ 60 lần.</p><p>Người đầu tiên giải thích được nhịp điệu ấy là Johannes Kepler. Từ những cuốn sổ quan sát Sao Hỏa của Tycho Brahe, ông rút ra ba định luật vẫn dùng đến ngày nay để tính quỹ đạo từ vệ tinh nhân tạo tới ngoại hành tinh.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phát biểu ba định luật Kepler và hiểu mỗi định luật nói điều gì về hình dạng, tốc độ và chu kỳ.",
+        "Đọc các đại lượng của một elip: bán trục lớn, độ lệch tâm, điểm cận nhật, điểm viễn nhật.",
+        "Tính chu kỳ quỹ đạo từ khoảng cách bằng T² = a³ và kiểm tra bằng số liệu của Sao Hỏa, Sao Mộc, sao chổi Halley.",
+        "Dùng định luật II để ước tính vật chạy nhanh bao nhiêu khi gần Mặt Trời nhất và xa nhất."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Định luật I: quỹ đạo là elip",
+      "html": "<p><strong>Định Luật Kepler I</strong> nói: mỗi hành tinh chuyển động theo một <strong>elip</strong> (ellipse), với Mặt Trời nằm ở một trong hai tiêu điểm. Elip là tập hợp các điểm có tổng khoảng cách tới hai tiêu điểm không đổi. Độ dẹt của nó đo bằng <strong>độ lệch tâm</strong> e, từ 0 (đường tròn) đến gần 1 (rất dẹt).</p><p>Vì Mặt Trời nằm lệch khỏi tâm, khoảng cách Mặt Trời – hành tinh thay đổi liên tục. Điểm gần nhất gọi là <strong>điểm cận nhật</strong> (perihelion), ký hiệu q; điểm xa nhất là <strong>điểm viễn nhật</strong> (aphelion), ký hiệu Q. Nửa độ dài trục dài của elip là <strong>bán trục lớn</strong> a, và nó chính là khoảng cách trung bình theo nghĩa hình học.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Các đại lượng của elip",
+      "latex": "\\begin{gathered} a = \\frac{q + Q}{2}, \\qquad e = \\frac{Q - q}{Q + q} \\\\ q = a\\,(1 - e), \\qquad Q = a\\,(1 + e) \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: đọc quỹ đạo Sao Hỏa từ bảng số liệu",
+      "html": "<p>Bảng Planetary Fact Sheet của NASA cho Sao Hỏa q = 206,7 triệu km và Q = 249,3 triệu km. Chia cho 149,6 triệu km (1 AU) ta được q ≈ 1,382 AU, Q ≈ 1,667 AU.</p><ol><li>Bán trục lớn: a = (1,382 + 1,667) ÷ 2 ≈ <strong>1,524 AU</strong>.</li><li>Độ lệch tâm: e = (1,667 − 1,382) ÷ (1,667 + 1,382) ≈ <strong>0,094</strong>, khớp với giá trị 0,094 trong bảng.</li></ol><p>Quỹ đạo Sao Hỏa dẹt hơn quỹ đạo Trái Đất (e = 0,017) khoảng 5,5 lần, nhưng so với sao chổi thì vẫn gần như tròn: quỹ đạo Halley có q ≈ 0,587 AU, Q ≈ 35,25 AU (theo NASA, lần cận nhật 1986), tức e ≈ 0,967.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Sao Hỏa nhìn từ Kính thiên văn Hubble",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA01249/PIA01249~orig.jpg",
+      "caption": "Ảnh sắc nét của Sao Hỏa do Kính thiên văn Hubble chụp (công bố năm 1998). Ảnh: NASA/JPL (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Độ lệch tâm quỹ đạo (không có đơn vị) — NASA Planetary Fact Sheet",
+      "caption": "Nguồn: NASA Goddard (NSSDCA), Planetary Fact Sheet — độ lệch tâm quỹ đạo (e), không thứ nguyên.",
+      "chartData": [
+        {
+          "x": "Sao Thủy",
+          "y": 0.206
+        },
+        {
+          "x": "Sao Kim",
+          "y": 0.007
+        },
+        {
+          "x": "Trái Đất",
+          "y": 0.017
+        },
+        {
+          "x": "Sao Hỏa",
+          "y": 0.094
+        },
+        {
+          "x": "Sao Mộc",
+          "y": 0.049
+        },
+        {
+          "x": "Sao Thổ",
+          "y": 0.052
+        },
+        {
+          "x": "Sao Thiên Vương",
+          "y": 0.047
+        },
+        {
+          "x": "Sao Hải Vương",
+          "y": 0.01
+        },
+        {
+          "x": "Sao Diêm Vương",
+          "y": 0.244
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Định luật II: quét diện tích bằng nhau",
+      "html": "<p><strong>Định Luật Kepler II</strong>: đoạn thẳng nối Mặt Trời với hành tinh quét được những diện tích bằng nhau trong những khoảng thời gian bằng nhau. Hệ quả trực tiếp: hành tinh chạy nhanh nhất ở điểm cận nhật và chậm nhất ở điểm viễn nhật. Về bản chất, đây là sự bảo toàn <em>mômen động lượng</em>: lực hấp dẫn hướng thẳng về Mặt Trời nên không làm đổi đại lượng “khoảng cách × thành phần vận tốc vuông góc”.</p><p>Tại hai điểm cực trị, vận tốc vuông góc với bán kính, nên tỉ số tốc độ bằng nghịch đảo tỉ số khoảng cách:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Tỉ số tốc độ giữa cận nhật và viễn nhật",
+      "latex": "q\\,v_q = Q\\,v_Q \\;\\Longrightarrow\\; \\frac{v_q}{v_Q} = \\frac{Q}{q}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: Halley và Sao Hỏa chạy nhanh chậm ra sao?",
+      "html": "<p>Với Halley, Q/q = 35,25 ÷ 0,5871 ≈ 60: tốc độ ở cận nhật gấp khoảng 60 lần ở viễn nhật. Dùng phương trình năng lượng quỹ đạo v² = GM(2/r − 1/a) ta tìm được tốc độ cận nhật khoảng 54 km/s, và do đó tốc độ viễn nhật chỉ khoảng 54 ÷ 60 ≈ 0,9 km/s.</p><p>Với Sao Hỏa, Q/q = 249,3 ÷ 206,7 ≈ 1,21: tốc độ cận nhật khoảng 26,5 km/s, viễn nhật khoảng 22,0 km/s; trung bình 24,1 km/s đúng như bảng NASA. Quỹ đạo càng dẹt, chênh lệch tốc độ càng rõ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Định luật III: năm dài theo khoảng cách",
+      "html": "<p><strong>Định Luật Kepler III</strong>: bình phương chu kỳ quỹ đạo tỉ lệ với lập phương bán trục lớn. Nếu đo T bằng năm và a bằng AU thì hằng số tỉ lệ bằng đúng 1 — vì Trái Đất có T = 1 năm và a = 1 AU. Newton về sau chứng minh rằng hằng số này phụ thuộc khối lượng vật ở trung tâm, nên cùng công thức dùng được cho vệ tinh quanh hành tinh với hằng số khác.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Định luật Kepler III (đơn vị: năm, AU)",
+      "latex": "T^2 = a^3 \\;\\Longleftrightarrow\\; T = a^{3/2}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thử tự tính chu kỳ",
+      "html": "<p>Kéo thanh trượt dưới đây: x là bán trục lớn a (đơn vị AU), kết quả f(x) là chu kỳ quỹ đạo T tính bằng <strong>năm</strong>. Kiểm tra với ba trường hợp có số liệu thật:</p><ul><li>Sao Hỏa (a ≈ 1,524 AU): T = 1,524<sup>1,5</sup> ≈ 1,88 năm ≈ 687 ngày — khớp 687,0 ngày của NASA.</li><li>Sao Mộc (a ≈ 5,204 AU): T ≈ 11,87 năm; NASA ghi 4.331 ngày ≈ 11,86 năm.</li><li>Halley (a ≈ 17,9 AU): T ≈ 76 năm, trùng chu kỳ trung bình 76 năm mà NASA ghi (dao động 74–79 năm do các hành tinh làm nhiễu).</li></ul>"
+    },
+    {
+      "type": "slider",
+      "title": "Chu kỳ quỹ đạo T (năm) theo bán trục lớn a (AU)",
+      "sliderMin": 0.3,
+      "sliderMax": 40,
+      "sliderStep": 0.1,
+      "sliderFormula": "Math.pow(x, 1.5)",
+      "sliderLabel": "Bán trục lớn a (AU) → chu kỳ T (năm)",
+      "sliderUnit": "năm"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "Một: “Mặt Trời nằm ở tâm elip”. Thực ra nó nằm ở một tiêu điểm, cách tâm một đoạn a × e. Với Trái Đất đoạn này khoảng 0,017 AU, vì thế trên hình vẽ rộng 10 cm bạn khó phân biệt elip với đường tròn (Mặt Trời lệch tâm chỉ chừng 0,85 mm). Hai: “quỹ đạo hành tinh dẹt như hình trong sách”. Phần lớn quỹ đạo hành tinh gần tròn (e < 0,1, trừ Sao Thủy); chỉ có sao chổi mới dẹt rõ rệt. Ba: “hành tinh nặng hơn thì quay nhanh hơn”. Theo định luật III, chu kỳ chỉ phụ thuộc bán trục lớn (và khối lượng Mặt Trời), không phụ thuộc khối lượng hành tinh khi nó nhẹ hơn Mặt Trời rất nhiều."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Sao Hỏa và quan sát quỹ đạo gần tròn với Mặt Trời lệch khỏi tâm một chút; sau đó chuyển sang sao chổi Halley để thấy quỹ đạo kéo dài, nghiêng và ngược chiều các hành tinh. Hãy chú ý đoạn Halley chạy nhanh khi đi qua gần Mặt Trời và gần như đứng yên ở xa."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Định luật I: quỹ đạo là elip, Mặt Trời ở một tiêu điểm; độ dẹt đo bằng độ lệch tâm e = (Q − q)/(Q + q).",
+        "Định luật II: vật quét diện tích bằng nhau trong thời gian bằng nhau, nên chạy nhanh nhất ở cận nhật và chậm nhất ở viễn nhật, v_q/v_Q = Q/q.",
+        "Định luật III: T² = a³ (năm, AU) — kiểm chứng đúng với Sao Hỏa (687 ngày), Sao Mộc (11,9 năm) và Halley (~76 năm).",
+        "Halley chạy ~54 km/s ở cận nhật 0,587 AU nhưng chỉ ~0,9 km/s ở viễn nhật 35 AU."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Orbits and Kepler's Laws: <a href=\"https://science.nasa.gov/resource/orbits-and-keplers-laws/\">https://science.nasa.gov/resource/orbits-and-keplers-laws/</a></li><li>NASA Goddard (NSSDCA) — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html</a></li><li>NASA Science — 1P/Halley: <a href=\"https://science.nasa.gov/solar-system/comets/1p-halley/\">https://science.nasa.gov/solar-system/comets/1p-halley/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Orbits and Kepler's Laws",
+      "url": "https://science.nasa.gov/resource/orbits-and-keplers-laws/"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html"
+    },
+    {
+      "label": "NASA Science — 1P/Halley",
+      "url": "https://science.nasa.gov/solar-system/comets/1p-halley/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1213
+}

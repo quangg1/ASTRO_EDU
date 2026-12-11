@@ -1,0 +1,118 @@
+{
+  "id": "solar-system__the-sun__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ngôi sao ở ngay cạnh nhà",
+      "html": "<p>Mỗi sáng bạn thức dậy nhờ một thứ ánh sáng đã đi suốt hơn tám phút trong chân không để tới được cửa sổ nhà mình. Nguồn của ánh sáng ấy là <strong>Mặt Trời</strong> — một ngôi sao như hàng trăm tỉ ngôi sao khác trong Ngân Hà, chỉ khác ở chỗ nó gần chúng ta đến mức ta nhìn thấy nó như một cái đĩa chói lòa thay vì một chấm sáng.</p><p>Gần như mọi thứ trên Trái Đất đều bắt nguồn từ ngôi sao này: nhiệt giữ cho đại dương ở thể lỏng, ánh sáng nuôi cây xanh, thậm chí cả gió và mưa cũng chạy bằng năng lượng Mặt Trời. Bài này giúp bạn hình dung Mặt Trời lớn cỡ nào, nóng cỡ nào, làm bằng gì và đang “cháy” bằng cách nào.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Mặt Trời lớn và nặng gấp bao nhiêu lần Trái Đất, và vì sao nó chiếm gần hết khối lượng Hệ Mặt Trời.",
+        "Mặt Trời làm bằng gì và năng lượng của nó đến từ đâu (phản ứng nhiệt hạch, không phải “lửa cháy”).",
+        "Ánh sáng Mặt Trời mất bao lâu để đến Trái Đất và nhiệt lượng giảm thế nào khi ra xa.",
+        "Gió Mặt Trời và nhật quyển — “bong bóng” bao quanh cả Hệ Mặt Trời."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mặt Trời lớn đến mức nào?",
+      "html": "<p>Bán kính trung bình của Mặt Trời khoảng <strong>695.700 km</strong>, tức gấp khoảng <strong>109 lần</strong> bán kính Trái Đất. Thể tích của nó đủ chứa khoảng 1,3 triệu quả Trái Đất. Về khối lượng, Mặt Trời nặng khoảng 1,99 × 10³⁰ kg, bằng khoảng <strong>332.900 lần</strong> Trái Đất — và chiếm khoảng 99,86% tổng khối lượng của cả Hệ Mặt Trời. Tám hành tinh cộng lại chỉ là phần “bụi” còn sót lại.</p><p>Chính vì quá nặng nên Mặt Trời giữ cho các hành tinh quay quanh nó; lực hấp dẫn ở bề mặt nó mạnh gấp 28 lần ở Trái Đất.</p><p>Tuy vậy, Mặt Trời không phải ngôi sao lớn hay đặc biệt. Nó thuộc loại sao <em>lùn vàng</em> kiểu G2 V — một ngôi sao khá bình thường, sống ổn định, và đã tồn tại khoảng 4,6 tỉ năm.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Mặt Trời nhìn từ vệ tinh Solar Dynamics Observatory",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA26681/PIA26681~medium.jpg",
+      "caption": "Mặt Trời chụp ngày 10/9/2025 bằng kính thiên văn của Solar Dynamics Observatory (SDO) trong ánh sáng cực tím. Ảnh: NASA/GSFC/SDO (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mặt Trời làm bằng gì và “cháy” bằng cách nào?",
+      "html": "<p>Mặt Trời không phải một khối đá hay một ngọn lửa khổng lồ. Nó là một quả cầu <strong>plasma</strong> — khí bị đun nóng tới mức nguyên tử bị tách thành hạt mang điện. Theo số nguyên tử trong quang quyển (lớp bề mặt ta nhìn thấy), khoảng 91% là hiđrô và 8,9% là heli; phần còn lại (ôxi, cacbon, nê-on, nitơ, sắt…) chưa tới 0,15%.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "pie",
+      "title": "Thành phần quang quyển Mặt Trời (% số nguyên tử) — NASA Sun Fact Sheet",
+      "caption": "Nguồn: NASA Goddard (NSSDCA), Sun Fact Sheet — thành phần quang quyển theo số nguyên tử.",
+      "chartData": [
+        {
+          "name": "Hiđrô",
+          "value": 90.965
+        },
+        {
+          "name": "Heli",
+          "value": 8.889
+        },
+        {
+          "name": "Các nguyên tố khác",
+          "value": 0.146
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Năng lượng đến từ đâu?",
+      "html": "<p>Ở tâm Mặt Trời, nhiệt độ khoảng <strong>15,7 triệu K</strong> và mật độ vào cỡ 160 g/cm³ (đặc hơn chì nhiều lần). Trong điều kiện đó, các hạt nhân hiđrô va chạm đủ mạnh để <strong>hợp nhất</strong> thành heli — đó là phản ứng nhiệt hạch. Mỗi lần hợp nhất, một lượng nhỏ khối lượng biến mất và trở thành năng lượng theo hệ thức E = mc² của Einstein.</p><p>Con số cụ thể: mỗi giây Mặt Trời biến khoảng <strong>4,26 triệu tấn</strong> vật chất thành năng lượng, giải phóng công suất khoảng <strong>3,83 × 10²⁶ W</strong> (gọi là độ trưng của Mặt Trời). Mặt Trời quá khổng lồ nên mức hao hụt ấy chỉ là một phần rất nhỏ khối lượng của nó — đủ để nó sáng ổn định hàng tỉ năm.</p><p>Năng lượng sinh ra ở lõi mất hàng chục nghìn năm để thấm ra bề mặt, sau đó thoát vào không gian dưới dạng ánh sáng và nhiệt. Bề mặt (quang quyển) có nhiệt độ hiệu dụng khoảng <strong>5.772 K</strong> — lạnh hơn lõi gần 3.000 lần.</p><h4>Ví dụ: ánh sáng đi bao lâu để đến Trái Đất?</h4><p>Khoảng cách trung bình Mặt Trời – Trái Đất là 149,6 triệu km (1 AU). Ánh sáng đi với tốc độ 299.792 km/s, nên thời gian đi là 149.600.000 ÷ 299.792 ≈ <strong>499 giây ≈ 8 phút 19 giây</strong>. Bạn đang nhìn Mặt Trời của “8 phút trước”. Càng ra xa, ánh sáng càng loãng: cường độ ở Trái Đất khoảng 1.361 W/m², ở Sao Hỏa chỉ còn khoảng 586 W/m² và ở Sao Hải Vương chỉ khoảng 1,5 W/m².</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Gió Mặt Trời và nhật quyển",
+      "html": "<p>Mặt Trời không chỉ phát ra ánh sáng. Lớp khí ngoài cùng của nó — <strong>vành nhật hoa</strong> — nóng tới hàng triệu độ nên các hạt mang điện thoát ra liên tục, tạo thành <strong>gió Mặt Trời</strong> thổi ra mọi hướng với tốc độ điển hình khoảng 400 km/s (dao động từ khoảng 300 tới hơn 700 km/s). Gió này mang theo từ trường, thổi phồng một “bong bóng” khổng lồ gọi là <strong>nhật quyển</strong> (heliosphere) bao trọn Hệ Mặt Trời.</p><p>Biên của nhật quyển, gọi là nhật quyển đỉnh (heliopause), nằm ở khoảng 120 AU. Tàu Voyager 1 là vật thể nhân tạo đầu tiên vượt qua ranh giới này vào tháng 8/2012, bước vào không gian giữa các vì sao.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Mặt Trời là một quả cầu lửa đang cháy.” Không đúng: “cháy” (đốt) cần ôxi, còn Mặt Trời tỏa sáng nhờ phản ứng nhiệt hạch biến hiđrô thành heli ở lõi. Hiểu nhầm khác: “Mặt Trời màu vàng”. Thực ra ánh sáng của nó gần như trắng; ta thấy hơi vàng vì khí quyển Trái Đất tán xạ bớt ánh sáng xanh. Và “Mặt Trời là ngôi sao khổng lồ” cũng sai: nó chỉ là một ngôi sao cỡ trung bình."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Thử trong Explore 3D",
+      "content": "Mở Khám phá → Mặt Trời để xoay quanh ngôi sao, so sánh kích thước của nó với Trái Đất và xem vị trí các hành tinh tính từ Mặt Trời."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Mặt Trời là một ngôi sao cỡ trung bình (G2 V), rộng gấp 109 lần Trái Đất và chiếm 99,86% khối lượng Hệ Mặt Trời.",
+        "Nó chủ yếu là hiđrô và heli ở dạng plasma; năng lượng sinh ra từ phản ứng nhiệt hạch ở lõi (~15,7 triệu K).",
+        "Mỗi giây, Mặt Trời biến ~4,26 triệu tấn vật chất thành năng lượng (≈ 3,83 × 10²⁶ W).",
+        "Ánh sáng mất ~8 phút 19 giây để tới Trái Đất; gió Mặt Trời tạo nên nhật quyển bao quanh cả hệ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li><li>NASA Science — Sun: <a href=\"https://science.nasa.gov/sun/\">https://science.nasa.gov/sun/</a></li><li>NASA Science — Voyager 1: <a href=\"https://science.nasa.gov/mission/voyager/voyager-1/\">https://science.nasa.gov/mission/voyager/voyager-1/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Sun Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+    },
+    {
+      "label": "NASA Science — Sun",
+      "url": "https://science.nasa.gov/sun/"
+    },
+    {
+      "label": "NASA Science — Voyager 1",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-1/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1067
+}

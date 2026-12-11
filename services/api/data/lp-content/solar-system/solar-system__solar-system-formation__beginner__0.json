@@ -1,0 +1,102 @@
+{
+  "id": "solar-system__solar-system-formation__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một đám mây, một ngôi sao, tám hành tinh",
+      "html": "<p>Hãy nhìn mô hình Hệ Mặt Trời trong sách giáo khoa: tám hành tinh xếp thành những vòng gần như phẳng, tất cả cùng quay quanh Mặt Trời theo một chiều. Nếu chúng được “bắt” về từ khắp vũ trụ, vì sao lại ngoan ngoãn xếp hàng như vậy?</p><p>Câu trả lời của các nhà thiên văn: chúng không từ đâu đến cả, mà cùng sinh ra từ một đám khí và bụi lạnh cách đây khoảng <strong>4,6 tỉ năm</strong>. Bài này kể câu chuyện ấy bằng hình ảnh đời thường: đám mây sụp xuống, quay nhanh dần, dẹt thành đĩa, rồi từ đĩa lớn lên một ngôi sao và các thế giới quanh nó.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Sao và hành tinh bắt đầu từ đâu: mây phân tử và tinh vân Mặt Trời là gì.",
+        "Vì sao đám mây sụp xuống, và vì sao nó dẹt thành đĩa thay vì thành quả cầu.",
+        "Hạt bụi nhỏ xíu lớn thành hành tinh qua những bước nào, mất khoảng bao lâu.",
+        "Vì sao tám hành tinh cùng quay một chiều, gần như trong một mặt phẳng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ mây phân tử đến tinh vân Mặt Trời",
+      "html": "<p>Giữa các vì sao có những vùng chứa khí trộn với bụi li ti, lạnh đến mức phân tử bắt đầu hình thành. Người ta gọi chúng là <strong>mây phân tử</strong> (molecular cloud), và theo NASA, đây là nơi các ngôi sao ra đời.</p><p>Khoảng 4,6 tỉ năm trước, một mảnh của đám mây như thế bắt đầu co lại. Có thể nó bị một cú đẩy từ bên ngoài, chẳng hạn sóng xung kích của một ngôi sao gần đó phát nổ, nhưng đó mới chỉ là khả năng. Mảnh mây co lại ấy gọi là <strong>tinh vân Mặt Trời</strong> (solar nebula): nguyên liệu thô của cả Hệ Mặt Trời, gồm Mặt Trời, hành tinh, mặt trăng, tiểu hành tinh và sao chổi.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Một “vườn ươm sao”: Tinh vân Orion trong ánh sáng hồng ngoại",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA25434/PIA25434~medium.jpg",
+      "caption": "Tinh vân Orion — vùng khí và bụi nơi sao đang hình thành — ghi bằng ánh sáng hồng ngoại. Hệ Mặt Trời có lẽ cũng bắt đầu ở một nơi như vậy. Ảnh: ESA/NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hấp dẫn kéo, vòng quay làm dẹt",
+      "html": "<p>Lực làm đám mây co lại là <strong>hấp dẫn</strong> (gravity): mọi mẩu vật chất hút mọi mẩu khác, nên một đám mây đủ đặc sẽ tự kéo mình vào trong. Khí rơi càng sâu càng nóng lên, giống bơm xe nóng lên khi bạn nén không khí.</p><p>Đám mây ban đầu cũng xoay, rất chậm. Khi co lại, nó xoay nhanh dần, như vận động viên trượt băng thu tay vào người thì quay nhanh hơn. Quay nhanh có một hệ quả: theo hướng ngang, lực văng ra chống lại lực hút, còn theo hướng dọc trục quay thì chẳng có gì cản. Kết quả là khí rơi xuống thành <strong>một cái đĩa dẹt</strong> quay quanh phần lõi sáng rực ở giữa, lõi ấy là ngôi sao sơ sinh, sau này thành Mặt Trời.</p><p>Đĩa có thể rộng hơn <strong>100 lần</strong> khoảng cách Trái Đất–Mặt Trời. Sao Hải Vương, hành tinh xa nhất, cách Mặt Trời 4.515 triệu km, tức khoảng 30 lần khoảng cách đó (theo NASA), nên đĩa rộng hơn quỹ đạo Hải Vương ngày nay hơn ba lần.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ hạt bụi đến hành tinh",
+      "html": "<p>Mặt Trời sơ sinh vơ vét hơn <strong>99%</strong> vật chất của đĩa. Phần ít ỏi còn lại là nguyên liệu làm hành tinh, theo cách giống lăn cục tuyết: hạt đá và băng va nhau, dính lại, lớn dần.</p><ol><li>Hạt bụi dính nhau thành cục lớn hơn.</li><li>Chúng lớn thành các khối rắn rộng từ vài dặm trở lên, gọi là <em>planetesimal</em> (“hạt giống” hành tinh). NASA nói cơ chế bước này <strong>vẫn chưa được hiểu rõ</strong>.</li><li>Trong khoảng một triệu năm sau khi Mặt Trời sơ sinh hình thành, planetesimal va chạm và gộp thành “phôi hành tinh” nặng cỡ Sao Hỏa.</li><li>Vài triệu năm sau, bức xạ từ Mặt Trời trẻ và các sao lân cận thổi sạch khí còn lại; những mảnh rắn tiếp tục gộp lại thành hành tinh, tiểu hành tinh và các vật khác như ngày nay.</li></ol><h4>Ví dụ: thời gian ấy dài hay ngắn?</h4><p>Co tuổi Hệ Mặt Trời (4,6 tỉ năm) thành một đời người 46 tuổi, thì một triệu năm chỉ còn khoảng 4 ngày (1 triệu ÷ 4,6 tỉ ≈ 0,02%). Phôi hành tinh cỡ Sao Hỏa xuất hiện sau chừng bốn ngày, đĩa khí biến mất sau vài tuần. Đó chỉ là “tuổi thơ” rất ngắn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bằng chứng cho câu chuyện này",
+      "html": "<p>Thứ nhất, tám hành tinh quay cùng chiều, quỹ đạo gần như cùng mặt phẳng, đúng thứ ta mong đợi nếu chúng sinh ra từ một đĩa quay. Thứ hai, ta thấy đĩa tương tự quanh các sao trẻ khác: NASA cho biết ở các cụm sao trẻ hơn một triệu năm, từ 80% số sao trở lên còn tín hiệu của đĩa ấm; tỉ lệ giảm theo tuổi nên đĩa không sống quá vài triệu năm.</p><p>Thứ ba, tuổi của những hạt rắn cổ nhất trong thiên thạch. Connelly cùng cộng sự (Science, 2012) đo các hạt giàu canxi và nhôm, thuộc loại vật chất rắn đầu tiên của hệ, và thu được tuổi khoảng 4.567,30 ± 0,16 triệu năm: mốc 4,6 tỉ năm có “đồng hồ” hẳn hoi.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Hệ Mặt Trời hình thành từ một vụ nổ.” Không đúng: nó hình thành từ đám mây khí và bụi co lại dưới hấp dẫn; vụ nổ sao (nếu có) chỉ là cú huých ban đầu, và điều này vẫn chưa chắc chắn. Hiểu nhầm khác: “Hành tinh ra đời rất lâu sau Mặt Trời.” Thực tế Mặt Trời và hành tinh được xây từ cùng một đĩa, trong khoảng thời gian chỉ vài triệu năm."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trời. Xoay camera nhìn hệ từ phía trên, rồi nhìn ngang, để thấy các quỹ đạo nằm gần như trên cùng một mặt phẳng, dấu vết của chiếc đĩa xưa."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Hệ Mặt Trời bắt đầu hình thành khoảng 4,6 tỉ năm trước từ một mảnh mây phân tử co lại dưới tác dụng của hấp dẫn.",
+        "Mảnh mây ấy, tinh vân Mặt Trời, quay nhanh dần khi co và dẹt thành đĩa; lõi trở thành Mặt Trời, chiếm hơn 99% vật chất.",
+        "Hạt bụi gộp thành planetesimal, rồi phôi hành tinh cỡ Sao Hỏa trong khoảng một triệu năm; khí còn lại bị thổi sạch sau vài triệu năm.",
+        "Hành tinh quay cùng chiều trong một mặt phẳng, cùng với các đĩa quanh sao trẻ khác, là bằng chứng cho bức tranh này."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Planetary System (hình thành hệ hành tinh): <a href=\"https://science.nasa.gov/universe/stars/planetary-system\">https://science.nasa.gov/universe/stars/planetary-system</a></li><li>NASA Space Place — How Did the Solar System Form?: <a href=\"https://spaceplace.nasa.gov/solar-system-formation/\">https://spaceplace.nasa.gov/solar-system-formation/</a></li><li>NASA Goddard (NSSDCA) — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Connelly et al. 2012, Science 338, 651 (doi:10.1126/science.1226919), bản tin ScienceDaily: <a href=\"https://sciencedaily.com/releases/2012/11/121102151950.htm\">https://sciencedaily.com/releases/2012/11/121102151950.htm</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Planetary System (hình thành hệ hành tinh)",
+      "url": "https://science.nasa.gov/universe/stars/planetary-system"
+    },
+    {
+      "label": "NASA Space Place — How Did the Solar System Form?",
+      "url": "https://spaceplace.nasa.gov/solar-system-formation/"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "label": "Connelly et al. 2012, Science 338, 651 (doi:10.1126/science.1226919), bản tin ScienceDaily",
+      "url": "https://sciencedaily.com/releases/2012/11/121102151950.htm"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1089
+}

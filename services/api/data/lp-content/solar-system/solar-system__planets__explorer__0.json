@@ -1,0 +1,158 @@
+{
+  "id": "solar-system__planets__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một hành tinh nhẹ hơn nước?",
+      "html": "<p>Nếu có một bể nước đủ rộng, Sao Thổ sẽ nổi. Khối lượng riêng trung bình của nó khoảng 687 kg/m³, thấp hơn nước (khoảng 1.000 kg/m³). Trái Đất thì ngược lại: trung bình đặc gấp 5,5 lần nước. Hai hành tinh này khác nhau tới 8 lần về khối lượng riêng, dù cả hai cùng sinh ra từ một đĩa bụi và khí quanh Mặt Trời trẻ.</p><p>Bài trước chia tám hành tinh thành hai nhóm theo vị trí. Bài này đi sâu vào nguyên nhân: nhóm trong làm bằng gì, nhóm ngoài làm bằng gì, và con số đơn giản nào — <strong>khối lượng riêng</strong> — cho ta biết điều đó mà không cần xuống tận nơi.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Khối lượng riêng là gì, cách tính từ khối lượng và bán kính, và vì sao nó tiết lộ thành phần bên trong hành tinh.",
+        "Các hành tinh dạng Trái Đất (đá) khác với các hành tinh bên ngoài (Sao Mộc, Sao Thổ — khí; Sao Thiên Vương, Sao Hải Vương — băng) ở những điểm nào.",
+        "Vì sao hành tinh nặng hơn không nhất thiết đặc hơn.",
+        "Ý nghĩa của từ “băng” trong “băng khổng lồ”."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khối lượng riêng: tấm “thẻ căn cước” của hành tinh",
+      "html": "<p><strong>Khối lượng riêng</strong> (density) là khối lượng chia cho thể tích: ρ = M / V, với một hành tinh gần cầu thì V = (4/3)πR³. Ta đo được M từ cách hành tinh kéo các vệ tinh hoặc tàu thăm dò, và đo R từ kích thước nhìn thấy; hai đại lượng đó là đủ để tính ρ. Vì mỗi loại vật chất có khối lượng riêng đặc trưng — khí hiđrô rất nhẹ, băng nước cỡ 900–1.000 kg/m³, đá silicat cỡ 3.000 kg/m³, sắt hơn 7.000 kg/m³ ở điều kiện thường — nên ρ cho biết hành tinh nghiêng về loại vật chất nào.</p><h4>Ví dụ: tính khối lượng riêng của Sao Mộc</h4><p>Theo NASA Planetary Fact Sheet, khối lượng Sao Mộc M = 1,898×10²⁷ kg. Bán kính trung bình theo thể tích R = 69.911 km = 6,9911×10⁷ m. Thể tích: V = (4/3)π(6,9911×10⁷)³ ≈ 1,431×10²⁴ m³. Do đó ρ = 1,898×10²⁷ / 1,431×10²⁴ ≈ <strong>1.326 kg/m³</strong>, khớp với bảng NASA. Làm tương tự cho Trái Đất (M = 5,972×10²⁴ kg, R = 6.371 km) ta được ≈ 5.513 kg/m³. Sao Mộc nặng gấp 318 lần Trái Đất, nhưng vì thể tích lớn hơn tới hơn 1.300 lần nên đặc chỉ bằng khoảng một phần tư.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Khối lượng riêng trung bình (kg/m³) — NASA Planetary Fact Sheet",
+      "caption": "Nguồn: NASA Goddard (NSSDCA), Planetary Fact Sheet (khối lượng riêng trung bình, kg/m³).",
+      "chartData": [
+        {
+          "x": "Sao Thủy",
+          "y": 5429
+        },
+        {
+          "x": "Sao Kim",
+          "y": 5243
+        },
+        {
+          "x": "Trái Đất",
+          "y": 5514
+        },
+        {
+          "x": "Sao Hỏa",
+          "y": 3934
+        },
+        {
+          "x": "Sao Mộc",
+          "y": 1326
+        },
+        {
+          "x": "Sao Thổ",
+          "y": 687
+        },
+        {
+          "x": "Sao Thiên Vương",
+          "y": 1270
+        },
+        {
+          "x": "Sao Hải Vương",
+          "y": 1638
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hành tinh dạng Trái Đất: nhỏ, đặc, có bề mặt rắn",
+      "html": "<p>Nhóm <strong>hành tinh dạng Trái Đất</strong> (terrestrial planet) gồm Sao Thủy, Sao Kim, Trái Đất và Sao Hỏa. Mô hình từ khối lượng riêng cho thấy chúng chủ yếu là đá silicat bao quanh một lõi kim loại giàu sắt. Sao Thủy là ví dụ cực đoan: theo NASA, lõi kim loại của nó có bán kính khoảng 2.074 km, tức khoảng 85% bán kính hành tinh, và khối lượng riêng 5.429 kg/m³ thuộc loại cao nhất dù hành tinh rất nhỏ.</p><p>Trái Đất đặc nhất nhóm (5.514 kg/m³), một phần vì lực hấp dẫn của hành tinh lớn nén vật chất bên trong chặt hơn; Sao Hỏa nhỏ hơn nên ít bị nén và chỉ đạt 3.934 kg/m³.</p><p>Khí quyển là điểm khác biệt đáng nhớ khác: áp suất bề mặt là khoảng 92 bar trên Sao Kim, 1 bar trên Trái Đất, chỉ 0,01 bar trên Sao Hỏa, và gần như bằng 0 trên Sao Thủy. Cả bốn đều không có vành, còn số vệ tinh rất ít: Sao Thủy và Sao Kim không có, Trái Đất có một, Sao Hỏa có hai.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hành tinh bên ngoài: khổng lồ, nhiều khí, không bề mặt",
+      "html": "<p>Nhóm <strong>hành tinh bên ngoài</strong> (Jovian planet) gồm Sao Mộc, Sao Thổ, Sao Thiên Vương, Sao Hải Vương. Chúng nặng gấp khoảng 318, 95, 14,5 và 17 lần Trái Đất, nhưng khối lượng riêng chỉ từ 687 đến 1.638 kg/m³. Chúng không có bề mặt rắn: càng đi sâu, áp suất và nhiệt độ càng tăng, và khí chuyển dần thành chất lỏng.</p><p><strong>Sao Mộc và Sao Thổ</strong> chủ yếu là hiđrô và heli — thành phần gần giống Mặt Trời. Số liệu của tàu Juno cho thấy lõi Sao Mộc không phải một quả cầu đá đặc mà “mờ”, tan một phần vào lớp hiđrô kim loại bao quanh. Sao Thổ có khối lượng riêng thấp nhất vì nhẹ hơn Sao Mộc nên bị nén ít hơn, trong khi thành phần chủ yếu vẫn là hiđrô và heli.</p><p><strong>Sao Thiên Vương và Sao Hải Vương</strong> khác: theo NASA, khoảng 80% hoặc hơn khối lượng của Sao Thiên Vương là chất lỏng nóng, đặc, gồm nước, mêtan và amoniac — nhóm “băng” — bao quanh một lõi đá nhỏ. Nhiệt độ gần lõi có thể tới khoảng 5.000 °C, nên “băng” ở đây là tên gọi của nhóm hợp chất, chứ không phải khối nước đá lạnh. Khí quyển ngoài cùng vẫn là hiđrô và heli, kèm chút mêtan làm hành tinh có màu lam lục. Nhờ giàu nguyên tố nặng, Sao Hải Vương đặc hơn Sao Mộc (1.638 so với 1.326 kg/m³) dù chỉ nặng bằng khoảng 5% Sao Mộc.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Sao Hải Vương qua mắt tàu Voyager 2",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA01492/PIA01492~medium.jpg",
+      "caption": "Sao Hải Vương trong ảnh ghép từ những ảnh toàn hành tinh cuối cùng do camera góc hẹp của Voyager 2 chụp qua bộ lọc lục và cam, tháng 8/1989. Ảnh: NASA/JPL (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 55
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thử co giãn Trái Đất",
+      "html": "<p>Nếu giữ nguyên khối lượng nhưng thay đổi bán kính, khối lượng riêng thay đổi theo nghịch đảo lập phương: ρ = 5.514 / x³ (kg/m³), với x là bán kính tính theo bán kính Trái Đất hiện nay. Thử kéo thanh trượt tới x = 2: kết quả khoảng 689 kg/m³, gần đúng khối lượng riêng của Sao Thổ. Nghĩa là nếu một vật có khối lượng bằng Trái Đất mà phồng lên gấp đôi bán kính thì nó sẽ nhẹ ngang Sao Thổ — chính sự khác biệt về bán kính, chứ không phải khối lượng, quyết định mức đặc.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Khối lượng riêng (kg/m³) của một vật có khối lượng bằng Trái Đất khi bán kính bằng x lần bán kính Trái Đất",
+      "sliderMin": 1,
+      "sliderMax": 4,
+      "sliderStep": 0.1,
+      "sliderFormula": "5514/Math.pow(x,3)",
+      "sliderLabel": "Bán kính (x lần bán kính Trái Đất) → ρ = 5.514/x³",
+      "sliderUnit": "kg/m³"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khối lượng lớn nhưng không to hơn nhiều",
+      "html": "<p>Ta dễ nghĩ hành tinh khối lượng gấp đôi thì thể tích gấp đôi. Thực tế với các hành tinh khổng lồ, tăng khối lượng chỉ làm bán kính tăng chậm: Sao Mộc nặng gấp 3,3 lần Sao Thổ (1.898 so với 568 ×10²⁴ kg) nhưng đường kính chỉ lớn hơn khoảng 19% (142.984 so với 120.536 km). Lý do là khi khối lượng tăng, lực hấp dẫn nén vật chất bên trong chặt hơn nên bán kính tăng chậm hơn nhiều so với khối lượng. Thử so sánh: nếu Sao Mộc đặc bằng Trái Đất, đường kính của nó chỉ khoảng 6,8 lần đường kính Trái Đất (căn bậc ba của 318); thực tế là 11 lần. Phần chênh lệch cho thấy phần lớn thể tích Sao Mộc là vật chất nhẹ như hiđrô và heli.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Hành tinh khí là một quả bóng khí rỗng, không có lõi.” Không đúng: các hành tinh khổng lồ có lõi chứa nguyên tố nặng; số liệu Juno cho thấy lõi Sao Mộc “mờ”, tan một phần vào hiđrô kim loại xung quanh. Hiểu nhầm khác: “Sao Thiên Vương và Sao Hải Vương làm bằng băng như đá lạnh.” Theo NASA, các “băng” ở đó là nước, mêtan và amoniac ở dạng chất lỏng nóng, đặc. Và “hành tinh to hơn thì đặc hơn”: Trái Đất đặc nhất, còn Sao Thổ — to hơn Trái Đất gần 10 lần về đường kính — lại có thể nổi trong nước."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Sao Mộc để so sánh kích thước với Trái Đất, rồi đổi sang Sao Hải Vương. Sao Mộc có đường kính gấp gần 3 lần Sao Hải Vương (142.984 so với 49.528 km), nhưng Sao Hải Vương lại đặc hơn."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Khối lượng riêng ρ = M/V cho biết thành phần: Sao Thủy, Sao Kim, Trái Đất, Sao Hỏa là đá và kim loại (3.900–5.500 kg/m³); Sao Mộc và Sao Thổ chủ yếu là hiđrô, heli (1.326 và 687 kg/m³).",
+        "Sao Thiên Vương và Sao Hải Vương (hành tinh băng khổng lồ) giàu nước, mêtan, amoniac nóng đặc; chúng đặc hơn Sao Mộc dù nhẹ hơn nhiều.",
+        "Khối lượng riêng phụ thuộc bán kính theo ρ ∝ 1/R³; hành tinh nặng hơn không nhất thiết đặc hơn.",
+        "Các hành tinh bên ngoài không có bề mặt rắn; lõi của chúng không phải khối đá đặc rõ ràng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>NASA Science — Jupiter Facts: <a href=\"https://science.nasa.gov/jupiter/facts/\">https://science.nasa.gov/jupiter/facts/</a></li><li>NASA Science — Uranus Facts: <a href=\"https://science.nasa.gov/uranus/facts/\">https://science.nasa.gov/uranus/facts/</a></li><li>NASA Science — Mercury Facts: <a href=\"https://science.nasa.gov/mercury/facts/\">https://science.nasa.gov/mercury/facts/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "label": "NASA Science — Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/facts/"
+    },
+    {
+      "label": "NASA Science — Uranus Facts",
+      "url": "https://science.nasa.gov/uranus/facts/"
+    },
+    {
+      "label": "NASA Science — Mercury Facts",
+      "url": "https://science.nasa.gov/mercury/facts/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1403
+}

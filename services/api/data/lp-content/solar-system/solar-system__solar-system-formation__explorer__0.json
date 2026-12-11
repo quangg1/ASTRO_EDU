@@ -1,0 +1,121 @@
+{
+  "id": "solar-system__solar-system-formation__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cầu thang mười ba bậc",
+      "html": "<p>Một hạt bụi liên sao có kích thước cỡ một micromet (10⁻⁶ m). Trái Đất có đường kính khoảng 1,27 × 10⁷ m. Từ hạt bụi đến hành tinh là một bước nhảy cỡ <strong>mười ba bậc độ lớn</strong>, và nó phải hoàn thành trong vài triệu năm trước khi chiếc đĩa khí sinh ra hành tinh tan biến.</p><p>Không có một cơ chế duy nhất làm được cả quãng đường đó. Mỗi “bậc thang” có một vật lí riêng: lúc thì ma sát với khí, lúc thì sự bất ổn của dòng hạt, lúc thì hấp dẫn thuần túy. Bài này đi qua từng bậc, và dừng ở những chỗ khoa học còn tranh luận.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Cấu trúc của đĩa tạo hành tinh: mật độ, nhiệt độ, khối lượng và vì sao ranh giới băng quan trọng.",
+        "Vì sao hạt cỡ mét “rơi” vào Mặt Trời nhanh hơn chúng kịp lớn, và các cách đã đề xuất để vượt qua rào cản này.",
+        "Sự tăng trưởng (accretion) từ planetesimal lên phôi hành tinh và lõi hành tinh khổng lồ, kể cả cơ chế “bồi tụ sỏi”.",
+        "Cách tính bán kính Hill, thước đo “vùng ảnh hưởng” của một vật đang lớn, và thử với thanh trượt."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chiếc đĩa: sân khấu của mọi thứ",
+      "html": "<p>Ở bài trước, đĩa được mô tả như kết quả của sự co sụp quay. Ở đây ta xem đĩa như một vật thể vật lí có số đo. Mô hình quen thuộc nhất là <strong>tinh vân Mặt Trời khối lượng tối thiểu</strong> (MMSN): lấy các hành tinh hiện nay, thêm đủ khí để chúng có thành phần giống Mặt Trời, rồi “rải đều” ra từng vòng. Kết quả là mật độ khí giảm theo khoảng cách r (tính bằng AU) như r<sup>−3/2</sup>, với mật độ mặt khoảng 1.700 g/cm² (Hayashi 1981) đến 2.200 g/cm² (cách chuẩn hoá trong Chiang &amp; Youdin 2010) ở 1 AU. Hãy xem đây là ước lượng bậc độ lớn chứ không phải bản đo thật.</p><p>Tích phân mật độ đó ra tới 30 AU cho khối lượng khí khoảng <strong>0,013 khối lượng Mặt Trời</strong> (ta tính: 2π × 1.700 g/cm² × (1 AU)² × 2√30 ≈ 2,6 × 10³¹ g ≈ 0,013 M☉), phù hợp với con số ~0,01 M☉ mà Armitage đưa ra trong bài giảng của ông.</p><p>Nhiệt độ ở mặt phẳng giữa đĩa giảm theo khoảng cách. Với một đĩa được sưởi thụ động bởi ánh sáng sao, Chiang &amp; Youdin cho T ≈ 120 (r/AU)<sup>−3/7</sup> K. Từ đó: ≈ 120 K ở 1 AU, ≈ 60 K ở 5 AU, ≈ 28 K ở 30 AU. Nước hoá băng khi đủ lạnh, nên có một ranh giới băng: bên trong chỉ còn đá và kim loại, bên ngoài có thêm băng nước, làm vật liệu rắn dồi dào hơn. Vị trí cụ thể của ranh giới phụ thuộc mô hình (trong mô hình thụ động nói trên là khoảng 0,4 AU; đĩa bị sưởi nóng thêm bởi dòng khí rơi vào sao sẽ đẩy ranh giới ra xa hơn). NASA tóm gọn kết quả cuối cùng: các hành tinh đá nằm gần Mặt Trời, còn các hành tinh khí và băng nằm xa hơn.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Đĩa bụi nhìn nghiêng quanh một ngôi sao trẻ: Herbig-Haro 30",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA17835/PIA17835~small.jpg",
+      "caption": "Herbig-Haro 30, đĩa giàu khí quanh một sao trẻ, do kính Hubble chụp. Dải tối là đĩa nhìn nghiêng, phần sáng phía trên và dưới là ánh sao tán xạ trên bụi. Ảnh: NASA/Hubble/STScI (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Rào cản mét và planetesimal",
+      "html": "<p>Bụi nhỏ dính vào nhau khá dễ, nhờ lực tĩnh điện và các lực bề mặt. Nhưng đến cỡ vài milimét tới vài centimét thì việc dính trở nên khó, và có hai rắc rối chồng lên nhau. Thứ nhất, khí trong đĩa được nâng đỡ một phần bởi áp suất nên quay chậm hơn tốc độ quỹ đạo Kepler một chút, khoảng 25 m/s ở mọi khoảng cách (Chiang &amp; Youdin), tạo ra một “gió ngược” cho các hạt rắn. Gió ngược này làm hạt mất động lượng và xoắn ốc vào trong. Hạt bị ảnh hưởng mạnh nhất khi kích thước làm “thời gian dừng” của nó đúng bằng một phần thời gian quỹ đạo, tức cỡ vật thể từ vài chục cm đến vài mét.</p><p>Thứ hai, hệ quả: một tảng đá cỡ mét có thể rơi vào Mặt Trời sau khoảng 200 × (r/AU)<sup>13/14</sup> năm. Ở 1 AU là ≈ <strong>200 năm</strong>; ở 5 AU là 200 × 5<sup>0,929</sup> ≈ <strong>890 năm</strong>. Trong khi đó đĩa tồn tại cỡ triệu năm: hạt cỡ mét “biến mất” nhanh hơn thời gian đĩa sống hàng nghìn lần. Đây là <em>rào cản trôi dạt</em> (drift barrier).</p><p>Lối thoát được nhiều người ủng hộ: đừng cố làm lớn từng hạt bằng va chạm đôi một. Chiang &amp; Youdin chỉ ra rằng các hạt có thể tập trung lại nhờ <em>bất ổn định dòng chảy</em> (streaming instability): hạt kéo khí theo, làm khí chạy nhanh hơn, và hạt dồn thành đám đặc. Các mô phỏng cho thấy vật rắn cỡ 10–100 cm có thể sụp thẳng dưới tự hấp dẫn của đám thành planetesimal rộng trên một kilômét. Đây là hướng giải thích mạnh, nhưng chưa phải kết luận cuối cùng: nó đòi hỏi tỉ lệ bụi/khí trong đĩa đủ cao và điều kiện nhiễu loạn thích hợp.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sự tăng trưởng: từ planetesimal đến hành tinh",
+      "html": "<p>Khi đã có planetesimal, hấp dẫn của chính chúng trở thành động cơ. Vật càng nặng thì càng thu hút thêm vật khác và càng dễ giữ lại những gì va vào nó, nên sự tăng trưởng này tự gia tốc. Theo NASA, trong vòng khoảng một triệu năm sau khi Mặt Trời sơ sinh hình thành, các va chạm tạo ra những <strong>phôi hành tinh</strong> nặng cỡ Sao Hỏa. Sao Hỏa nặng 0,642 × 10²⁴ kg, tức 0,107 khối lượng Trái Đất (bảng số liệu NASA).</p><p>Hành tinh khổng lồ cần nhiều hơn: lõi cỡ 10 lần khối lượng Trái Đất để bắt giữ lớp khí dày. Nếu chỉ nhặt planetesimal cỡ km thì quá chậm, nhất là ở xa. Lambrechts &amp; Johansen (2012) đề xuất <strong>bồi tụ sỏi</strong> (pebble accretion): lõi nhặt các hạt cỡ cm đang trôi dạt ngang qua vùng hấp dẫn của nó. Họ ước tính cách này rút ngắn thời gian lớn của lõi đi hệ số 30–1.000 ở 5 AU và 100–10.000 ở 50 AU, với điều kiện về tỉ lệ bụi/khí đã nêu trong bài. Đây vẫn là kết quả mô hình hoá.</p><p>Giai đoạn cuối: sau thêm vài triệu năm, bức xạ của Mặt Trời trẻ và các sao lân cận thổi sạch khí còn lại (NASA). Khi khí đã biến mất thì hành tinh đá hoàn tất bằng những cú va chạm mạnh giữa các phôi hành tinh; các hành tinh khổng lồ không còn lấy thêm khí được nữa.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Bán kính Hill: vùng thống trị hấp dẫn của một vật",
+      "latex": "\\begin{gathered} R_H \\approx a\\left(\\frac{m}{3M_\\odot}\\right)^{1/3} \\\\ \\text{Trái Đất ở } a=1\\,\\text{AU:}\\quad R_H = 1{,}496\\times10^{8}\\,\\text{km}\\times\\left(\\frac{3{,}003\\times10^{-6}}{3}\\right)^{1/3}\\approx 1{,}5\\times10^{6}\\,\\text{km} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có tính toán: vùng ảnh hưởng của một phôi hành tinh",
+      "html": "<p>Trong công thức trên, <em>a</em> là khoảng cách tới Mặt Trời (km), <em>m</em> là khối lượng vật và M☉ là khối lượng Mặt Trời. Bán kính Hill R<sub>H</sub> là khoảng cách tới đó thì hấp dẫn của vật còn thắng thuỷ triều của Mặt Trời; hạt sỏi lọt vào trong sẽ bị vật giữ lại thay vì bị kéo đi theo quỹ đạo riêng.</p><p><strong>Bước 1.</strong> Tỉ số khối lượng của Trái Đất so với Mặt Trời là 5,97 × 10²⁴ ÷ 1,989 × 10³⁰ ≈ 3,0 × 10⁻⁶.</p><p><strong>Bước 2.</strong> Chia cho 3: 1,0 × 10⁻⁶. Lấy căn bậc ba: 0,0100.</p><p><strong>Bước 3.</strong> Nhân với a = 1,496 × 10⁸ km: R<sub>H</sub> ≈ 1,5 × 10⁶ km, tức khoảng 1,5 triệu km, gần gấp 4 lần khoảng cách Trái Đất–Mặt Trăng.</p><p><strong>Một phôi hành tinh cỡ Sao Hỏa</strong> (0,107 M⊕) ở cùng khoảng cách: R<sub>H</sub> ≈ 1,5 × 10⁶ × 0,107<sup>1/3</sup> ≈ 7,1 × 10⁵ km. Vì R<sub>H</sub> tỉ lệ với căn bậc ba của khối lượng, khối lượng tăng 10 lần chỉ làm vùng ảnh hưởng rộng ra khoảng 2,15 lần. Hãy kéo thanh trượt dưới đây (từ 0,01 đến 10 lần khối lượng Trái Đất) để xem R<sub>H</sub> thay đổi; kết quả tính bằng kilômét.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Bán kính Hill R_H (km) của vật có khối lượng x (đơn vị: khối lượng Trái Đất) ở 1 AU",
+      "sliderMin": 0.01,
+      "sliderMax": 10,
+      "sliderStep": 0.01,
+      "sliderFormula": "1496568*Math.pow(x,1/3)",
+      "sliderLabel": "Khối lượng vật (M⊕)",
+      "sliderUnit": "km"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Hành tinh lớn lên chỉ nhờ hấp dẫn kéo bụi lại.” Thực ra ở giai đoạn đầu, vật còn quá nhỏ nên hấp dẫn gần như không đủ mạnh: bụi dính nhau nhờ lực bề mặt, và rào cản trôi dạt cùng tương tác với khí mới là chuyện chính. Hiểu nhầm thứ hai: “Mô hình tinh vân khối lượng tối thiểu là đĩa thật.” Nó chỉ là mức khối lượng thấp nhất để đủ làm ra các hành tinh hiện nay; đĩa thật có thể nặng hơn và có cấu trúc phức tạp hơn. Hiểu nhầm thứ ba: “Bồi tụ sỏi và bất ổn định dòng chảy đã được chứng minh.” Chúng là các cơ chế hứa hẹn từ mô phỏng, NASA vẫn ghi nhận bước tạo planetesimal “chưa được hiểu rõ”."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trời. Quan sát thứ tự các hành tinh từ trong ra ngoài: bốn hành tinh đá nhỏ ở gần, các hành tinh khổng lồ ở xa. Hãy tự hỏi: ranh giới băng nằm ở đâu trên bản đồ này, và vì sao nhiều vật liệu rắn hơn ngoài ranh giới ấy giúp lõi khổng lồ lớn nhanh?"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Đĩa tạo hành tinh nặng cỡ 1% khối lượng Mặt Trời (≈ 0,013 M☉ trong mô hình MMSN đến 30 AU), nguội dần theo khoảng cách, và có ranh giới băng.",
+        "Hạt cỡ mét trôi vào trong chỉ sau ~200 năm ở 1 AU, quá nhanh so với đời đĩa; planetesimal có thể hình thành nhờ bất ổn định dòng chảy gom hạt cỡ 10–100 cm.",
+        "Sự tăng trưởng của planetesimal thành phôi cỡ Sao Hỏa mất khoảng một triệu năm; bồi tụ sỏi giúp lõi khổng lồ lớn nhanh hơn 30–1.000 lần ở 5 AU (mô hình).",
+        "Bán kính Hill R_H = a(m/3M☉)^(1/3) cho biết vùng một vật có thể giữ hạt; Trái Đất có R_H ≈ 1,5 triệu km."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Planetary System: <a href=\"https://science.nasa.gov/universe/stars/planetary-system\">https://science.nasa.gov/universe/stars/planetary-system</a></li><li>Chiang &amp; Youdin — Forming Planetesimals in Solar and Extrasolar Nebulae (arXiv:0909.2652): <a href=\"https://arxiv.org/abs/0909.2652\">https://arxiv.org/abs/0909.2652</a></li><li>Lambrechts &amp; Johansen 2012 — Rapid growth of gas-giant cores by pebble accretion (arXiv:1205.3030): <a href=\"https://arxiv.org/abs/1205.3030\">https://arxiv.org/abs/1205.3030</a></li><li>Armitage — Lecture notes on the formation and early evolution of planetary systems (arXiv:astro-ph/0701485): <a href=\"https://arxiv.org/abs/astro-ph/0701485\">https://arxiv.org/abs/astro-ph/0701485</a></li><li>NASA Goddard (NSSDCA) — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Planetary System",
+      "url": "https://science.nasa.gov/universe/stars/planetary-system"
+    },
+    {
+      "label": "Chiang & Youdin — Forming Planetesimals in Solar and Extrasolar Nebulae (arXiv:0909.2652)",
+      "url": "https://arxiv.org/abs/0909.2652"
+    },
+    {
+      "label": "Lambrechts & Johansen 2012 — Rapid growth of gas-giant cores by pebble accretion (arXiv:1205.3030)",
+      "url": "https://arxiv.org/abs/1205.3030"
+    },
+    {
+      "label": "Armitage — Lecture notes on the formation and early evolution of planetary systems (arXiv:astro-ph/0701485)",
+      "url": "https://arxiv.org/abs/astro-ph/0701485"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1675
+}

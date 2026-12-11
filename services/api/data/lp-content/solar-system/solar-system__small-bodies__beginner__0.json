@@ -1,0 +1,126 @@
+{
+  "id": "solar-system__small-bodies__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai loại “đá bay” rất khác tính cách",
+      "html": "<p>Đầu năm 1986, người ta khắp nơi ngước lên tìm một vệt sáng mờ có đuôi: sao chổi Halley, vị khách quen ghé thăm cứ khoảng 76 năm một lần. Trong khi đó, giữa Sao Hỏa và Sao Mộc có hàng triệu khối đá chẳng bao giờ mọc đuôi, chỉ lặng lẽ quay quanh Mặt Trời.</p><p>Cả hai đều là “vật thể nhỏ” — mảnh vụn còn sót lại từ lúc Hệ Mặt Trời hình thành khoảng 4,6 tỉ năm trước. Vì sao một loại có đuôi, loại kia thì không? Và sao băng thuộc loại nào?</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Tiểu hành tinh là gì, nằm ở đâu và được làm bằng gì.",
+        "Sao chổi là gì, vì sao nó có đầu sao chổi (coma) và đuôi, và đuôi luôn hướng về phía nào.",
+        "Phân biệt thiên thạch, sao băng và sao chổi, tiểu hành tinh.",
+        "Cách dùng vài con số thật để so sánh: cỡ lớn, số lượng, quỹ đạo."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tiểu hành tinh: những khối đá còn sót lại",
+      "html": "<p><strong>Tiểu hành tinh</strong> (asteroid) là những vật thể bằng đá, không có khí quyển, còn lại từ thời hình thành Hệ Mặt Trời. Phần lớn chúng quay quanh Mặt Trời trong vành đai chính, giữa quỹ đạo Sao Hỏa và Sao Mộc. Lớn nhất là Vesta rộng khoảng 530 km, nhỏ nhất chưa tới 10 mét; cộng tất cả lại vẫn nhẹ hơn Mặt Trăng.</p><p>Số lượng thì rất đông: theo cơ sở dữ liệu của NASA/JPL, đến ngày 11/12/2026 đã biết khoảng <strong>1,6 triệu</strong> tiểu hành tinh (1.598.899 vật). Một số được tàu vũ trụ ghé tận nơi, như Bennu (rộng cỡ một phần ba dặm, khoảng 0,5 km): tàu OSIRIS-REx lấy mẫu năm 2020 và gửi về Trái Đất, rơi xuống bang Utah ngày 24/9/2023.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Tiểu hành tinh Ida",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA00330/PIA00330~small.jpg",
+      "caption": "Tiểu hành tinh vành đai chính Ida, ghép từ chín góc nhìn màu tự nhiên của tàu Galileo. Ảnh: NASA/JPL/USGS (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao chổi: quả cầu tuyết vũ trụ",
+      "html": "<p><strong>Sao chổi</strong> (comet) là khối hỗn hợp băng, khí đóng băng, đá và bụi, thường gọi nôm na là “quả cầu tuyết bẩn”. Phần lõi rắn, gọi là nhân, thường chỉ rộng vài km — Halley có kích thước khoảng 15 × 8 km. Ở xa Mặt Trời, nó chỉ là một cục băng tối.</p><p>Khi bay vào gần Mặt Trời, nhiệt làm băng chuyển thẳng thành khí và kéo theo bụi, tạo nên một lớp vỏ sáng mờ bao quanh nhân, gọi là <strong>đầu sao chổi</strong> (coma). Phần đầu này có thể lan ra hàng trăm nghìn km, to hơn hầu hết các hành tinh. Ánh sáng và các hạt mang điện từ Mặt Trời đẩy bụi và khí ra xa, hình thành đuôi — thực ra là hai đuôi, một đuôi bụi và một đuôi khí. Đuôi dài hàng triệu km và luôn chĩa <em>ra xa Mặt Trời</em>, dù sao chổi đang lại gần hay bay đi.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Sao chổi ISON qua Kính thiên văn Hubble",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA18153/PIA18153~small.jpg",
+      "caption": "Sao chổi ISON chụp bằng Kính thiên văn Hubble (tháng 10/2013) khi nó lao về phía Mặt Trời: đầu sao chổi sáng bao quanh nhân và một đuôi mờ kéo dài. Ảnh: NASA (phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhà ở và quỹ đạo khác nhau",
+      "html": "<p>Điểm khác biệt cốt lõi là <em>chất liệu</em> và <em>nơi ở</em>:</p><ul><li><strong>Tiểu hành tinh</strong>: đá (và kim loại), chủ yếu ở vành đai giữa Sao Hỏa và Sao Mộc, quỹ đạo thường ít dẹt hơn sao chổi, lại ít băng nên không mọc đuôi.</li><li><strong>Sao chổi</strong>: băng và bụi, đến từ vùng lạnh ở xa. Sao chổi chu kỳ ngắn (dưới 200 năm) đến từ Vành đai Kuiper, một vùng băng ngoài Sao Hải Vương; sao chổi chu kỳ dài đến từ Đám mây Oort rất xa, và có thể mất tới 30 triệu năm để đi hết một vòng.</li><li><strong>Quỹ đạo sao chổi</strong>: thường rất dẹt, nên lúc gần Mặt Trời mới nóng đủ để băng thăng hoa và mọc đuôi.</li></ul><p>Về số lượng, JPL ghi nhận 4.095 sao chổi so với 1,6 triệu tiểu hành tinh (11/12/2026) — nhưng chắc chắn còn nhiều sao chổi hơn thế ngoài kia, vì chúng quá mờ để thấy khi ở xa Mặt Trời.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: Halley nhanh chậm ra sao?",
+      "html": "<p>Lần gần Mặt Trời nhất của Halley là ngày 9/2/1986, cách khoảng 0,587 AU (87,8 triệu km, ở trong quỹ đạo Sao Kim). Điểm xa nhất là khoảng 35,25 AU, ngoài Sao Hải Vương. Lấy 35,25 ÷ 0,587 ≈ 60: khi ở xa, Halley cách Mặt Trời gấp khoảng <strong>60 lần</strong> khi ở gần. Vì thế băng chỉ “bốc hơi” trong một đoạn ngắn của chuyến đi dài 76 năm. Cộng thêm một chu kỳ 76 năm, lần quay lại kế tiếp theo NASA là năm 2061.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao băng: không phải sao, cũng không phải sao chổi",
+      "html": "<p>Ba từ hay bị lẫn. Một mảnh đá bay trong không gian, từ hạt bụi đến tiểu hành tinh nhỏ, gọi là <em>meteoroid</em> (thiên thạch). Khi nó lao vào khí quyển với tốc độ hàng chục nghìn dặm một giờ và bốc sáng, vệt sáng đó là <strong>sao băng</strong> (meteor). Mảnh nào sống sót và rơi xuống đất gọi là <em>meteorite</em>, thường cỡ hạt sỏi đến nắm tay.</p><p>Mỗi ngày Trái Đất đón khoảng 48,5 tấn vật chất từ không gian, tức khoảng 17.700 tấn mỗi năm (48,5 × 365). Những cơn mưa sao băng xảy ra khi Trái Đất đi xuyên qua vệt bụi của sao chổi: mưa sao băng Perseids đến từ sao chổi Swift–Tuttle.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Sao băng trong mưa Perseids",
+      "imageUrl": "https://images-assets.nasa.gov/image/NHQ202108100009/NHQ202108100009~medium.jpg",
+      "caption": "Một vệt sao băng trong mưa sao băng Perseids, ảnh phơi sáng 30 giây ngày 10/8/2021. Ảnh: NASA/Bill Ingalls (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Sao băng là sao đang rơi.” Không: sao băng chỉ là mảnh đá nhỏ (cỡ hạt cát đến hạt đậu trong các mưa sao băng) bốc sáng khi lao vào khí quyển. “Đuôi sao chổi kéo phía sau như khói máy bay.” Không: đuôi luôn chĩa ra xa Mặt Trời, nên khi sao chổi bay đi xa, đuôi lại nằm phía trước nó. “Sao chổi bốc cháy.” Thực ra là băng hóa khí khi bị hâm nóng."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → sao chổi Halley để quan sát quỹ đạo rất dẹt kéo ra xa Mặt Trời, rồi so sánh với tiểu hành tinh Bennu và sao chổi 67P/Churyumov-Gerasimenko. Hãy để ý 67P chỉ tới gần Mặt Trời nhất khoảng 1,3 AU, ngay ngoài quỹ đạo Trái Đất."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Tiểu hành tinh là đá, chủ yếu nằm ở vành đai giữa Sao Hỏa và Sao Mộc; đã biết khoảng 1,6 triệu vật.",
+        "Sao chổi là băng và bụi: gần Mặt Trời băng hóa khí tạo đầu sao chổi và hai đuôi hướng ra xa Mặt Trời.",
+        "Sao chổi chu kỳ ngắn đến từ Vành đai Kuiper, chu kỳ dài đến từ Đám mây Oort; Halley quay lại mỗi ~76 năm (lần tới 2061).",
+        "Sao băng là vệt sáng của mảnh đá nhỏ (meteoroid) lao vào khí quyển, không liên quan tới sao."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Asteroids: <a href=\"https://science.nasa.gov/solar-system/asteroids/\">https://science.nasa.gov/solar-system/asteroids/</a></li><li>NASA Science — Comets: <a href=\"https://science.nasa.gov/solar-system/comets/\">https://science.nasa.gov/solar-system/comets/</a></li><li>NASA Science — 1P/Halley: <a href=\"https://science.nasa.gov/solar-system/comets/1p-halley/\">https://science.nasa.gov/solar-system/comets/1p-halley/</a></li><li>NASA Science — Meteors &amp; Meteorites Facts: <a href=\"https://science.nasa.gov/solar-system/meteors-meteorites/facts/\">https://science.nasa.gov/solar-system/meteors-meteorites/facts/</a></li><li>NASA/JPL — Small-Body Database Query: <a href=\"https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html\">https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Asteroids",
+      "url": "https://science.nasa.gov/solar-system/asteroids/"
+    },
+    {
+      "label": "NASA Science — Comets",
+      "url": "https://science.nasa.gov/solar-system/comets/"
+    },
+    {
+      "label": "NASA Science — 1P/Halley",
+      "url": "https://science.nasa.gov/solar-system/comets/1p-halley/"
+    },
+    {
+      "label": "NASA Science — Meteors & Meteorites Facts",
+      "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"
+    },
+    {
+      "label": "NASA/JPL — Small-Body Database Query",
+      "url": "https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1096
+}

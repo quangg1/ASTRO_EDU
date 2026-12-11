@@ -1,0 +1,174 @@
+{
+  "id": "solar-system__small-bodies__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ hành tinh thứ chín đến “vua của Vành đai Kuiper”",
+      "html": "<p>Ngày 14/7/2015, tàu New Horizons của NASA lướt qua Sao Diêm Vương (Pluto) và gửi về những bức ảnh đầu tiên chụp cận cảnh một thế giới từng chỉ là chấm sáng mờ trong kính thiên văn. Bề mặt hiện ra có băng, núi, đồng bằng — một thế giới thực thụ, chứ không phải khối đá chết. Vậy mà từ năm 2006, Liên đoàn Thiên văn Quốc tế (IAU) xếp nó vào nhóm hành tinh lùn.</p><p>Lý do không nằm ở Pluto, mà ở những gì quanh nó: từ đầu thập niên 1990, người ta lần lượt tìm ra cả một đám đông vật thể băng ở cùng vùng, hóa ra Pluto chỉ là thành viên lớn nhất của một quần thể gọi là <strong>Vành đai Kuiper</strong>.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vành đai Kuiper nằm ở đâu, lớn cỡ nào, chứa gì và nặng bao nhiêu.",
+        "Các số liệu quỹ đạo của Sao Diêm Vương và các hành tinh lùn Eris, Haumea, Makemake.",
+        "Vì sao Sao Diêm Vương quay đúng 2 vòng trong khi Sao Hải Vương quay 3 vòng, và cách tính vị trí cộng hưởng 3:2.",
+        "Khác nhau giữa hành tinh, hành tinh lùn và hành tinh nhỏ trong cách phân loại hiện nay."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vành đai Kuiper: kho băng ngoài Sao Hải Vương",
+      "html": "<p>Theo NASA, <strong>Vành đai Kuiper</strong> bắt đầu ở quỹ đạo Sao Hải Vương, khoảng 30 AU từ Mặt Trời, và phần vành đai chính kết thúc ở khoảng 50 AU. Ngoài đó là “đĩa phân tán” (scattered disk), kéo dài tới gần 1.000 AU. Thành phần là đá và băng nước, cùng các chất đóng băng như amoniac và mêtan — những mảnh còn lại của đĩa tiền hành tinh ngoài Sao Hải Vương.</p><p>Con số đáng chú ý: tổng khối lượng hiện nay của vành đai không quá khoảng 10% khối lượng Trái Đất, dù có thể ban đầu nó chứa 7–10 lần khối lượng Trái Đất; ước tính có hàng trăm nghìn vật rộng hơn 100 km. Hơn 2.000 vật thể ngoài Sao Hải Vương từng được lập danh mục theo NASA; trong cơ sở dữ liệu JPL ngày 11/12/2026, lớp TNO (vật thể ngoài Sao Hải Vương) đã có 8.480 vật. Từ vùng này, các sao chổi chu kỳ ngắn (dưới 200 năm) rơi vào phần trong Hệ Mặt Trời.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Sao Diêm Vương qua mắt New Horizons",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA20201/PIA20201~medium.jpg",
+      "caption": "Ảnh ghép từ những góc nhìn sắc nét nhất của tàu New Horizons về Sao Diêm Vương (7/2015). Ảnh: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao Diêm Vương: những con số",
+      "html": "<p>Đường kính khoảng 2.377 km (khoảng 1/5 Trái Đất); khối lượng 1,3 × 10²² kg, chưa bằng 1/5 Mặt Trăng. Chu kỳ quỹ đạo khoảng 248 năm, với khoảng cách tới Mặt Trời dao động từ 29,7 AU (cận nhật) đến 49,3 AU (viễn nhật), độ lệch tâm 0,244 và mặt phẳng quỹ đạo nghiêng 17,2° so với mặt phẳng quỹ đạo Trái Đất (Planetary Fact Sheet). Vệ tinh lớn nhất Charon có kích thước chừng một nửa Sao Diêm Vương, quay quanh ở khoảng cách 19.640 km.</p><p>Quỹ đạo Sao Diêm Vương thật khác lạ: dẹt hơn bất kỳ hành tinh nào (Sao Thủy chỉ có e = 0,206) và nghiêng khá nhiều. Ở cận nhật, nó thậm chí vào trong quỹ đạo Sao Hải Vương (khoảng 30,1 AU) — nhưng hai vật không bao giờ gặp nhau nhờ một cộng hưởng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cộng hưởng 3:2 với Sao Hải Vương",
+      "html": "<p>Sao Hải Vương có chu kỳ 60.190 ngày ≈ 164,8 năm. Chia chu kỳ Sao Diêm Vương cho chu kỳ này: 248 ÷ 164,8 ≈ 1,505 — gần đúng 3/2. Nghĩa là cứ khi Sao Hải Vương đi 3 vòng thì Sao Diêm Vương đi đúng 2 vòng. NASA ghi cộng hưởng 3:2 này là một trong các cộng hưởng của vành đai với Sao Hải Vương (cùng với 1:1, 4:3 và 2:1). Các vật mắc ở cộng hưởng 3:2 được gọi chung là “plutino”.</p><p>Vì hai vật luôn trở lại những vị trí tương đối giống nhau theo một nhịp ổn định, Sao Diêm Vương không bao giờ ở gần Sao Hải Vương khi qua điểm cận nhật; nhịp ấy bảo vệ nó khỏi những cú nhiễu loạn lớn. Vị trí của một cộng hưởng được suy từ định luật Kepler III.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Bán trục lớn của vật ở cộng hưởng 3:2 với Sao Hải Vương",
+      "latex": "\\left(\\frac{T}{T_N}\\right)^{2} = \\left(\\frac{a}{a_N}\\right)^{3} \\;\\Rightarrow\\; a = a_N \\left(\\frac{T}{T_N}\\right)^{2/3} = 30.1 \\times 1.5^{2/3} \\approx 39.4\\ \\text{AU}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Thử với thanh trượt",
+      "html": "<p>Ở đây x là tỉ số chu kỳ của vật so với Sao Hải Vương (x = 1,5 là 3:2), kết quả f(x) là bán trục lớn tính bằng AU, với a<sub>N</sub> ≈ 30,1 AU (4.515 triệu km chia 149,6 triệu km). Với x = 1,5 ta được ≈ 39,4 AU — khớp với khoảng cách trung bình 39,5 AU của Sao Diêm Vương (5.906,4 triệu km). Với x = 2 (cộng hưởng 2:1) ra ≈ 47,8 AU, gần rìa ngoài của vành đai chính.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Bán trục lớn a (AU) theo tỉ số chu kỳ x so với Sao Hải Vương",
+      "sliderMin": 1,
+      "sliderMax": 3,
+      "sliderStep": 0.05,
+      "sliderFormula": "30.1 * Math.pow(x, 2 / 3)",
+      "sliderLabel": "Tỉ số chu kỳ T(vật) / T(Sao Hải Vương)",
+      "sliderUnit": "AU"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao Diêm Vương và những người bạn",
+      "html": "<p>Theo NASA, bốn hành tinh lùn có vệ tinh trong vùng này là Pluto, Eris, Haumea và Makemake. Eris có khối lượng nhỉnh hơn Pluto một chút, còn đường kính hai vật gần bằng nhau (NASA ghi cả hai quanh 2.400 km). Số liệu trên các trang NASA: <a href=\"https://science.nasa.gov/dwarf-planets/eris/\">Eris</a> rộng khoảng 2.400 km, quay một vòng hết khoảng 557 năm ở khoảng cách trung bình 68 AU, vệ tinh Dysnomia; <a href=\"https://science.nasa.gov/dwarf-planets/haumea/\">Haumea</a> rộng khoảng 1.740 km (kích thước xích đạo), tự quay một vòng chỉ 4 giờ nên dẹt như quả bóng bầu dục, có hai vệ tinh và một vành đai, chu kỳ 285 năm ở 43 AU; <a href=\"https://science.nasa.gov/dwarf-planets/makemake/\">Makemake</a> rộng khoảng 1.430 km, chu kỳ 305 năm ở 45,8 AU.</p><p>Kiểm tra Kepler III: a = 43 AU cho T = 43<sup>1,5</sup> ≈ 282 năm (NASA: 285 năm); a = 68 AU cho T ≈ 561 năm (NASA: 557 năm). Hai kết quả đều trong vòng 2% — và cho thấy vì sao những “người bạn” xa hơn lại có năm dài như vậy.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Chu kỳ quỹ đạo (năm) của Sao Hải Vương và bốn hành tinh lùn ngoài Sao Hải Vương — NASA",
+      "caption": "Nguồn: NASA Science (trang Neptune, Pluto, Haumea, Makemake, Eris) — chu kỳ quỹ đạo, đơn vị năm Trái Đất; số liệu làm tròn.",
+      "chartData": [
+        {
+          "x": "Sao Hải Vương",
+          "y": 165
+        },
+        {
+          "x": "Sao Diêm Vương",
+          "y": 248
+        },
+        {
+          "x": "Haumea",
+          "y": 285
+        },
+        {
+          "x": "Makemake",
+          "y": 305
+        },
+        {
+          "x": "Eris",
+          "y": 557
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "title": "Một số vật thể ngoài Sao Hải Vương (minh hoạ)",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA17308/PIA17308~medium.jpg",
+      "caption": "Minh hoạ của nghệ sĩ về một số vật thể nổi tiếng ngoài quỹ đạo Sao Hải Vương, gồm Pluto, các plutino, vật thể Vành đai Kuiper và một vật thể Đám mây Oort (không phải ảnh chụp). Ảnh: NASA (phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hành tinh lùn và hành tinh nhỏ",
+      "html": "<p>Theo định nghĩa IAU, một hành tinh quay quanh Mặt Trời, gần tròn và đã “dọn sạch” vật thể trên quỹ đạo của mình. Hành tinh lùn quay quanh Mặt Trời, gần tròn, nhưng chưa dọn sạch quỹ đạo. NASA liệt kê năm hành tinh lùn được công nhận: Ceres, Pluto, Haumea, Makemake và Eris — và nói IAU kỳ vọng còn nhiều vật khác, có thể hơn một trăm.</p><p><strong>Hành tinh nhỏ</strong> (minor planet) là thuật ngữ rộng hơn: các vật thể quay quanh Mặt Trời không phải hành tinh hay sao chổi, kể cả tiểu hành tinh lẫn hành tinh lùn. Vì vậy Sao Diêm Vương vừa là hành tinh lùn vừa là một hành tinh nhỏ trong danh mục. Vành đai Kuiper còn có những vật nhỏ lạ: ngày 1/1/2019 New Horizons bay qua Arrokoth, một vật thể kép dính liền, “nguyên sơ” nhất và xa nhất mà tàu vũ trụ từng thăm.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ có lời giải: Mặt Trời nhìn từ Sao Diêm Vương",
+      "html": "<p>Ánh sáng cần 499 giây để đi 1 AU, nên tới Sao Diêm Vương ở khoảng cách trung bình 39,5 AU mất 39,5 × 499 ≈ 19.700 giây, tức khoảng <strong>5,5 giờ</strong> (khoảng 4,1 giờ ở cận nhật và 6,8 giờ ở viễn nhật). Cường độ ánh sáng giảm theo bình phương khoảng cách: 1.361 W/m² ở Trái Đất ÷ 39,5² ≈ <strong>0,87 W/m²</strong>, chưa tới 1/1.500 so với ở Trái Đất. Mặt Trời trên bầu trời Pluto vẫn sáng hơn Trăng tròn rất nhiều, nhưng mọi thứ gần như ở nhiệt độ −225 °C (nhiệt độ trung bình theo bảng NASA).</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "Một: “Pluto bị loại khỏi Hệ Mặt Trời”. Không: nó vẫn là một thế giới với băng, địa hình và vệ tinh; năm 2006 chỉ có phân loại thay đổi, vì người ta phát hiện nó thuộc một quần thể đông đúc ngoài Sao Hải Vương. Hai: “Pluto là vật nặng nhất ngoài Sao Hải Vương”. Eris có khối lượng nhỉnh hơn Pluto một chút, dù kích thước hai vật gần bằng nhau. Ba: “Vành đai Kuiper dày đặc như vành đai tiểu hành tinh”. Thực tế tổng khối lượng không quá 10% Trái Đất, rải trên vùng rộng 30–50 AU nên rất thưa. Bốn: “Sao Diêm Vương cắt qua quỹ đạo Sao Hải Vương nên sẽ va chạm”. Cộng hưởng 3:2 giữ cho hai vật không bao giờ tiến lại gần nhau."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Sao Diêm Vương để quan sát quỹ đạo dẹt và nghiêng của nó, cùng vệ tinh Charon to bằng khoảng nửa hành tinh. Sau đó xem Eris, Makemake và Haumea: chú ý khoảng cách trung bình của Eris (khoảng 68 AU) xa hơn hẳn các bạn cùng vùng."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Vành đai Kuiper kéo dài từ ~30 AU tới ~50 AU (đĩa phân tán tới gần 1.000 AU), chứa đá, băng nước, amoniac, mêtan; tổng khối lượng không quá ~10% Trái Đất.",
+        "Sao Diêm Vương: đường kính ~2.377 km, chu kỳ ~248 năm, e = 0,244, quỹ đạo nghiêng 17,2°; vệ tinh Charon bằng khoảng nửa Pluto.",
+        "Cộng hưởng 3:2 với Sao Hải Vương đặt a ≈ 39,4 AU và giữ Pluto khỏi va chạm; công thức a = a_N·(T/T_N)^(2/3).",
+        "Pluto, Eris, Haumea, Makemake (và Ceres) là hành tinh lùn, đồng thời là hành tinh nhỏ; chu kỳ 248, 285, 305, 557 năm của Pluto, Haumea, Makemake, Eris khớp định luật Kepler III."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Kuiper Belt Facts: <a href=\"https://science.nasa.gov/solar-system/kuiper-belt/facts/\">https://science.nasa.gov/solar-system/kuiper-belt/facts/</a></li><li>NASA Science — Pluto Facts: <a href=\"https://science.nasa.gov/dwarf-planets/pluto/facts/\">https://science.nasa.gov/dwarf-planets/pluto/facts/</a></li><li>NASA Science — Dwarf Planets: <a href=\"https://science.nasa.gov/dwarf-planets/\">https://science.nasa.gov/dwarf-planets/</a></li><li>NASA Goddard (NSSDCA) — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html</a></li><li>NASA Science — Eris: <a href=\"https://science.nasa.gov/dwarf-planets/eris/\">https://science.nasa.gov/dwarf-planets/eris/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/"
+    },
+    {
+      "label": "NASA Science — Pluto Facts",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+    },
+    {
+      "label": "NASA Science — Dwarf Planets",
+      "url": "https://science.nasa.gov/dwarf-planets/"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html"
+    },
+    {
+      "label": "NASA Science — Eris",
+      "url": "https://science.nasa.gov/dwarf-planets/eris/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1556
+}

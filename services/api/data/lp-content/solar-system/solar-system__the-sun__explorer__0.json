@@ -1,0 +1,147 @@
+{
+  "id": "solar-system__the-sun__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nóng nhất ở tâm, lạnh dần ra ngoài… rồi lại nóng lên",
+      "html": "<p>Đi từ tâm Mặt Trời ra ngoài, nhiệt độ giảm dần: khoảng 15,7 triệu K ở lõi, còn chừng 5.800 K ở bề mặt nhìn thấy. Nhưng nếu bạn tiếp tục đi ra ngoài, qua lớp khí mỏng bên trên, nhiệt độ lại <em>tăng</em> vọt lên tới cỡ một đến hai triệu K. Giống như bạn đứng cách đống lửa càng xa lại càng thấy nóng. Đó là một trong những câu đố lớn nhất của vật lý Mặt Trời, và là lý do một con tàu mang tên Parker đang lao vào bầu khí quyển của ngôi sao này.</p><p>Bài trước cho bạn bức tranh toàn cảnh: Mặt Trời nặng cỡ nào, sáng nhờ phản ứng nhiệt hạch ra sao. Bài này “mổ xẻ” bên trong: ngôi sao được xếp thành những lớp nào, năng lượng đi qua từng lớp bằng cách nào, và vì sao ranh giới giữa các lớp lại nằm đúng chỗ ấy.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Sáu lớp của Mặt Trời và độ dày, nhiệt độ điển hình của từng lớp.",
+        "Vì sao năng lượng đi bằng bức xạ ở trong sâu nhưng chuyển sang đối lưu ở khoảng 0,713 bán kính Mặt Trời.",
+        "Cách ước tính bằng phép tính đơn giản thời gian một photon “lạc đường” từ lõi ra tới bề mặt.",
+        "Quang quyển, quyển sắc và nhật hoa khác nhau thế nào, và nghịch lý nhiệt độ của nhật hoa."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ba lớp bên trong: lõi, vùng bức xạ, vùng đối lưu",
+      "html": "<p>Phần bên trong Mặt Trời chia thành ba vùng, và năng lượng đi qua mỗi vùng theo một cách khác nhau.</p><ul><li><strong>Lõi</strong> dày khoảng 138.000 km (cỡ 0,2 bán kính Mặt Trời). Nhiệt độ vượt 15 triệu K, khối lượng riêng cỡ 150 g/cm³. Mọi phản ứng nhiệt hạch xảy ra ở đây.</li><li><strong>Vùng bức xạ</strong> bao quanh lõi. Vật chất ở đây quá đặc nên năng lượng truyền đi bằng ánh sáng: photon liên tục bị hấp thụ rồi phát lại theo hướng ngẫu nhiên. NASA ước tính một lượng năng lượng mất khoảng 170.000 năm để đi từ lõi tới đỉnh vùng này.</li><li><strong>Vùng đối lưu</strong> (convection zone) nằm ở ngoài cùng của phần bên trong. Ở đó nhiệt độ đã giảm xuống khoảng 2 triệu K và những “bong bóng” plasma nóng nổi lên, nguội đi ở trên rồi chìm xuống, giống nồi nước sôi.</li></ul><p>Ranh giới trong cùng của vùng đối lưu đã được đo khá chính xác nhờ <em>địa chấn học Mặt Trời</em>: sóng âm lan truyền trong ngôi sao đổi tốc độ khi đi qua chỗ cách truyền nhiệt thay đổi. Kết quả là đáy vùng đối lưu nằm ở <strong>0,713 ± 0,001</strong> bán kính Mặt Trời.</p><h4>Ví dụ: vùng đối lưu dày bao nhiêu, chiếm bao nhiêu thể tích?</h4><p>Bán kính Mặt Trời là 695.700 km. Độ sâu của đáy vùng đối lưu dưới bề mặt: (1 − 0,713) × 695.700 ≈ <strong>200.000 km</strong>, tức cỡ 16 lần đường kính Trái Đất (12.742 km). Vì thể tích tỉ lệ với bán kính mũ ba, phần thể tích của vùng đối lưu là 1 − 0,713³ ≈ 1 − 0,363 = <strong>0,64</strong>, nghĩa là gần hai phần ba thể tích Mặt Trời. Lõi có bán kính 0,2 thì chỉ chiếm 0,2³ = 0,008, khoảng 0,8% thể tích — vậy mà nó là “nhà máy” của cả ngôi sao.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Nhiệt độ điển hình theo lớp, dạng log₁₀(T/K) — NASA Sun Fact Sheet & NASA Science",
+      "caption": "Nguồn: NASA Goddard (NSSDCA) Sun Fact Sheet; NASA Science — Sun Facts. Giá trị xấp xỉ: lõi 1,571×10⁷ K; đáy vùng đối lưu ~2×10⁶ K; quang quyển 5.772 K (nhiệt độ hiệu dụng); đỉnh quyển sắc ~30.000 K; nhật hoa tới ~2×10⁶ K.",
+      "chartData": [
+        {
+          "x": "Lõi",
+          "y": 7.2
+        },
+        {
+          "x": "Đáy vùng đối lưu",
+          "y": 6.3
+        },
+        {
+          "x": "Quang quyển",
+          "y": 3.76
+        },
+        {
+          "x": "Đỉnh quyển sắc",
+          "y": 4.48
+        },
+        {
+          "x": "Nhật hoa (tới)",
+          "y": 6.3
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao năng lượng đổi cách đi ở 0,713 bán kính?",
+      "html": "<p>Biểu đồ trên dùng logarit cơ số 10 vì nhiệt độ trải từ vài nghìn tới hàng chục triệu kelvin: cột cao 7 nghĩa là khoảng 10⁷ K, cột cao 4 là khoảng 10⁴ K. Nhiệt độ giảm tới quang quyển rồi nhật hoa lại vọt lên.</p><p>Sự đổi cách tải nhiệt ở đáy vùng đối lưu có thể hiểu như sau. Càng ra ngoài, vật chất càng nguội và càng “đục” với bức xạ, nên ánh sáng khó mang nổi dòng năng lượng cần thiết. Để ánh sáng làm được việc ấy, nhiệt độ phải giảm rất dốc theo bán kính. Khi độ dốc này vượt một ngưỡng nhất định, một khối plasma nóng bị đẩy lên sẽ vẫn nhẹ hơn môi trường xung quanh và tiếp tục nổi, tức đối lưu bắt đầu. Ở vùng bức xạ, độ dốc chưa tới ngưỡng, nên plasma đứng yên và chỉ có ánh sáng khuếch tán.</p><p>Hiệu ứng khuếch tán ấy rất chậm. Photon liên tục bị chặn lại sau một quãng đường tự do trung bình rất ngắn, rồi đi theo hướng ngẫu nhiên, giống người say rượu bước loạng choạng. Nếu quãng đường tự do trung bình là <em>l</em> thì sau N bước photon chỉ cách điểm xuất phát cỡ l√N. Để ra tới bán kính R phải cần N ≈ (R/l)² bước, mỗi bước mất l/c giây, nên tổng thời gian t ≈ R²/(l·c). Dùng R = 6,957×10⁸ m, c = 2,998×10⁸ m/s:</p><p>t ≈ 4,84×10¹⁷ / (l · 2,998×10⁸) giây, với l tính bằng mét.</p><p>Thanh trượt dưới đây tính t theo năm khi bạn chọn l (đơn vị mm). Đây là ước tính cấp độ lớn với một quãng đường tự do trung bình “hiệu dụng”, không phải kết quả mô hình đầy đủ (trong thực tế l thay đổi nhiều theo độ sâu). Nếu muốn ra kết quả 170.000 năm như NASA, quãng đường tự do trung bình hiệu dụng cần cỡ 0,3 mm; nếu l = 1 cm thì chỉ còn khoảng 5.000 năm. So sánh: nếu đi thẳng một mạch, ánh sáng chỉ cần R/c ≈ 2,3 giây để vượt qua bán kính Mặt Trời; con đường “say rượu” dài hơn cỡ một nghìn tỉ lần.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Thời gian photon khuếch tán từ lõi ra bề mặt (năm) theo quãng đường tự do trung bình l (mm)",
+      "sliderMin": 0.1,
+      "sliderMax": 20,
+      "sliderStep": 0.1,
+      "sliderFormula": "51153.5/x",
+      "sliderLabel": "Quãng đường tự do trung bình l (mm) → thời gian t = R²/(l·c)",
+      "sliderUnit": "năm"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quang quyển, quyển sắc và nhật hoa: ba lớp của khí quyển",
+      "html": "<p>Vượt qua vùng đối lưu là Mặt Trời “hết đặc”: ánh sáng bắt đầu thoát thẳng vào không gian. <strong>Quang quyển</strong> (photosphere) là lớp phát ra phần lớn ánh sáng nhìn thấy, nên ta gọi là bề mặt dù Mặt Trời không có bề mặt rắn. Nó mỏng chỉ khoảng 400–500 km, tức khoảng 0,07% bán kính. Nếu Mặt Trời to bằng quả bóng rổ, quang quyển chỉ dày cỡ tờ giấy. Nhiệt độ hiệu dụng là 5.772 K, trong lớp thì thay đổi từ cỡ 4.400 K ở đỉnh tới 6.600 K ở đáy. Bề mặt nhìn như hạt gạo vì đó là đỉnh của các tế bào đối lưu: plasma nóng nổi lên ở tâm “hạt”, nguội đi rồi chìm xuống ở rìa. Mỗi hạt rộng cỡ nghìn km.</p><p>Phía trên là <strong>quyển sắc</strong> (chromosphere), dày cỡ 2.500 km, nhiệt độ tăng từ vài nghìn K lên khoảng 30.000 K ở đỉnh. Ánh sáng của nó yếu hơn quang quyển rất nhiều, nên bình thường bị che mất; chỉ trong nhật thực toàn phần mới thấy một vành đỏ mảnh quanh Mặt Trời.</p><p>Ngoài cùng là <strong>nhật hoa</strong> (corona, “vương miện”), mở rộng ra hàng triệu km và nóng tới cỡ 2 triệu K. Trong nhật thực toàn phần, nhật hoa hiện ra thành những dải sáng trắng giống cánh hoa. Giữa quyển sắc và nhật hoa là một lớp chuyển tiếp rất mỏng, nơi nhiệt độ tăng vọt (một số nhà khoa học không tính nó là lớp riêng).</p>"
+    },
+    {
+      "type": "image",
+      "title": "Nhật hoa và một tai lửa Mặt Trời",
+      "imageUrl": "https://images-assets.nasa.gov/image/s74-15697/s74-15697~medium.jpg",
+      "caption": "Nhật hoa và một tai lửa (prominence) Mặt Trời nhìn qua kính chắn sáng (coronagraph) White Light của trạm Skylab, ngày 17/1/1974. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Câu đố nhiệt độ nhật hoa và tàu Parker",
+      "html": "<p>Nếu nhiệt chỉ đi từ lõi nóng ra ngoài thì nhật hoa không thể nóng hơn quang quyển. Vậy mà nó nóng hơn hàng trăm lần. Theo NASA, nguồn gốc việc nung nóng nhật hoa vẫn là một bài toán chưa có lời giải trọn vẹn. Từ trường của Mặt Trời được cho là có vai trò, nhưng chưa có lời giải nào được xác nhận.</p><p>Muốn biết, phải đo tại chỗ. <strong>Parker Solar Probe</strong> được phóng ngày 12/8/2018 để làm việc đó. Ngày 24/12/2024, tàu lập kỷ lục tiếp cận gần nhất: khoảng 3,8 triệu dặm (cỡ 6,1 triệu km) trên bề mặt Mặt Trời, với tốc độ khoảng 430.000 dặm/giờ (cỡ 692.000 km/h, tức khoảng 192 km/s) — nhanh nhất so với mọi vật thể nhân tạo từng có. Lá chắn nhiệt được thiết kế chịu tới khoảng 1.400 °C (2.600 °F) nhưng chỉ nóng cỡ 1.000 °C ở trong nhật hoa, vì chất khí ở đó rất nóng nhưng cực kỳ loãng, truyền rất ít nhiệt vào tàu.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Parker Solar Probe rời Trái Đất",
+      "imageUrl": "https://images-assets.nasa.gov/image/NHQ201808120017/NHQ201808120017~medium.jpg",
+      "caption": "Tên lửa Delta IV Heavy đưa Parker Solar Probe lên quỹ đạo từ Cape Canaveral ngày 12/8/2018. Ảnh: NASA/Bill Ingalls (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 50
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Nhiệt độ của nhật hoa là 2 triệu độ, nên tàu Parker bị nung chảy.” Không đúng: nhiệt độ của khí không bằng lượng nhiệt mà vật thể hấp thụ; khí nhật hoa rất loãng nên tàu chỉ nóng cỡ 1.000 °C với lá chắn bảo vệ. Hiểu nhầm khác: “Mặt Trời có bề mặt rắn”. Thực ra quang quyển chỉ là lớp mà tại đó plasma bắt đầu trong suốt với ánh sáng; không có ranh giới cứng. Và “bề mặt nóng nhất rồi nguội dần ra ngoài” cũng sai: nhật hoa nóng hơn quang quyển nhiều."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trời để xoay quanh ngôi sao, rồi chuyển sang Parker Solar Probe (sc-parker_solar_probe) và quan sát quỹ đạo elip dẹt của tàu: nó bay rất gần Mặt Trời khi ở cận điểm và vẫn đủ xa khi ở viễn điểm. So kích thước lớp mỏng quang quyển (cỡ 500 km) với bán kính cả ngôi sao."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Phần bên trong gồm lõi (nhiệt hạch, >15 triệu K), vùng bức xạ (năng lượng khuếch tán rất chậm, cỡ 170.000 năm theo NASA) và vùng đối lưu bắt đầu ở 0,713 bán kính (chiếm khoảng 64% thể tích).",
+        "Cách tải nhiệt đổi khi bức xạ không còn mang nổi dòng năng lượng với độ dốc nhiệt độ cho phép; khi đó plasma tự đảo trộn.",
+        "Quang quyển (≈ 5.772 K, dày vài trăm km), quyển sắc (≈ 2.500 km) và nhật hoa (~ 2 triệu K) tạo thành khí quyển của Mặt Trời.",
+        "Nhiệt độ nhật hoa cao hơn quang quyển hàng trăm lần là câu đố chưa giải; Parker Solar Probe bay vào đó để đo trực tiếp."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li><li>NASA Science — Sun Facts: <a href=\"https://science.nasa.gov/sun/facts/\">https://science.nasa.gov/sun/facts/</a></li><li>NASA — Parker Solar Probe makes history with closest pass to Sun: <a href=\"https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/\">https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/</a></li><li>Basu &amp; Antia (2008), Helioseismology and Solar Abundances, Physics Reports 457: <a href=\"https://arxiv.org/abs/0711.4590\">https://arxiv.org/abs/0711.4590</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Sun Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+    },
+    {
+      "label": "NASA Science — Sun Facts",
+      "url": "https://science.nasa.gov/sun/facts/"
+    },
+    {
+      "label": "NASA — Parker Solar Probe makes history with closest pass to Sun",
+      "url": "https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/"
+    },
+    {
+      "label": "Basu & Antia (2008), Helioseismology and Solar Abundances, Physics Reports 457",
+      "url": "https://arxiv.org/abs/0711.4590"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1693
+}

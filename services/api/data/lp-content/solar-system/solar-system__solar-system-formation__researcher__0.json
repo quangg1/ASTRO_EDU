@@ -1,0 +1,183 @@
+{
+  "id": "solar-system__solar-system-formation__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hơn 99% khối lượng, chưa đến 1% “đà quay”",
+      "html": "<p>Mặt Trời chứa khoảng 99,86% khối lượng của Hệ Mặt Trời. Nhưng nếu cộng mômen động lượng (angular momentum) của mọi thứ, quỹ đạo của các hành tinh mới là nơi chứa gần hết: theo tính toán ở bài này, <strong>sự tự quay của Mặt Trời chỉ giữ cỡ 0,6%</strong>, còn riêng Sao Mộc đã chiếm hơn 60%. Một ngôi sao hình thành từ đám mây đang quay mà lại quay chậm như vậy là điều cần giải thích.</p><p>Đó là <em>bài toán mômen động lượng</em>. Bài này phát biểu nó bằng số, cho thấy nó nghiêm trọng đến mức nào ở các giai đoạn khác nhau của quá trình tạo sao, rồi điểm qua các hướng giải thích hiện nay và những chỗ chúng còn yếu.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phát biểu định lượng bài toán: tính mômen động lượng của Sao Mộc và của sự tự quay Mặt Trời từ số liệu NASA.",
+        "So sánh mômen động lượng riêng của lõi mây với tốc độ vỡ tung của Mặt Trời, để thấy cần “vứt bỏ” bao nhiêu.",
+        "Hai cơ chế chính: truyền mômen động lượng ra ngoài trong đĩa và mômen xoắn từ trường/gió.",
+        "Giới hạn của các ước lượng: giả thiết quay cứng, độ bất định của α và những chỗ lí thuyết còn thiếu quan sát."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Định nghĩa và hai con số",
+      "html": "<p>Với một vật điểm khối lượng <em>m</em> trên quỹ đạo tròn bán kính <em>a</em> quanh khối lượng trung tâm M, mômen động lượng là L = m v a, với v = √(GM/a). Với quỹ đạo elip, thừa số bổ sung là √(1 − e²), và với các hành tinh (e ≲ 0,2) hiệu chỉnh này nhỏ. Mômen động lượng riêng (trên một đơn vị khối lượng) j = L/m = √(GMa) chỉ phụ thuộc bán kính: đây là đại lượng ta so sánh giữa các giai đoạn, vì nó không phụ thuộc lượng vật chất.</p><p>Ví dụ tính cho <strong>Sao Mộc</strong>, dùng số liệu NASA: khối lượng 1,898 × 10²⁷ kg, vận tốc quỹ đạo trung bình 13,06 km/s, khoảng cách trung bình 7,785 × 10¹¹ m.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Mômen động lượng quỹ đạo của Sao Mộc",
+      "latex": "L_J \\approx m\\,v\\,a = (1{,}898\\times10^{27})(1{,}306\\times10^{4})(7{,}785\\times10^{11}) \\approx 1{,}9\\times10^{43}\\ \\text{kg m}^2\\,\\text{s}^{-1}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mômen động lượng tự quay của Mặt Trời",
+      "html": "<p>Với một vật quay cứng, L = I Ω = k² M R² Ω, trong đó k² = I/(MR²) là hệ số mômen quán tính. Bảng số liệu NASA cho Mặt Trời: I/(MR²) = 0,070, bán kính 6,957 × 10⁸ m, khối lượng 1,988 × 10³⁰ kg; tốc độ quay ở xích đạo suy từ công thức NASA là 14,37°/ngày, tức Ω ≈ 2,90 × 10⁻⁶ rad/s (chu kì ≈ 25 ngày). Lưu ý rằng Mặt Trời quay vi sai theo vĩ độ nên giả thiết quay cứng chỉ cho một <strong>ước lượng</strong>.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Mômen động lượng tự quay của Mặt Trời (giả thiết quay cứng)",
+      "latex": "\\begin{gathered} L_\\odot = k^2 M_\\odot R_\\odot^2\\,\\Omega = 0{,}070\\times(1{,}988\\times10^{30})(6{,}957\\times10^{8})^2(2{,}90\\times10^{-6}) \\approx 2\\times10^{41}\\ \\text{kg m}^2\\,\\text{s}^{-1} \\\\ \\frac{L_J}{L_\\odot}\\approx 99 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bảng tổng kết mômen động lượng",
+      "html": "<p>Làm như trên cho cả tám hành tinh (L = m v a với khối lượng, khoảng cách và vận tốc quỹ đạo từ bảng NASA) rồi cộng thêm sự tự quay của Mặt Trời, ta được biểu đồ dưới đây. Tổng cộng ≈ 3,15 × 10⁴³ kg m²/s; các mặt trăng, tiểu hành tinh và sao chổi, đóng góp nhỏ, được bỏ qua. Khi Armitage dùng k² = 0,1 và Ω = 2,9 × 10⁻⁶ s⁻¹ (bài giảng của ông), ông được L<sub>☉</sub> ≈ 3 × 10⁴¹ kg m²/s, tức Sao Mộc lớn hơn khoảng 70 lần thay vì 99; hai kết quả cùng bậc độ lớn và cho cùng kết luận.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "pie",
+      "title": "Chia sẻ mômen động lượng của Hệ Mặt Trời (%) — tính từ Planetary/Sun Fact Sheet của NASA",
+      "caption": "Nguồn: tính từ NASA Goddard (NSSDCA) Planetary Fact Sheet và Sun Fact Sheet; hành tinh theo L = m·v·a, Mặt Trời theo quay cứng với I/MR² = 0,070. Bỏ qua mặt trăng và tiểu thiên thể.",
+      "chartData": [
+        {
+          "name": "Sao Mộc",
+          "value": 61.13
+        },
+        {
+          "name": "Sao Thổ",
+          "value": 24.81
+        },
+        {
+          "name": "Sao Hải Vương",
+          "value": 7.92
+        },
+        {
+          "name": "Sao Thiên Vương",
+          "value": 5.36
+        },
+        {
+          "name": "Mặt Trời (tự quay)",
+          "value": 0.62
+        },
+        {
+          "name": "Bốn hành tinh đá",
+          "value": 0.16
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "title": "Đĩa vật chất quanh sao trẻ HD 141569",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA21090/PIA21090~orig.jpg",
+      "caption": "Đĩa bụi còn lại quanh sao trẻ HD 141569, cách khoảng 380 năm ánh sáng, chụp bằng bộ chắn sáng xoáy ở Đài thiên văn W. M. Keck. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ tinh vân Mặt Trời đến Mặt Trời: lượng cần vứt bỏ",
+      "html": "<p>Vì sao chỉ 0,6% là vấn đề? Bởi mômen động lượng được bảo toàn, nên ta phải hỏi nó đã đi đâu. Theo Armitage, mômen động lượng riêng của khí trong lõi mây phân tử điển hình khớp với khí quay Kepler quanh một sao cỡ Mặt Trời ở bán kính khoảng 10–10² AU, tương ứng mômen động lượng toàn lõi cỡ 10⁵⁴ g cm²/s (10⁴⁷ kg m²/s); đó là mức “ballpark”, không phải một đo đạc chính xác cho riêng tinh vân Mặt Trời.</p><p>Ta đặt nó cạnh giới hạn vật lí của chính ngôi sao: nếu một vật quay đến mức lực ly tâm xích đạo bằng hấp dẫn bề mặt thì j<sub>vỡ</sub> = √(GM<sub>☉</sub>R<sub>☉</sub>).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Mômen động lượng riêng: lõi mây, tốc độ vỡ tung và Mặt Trời hiện nay",
+      "latex": "\\begin{gathered} j_{\\text{vỡ}}=\\sqrt{GM_\\odot R_\\odot}=\\sqrt{(1{,}327\\times10^{20})(6{,}957\\times10^{8})}\\approx 3{,}0\\times10^{14}\\ \\text{m}^2\\text{s}^{-1} \\\\ j_{\\text{Kepler}}(10\\,\\text{AU})\\approx 1{,}4\\times10^{16},\\quad j_{\\text{Kepler}}(100\\,\\text{AU})\\approx 4{,}5\\times10^{16}\\ \\text{m}^2\\text{s}^{-1} \\\\ j_\\odot=\\frac{L_\\odot}{M_\\odot}\\approx 9{,}8\\times10^{10}\\ \\text{m}^2\\text{s}^{-1} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đọc kết quả",
+      "html": "<p>Ở đây G M<sub>☉</sub> = 1,327 × 10²⁰ m³/s². Từ đó: j của lõi mây gấp khoảng <strong>46–147 lần</strong> j<sub>vỡ</sub> của Mặt Trời (1,4 × 10¹⁶ ÷ 3,0 × 10¹⁴ ≈ 46; 4,5 × 10¹⁶ ÷ 3,0 × 10¹⁴ ≈ 147). Nếu toàn bộ khí giữ nguyên j khi rơi vào sao, ngôi sao sẽ bị ném tung. Mặt khác j<sub>☉</sub> hiện nay chỉ bằng ≈ 3 × 10⁻⁴ lần j<sub>vỡ</sub>. Vậy phải có một quá trình đưa <em>gần như toàn bộ</em> mômen động lượng riêng đi chỗ khác, trước hoặc trong khi khí đi vào sao. Các hành tinh khổng lồ ở xa giữ phần đó: Sao Hải Vương có j ≈ 2,4 × 10¹⁶ m²/s, cỡ Kepler ở 30 AU, nằm ngay trong dải 10–100 AU của lõi mây.</p><p>Điều này không có nghĩa là các hành tinh “nhận” mômen động lượng từ Mặt Trời: chúng chỉ giữ một phần nhỏ khí mang j cao, trong khi phần lớn khối lượng rơi vào sao với j thấp.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hướng giải thích 1: truyền mômen động lượng ra ngoài trong đĩa",
+      "html": "<p>Mô hình chuẩn coi <strong>đĩa</strong> là nơi sự chia tách xảy ra. Khí ở bán kính r có j = √(GMr), nên muốn rơi vào sao khí phải mất mômen động lượng, và phần mất đó phải chuyển cho khí ở xa hơn. Nếu có một độ nhớt hiệu dụng ν, đĩa tiến hoá chậm theo thang thời gian nhớt. Theo cách viết α của Shakura–Sunyaev, ν = α c<sub>s</sub>²/Ω<sub>K</sub>, và Armitage (2011) cho thời gian tiến hoá toàn cục:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Thời gian nhớt của đĩa",
+      "latex": "\\begin{gathered} t_\\nu \\simeq \\frac{r^2}{\\nu}=\\frac{1}{\\alpha\\,\\Omega_K}\\left(\\frac{h}{r}\\right)^{-2},\\qquad \\Omega_K=\\sqrt{\\frac{GM_\\odot}{r^3}} \\\\ r=30\\,\\text{AU}:\\ \\Omega_K\\approx1{,}2\\times10^{-9}\\,\\text{s}^{-1},\\ \\alpha=10^{-2},\\ \\frac{h}{r}=0{,}05\\ \\Rightarrow\\ t_\\nu\\approx\\frac{400}{10^{-2}\\times1{,}2\\times10^{-9}}\\,\\text{s}\\approx3{,}3\\times10^{13}\\,\\text{s}\\approx1\\ \\text{Myr} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hướng giải thích 2: từ trường và gió",
+      "html": "<p>Kết quả ≈ 1 triệu năm ở 30 AU trùng với con số mà Armitage nêu cho đĩa có h/r = 0,05, và cùng bậc với thời gian sống của đĩa quanh sao khối lượng nhỏ (cỡ 10⁶ năm). Nghĩa là truyền qua nhớt đủ nhanh về mặt thời gian, <em>nếu</em> α ≈ 10⁻². Nhưng α, ước tính từ quan sát, có “độ bất định lớn” (Armitage 2011); nguồn gốc vật lí của độ nhớt (từ nhiễu loạn từ, tự hấp dẫn…) cũng chưa chắc chắn.</p><p>Con đường thứ hai là mô-men xoắn từ trường. Theo Armitage (2011), mômen động lượng có thể bị lấy đi hoàn toàn nếu đĩa có từ trường mở tác dụng lực xoắn lên bề mặt đĩa, và các mô phỏng gợi ý từ trường ròng còn thúc đẩy mất khối lượng qua gió đĩa. Trong lúc co sụp, từ thông bảo toàn trong khí cũng có thể lấy đi mômen động lượng, nhưng Armitage cảnh báo quá trình này có thể hiệu quả <em>quá mức</em> (“thảm hoạ phanh từ”) và ngăn cản hình thành đĩa. Cân bằng giữa “phanh đủ để sao không vỡ” và “không phanh quá để đĩa vẫn xuất hiện” phụ thuộc vào cường độ từ trường và mức độ ion hoá, chính là điều các mô phỏng hiện nay đang thử.</p><p>Sau khi sao đã hình thành, gió sao từ hoá còn tiếp tục hãm quay. Finley và cộng sự (2019) ước mômen xoắn trung bình lên Mặt Trời cỡ 2,2 × 10³⁰ erg (2,2 × 10²³ N m) trong 9.000 năm qua. Chia: L<sub>☉</sub>/τ ≈ 2 × 10⁴¹ ÷ 2,2 × 10²³ ≈ 9 × 10¹⁷ s ≈ 3 × 10¹⁰ năm. Trong 4,6 tỉ năm, với mức mômen xoắn <em>hiện nay</em> chỉ lấy đi cỡ 16% mômen động lượng Mặt Trời, nên gió <strong>không thể</strong> giải thích hệ số ≥ 10⁵; nó chỉ tinh chỉnh phần cuối.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Mặt Trời quay chậm nên đã mất hết mômen động lượng.” Không phải: mômen động lượng của hệ được bảo toàn (khoảng 99% nằm ở quỹ đạo hành tinh); vấn đề là sự phân bố, không phải hao hụt. Hiểu nhầm khác: “Các hành tinh lấy mômen động lượng của Mặt Trời.” Thực ra phần khí mang j cao ở lại ngoài xa (và làm nên các hành tinh khổng lồ), còn Mặt Trời nhận phần khối lượng có j thấp. Và “bài toán đã giải xong”: các cơ chế nêu ở trên đều là khung lí thuyết khả thi; cường độ α, hình học từ trường và vai trò tương đối của chúng vẫn chưa được xác định."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trời. So khoảng cách của Sao Mộc, Sao Thổ, Sao Hải Vương với bán kính Mặt Trời: những hành tinh nhỏ về khối lượng này, nằm xa, lại giữ gần hết mômen động lượng. Hãy ước lượng bằng mắt tỉ số a của Sao Hải Vương so với Sao Mộc (≈ 5,8) và liên hệ với j = √(GMa)."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn và những điều chưa biết",
+      "html": "<p>Ba lưu ý khi đọc các con số. Một, 99 lần hay 70 lần phụ thuộc vào giả thiết quay cứng và hệ số k²; mômen động lượng thật của Mặt Trời cần mô hình nội cấu trúc quay, không chỉ tốc độ bề mặt. Hai, j của lõi mây là bậc độ lớn từ các quan sát lõi mây nói chung, nên con số 46–147 lần chỉ cho cảm nhận về bậc độ lớn. Ba, Armitage (2011) nhận xét rằng tầm quan trọng tương đối của các quá trình vận chuyển phụ thuộc khối lượng, kích thước và từ hoá ban đầu của đĩa, và rằng lí thuyết kém chắc chắn nhất ở khoảng 1–10 AU, chính là vùng mà quan sát đĩa còn thiếu.</p><p>Có thể nói bức tranh tổng thể (phần lớn khối lượng rơi vào sao, phần lớn mômen động lượng được chuyển ra ngoài nhờ đĩa và từ trường) được chấp nhận rộng rãi, còn <em>cơ chế nào đóng góp bao nhiêu</em> thì vẫn là câu hỏi mở.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Mặt Trời có ≈ 99,86% khối lượng nhưng chỉ ≈ 0,6% mômen động lượng của hệ; Sao Mộc một mình ≈ 61% (L<sub>J</sub> ≈ 1,9 × 10⁴³ so với L<sub>☉</sub> ≈ 2 × 10⁴¹ kg m²/s).",
+        "Mômen động lượng riêng của lõi mây (≈ 1,4–4,5 × 10¹⁶ m²/s) gấp ≈ 46–147 lần giới hạn vỡ của Mặt Trời (≈ 3 × 10¹⁴), nên phần lớn phải bị chuyển đi.",
+        "Truyền ra ngoài trong đĩa bằng độ nhớt có thời gian ≈ 1 triệu năm ở 30 AU nếu α ≈ 10⁻² (độ bất định lớn); mômen xoắn từ trường và gió đĩa là con đường bổ sung.",
+        "Gió sao hiện nay chỉ hãm quay cỡ 16% trong 4,6 tỉ năm (ở mômen xoắn hiện nay), không đủ để giải bài toán.",
+        "Cơ chế nào đóng góp bao nhiêu vẫn là câu hỏi mở."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li><li>NASA Goddard (NSSDCA) — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Armitage — Lecture notes on the formation and early evolution of planetary systems (arXiv:astro-ph/0701485): <a href=\"https://arxiv.org/abs/astro-ph/0701485\">https://arxiv.org/abs/astro-ph/0701485</a></li><li>Armitage 2011 — Dynamics of Protoplanetary Disks (arXiv:1011.1496): <a href=\"https://arxiv.org/abs/1011.1496\">https://arxiv.org/abs/1011.1496</a></li><li>Finley et al. 2019 — Solar Angular Momentum Loss Over the Past Several Millennia (arXiv:1907.13143): <a href=\"https://arxiv.org/abs/1907.13143\">https://arxiv.org/abs/1907.13143</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Sun Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "label": "Armitage — Lecture notes on the formation and early evolution of planetary systems (arXiv:astro-ph/0701485)",
+      "url": "https://arxiv.org/abs/astro-ph/0701485"
+    },
+    {
+      "label": "Armitage 2011 — Dynamics of Protoplanetary Disks (arXiv:1011.1496)",
+      "url": "https://arxiv.org/abs/1011.1496"
+    },
+    {
+      "label": "Finley et al. 2019 — Solar Angular Momentum Loss Over the Past Several Millennia (arXiv:1907.13143)",
+      "url": "https://arxiv.org/abs/1907.13143"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1838
+}

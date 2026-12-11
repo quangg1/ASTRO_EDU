@@ -1,0 +1,146 @@
+{
+  "id": "solar-system__orbits__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bạn đang lao đi nhanh hơn mọi chiếc xe",
+      "html": "<p>Dù bạn đang ngồi yên đọc bài này, Trái Đất — và cả bạn trên đó — đang lao quanh Mặt Trời với tốc độ khoảng <strong>29,8 km mỗi giây</strong>, tức hơn 107.000 km mỗi giờ. Ta không thấy gió hay rung lắc vì cả Trái Đất, không khí lẫn đại dương cùng chuyển động êm ru trong chân không.</p><p>Vậy điều gì giữ Trái Đất chạy vòng mà không văng ra xa hay rơi vào Mặt Trời? Và vì sao Sao Thủy đi hết một vòng chỉ trong 88 ngày, còn Sao Hải Vương mất 165 năm? Câu trả lời gói trong hai ý: một sợi dây vô hình và một cú ném đủ nhanh.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Quỹ đạo là gì và vì sao lực hấp dẫn khiến hành tinh chạy vòng thay vì đi thẳng.",
+        "Từ Trái Đất đứng yên đến Mô Hình Nhật Tâm: con người đã đổi cách nhìn như thế nào.",
+        "Chu kỳ quỹ đạo của các hành tinh khác nhau ra sao, và vì sao hành tinh xa lại chạy chậm hơn.",
+        "Tự tính tốc độ của Trái Đất quanh Mặt Trời chỉ bằng một phép chia."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quỹ đạo: rơi mãi mà không chạm đất",
+      "html": "<p><strong>Quỹ đạo</strong> (orbit) là con đường một vật vạch ra khi chuyển động quanh vật khác dưới tác dụng của lực. Với các hành tinh, lực ấy là <strong>hấp dẫn</strong> (gravity) của Mặt Trời: Mặt Trời chiếm gần hết khối lượng của cả Hệ Mặt Trời nên nó kéo mọi hành tinh về phía mình.</p><p>Hãy tưởng tượng bạn đứng trên đỉnh núi rất cao và ném một quả bóng nằm ngang. Ném nhẹ thì bóng rơi gần chân núi; ném mạnh hơn thì nó rơi xa hơn. Nếu ném đủ nhanh, mặt đất cong đi bên dưới bóng cũng nhanh như bóng rơi xuống, và quả bóng cứ rơi mãi mà không bao giờ chạm đất. Đó chính là quỹ đạo: <em>một sự rơi tự do liên tục nhưng luôn trượt khỏi mục tiêu</em>. Hành tinh đang rơi về phía Mặt Trời mọi lúc, chỉ là vận tốc ngang của nó đủ lớn để luôn trượt ra.</p><p>Càng gần Mặt Trời, lực kéo càng mạnh nên hành tinh phải chạy nhanh hơn mới không bị kéo vào — vì vậy Sao Thủy, hành tinh trong cùng, nhanh nhất.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Tám hành tinh trong một bức tranh",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA11800/PIA11800~medium.jpg",
+      "caption": "Minh hoạ của nghệ sĩ về tám hành tinh của Hệ Mặt Trời; khoảng cách giữa các hành tinh được vẽ gần hơn thực tế rất nhiều. Ảnh: NASA/JPL (phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ Trái Đất đứng yên đến Mô Hình Nhật Tâm",
+      "html": "<p>Hàng nghìn năm, người ta tin Trái Đất nằm yên ở trung tâm còn Mặt Trời và các hành tinh quay quanh. Năm 1543, Nicolaus Copernicus công bố cuốn <em>De revolutionibus orbium coelestium</em> đề xuất rằng Mặt Trời mới ở gần trung tâm và Trái Đất chỉ là một hành tinh, vừa quay quanh trục mỗi ngày vừa đi quanh Mặt Trời mỗi năm. Đó là <strong>Mô Hình Nhật Tâm</strong> (heliocentric model).</p><p>Tuy vậy, Copernicus vẫn cho quỹ đạo là hình tròn nên mô hình của ông chưa chính xác hơn mô hình cũ. Năm 1609, Johannes Kepler dùng số liệu của Tycho Brahe để chứng minh quỹ đạo Sao Hỏa là elip. Năm 1610, Galileo thấy bốn vệ tinh lớn của Sao Mộc và các pha của Sao Kim — bằng chứng rằng không phải mọi thứ đều quay quanh Trái Đất.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mỗi hành tinh một “năm” riêng",
+      "html": "<p><strong>Chu kỳ quỹ đạo</strong> (orbital period) là thời gian để một vật đi hết một vòng quanh Mặt Trời. Theo bảng số liệu của NASA: Sao Thủy 88 ngày, Sao Kim 224,7 ngày, Trái Đất 365,2 ngày, Sao Hỏa 687 ngày. Xa hơn thì dài hẳn ra: Sao Mộc 4.331 ngày (khoảng 11,9 năm Trái Đất), Sao Thổ 10.747 ngày (khoảng 29,4 năm), còn Sao Hải Vương khoảng 165 năm — nó chỉ vừa đi hết vòng đầu tiên kể từ lúc được phát hiện (1846) vào năm 2011.</p><p>Có hai lý do. Một, hành tinh xa phải đi đường dài hơn. Hai, lực kéo của Mặt Trời yếu dần theo khoảng cách nên hành tinh xa chạy chậm hơn: từ 47,4 km/s ở Sao Thủy xuống 5,4 km/s ở Sao Hải Vương (biểu đồ dưới, số liệu NASA).</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Tốc độ quỹ đạo trung bình của các hành tinh (km/s) — NASA Planetary Fact Sheet",
+      "caption": "Nguồn: NASA Goddard (NSSDCA), Planetary Fact Sheet — tốc độ quỹ đạo trung bình, đơn vị km/s.",
+      "chartData": [
+        {
+          "x": "Sao Thủy",
+          "y": 47.4
+        },
+        {
+          "x": "Sao Kim",
+          "y": 35
+        },
+        {
+          "x": "Trái Đất",
+          "y": 29.8
+        },
+        {
+          "x": "Sao Hỏa",
+          "y": 24.1
+        },
+        {
+          "x": "Sao Mộc",
+          "y": 13.1
+        },
+        {
+          "x": "Sao Thổ",
+          "y": 9.7
+        },
+        {
+          "x": "Sao Thiên Vương",
+          "y": 6.8
+        },
+        {
+          "x": "Sao Hải Vương",
+          "y": 5.4
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: tự tính tốc độ của Trái Đất",
+      "html": "<p>Chỉ cần máy tính bỏ túi. Quỹ đạo Trái Đất gần như tròn, bán kính khoảng 149,6 triệu km (1 AU).</p><ol><li><strong>Độ dài một vòng</strong> = 2π × 149,6 triệu km ≈ 940 triệu km.</li><li><strong>Thời gian một vòng</strong> = 365,25 ngày × 86.400 giây ≈ 31,56 triệu giây.</li><li><strong>Tốc độ</strong> = 940 triệu km ÷ 31,56 triệu giây ≈ <strong>29,8 km/s</strong>, khớp với bảng số liệu NASA.</li></ol><p>Đổi ra giờ: 29,8 × 3.600 ≈ 107.000 km/h. Với Sao Mộc, đường đi dài gấp khoảng 5,2 lần nhưng một vòng lâu gấp khoảng 11,9 lần, nên nó chậm hơn Trái Đất — đúng như biểu đồ.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Mùa hè là lúc Trái Đất ở gần Mặt Trời nhất.” Không đúng: theo NASA, mùa sinh ra từ độ nghiêng 23,4° của trục Trái Đất chứ không phải từ khoảng cách. Thực tế Trái Đất gần Mặt Trời nhất vào đầu tháng 1 (khoảng 147,1 triệu km) và xa nhất vào tháng 7 (khoảng 152,1 triệu km). Hiểu nhầm khác: “quỹ đạo hành tinh là hình bầu dục rất dẹt như trong sách”. Quỹ đạo Trái Đất gần như tròn (độ dẹt chỉ 0,017); hình dẹt trong sách là phóng đại. Và “hành tinh quay vòng vì không còn trọng lực”: ngược lại, chính trọng lực giữ chúng lại."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Trái Đất rồi chuyển sang Sao Mộc và Sao Thổ. Hãy so sánh độ lớn của từng quỹ đạo, để ý hành tinh nào đi hết một vòng nhanh nhất và xem Trái Đất “đuổi kịp” Sao Mộc chỉ khoảng mỗi 13 tháng như thế nào."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Quỹ đạo là sự rơi tự do liên tục quanh Mặt Trời: hấp dẫn kéo hành tinh vào, vận tốc ngang giữ nó không rơi hẳn.",
+        "Mô Hình Nhật Tâm của Copernicus (1543) đặt Mặt Trời ở trung tâm; Kepler (1609) sửa quỹ đạo tròn thành elip.",
+        "Chu kỳ quỹ đạo tăng nhanh theo khoảng cách: Sao Thủy 88 ngày, Trái Đất 365 ngày, Sao Mộc ~11,9 năm, Sao Hải Vương ~165 năm.",
+        "Trái Đất chạy với tốc độ trung bình ≈ 29,8 km/s; mùa do trục nghiêng, không do khoảng cách."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html</a></li><li>NASA Science — Orbits and Kepler's Laws: <a href=\"https://science.nasa.gov/resource/orbits-and-keplers-laws/\">https://science.nasa.gov/resource/orbits-and-keplers-laws/</a></li><li>NASA Space Place — What Causes the Seasons?: <a href=\"https://spaceplace.nasa.gov/seasons/en/\">https://spaceplace.nasa.gov/seasons/en/</a></li><li>NASA Science — Neptune facts: <a href=\"https://science.nasa.gov/neptune/facts/\">https://science.nasa.gov/neptune/facts/</a></li><li>Wikipedia — Copernican heliocentrism: <a href=\"https://en.wikipedia.org/wiki/Copernican_heliocentrism\">https://en.wikipedia.org/wiki/Copernican_heliocentrism</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html"
+    },
+    {
+      "label": "NASA Science — Orbits and Kepler's Laws",
+      "url": "https://science.nasa.gov/resource/orbits-and-keplers-laws/"
+    },
+    {
+      "label": "NASA Space Place — What Causes the Seasons?",
+      "url": "https://spaceplace.nasa.gov/seasons/en/"
+    },
+    {
+      "label": "NASA Science — Neptune facts",
+      "url": "https://science.nasa.gov/neptune/facts/"
+    },
+    {
+      "label": "Wikipedia — Copernican heliocentrism",
+      "url": "https://en.wikipedia.org/wiki/Copernican_heliocentrism"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1077
+}

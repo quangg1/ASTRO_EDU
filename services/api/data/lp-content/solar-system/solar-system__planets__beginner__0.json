@@ -1,0 +1,138 @@
+{
+  "id": "solar-system__planets__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tám người hàng xóm quanh một ngọn đèn",
+      "html": "<p>Hãy hình dung Mặt Trời là ngọn đèn giữa sân vận động, và tám thế giới chạy quanh nó trên các làn khác nhau. Người chạy ở làn trong cùng hoàn thành một vòng chỉ trong 88 ngày. Người ở làn ngoài cùng cần khoảng 164 năm.</p><p>Chúng là <strong>hành tinh</strong> của Hệ Mặt Trời. Bài này giúp bạn gọi tên đúng thứ tự, hiểu vì sao tám thế giới ấy chia thành hai nhóm rất khác nhau, và biết điều gì quyết định một vật có được gọi là hành tinh hay không.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Thứ tự của tám hành tinh tính từ Mặt Trời và khoảng cách tương đối của chúng.",
+        "Ba tiêu chí của Liên minh Thiên văn Quốc tế (IAU) để một vật được xem là hành tinh, và vì sao Sao Diêm Vương không đạt.",
+        "Sự khác nhau giữa bốn hành tinh đá bên trong và bốn hành tinh khổng lồ bên ngoài.",
+        "Thế nào là hành tinh vòng trong và hành tinh vòng ngoài khi nhìn từ Trái Đất."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thế nào thì được gọi là hành tinh?",
+      "html": "<p>Năm 2006, IAU thống nhất một định nghĩa cho Hệ Mặt Trời. Một vật là <strong>hành tinh</strong> khi nó thoả cả ba điều: (1) quay quanh Mặt Trời; (2) đủ khối lượng để lực hấp dẫn của chính nó kéo nó thành hình cầu gần tròn; (3) đã “dọn sạch” vùng quanh quỹ đạo, nghĩa là nó thống trị về mặt hấp dẫn, không còn nhiều vật cùng cỡ chia sẻ quỹ đạo.</p><p>Tám thế giới thoả cả ba điều đó, và đôi khi được gọi là <strong>hành tinh lớn</strong> để phân biệt với các vật nhỏ hơn. Sao Diêm Vương thoả điều (1) và (2) nhưng không thoả điều (3), nên được xếp vào loại hành tinh lùn — cùng với một số vật khác như Ceres. Quyết định này làm số hành tinh giảm từ chín xuống tám.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thứ tự và khoảng cách",
+      "html": "<p>Tính từ Mặt Trời ra xa, thứ tự là: <strong>Sao Thủy, Sao Kim, Trái Đất, Sao Hỏa, Sao Mộc, Sao Thổ, Sao Thiên Vương, Sao Hải Vương</strong>. Để đo khoảng cách người ta dùng <em>đơn vị thiên văn</em> (AU): 1 AU là khoảng cách trung bình Trái Đất – Mặt Trời, tức khoảng 149,6 triệu km. Theo NASA, Sao Thủy cách Mặt Trời 0,39 AU, Sao Kim 0,72 AU, Sao Hỏa 1,52 AU, Sao Mộc 5,2 AU, Sao Thổ 9,6 AU, Sao Thiên Vương 19,2 AU và Sao Hải Vương 30,1 AU.</p><p>Chú ý khoảng trống giữa Sao Hỏa và Sao Mộc: bốn hành tinh bên trong nằm khá sát nhau, rồi có bước nhảy khoảng 3,7 AU. Càng ra ngoài các hành tinh càng thưa: Sao Thiên Vương và Sao Hải Vương cách nhau gần 11 AU.</p><h4>Ví dụ: ánh sáng đi tới mỗi hành tinh mất bao lâu?</h4><p>Ánh sáng đi 299.792 km mỗi giây. Với Sao Thủy (57,9 triệu km): 57.900.000 ÷ 299.792 ≈ 193 giây, hơn 3 phút. Với Trái Đất ta có khoảng 8 phút 19 giây. Với Sao Hải Vương (4.515 triệu km): 4.515.000.000 ÷ 299.792 ≈ 15.060 giây ≈ <strong>4 giờ 11 phút</strong>. Lời chào gửi một người đứng trên Sao Hải Vương mất hơn 4 giờ mới tới nơi.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Tám hành tinh trong hình vẽ minh hoạ",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA11800/PIA11800~medium.jpg",
+      "caption": "Hình minh hoạ của nghệ sĩ về tám hành tinh: các hành tinh được vẽ gần nhau và to hơn thực tế để dễ nhìn, không đúng tỉ lệ. Ảnh: NASA/JPL (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 80
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai nhóm: đá bên trong, khổng lồ bên ngoài",
+      "html": "<p>Tám hành tinh chia thành hai nhóm khá rõ. Bốn hành tinh bên trong — Sao Thủy, Sao Kim, Trái Đất, Sao Hỏa — nhỏ, có bề mặt rắn và gọi là hành tinh đá. Bốn hành tinh bên ngoài — Sao Mộc, Sao Thổ, Sao Thiên Vương, Sao Hải Vương — to hơn nhiều và không có bề mặt rắn để đứng lên; NASA mô tả chúng là những quả cầu khí và chất lỏng quay cuồng bao quanh một lõi. Trong nhóm khổng lồ, Sao Mộc và Sao Thổ được gọi là hành tinh khí khổng lồ, còn Sao Thiên Vương và Sao Hải Vương là hành tinh băng khổng lồ.</p><p>Chênh lệch về kích thước rất lớn: đường kính Sao Mộc là 142.984 km, hơn 11 lần Trái Đất (12.756 km).</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Đường kính các hành tinh (km) — NASA Planetary Fact Sheet",
+      "caption": "Nguồn: NASA Goddard (NSSDCA), Planetary Fact Sheet (đường kính xích đạo, km).",
+      "chartData": [
+        {
+          "x": "Sao Thủy",
+          "y": 4879
+        },
+        {
+          "x": "Sao Kim",
+          "y": 12104
+        },
+        {
+          "x": "Trái Đất",
+          "y": 12756
+        },
+        {
+          "x": "Sao Hỏa",
+          "y": 6792
+        },
+        {
+          "x": "Sao Mộc",
+          "y": 142984
+        },
+        {
+          "x": "Sao Thổ",
+          "y": 120536
+        },
+        {
+          "x": "Sao Thiên Vương",
+          "y": 51118
+        },
+        {
+          "x": "Sao Hải Vương",
+          "y": 49528
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vòng trong và vòng ngoài khi nhìn từ Trái Đất",
+      "html": "<p>Các nhà thiên văn còn chia hành tinh theo vị trí so với quỹ đạo Trái Đất. <strong>Hành tinh vòng trong</strong> (inferior planet) có quỹ đạo nằm trong quỹ đạo của ta: Sao Thủy và Sao Kim. Vì chúng luôn gần Mặt Trời trên bầu trời, bạn chỉ thấy chúng vào lúc hoàng hôn hoặc rạng sáng, như “sao Hôm” và “sao Mai”.</p><p><strong>Hành tinh vòng ngoài</strong> (superior planets) có quỹ đạo nằm ngoài quỹ đạo Trái Đất: từ Sao Hỏa trở ra. Chúng có thể xuất hiện ở bất cứ hướng nào, kể cả ở phía đối diện với Mặt Trời, nên có thể quan sát được suốt đêm. Cách chia này không liên quan tới kích thước, chỉ là quỹ đạo nằm trong hay ngoài quỹ đạo của ta.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Sao Thủy gần Mặt Trời nhất nên nóng nhất.” Không đúng: theo NASA, nhiệt độ trung bình bề mặt Sao Kim khoảng 464 °C, cao hơn Sao Thủy (khoảng 167 °C), vì Sao Kim có khí quyển dày chứa nhiều CO₂ giữ nhiệt. “Sao Diêm Vương vẫn là hành tinh thứ chín”: từ 2006 nó là hành tinh lùn. “Chỉ Sao Thổ có vành”: cả bốn hành tinh khổng lồ đều có vành, nhưng vành Sao Thổ nổi bật nhất."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Trái Đất rồi kéo ra xa để thấy cả tám hành tinh. Hãy so sánh khoảng cách giữa Sao Hỏa và Sao Mộc với khoảng cách giữa các hành tinh đá, và để ý Sao Hải Vương ở xa đến mức nào."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Tám hành tinh, theo thứ tự từ Mặt Trời: Sao Thủy, Sao Kim, Trái Đất, Sao Hỏa, Sao Mộc, Sao Thổ, Sao Thiên Vương, Sao Hải Vương.",
+        "Theo IAU (2006), hành tinh quay quanh Mặt Trời, có dạng gần tròn và đã dọn sạch vùng quanh quỹ đạo; Sao Diêm Vương không thoả điều cuối cùng.",
+        "Bốn hành tinh đá nhỏ nằm trong, bốn hành tinh khổng lồ lớn hơn nhiều nằm ngoài; ánh sáng tới Sao Hải Vương mất hơn 4 giờ.",
+        "Hành tinh vòng trong (Sao Thủy, Sao Kim) có quỹ đạo nằm trong quỹ đạo Trái Đất; từ Sao Hỏa trở ra là hành tinh vòng ngoài."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>NASA Science — Planets: <a href=\"https://science.nasa.gov/solar-system/planets/\">https://science.nasa.gov/solar-system/planets/</a></li><li>NASA/JPL SSD — Planet definition (IAU 2006): <a href=\"https://ssd.jpl.nasa.gov/planets/def.html\">https://ssd.jpl.nasa.gov/planets/def.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "label": "NASA Science — Planets",
+      "url": "https://science.nasa.gov/solar-system/planets/"
+    },
+    {
+      "label": "NASA/JPL SSD — Planet definition (IAU 2006)",
+      "url": "https://ssd.jpl.nasa.gov/planets/def.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1085
+}
