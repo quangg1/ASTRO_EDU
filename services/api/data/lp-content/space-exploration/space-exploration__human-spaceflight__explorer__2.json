@@ -1,0 +1,154 @@
+{
+  "id": "space-exploration__human-spaceflight__explorer__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai mươi phút giữa lửa và dù",
+      "html": "<p>Ngày 11/12/2022, lúc 12:20 (giờ miền Đông Hoa Kỳ), khoang tàu Orion của sứ mệnh Artemis I chạm vào lớp khí quyển Trái Đất với tốc độ khoảng 25.000 mph, tức 40.000 km/h. Chưa đầy 20 phút sau, lúc 12:39:41, nó thả xuống Thái Bình Dương ngoài khơi San Diego, chậm dần dưới những chiếc dù. Ở khoảng giữa hai mốc ấy, mặt trước của khoang tàu nóng tới khoảng 5.000 °F (≈ 2.800 °C).</p><p>Giữa vũ trụ và mặt biển chỉ có một lớp vật liệu dày vài centimet: <strong>lá chắn nhiệt</strong>. Nó không “chống cháy” theo nghĩa thông thường mà là một bộ máy tiêu hao chủ động, và chính cơ chế ấy đã gây bất ngờ cho các kỹ sư sau chuyến bay Artemis I. Bài này đi từ câu hỏi năng lượng ấy đi đâu, tới cách lá chắn xử lý nó, rồi tới điều chuyến bay thật đã dạy NASA.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao trở về từ Mặt Trăng đòi hỏi lá chắn nhiệt khắc nghiệt hơn nhiều so với trở về từ quỹ đạo thấp, và cách ước lượng bằng động năng.",
+        "Ba cách chống nóng: hấp thụ nhiệt, bức xạ nhiệt (gạch của tàu con thoi) và bào mòn có kiểm soát (Avcoat, PICA).",
+        "Kỹ thuật vào khí quyển kiểu “nảy” (skip entry) của Orion giúp gì và đánh đổi gì.",
+        "Điều NASA tìm ra sau khi lá chắn Artemis I rụng từng mảng than, và Artemis II đã thay đổi gì."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Năng lượng phải bỏ đi",
+      "html": "<p>Tàu trở về phải trút hết <strong>động năng</strong> mà tên lửa đã tốn công trao cho nó. Một kilôgam vật chất bay với tốc độ v mang động năng v²/2. Một chiếc tàu ở quỹ đạo thấp bay cỡ 7,7 km/s (NASA nói trạm ISS bay “khoảng 5 dặm mỗi giây”, ở đây làm tròn), trong khi khoang Orion trở về từ Mặt Trăng vào khí quyển ở khoảng 11 km/s. Đó cũng gần là <strong>vận tốc thoát</strong> khỏi Trái Đất (≈ 11,2 km/s): một vật rơi từ xa về sẽ lao vào Trái Đất với tốc độ không kém vận tốc cần để thoát ra. Vì động năng tỉ lệ với bình phương tốc độ, tăng tốc độ chưa tới 1,5 lần đã làm năng lượng cần xử lý tăng gấp đôi.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Động năng riêng khi vào khí quyển (tốc độ 11,1 km/s)",
+      "latex": "\\begin{gathered} e_k=\\dfrac{v^{2}}{2} \\\\ v=11{,}1\\ \\text{km/s}=1{,}11\\times10^{4}\\ \\text{m/s} \\\\ e_k=\\dfrac{(1{,}11\\times10^{4})^{2}}{2}\\approx 6{,}16\\times10^{7}\\ \\text{J/kg}=61{,}6\\ \\text{MJ/kg} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc kết quả",
+      "html": "<p>Ở công thức trên, e<sub>k</sub> là động năng trên mỗi kilôgam (J/kg) và v là tốc độ so với không khí (m/s). Kết quả 61,6 MJ/kg tương đương năng lượng nổ của khoảng 14,7 kg thuốc nổ TNT (lấy 4,184 MJ/kg) cho <em>mỗi</em> kilôgam khoang tàu. Với v = 7,7 km/s, ta có e<sub>k</sub> ≈ 29,6 MJ/kg: trở về từ Mặt Trăng phải bỏ đi nhiều gấp khoảng 2,1 lần. Nhiệt đối lưu lên bề mặt còn tăng nhanh hơn, xấp xỉ theo v³ (quan hệ gần đúng trong các mô hình kinh điển như Sutton–Graves), nên tỉ lệ ở đây là (11,1 ÷ 7,7)³ ≈ 3,0 lần. Kéo thanh trượt dưới đây để thấy năng lượng riêng thay đổi thế nào theo tốc độ vào khí quyển (kết quả f(x) tính bằng MJ/kg, x tính bằng km/s).</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Động năng riêng v²/2 (MJ/kg) theo tốc độ vào khí quyển (km/s)",
+      "sliderMin": 4,
+      "sliderMax": 13,
+      "sliderStep": 0.1,
+      "sliderFormula": "x*x/2",
+      "sliderLabel": "Tốc độ vào khí quyển",
+      "sliderUnit": "km/s"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Động năng riêng v²/2 (MJ/kg) — tính từ tốc độ NASA",
+      "caption": "Nguồn: tính toán từ tốc độ ISS (~7,7 km/s, làm tròn), tốc độ vào khí quyển Artemis I (~40.000 km/h = 11,1 km/s, NASA Artemis I Press Kit) và vận tốc thoát Trái Đất (11,186 km/s, NASA Earth Fact Sheet).",
+      "chartData": [
+        {
+          "x": "Quỹ đạo thấp (7,7 km/s)",
+          "y": 29.6
+        },
+        {
+          "x": "Artemis I vào khí quyển (11,1 km/s)",
+          "y": 61.6
+        },
+        {
+          "x": "Vận tốc thoát (11,19 km/s)",
+          "y": 62.6
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Lá chắn nhiệt chống nóng bằng cách nào?",
+      "html": "<p>Điều đầu tiên cần bỏ là hình dung “ma sát làm nóng”. Ở tốc độ siêu thanh, khoang tàu đẩy không khí ra trước nhanh hơn không khí kịp tránh, tạo thành một <strong>sóng xung kích</strong> hình cung. Khí bị nén đột ngột sau sóng này nóng lên dữ dội. Đáy khoang được thiết kế tù, bẹt chính là để sóng xung kích đứng cách bề mặt một khoảng, nhờ đó phần lớn nhiệt bị khí cuốn đi chứ không truyền hết vào tàu. Phần còn lại truyền vào lá chắn bằng đối lưu và bức xạ, và đó là phần vật liệu phải xử lý.</p><p>Có ba hướng thiết kế. <strong>Hấp thụ nhiệt</strong> (khối kim loại chịu nhiệt) nặng và chỉ hợp với bài toán nhẹ nhàng. <strong>Bức xạ nhiệt</strong>: tàu con thoi dùng gạch silica độ dẫn nhiệt rất thấp, phủ lớp đen phát xạ cao để tản nhiệt ra ngoài; vị trí nóng nhất như mũi và mép cánh dùng vật liệu carbon–carbon gia cường, chịu được bề mặt tới khoảng 3.000 °F. Cách này tái sử dụng được nhưng chỉ khả thi ở tốc độ quỹ đạo, gần 17.000 mph. Còn khi tốc độ lên tới 25.000 mph, người ta chuyển sang <strong>bào mòn</strong> (ablation): vật liệu được phép cháy dần.</p><p>Vật liệu bào mòn như <strong>Avcoat</strong> (dùng trên Apollo và Orion) và PICA (carbon xốp tẩm nhựa phenolic, do NASA Ames phát triển cho tàu Stardust, nơi mốc vào khí quyển nhanh nhất lịch sử là 12,9 km/s năm 2006) hoạt động theo ba bước: bề mặt nóng lên và nhựa bị phân huỷ thành khí; phần còn lại thành lớp than xốp cách nhiệt, nhiệt độ giảm mạnh theo chiều sâu; khí thoát ra thổi vào lớp biên làm giảm nhiệt truyền tới. Nhiệt được lấy đi cùng với vật chất bị mất. Lớp chắn của Apollo dày khoảng 3 inch ở đáy và chưa tới nửa inch ở một phần hông, phân bố theo tải nhiệt tính được, và gồm khoảng 330.000 ô tổ ong mà thợ phải bơm nhựa vào từng ô. Lá chắn Orion rộng 16,5 ft (≈ 5 m), từng là lá chắn lớn nhất từng chế tạo; ở Artemis IV nó gồm hơn 180 khối Avcoat dán lên khung.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Lá chắn nhiệt Orion rộng 16,5 ft được lắp vào khoang tàu",
+      "imageUrl": "https://images-assets.nasa.gov/image/jsc2022e044003/jsc2022e044003~medium.jpg",
+      "caption": "Lá chắn nhiệt Orion (rộng 16,5 ft) được gắn vào khoang tàu thử nghiệm EFT-1 ngày 30/5/2014; khi đó nó làm từ một khối Avcoat liền. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vào khí quyển kiểu nảy và vết than rụng của Artemis I",
+      "html": "<p>Khác với Apollo lao thẳng một lần, Orion dùng <strong>skip entry</strong>: khoang chạm tầng cao khí quyển, lực nâng từ hình dạng lệch tâm đẩy nó bật trở ra, rồi nó rơi xuống lần cuối. NASA mô tả hai đợt giảm tốc mỗi đợt cỡ 4 g, và cách này kéo dài tầm bay: Apollo chỉ chỉnh được tối đa khoảng 1.725 dặm quanh điểm vào, Orion tới 5.524 dặm, cho phép hạ cánh về lục địa Hoa Kỳ vào bất kỳ thời điểm nào trong tháng. Đổi lại, nhiệt bị chia thành hai đợt với một quãng nghỉ ở giữa.</p><p>Sau chuyến bay, lá chắn Artemis I cho thấy lớp than rụng từng mảng ở nhiều chỗ, không đều như dự đoán. NASA lấy khoảng 200 mẫu Avcoat tại Trung tâm Marshall, chạy tám đợt thử nhiệt (121 phép thử) và hai đợt thử đường hầm gió siêu thanh. Kết luận công bố tháng 12/2024: khí sinh ra khi vật liệu bào mòn <em>không thoát ra được</em> vì Avcoat thiếu độ thấm khí (permeability). Ở quãng nghỉ giữa hai lần nhảy, nhiệt tích dần vào trong vật liệu; áp suất khí tăng, làm nứt lớp than và bong từng mảng. Thử trên mặt đất trước đó không thấy lỗi vì dùng tốc độ gia nhiệt cao hơn nhiều, đủ để lớp than thấm khí bị bào mòn và xả áp. Những vùng Avcoat vốn thấm khí từ trước chuyến bay không nứt. Nhiệt độ cabin được ghi nhận quanh mức giữa 70 độ F, và NASA đánh giá phi hành đoàn sẽ an toàn nếu có mặt.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Thử hồ quang plasma với khối Avcoat thấm và không thấm khí",
+      "imageUrl": "https://images-assets.nasa.gov/image/jsc2024e078233/jsc2024e078233~medium.jpg",
+      "caption": "Một khối Avcoat thử xung nhiệt trong buồng hồ quang plasma (arc jet) tại Trung tâm Nghiên cứu Ames; khối có phần thấm khí (trên) và không thấm khí (dưới) để so sánh. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Artemis II và tương lai: cái đã biết, cái còn mở",
+      "html": "<p>Với lá chắn Artemis II đã chế tạo sẵn, NASA không thay vật liệu mà thay đường vào: theo bản tóm tắt kỹ thuật của NASA, Artemis II bay quỹ đạo điều chỉnh <em>không có</em> đoạn nảy, nhằm giảm điều kiện gây nứt, và hạ cánh ngày 10/4/2026 với lượng than mất “giảm đáng kể”. Từ Artemis III trở đi, NASA định dùng Avcoat thấm khí hơn, khối sản xuất tại Michoud. Điều đã xác lập: nguyên nhân là độ thấm thấp cộng nhiệt tích tụ. Điều còn là kỹ thuật chứ chưa là kết luận cuối: mức dự phòng an toàn của từng cấu hình, và việc lá chắn thấm khí qua đủ chuẩn chất lượng hay không vẫn nằm trong chương trình thẩm định. Số liệu chi tiết từ các cảm biến không được công bố hết trong các nguồn dưới đây.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Tàu nóng lên vì ma sát với không khí.” Chủ yếu là không: nguồn nhiệt chính là khí bị nén sau sóng xung kích. “Lá chắn bị mòn nghĩa là hỏng.” Không: bào mòn là cơ chế thiết kế; vấn đề của Artemis I là lớp than rụng không đều, không phải việc vật liệu bị mất đi. “Càng nhiều lớp cách nhiệt càng an toàn.” Không hẳn: lá chắn quá dày làm tàu nặng, và Artemis I cho thấy ngay cả vật liệu có nhiều lịch sử vẫn có thể hỏng theo cách mới khi điều kiện (đường nảy) thay đổi."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Orion Artemis I rồi so sánh khoảng cách và quỹ đạo của tàu với Mặt Trăng và Trái Đất: chú ý đoạn cuối hành trình, khi tàu lao từ khoảng cách Mặt Trăng về phía Trái Đất, để hình dung vì sao tốc độ khi vào khí quyển lại gần vận tốc thoát."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Vào khí quyển từ Mặt Trăng ở ~11 km/s (động năng ~62 MJ/kg, gấp ~2 lần so với từ quỹ đạo thấp) là bài toán khó nhất của lá chắn nhiệt.",
+        "Nhiệt đến từ khí nén sau sóng xung kích; vật liệu bào mòn (Avcoat, PICA) thoát nhiệt bằng cách phân huỷ có kiểm soát, tạo lớp than cách nhiệt.",
+        "Skip entry của Orion kéo dài tầm hạ cánh và tạo hai đợt giảm tốc ~4 g, nhưng làm nhiệt tích tụ giữa hai lần nảy.",
+        "Avcoat không thấm khí làm áp suất tăng, nứt và rụng than ở Artemis I; Artemis II bỏ đoạn nảy, các tàu sau dùng Avcoat thấm khí hơn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA — Artemis I Press Kit: <a href=\"https://www.nasa.gov/artemis-i-press-kit/\">https://www.nasa.gov/artemis-i-press-kit/</a></li><li>NASA — Orion Spacecraft to Test New Entry Technique on Artemis I Mission: <a href=\"https://www.nasa.gov/missions/orion-spacecraft-to-test-new-entry-technique-on-artemis-i-mission/\">https://www.nasa.gov/missions/orion-spacecraft-to-test-new-entry-technique-on-artemis-i-mission/</a></li><li>NASA — NASA Identifies Cause of Artemis I Orion Heat Shield Char Loss: <a href=\"https://www.nasa.gov/missions/artemis/nasa-identifies-cause-of-artemis-i-orion-heat-shield-char-loss/\">https://www.nasa.gov/missions/artemis/nasa-identifies-cause-of-artemis-i-orion-heat-shield-char-loss/</a></li><li>NASA NTRS — Under Pressure: The Artemis I Heatshield Char Loss Investigation and Artemis II’s Successful Entry: <a href=\"https://ntrs.nasa.gov/citations/20260006849\">https://ntrs.nasa.gov/citations/20260006849</a></li><li>NASA — Thermal Protection Materials Branch, Low Density Ablators (PICA): <a href=\"https://www.nasa.gov/general/thermal-protection-materials-branch-low-density-ablators\">https://www.nasa.gov/general/thermal-protection-materials-branch-low-density-ablators</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA — Artemis I Press Kit",
+      "url": "https://www.nasa.gov/artemis-i-press-kit/"
+    },
+    {
+      "label": "NASA — Orion Spacecraft to Test New Entry Technique on Artemis I Mission",
+      "url": "https://www.nasa.gov/missions/orion-spacecraft-to-test-new-entry-technique-on-artemis-i-mission/"
+    },
+    {
+      "label": "NASA — NASA Identifies Cause of Artemis I Orion Heat Shield Char Loss",
+      "url": "https://www.nasa.gov/missions/artemis/nasa-identifies-cause-of-artemis-i-orion-heat-shield-char-loss/"
+    },
+    {
+      "label": "NASA NTRS — Under Pressure: The Artemis I Heatshield Char Loss Investigation and Artemis II’s Successful Entry",
+      "url": "https://ntrs.nasa.gov/citations/20260006849"
+    },
+    {
+      "label": "NASA — Thermal Protection Materials Branch, Low Density Ablators (PICA)",
+      "url": "https://www.nasa.gov/general/thermal-protection-materials-branch-low-density-ablators"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1646
+}

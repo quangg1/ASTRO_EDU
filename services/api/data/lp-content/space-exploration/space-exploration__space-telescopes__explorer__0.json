@@ -1,0 +1,174 @@
+{
+  "id": "space-exploration__space-telescopes__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai chiếc đèn pha trên Mặt Trăng",
+      "html": "<p>Hãy tưởng tượng hai chiếc đèn pha đặt trên Mặt Trăng, cách nhau 100 mét. Từ Trái Đất, chúng cách 384.400 km. Có kính nào tách được chúng thành hai điểm sáng riêng biệt không? Câu trả lời của Hubble là: gần như có, vì mức tách nhỏ nhất của nó ở ánh sáng thấy được tương ứng khoảng 98 mét ở khoảng cách đó. Con số ấy không phụ thuộc vào độ phóng đại hay chất lượng ảnh, mà vào một quan hệ rất gọn giữa kích thước gương và bước sóng.</p><p>Khí quyển nhoè ảnh là chuyện của mặt đất. Bài này đi sâu hơn: ngay cả khi không có khí quyển, ánh sáng vẫn có một giới hạn tự nhiên do bản chất sóng, và giới hạn đó cho biết vì sao gương phải to, vì sao Webb phải rộng 6,5 m, và vì sao Webb ở bước sóng dài không nhất thiết sắc hơn Hubble.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Độ phân giải góc là gì và cách đo nó bằng giây cung (arcsecond).",
+        "Công thức nhiễu xạ θ ≈ 1,22 λ/D: vì sao độ mở (aperture) lớn cho ảnh sắc và bước sóng dài làm ảnh nhoè hơn.",
+        "So sánh định lượng Hubble (2,4 m) và Webb (6,5 m) ở nhiều bước sóng, và vì sao mắt ta, kính mặt đất lớn và kính không gian khác nhau xa đến thế.",
+        "Phân biệt độ phân giải (chi tiết nhỏ nhất) với khả năng thu sáng (nhìn thấy vật mờ), hai khái niệm hay bị lẫn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Độ phân giải góc và đơn vị giây cung",
+      "html": "<p><strong>Độ phân giải góc</strong> là góc nhỏ nhất mà hai điểm sáng phải cách nhau để kính còn thấy chúng là hai điểm riêng. Thiên văn dùng góc vì khoảng cách tới vật thường không biết hoặc không đổi được. Đơn vị quen thuộc là <strong>giây cung</strong> (arcsecond, ký hiệu ″): 1 độ = 60 phút cung = 3600 giây cung, nên 1″ = 1/3600° ≈ 4,848 × 10⁻⁶ rad.</p><p>Với góc nhỏ, kích thước thật s của chi tiết nhìn dưới góc θ ở khoảng cách d là s ≈ θ × d (θ tính bằng radian). Ví dụ 1″ ở khoảng cách 1 km ứng với chỉ khoảng 4,8 mm. Mắt người, với đồng tử rộng cỡ 7 mm, chỉ phân giải khoảng một phút cung, tức 60″, nên mọi kính viễn vọng đều là cách “mở rộng” đồng tử đó.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhiễu xạ: giới hạn do bản chất sóng của ánh sáng",
+      "html": "<p>Khi sóng ánh sáng đi qua một lỗ tròn, ví dụ khẩu độ của kính, nó nhiễu xạ và ảnh của một điểm sáng không còn là điểm mà là một đốm tròn với các vòng mờ quanh nó (đĩa Airy). Lỗ càng nhỏ và sóng càng dài, đốm càng rộng. Hai ngôi sao cách nhau quá gần sẽ có hai đốm chồng lên nhau và nhoà thành một.</p><p>Theo <em>tiêu chí Rayleigh</em>, hai điểm sáng được coi là vừa phân giải được khi đỉnh đốm này nằm trên vòng tối đầu tiên của đốm kia. Với khẩu độ tròn đường kính D (độ mở) và bước sóng λ, góc đó là công thức dưới đây.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Giới hạn nhiễu xạ (tiêu chí Rayleigh)",
+      "latex": "\\begin{gathered} \\theta_{\\mathrm{rad}} \\approx 1{,}22\\,\\dfrac{\\lambda}{D} \\\\ \\theta_{\\prime\\prime} = 206265 \\times 1{,}22\\,\\dfrac{\\lambda}{D} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc công thức",
+      "html": "<p>Trong công thức, λ là bước sóng và D là đường kính độ mở, cùng đơn vị (mét); θ<sub>rad</sub> là góc tính bằng radian, còn hệ số 206265 đổi radian sang giây cung (θ<sub>″</sub>). Góc nhỏ hơn nghĩa là ảnh sắc hơn. Hai điều rút ra ngay: <strong>D tăng gấp đôi thì góc giảm một nửa</strong>, và <strong>λ tăng gấp đôi thì góc cũng tăng gấp đôi</strong>. Kéo thanh trượt dưới đây để thấy gương càng to thì giới hạn càng nhỏ.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Giới hạn nhiễu xạ θ (giây cung) của gương đường kính D (mét) ở bước sóng 550 nm",
+      "sliderMin": 0.1,
+      "sliderMax": 40,
+      "sliderStep": 0.1,
+      "sliderFormula": "1.22*0.00000055/x*206265",
+      "sliderLabel": "Đường kính D",
+      "sliderUnit": "m"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính từng bước: Hubble nhìn Mặt Trăng",
+      "html": "<p>Hubble có D = 2,4 m. Ở λ = 500 nm = 5 × 10⁻⁷ m:</p><ul><li>θ ≈ 1,22 × 5 × 10⁻⁷ ÷ 2,4 ≈ 2,54 × 10⁻⁷ rad.</li><li>Đổi sang giây cung: 2,54 × 10⁻⁷ × 206265 ≈ <strong>0,052″</strong>, khớp với con số khoảng 0,05″ mà NASA nêu cho Hubble.</li><li>Ở khoảng cách Mặt Trăng 384.400 km: s ≈ 2,54 × 10⁻⁷ × 384.400 km ≈ 0,098 km, tức khoảng <strong>98 m</strong>. Vì thế hai chiếc đèn pha cách nhau 100 m ở đầu bài vừa đủ để Hubble nhìn thấy là hai điểm.</li></ul><p>Cũng theo NASA, kính Webb đạt cỡ 0,03″ ở 0,6 µm. Tính theo công thức với D = 6,5 m ra khoảng 0,023″; chênh lệch nhỏ cho thấy các con số này là giới hạn lý thuyết, còn độ sắc thực tế phụ thuộc cách định nghĩa (đỉnh Rayleigh hay bề rộng đốm), chất lượng gương và cách lấy mẫu của máy ảnh.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Hai kính 10 m của đài Keck trên Mauna Kea",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA04494/PIA04494~small.jpg",
+      "caption": "Đài thiên văn W. M. Keck trên đỉnh Mauna Kea, Hawaii, gồm hai kính rộng 10 m. Ở bước sóng thấy được, giới hạn nhiễu xạ của gương 10 m chỉ cỡ 0,014″, nhưng khí quyển nhoè ảnh tới cỡ 0,4″ nếu không dùng quang học thích nghi. Ảnh: NASA/JPL (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Webb hay Hubble: bước sóng cũng quan trọng không kém",
+      "html": "<p>Webb có gương rộng gần 2,7 lần Hubble (6,5 m so với 2,4 m), nhưng nó quan sát bước sóng dài hơn nhiều. Vì θ tỉ lệ với λ ÷ D nên chỉ riêng tỉ số này mới quyết định. Ở 2 µm, Webb đạt khoảng 0,077″, cỡ độ sắc của Hubble ở ánh sáng thấy được, vì λ tăng 4 lần còn D chỉ tăng 2,7 lần. Ở 5 µm giới hạn lên 0,19″ và ở 21 µm là khoảng 0,81″: mờ hơn Hubble nhiều lần, dù vẫn là bức ảnh hồng ngoại sắc nét nhất có thể có ở bước sóng ấy với gương cỡ này.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Giới hạn nhiễu xạ 1,22λ/D (giây cung) — Hubble D = 2,4 m, Webb D = 6,5 m (tính từ số liệu NASA)",
+      "caption": "Nguồn: tính theo tiêu chí Rayleigh với D = 2,4 m (Hubble) và D = 6,5 m (Webb) theo NASA; bước sóng như ghi trên trục.",
+      "chartData": [
+        {
+          "x": "Hubble 0,5 µm",
+          "y": 0.052
+        },
+        {
+          "x": "Webb 0,6 µm",
+          "y": 0.023
+        },
+        {
+          "x": "Webb 2 µm",
+          "y": 0.077
+        },
+        {
+          "x": "Webb 5 µm",
+          "y": 0.194
+        },
+        {
+          "x": "Webb 21 µm",
+          "y": 0.813
+        }
+      ]
+    },
+    {
+      "type": "slider",
+      "title": "Giới hạn nhiễu xạ θ (giây cung) của kính Webb (D = 6,5 m) theo bước sóng λ (µm)",
+      "sliderMin": 0.5,
+      "sliderMax": 28,
+      "sliderStep": 0.5,
+      "sliderFormula": "1.22*x*0.000001/6.5*206265",
+      "sliderLabel": "Bước sóng λ",
+      "sliderUnit": "µm"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ mặt đất: khi khí quyển khoá độ phân giải",
+      "html": "<p>Trên mặt đất, nhiễu xạ hiếm khi là giới hạn thật. Tài liệu của đài Gemini ghi seeing trung vị ở Mauna Kea khoảng 0,43″ ở bước sóng 0,55 µm. Từ công thức đảo ngược D = 1,22 λ ÷ θ với θ = 0,43″ = 2,08 × 10⁻⁶ rad: D ≈ 1,22 × 5,5 × 10⁻⁷ ÷ 2,08 × 10⁻⁶ ≈ 0,32 m. Nói cách khác, ở điều kiện trung vị, ảnh của gương 10 m Keck sắc cỡ gương chỉ 32 cm, kém giới hạn nhiễu xạ của nó (khoảng 0,014″) cỡ 30 lần. Quang học thích nghi bù một phần, và cũng chính vì thế các kính không gian vẫn hơn hẳn ở ánh sáng thấy được.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Độ phân giải khác với khả năng thu sáng",
+      "html": "<p>Độ phân giải tỉ lệ <em>nghịch</em> với D, còn lượng ánh sáng thu được tỉ lệ với <em>diện tích</em> gương, tức D². Webb có diện tích thu sáng khoảng 25 m² so với 4,55 m² của Hubble, gấp khoảng 5,6 lần: bằng (6,5 ÷ 2,4)² ≈ 7,3 nếu gương tròn đầy đủ, nhưng thực tế nhỏ hơn vì gương Webb gồm các mảnh lục giác có khe hở và có các thanh đỡ che bớt. Diện tích lớn giúp thấy vật mờ hơn trong cùng thời gian phơi sáng; D lớn giúp tách chi tiết nhỏ hơn. Hai lợi ích cùng đến từ một tấm gương lớn, nhưng không phải là một.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Kính càng phóng đại nhiều thì càng thấy rõ.” Không: độ phóng đại chỉ làm to ảnh; chi tiết nhỏ nhất bị khoá bởi D và λ. “Gương to hơn thì luôn sắc hơn.” Không: trên mặt đất, seeing có thể khoá độ phân giải ở mức vài chục cm; và ở bước sóng dài hơn thì cần gương to hơn mới giữ được độ sắc. “0,05″ là giới hạn cứng.” Không hẳn: 1,22λ/D là tiêu chí quy ước; xử lý ảnh có thể khai thác thêm một chút, nhưng không tạo ra chi tiết vốn không có trong dữ liệu."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Kính viễn vọng Hubble, rồi James Webb. Đặt hai kính cạnh nhau, so tỉ lệ kích thước gương (6,5 m so với 2,4 m, tức khoảng 2,7 lần) và nhớ rằng độ phân giải tỉ lệ nghịch với D nhưng tỉ lệ thuận với bước sóng λ mà mỗi kính quan sát."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Độ phân giải góc đo bằng giây cung (1″ = 1/3600°); với khẩu độ tròn, giới hạn nhiễu xạ là θ ≈ 1,22 λ/D.",
+        "Hubble (2,4 m) ở 500 nm đạt khoảng 0,052″, tương ứng khoảng 98 m trên Mặt Trăng; Webb (6,5 m) đạt 0,077″ ở 2 µm và 0,81″ ở 21 µm.",
+        "Webb sắc hơn Hubble ở cùng bước sóng nhưng nhìn ở bước sóng dài hơn nên không nhất thiết sắc hơn trong ảnh.",
+        "Trên mặt đất, seeing khoảng 0,43″ ở Mauna Kea khoá độ sắc ở mức của gương cỡ 30 cm nếu không có quang học thích nghi.",
+        "Độ phân giải tỉ lệ nghịch với D, còn khả năng thu sáng tỉ lệ với diện tích gương."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Telescope overview (Webb và Hubble): <a href=\"https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview\">https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview</a></li><li>NASA Science — Webb fact sheet: <a href=\"https://science.nasa.gov/mission/webb/fact-sheet\">https://science.nasa.gov/mission/webb/fact-sheet</a></li><li>Gemini Observatory — Image Quality (Mauna Kea) fact sheet: <a href=\"https://webarchive.gemini.edu/media/factsheets/imagequality.html\">https://webarchive.gemini.edu/media/factsheets/imagequality.html</a></li><li>OpenStax University Physics Vol. 3 — Circular Apertures and Resolution: <a href=\"https://openstax.org/books/university-physics-volume-3/pages/4-5-circular-apertures-and-resolution\">https://openstax.org/books/university-physics-volume-3/pages/4-5-circular-apertures-and-resolution</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Telescope overview (Webb và Hubble)",
+      "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview"
+    },
+    {
+      "label": "NASA Science — Webb fact sheet",
+      "url": "https://science.nasa.gov/mission/webb/fact-sheet"
+    },
+    {
+      "label": "Gemini Observatory — Image Quality (Mauna Kea) fact sheet",
+      "url": "https://webarchive.gemini.edu/media/factsheets/imagequality.html"
+    },
+    {
+      "label": "OpenStax University Physics Vol. 3 — Circular Apertures and Resolution",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/4-5-circular-apertures-and-resolution"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1462
+}

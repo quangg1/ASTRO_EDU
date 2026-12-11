@@ -1,0 +1,153 @@
+{
+  "id": "space-exploration__space-telescopes__explorer__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chiếc kính không được phép tự phát sáng",
+      "html": "<p>Hãy tưởng tượng bạn muốn chụp một ngọn nến cách xa hàng cây số, nhưng máy ảnh của bạn lại là một cái bóng đèn đang bật ngay trước ống kính. Kính viễn vọng hồng ngoại ở nhiệt độ phòng cũng ở tình thế ấy: bản thân gương, giá đỡ và vỏ của nó phát ra <strong>tia hồng ngoại</strong> đủ mạnh để át đi tín hiệu yếu ớt của thiên hà xa. Vì vậy, kính hồng ngoại phải lạnh, thậm chí lạnh hơn bất cứ thứ gì trong nhà bạn hàng trăm độ.</p><p>Bài này giải thích tại sao, tính bằng số xem “lạnh” là lạnh đến mức nào, và so sánh các cách làm lạnh mà Spitzer, Herschel và Webb đã chọn, mỗi cách có giá phải trả riêng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao mọi vật có nhiệt độ đều phát ra hồng ngoại và nhiệt độ của kính quyết định mức nhiễu nền.",
+        "Công thức Planck cho thấy hạ nhiệt độ vài lần có thể làm giảm bức xạ nền hàng chục bậc độ lớn.",
+        "Ba chiến lược làm lạnh: bình khí heli lỏng (Spitzer, Herschel), tấm chắn nắng thụ động và máy làm lạnh kín (Webb).",
+        "Vì sao Webb có nhiều mức nhiệt khác nhau, từ hơn 380 K ở lớp ngoài tới khoảng 6 K ở máy dò MIRI."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mọi vật ấm đều phát sáng, và độ sáng phụ thuộc rất mạnh vào nhiệt độ",
+      "html": "<p>Nhiệt độ trong vật lý được đo bằng <strong>kelvin</strong> (K), với 0 K = −273,15 °C là nhiệt độ thấp nhất có thể. Một vật ở T kelvin phát ra bức xạ nhiệt có phổ gần với phổ vật đen, và theo định luật dịch chuyển Wien, bước sóng mạnh nhất là λ<sub>max</sub> ≈ 2898 ÷ T micrômét. Với vật ở 300 K (phòng ấm), λ<sub>max</sub> ≈ 9,7 µm; ở 100 K là khoảng 29 µm; ở 40 K khoảng 72 µm. Vì thế kính hồng ngoại trung quan sát vào đúng vùng “chói” nhất của chính nó khi để ấm.</p><p>Điều quan trọng không chỉ là đỉnh phổ mà là <em>độ sáng ở bước sóng quan sát</em>. Công thức Planck cho biết độ sáng đó giảm rất nhanh khi lạnh đi, vì nhiệt độ nằm trong số mũ.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ sáng phổ của vật đen và tỉ số giữa hai nhiệt độ",
+      "latex": "\\begin{gathered} B_\\lambda(T) \\propto \\dfrac{1}{e^{c_2/(\\lambda T)}-1}, \\quad c_2 = \\dfrac{hc}{k_B} \\approx 14388\\ \\mathrm{\\mu m\\,K} \\\\ \\dfrac{B_\\lambda(T_1)}{B_\\lambda(T_2)} = \\dfrac{e^{c_2/(\\lambda T_2)}-1}{e^{c_2/(\\lambda T_1)}-1} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc công thức và ví dụ tính số",
+      "html": "<p>Trong công thức, B<sub>λ</sub> là độ sáng phổ (công suất phát ra trên mỗi đơn vị diện tích, góc khối và bước sóng) của vật đen ở nhiệt độ T và bước sóng λ (µm); h là hằng số Planck, c là tốc độ ánh sáng, k<sub>B</sub> là hằng số Boltzmann. Đây là so sánh tương đối giữa hai nhiệt độ; gương thật có độ phát xạ nhỏ hơn vật đen lý tưởng nên mức tuyệt đối thấp hơn, nhưng cùng quy luật.</p><p><strong>Ví dụ ở λ = 10 µm</strong>, c<sub>2</sub>/λ ≈ 1438,8 K:</p><ul><li>T = 300 K: c<sub>2</sub>/(λT) ≈ 4,80, e<sup>4,80</sup> − 1 ≈ 120.</li><li>T = 40 K: c<sub>2</sub>/(λT) ≈ 36,0, e<sup>36,0</sup> ≈ 4,2 × 10<sup>15</sup>.</li><li>Tỉ số B(40 K) ÷ B(300 K) ≈ 120 ÷ 4,2 × 10<sup>15</sup> ≈ <strong>2,9 × 10<sup>−14</sup></strong>: hạ từ 300 K xuống 40 K, tức chỉ lạnh đi 7,5 lần, nhưng bức xạ nền ở 10 µm giảm hơn 13 bậc độ lớn.</li></ul>"
+    },
+    {
+      "type": "slider",
+      "title": "log₁₀ của tỉ số bức xạ vật đen ở 10 µm: B(T) ÷ B(300 K), theo nhiệt độ T (kelvin)",
+      "sliderMin": 5,
+      "sliderMax": 300,
+      "sliderStep": 5,
+      "sliderFormula": "Math.log10((Math.pow(2.718281828459045,14387.77/(10*300))-1)/(Math.pow(2.718281828459045,14387.77/(10*x))-1))",
+      "sliderLabel": "Nhiệt độ T",
+      "sliderUnit": "K"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ý nghĩa của thanh trượt",
+      "html": "<p>Kết quả f(x) là logarit thập phân của tỉ số: −13,5 nghĩa là bức xạ chỉ bằng 10<sup>−13,5</sup> lần mức ở 300 K. Ở 100 K còn khoảng 10<sup>−4,2</sup>; ở 40 K, khoảng 10<sup>−13,5</sup>. Với máy dò (detector) còn có một lý do nữa để lạnh: photon hồng ngoại trung ở 10 µm có năng lượng khoảng 0,124 eV, mà năng lượng nhiệt k<sub>B</sub>T ở 300 K đã là 0,0259 eV, chỉ kém năm lần, nên nhiệt tự nó có thể kích thích các hạt tải điện và tạo tín hiệu giả. Ở 6,2 K, k<sub>B</sub>T chỉ khoảng 0,0005 eV, nhỏ hơn năng lượng photon khoảng 230 lần.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chiến lược 1: mang theo bình chất làm lạnh",
+      "html": "<p>Kính Spitzer (gương 85 cm, phóng ngày 25/8/2003) được làm lạnh tới khoảng 5 K bằng 360 lít heli lỏng. Heli bay hơi dần và cạn ngày 15/5/2009, gần sáu năm sau khi phóng. Từ đó Spitzer bước vào “nhiệm vụ nóng” (Warm Mission) và chỉ còn dùng hai kênh bước sóng ngắn nhất của camera IRAC, tiếp tục đến khi ngừng hoạt động ngày 30/1/2020.</p><p>Herschel của ESA (gương 3,5 m, phóng 14/5/2009) mang hơn 2.300 lít heli lỏng, làm lạnh các máy dò xuống −271 °C. Heli cạn ngày 29/4/2013, sau hơn ba năm quan sát, và Herschel ngừng làm việc. Điểm chung của hai kính này: <strong>tuổi thọ bị chặn bởi lượng chất làm lạnh</strong>. Mang thêm nhiều heli thì tàu nặng và đắt hơn.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Máy làm lạnh MIRI của Webb",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA20686/PIA20686~medium.jpg",
+      "caption": "Kỹ thuật viên kiểm tra một bộ phận của máy làm lạnh (cryocooler) cho Mid-Infrared Instrument (MIRI) trên kính Webb. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chiến lược 2 và 3: che nắng, rồi làm lạnh bằng máy",
+      "html": "<p>Webb chọn cách khác. Tấm chắn nắng 5 lớp, rộng khoảng 21 m × 14 m, giữ cho mặt hướng Mặt Trời nóng khoảng 383 K, trong khi lớp lạnh nhất chỉ khoảng 36 K (theo mô hình); kính và các máy ảnh hồng ngoại gần được giữ dưới 50 K mà không cần chất lỏng làm lạnh. Mỗi lớp lạnh hơn lớp trước, chân không giữa các lớp cách nhiệt tốt, và nhiệt được bức xạ ra khoảng trống giữa các lớp. Nhờ L2, tấm chắn che cùng lúc Mặt Trời, Trái Đất và Mặt Trăng.</p><p>Nhưng máy dò MIRI (bước sóng khoảng 4,9–28,8 µm) cần dưới 7 K, thấp hơn nhiều so với 37–40 K của gương. Khi MIRI nằm trong bóng tấm chắn, nó chỉ nguội xuống khoảng 90 K; muốn xuống dưới 7 K phải dùng máy làm lạnh chạy bằng điện. Máy này làm lạnh theo hai tầng: ống xung (pulse tube) hạ xuống khoảng 14 K, rồi heli giãn nở qua một lỗ nhỏ (hiệu ứng Joule–Thomson) hạ tiếp xuống khoảng 6 K. Ngày 7/4/2022, MIRI đạt nhiệt độ vận hành dưới 7 K, sau đó chạm 6,4 K; nhiệt độ danh định của máy dò khoảng 6,2 K.</p><p>Máy làm lạnh của Webb là hệ kín, heli tuần hoàn mà không bị tiêu hao, nên tuổi thọ bị giới hạn bởi mài mòn chi tiết chuyển động và điện tử, không phải bởi lượng chất làm lạnh như Spitzer và Herschel.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Các mức nhiệt độ trong kính Webb (kelvin) — NASA",
+      "caption": "Nguồn: NASA Science (Webb's sunshield; Webb's cryocooler): lớp 1 tấm chắn nắng (tối đa, mô hình), gương và máy ảnh hồng ngoại gần (khoảng 37 K), máy dò MIRI (danh định).",
+      "chartData": [
+        {
+          "x": "Lớp 1 tấm chắn (phía nắng)",
+          "y": 383
+        },
+        {
+          "x": "Gương và máy ảnh hồng ngoại gần",
+          "y": 37
+        },
+        {
+          "x": "Máy dò MIRI",
+          "y": 6.2
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đánh đổi: không có chiến lược nào miễn phí",
+      "html": "<p>Làm lạnh thụ động đòi hỏi quỹ đạo mà Mặt Trời, Trái Đất (nhiệt độ cỡ 288 K, một nguồn hồng ngoại lớn) và Mặt Trăng luôn nằm cùng một phía; vì thế Webb ở điểm L2 cách khoảng 1,5 triệu km, và không thể sửa như Hubble. Làm lạnh bằng bình heli thì tuổi thọ có hạn. Máy làm lạnh kín cần điện và các chi tiết chuyển động phải hoạt động bền suốt nhiều năm. Hubble nhìn từ 0,115 đến 2,5 µm thì không cần cầu kỳ như vậy: ở 2,5 µm, bức xạ nền của một vật 300 K yếu hơn ở 10 µm khoảng 1,8 triệu lần, một mức mà máy dò vùng đó chịu được.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Kính phải lạnh để khỏi bị nóng hỏng.” Không: kính được làm lạnh để nó không tự phát hồng ngoại làm nhiễu phép đo, chứ không chỉ để bảo vệ linh kiện. “Không gian rất lạnh nên kính tự nguội.” Không: chân không gần như không dẫn nhiệt, một vật dưới nắng Mặt Trời nóng lên đáng kể (lớp 1 tấm chắn của Webb đạt khoảng 383 K), nên cần tấm chắn. “Có thể làm lạnh tới 0 K.” Không: máy dò MIRI đạt khoảng 6 K, mức rất thấp nhưng vẫn hơn 0 K vài kelvin."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Kính viễn vọng James Webb. Hãy tìm tấm chắn nắng nằm giữa Mặt Trời và kính: phía có Mặt Trời là phía nóng (khoảng 383 K), còn gương và máy ảnh nằm ở phía lạnh, hướng ra không gian. Thử đoán vì sao phía ấy luôn quay lưng với cả Mặt Trời lẫn Trái Đất."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Mọi vật ấm phát hồng ngoại; kính hồng ngoại phải lạnh để bức xạ của chính nó không át tín hiệu thiên văn.",
+        "Theo công thức Planck, hạ từ 300 K xuống 40 K làm bức xạ nền ở 10 µm giảm khoảng 3,5 × 10¹³ lần.",
+        "Spitzer và Herschel dùng heli lỏng nên tuổi thọ giới hạn (heli cạn năm 2009 và 2013); Webb dùng tấm chắn nắng thụ động cộng máy làm lạnh kín cho MIRI.",
+        "Webb có nhiều mức nhiệt: khoảng 383 K ở lớp ngoài, khoảng 37–40 K ở gương và máy ảnh hồng ngoại gần, khoảng 6 K ở máy dò MIRI."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Webb's sunshield: <a href=\"https://science.nasa.gov/mission/webb/webbs-sunshield\">https://science.nasa.gov/mission/webb/webbs-sunshield</a></li><li>NASA Science — Webb's cryocooler: <a href=\"https://science.nasa.gov/mission/webb/cryocooler/\">https://science.nasa.gov/mission/webb/cryocooler/</a></li><li>ESA — Webb's coldest instrument reaches operating temperature: <a href=\"https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_s_coldest_instrument_reaches_operating_temperature\">https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_s_coldest_instrument_reaches_operating_temperature</a></li><li>NASA Science — Spitzer: <a href=\"https://science.nasa.gov/mission/spitzer/\">https://science.nasa.gov/mission/spitzer/</a></li><li>ESA — Herschel closes its eyes on the Universe: <a href=\"https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_closes_its_eyes_on_the_Universe\">https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_closes_its_eyes_on_the_Universe</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Webb's sunshield",
+      "url": "https://science.nasa.gov/mission/webb/webbs-sunshield"
+    },
+    {
+      "label": "NASA Science — Webb's cryocooler",
+      "url": "https://science.nasa.gov/mission/webb/cryocooler/"
+    },
+    {
+      "label": "ESA — Webb's coldest instrument reaches operating temperature",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_s_coldest_instrument_reaches_operating_temperature"
+    },
+    {
+      "label": "NASA Science — Spitzer",
+      "url": "https://science.nasa.gov/mission/spitzer/"
+    },
+    {
+      "label": "ESA — Herschel closes its eyes on the Universe",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Herschel_closes_its_eyes_on_the_Universe"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1495
+}

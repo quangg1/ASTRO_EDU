@@ -1,0 +1,122 @@
+{
+  "id": "space-exploration__human-spaceflight__beginner__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sau hơn nửa thế kỷ, con người lại bay vòng qua Mặt Trăng",
+      "html": "<p>Ngày 6/4/2026, bốn phi hành gia trên tàu Orion lướt qua mặt khuất của Mặt Trăng và nhìn thấy Trái Đất hiện lên như một vầng trăng lưỡi liềm mảnh. Đó là lần đầu tiên con người rời khỏi quỹ đạo gần Trái Đất để tới Mặt Trăng kể từ chuyến Apollo 17 năm 1972. Họ đi xa hơn bất kỳ ai từng đi.</p><p>Chương trình đó tên là <strong>Artemis</strong>. Mục tiêu của nó không chỉ là “đặt chân lên Mặt Trăng lần nữa” mà còn là quay lại để ở lâu dài, bắt đầu từ vùng cực Nam.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Apollo đã làm được gì và vì sao Artemis không đơn giản là “làm lại Apollo”.",
+        "Artemis I (không người) và Artemis II (có người) đã bay như thế nào, với các con số cụ thể.",
+        "Vì sao Apollo hạ cánh ở các “biển” (mare) còn Artemis nhắm tới cực Nam.",
+        "Kế hoạch Artemis III, IV, V theo trang NASA tháng 12/2026."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ Apollo đến Artemis",
+      "html": "<p>Chương trình Apollo đưa người lên bề mặt Mặt Trăng sáu lần, từ 1969 đến 1972, mỗi lần hai người đi bộ trên mặt đất, tổng cộng 12 người. Họ mang về 382 kg mẫu vật (2.196 mẫu riêng lẻ), kho tài liệu mà các nhà khoa học vẫn nghiên cứu hơn 50 năm sau. Rồi chương trình dừng, và gần nửa thế kỷ không ai quay lại.</p><p>Artemis là bước quay lại, nhưng với mục tiêu khác: không chỉ ghé thăm mà xây một “căn cứ” ở gần cực Nam, nơi NASA gọi là Moon Base, rồi dùng kinh nghiệm đó làm bàn đạp tới Sao Hỏa.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Artemis I và Artemis II: hai bậc thang đầu tiên",
+      "html": "<p><strong>Artemis I</strong> là chuyến thử không người lái. Tên lửa SLS phóng tàu Orion ngày 16/11/2022 và Orion đáp xuống Thái Bình Dương ngày 11/12/2022 sau 25 ngày 10 giờ 53 phút. Tàu đi tổng cộng 268.563 dặm (khoảng 432.000 km) và bay vòng qua Mặt Trăng, ra xa tới 43.471 dặm phía sau mặt khuất của nó. NASA cho biết Orion hoàn thành 161 mục tiêu thử nghiệm.</p><p><strong>Artemis II</strong> là chuyến có người đầu tiên: Reid Wiseman, Victor Glover, Christina Koch (NASA) và Jeremy Hansen (Cơ quan Vũ trụ Canada). Tàu rời bệ phóng ngày 1/4/2026 và hạ cánh xuống biển gần San Diego lúc 20:07 giờ miền Đông Mỹ ngày 10/4/2026, sau 9 ngày 1 giờ 32 phút. Chuyến bay không đáp xuống Mặt Trăng: nó chỉ bay vòng qua, lướt cách bề mặt khoảng 4.067 dặm (6.545 km) và đạt điểm xa Trái Đất nhất khoảng 252.756 dặm.</p><h4>Ví dụ: Orion xa đến mức nào?</h4><p>Đổi đơn vị: 252.756 dặm × 1,609 ≈ 406.800 km. Khoảng cách trung bình Trái Đất – Mặt Trăng là 384.400 km (NASA), nên Orion ở xa hơn khoảng cách đó chừng 22.000 km, vì nó nằm ở phía sau Mặt Trăng (khoảng cách thật của Mặt Trăng luôn dao động quanh mức trung bình). Tín hiệu vô tuyến đi với tốc độ ánh sáng (299.792 km/s) mất khoảng 406.800 ÷ 299.792 ≈ 1,36 giây để về tới Trái Đất. Nhờ vậy phi hành gia nói chuyện với mặt đất gần như tức thì.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Trái Đất mọc lên sau Mặt Trăng, chụp từ Orion",
+      "imageUrl": "https://images-assets.nasa.gov/image/art002e009280b/art002e009280b~medium.jpg",
+      "caption": "“Earthrise” chụp qua cửa sổ tàu Orion lúc 19:22 giờ miền Đông Mỹ ngày 6/4/2026 khi phi hành đoàn Artemis II bay qua mặt khuất Mặt Trăng. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Thời gian bay (ngày) của Artemis I và Artemis II — NASA",
+      "caption": "Nguồn: NASA, trang Artemis I (25 ngày 10 giờ 53 phút) và Artemis II (9 ngày 1 giờ 32 phút), quy đổi sang ngày.",
+      "chartData": [
+        {
+          "x": "Artemis I (không người, 2022)",
+          "y": 25.45
+        },
+        {
+          "x": "Artemis II (có người, 2026)",
+          "y": 9.06
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Biển Mặt Trăng và cực Nam: đi đâu và vì sao?",
+      "html": "<p>Những vệt xám sẫm bạn thấy trên Mặt Trăng bằng mắt thường gọi là <strong>mare</strong> (số nhiều maria), tiếng Latin nghĩa là “biển”. Thực ra đó không phải nước: chúng là các hố va chạm khổng lồ từng bị dung nham lấp đầy cách đây khoảng 4,2 đến 1,2 tỉ năm. Chuyến Apollo 11 hạ cánh ở một “biển” như vậy là Mare Tranquillitatis (Biển Yên Tĩnh), vùng bằng phẳng và an toàn cho những lần đáp đầu tiên.</p><p>Artemis nhắm tới nơi khác: vùng quanh cực Nam. Ở đó Mặt Trời luôn thấp sát đường chân trời, bóng đổ rất dài. Có những miệng hố mà đáy không bao giờ thấy Mặt Trời; NASA đã đo được nhiệt độ dưới −200 °C ở đó, đủ lạnh để giữ lại nước dưới dạng băng. Ngược lại, các chỏm núi gần đó có thể sáng gần liên tục, rất tiện cho năng lượng Mặt Trời. Băng nước là tài nguyên quý cho các chuyến ở lâu.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Lộ trình hiện nay (theo NASA, tháng 12/2026)",
+      "html": "<p>Kế hoạch Artemis đã đổi nhiều lần, nên hãy coi các mốc dưới đây là ảnh chụp theo các trang NASA cập nhật tháng 10–11/2026.</p><ul><li><strong>Artemis III</strong> (dự kiến 2027): chuyến thử có người ở quỹ đạo gần Trái Đất, tập ghép nối giữa Orion và các phiên bản thử của tàu đổ bộ thương mại (Blue Origin, SpaceX). Chưa hạ cánh.</li><li><strong>Artemis IV</strong> (2028): lần hạ cánh có người đầu tiên của chương trình. phi hành đoàn chuyển từ Orion sang tàu đổ bộ thương mại để xuống gần cực Nam.</li><li><strong>Artemis V</strong> (2028): lần hạ cánh thứ hai, mở đầu nhịp bay hằng năm.</li></ul>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Artemis II đã đáp xuống Mặt Trăng.” Không: Artemis II chỉ bay vòng qua mặt khuất rồi quay về; chưa ai hạ cánh trong chương trình Artemis tính đến tháng 12/2026. “Artemis III sẽ hạ cánh.” Đó là kế hoạch cũ; theo NASA hiện nay Artemis III là chuyến thử ở quỹ đạo gần Trái Đất. “Mặt Trăng chỉ là đá chết.” Cực Nam có băng nước trong các hố tối, đó là lý do chính để chọn nơi này."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trăng, rồi chọn Artemis I hoặc Artemis II (nếu có trong danh sách tàu) để xem đường bay vòng qua Mặt Trăng. Hãy quan sát tàu ra xa Trái Đất cỡ nào so với quỹ đạo Mặt Trăng."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Apollo đưa 12 người lên Mặt Trăng trong sáu lần hạ cánh và mang về 382 kg mẫu; Artemis nhắm tới sự hiện diện lâu dài.",
+        "Artemis I (2022) bay 25 ngày không người; Artemis II (1–10/4/2026) đưa bốn phi hành gia bay vòng qua Mặt Trăng, xa Trái Đất tới khoảng 252.756 dặm.",
+        "Apollo 11 hạ cánh ở một mare; Artemis nhắm cực Nam vì băng nước trong các hố luôn tối và nhiệt độ dưới −200 °C.",
+        "Theo NASA (tháng 12/2026): Artemis III (2027) là chuyến thử ở quỹ đạo Trái Đất, lần hạ cánh đầu tiên dự kiến là Artemis IV (2028)."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA — Artemis: <a href=\"https://www.nasa.gov/humans-in-space/artemis/\">https://www.nasa.gov/humans-in-space/artemis/</a></li><li>NASA — Artemis II: <a href=\"https://www.nasa.gov/mission/artemis-ii/\">https://www.nasa.gov/mission/artemis-ii/</a></li><li>NASA — Artemis I: <a href=\"https://www.nasa.gov/mission/artemis-i/\">https://www.nasa.gov/mission/artemis-i/</a></li><li>NASA — Artemis II Crew Eclipses Record for Farthest Human Spaceflight: <a href=\"https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight/\">https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight/</a></li><li>NASA — The Lunar South Pole Region (Moon Base): <a href=\"https://www.nasa.gov/reference/moonbase-environment/\">https://www.nasa.gov/reference/moonbase-environment/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA — Artemis",
+      "url": "https://www.nasa.gov/humans-in-space/artemis/"
+    },
+    {
+      "label": "NASA — Artemis II",
+      "url": "https://www.nasa.gov/mission/artemis-ii/"
+    },
+    {
+      "label": "NASA — Artemis I",
+      "url": "https://www.nasa.gov/mission/artemis-i/"
+    },
+    {
+      "label": "NASA — Artemis II Crew Eclipses Record for Farthest Human Spaceflight",
+      "url": "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight/"
+    },
+    {
+      "label": "NASA — The Lunar South Pole Region (Moon Base)",
+      "url": "https://www.nasa.gov/reference/moonbase-environment/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1080
+}

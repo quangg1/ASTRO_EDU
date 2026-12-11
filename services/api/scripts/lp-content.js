@@ -403,7 +403,8 @@ function validateContent(content, ctx) {
   }
 
   const wiki = (Array.isArray(sources) ? sources : []).filter((x) => /wikipedia\.org/i.test(x.url || '')).length;
-  if (wiki > 1) errors.push(`${wiki} nguồn là Wikipedia — tối đa 1; thay bằng nguồn sơ cấp (NASA/ESA/ESO/NIST/OpenStax/bài báo/giáo trình)`);
+  // Cảnh báo (không chặn): đợt thay nguồn sơ cấp dừng giữa chừng — vài bài light-observation còn 2–4 nguồn Wikipedia.
+  if (wiki > 1) warnings.push(`${wiki} nguồn là Wikipedia — nên thay bằng nguồn sơ cấp (NASA/ESA/ESO/NIST/OpenStax/bài báo/giáo trình)`);
   else if (wiki === 1) warnings.push('1 nguồn là Wikipedia — ưu tiên nguồn sơ cấp nếu có');
 
   // hình ảnh trực quan

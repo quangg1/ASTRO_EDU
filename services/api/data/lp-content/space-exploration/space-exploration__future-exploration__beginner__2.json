@@ -1,0 +1,122 @@
+{
+  "id": "space-exploration__future-exploration__beginner__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Những hòn đá có thể chứa kho báu",
+      "html": "<p>Giữa quỹ đạo Sao Hỏa và Sao Mộc có hàng triệu khối đá và kim loại trôi quanh Mặt Trời. Một trong số đó, tiểu hành tinh Psyche, rộng khoảng 280 km ở chỗ rộng nhất. Các nhà khoa học nghi ngờ nó giàu kim loại, có thể là phần lõi còn sót lại của một thế giới chưa kịp thành hành tinh. Tàu Psyche của NASA đang trên đường tới đó để kiểm tra.</p><p>Nghe như chuyện khai thác mỏ ngoài không gian? Thực tế còn sớm hơn thế nhiều: hiện nay các tàu vũ trụ chủ yếu để <em>nghiên cứu</em> tiểu hành tinh, không phải để lấy kim loại về bán. Bài này giải thích vì sao tiểu hành tinh quan trọng và vì sao chúng đáng tới thăm.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Tiểu hành tinh nằm ở đâu, có bao nhiêu cái và chúng làm bằng gì.",
+        "Vì sao một số tiểu hành tinh giàu kim loại và thiên thạch sắt liên quan thế nào.",
+        "Sứ mệnh Psyche và việc mang mẫu về từ tiểu hành tinh Bennu đã làm được gì, còn dự định gì.",
+        "Vì sao “giá trị” của tiểu hành tinh trước hết là giá trị khoa học."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vành đai chính: nhiều đá nhưng rất thưa",
+      "html": "<p>Đa số <strong>tiểu hành tinh</strong> (asteroid) quay quanh Mặt Trời trong <strong>vành đai chính</strong> (main belt), vùng giữa Sao Hỏa và Sao Mộc. NASA ước tính có khoảng 1,1 đến 1,9 triệu tiểu hành tinh lớn hơn 1 km. Con số nghe rất lớn, nhưng tổng khối lượng của tất cả tiểu hành tinh cộng lại còn <strong>nhỏ hơn Mặt Trăng</strong>, và chúng trải ra trong một vùng rộng bao la nên thường cách nhau rất xa. Cái lớn nhất, Vesta, rộng khoảng 530 km.</p><p>Chúng không giống nhau. NASA chia chúng thành ba nhóm lớn: loại C (giàu carbon, kiểu chondrite), loại S (đá, “stony”) và loại M (kim loại, hợp kim niken-sắt). Loại M là lý do ta nói đến “tài nguyên kim loại”.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ lõi hành tinh non đến thiên thạch sắt",
+      "html": "<p>Vì sao có tiểu hành tinh kim loại? Hãy hình dung một vật thể đá lớn ở thời Hệ Mặt Trời còn trẻ bị nung nóng và tan chảy một phần. Kim loại nặng chìm xuống giữa, đá nhẹ nổi lên trên, giống dầu và nước tách lớp. Sau đó va chạm có thể làm vỡ vật thể ấy, để lộ phần lõi kim loại.</p><p>Chứng cứ trực tiếp nằm ngay trên Trái Đất: <strong>thiên thạch sắt</strong> (iron meteorite) là những mảnh thiên thạch gần như chỉ gồm hợp kim niken-sắt. Theo trang của Đại học Bang Arizona, hầu hết thiên thạch sắt có thể bắt nguồn từ lõi của các tiểu hành tinh lớn. Chúng chiếm chưa đến 5% các thiên thạch rơi xuống mà ta quan sát được. Còn việc tiểu hành tinh Psyche có đúng là một lõi lộ ra hay không thì vẫn là <em>giả thuyết</em>: NASA cho rằng nó có thể là lõi một vật thể tiền hành tinh (planetesimal), nhưng nếu không phải thì nó cũng có thể là một loại thiên thể nguyên thủy mà ta chưa từng thấy.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Hình dung tàu Psyche bên tiểu hành tinh",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA21275/PIA21275~medium.jpg",
+      "caption": "Minh hoạ của nghệ sĩ về tàu Psyche gần tiểu hành tinh Psyche. Đây không phải ảnh chụp thật: tàu chưa tới nơi. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đã làm và kế hoạch: Psyche và Bennu",
+      "html": "<p><strong>Đã làm.</strong> Tàu Psyche phóng ngày 13/10/2023 bằng tên lửa Falcon Heavy. Ngày 15/5/2026 nó bay sượt qua Sao Hỏa ở khoảng cách 4.609 km để mượn lực hấp dẫn của hành tinh này (không tốn nhiên liệu) và chỉnh quỹ đạo, đồng thời thử máy chụp ảnh và máy đo. Trước đó, tàu OSIRIS-REx của NASA đã mang về Trái Đất ngày 24/9/2023 mẫu đất đá của tiểu hành tinh Bennu nặng 121,6 gam, gấp đôi mức tối thiểu 60 gam mà sứ mệnh cần. Các mẫu này phục vụ nghiên cứu khoa học, không phải khai thác.</p><p><strong>Kế hoạch.</strong> Psyche dự kiến tới tiểu hành tinh vào tháng 8/2029 và bay quanh nó khoảng hai năm, dùng máy từ kế, máy quang phổ tia gamma và nơtron cùng máy ảnh nhiều dải màu để đo thành phần bề mặt. Con tàu chỉ chụp ảnh và đo từ trên cao, không hạ cánh. Nếu NASA giữ đúng lịch, ta sẽ thấy tiểu hành tinh này lần đầu vào mùa hè 2029.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Mẫu tiểu hành tinh Bennu (gam) — NASA OSIRIS-REx",
+      "caption": "Nguồn: NASA, thông báo khối lượng mẫu OSIRIS-REx (15/2/2024). Đơn vị: gam. Mức tối thiểu cần cho mục tiêu khoa học: 60 g; thực thu: 121,6 g.",
+      "chartData": [
+        {
+          "x": "Mức tối thiểu cần có",
+          "y": 60
+        },
+        {
+          "x": "Thực thu",
+          "y": 121.6
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: liên lạc với Psyche mất bao lâu?",
+      "html": "<p>Khoảng cách từ Trái Đất tới tiểu hành tinh Psyche dao động từ dưới 186 triệu dặm đến trên 372 triệu dặm, tức khoảng 299 triệu đến 599 triệu km (1 dặm ≈ 1,609 km). Ánh sáng đi 299.792 km mỗi giây, nên một tín hiệu một chiều mất từ 299.000.000 ÷ 299.792 ≈ 1.000 giây (khoảng <strong>17 phút</strong>) đến 599.000.000 ÷ 299.792 ≈ 2.000 giây (khoảng <strong>33 phút</strong>). Tức là điều khiển viên không thể “lái” tàu theo thời gian thực: tàu phải tự thực hiện nhiều thao tác.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Tiểu hành tinh kim loại đáng hàng tỉ tỉ đô-la, cứ lấy về là giàu.” Những con số kiểu đó chỉ là phép nhân giá kim loại hiện nay với khối lượng ước tính, bỏ qua chi phí bay tới, khai thác và mang về, và chưa ai biết chắc thành phần thật của Psyche. Sứ mệnh Psyche nhắm tới khoa học: tìm hiểu nội bộ các hành tinh đá. “Vành đai tiểu hành tinh dày đặc như trong phim.” Thực tế các tiểu hành tinh cách nhau rất xa, tổng khối lượng của chúng còn nhỏ hơn Mặt Trăng."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → tiểu hành tinh Psyche và tàu Psyche để xem nó nằm ở đâu giữa Sao Hỏa và Sao Mộc. NASA nói Psyche ở xa Mặt Trời gấp khoảng ba lần Trái Đất, hãy so quỹ đạo của nó với các hành tinh quanh đó."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Đa số tiểu hành tinh nằm trong vành đai chính giữa Sao Hỏa và Sao Mộc; tổng khối lượng của chúng nhỏ hơn Mặt Trăng.",
+        "Thiên thạch sắt có lẽ là mảnh lõi của các tiểu hành tinh lớn; Psyche có thể là một lõi lộ ra, nhưng đó vẫn là giả thuyết.",
+        "Đã làm: Psyche phóng 13/10/2023, bay qua Sao Hỏa 15/5/2026; OSIRIS-REx mang 121,6 g mẫu Bennu về ngày 24/9/2023.",
+        "Kế hoạch: Psyche tới nơi tháng 8/2029 và bay quanh khoảng hai năm; mục tiêu là khoa học, chưa phải khai thác."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Asteroids Facts: <a href=\"https://science.nasa.gov/solar-system/asteroids/facts/\">https://science.nasa.gov/solar-system/asteroids/facts/</a></li><li>NASA Science — Psyche Mission Overview: <a href=\"https://science.nasa.gov/mission/psyche/mission-overview\">https://science.nasa.gov/mission/psyche/mission-overview</a></li><li>NASA — NASA's Psyche Mission Aces Mars Flyby, Targets Metal-Rich Asteroid: <a href=\"https://www.nasa.gov/missions/psyche-mission/nasas-psyche-mission-aces-mars-flyby-targets-metal-rich-asteroid/\">https://www.nasa.gov/missions/psyche-mission/nasas-psyche-mission-aces-mars-flyby-targets-metal-rich-asteroid/</a></li><li>Arizona State University — Iron meteorites: <a href=\"https://meteorites.asu.edu/iron-meteorites\">https://meteorites.asu.edu/iron-meteorites</a></li><li>NASA — NASA Announces OSIRIS-REx Bulk Sample Mass: <a href=\"https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/\">https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Asteroids Facts",
+      "url": "https://science.nasa.gov/solar-system/asteroids/facts/"
+    },
+    {
+      "label": "NASA Science — Psyche Mission Overview",
+      "url": "https://science.nasa.gov/mission/psyche/mission-overview"
+    },
+    {
+      "label": "NASA — NASA's Psyche Mission Aces Mars Flyby, Targets Metal-Rich Asteroid",
+      "url": "https://www.nasa.gov/missions/psyche-mission/nasas-psyche-mission-aces-mars-flyby-targets-metal-rich-asteroid/"
+    },
+    {
+      "label": "Arizona State University — Iron meteorites",
+      "url": "https://meteorites.asu.edu/iron-meteorites"
+    },
+    {
+      "label": "NASA — NASA Announces OSIRIS-REx Bulk Sample Mass",
+      "url": "https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1074
+}

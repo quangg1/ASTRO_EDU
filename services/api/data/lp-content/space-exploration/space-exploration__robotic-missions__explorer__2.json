@@ -1,0 +1,154 @@
+{
+  "id": "space-exploration__robotic-missions__explorer__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mang một nhúm đá của vũ trụ về nhà",
+      "html": "<p>Ngày 24/9/2023, một viên nang nhỏ hạ cánh bằng dù xuống sa mạc Utah. Bên trong là 121,6 g bụi và đá lấy từ một <strong>tiểu hành tinh (asteroid)</strong> cách Trái Đất hàng trăm triệu km. Con số nghe nhỏ — chưa bằng một thanh sô-cô-la — nhưng các nhà khoa học đã chờ nó hơn một thập kỷ, vì trong phòng thí nghiệm ta làm được với một hạt bụi những việc mà không kính thiên văn hay tàu thăm dò nào làm được.</p><p>Lấy mẫu và mang về (sample return) là một trong những kỹ thuật khó nhất của tàu robot: tàu phải tự tìm tới một vật thể gần như không có hấp dẫn, chạm xuống, thu vật chất, quay về và thả viên nang xuyên khí quyển. Bài này đi qua hai chương trình tiêu biểu — Hayabusa của Nhật Bản và OSIRIS-REx của NASA — để thấy cơ chế, con số và bài học của loại nhiệm vụ này.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao mẫu mang về phòng thí nghiệm có giá trị hơn mọi phép đo từ xa, và vì sao tiểu hành tinh giàu carbon là mục tiêu lý tưởng.",
+        "Cách tàu chạm vào một tiểu hành tinh gần như không có lực hấp dẫn: tốc độ, khí nitơ, đồng hồ 5 giây.",
+        "Hayabusa (2003–2010) và OSIRIS-REx (2016–2023) đã gặp trục trặc gì và rút ra điều gì.",
+        "Mẫu Bennu cho biết gì về nguồn gốc nước và các hợp chất hữu cơ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao phải mang mẫu về?",
+      "html": "<p>Tàu bay ngang hay quay quanh một vật thể chỉ đo được ánh sáng phản xạ, nhiệt, hình dạng hoặc trọng lực. Phòng thí nghiệm trên Trái Đất đo được tỉ lệ đồng vị, khoáng vật cỡ nanomet, từng phân tử hữu cơ, và có thể đo lại bằng thiết bị mới nhiều thập kỷ sau khi mẫu vẫn còn.</p><p>Tiểu hành tinh là mục tiêu hấp dẫn vì chúng là tàn dư gần như nguyên vẹn của đĩa tạo ra Hệ Mặt Trời cách đây khoảng 4,6 tỉ năm. Loại giàu carbon có thể còn giữ nước và hợp chất hữu cơ. Loại thiên thạch tương ứng trên Trái Đất gọi là <strong>carbonaceous chondrite</strong> (chondrite carbon): đá chưa từng bị nung chảy, chứa các giọt cầu nhỏ gọi là chondrule, giàu carbon và nước ngậm trong khoáng vật. Nhưng thiên thạch rơi xuống bị nung nóng khi xuyên khí quyển và nhiễm bẩn; mẫu lấy trực tiếp trong không gian và đóng kín thì sạch hơn nhiều.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hayabusa: người tiên phong gặp đủ trục trặc",
+      "html": "<p>Tàu Hayabusa của JAXA phóng ngày 9/5/2003 và tới tiểu hành tinh <strong>Itokawa</strong> ngày 12/9/2005. Itokawa có hình củ khoai, kích thước khoảng 535 × 294 × 209 m, mật độ trung bình khoảng 1,9 g/cm³ nên được coi là một đống đá vụn (rubble pile) chứ không phải khối đá liền. Đây là lần đầu tiên con người đáp tàu lên một tiểu hành tinh rồi cất cánh trở về.</p><p>Chuyến đi không êm ả. Một trận bão Mặt Trời năm 2003 làm hỏng pin mặt trời, khiến động cơ ion yếu đi và dời thời điểm đến từ tháng 6 sang tháng 9/2005; hai bánh quán tính (reaction wheel, dùng để xoay tàu) hỏng giữa năm 2005; thiết bị đổ bộ nhỏ MINERVA không tới được bề mặt. Hai lần chạm đất (19 và 25/11/2005) cũng không như kế hoạch: phân tích sau này cho thấy cơ chế bắn đạn nhỏ để tung bụi lên có lẽ không kích hoạt. Tàu còn bị rò nhiên liệu và mất liên lạc một thời gian.</p><p>Vậy mà ngày 13/6/2010, viên nang của Hayabusa vẫn rơi xuống Woomera (Úc), mang theo dưới 1 g mẫu gồm khoảng 1.500 hạt bụi, mỗi hạt cỡ 10 micromet. Chừng đó đủ để cho thấy Itokawa giống nhóm chondrite thường, bề mặt bị “phong hoá không gian” (space weathering) do vi thiên thạch và hạt gió Mặt Trời bào mòn, và về sau còn tìm được nước trong các hạt.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Viên nang OSIRIS-REx vừa chạm sa mạc Utah",
+      "imageUrl": "https://images-assets.nasa.gov/image/NHQ202309240003/NHQ202309240003~medium.jpg",
+      "caption": "Viên nang mẫu của OSIRIS-REx ngay sau khi hạ cánh xuống Utah Test and Training Range ngày 24/9/2023. Ảnh: NASA/Keegan Barber (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 75
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "OSIRIS-REx: một cú chạm kéo dài vài giây",
+      "html": "<p>OSIRIS-REx phóng ngày 8/9/2016, tới tiểu hành tinh <strong>Bennu</strong> ngày 3/12/2018 và vào quỹ đạo quanh nó ngày 31/12/2018. Bennu rộng trung bình khoảng 490 m, mật độ khoảng 1,19 g/cm³ (chỉ hơn nước chút ít), đúng kiểu đống đá vụn nhiều lỗ rỗng. Tàu dành hai năm vẽ bản đồ để chọn chỗ chạm an toàn trên một thiên thể đầy tảng đá.</p><p>Ngày 20/10/2020, tàu thực hiện cú “chạm và đi” (Touch-And-Go, TAG). Cánh tay dài 3,35 m mang đầu thu mẫu TAGSAM hạ xuống với tốc độ tiếp cận khoảng 10 cm/s, chạm bề mặt cách mục tiêu chỉ 92 cm, rồi phun luồng khí nitơ nén để thổi vật chất vào đầu thu; đồng hồ giới hạn thời gian thu mẫu ở khoảng 5 giây, sau đó tàu bay lên. Tàu mang đủ nitơ cho tối đa ba lần thử, nhưng một lần là đủ. Vì mẫu nhiều hơn dự đoán, vài mảnh đá kẹt trong nắp mylar khiến vật chất thoát ra ngoài; NASA phải huỷ các thao tác quay và phanh định đo khối lượng mẫu, rồi cất đầu thu vào viên nang để hạn chế thất thoát.</p><p>Trên tiểu hành tinh nhỏ, bạn không “đứng” mà gần như lơ lửng. Với khối lượng M ≈ 7,329 × 10¹⁰ kg và bán kính trung bình r ≈ 245 m, vận tốc thoát (escape velocity) của Bennu chỉ cỡ 20 cm/s. Công thức dùng hằng số hấp dẫn G = 6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²; M là khối lượng thiên thể, r là khoảng cách tới tâm.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Vận tốc thoát khỏi Bennu",
+      "latex": "\\begin{gathered} v_{\\text{esc}}=\\sqrt{\\dfrac{2GM}{r}} \\\\ v_{\\text{esc}}=\\sqrt{\\dfrac{2\\times 6{,}674\\times 10^{-11}\\times 7{,}329\\times 10^{10}}{245}}\\approx 0{,}20\\ \\text{m/s} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính nhanh và thử với thanh trượt",
+      "html": "<p>Ví dụ: tàu tiếp cận ở 10 cm/s, bằng khoảng một nửa vận tốc thoát. Vì thế một cú nảy nhẹ cũng đủ để tàu trôi xa khỏi bề mặt, và tàu phải tự dùng động cơ bay lên sau 5 giây tiếp xúc chứ không thể trông vào hấp dẫn. Gia tốc trọng trường trung bình ≈ GM/r² ≈ 8 × 10⁻⁵ m/s², khoảng 8 phần triệu gia tốc trên Trái Đất. Trong thanh trượt dưới đây, đổi bán kính r (giả sử khối lượng của Bennu không đổi) để thấy vận tốc thoát tăng thế nào khi vật thể đặc và nhỏ hơn: f(x) là vận tốc thoát tính bằng cm/s.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Vận tốc thoát (cm/s) theo bán kính r (m), với khối lượng của Bennu",
+      "sliderMin": 100,
+      "sliderMax": 600,
+      "sliderStep": 5,
+      "sliderFormula": "Math.sqrt(9.7824/x)*100",
+      "sliderLabel": "Bán kính r",
+      "sliderUnit": "m"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Khối lượng mẫu mang về (g) — NASA; Wikipedia (Hayabusa2)",
+      "caption": "Nguồn: NASA Science (OSIRIS-REx: mẫu 121,6 g, yêu cầu 60 g); Wikipedia — Hayabusa2 (≈5,4 g, tính cả khí).",
+      "chartData": [
+        {
+          "x": "Yêu cầu của OSIRIS-REx",
+          "y": 60
+        },
+        {
+          "x": "OSIRIS-REx (Bennu)",
+          "y": 121.6
+        },
+        {
+          "x": "Hayabusa2 (Ryugu)",
+          "y": 5.4
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hayabusa2 và những gì mẫu Bennu cho biết",
+      "html": "<p>Biểu đồ trên đặt các con số cạnh nhau: OSIRIS-REx mang về 121,6 g (gấp đôi yêu cầu 60 g), còn Hayabusa2 — tàu kế nhiệm của Hayabusa, phóng ngày 3/12/2014 — mang về khoảng 5,4 g từ tiểu hành tinh Ryugu ngày 5/12/2020. Hayabusa2 còn dùng thiết bị SCI bắn một vật va chạm vào bề mặt, tạo hố rộng khoảng 10 m, rồi lấy mẫu dưới bề mặt — lớp chưa bị bức xạ vũ trụ và gió Mặt Trời làm biến đổi.</p><p>Với mẫu Bennu, các công bố ngày 29/1/2025 trên <em>Nature Astronomy</em> và <em>Nature</em> cho thấy thành phần giống chondrite loại CI, với khoảng 4,5–4,7% carbon theo khối lượng. Nhóm nghiên cứu phát hiện 14 trong 20 amino acid mà sự sống dùng để tạo protein, cả năm nucleobase của DNA và RNA, và lượng amoniac rất cao. Họ cũng thấy 11 khoáng vật hình thành khi nước muối bay hơi (như calcite, halite, sylvite), gồm trona — lần đầu tiên gặp trong mẫu ngoài Trái Đất — gợi ý thiên thể mẹ của Bennu từng có nước lỏng chứa muối. Các amino acid ở dạng hỗn hợp trái–phải gần bằng nhau, nên chưa giải thích được vì sao sự sống trên Trái Đất ưu tiên dạng trái.</p><p>Cần chú ý mức độ chắc chắn: mẫu cho thấy nguyên liệu của sự sống <em>có thể</em> đã tới Trái Đất sơ khai từ không gian, chứ chưa chứng minh sự sống khởi đầu như thế. Sau nhiệm vụ, OSIRIS-REx tiếp tục thành OSIRIS-APEX, dự kiến tới tiểu hành tinh Apophis sau lần bay sát Trái Đất ngày 13/4/2029.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Bụi Bennu trong khoang chứa của đầu thu mẫu",
+      "imageUrl": "https://images-assets.nasa.gov/image/jsc2024e023024/jsc2024e023024~medium.jpg",
+      "caption": "Khoang chứa mẫu OSIRIS-REx khi bỏ nắp, để lộ đầu thu TAGSAM và lớp bụi mịn của Bennu phủ ngoài. Ảnh: NASA/JSC (Erika Blumenfeld và Joseph Aebersold, nhóm AIVA) (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Tàu đáp xuống tiểu hành tinh như đáp xuống Mặt Trăng.” Không đúng: hấp dẫn của Bennu chỉ cỡ vài phần triệu g, nên tàu chỉ “chạm và đi” trong khoảng 5 giây thay vì hạ cánh hẳn. Hiểu nhầm khác: “tìm thấy amino acid nghĩa là có sự sống trên Bennu”. Sai: các phân tử đó hình thành bằng hoá học không cần sinh vật, và chưa có bằng chứng về sự sống nào."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → OSIRIS-REx để xem quỹ đạo tàu quanh Bennu, rồi chuyển sang Bennu và Itokawa. So sánh kích thước: Bennu rộng trung bình khoảng 490 m, còn Itokawa dài khoảng 535 m nhưng hẹp hơn nhiều. Quan sát hình dạng gồ ghề của cả hai và nghĩ xem vì sao khó tìm chỗ chạm xuống."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Mẫu mang về cho phép phân tích tới cỡ phân tử và đồng vị, vượt xa mọi phép đo từ xa; tiểu hành tinh giàu carbon giữ nguyên liệu nguyên thuỷ của Hệ Mặt Trời.",
+        "Hayabusa (2003–2010) trở về với dưới 1 g, khoảng 1.500 hạt từ Itokawa dù gặp hàng loạt sự cố; Hayabusa2 mang về khoảng 5,4 g từ Ryugu.",
+        "OSIRIS-REx chạm Bennu ngày 20/10/2020 với tốc độ khoảng 10 cm/s, thu 121,6 g, gấp đôi yêu cầu.",
+        "Mẫu Bennu chứa 14 amino acid, cả năm nucleobase và khoáng vật muối — nguyên liệu sự sống có thể đã có mặt khắp nơi, nhưng chưa phải bằng chứng về sự sống."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — OSIRIS-REx: <a href=\"https://science.nasa.gov/mission/osiris-rex/\">https://science.nasa.gov/mission/osiris-rex/</a></li><li>NASA — Bennu sample reveals mix of life's ingredients (29/1/2025): <a href=\"https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/\">https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/</a></li><li>JAXA/ISAS — Hayabusa: <a href=\"https://www.isas.jaxa.jp/en/missions/spacecraft/past/hayabusa.html\">https://www.isas.jaxa.jp/en/missions/spacecraft/past/hayabusa.html</a></li><li>Scheeres và cộng sự (2019), Nature Astronomy — môi trường địa vật lý của Bennu: <a href=\"https://www.nature.com/articles/s41550-019-0721-3\">https://www.nature.com/articles/s41550-019-0721-3</a></li><li>Wikipedia — Hayabusa: <a href=\"https://en.wikipedia.org/wiki/Hayabusa\">https://en.wikipedia.org/wiki/Hayabusa</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — OSIRIS-REx",
+      "url": "https://science.nasa.gov/mission/osiris-rex/"
+    },
+    {
+      "label": "NASA — Bennu sample reveals mix of life's ingredients (29/1/2025)",
+      "url": "https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/"
+    },
+    {
+      "label": "JAXA/ISAS — Hayabusa",
+      "url": "https://www.isas.jaxa.jp/en/missions/spacecraft/past/hayabusa.html"
+    },
+    {
+      "label": "Scheeres và cộng sự (2019), Nature Astronomy — môi trường địa vật lý của Bennu",
+      "url": "https://www.nature.com/articles/s41550-019-0721-3"
+    },
+    {
+      "label": "Wikipedia — Hayabusa",
+      "url": "https://en.wikipedia.org/wiki/Hayabusa"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1613
+}

@@ -1,0 +1,151 @@
+{
+  "id": "space-exploration__rockets-launch__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Lên cao thì dễ, ở lại đó mới khó",
+      "html": "<p>Trạm Vũ trụ Quốc tế bay ở độ cao khoảng 400 km — chưa bằng quãng đường một chuyến xe khách liên tỉnh. Vậy mà để giữ được ở đó, vật phải chạy với tốc độ cỡ 7,7 km/s, tức khoảng 27.600 km/h, nhanh hơn máy bay phản lực chở khách chừng 30 lần.</p><p>Điều bất ngờ là phần lớn nhiên liệu không dùng để “bay lên” mà để “chạy ngang” cho đủ nhanh. Bài này giới thiệu <strong>delta-v</strong> — thước đo mà kỹ sư dùng để tính một chuyến bay tốn bao nhiêu “sức đẩy”.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao ở trên quỹ đạo vẫn có hấp dẫn, và “bay quanh Trái Đất” thực chất là rơi mãi mà không chạm đất.",
+        "Delta-v là gì và vì sao lên quỹ đạo thấp cần khoảng 9,3–10 km/s dù tốc độ quỹ đạo chỉ cỡ 7,8 km/s.",
+        "Phương trình Tsiolkovsky: vì sao gần như toàn bộ khối lượng lúc phóng là nhiên liệu.",
+        "Khác biệt giữa lên quỹ đạo và thoát hẳn khỏi Trái Đất (vận tốc thoát)."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quỹ đạo là rơi mãi mà không chạm đất",
+      "html": "<p>Hãy tưởng tượng ném một quả bóng ngang từ đỉnh núi rất cao. Ném yếu, bóng rơi gần chân núi; ném mạnh hơn, bóng rơi xa hơn. Nhưng Trái Đất cong: nếu bóng đủ nhanh, mặt đất “cong đi” đúng bằng độ bóng rơi xuống, và bóng không bao giờ chạm đất. Khi đó bóng đang đi trên một <strong>quỹ đạo</strong>.</p><p>Vệ tinh làm đúng như vậy. Lực <strong>hấp dẫn</strong> ở độ cao 400 km vẫn còn khoảng 89% so với mặt đất (tính theo tỉ lệ nghịch bình phương khoảng cách tới tâm Trái Đất). Phi hành gia lơ lửng không phải vì hết trọng lực, mà vì cả họ lẫn con tàu cùng rơi tự do quanh Trái Đất.</p><p>Tốc độ đi vòng tròn sát mặt đất là √(GM/R) ≈ <strong>7,9 km/s</strong>; ở độ cao 400 km là khoảng <strong>7,67 km/s</strong>, ứng với chu kỳ khoảng 92,6 phút — khớp số liệu NASA: ISS bay một vòng khoảng 90 phút.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Saturn V rời bệ phóng",
+      "imageUrl": "https://images-assets.nasa.gov/image/6900540/6900540~medium.jpg",
+      "caption": "Tên lửa Saturn V mang Apollo 11 rời bệ phóng ngày 16/7/1969: hàng nghìn tấn nhiên liệu được đốt để đưa vài chục tấn tới quỹ đạo rồi lên đường tới Mặt Trăng. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Delta-v: “ngân sách tốc độ” của chuyến bay",
+      "html": "<p>Trong ngành vũ trụ, người ta không hỏi “tên lửa mạnh cỡ nào?” mà hỏi “nó có thể thay đổi tốc độ của mình tổng cộng bao nhiêu?”. Đại lượng đó là <strong>delta-v</strong> (Δv, đo bằng m/s hoặc km/s). Giống ngân sách tiền: mỗi thao tác — lên quỹ đạo, đổi quỹ đạo, hãm lại — đều “có giá” bằng một lượng Δv, và tàu chỉ đi được các chặng có tổng chi phí không vượt quá ngân sách mà nhiên liệu mua được.</p><p>Từ mặt đất lên quỹ đạo thấp (LEO), giá điển hình là <strong>9,3–10 km/s</strong>. Con số này lớn hơn tốc độ quỹ đạo 7,8 km/s vì tên lửa còn “trả phí” 1,5–2 km/s cho <em>lực cản không khí</em> và <em>trọng lực kéo ngược</em> khi đang bay lên. Trái Đất tự quay giúp một chút: ở xích đạo mặt đất đã chạy khoảng 0,46 km/s về phía đông.</p><p>Tới LEO rồi, ngân sách để đi tiếp là khoảng 3,2 km/s tới Mặt Trăng và khoảng 4,3 km/s (mức điển hình) tới sao Hỏa.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Một số mốc Δv và tốc độ (km/s) — Wikipedia “Delta-v budget”, NASA Earth Fact Sheet",
+      "caption": "Nguồn: Wikipedia, Delta-v budget (giá trị điển hình, không phải tối thiểu); NASA Goddard (NSSDCA), Earth Fact Sheet; tốc độ quỹ đạo tròn sát mặt đất tính từ √(GM/R).",
+      "chartData": [
+        {
+          "x": "Quỹ đạo tròn sát mặt đất",
+          "y": 7.9
+        },
+        {
+          "x": "Mặt đất lên LEO (9,3-10)",
+          "y": 9.4
+        },
+        {
+          "x": "Vận tốc thoát",
+          "y": 11.19
+        },
+        {
+          "x": "LEO sang Mặt Trăng",
+          "y": 3.2
+        },
+        {
+          "x": "LEO sang sao Hỏa",
+          "y": 4.3
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao tên lửa chủ yếu là thùng nhiên liệu?",
+      "html": "<p>Tên lửa tăng tốc bằng cách phun khí ra phía sau; khi nhiên liệu cháy dần, khối lượng còn lại nhẹ đi nên mỗi kilôgam nhiên liệu sau “có lợi” hơn kilôgam trước. Kết quả là <strong>phương trình Tsiolkovsky</strong> (“phương trình tên lửa lý tưởng” trong tài liệu NASA):</p>"
+    },
+    {
+      "type": "math",
+      "title": "Phương trình tên lửa lý tưởng",
+      "latex": "\\Delta v = v_e \\,\\ln\\!\\left(\\frac{m_0}{m_f}\\right), \\qquad v_e = I_{sp}\\, g_0"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc công thức và tính thử",
+      "html": "<p>Δv là độ tăng tốc tổng cộng, <em>m</em><sub>0</sub> là khối lượng lúc đầu (cả nhiên liệu), <em>m</em><sub>f</sub> là khối lượng khi nhiên liệu đã hết, <em>v</em><sub>e</sub> là tốc độ khí phụt so với tên lửa. Hiệu quả động cơ thường đo bằng <em>xung lực riêng</em> I<sub>sp</sub> (giây), với <em>g</em><sub>0</sub> = 9,80665 m/s².</p><p>Ví dụ: động cơ hydro–ôxy có I<sub>sp</sub> ≈ 350 s (con số NASA Glenn dùng làm ví dụ), tức <em>v</em><sub>e</sub> ≈ 350 × 9,80665 ≈ 3,43 km/s. Muốn Δv = 9,4 km/s, tỉ số khối lượng phải là e<sup>9,4/3,43</sup> ≈ <strong>15,5</strong>: cứ 15–16 phần lúc đầu chỉ còn 1 phần khi hết nhiên liệu — khoảng 93% là nhiên liệu. Phần 7% còn lại phải chứa cả vỏ, động cơ và hàng hóa. Kéo thanh trượt: <em>f(x)</em> là Δv (km/s) khi tỉ số khối lượng bằng <em>x</em>; đường cong “chậm dần” — tăng tỉ số từ 10 lên 20 chỉ thêm khoảng 2,4 km/s.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Δv (km/s) theo tỉ số khối lượng m₀/m_f, với Isp = 350 s",
+      "sliderMin": 1,
+      "sliderMax": 30,
+      "sliderStep": 0.5,
+      "sliderFormula": "3.4323*Math.log(x)",
+      "sliderLabel": "Tỉ số khối lượng m₀/m_f",
+      "sliderUnit": "km/s (Δv)"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Lên quỹ đạo khác với thoát khỏi Trái Đất",
+      "html": "<p><strong>Vận tốc thoát</strong> là tốc độ tối thiểu để đi thẳng ra xa Trái Đất mà không quay lại. Theo NASA, ở bề mặt nó là <strong>11,186 km/s</strong>, bằng √2 lần tốc độ quỹ đạo sát mặt đất. Vì vậy tàu đã ở LEO chỉ cần thêm cỡ 3 km/s là rời được Trái Đất — rẻ hơn nhiều so với cú đẩy từ mặt đất.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Tên lửa chủ yếu bay thẳng lên cao.” Không đúng: độ cao 400 km chỉ là phần nhỏ, còn phần lớn Δv dùng để tăng tốc độ ngang tới khoảng 7,7 km/s; vì thế tên lửa nghiêng dần sau khi rời bệ phóng. “Phải đạt vận tốc thoát mới lên được quỹ đạo.” Sai: tốc độ quỹ đạo thấp (7,8 km/s) nhỏ hơn vận tốc thoát (11,19 km/s). “Ở trên quỹ đạo thì hết trọng lực.” Sai: ở 400 km hấp dẫn vẫn khoảng 89% mặt đất, người và tàu chỉ đang rơi tự do cùng nhau."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Trái Đất và thu nhỏ để thấy quỹ đạo thấp nằm sát bề mặt đến mức nào (400 km so với bán kính 6.378 km)."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Quỹ đạo là rơi tự do liên tục quanh Trái Đất; ở LEO cần khoảng 7,7–7,9 km/s và hấp dẫn vẫn còn khoảng 89% so với mặt đất.",
+        "Từ mặt đất lên LEO tốn khoảng 9,3–10 km/s Δv, trong đó 1,5–2 km/s mất vào cản không khí và trọng lực kéo ngược.",
+        "Δv = v_e ln(m₀/m_f): muốn Δv lớn phải có tỉ số khối lượng rất lớn, nên khoảng 93% tên lửa lúc phóng là nhiên liệu.",
+        "Vận tốc thoát là 11,19 km/s; từ LEO chỉ cần thêm cỡ 3–4 km/s để đi Mặt Trăng hoặc sao Hỏa."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li><li>NASA Glenn — Ideal Rocket Equation: <a href=\"https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/\">https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/</a></li><li>NASA — Space Station Facts and Figures: <a href=\"https://www.nasa.gov/international-space-station/space-station-facts-and-figures/\">https://www.nasa.gov/international-space-station/space-station-facts-and-figures/</a></li><li>Wikipedia — Delta-v budget: <a href=\"https://en.wikipedia.org/wiki/Delta-v_budget\">https://en.wikipedia.org/wiki/Delta-v_budget</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "label": "NASA Glenn — Ideal Rocket Equation",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/"
+    },
+    {
+      "label": "NASA — Space Station Facts and Figures",
+      "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+    },
+    {
+      "label": "Wikipedia — Delta-v budget",
+      "url": "https://en.wikipedia.org/wiki/Delta-v_budget"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1085
+}

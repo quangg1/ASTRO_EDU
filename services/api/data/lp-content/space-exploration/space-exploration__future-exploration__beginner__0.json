@@ -1,0 +1,127 @@
+{
+  "id": "space-exploration__future-exploration__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quay lại Mặt Trăng, lần này để ở lại",
+      "html": "<p>Ngày 6/4/2026, bốn phi hành gia trên tàu Orion bay vòng ra phía sau Mặt Trăng và đạt khoảng cách xa Trái Đất nhất mà con người từng tới: 252.760 dặm, tức khoảng <strong>406.800 km</strong>. Kỷ lục cũ thuộc về Apollo 13 từ năm 1970. Chuyến bay mang tên Artemis II, phóng ngày 1/4/2026 và hạ cánh xuống Thái Bình Dương ngày 10/4/2026.</p><p>Họ không đáp xuống Mặt Trăng: đây là bài kiểm tra cuối cùng trước khi con người quay lại bề mặt. Vì sao Mặt Trăng được coi là nơi tập dượt cho những chuyến đi xa hơn?</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao Mặt Trăng, chỉ cách Trái Đất khoảng 384.400 km, là nơi thử nghiệm lý tưởng trước khi đi Sao Hỏa.",
+        "Vận tốc thoát (escape velocity) là gì và vì sao rời Mặt Trăng dễ hơn rời Trái Đất rất nhiều.",
+        "Chương trình Artemis đã làm được gì và còn dự định gì, kèm ngày tháng từ nguồn chính thức.",
+        "Phân biệt chuyến bay vòng quanh, bay trên quỹ đạo và hạ cánh."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao tập dượt ở Mặt Trăng?",
+      "html": "<p>Mặt Trăng cách Trái Đất trung bình <strong>384.400 km</strong> (từ 363.300 km lúc gần nhất đến 405.500 km lúc xa nhất). Ánh sáng, và cả tín hiệu vô tuyến, đi quãng đó mất khoảng 1,3 giây. Khi gặp sự cố, trung tâm điều khiển trên Trái Đất vẫn nói chuyện gần như tức thì với phi hành đoàn. Sao Hỏa thì khác: khoảng cách tới Trái Đất dao động từ 54,6 triệu đến 401,4 triệu km, nên một tin nhắn có thể mất từ khoảng 3 đến hơn 22 phút mới tới nơi.</p><p>Thời gian bay cũng khác hẳn. Artemis II kéo dài 9 ngày 1 giờ 32 phút cho cả chuyến đi lẫn về. Tàu thám hiểm Perseverance của NASA mất tới 203 ngày (từ 30/7/2020 đến 18/2/2021) mới tới Sao Hỏa. Nếu có trục trặc, phi hành đoàn ở Mặt Trăng còn có thể quay về trong vài ngày; trên đường tới Sao Hỏa thì không thể.</p><p>Vì vậy Mặt Trăng là “phòng thí nghiệm gần nhà”: kiểm tra tàu và hệ thống sống ngay gần đây, trước khi dấn thân vào những chuyến đi không có đường lui.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Trái Đất lặn sau rìa Mặt Trăng",
+      "imageUrl": "https://images-assets.nasa.gov/image/art002e009284/art002e009284~medium.jpg",
+      "caption": "Trái Đất nhỏ xíu hiện ra sau rìa Mặt Trăng, ảnh do phi hành đoàn Artemis II chụp ngày 6/4/2026 trong lúc bay vòng qua Mặt Trăng. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 75
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vận tốc thoát: vì sao rời Mặt Trăng dễ hơn nhiều",
+      "html": "<p><strong>Vận tốc thoát</strong> là tốc độ tối thiểu để một vật rời khỏi lực hấp dẫn của một thiên thể mà không cần đẩy thêm. Ở Trái Đất, con số này là khoảng <strong>11,2 km/s</strong>; ở Mặt Trăng chỉ khoảng <strong>2,38 km/s</strong>. Mặt Trăng nhẹ hơn và nhỏ hơn nên “giếng hấp dẫn” của nó nông hơn nhiều.</p><p>Năng lượng cần để đưa một kilôgam hàng thoát khỏi thiên thể tỉ lệ với <em>bình phương</em> tốc độ. Vì thế rời Mặt Trăng chỉ tốn cỡ một phần hai mươi hai năng lượng so với rời Trái Đất (phép tính bên dưới; G là hằng số hấp dẫn, M và R là khối lượng và bán kính thiên thể, E/m là năng lượng cho mỗi kilôgam). Đó là so sánh, không phải lượng nhiên liệu của một tên lửa cụ thể, vì tên lửa còn tốn thêm để thắng sức cản không khí.</p>"
+    },
+    {
+      "type": "math",
+      "title": "So sánh năng lượng thoát khỏi Trái Đất và Mặt Trăng",
+      "latex": "\\begin{gathered} v_{\\text{esc}}=\\sqrt{\\dfrac{2GM}{R}} \\\\ \\dfrac{E}{m}=\\dfrac{v_{\\text{esc}}^{2}}{2} \\\\ \\dfrac{E_{\\text{Earth}}}{E_{\\text{Moon}}}=\\left(\\dfrac{11{,}2}{2{,}38}\\right)^{2}\\approx 22 \\end{gathered}"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Vận tốc thoát (km/s) — NASA Moon Fact Sheet",
+      "caption": "Nguồn: NASA Goddard (NSSDCA), Moon Fact Sheet, cột Trái Đất và cột Mặt Trăng. Đơn vị: km/s.",
+      "chartData": [
+        {
+          "x": "Mặt Trăng",
+          "y": 2.38
+        },
+        {
+          "x": "Trái Đất",
+          "y": 11.2
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Artemis: đã làm gì, dự định gì",
+      "html": "<p>Kế hoạch thay đổi nhanh, nên cần tách <strong>việc đã làm</strong> khỏi <strong>kế hoạch</strong>. Dữ liệu từ các trang NASA, đối chiếu tháng 12/2026.</p><ul><li><strong>Đã làm — Artemis I (không người lái):</strong> phóng ngày 16/11/2022, hạ cánh xuống biển ngày 11/12/2022, kéo dài 25 ngày 10 giờ 53 phút. Orion bay vòng ra xa Mặt Trăng (hơn 43.000 dặm phía sau mặt xa của nó) rồi quay về, chứng minh con tàu có thể đi và về.</li><li><strong>Đã làm — Artemis II (4 phi hành gia):</strong> Reid Wiseman, Victor Glover, Christina Koch (NASA) và Jeremy Hansen (Cơ quan Vũ trụ Canada). Họ bay vòng qua Mặt Trăng, tiến tới gần bề mặt khoảng 4.070 dặm (xấp xỉ 6.550 km) rồi trở về an toàn.</li><li><strong>Kế hoạch — Artemis III:</strong> trang NASA (cập nhật 19/10/2026) mô tả đây là chuyến thử nghiệm có người trên quỹ đạo gần Trái Đất, nhắm tới năm 2027, để thử ghép nối với một hoặc cả hai tàu đổ bộ thương mại. Nó không đáp xuống Mặt Trăng.</li><li><strong>Kế hoạch — Artemis IV:</strong> trang NASA (cập nhật 16/3/2026) ghi mục tiêu “đầu năm 2028”: hai phi hành gia xuống tàu đổ bộ trên quỹ đạo Mặt Trăng rồi ở khu vực cực nam Mặt Trăng khoảng một tuần.</li></ul><p>Mốc 2027 và 2028 là <em>mục tiêu</em>, phụ thuộc vào việc tàu đổ bộ có sẵn sàng đúng hạn hay không.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Quỹ đạo: bay vòng, bay quanh và hạ cánh",
+      "html": "<p><strong>Quỹ đạo (orbit)</strong> là đường đi của một vật khi nó “rơi” quanh một thiên thể mà không rơi trúng. Ba kiểu chuyến bay trong chương trình Artemis khác nhau ở điểm này: Artemis II bay vòng qua Mặt Trăng rồi quay về (không dừng lại ở quỹ đạo của nó), Artemis III thử các thao tác ghép nối ở quỹ đạo quanh Trái Đất, còn Artemis IV là lần đầu có tàu đổ bộ đưa người từ quỹ đạo quanh Mặt Trăng xuống bề mặt.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Artemis II đã đáp xuống Mặt Trăng.” Không đúng: chuyến này chỉ bay vòng qua Mặt Trăng; chuyến đổ bộ đầu tiên theo kế hoạch của NASA là Artemis IV, mục tiêu đầu năm 2028. “Mặt Trăng không có trọng lực.” Không phải: trọng lực bề mặt khoảng 1,62 m/s², bằng một phần sáu Trái Đất."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trăng để quan sát quỹ đạo của nó quanh Trái Đất và so khoảng cách với kích thước hai thiên thể. Rồi chọn tàu Artemis 1 để xem Orion bay vòng ra xa Mặt Trăng."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Mặt Trăng ở gần (khoảng 384.400 km, tín hiệu đi mất cỡ 1,3 giây) nên là nơi thử nghiệm tàu và kỹ thuật trước khi đi xa hơn.",
+        "Vận tốc thoát của Mặt Trăng (2,38 km/s) nhỏ hơn Trái Đất (11,2 km/s), nên rời Mặt Trăng tốn khoảng 1/22 năng lượng mỗi kilôgam.",
+        "Đã làm: Artemis I (2022) và Artemis II (1–10/4/2026, kỷ lục khoảng cách khoảng 406.800 km).",
+        "Kế hoạch (có thể lùi): Artemis III thử ghép nối trên quỹ đạo Trái Đất năm 2027; Artemis IV đổ bộ cực nam Mặt Trăng, mục tiêu đầu năm 2028."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Moon Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html</a></li><li>NASA — NASA Answers Your Most Pressing Artemis II Questions: <a href=\"https://www.nasa.gov/missions/nasa-answers-your-most-pressing-artemis-ii-questions/\">https://www.nasa.gov/missions/nasa-answers-your-most-pressing-artemis-ii-questions/</a></li><li>NASA — Artemis I: <a href=\"https://www.nasa.gov/mission/artemis-i/\">https://www.nasa.gov/mission/artemis-i/</a></li><li>NASA — Artemis III: <a href=\"https://www.nasa.gov/mission/artemis-iii/\">https://www.nasa.gov/mission/artemis-iii/</a></li><li>NASA — Artemis IV: <a href=\"https://www.nasa.gov/mission/artemis-iv/\">https://www.nasa.gov/mission/artemis-iv/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Moon Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+    },
+    {
+      "label": "NASA — NASA Answers Your Most Pressing Artemis II Questions",
+      "url": "https://www.nasa.gov/missions/nasa-answers-your-most-pressing-artemis-ii-questions/"
+    },
+    {
+      "label": "NASA — Artemis I",
+      "url": "https://www.nasa.gov/mission/artemis-i/"
+    },
+    {
+      "label": "NASA — Artemis III",
+      "url": "https://www.nasa.gov/mission/artemis-iii/"
+    },
+    {
+      "label": "NASA — Artemis IV",
+      "url": "https://www.nasa.gov/mission/artemis-iv/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1092
+}

@@ -1,0 +1,144 @@
+{
+  "id": "space-exploration__future-exploration__beginner__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hành tinh gần giống nhà, nhưng không phải nhà",
+      "html": "<p>Tàu thám hiểm Perseverance của NASA mất 203 ngày để bay từ Trái Đất tới Sao Hỏa (phóng ngày 30/7/2020, hạ cánh ngày 18/2/2021). Con tàu chỉ nặng khoảng một tấn. Một chuyến có người sẽ phải đưa tới đó vật thể nặng gấp hàng chục lần, rồi giữ phi hành gia sống sót hơn hai năm, xa nhà đến mức tin nhắn mất hơn 20 phút mới đến nơi.</p><p>Sao Hỏa thường được coi là điểm đến lớn tiếp theo của loài người. Nhưng càng nhìn kỹ, ta càng thấy vì sao đây là thách thức chính của thám hiểm có người trong thế kỷ này.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Sao Hỏa giống và khác Trái Đất ở những điểm nào: kích thước, trọng lực, khí quyển.",
+        "Bốn thách thức lớn: đường đi, hạ cánh, bức xạ và liên lạc.",
+        "Tính được tín hiệu từ Sao Hỏa về Trái Đất mất bao lâu.",
+        "Điều đã làm được (tàu tự động) khác với điều mới là kế hoạch (người) đến năm 2026."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một hành tinh dạng Trái Đất, nhưng khắc nghiệt",
+      "html": "<p>Sao Hỏa là một <strong>hành tinh dạng Trái Đất</strong> (terrestrial planet): hành tinh đá có bề mặt rắn như Trái Đất, Sao Kim và Sao Thủy. Ngày của nó dài 24,6 giờ, gần như bằng ngày của ta, nên nghe rất quen thuộc. Nhưng các con số khác thì không:</p><ul><li><strong>Kích thước:</strong> bán kính 3.389,5 km, bằng khoảng một nửa Trái Đất (6.371 km).</li><li><strong>Trọng lực:</strong> 3,73 m/s², bằng khoảng 38% trọng lực Trái Đất (9,82 m/s²).</li><li><strong>Khí quyển (atmosphere):</strong> áp suất bề mặt trung bình chỉ 6,36 mb, trong khi ở Trái Đất là 1.014 mb, tức chưa đầy 1%. Gần như toàn bộ là khí CO₂ (95,1%), khí ôxi chỉ 0,16%. Con người không thể thở ở đó.</li><li><strong>Nhiệt độ:</strong> trung bình khoảng 214 K, tức −59 °C.</li></ul>"
+    },
+    {
+      "type": "chart",
+      "chartType": "pie",
+      "title": "Thành phần khí quyển Sao Hỏa (% theo thể tích) — NASA Mars Fact Sheet",
+      "caption": "Nguồn: NASA Goddard (NSSDCA), Mars Fact Sheet. Mục “Khác” gồm CO, hơi nước, nêon, kripton, xenon và các khí vết khác.",
+      "chartData": [
+        {
+          "name": "CO₂",
+          "value": 95.1
+        },
+        {
+          "name": "N₂",
+          "value": 2.59
+        },
+        {
+          "name": "Ar",
+          "value": 1.94
+        },
+        {
+          "name": "O₂",
+          "value": 0.16
+        },
+        {
+          "name": "Khác",
+          "value": 0.21
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "title": "Bão bụi khổng lồ trên Sao Hỏa năm 2018",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA22519/PIA22519~small.jpg",
+      "caption": "Ảnh của tàu Mars Reconnaissance Orbiter cho thấy một cơn bão bụi dữ dội đang nổi lên trên Sao Hỏa năm 2018. Ảnh: NASA/JPL-Caltech/MSSS (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bốn thách thức chính",
+      "html": "<p><strong>1. Đường đi.</strong> Sao Hỏa và Trái Đất chỉ ở vị trí thuận lợi mỗi khoảng 780 ngày (chu kỳ giao hội 779,94 ngày, tức khoảng 26 tháng). Kịch bản tham chiếu của NASA gồm 180 ngày bay đi, khoảng 500 ngày ở lại và 180 ngày bay về. Nếu lỡ cửa sổ phóng, phải chờ gần hai năm.</p><p><strong>2. Hạ cánh.</strong> Perseverance, tàu lớn nhất từng hạ xuống Sao Hỏa, nặng khoảng 1 tấn. Một chuyến có người cần phương tiện khoảng 50–100 tấn, theo Hội Hành tinh (The Planetary Society). Khí quyển mỏng tới mức không đủ để dù hãm một vật nặng như thế, nên phải kết hợp thêm động cơ phản lực, một kỹ thuật mà các kỹ sư nói là còn rất ít kinh nghiệm.</p><p><strong>3. Bức xạ.</strong> Sao Hỏa không có từ trường toàn cầu và khí quyển thì mỏng, nên tia vũ trụ và hạt từ Mặt Trời tới thẳng bề mặt. NASA ước tính phi hành đoàn trong kịch bản trên nhận khoảng 1 sievert, với phần đóng góp xấp xỉ đều nhau từ chuyến đi, thời gian ở lại và chuyến về.</p><p><strong>4. Liên lạc.</strong> Tin nhắn không thể nhanh hơn ánh sáng. Mục tiếp theo tính cụ thể.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: tín hiệu từ Sao Hỏa mất bao lâu?",
+      "html": "<p>Khoảng cách Trái Đất – Sao Hỏa dao động từ 54,6 triệu km (gần nhất) đến 401,4 triệu km (xa nhất). Ánh sáng đi 299.792 km mỗi giây. Lúc gần nhất: 54.600.000 ÷ 299.792 ≈ 182 giây ≈ <strong>3 phút</strong>. Lúc xa nhất: 401.400.000 ÷ 299.792 ≈ 1.339 giây ≈ <strong>22,3 phút</strong>. Vậy một câu hỏi và câu trả lời có thể mất tới hơn 44 phút. Hãy kéo thanh trượt để tự thử với các khoảng cách khác.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Thời gian tín hiệu đi một chiều Trái Đất – Sao Hỏa (phút), theo khoảng cách tính bằng triệu km",
+      "sliderMin": 54.6,
+      "sliderMax": 401.4,
+      "sliderStep": 0.1,
+      "sliderFormula": "x/17.98752",
+      "sliderLabel": "Khoảng cách (triệu km) → thời gian một chiều",
+      "sliderUnit": "phút"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đã làm và kế hoạch: cập nhật đến tháng 12/2026",
+      "html": "<p><strong>Đã làm:</strong> chỉ có tàu tự động và rô-bốt tới Sao Hỏa. Chưa có người nào tới Sao Hỏa; nơi xa nhất con người từng bay tới là vùng quanh Mặt Trăng.</p><p><strong>Kế hoạch:</strong> SpaceX từng nói chuyến Starship không người lái đầu tiên có thể tới Sao Hỏa vào cuối năm 2026 (khả năng được Elon Musk nêu là khoảng 50–50 từ năm 2025). Theo Space.com ngày 14/10/2026, cửa sổ phóng cuối tháng 10/2026 đã “không còn khả năng” vì thời gian ngắn và vì chưa có phép thử chuyển nhiên liệu giữa hai tàu trên quỹ đạo. Cơ hội thực tế kế tiếp mở vào cuối năm 2028, kéo sang đầu năm 2029. Đây là mục tiêu của một công ty tư nhân, chưa phải cam kết của chương trình nào, và còn phụ thuộc vào việc phép thử tiếp nhiên liệu thành công.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Sao Hỏa có khí quyển nên hạ cánh khá dễ.” Không đúng: khí quyển Sao Hỏa mỏng (chưa đầy 1% áp suất Trái Đất), đủ để sinh nhiệt khi tàu lao vào nhưng không đủ để hãm các tàu nặng, đó là lý do hạ cánh là thách thức hàng đầu. “Cứ có tên lửa mạnh là đi được.” Không chỉ vậy: chỉ riêng bức xạ, tín hiệu chậm và việc phải sống hơn 2 năm không có đường lui cũng là những bài toán lớn chưa có lời giải trọn vẹn."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Sao Hỏa để so kích thước và quỹ đạo của nó với Trái Đất. Chú ý Sao Hỏa nằm xa Mặt Trời hơn và quay quanh Mặt Trời lâu hơn Trái Đất (687 ngày), từ đó thử hình dung vì sao khoảng cách giữa hai hành tinh thay đổi nhiều đến vậy."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Sao Hỏa là hành tinh dạng Trái Đất nhưng bé hơn (bán kính khoảng một nửa), trọng lực bằng khoảng 38%, khí quyển chưa đầy 1% áp suất Trái Đất và gần như toàn CO₂.",
+        "Bốn thách thức chính: đường đi dài và chỉ có cửa sổ phóng mỗi khoảng 26 tháng, hạ cánh vật nặng, bức xạ và độ trễ liên lạc.",
+        "Tín hiệu một chiều mất từ khoảng 3 đến hơn 22 phút tùy khoảng cách hai hành tinh.",
+        "Tính đến 12/2026, chưa có người nào tới Sao Hỏa; cửa sổ cuối 2026 của SpaceX đã bị bỏ, cơ hội thực tế kế tiếp là cuối 2028."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Mars Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li><li>NASA Science — Mars 2020 Perseverance: <a href=\"https://science.nasa.gov/mission/mars-2020-perseverance/\">https://science.nasa.gov/mission/mars-2020-perseverance/</a></li><li>NASA/JPL — Radiation Exposure Comparisons with Mars Trip Calculation: <a href=\"https://science.nasa.gov/resource/radiation-exposure-comparisons-with-mars-trip-calculation/\">https://science.nasa.gov/resource/radiation-exposure-comparisons-with-mars-trip-calculation/</a></li><li>The Planetary Society — Challenges facing the human exploration of Mars: <a href=\"https://www.planetary.org/articles/challenges-facing-the-human-exploration-of-mars\">https://www.planetary.org/articles/challenges-facing-the-human-exploration-of-mars</a></li><li>Space.com — SpaceX's Starship just turned 10 years old. When will it go to Mars? (14/10/2026): <a href=\"https://www.space.com/space-exploration/launches-spacecraft/spacexs-starship-just-turned-10-years-old-when-will-it-go-to-mars\">https://www.space.com/space-exploration/launches-spacecraft/spacexs-starship-just-turned-10-years-old-when-will-it-go-to-mars</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Mars Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+    },
+    {
+      "label": "NASA Science — Mars 2020 Perseverance",
+      "url": "https://science.nasa.gov/mission/mars-2020-perseverance/"
+    },
+    {
+      "label": "NASA/JPL — Radiation Exposure Comparisons with Mars Trip Calculation",
+      "url": "https://science.nasa.gov/resource/radiation-exposure-comparisons-with-mars-trip-calculation/"
+    },
+    {
+      "label": "The Planetary Society — Challenges facing the human exploration of Mars",
+      "url": "https://www.planetary.org/articles/challenges-facing-the-human-exploration-of-mars"
+    },
+    {
+      "label": "Space.com — SpaceX's Starship just turned 10 years old. When will it go to Mars? (14/10/2026)",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacexs-starship-just-turned-10-years-old-when-will-it-go-to-mars"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1044
+}

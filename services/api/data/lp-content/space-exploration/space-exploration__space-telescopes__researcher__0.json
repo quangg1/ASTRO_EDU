@@ -1,0 +1,146 @@
+{
+  "id": "space-exploration__space-telescopes__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mười tám tấm gương phải hành xử như một",
+      "html": "<p>Gương chính của JWST rộng 6,5 m nhưng được ghép từ 18 mảnh lục giác, mỗi mảnh rộng khoảng 1,3 m, nặng khoảng 40 kg. Khi phóng lên, chúng được gập vào để lọt trong tên lửa và sau khi mở ra, vị trí của từng mảnh còn lệch nhau cỡ milimét. Để thấu kính “một mảnh” ảo này cho ảnh sắc nét, 18 mảnh phải khớp với nhau tới cỡ <strong>vài chục nanomet</strong> — nhỏ hơn bước sóng ánh sáng, và nhỏ hơn bề dày sợi tóc hàng nghìn lần.</p><p>Không ai có thể vào không gian vặn ốc. Việc căn chỉnh được làm từ xa: dùng chính ánh sáng của một ngôi sao làm “thước”, tính toán trên mặt đất, rồi gửi lệnh lên để dịch từng mảnh. Bài này mổ xẻ bài toán đó: định lượng sai số mặt sóng, nguyên lý đo mặt sóng bằng ảnh khoa học, trình tự căn chỉnh, và những giới hạn còn lại.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Sai số mặt sóng (wavefront error) liên hệ với tỷ số Strehl bằng xấp xỉ Maréchal, và vì sao 150 nm là yêu cầu của JWST.",
+        "Vì sao JWST không có cảm biến mặt sóng riêng và dùng suy ngược pha (phase retrieval) trên ảnh sao mất nét.",
+        "Trình tự căn chỉnh nhiều giai đoạn và cách vòng điều khiển được duy trì (kiểm tra mỗi hai ngày, chỉnh khi cần).",
+        "Các giới hạn: biến thiên nhiệt, “tilt event”, độ chính xác của phép đo, và vì sao đây là bước đệm cho kính thiên văn ổn định cấp picomet."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sai số mặt sóng và tỷ số Strehl",
+      "html": "<p>Với ánh sáng từ một ngôi sao xa, mặt sóng lý tưởng đi vào kính thiên văn là mặt phẳng. Gương lệch hình dạng hay các mảnh lệch vị trí khiến mặt sóng sau khi phản xạ bị méo; độ lệch đó đo bằng <strong>sai số mặt sóng (WFE)</strong>, thường là căn bậc hai của trung bình bình phương (rms), ký hiệu σ, tính bằng nanomet. Chú ý rằng khi phản xạ vuông góc, độ lệch bề mặt gương một đơn vị gây ra độ lệch mặt sóng hai đơn vị, vì ánh sáng đi tới và đi lui.</p><p>Hệ quả đo được là <strong>tỷ số Strehl (S)</strong>: tỷ lệ giữa cường độ đỉnh của ảnh thật và cường độ đỉnh của ảnh lý tưởng cho độ mở đó. Với σ nhỏ, xấp xỉ Maréchal cho S rất tốt, và ta thấy ngay σ chỉ có ý nghĩa khi so với bước sóng λ.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Xấp xỉ Maréchal cho tỷ số Strehl",
+      "latex": "\\begin{gathered} S\\approx\\exp\\!\\left[-\\left(\\frac{2\\pi\\,\\sigma}{\\lambda}\\right)^{2}\\right] \\\\ \\sigma_{\\text{WFE}}\\approx 2\\,\\sigma_{\\text{surface}}\\quad\\text{(phản xạ vuông góc)} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính: vì sao 150 nm làm JWST thành kính hồng ngoại",
+      "html": "<p>Yêu cầu thiết kế của JWST là gần giới hạn nhiễu xạ (diffraction-limited) ở λ = 2 μm, định nghĩa là S &gt; 0,8 ở cuối vòng đời năm năm sau khi hoàn tất nghiệm thu, tương ứng với sai số mặt sóng 150 nm rms (NASA). Kiểm tra bằng công thức:</p><ol><li>Với σ = 150 nm và λ = 2000 nm: 2πσ/λ = 2π × 150 ÷ 2000 ≈ 0,471; bình phương ≈ 0,222; S ≈ e<sup>−0,222</sup> ≈ <strong>0,80</strong>. Khớp với yêu cầu.</li><li>Giữ nguyên σ = 150 nm nhưng nhìn ánh sáng đỏ λ = 600 nm: 2π × 150 ÷ 600 ≈ 1,571; bình phương ≈ 2,47; S ≈ <strong>0,085</strong>. Gương chỉ cho khoảng 8% cường độ đỉnh lý tưởng — vì thế JWST không thiết kế để chụp ở ánh sáng đỏ mà ở hồng ngoại.</li><li>Với giá trị hiện nay σ ≈ 65 nm ở λ = 2 μm: 2π × 65 ÷ 2000 ≈ 0,204; bình phương ≈ 0,0417; S ≈ <strong>0,96</strong>.</li></ol><p>Với MIRI ở λ = 5,6 μm, cùng tỷ số S = 0,8 tương ứng với σ = 420 nm: cùng ngưỡng 0,075 λ. Thanh trượt dưới đây cho S theo λ với σ = 65 nm: x là bước sóng (μm), kết quả f(x) là tỷ số Strehl (không đơn vị) tính theo xấp xỉ Maréchal; xấp xỉ này chỉ đáng tin khi S không quá nhỏ.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Tỷ số Strehl theo bước sóng, với σ = 65 nm (xấp xỉ Maréchal)",
+      "sliderMin": 0.5,
+      "sliderMax": 6,
+      "sliderStep": 0.1,
+      "sliderFormula": "Math.pow(2.718281828459045,-Math.pow(2*Math.PI*65/(1000*x),2))",
+      "sliderLabel": "Bước sóng λ",
+      "sliderUnit": "μm"
+    },
+    {
+      "type": "image",
+      "title": "Ảnh căn chỉnh sớm: 18 chấm sáng từ 18 mảnh gương",
+      "imageUrl": "https://images-assets.nasa.gov/image/NHQ202202070002/NHQ202202070002~medium.jpg",
+      "caption": "Ngày 7/2/2022, Lee Feinberg (NASA) trình bày hình ảnh căn chỉnh sớm của JWST cho Quản trị viên NASA Bill Nelson: 18 chấm sáng mất nét, mỗi chấm là ánh sáng sao qua một mảnh gương, điểm xuất phát của quá trình căn chỉnh. Ảnh: NASA/Bill Ingalls (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Không có cảm biến mặt sóng riêng: suy ngược pha từ ảnh sao",
+      "html": "<p>Nhiều kính mặt đất đặt một cảm biến mặt sóng chuyên dụng. JWST thì không: mặt sóng được suy ra từ <strong>ảnh khoa học thu bởi chính các thiết bị</strong>, chủ yếu là NIRCam. Hai kỹ thuật chính được dùng. Một là <em>phase retrieval</em> với tiêu cự đa dạng (focus-diverse): NIRCam có các “thấu kính yếu” trong bánh xe pupil/bộ lọc, làm mất nét một ảnh sao theo lượng đã biết; từ vài ảnh có độ mất nét khác nhau, thuật toán dựng lại pha. Hai là cảm biến Hartmann tán sắc (dispersed Hartmann) để đo độ lệch pít-tông (piston) giữa các mảnh, nơi phase retrieval dễ mơ hồ vì pha chỉ xác định theo modulo bước sóng.</p><p>Ảnh được tải xuống Trái Đất, tính toán, rồi lệnh gương được gửi lên. Tính toán diễn ra trên mặt đất, nên đây là vòng điều khiển chậm, không giống quang học thích ứng (adaptive optics) trên kính mặt đất chỉnh hàng trăm lần mỗi giây. Với JWST, mặt sóng biến thiên chậm vì nhiệt, cỡ vài ngày, nên cách làm này đủ dùng.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Mô hình thuận và bài toán suy ngược của phase retrieval",
+      "latex": "\\begin{gathered} I_k(\\mathbf{x})=\\left|\\mathcal{F}\\left\\{A(\\mathbf{u})\\,e^{\\,i\\left[\\phi(\\mathbf{u})+\\delta_k(\\mathbf{u})\\right]}\\right\\}\\right|^{2} \\\\ \\hat{\\phi}=\\underset{\\phi}{\\arg\\min}\\;\\sum_{k}\\left\\|I_k^{\\text{obs}}-I_k(\\phi)\\right\\|^{2} \\\\ \\phi=\\frac{2\\pi}{\\lambda}\\,W \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ milimét tới nanomet: trình tự căn chỉnh và điều khiển",
+      "html": "<p>Mỗi mảnh gương chính có bộ truyền động (actuator) ở mặt sau cho sáu bậc tự do (dịch ba hướng, nghiêng ba hướng) cùng cơ cấu điều chỉnh bán kính cong, tức bảy cơ cấu mỗi mảnh; gương phụ có sáu bậc tự do. Cộng lại, kính có 132 bậc tự do (18 × 7 + 6 = 132). Bước dịch nhỏ nhất tương đương khoảng một phần mười nghìn bề dày sợi tóc, nghĩa là cỡ vài nanomet.</p><p>Căn chỉnh bắt đầu khoảng 40 ngày sau khi phóng và kéo dài vài tháng, qua bảy giai đoạn theo NASA. Nói gọn, quy trình đi qua bốn bước lớn: nhận diện từng mảnh trong ảnh (18 chấm ở trên); căn từng mảnh riêng; đồng pha các mảnh (thô bằng Hartmann tán sắc, tinh bằng phase retrieval với 18 ảnh mất nét, lặp cho tới khi 18 chấm chập thành một ảnh sắc nét); cuối cùng là cảm biến đa thiết bị – đa trường nhìn để căn gương phụ, gương ba và các thiết bị, bảo đảm chất lượng trên cả trường. Từ độ lệch ban đầu cỡ milimét xuống cỡ chục nanomet là giảm ít nhất bốn bậc độ lớn; vì cơ cấu thô có độ bất định riêng và phép đo có sai số hữu hạn, quy trình phải lặp lại nhiều vòng.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Gương chính JWST khi mảnh thứ 18 được lắp",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000422/GSFC_20171208_Archive_e000422~medium.jpg",
+      "caption": "Mảnh gương cuối cùng trong 18 mảnh lục giác của gương chính JWST được lắp tại NASA Goddard (2017). Mỗi mảnh rộng khoảng 1,3 m, nặng khoảng 40 kg. Ảnh: NASA/Chris Gunn (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Duy trì căn chỉnh trong nhiều năm",
+      "html": "<p>Sau khi căn xong, JWST được theo dõi định kỳ: cứ khoảng hai ngày có một quan sát giám sát mặt sóng dài chừng 20 phút xen giữa các quan sát khoa học, dùng thấu kính yếu của NIRCam; vài lần mỗi năm có thêm ảnh pupil. Sai số mặt sóng không thể sửa được hiện khoảng 65 nm, thấp hơn nhiều yêu cầu 150 nm. Thay đổi nhiệt khi kính đổi hướng làm cấu trúc đỡ biến thiên cỡ 0,1 K, chỉ gây lệch vài nanomet. Từ khi bắt đầu hoạt động khoa học ngày 12/7/2022 đến tháng 11/2024, đã có hơn 25 lần chỉnh gương; lần chỉnh ngày 3/10 (2024) diễn ra sau 186 ngày kể từ lần trước, và khi phát hiện lệch thì hiệu chỉnh trong vòng 48 giờ.</p><p>Đáng chú ý là các <strong>tilt event</strong> (sự kiện nghiêng đột ngột và không đảo ngược, tháng 6/2022 và tháng 3/2024), từng đẩy sai số tổng lên khoảng 150 nm trước khi được chỉnh lại; NASA cho rằng nguyên nhân có thể là năng lượng tích tụ trong cấu trúc đỡ được giải phóng. Đó là một giả thuyết hợp lý chứ chưa được xem như chắc chắn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn và hướng tới picomet",
+      "html": "<p>Ba giới hạn rút ra từ kinh nghiệm JWST. Thứ nhất, độ chính xác phép đo: phase retrieval phụ thuộc mô hình quang học và nhiễu, nên sai số đo cộng dồn vào sai số điều khiển. Thứ hai, độ phân giải của cơ cấu: bước dịch cỡ vài nanomet đủ cho yêu cầu 150 nm, nhưng không đủ nếu đòi hỏi ổn định tốt hơn nhiều. Thứ ba, tính không ổn định: cơ cấu đỡ vẫn trôi, và các sự kiện nghiêng khó dự báo.</p><p>Những giới hạn này giải thích vì sao thế hệ sau phải làm hơn: kính tìm hành tinh giống Trái Đất cần chặn ánh sao tới mức độ tương phản vào cỡ 10<sup>−10</sup>, đòi hỏi mặt sóng ổn định cỡ picomet (1 pm = 0,001 nm), khoảng một nghìn lần tốt hơn mức nanomet của JWST. Bài sau trong lộ trình đi vào kế hoạch đó.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“JWST có quang học thích ứng như kính mặt đất.” Không đúng: không có không khí để bù, và vòng điều khiển của JWST chậm, tính trên mặt đất, chỉnh mỗi vài ngày hoặc vài tháng khi cần. “Các mảnh gương cứ liên tục chuyển động.” Cũng không: gương đứng yên giữa các lần chỉnh. “Chỉ cần gương mài nhẵn là xong.” Sai số mặt sóng gồm cả phần gương không thể sửa (khoảng 65 nm) lẫn phần lệch vị trí có thể chỉnh được; nhiệm vụ của điều khiển là triệt phần sau."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → JWST, xoay quanh kính và phóng to tấm gương chính: đếm 18 mảnh lục giác và để ý gương phụ nhô ra trước mặt gương. Hãy tưởng tượng mỗi mảnh lệch đúng 1 mm thì ảnh sao sẽ vỡ thành 18 chấm riêng như ảnh căn chỉnh ở trên."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Sai số mặt sóng σ so với bước sóng λ quyết định tỷ số Strehl: S ≈ exp[−(2πσ/λ)²]; 150 nm cho S = 0,8 ở 2 μm.",
+        "JWST không có cảm biến riêng: mặt sóng được suy ra bằng phase retrieval trên ảnh mất nét của NIRCam, cộng Hartmann tán sắc cho độ lệch pít-tông.",
+        "Kính có 132 bậc tự do và được căn qua nhiều giai đoạn, từ lệch cỡ milimét xuống cỡ chục nanomet; sai số không sửa được hiện khoảng 65 nm.",
+        "Giám sát mỗi khoảng hai ngày và chỉnh khi cần (hơn 25 lần tới 11/2024); tilt event vẫn là nguồn bất định.",
+        "Kính thế hệ sau đòi hỏi ổn định cỡ picomet, một nghìn lần khắt khe hơn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>STScI JDox — JWST Wavefront Sensing and Control: <a href=\"https://jwst-docs.stsci.edu/jwst-observatory-hardware/jwst-telescope/jwst-wavefront-sensing-and-control\">https://jwst-docs.stsci.edu/jwst-observatory-hardware/jwst-telescope/jwst-wavefront-sensing-and-control</a></li><li>NASA Webb Blog (8/11/2024) — Monitoring Webb’s Mirrors for Optimal Optics: <a href=\"https://science.nasa.gov/blogs/webb/2024/11/08/monitoring-webbs-mirrors-for-optimal-optics/\">https://science.nasa.gov/blogs/webb/2024/11/08/monitoring-webbs-mirrors-for-optimal-optics/</a></li><li>NASA Webb Blog (28/4/2022) — Webb in full focus: <a href=\"https://science.nasa.gov/blogs/webb/2022/04/28/nasas-webb-in-full-focus-ready-for-instrument-commissioning/\">https://science.nasa.gov/blogs/webb/2022/04/28/nasas-webb-in-full-focus-ready-for-instrument-commissioning/</a></li><li>NASA SVS — James Webb Space Telescope Laser-Focused Sight: <a href=\"https://svs.gsfc.nasa.gov/12753/\">https://svs.gsfc.nasa.gov/12753/</a></li><li>Acton et al. (NASA NTRS) — Wavefront sensing and control for JWST: <a href=\"https://ntrs.nasa.gov/citations/20230011349\">https://ntrs.nasa.gov/citations/20230011349</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "STScI JDox — JWST Wavefront Sensing and Control",
+      "url": "https://jwst-docs.stsci.edu/jwst-observatory-hardware/jwst-telescope/jwst-wavefront-sensing-and-control"
+    },
+    {
+      "label": "NASA Webb Blog (8/11/2024) — Monitoring Webb’s Mirrors for Optimal Optics",
+      "url": "https://science.nasa.gov/blogs/webb/2024/11/08/monitoring-webbs-mirrors-for-optimal-optics/"
+    },
+    {
+      "label": "NASA Webb Blog (28/4/2022) — Webb in full focus",
+      "url": "https://science.nasa.gov/blogs/webb/2022/04/28/nasas-webb-in-full-focus-ready-for-instrument-commissioning/"
+    },
+    {
+      "label": "NASA SVS — James Webb Space Telescope Laser-Focused Sight",
+      "url": "https://svs.gsfc.nasa.gov/12753/"
+    },
+    {
+      "label": "Acton et al. (NASA NTRS) — Wavefront sensing and control for JWST",
+      "url": "https://ntrs.nasa.gov/citations/20230011349"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1770
+}

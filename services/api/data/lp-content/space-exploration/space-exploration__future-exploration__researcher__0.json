@@ -1,0 +1,147 @@
+{
+  "id": "space-exploration__future-exploration__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đi tới ngôi sao gần nhất trong một đời người?",
+      "html": "<p>Voyager 1, vật thể nhân tạo xa nhất, bay với vận tốc khoảng 17 km/s so với Mặt Trời (NASA). Với tốc độ đó, nó cần khoảng 77.000 năm (tự tính) để vượt quãng đường tới hệ <strong>Nhân Mã Alpha</strong> (Alpha Centauri), cách chúng ta 4,37 <strong>năm ánh sáng</strong> theo JPL. Không tên lửa hoá học nào thay đổi được bậc độ lớn này, vì nhiên liệu phải được mang theo cùng con tàu.</p><p>Breakthrough Starshot, sáng kiến do Breakthrough Initiatives công bố năm 2016, đề xuất một cách rất khác: để năng lượng ở lại Trái Đất. Một dàn laser mặt đất kích thước cỡ km đẩy một cánh buồm nặng cỡ gam tới khoảng 20% tốc độ ánh sáng trong vài phút, rồi “thả” nó đi trong khoảng 20 năm. Bài này đi qua vật lý, các phép tính bậc độ lớn, các trở ngại đã biết và tình trạng của dự án theo thông tin đến cuối năm 2026.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Lực đẩy của áp suất bức xạ lên cánh buồm phản xạ, và vì sao hiệu suất truyền năng lượng phụ thuộc vào vận tốc (hiệu ứng Doppler).",
+        "Tính từng bước năng lượng, gia tốc, thời gian và quãng đường tăng tốc của một cánh buồm 1 gam, công suất 100 GW, vận tốc 0,2c.",
+        "Giới hạn nhiễu xạ của chùm laser, và vì sao nó quyết định kích thước dàn laser.",
+        "Những trở ngại chính: bụi và khí liên sao, truyền thông, chi phí; và việc dự án hiện đã bị tạm dừng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vật lý của cánh buồm laser",
+      "html": "<p>Một photon năng lượng E mang động lượng p = E/c. Khi chùm laser công suất P chiếu vào một gương lý tưởng đứng yên và phản xạ trở lại, động lượng truyền cho gương gấp đôi, nên lực đẩy là F = 2P/c. Với P = 1 W lực chỉ 6,7 nN; muốn có lực cỡ trăm niutơn thì cần công suất cỡ trăm gigawatt, đó chính là cấp độ mà Starshot nhắm tới.</p><p>Khi cánh buồm đã chuyển động ra xa với tỉ số vận tốc β = v/c, ánh sáng phản xạ bị dịch chuyển Doppler đỏ, năng lượng và động lượng mà mỗi photon truyền cho buồm bị giảm. Kết quả chuẩn cho gương lý tưởng, với P là công suất chùm tới tính trong hệ phòng thí nghiệm, là F = (2P/c)(1 − β)/(1 + β); hiệu suất tức thời chuyển công suất chùm thành công suất cơ học là η = Fv/P = 2β(1 − β)/(1 + β). Kulkarni, Lubin và Zhang (2018) đưa ra lời giải tương đối tính đầy đủ cho bài toán này và chỉ ra rằng nhiễu xạ của hệ phát là giới hạn chính của vận tốc cực đại.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Lực đẩy và hiệu suất của buồm laser",
+      "latex": "\\begin{gathered} F=\\frac{2P}{c}\\,\\frac{1-\\beta}{1+\\beta},\\qquad \\beta=\\frac{v}{c} \\\\ \\eta(\\beta)=\\frac{Fv}{P}=\\frac{2\\beta\\,(1-\\beta)}{1+\\beta} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính số: cánh buồm 1 gam, 100 GW, 0,2c",
+      "html": "<p>Giả sử khối lượng toàn bộ (buồm cộng chip) là m = 1 g, công suất chùm đập vào buồm là P = 100 GW (mức mà trang khái niệm của Breakthrough nói dàn laser pha có thể đạt), gương lý tưởng, vận tốc đích v = 0,2c = 5,996×10⁷ m/s. Để đơn giản tôi bỏ qua Doppler và hấp thụ; đây là phép tính bậc độ lớn.</p><ol><li><strong>Năng lượng động học.</strong> γ = 1/√(1 − 0,04) = 1,0206, nên E<sub>k</sub> = (γ − 1)mc² = 0,0206 × 8,99×10¹³ J ≈ 1,85×10¹² J, cỡ 1,85 TJ (công thức cổ điển ½mv² cho 1,80 TJ, chênh khoảng 3%: tương đối tính còn nhỏ ở 0,2c).</li><li><strong>Lực và gia tốc.</strong> F = 2P/c = 2×10¹¹ ÷ 3×10⁸ ≈ 667 N; a = F/m = 667 ÷ 0,001 = 6,7×10⁵ m/s², tức khoảng 6,8×10⁴ g.</li><li><strong>Thời gian và quãng đường.</strong> t = v/a ≈ 90 s; s = v²/(2a) ≈ 2,7×10⁹ m, khoảng 2,7 triệu km hay 7 lần khoảng cách Trái Đất–Mặt Trăng.</li><li><strong>Năng lượng chùm cần dùng.</strong> P×t = 10¹¹ × 90 ≈ 9×10¹² J ≈ 2,5 GWh; tỉ số E<sub>k</sub> / (P×t) ≈ 0,21. Đó là hiệu suất trung bình cỡ v/c — khớp với con số “vài GWh mỗi lần phóng” trên trang khái niệm của Breakthrough.</li></ol>"
+    },
+    {
+      "type": "math",
+      "title": "Kết quả của ví dụ 1 gam, 100 GW, 0,2c",
+      "latex": "\\begin{gathered} E_k=(\\gamma-1)mc^{2}\\approx 1{,}85\\times10^{12}\\ \\mathrm{J},\\qquad F\\approx\\frac{2P}{c}=667\\ \\mathrm{N} \\\\ a=\\frac{F}{m}=6{,}7\\times10^{5}\\ \\mathrm{m/s^{2}},\\qquad t=\\frac{v}{a}\\approx 90\\ \\mathrm{s},\\qquad s=\\frac{v^{2}}{2a}\\approx 2{,}7\\times10^{9}\\ \\mathrm{m} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao dàn laser phải rộng cỡ km",
+      "html": "<p>Chùm laser không thể hội tụ vô hạn: do nhiễu xạ, đường kính vết sáng ở khoảng cách L từ một dàn phát đường kính D là khoảng 2,44λL/D. Muốn phần lớn công suất rơi vào buồm đường kính d thì L ≲ dD/(2,44λ). Với d = 4 m (mô hình hệ thống của Parkin 2018 dùng buồm đường kính khoảng 4,1 m), λ = 1,06 μm (bước sóng trong mô hình ấy) và D = 1 km, L ≈ 1,5×10⁹ m; với D = 3 km, L ≈ 4,6×10⁹ m. Nghĩa là dàn laser phải đủ lớn để “theo kịp” buồm suốt quãng đường tăng tốc cỡ vài triệu km — điều giải thích vì sao Breakthrough đặt mục tiêu dàn phát cỡ km tại nơi cao, khô.</p><p>So với ví dụ ở trên: để buồm 1 g ở 100 GW được đẩy tốt trong 2,7×10⁹ m cần D ≳ 1,7 km. Đây chỉ là ước lượng bậc độ lớn của chùm Gauss đơn giản; thiết kế thực còn cân nhắc độ bền nhiệt của buồm, độ ổn định chùm và khối lượng thực tế.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Quãng đường L (triệu km) mà vết laser còn vừa buồm 4 m, theo đường kính dàn D (km), λ = 1,06 μm",
+      "sliderMin": 0.5,
+      "sliderMax": 5,
+      "sliderStep": 0.1,
+      "sliderFormula": "4*1000*x/(2.44*0.00000106)/1000000000",
+      "sliderLabel": "D (km) → L (triệu km)",
+      "sliderUnit": "triệu km"
+    },
+    {
+      "type": "image",
+      "title": "Cánh buồm Mặt Trời ACS3 mở ra trên quỹ đạo",
+      "imageUrl": "https://images-assets.nasa.gov/image/CamB_Seq109_2024-08-28_17-17-12Z_V2_S577666/CamB_Seq109_2024-08-28_17-17-12Z_V2_S577666~medium.jpg",
+      "caption": "Ảnh từ camera trên tàu Advanced Composite Solar Sail System (ACS3) ngày 28/8/2024, khi bốn phần buồm phản xạ được căng trên các thanh composite. ACS3 dùng ánh sáng Mặt Trời chứ không phải laser, và lớn hơn nhiều cánh buồm cỡ gam của Starshot; nó chỉ minh hoạ nguyên lý triển khai buồm. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thời gian hành trình và quy mô dự án",
+      "html": "<p>Với v = 0,2c, thời gian bay tới Nhân Mã Alpha (4,37 năm ánh sáng) là 4,37 ÷ 0,2 ≈ 21,9 năm; tới Proxima Centauri (4,25 năm ánh sáng theo NASA) là 21,3 năm — khớp với “hơn 20 năm” của Breakthrough. Sau khi tới nơi, dữ liệu quay về bằng tín hiệu laser mất thêm khoảng 4 năm. Quá trình tăng tốc kéo dài vài phút, bỏ qua được so với hàng chục năm bay. Mô hình của Parkin (2018) cho phương án tối ưu chi phí với buồm điện môi tròn 4,1 m, tăng tốc 9 phút: chi phí vốn của dàn phát khoảng 8,0 tỉ USD (với giả định laser 0,01 USD/W), và năng lượng cho mỗi buồm khoảng 6 triệu USD. Cùng mô hình ấy cho một sứ mệnh tiền trạm 0,01c với buồm 19 cm giá khoảng 517 triệu USD, và một bệ thử trong ống chân không (20 km/s, đường hầm 0,4 km, laser 22 kW) khoảng 5 triệu USD.</p><p>Khớp với 9 phút? Vận tốc 0,2c trong 540 s cho gia tốc trung bình cỡ 1,1×10⁵ m/s² (khoảng 11.000 g), quãng đường khoảng 1,6×10¹⁰ m. Nếu công suất vẫn là 100 GW, thì khối lượng khớp với gia tốc đó cỡ vài gam, nhiều hơn 1 g của ví dụ ở trên, tức khác nhau chủ yếu ở khối lượng và hệ số Doppler.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Thời gian bay tới Nhân Mã Alpha (4,37 năm ánh sáng) theo vận tốc v/c",
+      "sliderMin": 0.01,
+      "sliderMax": 0.5,
+      "sliderStep": 0.01,
+      "sliderFormula": "4.37/x",
+      "sliderLabel": "v/c → thời gian bay (năm)",
+      "sliderUnit": "năm"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Những trở ngại chính",
+      "html": "<p><strong>Bụi và khí liên sao.</strong> Ở 0,2c mọi hạt va vào buồm đều mang năng lượng lớn. Một proton có E<sub>k</sub> = (γ − 1)m<sub>p</sub>c² = 0,0206 × 938 MeV ≈ 19,3 MeV, khoảng 3,1×10⁻¹² J. Hoang, Lazarian, Burkhart và Loeb (2017) tính rằng sau khi quét qua một cột khí N<sub>H</sub> ≈ 2×10¹⁸ cm⁻² dọc đường tới Nhân Mã Alpha (khớp mật độ trung bình cỡ 0,5 nguyên tử/cm³ trên 4,37 năm ánh sáng, tôi tự chia), khí có thể làm tổn thương bề mặt thạch anh tới độ sâu khoảng 0,1 mm, còn graphit ít bị ảnh hưởng hơn; bụi ở 0,2c có thể bào mòn lớp dày khoảng 0,5 mm sau khi quét cột N<sub>H</sub> ≈ 3×10¹⁷ cm⁻² (với tỉ lệ khí–bụi chuẩn), tạo nhiều hố va chạm. Với buồm mỏng cỡ vài trăm nguyên tử thì những con số này là nghiêm trọng, nên cần che chắn hay chọn vật liệu, và Breakthrough dự tính phóng hàng nghìn tàu dự phòng.</p><p><strong>Dàn laser.</strong> Phải ghép nhiều laser thành một chùm 100 GW cùng pha và điều chỉnh bù nhiễu loạn khí quyển hàng triệu lần mỗi giây; giá laser phải giảm từ cỡ 100 USD/W xuống 0,01–0,05 USD/W theo Scientific American. <strong>Buồm.</strong> Vật liệu phải nhẹ, phản xạ tốt, bền với gia tốc cỡ 10⁴ g, đồng thời không dao động khi bị đẩy. <strong>Truyền thông.</strong> Một chip cỡ gam phải gửi ảnh về từ 4 năm ánh sáng; một nhà khoa học gọi đây là “con voi trong phòng”.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Động năng của một proton khí liên sao va vào buồm ở 0,2c",
+      "latex": "E_k=(\\gamma-1)\\,m_pc^{2}=0{,}0206\\times 938\\ \\mathrm{MeV}\\approx 19{,}3\\ \\mathrm{MeV}\\approx 3{,}1\\times10^{-12}\\ \\mathrm{J}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tình trạng đến cuối năm 2026",
+      "html": "<p>Theo bài báo của Scientific American (16/9/2025), giám đốc điều hành Pete Worden viết rằng nhóm đã “đặt chương trình vào trạng thái tạm dừng và đang tìm cách chuyển các phần cho đơn vị khác”. Philip Lubin ước tính Breakthrough đã chi khoảng 4,5 triệu USD cho cỡ 30 hợp đồng, so với 100 triệu USD cam kết ban đầu. Nói cách khác, Starshot hiện là một <em>khái niệm kỹ thuật có phân tích</em>, chưa phải một sứ mệnh đang chế tạo. Trang khái niệm của Breakthrough cũng lưu ý rằng mọi lần phóng sẽ cần sự cho phép của các cơ quan chính phủ và tổ chức quốc tế có thẩm quyền.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Tàu sẽ đạt gần tốc độ ánh sáng.” Không: đích là khoảng 20% tốc độ ánh sáng (γ ≈ 1,02), nhanh hơn Voyager 1 khoảng 3.500 lần nhưng chưa phải gần c. “Tàu sẽ vào quỹ đạo và hạ cánh.” Không: thiết kế gốc là bay ngang qua (flyby) và chụp ảnh; ở 0,2c không có phương án giảm tốc nào trong thiết kế gốc. “Chip đi nhanh vì có động cơ.” Không: không có nhiên liệu trên tàu; toàn bộ năng lượng đến từ laser mặt đất trong vài phút. “Starshot đang trên đường thực hiện.” Chưa đúng: dự án tạm dừng, các thử nghiệm quy mô đầy đủ chưa tồn tại."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Buồm laser đẩy bằng áp suất bức xạ: F = 2P/c cho gương lý tưởng đứng yên, giảm theo hệ số (1 − β)/(1 + β) khi buồm chuyển động.",
+        "Ví dụ 1 g, 100 GW, 0,2c: E_k ≈ 1,85 TJ, gia tốc ≈ 6,8×10⁴ g, tăng tốc cỡ 90 s trên 2,7 triệu km, cần khoảng 2,5 GWh; thiết kế thực tăng tốc khoảng 9–10 phút.",
+        "Nhiễu xạ buộc dàn laser rộng cỡ km; bay tới Nhân Mã Alpha mất khoảng 22 năm, cộng thêm 4 năm cho tín hiệu về.",
+        "Trở ngại chính là dàn laser, vật liệu buồm, bụi/khí liên sao và truyền thông; theo thông tin công khai năm 2025 dự án đã tạm dừng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Breakthrough Initiatives — Starshot, Concept: <a href=\"https://breakthroughinitiatives.org/concept/3\">https://breakthroughinitiatives.org/concept/3</a></li><li>Parkin (2018), The Breakthrough Starshot System Model, Acta Astronautica 152: <a href=\"https://arxiv.org/abs/1805.01306\">https://arxiv.org/abs/1805.01306</a></li><li>Hoang, Lazarian, Burkhart, Loeb (2017), The Interaction of Relativistic Spacecrafts with the Interstellar Medium: <a href=\"https://arxiv.org/abs/1608.05284\">https://arxiv.org/abs/1608.05284</a></li><li>Scientific American (9/2025), The Quiet Demise of Breakthrough Starshot: <a href=\"https://www.scientificamerican.com/article/the-quiet-demise-of-breakthrough-starshot-a-billionaires-interstellar/\">https://www.scientificamerican.com/article/the-quiet-demise-of-breakthrough-starshot-a-billionaires-interstellar/</a></li><li>NASA Science — Our nearest celestial neighbor: <a href=\"https://science.nasa.gov/exoplanets/other-stars-other-worlds/our-nearest-celestial-neighbor-an-exotic-3-star-system/\">https://science.nasa.gov/exoplanets/other-stars-other-worlds/our-nearest-celestial-neighbor-an-exotic-3-star-system/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Breakthrough Initiatives — Starshot, Concept",
+      "url": "https://breakthroughinitiatives.org/concept/3"
+    },
+    {
+      "label": "Parkin (2018) — The Breakthrough Starshot System Model (arXiv:1805.01306)",
+      "url": "https://arxiv.org/abs/1805.01306"
+    },
+    {
+      "label": "Hoang et al. (2017) — The Interaction of Relativistic Spacecrafts with the Interstellar Medium (arXiv:1608.05284)",
+      "url": "https://arxiv.org/abs/1608.05284"
+    },
+    {
+      "label": "Scientific American (9/2025) — The Quiet Demise of Breakthrough Starshot",
+      "url": "https://www.scientificamerican.com/article/the-quiet-demise-of-breakthrough-starshot-a-billionaires-interstellar/"
+    },
+    {
+      "label": "NASA Science — Our nearest celestial neighbor",
+      "url": "https://science.nasa.gov/exoplanets/other-stars-other-worlds/our-nearest-celestial-neighbor-an-exotic-3-star-system/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1763
+}

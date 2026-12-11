@@ -1,0 +1,102 @@
+{
+  "id": "space-exploration__robotic-missions__beginner__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Lặn xuống đại dương khí của Sao Mộc",
+      "html": "<p>Sao Mộc lớn đến mức có thể chứa hơn 1.300 Trái Đất, nhưng nó không có bề mặt rắn để đáp xuống. Muốn khám phá nó, tàu <strong>Juno</strong> của NASA chọn cách bay vòng quanh trên quỹ đạo kéo dài, thỉnh thoảng lao vào sát tầng mây rồi lại bay ra xa. Từ ngày 4/7/2016, nó là tàu đầu tiên quay quanh một hành tinh bên ngoài theo quỹ đạo từ cực này sang cực kia, nhìn xuyên qua lớp mây dày để hỏi: bên trong Sao Mộc có gì?</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao Juno bay qua hai cực và cách nó tự bảo vệ trước bức xạ.",
+        "Một tàu chạy bằng pin mặt trời hoạt động thế nào ở nơi ánh sáng chỉ còn khoảng 4% so với Trái Đất.",
+        "Quyển từ và cực quang của Sao Mộc trông ra sao, và Juno phát hiện những gì.",
+        "Phân biệt điều đã xác lập với điều còn tranh luận về cấu trúc bên trong hành tinh."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao Mộc: một hành tinh bên ngoài khổng lồ",
+      "html": "<p>Sao Mộc là <strong>hành tinh bên ngoài</strong> (jovian planet) lớn nhất: bán kính trung bình khoảng 69.900 km, khối lượng bằng khoảng 318 lần Trái Đất. Nó chủ yếu gồm hiđrô và heli, với các dải mây amoniac và nước, và quay một vòng chỉ khoảng 9,9 giờ. Một tàu lao vào sẽ bị áp suất và nhiệt độ bên trong nghiền nát và làm tan chảy.</p><p>Bên dưới mây là gì? Theo NASA, hiểu nguồn gốc và quá trình tiến hóa của Sao Mộc sẽ giúp ta hiểu cách phần còn lại của Hệ Mặt Trời hình thành, kể cả Trái Đất.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Cực quang phía nam Sao Mộc qua mắt Juno",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA24050/PIA24050~medium.jpg",
+      "caption": "Cực nam của Sao Mộc trong ảnh dữ liệu cực tím (UVS) của Juno, chú thích bởi nhóm khoa học: các dải trắng và xanh gần cực là cực quang phía nam. Ảnh: NASA/JPL-Caltech/SwRI (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một tàu chạy bằng ánh nắng ở nơi xa Mặt Trời",
+      "html": "<p>Juno phóng ngày 5/8/2011 trên tên lửa Atlas V và bay gần 5 năm, quãng đường khoảng 2,8 tỉ km, trước khi vào quỹ đạo quanh Sao Mộc. Nó là tàu đầu tiên của NASA được thiết kế dùng điện mặt trời ở xa Mặt Trời đến vậy. Quỹ đạo Sao Mộc nằm xa Mặt Trời khoảng 5 lần so với Trái Đất, nên hành tinh nhận được chỉ khoảng 4% ánh sáng so với Trái Đất. Để bù lại, Juno mang ba cánh pin mặt trời, mỗi cánh dài khoảng 9 m với 18.698 tế bào, gấp lại được khi phóng.</p><p>Ngày 13/1/2016, khi cách Mặt Trời khoảng 793 triệu km, Juno trở thành tàu chạy bằng pin mặt trời xa nhất, vượt kỷ lục của tàu Rosetta. Tại Sao Mộc, các cánh pin chỉ cho khoảng 500 W (ước tính trước phóng là khoảng 450 W), so với khoảng 14 kW nếu đặt ở khoảng cách Trái Đất.</p><h4>Ví dụ: kiểm tra con số bằng một phép chia</h4><p>Ánh sáng loãng đi theo bình phương khoảng cách. Ở 5,2 AU, hệ số là 1 ÷ 5,2² = 1 ÷ 27 ≈ 3,7%, rất gần mức “khoảng 4%” NASA nêu. Công suất cũng giảm tương tự: 14.000 W ÷ 27 ≈ 520 W, khớp với “khoảng 500 W”. Phép tính thô này cho thấy vì sao cánh pin phải lớn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quỹ đạo qua cực và “két sắt” titan",
+      "html": "<p>Mỗi vòng, Juno lao từ cực này sang cực kia chỉ trong khoảng hai giờ, quét sát tầng mây rồi bay ra xa. Quỹ đạo đầu dài 53 ngày; sau các lần bay qua vệ tinh Ganymede, Europa và Io, chu kỳ còn khoảng 33 ngày. Mỗi lần bay sát, tàu bị tắm trong bức xạ dữ dội nhất ngoài Mặt Trời, nên Juno mang một “két sắt” bằng titan nặng khoảng 180 kg chứa các thiết bị điện tử nhạy cảm.</p><p>Về tình trạng: trang NASA ghi nhiệm vụ được kéo dài đến tháng 9/2025, và NASA vẫn công bố kết quả từ dữ liệu Juno hồi 6/2026; tương lai sau đó phụ thuộc quyết định kinh phí, bạn nên kiểm tra lại trang sứ mệnh.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quyển từ và cực quang",
+      "html": "<p>Từ trường của Sao Mộc mạnh gấp 16 đến 54 lần từ trường Trái Đất. Vùng không gian chịu ảnh hưởng của nó gọi là <strong>quyển từ</strong> (magnetosphere): nó phồng ra phía Mặt Trời khoảng 1 đến 3 triệu km và kéo thành một cái đuôi dài hơn 1 tỉ km, xa tới quỹ đạo Sao Thổ. Hạt mang điện bị từ trường này bẫy lại, rồi rơi xuống gần hai cực và va vào khí hiđrô, tạo ra <strong>cực quang</strong> (aurora) — giống ánh sáng cực quang trên Trái Đất nhưng dữ dội hơn.</p><p>Ngoài ra, Juno phát hiện các cơn bão xoáy lớn ở hai cực: tám xoáy xếp thành hình bát giác quanh cực bắc và năm xoáy xếp thành ngũ giác quanh cực nam. Các xoáy này rất bền. Dữ liệu trọng lực cũng cho thấy lõi của Sao Mộc không phải một viên đá nhỏ rắn mà là một vùng “loãng, mờ”, trộn dần vào lớp hiđrô kim loại xung quanh. Đây là gợi ý từ dữ liệu Juno; mô hình chính xác vẫn còn tranh luận.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Tàu nào ở xa Mặt Trời cũng phải dùng điện hạt nhân.” Không đúng: Juno chạy bằng pin mặt trời ở Sao Mộc, nhưng cánh pin của nó phải rất lớn để bù lại ánh sáng yếu. Hiểu nhầm khác: “Juno đáp xuống Sao Mộc”. Sao Mộc không có bề mặt rắn; Juno chỉ bay quanh và qua các tầng mây trên cao. Và “Sao Mộc có lõi đá nhỏ, rắn” cũng không còn chắc chắn: dữ liệu của Juno gợi ý lõi loãng và lớn hơn dự đoán."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Sao Mộc và chọn tàu Juno trong Explore 3D: quan sát quỹ đạo kéo dài qua hai cực của tàu, so sánh kích thước Sao Mộc với Trái Đất và tìm các vệ tinh Galilê mà Juno đã bay ngang qua."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Juno vào quỹ đạo quanh Sao Mộc ngày 4/7/2016, bay qua hai cực và qua nhiều lần gần sát tầng mây.",
+        "Nó chạy bằng ba cánh pin mặt trời, cho khoảng 500 W ở Sao Mộc trong khi ánh sáng chỉ còn khoảng 4% so với Trái Đất.",
+        "Từ trường Sao Mộc mạnh gấp 16–54 lần Trái Đất, tạo quyển từ khổng lồ và cực quang mạnh.",
+        "Juno phát hiện xoáy bão ở hai cực và gợi ý lõi loãng; mô hình bên trong hành tinh vẫn còn đang được tranh luận."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Juno: <a href=\"https://science.nasa.gov/mission/juno/\">https://science.nasa.gov/mission/juno/</a></li><li>NASA Science — Jupiter Facts: <a href=\"https://science.nasa.gov/jupiter/jupiter-facts/\">https://science.nasa.gov/jupiter/jupiter-facts/</a></li><li>NASA Photojournal — Juno Spreads Its Wing: <a href=\"https://science.nasa.gov/photojournal/juno-spreads-its-wing/\">https://science.nasa.gov/photojournal/juno-spreads-its-wing/</a></li><li>NASA Goddard (NSSDCA) — Jupiter Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Juno",
+      "url": "https://science.nasa.gov/mission/juno/"
+    },
+    {
+      "label": "NASA Science — Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+    },
+    {
+      "label": "NASA Photojournal — Juno Spreads Its Wing",
+      "url": "https://science.nasa.gov/photojournal/juno-spreads-its-wing/"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Jupiter Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1086
+}

@@ -1,0 +1,154 @@
+{
+  "id": "space-exploration__space-telescopes__explorer__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chiếc kính không chụp ảnh đẹp mà đo thước",
+      "html": "<p>Hãy tưởng tượng bạn đặt một đồng xu 2 cm ở cách mình khoảng 4.100 km — gấp hơn hai lần chiều dài đất nước Việt Nam từ Bắc vào Nam. Góc nhìn của đồng xu ấy chỉ khoảng một <strong>mili giây cung</strong> (1 mas = 1/1000 giây cung). Vệ tinh Gaia của ESA đã đo vị trí của hàng tỉ ngôi sao, và với các sao sáng, sai số thị sai chỉ cỡ vài chục phần nghìn của góc đó.</p><p>Gaia không nổi tiếng vì những bức ảnh lộng lẫy như Hubble hay JWST. Nó là một chiếc “thước đo bầu trời”: mỗi ngôi sao nằm ở đâu, xa bao nhiêu và đang trôi theo hướng nào. Ngày 2/12/2026, ESA công bố đợt dữ liệu Gaia DR4 — lớn nhất từ trước tới nay — nên đây là lúc rất hợp để xem cái “thước” ấy hoạt động ra sao và vì sao nó phải được đặt ngoài không gian.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Thị sai và chuyển động riêng là gì, và vì sao chúng cho ta khoảng cách và vận tốc của sao.",
+        "Gaia đo như thế nào: hai kính, quét toàn bầu trời, mỗi vùng được ngắm hàng chục lần.",
+        "Đọc số liệu thật của Gaia DR3 và DR4: bao nhiêu nguồn, sai số bao nhiêu theo độ sáng.",
+        "Biết khi nào có thể lấy nghịch đảo thị sai để ra khoảng cách và khi nào thì không."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thị sai và chuyển động riêng: hai con số quyết định",
+      "html": "<p>Khi Trái Đất đi hết một vòng quanh Mặt Trời, một ngôi sao gần dường như vẽ trên nền sao xa một hình elip nhỏ. Nửa trục lớn của elip đó, tính bằng góc, chính là <strong>thị sai (parallax)</strong> ϖ: góc mà bán kính quỹ đạo Trái Đất (1 AU) nhìn từ ngôi sao. Đây là phép đo hình học thuần túy, không cần giả định về độ sáng hay loại sao. Nếu ϖ tính bằng giây cung thì khoảng cách d tính bằng parsec (pc) là d = 1/ϖ; với ϖ tính bằng mili giây cung thì d = 1000/ϖ.</p><p>Song song với chuyển động tròn hằng năm, ngôi sao còn trôi thẳng trên bầu trời do chính nó chuyển động trong Ngân Hà. Tốc độ trôi góc ấy là <strong>chuyển động riêng (proper motion)</strong> μ, tính bằng mili giây cung mỗi năm. Biết cả μ lẫn khoảng cách d, ta suy ra thành phần vận tốc vuông góc với tầm nhìn: v<sub>t</sub> = 4,74 × μ × d (μ tính bằng giây cung/năm, d bằng pc, v<sub>t</sub> bằng km/s).</p>"
+    },
+    {
+      "type": "image",
+      "title": "Thị sai: ngôi sao gần vẽ một elip nhỏ trên nền sao xa",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Stellarparallax2.svg",
+      "caption": "Sơ đồ thị sai sao: khi Trái Đất quay quanh Mặt Trời, vị trí biểu kiến của ngôi sao gần vẽ một elip nhỏ so với các sao nền xa. Ảnh: Booyabazooka / Wikimedia Commons (phạm vi công cộng).",
+      "imageWidthPct": 35
+    },
+    {
+      "type": "math",
+      "title": "Khoảng cách, vận tốc và sai số lan truyền",
+      "latex": "\\begin{gathered} d\\,[\\text{pc}]=\\frac{1000}{\\varpi\\,[\\text{mas}]} \\\\ v_t\\,[\\text{km/s}]=4.74\\,\\mu\\,[\\text{arcsec/yr}]\\,d\\,[\\text{pc}] \\\\ \\frac{\\sigma_d}{d}\\approx\\frac{\\sigma_\\varpi}{\\varpi} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao phải đo từ không gian, và Gaia đo thế nào",
+      "html": "<p>Đo một góc cỡ vài chục micro giây cung đòi hỏi hai thứ mà mặt đất khó có: một bầu trời không bị khí quyển làm nhoè, xê dịch vị trí ảnh sao, và một thiết bị ổn định tới mức nhiệt độ gần như không đổi theo năm tháng. Gaia, phóng ngày 19/12/2013, hoạt động quanh điểm Lagrange L2 của hệ Mặt Trời – Trái Đất, nơi ánh sáng Mặt Trời và Trái Đất luôn đến từ cùng một hướng nên nhiệt độ rất ổn định.</p><p>Gaia mang <strong>hai kính thiên văn</strong> cùng chiếu vào một mặt phẳng tiêu cự duy nhất, hai hướng ngắm cách nhau một “góc cơ sở” 106,5° được giữ cố định bằng cấu trúc cực ổn định và được giám sát bằng giao thoa kế laser tới mức micro giây cung. Tàu tự quay một vòng mất 6 giờ, đồng thời trục quay tiến động chậm, nên theo thời gian cả bầu trời được quét; mỗi điểm được đi qua khoảng 70 lần trong suốt sứ mệnh. Mặt phẳng tiêu cự gồm 106 CCD với gần một tỉ điểm ảnh. Mỗi lần một ngôi sao trượt qua, Gaia ghi vị trí của nó theo hướng quét; vì có hai hướng ngắm cách xa nhau, hệ thống đo được các góc <em>tuyệt đối</em> chứ không chỉ khoảng cách tương đối giữa các sao lân cận.</p><p>Từ chuỗi đo ấy, các nhà thiên văn giải năm tham số cho mỗi ngôi sao: hai tọa độ, thị sai và hai thành phần chuyển động riêng. Với những nguồn mờ hoặc khó (đôi sao sát nhau, vật thể bị nhiễu), chỉ giải được hai tham số vị trí hoặc phải thêm tham số thứ sáu. Trong DR3, 585 triệu nguồn có lời giải 5 tham số, 882 triệu nguồn có lời giải 6 tham số và 344 triệu nguồn chỉ có vị trí.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Số liệu thật: Gaia DR3 và độ chính xác theo độ sáng",
+      "html": "<p>Đợt phát hành dữ liệu thứ ba (DR3, dựa trên 34 tháng quan sát) có 1.811.709.771 nguồn, trong đó 1.467.744.818 nguồn có đầy đủ phép đo vị trí – thị sai – chuyển động riêng. Sai số trung vị của thị sai phụ thuộc rất mạnh vào độ sáng, đo bằng cấp sao G của Gaia: ngôi sao càng mờ, càng ít photon, sai số càng lớn. Với sao sáng hơn G = 15 thì khoảng 0,02–0,03 mas; ở G = 17 là 0,07 mas; ở G = 20 là 0,5 mas; và ở G = 21 là 1,3 mas (ESA, trang Gaia DR3). Biểu đồ dưới đây vẽ các giá trị đó (điểm G &lt; 15 vẽ ở cận trên 0,03 mas).</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Sai số thị sai trung vị của Gaia DR3 (mas) theo cấp sao G — ESA Gaia DR3",
+      "caption": "Nguồn: ESA Gaia — trang Gaia DR3, sai số thị sai trung vị (mas); G < 15 vẽ ở cận trên 0,03 mas của khoảng 0,02–0,03.",
+      "chartData": [
+        {
+          "x": "G<15",
+          "y": 0.03
+        },
+        {
+          "x": "G=17",
+          "y": 0.07
+        },
+        {
+          "x": "G=20",
+          "y": 0.5
+        },
+        {
+          "x": "G=21",
+          "y": 1.3
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính: từ thị sai ra khoảng cách và vận tốc",
+      "html": "<p>Giả sử một ngôi sao ở G = 17 có thị sai đo được ϖ = 2,0 mas với sai số σ = 0,07 mas (đúng sai số trung vị ở G = 17).</p><ol><li>Khoảng cách: d = 1000 ÷ 2,0 = <strong>500 pc</strong> (khoảng 1.630 năm ánh sáng).</li><li>Sai số tương đối: 0,07 ÷ 2,0 = 3,5%, nên d = 500 ± 17 pc.</li><li>Nếu chuyển động riêng của nó là μ = 10 mas/năm = 0,010 giây cung/năm thì v<sub>t</sub> = 4,74 × 0,010 × 500 ≈ <strong>24 km/s</strong>.</li></ol><p>Bây giờ lấy một ngôi sao cùng độ sáng nhưng ở xa hơn: ϖ = 0,5 mas với cùng σ = 0,07 mas. Khi đó d = 2.000 pc, nhưng sai số tương đối đã lên 14%. Dùng thanh trượt dưới đây để thấy khoảng cách tăng vọt khi thị sai nhỏ dần: kết quả f(x) là khoảng cách d tính bằng parsec cho thị sai x tính bằng mili giây cung.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Khoảng cách d (pc) từ thị sai ϖ (mas): d = 1000/ϖ",
+      "sliderMin": 0.1,
+      "sliderMax": 10,
+      "sliderStep": 0.1,
+      "sliderFormula": "1000/x",
+      "sliderLabel": "Thị sai ϖ",
+      "sliderUnit": "mas"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Gaia DR4 và những giới hạn cần nhớ",
+      "html": "<p>Gaia ngừng quan sát khoa học ngày 15/1/2025 và được tắt hẳn (passivation) ngày 27/3/2025 sau hơn một thập kỷ hoạt động, trong khi kế hoạch ban đầu chỉ là 5 năm. ESA công bố <strong>Gaia DR4</strong> ngày 2/12/2026, dựa trên 66 tháng quan sát (từ 25/7/2014 đến 20/1/2020), gấp đôi DR3. Có khoảng 2,8 tỉ nguồn được xử lý, bảng chính chứa khoảng 2 tỉ nguồn, và lần đầu tiên các phép đo từng thời điểm (epoch astrometry, khoảng 129,6 tỉ dòng) cũng được công bố cùng các ứng viên ngoại hành tinh. Khối lượng dữ liệu vào cỡ 400 TB, so với 10 TB của DR3. Theo ESA, trang DR4 lúc này vẫn ghi “đang chờ một cập nhật cuối cùng”, nên các con số có thể còn được hiệu chỉnh.</p><p>Dự báo của ESA cho DR4 là sai số thị sai cỡ 10 µas ở G = 13, 59 µas ở G = 17 và khoảng 462 µas ở G = 20; con số này là dự đoán dựa trên dữ liệu thật rồi ngoại suy, chưa phải kết quả cuối. Thêm hai điều cần nhớ: thị sai DR3 có điểm không (zero point) lệch khoảng −17 µas so với các nguồn ngoài thiên hà, nên cần hiệu chỉnh; và Gaia chỉ đo được vận tốc xuyên tâm cho khoảng 33,8 triệu nguồn, chưa tới 3% số nguồn có thị sai. Muốn biết chuyển động ba chiều của một sao, các nhà thiên văn vẫn phải bổ sung quang phổ từ kính trên mặt đất.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Gaia chụp ảnh các ngôi sao như Hubble.” Không đúng: Gaia ghi vị trí và độ sáng của từng nguồn khi nó lướt qua mặt phẳng tiêu cự, rồi giải phương trình để ra thị sai và chuyển động riêng. “Cứ lấy 1/thị sai là ra khoảng cách.” Chỉ đúng khi sai số tương đối nhỏ (tạm coi dưới khoảng 10–20%); với thị sai nhiễu, phép nghịch đảo cho kết quả lệch và cần mô hình thống kê. “Gaia hỏng rồi thì hết dữ liệu mới.” Sai: tàu đã ngừng quan sát, nhưng dữ liệu của cả sứ mệnh vẫn đang được xử lý và công bố (DR4 năm 2026, đợt kế tiếp dự kiến khoảng 2030)."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Thị sai là góc 1 AU nhìn từ ngôi sao: d (pc) = 1000/ϖ (mas). Chuyển động riêng cho vận tốc ngang v<sub>t</sub> = 4,74 μ d.",
+        "Gaia dùng hai kính cách nhau góc cơ sở 106,5°, tự quay 6 giờ một vòng, ở L2, quét mỗi điểm khoảng 70 lần.",
+        "DR3 có 1,81 tỉ nguồn; sai số thị sai từ 0,02–0,03 mas ở G &lt; 15 đến 1,3 mas ở G = 21.",
+        "DR4 (2/12/2026) dùng 66 tháng dữ liệu với khoảng 2,8 tỉ nguồn được xử lý; số liệu có thể còn được hiệu chỉnh.",
+        "Lấy nghịch đảo thị sai chỉ đáng tin khi sai số tương đối nhỏ; vận tốc xuyên tâm vẫn cần quang phổ từ mặt đất."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>ESA Gaia — Gaia DR3 (số nguồn, sai số trung vị): <a href=\"https://www.cosmos.esa.int/web/gaia/dr3\">https://www.cosmos.esa.int/web/gaia/dr3</a></li><li>ESA Gaia — Gaia DR4 (nội dung, trạng thái): <a href=\"https://www.cosmos.esa.int/web/gaia/dr4\">https://www.cosmos.esa.int/web/gaia/dr4</a></li><li>ESA Gaia — hiệu năng thiên văn dự kiến: <a href=\"https://www.cosmos.esa.int/web/gaia/science-performance\">https://www.cosmos.esa.int/web/gaia/science-performance</a></li><li>Gaia Collaboration 2016, “The Gaia mission” (arXiv): <a href=\"https://arxiv.org/abs/1609.04153\">https://arxiv.org/abs/1609.04153</a></li><li>ESA — Farewell Gaia! Spacecraft operations come to an end: <a href=\"https://www.esa.int/Enabling_Support/Operations/Farewell_Gaia!_Spacecraft_operations_come_to_an_end\">https://www.esa.int/Enabling_Support/Operations/Farewell_Gaia!_Spacecraft_operations_come_to_an_end</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "ESA Gaia — Gaia DR3",
+      "url": "https://www.cosmos.esa.int/web/gaia/dr3"
+    },
+    {
+      "label": "ESA Gaia — Gaia DR4",
+      "url": "https://www.cosmos.esa.int/web/gaia/dr4"
+    },
+    {
+      "label": "ESA Gaia — hiệu năng thiên văn dự kiến",
+      "url": "https://www.cosmos.esa.int/web/gaia/science-performance"
+    },
+    {
+      "label": "Gaia Collaboration 2016, The Gaia mission (arXiv)",
+      "url": "https://arxiv.org/abs/1609.04153"
+    },
+    {
+      "label": "ESA — Farewell Gaia! Spacecraft operations come to an end",
+      "url": "https://www.esa.int/Enabling_Support/Operations/Farewell_Gaia!_Spacecraft_operations_come_to_an_end"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1595,
+  "images": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Stellarparallax2.svg",
+      "credit": "Booyabazooka / Wikimedia Commons",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stellarparallax2.svg"
+    }
+  ]
+}

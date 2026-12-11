@@ -1,0 +1,139 @@
+{
+  "id": "space-exploration__rockets-launch__explorer__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mượn đà của hành tinh",
+      "html": "<p>Voyager 2 rời Trái Đất ngày 20/8/1977 trên một tên lửa Titan-Centaur, và bay ngang sao Hải Vương ngày 25/8/1989 — sau 12 năm. NASA cho biết nhờ kỹ thuật “hỗ trợ hấp dẫn”, thời gian bay tới Hải Vương rút từ khoảng 30 năm xuống 12 năm. Tàu không tự đốt thêm nhiên liệu đáng kể; nó mượn một chút động năng quỹ đạo của chính các hành tinh khổng lồ mà nó bay qua.</p><p>Nghe như phép màu, nhưng đó chỉ là cơ học Newton: một cú va chạm “mềm” kéo dài nhiều giờ giữa tàu và hành tinh, thực hiện bằng lực <strong>hấp dẫn</strong>. Bài này giải thích vì sao tàu có thể tăng (hoặc giảm) tốc mà không tốn nhiên liệu, và tính thử cho trường hợp sao Mộc.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao một chuyến bay ngang qua hành tinh đổi tốc độ của tàu so với Mặt Trời nhưng không đổi so với chính hành tinh.",
+        "Cách cộng vectơ vận tốc và công thức góc lệch để tính tốc độ ra khỏi hành tinh.",
+        "Một phép tính thật: tàu từ Trái Đất qua sao Mộc có thể thêm khoảng 10 km/s.",
+        "Các ví dụ Voyager 2 và Cassini, và giới hạn của kỹ thuật này."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai hệ quy chiếu, hai câu chuyện",
+      "html": "<p>Hãy nghĩ tới một quả bóng tennis ném về phía đoàn tàu đang chạy: nó bật lại nhanh hơn rất nhiều so với lúc ném, theo cái nhìn của người đứng trên sân ga, nhưng với hành khách trên tàu nó chỉ bật lại với đúng tốc độ lúc tới. Gravity assist cũng vậy.</p><p><strong>Trong hệ quy chiếu của hành tinh</strong> (ví dụ Sao Mộc), tàu đi vào theo một quỹ đạo hyperbol và đi ra với <em>cùng tốc độ</em> mà nó có lúc tới — hấp dẫn là lực bảo toàn — chỉ có <em>hướng</em> bị bẻ cong. NASA/JPL diễn đạt đúng vậy: tàu rời đi với cùng tốc độ so với hành tinh nhưng vận tốc so với Mặt Trời đã lớn hơn. <strong>Trong hệ quy chiếu Mặt Trời</strong>, hành tinh đang chạy với vận tốc <em>U</em> (Sao Mộc: 13,06 km/s, theo NASA); vận tốc cuối của tàu bằng U cộng vectơ vận tốc đã bị bẻ hướng.</p><p>Năng lượng đi từ đâu? Từ hành tinh: nó mất một chút xíu động năng quỹ đạo. Với tàu 1 tấn bay qua Sao Mộc (khối lượng 1,898 × 10²⁷ kg), tỉ lệ khối lượng chỉ là khoảng 5 × 10⁻²⁵, nên vận tốc của hành tinh đổi cỡ 10⁻²⁵ lần so với phần tàu thu được — không thể đo được. Một chi tiết thú vị NASA ghi: người trên tàu không cảm thấy gia tốc nào, chỉ có cảm giác rơi liên tục. Vị trí tàu đi qua so với hành tinh quyết định tăng hay giảm tốc: đi qua phía sau thì tàu được tăng tốc, đi qua phía trước thì bị hãm. Tàu Galileo từng dùng cú bay gần Io để hãm và tiết kiệm khoảng 90 kg nhiên liệu cho lúc vào quỹ đạo Sao Mộc.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Sao Mộc nhìn từ Voyager 2",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA01369/PIA01369~small.jpg",
+      "caption": "Sao Mộc do tàu Voyager 2 chụp trong lần bay ngang năm 1979; chính hấp dẫn của hành tinh này đã bẻ hướng và tăng tốc tàu về phía Sao Thổ. Ảnh: NASA/JPL (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Công thức: góc lệch và vận tốc ra",
+      "html": "<p>Gọi <em>v</em><sub>∞</sub> là tốc độ của tàu so với hành tinh khi còn ở xa, <em>r</em><sub>p</sub> là khoảng cách gần nhất tới tâm hành tinh, μ<sub>p</sub> = GM của hành tinh. Quỹ đạo hyperbol có độ lệch tâm <em>e</em> = 1 + <em>r</em><sub>p</sub><em>v</em><sub>∞</sub>²/μ<sub>p</sub>, và hướng của vận tốc tương đối bị quay một góc δ với sin(δ/2) = 1/<em>e</em>. Bay càng gần (r<sub>p</sub> nhỏ) hoặc hành tinh càng nặng thì δ càng lớn. Sau đó cộng vectơ với vận tốc hành tinh <strong>U</strong>.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Hyperbol hỗ trợ hấp dẫn",
+      "latex": "\\vec v_{\\mathrm{out}}=\\vec U+\\vec v_{\\infty,\\mathrm{out}},\\quad \\left|\\vec v_{\\infty,\\mathrm{out}}\\right|=\\left|\\vec v_{\\infty,\\mathrm{in}}\\right|,\\qquad e=1+\\frac{r_p\\,v_\\infty^{2}}{\\mu_p},\\quad \\sin\\frac{\\delta}{2}=\\frac{1}{e}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính: Trái Đất → Sao Mộc",
+      "html": "<p>Giả sử tàu đi theo quỹ đạo chuyển tiếp Hohmann từ Trái Đất (bài trước) tới quỹ đạo Sao Mộc (778,5 triệu km): theo phương trình vis-viva, tại điểm viễn nhật nó chỉ còn bay 7,41 km/s, trong khi Sao Mộc chạy 13,06 km/s, nên trong hệ quy chiếu hành tinh tàu có <em>v</em><sub>∞</sub> ≈ 5,65 km/s, đi ngược chiều chuyển động của Sao Mộc. Cho tàu bay sát tới khoảng cách 5 bán kính Sao Mộc (r<sub>p</sub> = 5 × 71.492 km ≈ 357.000 km) với μ = 1,267 × 10⁸ km³/s². Khi đó e ≈ 1,09 và góc lệch δ ≈ 133°. Vận tốc cuối trong hệ Mặt Trời cho trong khối dưới đây.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Tính tốc độ ra khỏi Sao Mộc (mô hình phẳng)",
+      "latex": "\\begin{gathered} v_\\infty=13{,}06-7{,}41\\approx 5{,}65\\ \\text{km/s} \\\\ e=1+\\frac{(3{,}57\\times10^{5})(5{,}65)^{2}}{1{,}267\\times10^{8}}\\approx 1{,}09,\\quad \\delta=2\\arcsin\\frac{1}{e}\\approx 133^{\\circ} \\\\ v_{\\mathrm{out}}=\\sqrt{U^{2}+v_\\infty^{2}-2Uv_\\infty\\cos\\delta}\\approx 17{,}4\\ \\text{km/s} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ý nghĩa và thử nghiệm",
+      "html": "<p>Tốc độ so với Mặt Trời tăng từ 7,41 lên khoảng <strong>17,4 km/s</strong>: thêm gần 10 km/s mà không tốn giọt nhiên liệu nào. So sánh: tốc độ thoát khỏi Hệ Mặt Trời tại khoảng cách của Sao Mộc là √2 × 13,06 ≈ 18,5 km/s, nên cú đẩy này đưa tàu gần đến mức rời hẳn. Đó cũng là lý do Voyager 1 và 2 có thể đi tiếp tới các hành tinh xa hơn. Kéo thanh trượt để thấy tốc độ ra <em>f(x)</em> (km/s) phụ thuộc góc lệch δ = x (độ): ở 0° (không đổi hướng) tàu vẫn chỉ 7,41 km/s; ở 180° (quay đầu hoàn toàn) tốc độ đạt cực đại 13,06 + 5,65 ≈ 18,7 km/s, tức tăng đúng 2<em>v</em><sub>∞</sub>.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Tốc độ ra (km/s) so với Mặt Trời theo góc lệch δ (độ), với v∞ = 5,65 km/s và U = 13,06 km/s",
+      "sliderMin": 0,
+      "sliderMax": 180,
+      "sliderStep": 1,
+      "sliderFormula": "Math.sqrt(202.44-147.49*Math.cos(x*Math.PI/180))",
+      "sliderLabel": "Góc lệch δ (độ)",
+      "sliderUnit": "km/s"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Voyager 2 và Cassini ngoài đời thật",
+      "html": "<p><strong>Voyager 2</strong> đến Sao Mộc ngày 9/7/1979 (gần nhất khoảng 645.000 km), Sao Thổ ngày 25/8/1981, Thiên Vương ngày 24/1/1986 và Hải Vương ngày 25/8/1989. Chuyến “Grand Tour” này khả thi vì bốn hành tinh khổng lồ xếp thành một hàng hiếm gặp, khoảng 175 năm một lần theo NASA. Kỹ thuật được thử đầu tiên bằng Mariner 10 (Sao Kim–Sao Thủy) năm 1973–74.</p><p><strong>Cassini</strong> là trường hợp khác: tàu quá nặng để một tên lửa Titan IV/Centaur đưa thẳng tới Sao Thổ (theo ESA). Nó đi đường “Sao Kim – Sao Kim – Trái Đất – Sao Mộc” (VVEJGA), phóng 15/10/1997, qua Sao Kim ngày 26/4/1998 và tháng 6/1999, bay sượt qua Trái Đất ngày 18/8/1999 ở độ cao khoảng 1.171 km, qua Sao Mộc 30/12/2000, rồi vào quỹ đạo Sao Thổ ngày 1/7/2004 sau 6,7 năm. Cú bay qua Trái Đất đơn lẻ đã cho tàu khoảng 5,5 km/s theo ESA. Một chi tiết hay bị bỏ sót: tính theo mô hình ở bài trước, đường Hohmann thẳng tới Sao Thổ chỉ mất khoảng 6,1 năm nhưng cần tốc độ dư 10,3 km/s từ Trái Đất; Cassini mất lâu hơn một chút để đổi lấy việc không cần tên lửa to hơn nhiều.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Cassini quanh Sao Thổ (minh họa)",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA22766/PIA22766~small.jpg",
+      "caption": "Minh họa của nghệ sĩ: tàu Cassini bay trong khoảng trống giữa Sao Thổ và các vành đai trong giai đoạn kết thúc, trước khi sứ mệnh kết thúc ngày 15/9/2017. Hình: NASA/JPL-Caltech (minh họa, không phải ảnh thật; phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Tàu lấy năng lượng từ lực hấp dẫn nên tốc độ tăng miễn phí.” Chính xác hơn: năng lượng lấy từ chuyển động quỹ đạo của hành tinh (hành tinh chậm đi cực kỳ ít). “Tàu tăng tốc so với hành tinh khi bay qua.” Sai: so với hành tinh, tốc độ vào và ra bằng nhau; tăng tốc chỉ thấy trong hệ quy chiếu Mặt Trời. “Gravity assist luôn làm chuyến đi nhanh hơn.” Không: nó giúp tiết kiệm nhiên liệu hoặc tên lửa, và có thể dùng để hãm; Cassini bay lâu hơn đường Hohmann thẳng."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Voyager 2, bật quỹ đạo của tàu và để ý các chỗ đường bay bị bẻ cong khi tàu đi ngang Sao Mộc, Sao Thổ, Thiên Vương và Hải Vương. Sau đó mở Cassini để so sánh đường bay vòng của nó qua Sao Kim, Trái Đất và Sao Mộc."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Trong hệ quy chiếu hành tinh, tàu ra với cùng tốc độ đã vào, chỉ đổi hướng; trong hệ Mặt Trời, tốc độ đổi vì hành tinh chuyển động.",
+        "Độ lệch tăng khi bay gần hoặc hành tinh nặng: sin(δ/2) = 1/e, e = 1 + r_p v∞²/μ; tốc độ ra lớn nhất là U + v∞ khi quay đầu 180°.",
+        "Ví dụ: tàu Hohmann tới Sao Mộc (7,41 km/s), v∞ ≈ 5,65 km/s, bay qua ở 5 bán kính, δ ≈ 133°, tốc độ ra ≈ 17,4 km/s (thêm khoảng 10 km/s).",
+        "Voyager 2 nhờ đó tới 4 hành tinh trong 12 năm; Cassini dùng VVEJGA vì quá nặng để bay thẳng, và cú bay qua Trái Đất cho khoảng 5,5 km/s."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA JPL — Basics of Space Flight, chương 4: <a href=\"https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/\">https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/</a></li><li>NASA — Voyager Fact Sheet: <a href=\"https://science.nasa.gov/mission/voyager/fact%20sheet/\">https://science.nasa.gov/mission/voyager/fact%20sheet/</a></li><li>NASA — Voyager 2: <a href=\"https://science.nasa.gov/mission/voyager/voyager-2/\">https://science.nasa.gov/mission/voyager/voyager-2/</a></li><li>ESA — Cassini-Huygens, Getting to Saturn: <a href=\"https://sci.esa.int/web/cassini-huygens/-/31240-getting-to-saturn\">https://sci.esa.int/web/cassini-huygens/-/31240-getting-to-saturn</a></li><li>ESA — Cassini-Huygens swings by Earth and accelerates towards Saturn: <a href=\"https://www.esa.int/Newsroom/Press_Releases/Cassini-Huygens_swings_by_Earth_and_accelerates_towards_Saturn\">https://www.esa.int/Newsroom/Press_Releases/Cassini-Huygens_swings_by_Earth_and_accelerates_towards_Saturn</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA JPL — Basics of Space Flight, chương 4",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/"
+    },
+    {
+      "label": "NASA — Voyager Fact Sheet",
+      "url": "https://science.nasa.gov/mission/voyager/fact%20sheet/"
+    },
+    {
+      "label": "NASA — Voyager 2",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-2/"
+    },
+    {
+      "label": "ESA — Cassini-Huygens, Getting to Saturn",
+      "url": "https://sci.esa.int/web/cassini-huygens/-/31240-getting-to-saturn"
+    },
+    {
+      "label": "ESA — Cassini-Huygens swings by Earth and accelerates towards Saturn",
+      "url": "https://www.esa.int/Newsroom/Press_Releases/Cassini-Huygens_swings_by_Earth_and_accelerates_towards_Saturn"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1386
+}

@@ -1,0 +1,178 @@
+{
+  "id": "space-exploration__rockets-launch__explorer__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "98% của một tên lửa không phải là tải trọng",
+      "html": "<p>Khi Saturn V của Apollo 11 đánh lửa ở bệ phóng, cả khối khổng lồ nặng khoảng <strong>2.938 tấn</strong>. Phần được đưa lên quỹ đạo — Instrument Unit (bộ dẫn đường) cùng tàu vũ trụ — chỉ nặng khoảng <strong>52 tấn</strong>, tức chừng 1,8% khối lượng lúc rời bệ. Hơn 98% còn lại là nhiên liệu, ôxi hoá và vỏ thùng chứa — những thứ sẽ bị đốt hoặc vứt bỏ trên đường lên.</p><p>Vì sao không làm một thùng chứa duy nhất, to hơn nữa, rồi đốt cho tới hết? Câu trả lời nằm trong một phương trình do Konstantin Tsiolkovsky công bố năm 1903, và trong một mẹo kỹ thuật cũ như chính ngành tên lửa: <strong>chia tên lửa thành nhiều tầng</strong> rồi vứt từng tầng đã cạn nhiên liệu. Bài này tính thử điều đó bằng số liệu thật của Saturn V.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phương trình tên lửa Tsiolkovsky liên hệ Δv với vận tốc xả (hay xung lượng riêng Isp) và tỉ số khối lượng như thế nào.",
+        "Vì sao Δv tăng theo logarit của tỉ số khối lượng, nên thêm nhiên liệu cho một tầng càng về sau càng ít hiệu quả.",
+        "Cách tính Δv lý tưởng cho từng tầng của Saturn V Apollo 11 và so với một tên lửa một tầng giả định.",
+        "Vì sao Δv lý tưởng lớn hơn Δv thực đạt được, và vì sao số tầng thường dừng ở hai đến ba."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phương trình tên lửa lý tưởng",
+      "html": "<p>Gốc của mọi thứ là <strong>định luật 3 Newton về chuyển động</strong>: tên lửa ném khí ra sau với vận tốc <em>v</em><sub>e</sub> (vận tốc xả), và khí đẩy ngược tên lửa tiến lên. Gọi <em>m</em><sub>0</sub> là <strong>khối lượng</strong> toàn bộ phương tiện lúc bắt đầu đốt (kể cả nhiên liệu) và <em>m</em><sub>f</sub> là khối lượng lúc kết thúc, khi nhiên liệu đã tiêu hết. Bỏ qua trọng lực và lực cản, tích phân động lượng cho ra kết quả mà NASA Glenn trình bày trong trang “Ideal Rocket Equation”: Δv bằng vận tốc xả nhân với logarit tự nhiên của tỉ số <em>m</em><sub>0</sub>/<em>m</em><sub>f</sub>.</p><p>Các kỹ sư thường dùng <strong>xung lượng riêng</strong> Isp, tính bằng giây: <em>v</em><sub>e</sub> = Isp × <em>g</em><sub>0</sub> với <em>g</em><sub>0</sub> = 9,80665 m/s². Isp là “quãng đường” mà một đơn vị trọng lượng nhiên liệu cung cấp xung lượng, nên nó đo <em>hiệu suất dùng nhiên liệu</em>, không phải độ lớn của lực đẩy.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Phương trình Tsiolkovsky và dạng đảo ngược",
+      "latex": "\\begin{gathered} \\Delta v = v_e \\ln\\frac{m_0}{m_f} = I_{sp}\\, g_0 \\ln\\frac{m_0}{m_f} \\\\ \\frac{m_0}{m_f} = e^{\\Delta v/(I_{sp}\\, g_0)} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bức tường logarit",
+      "html": "<p>Dạng đảo ngược ở trên mới là điều làm kỹ sư “toát mồ hôi”: để tăng Δv thêm một lượng cố định, tỉ số khối lượng phải <strong>nhân lên</strong> chứ không chỉ cộng thêm. Thử với động cơ ôxi–hiđrô lỏng có Isp khoảng 350 s (giống ví dụ của NASA Glenn): vận tốc xả là 350 × 9,80665 ≈ 3.432 m/s. Muốn đạt Δv ≈ 7,6 km/s (con số NASA Glenn dùng cho quỹ đạo cao 200 dặm, chưa tính tổn thất), cần tỉ số khối lượng <em>e</em><sup>7,6/3,432</sup> ≈ 9,2. Nghĩa là gần 89% khối lượng lúc phóng phải là nhiên liệu, còn vỏ, động cơ và tải trọng cộng lại chỉ còn khoảng 11%.</p><p>Kéo thanh trượt dưới đây để thấy Δv phụ thuộc vào tỉ số khối lượng <em>m</em><sub>0</sub>/<em>m</em><sub>f</sub> với Isp = 350 s. Kết quả f(x) là Δv tính bằng km/s: mỗi lần nhân đôi tỉ số khối lượng (5 lên 10, rồi 10 lên 20) chỉ cộng thêm khoảng 2,4 km/s.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Δv (km/s) của một tầng có Isp = 350 s theo tỉ số khối lượng m0/mf",
+      "sliderMin": 1.5,
+      "sliderMax": 30,
+      "sliderStep": 0.1,
+      "sliderFormula": "3.4323 * Math.log(x)",
+      "sliderLabel": "Tỉ số khối lượng m0/mf",
+      "sliderUnit": "km/s"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Staging: vứt vỏ để chạy nhanh hơn",
+      "html": "<p>Vấn đề của tên lửa một tầng là nó phải khuân theo thùng rỗng, động cơ đã tắt và khung sườn đến tận lúc cuối. <strong>Staging</strong> (phân tầng) cho phép vứt từng phần ngay khi nhiên liệu cạn, nên mỗi tầng kế tiếp chỉ cần gia tốc phần khối lượng nhẹ hơn nhiều. Ta có thể kiểm chứng bằng bảng khối lượng thật của Saturn V Apollo 11 (NASA SP-4029, đổi từ pound sang kg).</p><ul><li><strong>S-IC</strong> (5 động cơ F-1, dầu hoả RP-1 và ôxi lỏng): tổng 2.279 tấn, nhiên liệu khoảng 2.146 tấn, khối lượng khô khoảng 130 tấn.</li><li><strong>S-II</strong> (5 động cơ J-2, hiđrô lỏng và ôxi lỏng): tổng 480 tấn, nhiên liệu khoảng 443 tấn, khô khoảng 36 tấn.</li><li><strong>S-IVB</strong> (1 động cơ J-2): tổng 119 tấn, nhiên liệu khoảng 107 tấn, khô khoảng 11 tấn.</li><li>Instrument Unit và tàu vũ trụ: khoảng 52 tấn.</li></ul><p>Isp lấy theo báo cáo đánh giá chuyến bay Apollo 16: khoảng 265 s ở mực nước biển cho F-1; tầng S-II đo được khoảng 422 s trong chân không. Khi tính Δv lý tưởng trong chân không cho S-IC, ta lấy giá trị giả định 304 s (làm tròn từ mức thường được trích dẫn cho F-1).</p>"
+    },
+    {
+      "type": "image",
+      "title": "Saturn V của Apollo 11 rời bệ phóng 39A",
+      "imageUrl": "https://images-assets.nasa.gov/image/6901001/6901001~medium.jpg",
+      "caption": "Saturn V (SA-506) của sứ mệnh Apollo 11 cất cánh lúc 8:32 sáng giờ CDT ngày 16/7/1969 từ bệ phóng 39A, Trung tâm Vũ trụ Kennedy. Ảnh: NASA/MSFC (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có lời giải: ba tầng so với một tầng",
+      "html": "<p>Cộng khối lượng ở trên, ta có tổng khối lượng lúc đánh lửa tầng S-IC là khoảng 2.938 tấn. Trong lúc S-IC đốt cạn, phương tiện mất khoảng 2.146 tấn nhiên liệu nên <em>m</em><sub>f</sub> ≈ 793 tấn, tỉ số khối lượng 3,71 và ln(3,71) ≈ 1,31. Làm tương tự cho S-II (bắt đầu với khoảng 654 tấn) và S-IVB (khoảng 171 tấn), rồi nhân với vận tốc xả của từng tầng.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Δv lý tưởng của từng tầng Saturn V (Apollo 11), tính từ số liệu NASA SP-4029",
+      "latex": "\\begin{gathered} \\Delta v_{1} = 304 \\times 9.807 \\times \\ln 3.71 \\approx 3.9\\ \\text{km/s} \\\\ \\Delta v_{2} = 422 \\times 9.807 \\times \\ln 3.10 \\approx 4.7\\ \\text{km/s} \\\\ \\Delta v_{3} = 422 \\times 9.807 \\times \\ln 2.68 \\approx 4.1\\ \\text{km/s} \\\\ \\Delta v_{\\Sigma} \\approx 12.7\\ \\text{km/s} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giả định một tầng duy nhất",
+      "html": "<p>Bây giờ hãy hình dung gom toàn bộ nhiên liệu (khoảng 2.696 tấn), toàn bộ vỏ và động cơ (khoảng 187 tấn) và tải trọng (khoảng 52 tấn) vào một tầng duy nhất. Tỉ số khối lượng là 2.935 / 239 ≈ 12,3, tức ln ≈ 2,51. Nếu mọi thứ dùng động cơ 304 s thì Δv chỉ khoảng 2,98 km/s × 2,51 ≈ <strong>7,5 km/s</strong> — chưa đủ để vào quỹ đạo. Ba tầng với <em>cùng</em> Isp 304 s cho khoảng 10,2 km/s, tức nhiều hơn khoảng 36%, chỉ nhờ vứt vỏ giữa đường. Dùng thêm động cơ hiđrô hiệu suất cao ở tầng trên (422 s) thì tổng lý tưởng lên khoảng 12,7 km/s. Vậy hai nguồn lợi cộng lại: <strong>staging</strong> và <strong>động cơ Isp cao ở nơi chân không</strong>.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thêm tầng mãi thì sao?",
+      "html": "<p>Nếu mỗi tầng có cùng tỉ lệ cấu trúc ε (phần khối lượng tầng là vỏ và động cơ) và tỉ số tải trọng π, tỉ số khối lượng của mỗi tầng là 1/(π + ε(1 − π)). Với tải trọng cuối cùng chiếm 2% khối lượng phóng thì π = 0,02<sup>1/N</sup> cho <em>N</em> tầng giống nhau.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Δv của N tầng giống nhau",
+      "latex": "\\Delta v_N = N\\, I_{sp}\\, g_0 \\ln\\frac{1}{\\pi + \\varepsilon(1-\\pi)},\\qquad \\pi = (m_{\\text{pl}}/m_0)^{1/N}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Kết quả của mô hình",
+      "html": "<p>Chọn Isp = 350 s, ε = 0,08 (cùng cỡ với Saturn V, nơi tỉ lệ khối lượng khô trên khối lượng tầng là 5,7% ở S-IC, 7,5% ở S-II và 9,5% ở S-IVB) và tải trọng 2%. Biểu đồ bên dưới do bài này tính từ phương trình Tsiolkovsky, không phải số liệu đo. Δv lý tưởng nhảy từ 8,0 km/s (một tầng) lên 10,7 km/s (hai tầng) và 11,4 km/s (ba tầng), nhưng từ tầng thứ tư trở đi mỗi tầng chỉ thêm khoảng 0,3 km/s hoặc ít hơn. Mỗi tầng thêm động cơ, ghép tách và một lần đánh lửa có thể hỏng, nên hầu hết tên lửa quỹ đạo dừng ở hai hoặc ba tầng.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Mô hình tính toán: Δv lý tưởng (km/s) theo số tầng N — Isp 350 s, ε = 0,08, tải trọng 2%",
+      "caption": "Nguồn: tính toán từ phương trình tên lửa lý tưởng (NASA Glenn) với giả định Isp 350 s, hệ số cấu trúc ε = 0,08 và tải trọng 2% khối lượng phóng; đây là kết quả mô hình, không phải số đo.",
+      "chartData": [
+        {
+          "x": "1 tầng",
+          "y": 7.96
+        },
+        {
+          "x": "2 tầng",
+          "y": 10.71
+        },
+        {
+          "x": "3 tầng",
+          "y": 11.42
+        },
+        {
+          "x": "4 tầng",
+          "y": 11.72
+        },
+        {
+          "x": "5 tầng",
+          "y": 11.87
+        },
+        {
+          "x": "6 tầng",
+          "y": 11.97
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Δv lý tưởng khác Δv thực đạt được",
+      "html": "<p>Phương trình Tsiolkovsky bỏ qua trọng lực kéo xuống, lực cản khí quyển và việc tên lửa phải ngoặt dần sang phương ngang. NASA Glenn bổ sung một số hạng đơn giản: Δv = <em>v</em><sub>e</sub> ln(MR) − <em>g</em><sub>0</sub><em>t</em><sub>b</sub>, với <em>t</em><sub>b</sub> là thời gian đốt, mô tả <em>tổn thất trọng lực</em> khi bay thẳng đứng. Dữ liệu chuyến bay Apollo 11 cho thấy rõ: sau khi S-IC cạn nhiên liệu (2 phút 41 giây), vận tốc so với không gian cố định chỉ đạt khoảng 9.069 ft/s, tức 2,76 km/s, trong khi Δv lý tưởng của tầng này gần 3,6–3,9 km/s. Phần chênh (khoảng 1–1,5 km/s, đã tính cả đóng góp khoảng 0,4 km/s do Trái Đất tự quay) là tổn thất trọng lực, lực cản và Isp thấp hơn ở mực nước biển. Ở S-II, Δv thực đạt khoảng 4,15 km/s so với lý tưởng 4,7 km/s, vì tầng này đã ở trên gần như toàn bộ khí quyển.</p><p>Cuối cùng S-IVB tắt lần đầu ở độ cao khoảng 191 km, vận tốc khoảng 7,79 km/s so với không gian cố định — đúng bằng vận tốc quỹ đạo tròn ở độ cao đó.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Isp cao nghĩa là lực đẩy mạnh.” Không đúng: Isp đo hiệu suất dùng nhiên liệu (giây), còn lực đẩy là đại lượng khác. Động cơ J-2 có Isp cao hơn F-1 nhưng lực đẩy nhỏ hơn rất nhiều. Hiểu nhầm khác: “Cứ thêm nhiên liệu là đi xa mãi.” Vì Δv chỉ tăng theo logarit của tỉ số khối lượng, mỗi lần nhân đôi nhiên liệu chỉ cộng thêm một lượng Δv nhỏ dần. Còn Δv không phụ thuộc khối lượng tuyệt đối: chỉ cần cùng tỉ số khối lượng và cùng Isp thì tên lửa mô hình và Saturn V có cùng Δv."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Phương trình Tsiolkovsky: Δv = Isp × g0 × ln(m0/mf); Δv tăng theo logarit nên mỗi lần thêm nhiên liệu cho hiệu quả giảm dần.",
+        "Với Isp cỡ 350 s, đạt Δv gần 7,6 km/s cần tỉ số khối lượng khoảng 9,2, tức ~89% khối lượng phóng là nhiên liệu.",
+        "Saturn V Apollo 11 chỉ đưa khoảng 1,8% khối lượng phóng thành tải trọng; ba tầng cho Δv lý tưởng khoảng 12,7 km/s, hơn xa một tầng giả định (khoảng 7,5 km/s với cùng Isp 304 s).",
+        "Mô hình N tầng giống nhau cho thấy lợi ích giảm rất nhanh sau tầng thứ ba, nên tên lửa thực tế dùng hai đến ba tầng.",
+        "Δv lý tưởng lớn hơn Δv thực đạt được vì trọng lực, lực cản và Isp ở mực nước biển thấp hơn trong chân không."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Glenn — Ideal Rocket Equation: <a href=\"https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation\">https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation</a></li><li>NASA SP-4029 — Apollo 18-19 Ground Ignition Weights: <a href=\"https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-19_Ground_Ignition_Weights.htm\">https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-19_Ground_Ignition_Weights.htm</a></li><li>NASA SP-4029 — Apollo 11 Ascent Phase: <a href=\"https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11d_Ascent_Phase.htm\">https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11d_Ascent_Phase.htm</a></li><li>NASA NTRS — Saturn 5 Launch Vehicle Flight Evaluation Report, AS-511 Apollo 16: <a href=\"https://ntrs.nasa.gov/citations/19730025090\">https://ntrs.nasa.gov/citations/19730025090</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Glenn — Ideal Rocket Equation",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation"
+    },
+    {
+      "label": "NASA SP-4029 — Apollo 18-19 Ground Ignition Weights",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-19_Ground_Ignition_Weights.htm"
+    },
+    {
+      "label": "NASA SP-4029 — Apollo 11 Ascent Phase",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11d_Ascent_Phase.htm"
+    },
+    {
+      "label": "NASA NTRS — Saturn 5 Launch Vehicle Flight Evaluation Report, AS-511 Apollo 16",
+      "url": "https://ntrs.nasa.gov/citations/19730025090"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1684
+}

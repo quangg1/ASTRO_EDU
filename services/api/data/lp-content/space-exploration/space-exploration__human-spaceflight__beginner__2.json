@@ -1,0 +1,114 @@
+{
+  "id": "space-exploration__human-spaceflight__beginner__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một con tàu vũ trụ vừa người mặc",
+      "html": "<p>Trong một vụ tai nạn trong buồng thử chân không năm 1965, một người bị rò khí khỏi bộ đồ vẫn còn tỉnh táo khoảng 14 giây rồi ngất đi, cho tới khi buồng được cấp lại áp suất. Con số nhỏ xíu ấy cho thấy vì sao phi hành gia không bao giờ bước ra ngoài trạm mà không có “vỏ ốc” bảo vệ.</p><p>Bộ đồ vũ trụ không phải quần áo, mà là một phi thuyền thu nhỏ: nó cấp khí thở, giữ áp suất, điều hòa nhiệt, chắn bụi và bức xạ. Bài này giải thích chân không thực sự làm gì với cơ thể, và bộ đồ giải quyết từng vấn đề ra sao.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Chân không là gì, và điều gì thật sự xảy ra (và không xảy ra) với cơ thể khi ở ngoài không gian.",
+        "Bộ đồ vũ trụ đảm nhận những việc nào: áp suất, ôxi, nhiệt độ, bụi và bức xạ.",
+        "Vì sao bộ đồ chỉ bơm khoảng 0,3 bar ôxi nguyên chất thay vì áp suất như trên mặt đất.",
+        "Vì sao phi hành gia phải hít ôxi trước giờ đi bộ ngoài không gian."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chân không làm gì với cơ thể?",
+      "html": "<p>Trên mặt đất, lớp <strong>khí quyển</strong> (atmosphere) dày đè lên ta với áp suất khoảng 1 <strong>bar</strong> (bar là đơn vị đo áp suất; 1 bar ≈ 100 kilôpascal, kPa). Ngoài không gian gần Trái Đất, áp suất gần như bằng 0. Chân không không “hút” bạn đi; vấn đề là mọi thứ bên trong cơ thể mất đi áp suất bên ngoài giữ chúng lại.</p><p>Theo NASA, nếu không có bảo vệ thì: mô mềm phồng nhẹ sau khoảng 10 giây; ngất xỉu sau chừng 15 giây vì thiếu ôxi, và cái chết có thể đến sau một hai phút, dù giới hạn này chưa được biết rõ. Nguy hiểm tức thì nhất là không khí trong phổi nở ra, nên nín thở là điều tồi tệ nhất. Phim ảnh thường sai ở chỗ cơ thể không nổ tung (da và hệ tuần hoàn đủ bền để giữ áp suất), máu không sôi trong mạch, và bạn cũng không đóng băng ngay vì nhiệt thoát ra chậm trong chân không.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bộ đồ vũ trụ làm những việc gì?",
+      "html": "<p>Bộ đồ đi bộ ngoài không gian của NASA phải lo cùng lúc nhiều việc. Nó giữ <strong>áp suất</strong> quanh cơ thể, cấp ôxi để thở và lọc khí cacbonic từ chiếc ba lô phía sau, và cấp nước uống (phi hành gia có thể cần tới khoảng 1 lít nước mỗi giờ). Nó chịu được nhiệt độ ngoài trời từ khoảng −120 °C đến +120 °C, tùy đang ở phía ngày hay phía đêm của quỹ đạo.</p><p>Các phần dẻo của bộ đồ có tới khoảng 16 lớp vật liệu. Lớp trong cùng là bộ đồ lót làm bằng sợi spandex, trên đó gắn khoảng 300 feet (gần 91 m) ống nhỏ cho nước lạnh chạy qua để lấy bớt nhiệt cơ thể. Tiếp theo là lớp túi kín giữ khí, lớp chống rách, vài lớp cách nhiệt “như bình thủy”, và lớp ngoài trắng pha ba loại sợi: chống thấm, chống đạn và chống cháy. Mũ là “bong bóng” nhựa cứng, bên ngoài có tấm che phủ vàng để chắn ánh sáng chói và <strong>bức xạ</strong> cực tím, còn găng tay có sưởi vì ngón tay là phần lạnh nhất trong không gian.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Phi hành gia đi bộ ngoài không gian",
+      "imageUrl": "https://images-assets.nasa.gov/image/iss042e288180/iss042e288180~medium.jpg",
+      "caption": "Phi hành gia NASA Terry Virts đi bộ ngoài không gian ngày 25/2/2015 khi bề mặt Trái Đất lướt qua phía sau; anh đang đi dây cáp cho trạm ISS. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao chỉ 0,3 bar, và vì sao phải hít ôxi trước?",
+      "html": "<p>Bộ đồ ISS hiện nay (EMU) hoạt động ở khoảng 29,6 kPa (4,3 psi), tức khoảng 0,3 bar, theo tài liệu của NASA. Con số này gần bằng áp suất trong một quả bóng rổ. Lý do là bộ đồ càng căng thì càng cứng, bạn thử bóp mạnh một quả bóng bay bơm căng sẽ hiểu: 29,6 kPa là mức đủ để sống nhưng vẫn cho phép cử động bàn tay.</p><p>Nhưng 0,3 bar có đủ để thở không? Có, vì bên trong là ôxi nguyên chất. <strong>Ví dụ:</strong> không khí trên mặt đất chỉ chứa 21% ôxi, nên áp suất riêng của ôxi là 0,21 × 101,3 kPa ≈ 21,3 kPa. Trong bộ đồ, ôxi chiếm gần 100%, nên áp suất riêng của ôxi là khoảng 29,6 kPa, thậm chí cao hơn mặt đất.</p><p>Cái giá phải trả: khí bên trong trạm ISS giống mặt đất (khoảng 100 kPa, 79% nitơ và 21% ôxi). Nếu chuyển thẳng sang bộ đồ áp thấp, nitơ hòa tan trong máu sẽ thoát thành bọt, gây bệnh giảm áp (như thợ lặn lên mặt nước quá nhanh), từ đau khớp nhẹ đến nguy hiểm tính mạng. Vì vậy phi hành gia phải hít ôxi nguyên chất nhiều giờ trước khi ra ngoài (“prebreathe”) để đẩy nitơ ra khỏi cơ thể.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Áp suất (kPa): mặt đất, tàu đổ bộ Apollo, bộ đồ EMU, bộ đồ Apollo và chân không — Gernhardt và cộng sự (NASA)",
+      "caption": "Nguồn: Gernhardt, Dervay và cộng sự, NASA, chương 5.4 Extravehicular Activity (2013): cabin ISS/tàu con thoi ~100 kPa, cabin tàu đổ bộ Apollo 34,4 kPa, bộ đồ EMU 29,6 kPa, bộ đồ Apollo 25,8 kPa. Chân không ≈ 0.",
+      "chartData": [
+        {
+          "x": "Cabin ISS (≈ mặt đất)",
+          "y": 100
+        },
+        {
+          "x": "Cabin tàu đổ bộ Apollo",
+          "y": 34.4
+        },
+        {
+          "x": "Bộ đồ EMU (ISS)",
+          "y": 29.6
+        },
+        {
+          "x": "Bộ đồ Apollo",
+          "y": 25.8
+        },
+        {
+          "x": "Chân không",
+          "y": 0
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Ra ngoài không gian không bảo vệ thì cơ thể nổ tung hoặc máu sôi ngay.” Không đúng: da và mạch máu đủ bền, máu không sôi chừng nào áp suất máu còn cao hơn áp suất hơi nước. Nguy hiểm thật là thiếu ôxi (ngất sau chừng 15 giây) và khí trong phổi nở ra. “Bộ đồ vũ trụ là quần áo dày để chống lạnh.” Thực ra nhiệm vụ đầu tiên của nó là giữ áp suất, và nó còn phải thải bớt nhiệt cơ thể. “Không gian lạnh nên đóng băng ngay lập tức.” Cũng sai: trong chân không nhiệt thoát chậm."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Ngoài không gian áp suất gần bằng 0; không có bộ đồ, người ta mất ý thức sau chừng 15 giây, nhưng cơ thể không nổ và máu không sôi.",
+        "Bộ đồ vũ trụ là phi thuyền thu nhỏ: giữ áp suất, cấp ôxi, làm mát bằng nước, chống nhiệt độ −120 đến +120 °C, bụi và bức xạ.",
+        "Bộ đồ EMU hoạt động ở khoảng 0,3 bar ôxi nguyên chất; áp suất riêng của ôxi trong đó (≈ 29,6 kPa) vẫn cao hơn trong không khí mặt đất (≈ 21,3 kPa).",
+        "Khí cabin ISS có nitơ nên phi hành gia phải hít ôxi trước khi ra ngoài để tránh bệnh giảm áp."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA — Gernhardt và cộng sự, Extravehicular Activity (Chương 5.4): <a href=\"https://www.nasa.gov/wp-content/uploads/2023/03/gernhardt-eva-ops-chp-5.4-2013.pdf\">https://www.nasa.gov/wp-content/uploads/2023/03/gernhardt-eva-ops-chp-5.4-2013.pdf</a></li><li>NASA — Spacewalk Spacesuit Basics: <a href=\"https://www.nasa.gov/centers-and-facilities/johnson/spacewalk-spacesuit-basics/\">https://www.nasa.gov/centers-and-facilities/johnson/spacewalk-spacesuit-basics/</a></li><li>NASA Goddard — Ask an Astrophysicist, Space Travel: <a href=\"https://imagine.gsfc.nasa.gov/ask_astro/space_travel.html\">https://imagine.gsfc.nasa.gov/ask_astro/space_travel.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA — Gernhardt và cộng sự, Extravehicular Activity (Chương 5.4, 2013)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2023/03/gernhardt-eva-ops-chp-5.4-2013.pdf"
+    },
+    {
+      "label": "NASA — Spacewalk Spacesuit Basics",
+      "url": "https://www.nasa.gov/centers-and-facilities/johnson/spacewalk-spacesuit-basics/"
+    },
+    {
+      "label": "NASA Goddard — Ask an Astrophysicist, Space Travel",
+      "url": "https://imagine.gsfc.nasa.gov/ask_astro/space_travel.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1041
+}

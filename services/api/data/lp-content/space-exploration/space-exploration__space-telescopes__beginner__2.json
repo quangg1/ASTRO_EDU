@@ -1,0 +1,142 @@
+{
+  "id": "space-exploration__space-telescopes__beginner__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ngôi sao nhấp nháy là lỗi của… bầu trời",
+      "html": "<p>“Lấp lánh, lấp lánh, ngôi sao nhỏ” nghe thật thơ, nhưng với nhà thiên văn, sự lấp lánh ấy là một rắc rối. Ngôi sao không hề nhấp nháy; chính lớp không khí mà ánh sáng phải đi qua mới làm nó rung rinh. Nếu muốn xem vũ trụ rõ hơn, một cách là đặt kính lên trên lớp không khí đó.</p><p>Việc đưa kính lên quỹ đạo tốn kém và khó sửa chữa, nên phải có lý do thật xác đáng. Lý do: <strong>khí quyển</strong> vừa chặn bớt ánh sáng, vừa làm nhoè phần còn lại.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Khí quyển chặn những phần nào của quang phổ điện từ và cho phần nào đi qua.",
+        "Vì sao sao nhấp nháy và ảnh từ mặt đất bị nhoè, và mức nhoè đo được là bao nhiêu.",
+        "Có bao nhiêu phần không khí còn nằm trên đầu bạn ở các độ cao khác nhau, kể cả trên đỉnh núi cao.",
+        "Kính trên không gian có lợi thế gì, nhưng cũng có những hạn chế gì."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Rắc rối thứ nhất: khí quyển chặn ánh sáng",
+      "html": "<p>Ánh sáng thấy được chỉ là một lát mỏng của <strong>quang phổ điện từ</strong>, dải gồm sóng vô tuyến, vi ba, hồng ngoại, ánh sáng thấy được, tia cực tím, tia X và tia gamma. Khí quyển cho ánh sáng thấy được đi qua khá dễ, và cho một số sóng vô tuyến đi qua, nhưng chặn phần lớn các dải còn lại. Tia gamma, tia X và một phần tia cực tím bị chặn; hơi nước, khí carbon dioxide và ôzôn thì hấp thụ nhiều phần hồng ngoại.</p><p>Điều này tốt cho sự sống, vì các tia năng lượng cao có hại cho tế bào. Nhưng nó cũng khiến thiên văn từ mặt đất “mù” trước nhiều loại ánh sáng của vũ trụ. Muốn thấy tia X từ lỗ đen hay tia cực tím từ ngôi sao nóng, ta phải đưa dụng cụ lên trên khí quyển.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Hubble trên quỹ đạo, phía trên bầu khí quyển",
+      "imageUrl": "https://images-assets.nasa.gov/image/s61e0008/s61e0008~medium.jpg",
+      "caption": "Kính Hubble trong quỹ đạo, chụp từ tàu con thoi trong chuyến bảo dưỡng đầu tiên tháng 12/1993. Ở độ cao khoảng 483 km, kính nằm trên gần như toàn bộ khí quyển. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Rắc rối thứ hai: không khí làm ảnh bị nhoè",
+      "html": "<p>Ngay với ánh sáng đi qua được, không khí vẫn làm hỏng ảnh. Các khối khí nóng lạnh khác nhau luôn chuyển động, nên đường đi của ánh sáng liên tục bị bẻ cong chút ít. Kết quả là sao nhấp nháy và ảnh trong kính bị nhoè, hiện tượng gọi là “seeing” (độ nhoè do khí quyển).</p><p>Người ta đo seeing bằng bề rộng đốm sáng của một ngôi sao, tính theo giây cung (1 giây cung = 1/3600 độ). Tại Mauna Kea, nơi quan sát tốt bậc nhất thế giới, tài liệu của đài Gemini ghi seeing trung vị khoảng 0,43 giây cung ở bước sóng 0,55 µm, và 0,28 giây cung trong 20% đêm đẹp nhất. Mức đó tương đương độ sắc của một kính chỉ rộng khoảng 30 cm, dù gương thực tế rộng hơn gấp hàng chục lần. Kỹ thuật quang học thích nghi (adaptive optics) dùng gương biến dạng để bù một phần độ nhoè, nhưng chỉ trong một số điều kiện. Hubble thì không cần: không có khí quyển nên không có độ nhoè.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Còn bao nhiêu không khí trên đầu bạn?",
+      "html": "<p>Đặt kính lên núi cao giúp được phần nào: ít không khí hơn, ít hơi nước hơn. Nhưng bao nhiêu? Mô hình khí quyển của NASA Glenn cho áp suất không khí theo độ cao; áp suất tỉ lệ gần với lượng không khí nằm phía trên bạn. Biểu đồ dưới đây cho thấy phần trăm so với mực nước biển (tính từ công thức của mô hình, nên là số xấp xỉ).</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Áp suất không khí theo độ cao (% so với mực nước biển) — tính từ mô hình khí quyển NASA Glenn",
+      "caption": "Nguồn: NASA Glenn Research Center, Earth Atmosphere Model (công thức áp suất theo độ cao); phần trăm so với áp suất mực nước biển của mô hình, làm tròn.",
+      "chartData": [
+        {
+          "x": "0 km (biển)",
+          "y": 100
+        },
+        {
+          "x": "4,2 km (Mauna Kea)",
+          "y": 59.3
+        },
+        {
+          "x": "8,8 km (Everest)",
+          "y": 31.1
+        },
+        {
+          "x": "11 km (máy bay)",
+          "y": 22.4
+        },
+        {
+          "x": "20 km",
+          "y": 5.5
+        },
+        {
+          "x": "30 km",
+          "y": 1.1
+        },
+        {
+          "x": "40 km",
+          "y": 0.3
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đọc biểu đồ và so với Hubble",
+      "html": "<p>Đỉnh Mauna Kea ở Hawaii cao khoảng 4,2 km, nơi đặt nhiều kính lớn nhất thế giới, mà vẫn còn khoảng 59% lượng không khí ở biển nằm phía trên. Trên đỉnh Everest vẫn còn khoảng 31%. Phải lên tới khoảng 30 km, độ cao của khinh khí cầu khoa học, mới chỉ còn khoảng 1%. Hubble ở 483 km thì ngoài mọi giới hạn của biểu đồ: không khí gần như không còn.</p><h4>Ví dụ: so độ sắc nét</h4><p>Hubble đạt cỡ 0,05 giây cung (theo NASA). Ngay cả ở Mauna Kea, seeing trung vị 0,43 giây cung vẫn kém hơn 0,43 ÷ 0,05 ≈ 9 lần nếu không dùng quang học thích nghi. NASA còn nêu rằng nhờ không bị ánh sáng đô thị và thời tiết chi phối, Hubble nhìn được vật mờ hơn khoảng 10 lần so với các kính mặt đất lớn nhất.</p><p>Đổi lại, kính không gian bị giới hạn kích thước bởi chiếc tên lửa chở nó, sửa chữa rất khó (chỉ Hubble ở quỹ đạo thấp từng được phi hành gia ghé thăm) và đắt hơn nhiều. Vì thế, các kính mặt đất cỡ 8–10 m vẫn rất cần thiết, và hai loại kính bổ sung cho nhau.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Hubble rõ hơn vì nó ở gần các ngôi sao.” Không: 483 km chẳng là gì so với khoảng cách tới sao; nó rõ vì nằm trên khí quyển. “Lên núi cao là hết khí quyển.” Không: trên Mauna Kea vẫn còn khoảng 59% lượng không khí. “Ngôi sao nhấp nháy vì tự nó thay đổi.” Phần lớn là do không khí làm lệch đường đi ánh sáng. Kính không gian cũng không phải lúc nào cũng hơn: kính mặt đất to hơn, rẻ hơn và dễ sửa hơn."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Kính viễn vọng Hubble. Phóng to vào Trái Đất và để ý: phần lớn khí quyển nằm trong vài chục km đầu, rất mỏng so với độ cao quỹ đạo 483 km của Hubble. Đó là lý do kính có thể thấy vũ trụ không bị nhoè."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Khí quyển chặn tia gamma, tia X, một phần tia cực tím và nhiều dải hồng ngoại, chỉ cho ánh sáng thấy được và một số sóng vô tuyến đi qua dễ dàng.",
+        "Không khí chuyển động làm sao nhấp nháy và ảnh nhoè; ở Mauna Kea seeing trung vị khoảng 0,43 giây cung, trong khi Hubble đạt cỡ 0,05 giây cung.",
+        "Ở độ cao 4,2 km vẫn còn khoảng 59% lượng không khí; chỉ ở khoảng 30 km mới còn khoảng 1%.",
+        "Kính không gian như Hubble sắc nét và nhìn được vật mờ hơn khoảng 10 lần, nhưng đắt, bị giới hạn kích thước và khó sửa."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Why have a telescope in space?: <a href=\"https://science.nasa.gov/mission/hubble/overview/why-have-a-telescope-in-space/\">https://science.nasa.gov/mission/hubble/overview/why-have-a-telescope-in-space/</a></li><li>NASA Science — Introduction to the Electromagnetic Spectrum: <a href=\"https://science.nasa.gov/ems/01_intro/\">https://science.nasa.gov/ems/01_intro/</a></li><li>NASA Glenn — Earth Atmosphere Model: <a href=\"https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html\">https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html</a></li><li>Gemini Observatory — Image Quality (Mauna Kea) fact sheet: <a href=\"https://webarchive.gemini.edu/media/factsheets/imagequality.html\">https://webarchive.gemini.edu/media/factsheets/imagequality.html</a></li><li>NASA Science — Telescope overview (Webb và Hubble): <a href=\"https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview\">https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Why have a telescope in space?",
+      "url": "https://science.nasa.gov/mission/hubble/overview/why-have-a-telescope-in-space/"
+    },
+    {
+      "label": "NASA Science — Introduction to the Electromagnetic Spectrum",
+      "url": "https://science.nasa.gov/ems/01_intro/"
+    },
+    {
+      "label": "NASA Glenn — Earth Atmosphere Model",
+      "url": "https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html"
+    },
+    {
+      "label": "Gemini Observatory — Image Quality (Mauna Kea) fact sheet",
+      "url": "https://webarchive.gemini.edu/media/factsheets/imagequality.html"
+    },
+    {
+      "label": "NASA Science — Telescope overview (Webb và Hubble)",
+      "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1085
+}

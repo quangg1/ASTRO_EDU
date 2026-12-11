@@ -1,0 +1,112 @@
+{
+  "id": "space-exploration__human-spaceflight__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ngôi nhà chạy 28.000 km mỗi giờ",
+      "html": "<p>Nếu tối nay trời quang, bạn có thể thấy một chấm sáng lướt qua bầu trời trong vài phút, rất sáng. Đó không phải máy bay hay sao băng: đó là <strong>Trạm Vũ trụ Quốc tế (ISS)</strong>, nơi luôn có người ở suốt hơn 25 năm nay. Bên trong chấm sáng ấy, vài phi hành gia đang ăn, ngủ, tập thể dục và làm thí nghiệm, trong khi cả căn nhà quay một vòng quanh Trái Đất sau khoảng 90 phút.</p><p>ISS vừa là nhà ở, vừa là phòng thí nghiệm, vừa là bãi thử cho những chuyến bay xa hơn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "ISS lớn và nặng cỡ nào, ai xây và ai đang sử dụng nó.",
+        "Vì sao một vệ tinh nặng hơn 400 tấn vẫn “treo” được trên quỹ đạo, và vì sao phi hành gia bay lơ lửng dù trọng lực ở đó vẫn còn rất mạnh.",
+        "Tự tính được tốc độ của ISS chỉ từ độ cao và chu kỳ quay.",
+        "Một ngày trên trạm trông thế nào, và kế hoạch cho “tuổi già” của ISS."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "ISS là gì và lớn cỡ nào?",
+      "html": "<p>ISS là một <strong>vệ tinh</strong> nhân tạo có người ở, do năm cơ quan vũ trụ chung tay vận hành: Mỹ (NASA), Nga (Roscosmos), châu Âu (ESA), Nhật Bản (JAXA) và Canada (CSA). Theo NASA, trạm dài khoảng <strong>109 m</strong> từ đầu này sang đầu kia (gần bằng một sân bóng bầu dục Mỹ), nặng khoảng <strong>419.725 kg</strong>, và có thể tích khoang có áp suất khoảng <strong>1.005 m³</strong>. Bên trong có sáu chỗ ngủ, hai nhà vệ sinh, một phòng tập thể dục và một cửa sổ vòm 360 độ nhìn ra Trái Đất.</p><p>Module đầu tiên của trạm, Zarya, được phóng năm 1998. Các module sau đó được ráp dần trên quỹ đạo, và từ tháng 11/2000 không ngày nào ISS thiếu người. NASA ghi nhận mốc 25 năm liên tục có người ở vào ngày 2/11/2025. Tính đến trang ISS của NASA vào tháng 12/2026, hơn 280 người từ 26 quốc gia đã ghé thăm trạm, và Chuyến thám hiểm 75 (Expedition 75) bắt đầu từ ngày 26/7/2026.</p>"
+    },
+    {
+      "type": "image",
+      "title": "ISS nhìn từ tàu Crew Dragon Endeavour",
+      "imageUrl": "https://images-assets.nasa.gov/image/iss066e081311/iss066e081311~medium.jpg",
+      "caption": "Trạm Vũ trụ Quốc tế chụp ngày 8/11/2021 từ tàu SpaceX Crew Dragon Endeavour trong lúc bay vòng quanh trạm sau khi tách khỏi module Harmony. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao ISS không rơi? Quỹ đạo là “rơi mãi mà không chạm đất”",
+      "html": "<p>Nhiều người nghĩ ở độ cao 400 km thì hết trọng lực. Sự thật ngược lại: ISS bay ở độ cao khoảng 400 km (NASA ghi “khoảng 250 dặm”), nơi lực hấp dẫn của Trái Đất vẫn còn khoảng <strong>89%</strong> so với ở mặt đất. Cách tính nhanh: bán kính Trái Đất 6.371 km, bán kính quỹ đạo của ISS 6.371 + 400 = 6.771 km; lực hấp dẫn giảm theo bình phương khoảng cách, nên tỉ lệ là (6.371 ÷ 6.771)² ≈ 0,885.</p><p>Vậy vì sao phi hành gia lơ lửng? Vì cả trạm lẫn người bên trong đang <em>cùng rơi tự do</em>. ISS rơi về phía Trái Đất, nhưng nó cũng lao ngang rất nhanh nên mặt cong của Trái Đất “trượt” đi bên dưới, và nó cứ thế rơi mãi mà không chạm đất. Đường đi khép kín đó gọi là <strong>quỹ đạo</strong>. Giống như thang máy bị đứt dây: mọi thứ cùng rơi nên không ai đè lên sàn.</p><h4>Ví dụ: tính tốc độ của ISS</h4><p>ISS hoàn thành 16 vòng trong một ngày (NASA), tức mỗi vòng 24 giờ ÷ 16 = 1,5 giờ = 90 phút = 5.400 giây. Chu vi quỹ đạo là 2π × 6.771 ≈ 42.543 km. Tốc độ = 42.543 ÷ 5.400 ≈ <strong>7,9 km/s</strong>, tức khoảng 28.000 km/h. NASA mô tả con số này là “khoảng năm dặm mỗi giây”, rất khớp với phép tính của ta. Kéo thanh trượt dưới đây để xem ISS đi được bao xa.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Quãng đường ISS đi được theo thời gian (km) — tốc độ xấp xỉ 7,88 km/s, f(x) tính bằng km",
+      "sliderMin": 0,
+      "sliderMax": 90,
+      "sliderStep": 5,
+      "sliderFormula": "7.88*60*x",
+      "sliderLabel": "Thời gian bay (phút)",
+      "sliderUnit": "km đã đi"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một ngày trên trạm",
+      "html": "<p>Vì mỗi vòng chỉ 90 phút, phi hành gia chứng kiến <strong>16 lần bình minh và hoàng hôn mỗi ngày</strong>. Thường có khoảng bảy người ở trên trạm, mỗi người làm xen kẽ giữa thí nghiệm khoa học, bảo trì thiết bị và tập thể dục, vì không có trọng lực đè lên xương và cơ nên cơ thể sẽ yếu dần nếu không tập.</p><p>Các thí nghiệm là lý do chính để trạm tồn tại: NASA ghi nhận gần 3.000 cuộc nghiên cứu cho tới Chuyến thám hiểm 60, thực hiện cùng các nhà khoa học từ hơn 108 quốc gia. Từ tháng 12/1998, phi hành gia đã thực hiện 259 chuyến đi bộ ngoài không gian để lắp ráp và sửa trạm.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tương lai của ISS",
+      "html": "<p>ISS không bay mãi. Theo các tài liệu của NASA, Quốc hội Mỹ yêu cầu vận hành trạm ít nhất đến 30/9/2030, và kế hoạch hiện nay là cho trạm ngừng hoạt động khoảng năm 2030 rồi đưa xuống có kiểm soát vào một vùng biển xa dân cư, nhờ một tàu chuyên dụng (United States Deorbit Vehicle) do SpaceX chế tạo dựa trên tàu Dragon. NASA muốn chuyển việc làm khoa học trên quỹ đạo thấp sang các trạm thương mại. Mốc này có thể đổi nếu trạm thương mại chưa sẵn sàng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Phi hành gia lơ lửng vì ở ngoài tầm trọng lực Trái Đất.” Không đúng: ở độ cao của ISS trọng lực vẫn còn khoảng 89% so với mặt đất; họ lơ lửng vì đang rơi tự do cùng con tàu. Hiểu nhầm khác: “ISS đứng yên trên trời”. Thực tế nó lao đi khoảng 7,9 km/s và quay hết một vòng sau chừng 90 phút."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Trạm Vũ trụ Quốc tế (ISS) để xem trạm bay quanh Trái Đất. Hãy quan sát nó đi hết một vòng nhanh thế nào so với Mặt Trăng, và thử tự đo xem một vòng mất khoảng bao nhiêu phút."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "ISS dài khoảng 109 m, nặng khoảng 419.725 kg, do năm cơ quan vũ trụ vận hành, có người ở liên tục từ tháng 11/2000.",
+        "Ở độ cao khoảng 400 km, trọng lực vẫn còn khoảng 89% so với mặt đất; phi hành gia lơ lửng vì cùng ISS rơi tự do quanh Trái Đất.",
+        "ISS đi 16 vòng mỗi ngày, tốc độ khoảng 7,9 km/s (≈ 28.000 km/h), tức 16 lần bình minh mỗi ngày.",
+        "Trạm là phòng thí nghiệm của gần 3.000 nghiên cứu; theo kế hoạch hiện nay nó sẽ ngừng hoạt động khoảng năm 2030 và được hạ xuống có kiểm soát."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA — International Space Station: <a href=\"https://www.nasa.gov/international-space-station/\">https://www.nasa.gov/international-space-station/</a></li><li>NASA — Space Station Facts and Figures: <a href=\"https://www.nasa.gov/international-space-station/space-station-facts-and-figures/\">https://www.nasa.gov/international-space-station/space-station-facts-and-figures/</a></li><li>NASA — ISS Deorbit Analysis Summary (2024): <a href=\"https://www.nasa.gov/wp-content/uploads/2024/06/iss-deorbit-analysis-summary.pdf\">https://www.nasa.gov/wp-content/uploads/2024/06/iss-deorbit-analysis-summary.pdf</a></li><li>NASA Goddard (NSSDCA) — Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA — International Space Station",
+      "url": "https://www.nasa.gov/international-space-station/"
+    },
+    {
+      "label": "NASA — Space Station Facts and Figures",
+      "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+    },
+    {
+      "label": "NASA — ISS Deorbit Analysis Summary (2024)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2024/06/iss-deorbit-analysis-summary.pdf"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1088
+}

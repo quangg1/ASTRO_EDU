@@ -1,0 +1,172 @@
+{
+  "id": "space-exploration__robotic-missions__explorer__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Không thể cầm cần điều khiển ở cách xa hàng chục triệu km",
+      "html": "<p>Khi bạn bấm “tiến” trên một chiếc xe điều khiển từ xa, nó chạy gần như ngay lập tức. Với Perseverance, lệnh bạn gửi đi phải mất từ khoảng 3 đến 22 phút mới tới Sao Hỏa, và ảnh chụp về cũng phải chờ thêm bằng ấy thời gian. Trong lúc đó chiếc xe vẫn lăn bánh. Ngày 11/10/2026, Perseverance lập kỷ lục quãng đường 45,22 km, trong đó hơn 90% do chính nó tự đánh giá địa hình và tự lái. Bài này giải thích vì sao độ trễ tín hiệu bắt buộc phải có tự chủ, và con số nào quyết định điều đó.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Tính độ trễ tín hiệu t = d/c cho Sao Hỏa, Sao Mộc và Voyager 1, từ khoảng cách tính bằng AU hoặc km.",
+        "Tốc độ dữ liệu thật của một rover và vì sao hầu hết dữ liệu đi qua tàu quỹ đạo thay vì gửi thẳng về Trái Đất.",
+        "Tại sao “lái bằng cần điều khiển” không khả thi và AutoNav giải quyết bài toán ra sao.",
+        "Chu kỳ vận hành hằng sol, chế độ an toàn và ví dụ Voyager 1 cuối năm 2026."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Độ trễ là một phép chia",
+      "html": "<p>Sóng vô tuyến là một dạng <strong>bức xạ điện từ</strong>, giống ánh sáng nhưng có bước sóng dài hơn; trong chân không chúng đều đi với tốc độ c = 299.792,458 km/s. Vì vậy thời gian truyền một chiều chỉ là khoảng cách chia cho c. Với đơn vị thiên văn: 1 <strong>Đơn Vị Thiên Văn (AU)</strong> ≈ 149,6 triệu km nên ánh sáng đi 1 AU mất khoảng 499 giây, tức 8,32 phút. Độ trễ khứ hồi (gửi lệnh rồi nhận phản hồi) là gấp đôi.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ trễ tín hiệu một chiều và khứ hồi",
+      "latex": "\\begin{gathered} t=\\dfrac{d}{c},\\quad t_{\\mathrm{RT}}=2t,\\quad c=299\\,792{,}458\\ \\text{km/s} \\\\ d=1\\ \\text{AU}\\Rightarrow t=\\dfrac{1{,}496\\times10^{8}\\ \\text{km}}{2{,}998\\times10^{5}\\ \\text{km/s}}\\approx 499\\ \\text{s}\\approx 8{,}32\\ \\text{min} \\end{gathered}"
+    },
+    {
+      "type": "slider",
+      "title": "Độ trễ tín hiệu một chiều (phút; x là khoảng cách tính bằng AU)",
+      "sliderMin": 0.5,
+      "sliderMax": 40,
+      "sliderStep": 0.5,
+      "sliderFormula": "x*8.3167",
+      "sliderLabel": "Độ trễ một chiều",
+      "sliderUnit": "phút"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: Sao Hỏa, Sao Mộc và Voyager 1",
+      "html": "<p>Theo NASA Planetary Fact Sheet, khoảng cách Trái Đất – Sao Hỏa dao động từ 54,6 đến 401,4 triệu km. <strong>Sao Hỏa gần nhất:</strong> 54,6 × 10⁶ ÷ 299.792 ≈ 182 s ≈ 3,0 phút một chiều. <strong>Xa nhất:</strong> 401,4 × 10⁶ ÷ 299.792 ≈ 1.339 s ≈ 22,3 phút; khứ hồi khoảng 44,6 phút. Con số này khớp với “3 đến 22 phút” mà NASA nêu.</p><p>Sao Mộc ở khoảng 588,5–968,5 triệu km, tương ứng khoảng 32,7–53,8 phút một chiều. Voyager 1 ngày 18/11/2026 ở 25,902 tỉ km: 25,902 × 10⁹ ÷ 299.792 = 86.400 s = <strong>24,0 giờ</strong> — chính xác một ngày ánh sáng, nên khứ hồi khoảng 48 giờ. Để so sánh, Mặt Trăng ở 384.400 km chỉ mất khoảng 1,3 giây.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "log₁₀ độ trễ một chiều (phút) — Mặt Trăng 1,3 s; Sao Hỏa 3,0 và 22,3 phút; Sao Mộc ≥ 32,7 phút; Sao Hải Vương ≈ 4 giờ 10 phút; Voyager 1 = 24 giờ",
+      "caption": "Nguồn: NASA Goddard (NSSDCA) Mars/Jupiter Fact Sheet (khoảng cách Trái Đất – hành tinh), NASA Science “What Is a Light-Day?” (Mặt Trăng, Sao Hải Vương, Voyager 1); độ trễ = d/c do bài tính.",
+      "chartData": [
+        {
+          "x": "Mặt Trăng",
+          "y": -1.67
+        },
+        {
+          "x": "Sao Hỏa gần",
+          "y": 0.48
+        },
+        {
+          "x": "Sao Hỏa xa",
+          "y": 1.35
+        },
+        {
+          "x": "Sao Mộc gần",
+          "y": 1.51
+        },
+        {
+          "x": "Sao Hải Vương",
+          "y": 2.4
+        },
+        {
+          "x": "Voyager 1",
+          "y": 3.16
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "title": "Ăng-ten 70 m của Mạng lưới Không gian sâu tại Canberra",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA23682/PIA23682~medium.jpg",
+      "caption": "Ăng-ten DSS43 rộng 70 m (230 ft) của Deep Space Network ở Canberra, Úc — ăng-ten duy nhất có thể gửi lệnh cho Voyager 2. Ảnh: NASA/Canberra Deep Space Communication Complex (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Băng thông còn nhỏ hơn cả độ trễ",
+      "html": "<p>Độ trễ chỉ là một nửa vấn đề; nửa kia là tốc độ dữ liệu. Perseverance có ăng-ten băng X hướng thẳng về Trái Đất: khoảng 160 hoặc 500 bit/s tới ăng-ten 34 m của Mạng lưới Không gian sâu, và 800 hoặc 3.000 bit/s tới ăng-ten 70 m. Dùng đường này, các lệnh được gửi lên mỗi sáng ở Sao Hỏa. Ngược lại, ăng-ten UHF nói chuyện với các tàu quỹ đạo (MAVEN, Mars Reconnaissance Orbiter, Trace Gas Orbiter của ESA) với tốc độ tới 2 Mbit/s, và theo NASA có 99,9% dữ liệu khoa học đi theo đường vòng này.</p><p><strong>Ví dụ.</strong> Một ảnh 10 MB = 80 Mbit. Gửi thẳng ở 500 bit/s mất 80 × 10⁶ ÷ 500 = 160.000 s ≈ 44 giờ; ở 3.000 bit/s với ăng-ten 70 m còn khoảng 7,4 giờ. Qua tàu quỹ đạo ở 2 Mbit/s chỉ mất 40 giây (trong lúc tàu quỹ đạo bay qua). Vì thế, rover tích lũy dữ liệu và đợi lần bay qua của tàu quỹ đạo.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tại sao không lái bằng cần điều khiển?",
+      "html": "<p>Giả sử bạn ở Trái Đất lái Perseverance ở khoảng cách xa nhất. Bạn thấy một vách đá trong ảnh vừa nhận — nhưng ảnh đó đã cũ 22 phút. Lệnh “dừng” của bạn lại mất thêm 22 phút mới tới: tổng cộng khoảng 44,6 phút. Với tốc độ tối đa 152 m/h, xe đi thêm được 152 × (44,6 ÷ 60) ≈ <strong>113 m</strong> trong khoảng thời gian đó. Nếu vách đá chỉ cách vài mét, thì rover đã vượt qua mép đó từ lâu.</p><p>Nhóm điều hành chọn giải pháp khác: mỗi sol, các kỹ sư gửi một kế hoạch cả ngày (qua đường X-band), rover tự thực hiện, rồi gửi kết quả về qua tàu quỹ đạo để dùng cho kế hoạch ngày kế tiếp. Nếu có sự cố, đội phải chờ ít nhất tới sol sau mới biết và sửa.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Đường đi của Perseverance qua bãi đá nhờ AutoNav",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA26071/PIA26071~medium.jpg",
+      "caption": "Ảnh ghép có chú thích cho thấy lộ trình Perseverance đi qua một đoạn đá dày đặc ngày 29/6/2023 (sol 838), do camera dẫn đường chụp. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tự chủ: “nghĩ trong khi lái”",
+      "html": "<p>Perseverance dùng hệ thống tự lái AutoNav: xe chụp ảnh địa hình khi đang lăn bánh, dựng bản đồ 3D các chướng ngại và vạch đường giữa các điểm mốc do kỹ sư mặt đất chọn. NASA gọi là “thinking while driving”. Theo bài đăng ngày 12/10/2026 của NASA/JPL, AutoNav đã được dùng cho hơn 90% quãng đường của Perseverance, so với khoảng 5% quãng đường của Spirit và Opportunity (hệ thống thế hệ đầu), và xe có thể chạy AutoNav ở tốc độ gần tối đa.</p><p>Phần cứng cho phép điều đó: bộ xử lý chống bức xạ RAD750 tốc độ tối đa 200 MHz (gấp 10 lần máy tính của Spirit và Opportunity), một máy tính thứ hai dành cho xử lý ảnh, và sáu camera tránh chướng ngại (HazCam). Trong một sol, xe có thể đi tới 412 m. Ví dụ ở khu Snowdrift Peak, đường thẳng dài 520 m nhưng xe đi vòng thực tế 759 m để tránh đá mà ảnh quỹ đạo không thấy, hoàn tất trong sáu sol lái tự động — nhanh hơn khoảng 12 sol so với Curiosity theo ước tính của đội.</p><p>Các giới hạn vẫn còn: điểm mốc và mục tiêu khoa học vẫn do con người chọn, và khi xe gặp tình huống không dự kiến, nó dừng lại, báo cáo và chờ. Đó là một dạng tự chủ có phạm vi: máy quyết định <em>cách</em> đi, người quyết định <em>đi đâu</em>.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khi độ trễ lên tới một ngày: Voyager 1",
+      "html": "<p>Với Voyager 1, vấn đề trầm trọng hơn nhiều. Tháng 11/2023, một chip bộ nhớ hỏng khiến dữ liệu không đọc được; ngày 18/4/2024 kỹ sư gửi mã lệnh chuyển phần mềm sang vùng nhớ khác và ngày 20/4/2024 mới nghe được phản hồi: mỗi vòng khứ hồi hơn 45 giờ. Ngày 14/11/2026 tàu lại ngừng truyền dữ liệu dù vẫn phát sóng mang; NASA tìm ra cấu hình sai trong hệ thống dữ liệu bay, đặt lại và dữ liệu kỹ thuật được khôi phục ngày 8/12/2026. Nguyên nhân gốc vẫn đang được điều tra, và tàu ở chế độ không trả dữ liệu khoa học trong khi đội kiểm tra sức khỏe — NASA cho biết chẩn đoán có thể mất vài tuần hoặc lâu hơn (nguồn: NASA, đăng 10/12/2026).</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Tín hiệu từ tàu Sao Hỏa đến tức thì vì sóng vô tuyến nhanh.” Không: sóng vô tuyến đi bằng tốc độ ánh sáng nhưng vẫn mất 3–22 phút tới Sao Hỏa. “Rover tự quyết định mọi thứ như người máy.” Không: kỹ sư chọn điểm mốc và mục tiêu, rover chỉ tự quyết định đường chi tiết và tránh chướng ngại. “Mất liên lạc nghĩa là tàu hỏng.” Không hẳn: Voyager 1 từng ngừng truyền dữ liệu nhưng vẫn phát sóng mang; ở khoảng cách này, việc chẩn đoán đã cần nhiều ngày đến nhiều tuần."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Perseverance trong Explore 3D: quan sát vị trí xe trên Sao Hỏa và dùng thanh trượt ở trên để tính độ trễ tín hiệu ở các khoảng cách khác nhau. Thử so sánh khoảng cách Trái Đất – Sao Hỏa khi hai hành tinh ở gần và xa nhau để thấy độ trễ thay đổi thế nào."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Độ trễ một chiều t = d/c; 1 AU tương ứng khoảng 8,32 phút ánh sáng. Sao Hỏa: 3–22 phút; Voyager 1 (18/11/2026): 24 giờ.",
+        "Rover gửi dữ liệu thẳng về Trái Đất chỉ ở vài trăm đến vài nghìn bit/s; 99,9% dữ liệu khoa học đi qua tàu quỹ đạo ở tối đa 2 Mbit/s.",
+        "Vì lái bằng cần điều khiển không khả thi (xe đi thêm ~113 m trong 44,6 phút), Perseverance dùng AutoNav cho hơn 90% quãng đường.",
+        "Tự chủ có phạm vi: người chọn mục tiêu và điểm mốc, máy chọn đường chi tiết; với Voyager 1, chẩn đoán lỗi mất nhiều ngày đến nhiều tuần."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Perseverance Sets Off-World Record for Total Distance Driven (12/10/2026): <a href=\"https://science.nasa.gov/blogs/mars/2026/10/12/nasas-perseverance-sets-off-world-record-for-total-distance-driven/\">https://science.nasa.gov/blogs/mars/2026/10/12/nasas-perseverance-sets-off-world-record-for-total-distance-driven/</a></li><li>NASA Science — Perseverance Rover Components: <a href=\"https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/\">https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/</a></li><li>NASA Goddard (NSSDCA) — Mars Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li><li>NASA Science — Voyager 1: What Is a Light-Day?: <a href=\"https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/\">https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/</a></li><li>NASA Science — Voyager 1 Sending Data to Earth Again (10/12/2026): <a href=\"https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/\">https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Perseverance Sets Off-World Record for Total Distance Driven (12/10/2026)",
+      "url": "https://science.nasa.gov/blogs/mars/2026/10/12/nasas-perseverance-sets-off-world-record-for-total-distance-driven/"
+    },
+    {
+      "label": "NASA Science — Perseverance Rover Components",
+      "url": "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Mars Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+    },
+    {
+      "label": "NASA Science — Voyager 1: What Is a Light-Day?",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/"
+    },
+    {
+      "label": "NASA Science — Voyager 1 Sending Data to Earth Again (10/12/2026)",
+      "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1440
+}

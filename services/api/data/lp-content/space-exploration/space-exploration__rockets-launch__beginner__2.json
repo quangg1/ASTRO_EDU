@@ -1,0 +1,141 @@
+{
+  "id": "space-exploration__rockets-launch__beginner__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai vệ tinh, hai kiểu bay hoàn toàn khác nhau",
+      "html": "<p>Chảo thu truyền hình trên mái nhà luôn chĩa vào một điểm cố định trên bầu trời, nơi vệ tinh như “đóng đinh” ở đó. Trái lại, Trạm Vũ trụ Quốc tế vụt qua bầu trời chỉ trong vài phút rồi biến mất, và cứ khoảng 90 phút lại đi hết một vòng quanh Trái Đất.</p><p>Cả hai đều bị lực hấp dẫn giữ lại; khác nhau chỉ ở một con số: độ cao. Bài này so sánh hai “khu vực” quen thuộc nhất của quỹ đạo Trái Đất — quỹ đạo thấp (LEO) và quỹ đạo địa tĩnh (GEO) — và giải thích vì sao vệ tinh càng cao lại càng bay chậm.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "LEO và GEO nằm ở độ cao bao nhiêu, vệ tinh bay nhanh cỡ nào ở mỗi nơi.",
+        "Vì sao vệ tinh địa tĩnh dường như đứng yên trên bầu trời (quỹ đạo đồng bộ).",
+        "Mỗi loại quỹ đạo phù hợp với việc gì: quan sát Trái Đất, trạm vũ trụ, truyền hình, dự báo thời tiết.",
+        "Vì sao lên quỹ đạo cao tốn nhiều năng lượng hơn dù tốc độ ở đó nhỏ hơn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quỹ đạo thấp (LEO): gần, nhanh, quay liên tục",
+      "html": "<p>Theo ESA, LEO là vùng thấp hơn khoảng 2.000 km và thường không thấp hơn khoảng 180 km (dưới đó không khí làm vệ tinh rơi nhanh). Vệ tinh ở đây bay khoảng 7,8 km/s và đi hết một vòng trong cỡ 90 phút (vệ tinh Aqua của NASA ở 705 km mất khoảng 99 phút). Trạm Vũ trụ Quốc tế (ISS) bay ở độ cao 370–460 km với độ nghiêng quỹ đạo 51,6°, nghĩa là nó bay qua trên hơn 90% vùng đất có người ở.</p><p>Vì gần mặt đất, vệ tinh LEO chụp ảnh chi tiết hơn và tín hiệu đi tới đó rất nhanh. Đổi lại, nó vẫn sượt qua lớp khí rất loãng của tầng cao khí quyển: lực cản làm quỹ đạo thấp dần, nên ISS phải định kỳ nổ động cơ để nâng lên. Mỗi vệ tinh LEO chỉ thấy một vùng nhỏ rồi nhanh chóng đi khuất, nên muốn phủ liên tục cần nhiều vệ tinh.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Trạm Vũ trụ Quốc tế nhìn cực quang từ quỹ đạo thấp",
+      "imageUrl": "https://images-assets.nasa.gov/image/iss062e148363/iss062e148363~medium.jpg",
+      "caption": "Ngày 13/4/2020: ánh sáng khí quyển và cực quang nam khi ISS bay trên Ấn Độ Dương, nhìn từ cửa sổ trạm. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quỹ đạo địa tĩnh (GEO): xa, chậm, đứng yên trên bầu trời",
+      "html": "<p>Ở độ cao <strong>35.786 km</strong> trên xích đạo, một vệ tinh đi hết một vòng trong 23 giờ 56 phút 4 giây — đúng bằng thời gian Trái Đất quay một vòng quanh trục (ngày sao). Quỹ đạo có chu kỳ trùng chu kỳ quay của Trái Đất gọi là <strong>quỹ đạo đồng bộ</strong>. Trường hợp đặc biệt — quỹ đạo tròn nằm đúng trên mặt phẳng xích đạo — gọi là địa tĩnh: vệ tinh luôn nằm trên cùng một điểm của mặt đất, nên người dưới đất thấy nó đứng yên. Nó không dừng lại: nó đang bay khoảng <strong>3,07 km/s</strong> (gần 11.100 km/h).</p><p>Theo NASA, vệ tinh địa tĩnh như GOES luôn nhìn một vùng cố định và cho ảnh cứ vài phút một lần, rất hợp để theo dõi thời tiết; chúng còn phục vụ điện thoại, truyền hình, phát thanh. Vệ tinh LEO cực thì quét gần hết Trái Đất hai lần mỗi ngày. Điểm yếu của GEO: các vùng gần cực nằm sát rìa tầm nhìn, và đưa vệ tinh lên đó tốn nhiều năng lượng nhất. Một vệ tinh GEO nhìn thấy tối đa khoảng 42% bề mặt Trái Đất; ba vệ tinh cách nhau 120° phủ gần hết trừ vùng cực.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Trái Đất nhìn từ vệ tinh địa tĩnh GOES",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002123/GSFC_20171208_Archive_e002123~medium.jpg",
+      "caption": "Toàn đĩa Trái Đất do vệ tinh thời tiết địa tĩnh GOES-12 chụp ngày 16/3/2010. Ảnh: NOAA/NASA GOES Project (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 55
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Càng cao càng chậm — nhưng càng đắt",
+      "html": "<p>Tốc độ vệ tinh trên quỹ đạo tròn bán kính r là v = √(GM/r): ra xa tâm Trái Đất, lực hấp dẫn yếu đi nên vệ tinh bay chậm hơn và chu kỳ dài hơn. Biểu đồ tính tốc độ ở vài độ cao (GM = 3,986 × 10⁵ km³/s²); mốc 20.200 km là quỹ đạo của các vệ tinh GPS, chu kỳ 12 giờ (NASA).</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "title": "Tốc độ quỹ đạo tròn (km/s) theo độ cao (km) — tính từ v = √(GM/r), số liệu Trái Đất theo NASA Earth Fact Sheet",
+      "caption": "Nguồn: tính từ GM và bán kính Trái Đất của NASA Goddard (NSSDCA), Earth Fact Sheet; trục ngang là độ cao so với bề mặt (km).",
+      "chartData": [
+        {
+          "x": "400",
+          "y": 7.67
+        },
+        {
+          "x": "1.000",
+          "y": 7.35
+        },
+        {
+          "x": "2.000",
+          "y": 6.9
+        },
+        {
+          "x": "10.000",
+          "y": 4.93
+        },
+        {
+          "x": "20.200",
+          "y": 3.87
+        },
+        {
+          "x": "35.786",
+          "y": 3.07
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính: độ trễ tín hiệu",
+      "html": "<p>Ánh sáng và sóng vô tuyến đi 299.792 km/s. Tín hiệu từ mặt đất lên vệ tinh GEO rồi xuống lại mặt đất dài 2 × 35.786 = 71.572 km, mất 71.572 ÷ 299.792 ≈ <strong>0,24 s</strong>; hỏi–đáp hai chiều thì ít nhất khoảng 0,48 s. Với LEO ở 400 km, quãng đường lên–xuống 800 km chỉ mất khoảng <strong>2,7 ms</strong>, nhanh gấp 90 lần. Vì thế ứng dụng cần độ trễ thấp ưa LEO, còn ứng dụng cần “nhìn” cố định một vùng ưa GEO.</p><p>Trái lại, lên GEO lại đắt hơn. Một tàu từ LEO (khoảng 300 km) lên GEO bằng quỹ đạo chuyển tiếp elip cần thêm khoảng 2,4 + 1,5 ≈ 3,9 km/s (tính theo cơ học quỹ đạo), cộng 9,3–10 km/s để tới LEO — tổng cỡ 13 km/s. Tốc độ cuối nhỏ hơn không có nghĩa là rẻ: phải “leo” cao hơn trong giếng hấp dẫn.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Vệ tinh địa tĩnh đứng yên.” Sai: nó bay khoảng 3,07 km/s, chỉ là cùng quay với Trái Đất nên thấy như đứng yên. “Mọi vệ tinh đồng bộ đều địa tĩnh.” Không: địa tĩnh là trường hợp đặc biệt của quỹ đạo đồng bộ (tròn, trên xích đạo). “Ở LEO là hết trọng lực, ISS ở rất xa.” Không: 400 km chỉ khoảng 6% bán kính Trái Đất, hấp dẫn vẫn còn khoảng 89%; ISS lơ lửng vì rơi tự do, và còn phải nâng quỹ đạo định kỳ vì có lực cản của khí quyển loãng."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Trạm Vũ trụ Quốc tế (ISS), quan sát nó bay một vòng quanh Trái Đất trong khoảng 90 phút và để ý quỹ đạo sát bề mặt đến mức nào; một vệ tinh GEO nằm xa hơn khoảng 90 lần."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "LEO: dưới khoảng 2.000 km, tốc độ cỡ 7,8 km/s, chu kỳ khoảng 90 phút; ISS ở 370–460 km và phải nâng quỹ đạo định kỳ.",
+        "GEO: 35.786 km trên xích đạo, tốc độ khoảng 3,07 km/s, chu kỳ 23 giờ 56 phút nên đứng yên trên bầu trời.",
+        "Vệ tinh càng cao càng bay chậm (v = √(GM/r)), nhưng đưa lên cao tốn nhiều Δv hơn: cỡ 13 km/s lên GEO so với 9,3–10 km/s lên LEO.",
+        "LEO hợp với ảnh chi tiết và độ trễ thấp; GEO hợp với theo dõi liên tục một vùng và truyền hình."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>ESA — Types of orbits: <a href=\"https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits\">https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits</a></li><li>NASA — International Space Station: <a href=\"https://www.nasa.gov/reference/international-space-station/\">https://www.nasa.gov/reference/international-space-station/</a></li><li>NASA Earth Observatory — Catalog of Earth Satellite Orbits: <a href=\"https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits\">https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits</a></li><li>NASA Goddard (NSSDCA) — Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "ESA — Types of orbits",
+      "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits"
+    },
+    {
+      "label": "NASA — International Space Station",
+      "url": "https://www.nasa.gov/reference/international-space-station/"
+    },
+    {
+      "label": "NASA Earth Observatory — Catalog of Earth Satellite Orbits",
+      "url": "https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1083
+}

@@ -1,0 +1,191 @@
+{
+  "id": "space-exploration__future-exploration__explorer__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Gần một lần phóng mỗi ngày",
+      "html": "<p>Năm 2010, cả thế giới thực hiện khoảng 74 lần phóng lên quỹ đạo. Năm 2025, con số đó là <strong>329 lần</strong> — trung bình gần một lần mỗi ngày, kỷ lục của lịch sử không gian. Phần lớn những chiếc tên lửa ấy không mang theo phi hành gia hay tàu thăm dò hành tinh, mà mang <strong>vệ tinh</strong> (satellite) phục vụ internet, quan sát Trái Đất, dẫn đường và quân sự, và hơn một nửa trong số đó do các công ty thương mại vận hành hoặc đặt hàng.</p><p>Bài này nhìn vào “cửa ngõ” của mọi hoạt động tương lai trong không gian: thị trường phóng. Vì sao đưa 1 kg lên quỹ đạo từng đắt khủng khiếp, điều gì khiến giá giảm khoảng 20 lần, ai đang kiếm tiền, và những nút thắt mới nào đang xuất hiện.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao phương trình tên lửa khiến chi phí phóng tăng rất nhanh theo vận tốc cần đạt, và vì sao quỹ đạo đồng bộ khó với tới hơn quỹ đạo thấp.",
+        "Chi phí phóng trên mỗi kg đã giảm từ khoảng 54.500 USD (Tàu con thoi) xuống khoảng 2.720 USD (Falcon 9 theo giá niêm yết 2018) như thế nào.",
+        "Quy mô thị trường phóng năm 2025: số lần phóng, doanh thu, phần của khu vực thương mại, ai đang dẫn đầu.",
+        "Mô hình đơn giản về kinh tế tái sử dụng, và những nút thắt (bãi phóng, độ phụ thuộc vào một nhà cung cấp) của thị trường hiện nay."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao lên quỹ đạo lại đắt?",
+      "html": "<p>Để ở lại trên <strong>quỹ đạo thấp</strong> (LEO), vệ tinh cần vận tốc ngang cỡ <strong>7,8 km/s</strong> (quỹ đạo tròn cao 200 km: 7,78 km/s, tính từ μ = GM của Trái Đất). Cộng thêm tổn thất do trọng lực và cản khí, một lần phóng lên LEO thường cần tổng Δv khoảng 9–10 km/s (xấp xỉ, tuỳ tên lửa).</p><p>Vấn đề là tên lửa phải mang cả nhiên liệu để đẩy chính nhiên liệu. Quan hệ giữa Δv và khối lượng là phương trình Tsiolkovsky, với v<sub>e</sub> là vận tốc phụt khí hiệu dụng (xung lượng riêng I<sub>sp</sub> nhân g₀), m₀ là khối lượng lúc cất cánh, m<sub>f</sub> là khối lượng sau khi đốt hết nhiên liệu. Với động cơ hiđrô–ôxi tốt (I<sub>sp</sub> ≈ 450 s, v<sub>e</sub> ≈ 4,41 km/s) đó là hàm mũ: mỗi km/s thêm vào làm tỉ số khối lượng nhân lên.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Phương trình tên lửa và Δv tới quỹ đạo đồng bộ",
+      "latex": "\\begin{gathered} \\Delta v = v_e \\ln\\frac{m_0}{m_f}, \\qquad v_e = I_{sp}\\,g_0 \\\\ \\frac{m_0}{m_f} = e^{\\Delta v / v_e} \\;\\Rightarrow\\; \\Delta v = 3{,}93\\ \\mathrm{km/s},\\ v_e = 4{,}41\\ \\mathrm{km/s} \\;\\Rightarrow\\; \\frac{m_0}{m_f} \\approx 2{,}44 \\end{gathered}"
+    },
+    {
+      "type": "slider",
+      "title": "Tỉ số khối lượng m₀/m_f cần cho Δv (km/s), với I_sp = 450 s",
+      "sliderMin": 0,
+      "sliderMax": 13,
+      "sliderStep": 0.1,
+      "sliderFormula": "Math.pow(2.71828, x/4.413)",
+      "sliderLabel": "Δv (km/s) → m₀/m_f",
+      "sliderUnit": "km/s"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: đưa vệ tinh lên quỹ đạo đồng bộ",
+      "html": "<p>Một <strong>quỹ đạo đồng bộ</strong> (geosynchronous orbit) có chu kỳ bằng một ngày sao: 23 giờ 56 phút 4 giây (NASA Earth Observatory). Theo định luật Kepler thứ ba, bán kính của nó là khoảng <strong>42.164 km</strong> tính từ tâm Trái Đất, tức khoảng 35.786 km trên mặt đất. Nếu quỹ đạo tròn và nằm trên xích đạo, vệ tinh “đứng yên” trên bầu trời — quỹ đạo địa tĩnh, hay dùng cho truyền thông và thời tiết.</p><p>Từ LEO 200 km lên đó theo quỹ đạo chuyển Hohmann cần hai lần đốt: Δv₁ ≈ 2,45 km/s để vào quỹ đạo elip, Δv₂ ≈ 1,48 km/s để tròn hoá; tổng <strong>khoảng 3,93 km/s</strong> (tự tính từ μ = 398.600 km³/s²). Dù vận tốc tròn ở đó chỉ 3,07 km/s, thấp hơn LEO, vệ tinh vẫn phải tốn thêm gần 4 km/s. Với I<sub>sp</sub> = 450 s, m₀/m<sub>f</sub> = e<sup>3,93/4,41</sup> ≈ 2,44, nghĩa là nhiên liệu của đoạn bay này nặng gấp khoảng 1,44 lần phần còn lại. Vì vậy cùng một tên lửa chở được ít hơn nhiều lên quỹ đạo đồng bộ so với lên LEO.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ 54.500 USD xuống 2.720 USD mỗi kg",
+      "html": "<p>Harry Jones (NASA Ames) tổng hợp năm 2018: Tàu con thoi tốn khoảng 1,5 tỉ USD để đưa 27.500 kg lên LEO, tức <strong>54.500 USD/kg</strong>; Falcon 9 niêm yết 62 triệu USD cho 22.800 kg, tức <strong>2.720 USD/kg</strong>. Kiểm tra: 1,5×10⁹ ÷ 27.500 ≈ 54.545; 62×10⁶ ÷ 22.800 ≈ 2.719; tỉ số ≈ <strong>20 lần</strong>. Báo cáo Space Foundation 2026 vẫn cho “dưới 3.000 USD/kg” với Falcon 9, còn chuyến chia tải (rideshare) khoảng 6.000–7.000 USD/kg.</p><p>Đây là <em>giá niêm yết</em> chia cho tải trọng tối đa, không phải chi phí sản xuất thực; giá khách trả còn tuỳ quỹ đạo, tải trọng và hợp đồng.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Tầng một Falcon 9 hạ cánh sau khi phóng Crew-12",
+      "imageUrl": "https://images-assets.nasa.gov/image/NHQ20260213_admin_0009/NHQ20260213_admin_0009~medium.jpg",
+      "caption": "Tầng một Falcon 9 hạ cánh tại Landing Zone 40, Cape Canaveral, ngày 13/2/2026 sau khi phóng nhiệm vụ NASA SpaceX Crew-12 tới Trạm ISS. Việc thu hồi tầng một là nguồn tiết kiệm chính của phóng tái sử dụng. Ảnh: NASA/John Kraus (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 65
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thị trường phóng năm 2025 bằng con số",
+      "html": "<p>Dữ liệu thống kê phóng của Jonathan McDowell cho thấy số lần phóng thử lên quỹ đạo tăng bốn lần chỉ trong 15 năm (biểu đồ dưới đây, đơn vị: số lần phóng cố gắng, gồm cả lần thất bại, của mọi quốc gia). Tăng tốc rõ nhất từ 2021: 146, rồi 186, 223, 262 và 329. Trong năm 2025, riêng Hoa Kỳ có 181 lần theo thống kê của McDowell (kỷ lục của một quốc gia trong một năm), Trung Quốc 92, Nga 17.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Số lần phóng thử lên quỹ đạo trên thế giới theo năm (lần) — Jonathan McDowell",
+      "caption": "Nguồn: Jonathan's Space Report (planet4589.org), bảng orbital launch attempts theo năm; gồm cả các chuyến thất bại và (năm 2025) 3 chuyến Starship gần quỹ đạo.",
+      "chartData": [
+        {
+          "x": "2010",
+          "y": 74
+        },
+        {
+          "x": "2012",
+          "y": 78
+        },
+        {
+          "x": "2014",
+          "y": 92
+        },
+        {
+          "x": "2016",
+          "y": 85
+        },
+        {
+          "x": "2018",
+          "y": 114
+        },
+        {
+          "x": "2020",
+          "y": 114
+        },
+        {
+          "x": "2021",
+          "y": 146
+        },
+        {
+          "x": "2022",
+          "y": 186
+        },
+        {
+          "x": "2023",
+          "y": 223
+        },
+        {
+          "x": "2024",
+          "y": 262
+        },
+        {
+          "x": "2025",
+          "y": 329
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: phóng chiếm bao nhiêu phần của kinh tế vũ trụ?",
+      "html": "<p>Báo cáo Space Foundation (7/2026) ước tính kinh tế vũ trụ toàn cầu năm 2025 là <strong>686 tỉ USD</strong>, trong đó khu vực thương mại 544,3 tỉ USD. Eurospace tính giá trị mọi lần phóng quỹ đạo năm 2025 là <strong>19,17 tỉ USD</strong> (2024: 14,36 tỉ USD, tăng 33,5%); riêng phóng thương mại không người lái là 6,17 tỉ USD. Chia: 19,17 ÷ 686 ≈ 2,8% — chỉ là bậc độ lớn vì hai nguồn dùng định nghĩa khác nhau. Nghĩa là <em>bán vé lên quỹ đạo</em> chỉ là phần nhỏ; phần lớn tiền nằm ở dịch vụ từ vệ tinh và chế tạo vệ tinh.</p><p>Số lần phóng cũng bị đếm khác nhau: Space Foundation đếm 324 lần cố gắng (315 thành công hoàn toàn hay một phần), McDowell đếm 329 (kể cả 3 chuyến Starship gần quỹ đạo). Theo Space Foundation, 195 trong 324 chuyến (60%) là thương mại; SpaceX một mình có 141 chuyến thương mại, Trung Quốc 27.</p><p>Động lực chính là các chùm vệ tinh: năm 2025 có 4.492 tàu vũ trụ được phóng (tăng 62% so với 2.802 năm 2024), trong đó <strong>3.174 là Starlink</strong> — khoảng 71%.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Kinh tế tái sử dụng: tiết kiệm bao nhiêu?",
+      "html": "<p>Giá thành tên lửa tập trung ở tầng một, nhưng tầng hai thường bị bỏ. Mô hình giản lược sau dùng <em>giả định minh hoạ</em> (không phải số liệu thật của nhà phóng nào): tầng tái sử dụng chiếm f = 60% giá thành, mỗi chuyến bay lại tốn thêm r = 10% giá thành tầng ấy để tân trang. Chi phí chế tạo mỗi chuyến so với tên lửa dùng một lần là (1 − f) + f(1/n + r), với n là số chuyến bay của mỗi tầng một.</p><p>n = 1 cho 1,06 (đắt hơn chút vì tân trang); n = 10 còn 0,52; n = 20 còn 0,49; n = 50 còn 0,47. Đường cong phẳng dần vì 40% giá (tầng hai) luôn bị bỏ. Thực tế, Falcon 9 đã bay 75 chuyến trong nửa đầu năm 2026, còn Starship, New Glenn, Neutron, Eclipse, Nova, Terran R đang phát triển với mục tiêu tái sử dụng nhiều hơn (Space Foundation).</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Chi phí chế tạo mỗi chuyến so với tên lửa dùng một lần (mô hình minh hoạ, f = 0,6, r = 0,1)",
+      "sliderMin": 1,
+      "sliderMax": 50,
+      "sliderStep": 1,
+      "sliderFormula": "0.4 + 0.6*(1/x + 0.1)",
+      "sliderLabel": "Số chuyến mỗi tầng một → chi phí tương đối (1 = dùng một lần)",
+      "sliderUnit": "lần chi phí dùng một lần"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Những nút thắt mới",
+      "html": "<p>Khi giá giảm và nhu cầu tăng, thị trường chạm giới hạn khác. <strong>Bãi phóng</strong>: tháng 5/2026 Commercial Spaceflight Federation kết luận Hoa Kỳ khó đủ năng lực phóng cho nhu cầu thập kỷ tới nếu không cải thiện điều phối và đầu tư; NASA OIG (6/2026) cũng nhận định hạ tầng ở Kennedy và Wallops chưa theo kịp. Nửa đầu 2026 có 153 lần phóng toàn cầu (nửa đầu 2025: 149).</p><p><strong>Phụ thuộc một nhà cung cấp</strong>: nhiều đối tác cho biết SpaceX không nhận đặt chỗ chuyến chia tải Transporter sau cuối 2028 hoặc đầu 2029. <strong>Cạnh tranh</strong>: Long March 10B của Trung Quốc bay lần đầu và thu hồi tầng một thành công ngày 10/7/2026; Ariane 6 và Vulcan có lịch phóng riêng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Tái sử dụng làm giá giảm gần về 0.” Không đúng: giảm khoảng 20 lần so với Tàu con thoi (theo giá niêm yết), nhưng vẫn cỡ 2.700 USD/kg. “Phóng là phần lớn kinh tế vũ trụ.” Không đúng: chỉ cỡ vài phần trăm. “Số lần phóng mỗi năm là một con số duy nhất.” Không hẳn: McDowell (329) và Space Foundation (324) đếm khác nhau chuyến Starship gần quỹ đạo."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Phương trình Tsiolkovsky khiến chi phí phóng tăng theo hàm mũ của Δv; lên quỹ đạo đồng bộ cần thêm khoảng 3,93 km/s so với LEO (Hohmann, tự tính).",
+        "Chi phí LEO giảm từ ~54.500 USD/kg (Tàu con thoi) xuống ~2.720 USD/kg (Falcon 9, giá niêm yết 2018), tức khoảng 20 lần.",
+        "Năm 2025 có 324–329 lần phóng tuỳ nguồn; ~60% là thương mại; giá trị phóng khoảng 19,17 tỉ USD, chỉ cỡ 3% của kinh tế vũ trụ 686 tỉ USD.",
+        "Phóng tái sử dụng tiết kiệm nhiều ở các chuyến đầu rồi phẳng dần; nút thắt mới là bãi phóng và phụ thuộc vào ít nhà cung cấp."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Jones (NASA Ames), The Recent Large Reduction in Space Launch Cost (ICES-2018-81): <a href=\"https://ntrs.nasa.gov/citations/20200001093\">https://ntrs.nasa.gov/citations/20200001093</a></li><li>Space Foundation, Global Space Economy Report, July 2026: <a href=\"https://www.spacefoundation.org/wp-content/uploads/2026/07/SF-GSE-REPORT-2026July-FOR-RELEASE.pdf\">https://www.spacefoundation.org/wp-content/uploads/2026/07/SF-GSE-REPORT-2026July-FOR-RELEASE.pdf</a></li><li>Jonathan's Space Report, thống kê phóng: <a href=\"https://planet4589.org/space/stats/launches.html\">https://planet4589.org/space/stats/launches.html</a></li><li>NASA Earth Observatory, Catalog of Earth Satellite Orbits: <a href=\"https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits\">https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Jones (NASA Ames) — The Recent Large Reduction in Space Launch Cost (ICES-2018-81)",
+      "url": "https://ntrs.nasa.gov/citations/20200001093"
+    },
+    {
+      "label": "Space Foundation — Global Space Economy Report, July 2026",
+      "url": "https://www.spacefoundation.org/wp-content/uploads/2026/07/SF-GSE-REPORT-2026July-FOR-RELEASE.pdf"
+    },
+    {
+      "label": "Jonathan's Space Report — thống kê phóng",
+      "url": "https://planet4589.org/space/stats/launches.html"
+    },
+    {
+      "label": "NASA Earth Observatory — Catalog of Earth Satellite Orbits",
+      "url": "https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1532
+}

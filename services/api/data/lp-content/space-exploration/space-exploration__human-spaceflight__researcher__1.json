@@ -1,0 +1,166 @@
+{
+  "id": "space-exploration__human-spaceflight__researcher__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bài toán 15 tấn ôxi",
+      "html": "<p>Từ khi được bật lần đầu năm 2007 đến ngày 8/2/2026, thiết bị Oxygen Generation Assembly (OGA) trên ISS đã điện phân 17.311 lít nước và tạo ra 15.374 kg ôxi. Mỗi phi hành gia cần khoảng 0,84 kg ôxi mỗi ngày (NASA BVAD), nên con số ấy tương đương khoảng 18.300 người-ngày, tức chừng 50 người-năm hít thở. Tất cả được làm ra tại chỗ, từ nước, trong một trạm vẫn còn tàu tiếp tế đến đều đặn.</p><p>Tàu đi Sao Hỏa sẽ không có đặc quyền đó. Bài này xem <strong>hệ thống kiểm soát môi trường và hỗ trợ sự sống</strong> (ECLSS) như một bài toán cân bằng khối lượng: mỗi phi hành gia mỗi ngày tiêu thụ những gì, vòng nước và vòng <strong>khí quyển</strong> (atmosphere) trong cabin có thể đóng kín tới đâu, hoá học đặt ra giới hạn nào, và độ tin cậy hay hiệu suất mới là nút thắt thật sự.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Lập cân bằng khối lượng vòng nước và tính lượng nước bù cho chuyến đi dài ngày theo hiệu suất thu hồi.",
+        "Thứ tự các cụm thiết bị nước trên ISS (UPA, WPA, BPA) và số liệu thu hồi đã được NASA công bố tới 2026.",
+        "Vì sao điện phân kết hợp phản ứng Sabatier chỉ thu hồi tối đa 50% ôxi, và cách nhiệt phân mêtan có thể nâng giới hạn đó lên mức hơn 95% trong mô phỏng.",
+        "Những giới hạn của dữ liệu ISS: bản chất công nghệ chưa đóng kín hoàn toàn, tuổi thọ phụ tùng và thiết bị ngừng hoạt động."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cân bằng khối lượng: một người cần gì mỗi ngày",
+      "html": "<p>Theo tài liệu <em>Baseline Values and Assumptions Document</em> (BVAD, NASA/TP-2015-218570 Rev2) của NASA, một phi hành gia tham chiếu tiêu thụ khoảng 0,84 kg ôxi và thải ra khoảng 1,01 kg cacbon đioxit mỗi ngày, cùng 2,27 kg hơi nước. Tỉ số mol CO₂/O₂ (hệ số hô hấp) khoảng 0,87, sát giá trị danh định 0,86 mà tài liệu dùng. Về nước, NASA ước tính mỗi người cần cỡ một gallon (≈ 3,8 kg) mỗi ngày cho uống, chế biến thức ăn và vệ sinh.</p><p>Nếu không tái chế, một đội 4 người đi 900 ngày cần 4 × 3,8 × 900 ≈ 13,7 tấn nước. Mục tiêu của vòng nước là đẩy lượng nước phải đem theo xuống thấp gần như tới mức chỉ còn phần thất thoát. Gọi η là hiệu suất thu hồi tổng thể, N số người, q lượng nước dùng mỗi người mỗi ngày và t số ngày; nước bù là phần không thu hồi được.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Nước bù cho đội 4 người, 900 ngày (q = 3,8 kg/người/ngày)",
+      "latex": "\\begin{gathered} M_{\\mathrm{mk}}=N\\,q\\,t\\,(1-\\eta) \\\\ N q t=4\\times3{,}8\\times900=13\\,680\\ \\text{kg} \\\\ \\eta=0{,}98:\\ M_{\\mathrm{mk}}\\approx 274\\ \\text{kg} \\qquad \\eta=0{,}935:\\ M_{\\mathrm{mk}}\\approx 889\\ \\text{kg} \\qquad \\eta=0{,}90:\\ M_{\\mathrm{mk}}\\approx 1368\\ \\text{kg} \\end{gathered}"
+    },
+    {
+      "type": "slider",
+      "title": "Nước bù (kg) cho 4 người trong 900 ngày theo hiệu suất thu hồi (%)",
+      "sliderMin": 80,
+      "sliderMax": 99.5,
+      "sliderStep": 0.5,
+      "sliderFormula": "13680*(1-x/100)",
+      "sliderLabel": "Hiệu suất thu hồi nước tổng thể",
+      "sliderUnit": "%"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc kết quả",
+      "html": "<p>Từ 93,5% (mức giữa 93–94% trước khi có thiết bị xử lý cô đặc) lên 98%, khối lượng nước bù giảm từ gần 0,9 tấn xuống dưới 0,3 tấn. Phép tính là một ước lượng thô: nó coi toàn bộ lượng nước q đi qua vòng, bỏ qua nước điện phân cho ôxi, nước chuyển hoá của cơ thể (BVAD: 0,76 kg/người/ngày) và nước có sẵn trong thức ăn (3,2 kg/người/ngày), nên chỉ dùng để thấy bậc độ lớn và độ nhạy với η.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vòng nước trên ISS: từ 85% tới 98%",
+      "html": "<p>Phần Mỹ của ISS dùng Water Recovery System (WRS) gồm hai cụm: Urine Processor Assembly (UPA) chưng cất nước tiểu đã xử lý trước thành nước và <em>brine</em> (nước muối cô đặc), và Water Processor Assembly (WPA) lọc nước ngưng từ độ ẩm cabin cùng nước từ UPA bằng lớp lọc đa tầng và lò phản ứng xúc tác oxy hoá. UPA được thiết kế để thu hồi 85% nước trong nước tiểu; năm 2009 chất lượng nước tiểu làm mức này phải hạ xuống 75% (phía Mỹ) và 70% (phía Nga). Từ đầu 2016, chất xử lý trước gốc phốt phát đưa nước tiểu phía Mỹ trở lại tối thiểu 85%, sau đó tăng dần tới 87%; phía Nga vẫn ở 70% vì không đổi chất xử lý. Mục tiêu tiếp theo là 90%, nhưng NASA cho biết cần phân tích thêm mẫu hồi về.</p><p>Bước nhảy lớn đến từ Brine Processor Assembly (BPA), lắp từ 3/2021 như một thiết bị trình diễn công nghệ. Nó cho brine đi qua bóng màng, bay hơi nước qua màng bằng không khí ấm; riêng brine được thu hồi trên 95%, và cộng gộp với các thiết bị khác, tổng thu hồi nước toàn hệ thống đạt khoảng 98% khi BPA hoạt động, thay cho 93–94% trước đó. Từ 2/2024, BPA hoàn thành thêm 43 chu kỳ, xử lý khoảng 946 lít brine, ước tính trả lại khoảng 780 lít nước cho vòng ngưng tụ.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Thu hồi nước ISS (%) — NASA, ICES-2026-425 và bản tin NASA 2023",
+      "caption": "Nguồn: Williamson và cs., Status of ISS Water Management and Recovery (ICES-2026-425, NTRS 20260004140); NASA, bản tin về mốc thu hồi nước 98% (20/6/2023). Cột trước BPA lấy giá trị giữa của khoảng 93–94%; cột brine là mức tối thiểu (>95%).",
+      "chartData": [
+        {
+          "x": "UPA, nước tiểu Nga",
+          "y": 70
+        },
+        {
+          "x": "UPA, nước tiểu Mỹ",
+          "y": 87
+        },
+        {
+          "x": "Tổng hệ thống trước BPA",
+          "y": 93.5
+        },
+        {
+          "x": "BPA, riêng brine (>95)",
+          "y": 95
+        },
+        {
+          "x": "Tổng hệ thống có BPA (~98)",
+          "y": 98
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vòng khí quyển: điện phân, CDRA và giới hạn 50%",
+      "html": "<p>OGA điện phân nước thành ôxi cho cabin và hiđrô. Carbon Dioxide Removal Assembly (CDRA) tách CO₂ khỏi không khí bằng rây phân tử. Để khép vòng, hiđrô và CO₂ được đưa vào lò phản ứng <strong>Sabatier</strong> tạo mêtan và nước, nước quay lại cho OGA. Vấn đề nằm ở hoá học: mỗi phân tử CO₂ cần 4 phân tử hiđrô, nhưng điện phân một mol ôxi chỉ cho 2 mol hiđrô. Mêtan thường được xả ra ngoài, kéo theo một nửa số hiđrô đã bỏ công điện phân.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Phản ứng và giới hạn thu hồi ôxi khi xả mêtan",
+      "latex": "\\begin{gathered} 2\\,\\mathrm{H_2O}\\rightarrow 2\\,\\mathrm{H_2}+\\mathrm{O_2} \\qquad \\mathrm{CO_2}+4\\,\\mathrm{H_2}\\rightarrow \\mathrm{CH_4}+2\\,\\mathrm{H_2O} \\qquad \\mathrm{CH_4}\\rightarrow \\mathrm{C}+2\\,\\mathrm{H_2} \\\\ \\varepsilon_{\\mathrm{O_2}}=\\dfrac{n_{\\mathrm{H_2O}}^{\\,\\mathrm{Sab}}}{n_{\\mathrm{H_2O}}^{\\,\\mathrm{elec}}}=\\dfrac{1\\ \\text{mol}}{2\\ \\text{mol}}=50\\% \\\\ \\dfrac{m_{\\mathrm{H_2}}}{m_{\\mathrm{O_2}}}=\\dfrac{2\\times2{,}016}{31{,}998}=0{,}1260 \\quad \\text{vs} \\quad \\dfrac{1937}{15374}=0{,}1260 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc phép tính",
+      "html": "<p>Dòng đầu là ba phản ứng: điện phân, Sabatier, nhiệt phân mêtan (thành cacbon rắn và hiđrô). Dòng hai: để có 1 mol ôxi, điện phân 2 mol nước cho 2 mol hiđrô; lượng này chỉ khử được 0,5 mol CO₂ và trả lại 1 mol nước, tức ε<sub>O₂</sub> = 50%. Con số này khớp với kết luận của Chen (2024) rằng việc mất hiđrô dưới dạng CH₄ giới hạn thu hồi ôxi tối đa ở 50%. Với một phi hành gia (0,84 kg O₂ ≈ 26,3 mol), điện phân tốn khoảng 0,95 kg nước và Sabatier trả khoảng 0,47 kg; phần thiếu chỉ có thể bù từ nước chuyển hoá, nước trong thức ăn hoặc tiếp tế. Dòng ba là kiểm tra bằng số liệu thật: OGA đã sản xuất 15.374 kg ôxi và 1.937 kg hiđrô, tỉ lệ khối lượng 0,1260, đúng bằng 4,032/31,998 theo phương trình điện phân; 15.374 + 1.937 = 17.311 kg, khớp với 17.311 lít nước đã dùng.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Lắp hệ thống Sabatier trong module Node 3 của ISS",
+      "imageUrl": "https://images-assets.nasa.gov/image/iss025e007248/iss025e007248~medium.jpg",
+      "caption": "Phi hành gia NASA Doug Wheelock lắp hệ thống Sabatier trong module Tranquility (Node 3) của ISS ngày 13/10/2010. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hướng tới trên 95%: nhiệt phân mêtan và những gì ISS chưa chứng minh",
+      "html": "<p>Cách khép vòng hiđrô là đặt sau Sabatier một lò nhiệt phân mêtan (carbon vapor deposition, CVD) do Honeywell phát triển: ở nhiệt độ cao, CH₄ bị tách thành hiđrô (quay lại) và cacbon rắn (chất thải). Mô phỏng tích hợp của Chen (NASA JSC, 2024) cho thấy tái chế dòng thải của CVD và giảm hiđrô cấp vào có thể đạt thu hồi ôxi trên 95%. Nhưng ghép hệ thống làm từng bộ phận kém hơn lúc chạy riêng: độ chuyển hoá Sabatier giảm từ 91% xuống 87%, CVD từ 69% xuống 59%; muội cacbon và axetylen tích tụ làm CVD xuống dưới 50% sớm hơn, buộc phải bảo trì thường xuyên hơn. Đây là kết quả <em>mô phỏng</em>, chưa phải số liệu bay; tác giả nhấn mạnh cần thử nghiệm tích hợp dài hạn để kiểm chứng.</p><p>Thực tế ISS cũng cho thấy khoảng cách giữa thiết kế và vận hành. Theo bài báo ICES 2026, lò phản ứng Sabatier của ISS không hoạt động từ tháng 10/2017 do hỏng, và thiết bị thay thế mới được dự kiến đưa lên. Các cụm nước chạy vượt xa tuổi thọ dự kiến: bộ chưng cất của UPA đạt trên 15.000 giờ (hơn 300% của 4.387 giờ dự tính). Đó là bằng chứng bền bỉ, nhưng cũng là lời nhắc rằng thiết bị phải sửa, thay bằng linh kiện tiếp tế; trong năm 2024 một lò phản ứng xúc tác của WPA bắt đầu rò rỉ, và OGA gặp các lỗi điện áp, áp suất trong vòng tuần hoàn. Một tàu Sao Hỏa không thể nhận phụ tùng kịp thời, nên bài toán thực sự là hiệu suất nhân với độ tin cậy.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“ISS tái chế 98% mọi thứ.” Không: 98% là tổng thu hồi nước khi BPA hoạt động (nó từng chỉ là thiết bị trình diễn), còn nước tiểu phía Nga vẫn chỉ 70% và vòng ôxi chưa đóng hoàn toàn khi Sabatier ngừng chạy. “Vòng kín nghĩa là không cần tiếp tế.” Không: vòng kín trên giấy vẫn mất nước, ôxi và hiđrô ở các bước xả, và thiết bị hỏng cần phụ tùng. “Sabatier tạo ra ôxi.” Không: nó chỉ tạo nước từ CO₂ và hiđrô; ôxi do điện phân nước tạo ra."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → ISS, xoay quanh trạm và nhận diện các module Mỹ như Lab và Node 3 (Tranquility): theo bài báo của NASA, các giá WRS đặt ở Node 3, còn OGA đặt ở Lab. Hãy ước lượng thể tích của trạm so với một tàu cần chứa cả thiết bị này trong chuyến đi hàng trăm ngày."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Mỗi phi hành gia cần ~0,84 kg O₂ và thải ~1,01 kg CO₂ mỗi ngày; nước bù tỉ lệ với (1 − η) nên 98% so với 93,5% cắt nước bù từ ~0,9 xuống ~0,27 tấn cho 4 người trong 900 ngày.",
+        "ISS đạt ~98% thu hồi nước khi BPA chạy (trước đó 93–94%); UPA thu hồi 87% với nước tiểu Mỹ và 70% với nước tiểu Nga.",
+        "Điện phân kết hợp Sabatier xả mêtan chỉ thu hồi tối đa 50% ôxi; CVD nhiệt phân mêtan có thể đưa mô phỏng lên hơn 95% nhưng gây thêm đánh đổi và bảo trì.",
+        "Sabatier trên ISS ngừng từ 10/2017 theo bài báo NASA 2026; khoảng cách từ trình diễn đến vòng kín tin cậy cho Sao Hỏa vẫn còn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA — NASA Achieves Water Recovery Milestone on International Space Station: <a href=\"https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station\">https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station</a></li><li>Williamson và cs. (NASA MSFC, 2026) — Status of ISS Water Management and Recovery, ICES-2026-425: <a href=\"https://ntrs.nasa.gov/citations/20260004140\">https://ntrs.nasa.gov/citations/20260004140</a></li><li>Balistreri và cs. (2026) — ISS ECLS System Overview of Events 2024-2025: <a href=\"https://ntrs.nasa.gov/citations/20260002987\">https://ntrs.nasa.gov/citations/20260002987</a></li><li>Chen (NASA JSC, 2024) — Integrated Simulations of the Sabatier and Carbon Vapor Deposition Reactor, ICES-2024-156: <a href=\"https://ntrs.nasa.gov/citations/20240004053\">https://ntrs.nasa.gov/citations/20240004053</a></li><li>Ewert và cs. (2022) — Life Support Baseline Values and Assumptions Document, NASA/TP-2015-218570 Rev2: <a href=\"https://ntrs.nasa.gov/citations/20210024855\">https://ntrs.nasa.gov/citations/20210024855</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA — NASA Achieves Water Recovery Milestone on International Space Station",
+      "url": "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station"
+    },
+    {
+      "label": "Williamson và cs. (2026) — Status of ISS Water Management and Recovery, ICES-2026-425",
+      "url": "https://ntrs.nasa.gov/citations/20260004140"
+    },
+    {
+      "label": "Balistreri và cs. (2026) — ISS ECLS System Overview of Events 2024-2025",
+      "url": "https://ntrs.nasa.gov/citations/20260002987"
+    },
+    {
+      "label": "Chen (2024) — Integrated Simulations of the Sabatier and Carbon Vapor Deposition Reactor, ICES-2024-156",
+      "url": "https://ntrs.nasa.gov/citations/20240004053"
+    },
+    {
+      "label": "Ewert và cs. (2022) — Life Support Baseline Values and Assumptions Document, NASA/TP-2015-218570 Rev2",
+      "url": "https://ntrs.nasa.gov/citations/20210024855"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1636
+}

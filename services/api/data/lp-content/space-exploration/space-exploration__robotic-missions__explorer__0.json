@@ -1,0 +1,184 @@
+{
+  "id": "space-exploration__robotic-missions__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khi Mặt Trời chỉ còn là một ngôi sao sáng",
+      "html": "<p>Ở khoảng cách 1 AU, mỗi mét vuông hướng về Mặt Trời nhận khoảng 1.361 W. Ở Sao Mộc con số đó chỉ còn khoảng 50 W/m², và tại vị trí của Voyager 1 (khoảng 173 AU) chỉ còn chừng 0,045 W/m². Một con tàu cần điện để chạy máy tính, máy phát và sưởi ấm, vậy nó lấy điện ở đâu khi ánh nắng gần như tắt? Câu trả lời chia các tàu robot thành hai nhóm: tàu chạy pin mặt trời như Juno, và tàu chạy máy phát nhiệt điện đồng vị phóng xạ (RTG) như Voyager, Curiosity và Perseverance.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao cường độ ánh sáng Mặt Trời giảm theo bình phương khoảng cách và tính công suất pin mặt trời theo khoảng cách.",
+        "RTG hoạt động ra sao, vì sao hiệu suất chỉ cỡ vài phần trăm nhưng vẫn đáng giá.",
+        "Công suất của RTG giảm theo thời gian như thế nào, kiểm chứng bằng số liệu của Voyager.",
+        "Khi nào chọn pin mặt trời, khi nào chọn RTG: Juno, Voyager và các rover Sao Hỏa."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Định luật nghịch đảo bình phương",
+      "html": "<p>Mặt Trời phát ra tổng công suất (độ sáng) khoảng 3,83 × 10²⁶ W theo mọi hướng. Ở khoảng cách r, năng lượng ấy trải đều lên mặt cầu có diện tích 4πr², nên mật độ năng lượng (cường độ chiếu sáng) giảm theo r². Tại 1 AU, giá trị này là 1.361 W/m². Một tấm pin diện tích A và hiệu suất η cho công suất P = S·A·η, với S là cường độ ánh sáng tại vị trí của tàu.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Cường độ ánh sáng và công suất pin mặt trời (r tính bằng AU)",
+      "latex": "\\begin{gathered} S(r)=\\dfrac{L}{4\\pi r^{2}}=\\dfrac{S_0}{r^{2}},\\quad S_0=1361\\ \\text{W/m}^2 \\\\ P=S(r)\\,A\\,\\eta \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Số liệu thật: ánh nắng đi xa dần",
+      "html": "<p>Biểu đồ dưới dùng bảng dữ liệu của NASA (Planetary Fact Sheet): cường độ ánh sáng trung bình tại từng hành tinh, kèm khoảng cách trục lớn. Vì giá trị trải từ 1.361 xuống 1,5 W/m² nên trục y là log₁₀ của W/m²: mỗi giảm 1 đơn vị nghĩa là yếu đi 10 lần. Điểm cuối cùng của Voyager 1 là tính toán riêng của bài: 1.361 ÷ 173² ≈ 0,045 W/m².</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "title": "log₁₀ cường độ ánh sáng Mặt Trời (W/m²) theo khoảng cách — NASA Planetary Fact Sheet",
+      "caption": "Nguồn: NASA Goddard (NSSDCA), Planetary Fact Sheets — solar irradiance (Trái Đất 1.361; Sao Hỏa 586,2; Sao Mộc 50,26; Sao Thổ 14,82; Sao Thiên Vương 3,69; Sao Hải Vương 1,508 W/m²). Điểm Voyager 1 do bài tính từ 1.361/173².",
+      "chartData": [
+        {
+          "x": "Trái Đất (1 AU)",
+          "y": 3.134
+        },
+        {
+          "x": "Sao Hỏa (1,52 AU)",
+          "y": 2.768
+        },
+        {
+          "x": "Sao Mộc (5,20 AU)",
+          "y": 1.701
+        },
+        {
+          "x": "Sao Thổ (9,54 AU)",
+          "y": 1.171
+        },
+        {
+          "x": "Sao Thiên Vương (19,2 AU)",
+          "y": 0.567
+        },
+        {
+          "x": "Sao Hải Vương (30,1 AU)",
+          "y": 0.178
+        },
+        {
+          "x": "Voyager 1 (≈173 AU)",
+          "y": -1.342
+        }
+      ]
+    },
+    {
+      "type": "slider",
+      "title": "Công suất của bộ pin kiểu Juno theo khoảng cách (W; x là khoảng cách tới Mặt Trời tính bằng AU)",
+      "sliderMin": 1,
+      "sliderMax": 10,
+      "sliderStep": 0.1,
+      "sliderFormula": "14000/(x*x)",
+      "sliderLabel": "Công suất pin",
+      "sliderUnit": "W"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: pin mặt trời cho Voyager sẽ lớn cỡ nào?",
+      "html": "<p>Bộ pin của Juno gồm ba cánh dài khoảng 9 m, cho khoảng 14 kW nếu đặt ở khoảng cách của Trái Đất và khoảng 500 W ở Sao Mộc (JPL). Trượt thanh ở trên tới 5,2 AU, bạn sẽ thấy công suất ≈ 518 W: đúng bậc độ lớn đó, vì 5,2² ≈ 27,1 nên công suất giảm hơn 27 lần.</p><p>Giờ thử với Voyager, cần khoảng 225 W (năm 2023). <strong>Bước 1.</strong> Cường độ ánh sáng ở 173 AU: S = 1.361 ÷ 173² ≈ 0,0455 W/m². <strong>Bước 2.</strong> Giả sử hiệu suất tấm pin η = 20% (giả định của bài): mỗi m² cho 0,0455 × 0,20 ≈ 0,0091 W. <strong>Bước 3.</strong> Diện tích cần: 225 ÷ 0,0091 ≈ <strong>25.000 m²</strong>, tức gần 3,5 sân bóng đá tiêu chuẩn (≈ 7.140 m² mỗi sân), chưa kể phải hướng thẳng về Mặt Trời. Đó là lý do tàu đi xa như Voyager dùng RTG thay vì pin.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "RTG: nhiệt từ phân rã chuyển thành điện",
+      "html": "<p>RTG không phải lò phản ứng hạt nhân. Nhiên liệu là plutôni-238 dạng gốm ôxit; nó tự phát nhiệt do phân rã phóng xạ tự nhiên, không có phản ứng dây chuyền. Nhiệt đó làm nóng một mối nối của các cặp nhiệt điện, còn mối nối kia được làm lạnh bởi không gian hoặc khí quyển; chênh lệch nhiệt độ giữa hai mối sinh ra dòng điện. Vì không có bộ phận chuyển động, RTG vận hành liên tục và rất tin cậy. Plutôni-238 được chọn vì chu kỳ bán rã khoảng 88 năm, mật độ công suất cao và phát rất ít bức xạ nơtron, gamma nên không cần lớp che chắn nặng.</p><p>Số liệu: một MMRTG trên Perseverance nặng khoảng 45 kg, chứa 4,8 kg plutôni điôxit, cho khoảng 110 W điện lúc phóng từ khoảng 2.000 W nhiệt. Hiệu suất khoảng 110 ÷ 2.000 ≈ 5,5%: gần 95% năng lượng thành nhiệt thải. Phần nhiệt thừa này lại có ích, vì nó giữ cho các thiết bị của rover không bị đóng băng. Công suất giảm vài phần trăm mỗi năm một cách dễ dự đoán, và thiết kế yêu cầu chạy ít nhất 14 năm.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Nguồn điện MMRTG của Perseverance khi kiểm tra lắp ghép",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA23981/PIA23981~medium.jpg",
+      "caption": "Máy phát nhiệt điện đồng vị phóng xạ đa nhiệm (MMRTG) của rover Perseverance trong lần kiểm tra lắp ghép với rover tại Trung tâm Vũ trụ Kennedy. Ảnh: NASA/JPL-Caltech/KSC/DOE (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Công suất RTG giảm theo thời gian: kiểm chứng bằng Voyager",
+      "html": "<p>Mỗi RTG của Voyager cho khoảng 158 W lúc phóng, tức khoảng 474 W cho ba chiếc. Công suất giảm vì plutôni phân rã (P = P₀ · 2<sup>−t/T</sup> với T ≈ 88 năm) và vì bộ biến đổi nhiệt điện xuống cấp dần. Theo NASA, năm 2023 hai tàu còn khoảng 225 W.</p><p><strong>Ví dụ.</strong> Sau t = 46 năm (1977 → 2023), chỉ riêng phân rã cho P ≈ 474 × 2<sup>−46/88</sup> ≈ 474 × 0,696 ≈ 330 W. Thực tế là 225 W, thấp hơn khoảng 105 W; phần chênh lệch chủ yếu đến từ sự suy giảm của chính bộ chuyển đổi nhiệt thành điện, không phải từ nhiên liệu. Hãy thử thanh trượt dưới đây để xem đường “lý tưởng”.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Suy giảm công suất do phân rã phóng xạ (năm)",
+      "latex": "\\begin{gathered} P(t)=P_0\\,2^{-t/T_{1/2}},\\quad P_0=474\\ \\text{W},\\ T_{1/2}\\approx 88\\ \\text{yr} \\\\ P(46\\ \\text{yr})\\approx 474\\times 0{,}696\\approx 330\\ \\text{W} \\end{gathered}"
+    },
+    {
+      "type": "slider",
+      "title": "Công suất ba RTG Voyager nếu chỉ tính phân rã Pu-238 (W; x là số năm sau phóng)",
+      "sliderMin": 0,
+      "sliderMax": 150,
+      "sliderStep": 1,
+      "sliderFormula": "474*Math.pow(0.5, x/88)",
+      "sliderLabel": "Công suất lý tưởng",
+      "sliderUnit": "W"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chọn pin mặt trời hay RTG?",
+      "html": "<ul><li><strong>Pin mặt trời</strong>: nhiên liệu miễn phí, công suất tăng theo diện tích, nhưng giảm theo r². Cần hướng tấm pin về Mặt Trời, mất điện trong bóng tối, và bức xạ hạt có thể làm hỏng tế bào.</li><li><strong>RTG</strong>: chạy liên tục trong đêm, mùa đông, bão bụi hay xa Mặt Trời, nhỏ gọn, tin cậy. Đổi lại là hiệu suất thấp, phải dùng plutôni-238 khan hiếm (Hoa Kỳ phải khởi động lại sản xuất sau gần 30 năm gián đoạn) và yêu cầu an toàn nghiêm ngặt.</li></ul><p>Juno là tàu đầu tiên của NASA dùng pin mặt trời ở xa Mặt Trời như vậy, nhưng phải trả giá bằng các cánh pin khổng lồ. Với Voyager ở hàng trăm AU, pin mặt trời không còn khả thi, còn Curiosity và Perseverance dùng MMRTG để hoạt động cả đêm và quanh năm trên Sao Hỏa.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“RTG là một lò phản ứng hạt nhân nhỏ.” Không: nó không có phản ứng phân hạch hay dây chuyền, chỉ thu nhiệt từ sự phân rã tự nhiên của plutôni-238. “RTG cho công suất không đổi.” Không: công suất giảm theo thời gian (Voyager từ khoảng 474 W xuống khoảng 225 W sau 46 năm). “Pin mặt trời vô dụng ở ngoài Sao Hỏa.” Cũng không: Juno chứng minh pin có thể chạy ở Sao Mộc, chỉ là rất lớn so với công suất nhận được."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Juno và Voyager 1 trong Explore 3D: so sánh khoảng cách của hai tàu tới Mặt Trời, rồi dùng thanh trượt ở trên để ước tính ánh nắng tại mỗi vị trí. Hãy tự hỏi: Juno cần cánh pin lớn đến mức nào, và vì sao Voyager 1 không thể dùng cùng cách."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Cường độ ánh sáng Mặt Trời tỉ lệ nghịch với r²: 1.361 W/m² ở 1 AU, khoảng 50 W/m² ở Sao Mộc, khoảng 0,045 W/m² ở 173 AU.",
+        "Pin mặt trời: P = S·A·η; Juno cần các cánh dài khoảng 9 m để có khoảng 500 W ở Sao Mộc (≈ 14 kW nếu đặt ở khoảng cách Trái Đất).",
+        "RTG biến nhiệt của plutôni-238 thành điện qua cặp nhiệt điện, hiệu suất khoảng 5–6%, hoạt động liên tục không cần ánh nắng.",
+        "Công suất RTG giảm: phân rã (T ≈ 88 năm) cộng suy giảm bộ chuyển đổi; Voyager còn khoảng 225 W (2023) từ khoảng 474 W lúc phóng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Power: Radioisotope Thermoelectric Generators: <a href=\"https://science.nasa.gov/power/\">https://science.nasa.gov/power/</a></li><li>NASA Science — About Plutonium-238: <a href=\"https://science.nasa.gov/about-plutonium-238/\">https://science.nasa.gov/about-plutonium-238/</a></li><li>NASA Science — Voyager spacecraft (RTG status): <a href=\"https://science.nasa.gov/mission/voyager/spacecraft/\">https://science.nasa.gov/mission/voyager/spacecraft/</a></li><li>US DOE — Powering Curiosity: Multi-Mission Radioisotope Thermoelectric Generators: <a href=\"https://www.energy.gov/ne/articles/powering-curiosity-multi-mission-radioisotope-thermoelectric-generators\">https://www.energy.gov/ne/articles/powering-curiosity-multi-mission-radioisotope-thermoelectric-generators</a></li><li>NASA Science — Voyager 1 (RTG: 158 W mỗi chiếc lúc phóng): <a href=\"https://science.nasa.gov/mission/voyager/voyager-1/\">https://science.nasa.gov/mission/voyager/voyager-1/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Power: Radioisotope Thermoelectric Generators",
+      "url": "https://science.nasa.gov/power/"
+    },
+    {
+      "label": "NASA Science — About Plutonium-238",
+      "url": "https://science.nasa.gov/about-plutonium-238/"
+    },
+    {
+      "label": "NASA Science — Voyager spacecraft (RTG status)",
+      "url": "https://science.nasa.gov/mission/voyager/spacecraft/"
+    },
+    {
+      "label": "US DOE — Powering Curiosity: Multi-Mission Radioisotope Thermoelectric Generators",
+      "url": "https://www.energy.gov/ne/articles/powering-curiosity-multi-mission-radioisotope-thermoelectric-generators"
+    },
+    {
+      "label": "NASA Science — Voyager 1 (RTG: 158 W mỗi chiếc lúc phóng)",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-1/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1295
+}

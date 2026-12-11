@@ -1,0 +1,119 @@
+{
+  "id": "space-exploration__space-telescopes__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một chiếc kính viễn vọng bay 15 vòng quanh Trái Đất mỗi ngày",
+      "html": "<p>Cứ khoảng 95 phút, một vật thể to cỡ chiếc xe buýt lại lướt hết một vòng quanh hành tinh của chúng ta với tốc độ cỡ 8 km mỗi giây. Nó không chở người, cũng không chở hàng. Nó chở một chiếc <strong>kính viễn vọng</strong> với tấm gương rộng 2,4 mét, và nhiệm vụ duy nhất là nhìn ra vũ trụ mà không bị bầu trời Trái Đất làm nhoè.</p><p>Đó là <strong>Kính viễn vọng Không gian Hubble</strong>, mang tên nhà thiên văn Edwin Hubble. Hơn ba thập kỷ qua, ảnh của nó đã trở thành gương mặt của thiên văn học. Nó từng suýt thất bại ngay từ đầu, và vẫn đang làm việc hôm nay.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Hubble là gì, bay ở đâu, nhanh cỡ nào và có tuổi đời bao lâu.",
+        "Vì sao một sai lệch chỉ bằng một phần năm mươi sợi tóc từng làm ảnh Hubble bị mờ, và các phi hành gia đã “đeo kính” cho nó thế nào.",
+        "Hubble nhìn được những loại ánh sáng nào: ánh sáng thấy được, tia cực tím và một phần hồng ngoại gần.",
+        "Tình trạng của Hubble hôm nay và vì sao nó vẫn làm việc dù đã già."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hubble là gì và bay ở đâu?",
+      "html": "<p>Tàu con thoi Discovery phóng Hubble ngày 24/4/1990 và thả nó ra khỏi khoang chứa vào ngày 25/4/1990. Từ đó nó bay quanh Trái Đất ở độ cao khoảng <strong>483 km</strong> (300 dặm), nghiêng 28,5° so với xích đạo. Một vòng mất khoảng 95 phút, tức khoảng 15 vòng mỗi ngày, với tốc độ khoảng 27.000 km/h.</p><p>Độ cao ấy đủ thấp để tàu con thoi bay tới sửa chữa, nhưng đủ cao để Hubble nằm trên phần lớn bầu khí quyển. Gương chính rộng 2,4 mét vẫn lọt vừa khoang chứa hàng của tàu.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Hubble được thả ra từ khoang tàu con thoi Discovery",
+      "imageUrl": "https://images-assets.nasa.gov/image/90pc1027/90pc1027~medium.jpg",
+      "caption": "Kính viễn vọng Không gian Hubble được thả ra từ khoang chứa của tàu con thoi Discovery ngày 25/4/1990 trong sứ mệnh STS-31. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vết nhơ ban đầu và “đôi kính cứu hộ”",
+      "html": "<p>Chỉ hai tháng sau khi phóng, ngày 27/6/1990, NASA công bố một tin xấu: ảnh của Hubble bị mờ. Nguyên nhân nằm ở chính tấm gương. Trong lúc mài bóng lần cuối, nhà thầu lắp sai một thiết bị kiểm tra (gọi là null corrector), lệch khoảng <strong>1,3 mm</strong>. Hệ quả là mép gương bị mài phẳng hơn mức cần thiết, với sai số lớn gấp khoảng 10 lần dung sai cho phép, khiến gương có nhiều hơn một tiêu điểm và ảnh bị nhoè.</p><p>Điều đáng nói là chỗ lõm trên mặt gương chỉ sâu khoảng <strong>2,2 micrômét</strong>, tức khoảng một phần năm mươi bề dày sợi tóc người (theo NASA). Với kính thiên văn, thế đã là quá nhiều.</p><p>Tháng 12/1993, các phi hành gia trong chuyến bảo dưỡng đầu tiên lắp một camera mới có quang học hiệu chỉnh sẵn và một bộ gương nhỏ tên COSTAR. NASA mô tả COSTAR “như một cặp kính đeo” cho các thiết bị còn lại của Hubble. Ảnh sắc nét trở lại. Tổng cộng có <strong>5 chuyến bảo dưỡng</strong> (1993–2009), thay linh kiện cũ và lắp máy mới.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hubble nhìn thấy loại ánh sáng nào?",
+      "html": "<p>Hubble quan sát từ vùng <strong>tia cực tím</strong>, qua <strong>ánh sáng thấy được</strong>, tới một phần hồng ngoại gần, tức bước sóng khoảng 0,115 đến 2,5 micrômét. Tia cực tím bị khí quyển Trái Đất chặn gần hết nên từ mặt đất khó thấy; nó cho ta thấy các ngôi sao rất nóng và trẻ. Ánh sáng thấy được cho ảnh thiên hà, tinh vân quen thuộc. Hồng ngoại gần xuyên qua phần nào khí bụi, để lộ những ngôi sao nấp phía sau.</p>"
+    },
+    {
+      "type": "image",
+      "title": "“Trụ cột Sáng tạo” trong ánh sáng hồng ngoại gần",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000842/GSFC_20171208_Archive_e000842~medium.jpg",
+      "caption": "Ảnh hồng ngoại gần của Hubble về “Trụ cột Sáng tạo” (Pillars of Creation): ánh sáng hồng ngoại gần xuyên qua phần lớn khí bụi, biến các trụ thành những bóng mờ ảo trên nền vô số ngôi sao. Ảnh: NASA/ESA/Hubble Heritage Team (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Những con số của một người bay đường dài",
+      "html": "<p>Hubble đã thực hiện hơn <strong>1,7 triệu lượt quan sát</strong> và dữ liệu của nó là nền tảng của hơn <strong>23.000 bài báo khoa học</strong> được phản biện. Nó đã tìm thấy các vệ tinh của Sao Diêm Vương, nghiên cứu khí quyển ngoại hành tinh và nhìn thấy các thiên hà xa hơn 13,4 tỉ năm ánh sáng.</p><h4>Ví dụ: Hubble đã bay được bao xa?</h4><p>Quỹ đạo có bán kính khoảng 6.371 + 483 ≈ 6.854 km, nên chu vi ≈ 2π × 6.854 ≈ 43.000 km. Chia cho thời gian một vòng 95 phút = 5.700 giây, ta được tốc độ ≈ 43.000 ÷ 5.700 ≈ 7,5 km/s, khớp với con số “khoảng 8 km/s” của NASA. Với khoảng 36 năm bay, mỗi năm 365 ngày, mỗi ngày 15 vòng: 36 × 365 × 15 ≈ 197.000 vòng, tức quãng đường cỡ 8,5 tỉ km, bằng khoảng 57 lần khoảng cách từ Trái Đất đến Mặt Trời.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hubble hôm nay: già nhưng vẫn làm việc",
+      "html": "<p>Hubble có sáu con quay hồi chuyển (gyroscope) để biết nó hướng về đâu, nhưng chúng hỏng dần. Từ năm 2024, NASA cho nó chạy chế độ một con quay: hiệu suất giảm khoảng 12% vì mất thêm thời gian quay và khoá mục tiêu, và nó không theo dõi được vật thể chuyển động nhanh gần hơn quỹ đạo Sao Hỏa. Dù vậy, kính vẫn cho ra khoa học.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Hubble bay xa Trái Đất, gần các ngôi sao.” Không đúng: nó chỉ ở độ cao khoảng 483 km, bé so với bán kính Trái Đất gần 6.400 km, nên các ngôi sao vẫn xa như khi nhìn từ mặt đất. “Hubble hỏng từ đầu nên vô dụng.” Cũng không: tật ở gương được sửa từ tháng 12/1993. “Webb đã thay thế Hubble.” Không: Webb thiên về hồng ngoại, Hubble mạnh ở ánh sáng thấy được và cực tím; hai kính bổ sung cho nhau."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Kính viễn vọng Hubble. Xoay quanh Trái Đất để thấy quỹ đạo của nó nằm rất sát bề mặt, rồi so với thời gian 95 phút một vòng ngoài đời."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Hubble được phóng ngày 24/4/1990, bay ở độ cao khoảng 483 km, 15 vòng mỗi ngày, gương chính rộng 2,4 m.",
+        "Gương bị mài sai khoảng 1,3 mm ở thiết bị kiểm tra nên ảnh mờ; các phi hành gia sửa bằng COSTAR và camera mới vào tháng 12/1993.",
+        "Hubble quan sát từ tia cực tím qua ánh sáng thấy được đến hồng ngoại gần (khoảng 0,115–2,5 µm).",
+        "Có 5 chuyến bảo dưỡng (1993–2009); nay Hubble chạy ở chế độ một con quay, hiệu suất giảm khoảng 12% nhưng vẫn làm khoa học."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Hubble overview: <a href=\"https://science.nasa.gov/mission/hubble/overview/\">https://science.nasa.gov/mission/hubble/overview/</a></li><li>NASA Science — Hubble's mirror flaw: <a href=\"https://science.nasa.gov/mission/hubble/overview/hubbles-mirror-flaw\">https://science.nasa.gov/mission/hubble/overview/hubbles-mirror-flaw</a></li><li>NASA Science — Servicing Mission 1: <a href=\"https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1\">https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1</a></li><li>NASA Science — Hubble one-gyro mode: <a href=\"https://science.nasa.gov/mission/hubble/observatory/design/hubble-one-gyro-mode/\">https://science.nasa.gov/mission/hubble/observatory/design/hubble-one-gyro-mode/</a></li><li>NASA Science — Webb telescope overview (so sánh với Hubble): <a href=\"https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview\">https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Hubble overview",
+      "url": "https://science.nasa.gov/mission/hubble/overview/"
+    },
+    {
+      "label": "NASA Science — Hubble's mirror flaw",
+      "url": "https://science.nasa.gov/mission/hubble/overview/hubbles-mirror-flaw"
+    },
+    {
+      "label": "NASA Science — Servicing Mission 1",
+      "url": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1"
+    },
+    {
+      "label": "NASA Science — Hubble one-gyro mode",
+      "url": "https://science.nasa.gov/mission/hubble/observatory/design/hubble-one-gyro-mode/"
+    },
+    {
+      "label": "NASA Science — Webb telescope overview (so sánh với Hubble)",
+      "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1080
+}

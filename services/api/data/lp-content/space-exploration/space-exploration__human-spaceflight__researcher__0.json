@@ -1,0 +1,180 @@
+{
+  "id": "space-exploration__human-spaceflight__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chiếc máy đo trên đường đi Sao Hỏa",
+      "html": "<p>Năm 2011, bên trong tàu Mars Science Laboratory đang bay tới Sao Hỏa có một thiết bị lặng lẽ đếm từng hạt: Radiation Assessment Detector (RAD). Nó chưa từng chở phi hành gia, nhưng kết quả đo trong 253 ngày hành trình là lần đầu NASA đo ngay bên trong một tàu đang tới Sao Hỏa xem một người sẽ chịu bao nhiêu <strong>bức xạ</strong> trên đường tới hành tinh đỏ: trung bình khoảng 1,8 mSv mỗi ngày, tức cứ năm, sáu ngày lại tương đương một lần chụp CT toàn thân. Cộng lại cho một chuyến đi và về, riêng quá cảnh đã khoảng 0,66 Sv.</p><p>Con số đó va vào giới hạn nghề nghiệp 600 mSv của NASA. Bài này tách bài toán thành các phần có thể tính được: bức xạ đến từ đâu, đo bằng đơn vị nào, cộng dồn ra sao, giới hạn từ đâu mà có, và vì sao nhiều tác giả cho rằng chuyến Sao Hỏa dài ngày vẫn là bài toán chưa có lời giải trọn vẹn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phân biệt tia vũ trụ thiên hà (GCR) và các sự kiện hạt Mặt Trời (SPE), và vì sao chắn che hiệu quả với loại này nhưng gần như vô ích với loại kia.",
+        "Chuyển từ liều hấp thụ (mGy) sang liều tương đương và liều hiệu dụng (mSv) bằng hệ số chất lượng, kèm một phép tính kiểm tra bằng số liệu RAD.",
+        "Cộng dồn liều cho hai kiểu hành trình Sao Hỏa và so với giới hạn 600 mSv của NASA-STD-3001.",
+        "Những độ bất định chính: hiệu ứng sinh học của ion nặng, mô hình rủi ro ung thư, và các hướng giảm thiểu đang được nghiên cứu."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai nguồn bức xạ với hai cách đối phó trái ngược",
+      "html": "<p><strong>Tia vũ trụ</strong> thiên hà (galactic cosmic rays, GCR) đến liên tục từ mọi hướng, gồm proton và hạt nhân nặng đã mà người ta cho là được gia tốc ở các tàn tích siêu tân tinh. Theo số hạt, khoảng 87% là proton, 12% là heli và dưới 1% là ion nặng (HZE); nhưng chính phần ion nặng ấy chiếm khoảng 89% liều tương đương ngoài không gian sâu, riêng sắt đã cỡ 26% (Simonsen và cs., 2020). Do thông lượng GCR tỉ lệ nghịch với hoạt động Mặt Trời nên GCR thấp nhất ở cực đại chu kỳ Mặt Trời.</p><p>Nguồn thứ hai là các sự kiện hạt Mặt Trời (SPE) đi kèm <strong>lửa Mặt Trời</strong> (solar flare) và phun trào vành nhật hoa. Chúng hiếm, đến bất ngờ, chủ yếu quanh cực đại hoạt động Mặt Trời, và gồm proton năng lượng thấp tới trung bình. Hai loại này có xác suất ngược pha trong chu kỳ 11 năm, nên không thể chọn thời điểm bay “an toàn” cho cả hai.</p><p>Khác biệt then chốt là hiệu quả của vật chắn. Theo bản tóm tắt kỹ thuật của NASA, nhôm và polyethylene che SPE trung bình được khoảng 50%, nhưng chỉ cắt GCR khoảng 7%: ion nặng đập vào vật chắn sinh ra bức xạ thứ cấp (neutron, mảnh vỡ hạt nhân) ngay trong vật chắn và cả trong mô cơ thể. Vì vậy với SPE, người ta chắn che và dùng buồng trú ẩn; với GCR, chắn dày hơn chủ yếu thêm khối lượng mà giảm ít liều.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Hai loại bức xạ ion hoá trong không gian liên hành tinh",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA16938/PIA16938~orig.jpg",
+      "caption": "Minh hoạ của NASA về hai nguồn bức xạ chính mà thiết bị RAD trên Curiosity theo dõi và tác động của từ trường Trái Đất lên chúng. Đây là hình minh hoạ, không phải dữ liệu đo. Ảnh: NASA/JPL-Caltech/SwRI (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đơn vị: từ hạt đến rủi ro",
+      "html": "<p>Liều hấp thụ D (đơn vị gray, Gy) chỉ đo năng lượng trên mỗi kilôgam mô. Nhưng cùng một D, ion nặng gây hại sinh học hơn tia gamma, nên ta nhân với <strong>hệ số chất lượng</strong> Q để được liều tương đương H (sievert, Sv). Liều hiệu dụng E tiếp tục gán trọng số w<sub>T</sub> theo độ nhạy từng mô để có một con số duy nhất cho cả cơ thể. Giới hạn của NASA được đặt trên E, tính bằng mô hình Q và mô hình ung thư riêng của NASA.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Liều tương đương, liều hiệu dụng và Q trung bình đo được",
+      "latex": "\\begin{gathered} H=\\sum_i Q_i\\,D_i \\qquad E=\\sum_T w_T\\,H_T \\\\ \\bar{Q}=\\dfrac{H}{D}=\\dfrac{1{,}84\\ \\text{mSv/d}}{0{,}48\\ \\text{mGy/d}}\\approx 3{,}8 \\qquad \\bar{Q}_{\\text{surf}}=\\dfrac{0{,}7\\ \\text{mSv/d}}{0{,}20\\ \\text{mGy/d}}=3{,}5 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc phép tính",
+      "html": "<p>Trong công thức, d là ngày; các số 0,48 mGy/d và 1,84 mSv/d là tốc độ liều hấp thụ và liều tương đương đo bởi RAD khi quá cảnh, còn 0,20 mGy/d và 0,7 mSv/d là trên mặt đất Sao Hỏa (số liệu tổng hợp trong Simonsen và cs., 2020). Chia ra, Q trung bình ≈ 3,8 khi quá cảnh và 3,5 ở bề mặt: bức xạ thực ngoài không gian sâu “nặng” gấp gần bốn lần tia gamma với cùng năng lượng hấp thụ. Liều bề mặt chỉ bằng khoảng 38% liều quá cảnh (0,7 so với 1,84 mSv/d) vì hành tinh che nửa bầu trời và khí quyển Sao Hỏa, tuy mỏng, vẫn cản bớt hạt; vẫn là liều đáng kể vì không có từ trường toàn cầu như Trái Đất. Số đo bề mặt thực hiện trong khoảng 300 ngày gần cực đại Mặt Trời nên là mức tương đối thấp theo chu kỳ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cộng dồn liều cho một chuyến đi Sao Hỏa",
+      "html": "<p>Để tính một cách thô nhưng minh bạch, ta lấy tốc độ liều từ RAD nhân với thời gian ở mỗi giai đoạn. Simonsen và cs. xét hai kiểu: <em>conjunction class</em> (620 ngày trong không gian + 30 ngày trên bề mặt, tổng 650 ngày) và <em>opposition class</em> (420 ngày trong không gian + 500 ngày trên bề mặt, tổng 920 ngày). Cả hai cho kết quả khoảng 300 mGy và 1.120–1.160 mSv, khớp với phép cộng dưới đây. Lưu ý đây là liều phía sau lớp chắn của tàu MSL, không phải của một tàu có người; vỏ tàu hay phân bố chắn khác có thể đổi con số theo hướng này hay hướng kia. Một bài trình bày của NASA (Werneth, 2023) tổng hợp nhiều mô hình cho khoảng 870–1.200 mSv.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Liều tích lũy theo hai kịch bản và thời gian chạm giới hạn 600 mSv",
+      "latex": "\\begin{gathered} H_{\\text{mis}}=\\sum_i r_i\\,t_i \\\\ H_{\\text{opp}}\\approx 420\\times1{,}84+500\\times0{,}7\\approx 1123\\ \\text{mSv} \\\\ H_{\\text{conj}}\\approx 620\\times1{,}84+30\\times0{,}7\\approx 1162\\ \\text{mSv} \\\\ t_{600}=\\dfrac{600\\ \\text{mSv}}{1{,}84\\ \\text{mSv/d}}\\approx 326\\ \\text{d} \\end{gathered}"
+    },
+    {
+      "type": "slider",
+      "title": "Liều tương đương tích lũy ở không gian sâu (mSv) sau x ngày, ở 1,84 mSv/ngày",
+      "sliderMin": 0,
+      "sliderMax": 700,
+      "sliderStep": 10,
+      "sliderFormula": "1.84*x",
+      "sliderLabel": "Số ngày ở không gian sâu",
+      "sliderUnit": "ngày"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Liều tương đương cho chuyến Sao Hỏa (mSv) — tính từ số đo RAD, so với giới hạn NASA",
+      "caption": "Nguồn: giới hạn 600 mSv theo NASA-STD-3001 Vol. 1 Rev B (NASA OCHMO); tốc độ liều 1,84 mSv/ngày (quá cảnh) và 0,7 mSv/ngày (bề mặt) từ MSL-RAD (Simonsen và cs., 2020); thời gian theo hai kịch bản của bài đó. Các cột là tính toán gần đúng.",
+      "chartData": [
+        {
+          "x": "Giới hạn sự nghiệp NASA",
+          "y": 600
+        },
+        {
+          "x": "Quá cảnh 360 ngày (khứ hồi)",
+          "y": 662
+        },
+        {
+          "x": "Opposition (420+500 ngày)",
+          "y": 1123
+        },
+        {
+          "x": "Conjunction (620+30 ngày)",
+          "y": 1162
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn 600 mSv nghĩa là gì, và nó bất định ra sao",
+      "html": "<p>Trong NASA-STD-3001 Tập 1 (Rev B, 2022), tổng liều hiệu dụng sự nghiệp từ bức xạ chuyến bay phải dưới 600 mSv, áp dụng chung cho mọi độ tuổi và giới. Mục tiêu bên dưới vẫn là rủi ro: giới hạn tương ứng với <strong>REID</strong> (risk of exposure-induced death) trung bình 3% đối với tử vong ung thư theo mô hình NSCR của NASA. Trước đó giới hạn được đặt theo REID 3% tại khoảng tin cậy 95% và phụ thuộc tuổi, giới; National Academies (2021) khuyến nghị liều chung ~600 mSv, tính cho nữ 35 tuổi là nhóm nhạy nhất. Ngoài ra, liều của một sự kiện SPE thiết kế phải dưới 250 mSv hiệu dụng.</p>"
+    },
+    {
+      "type": "math",
+      "title": "REID dạng đơn giản hoá và liên hệ với giới hạn liều",
+      "latex": "\\mathrm{REID}(E,a_E)=\\int_{a_E}^{\\infty}\\lambda_R(E,a_E,a)\\,\\dfrac{S(a)}{S(a_E)}\\,\\mathrm{d}a \\;\\Rightarrow\\; \\text{mean REID}=3\\%\\ \\leftrightarrow\\ E_{\\max}=600\\ \\text{mSv}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Những độ bất định cần nhớ",
+      "html": "<p>Ở đây λ<sub>R</sub> là tốc độ tử vong ung thư dư thừa tại tuổi a do liều E nhận ở tuổi a<sub>E</sub>, còn S(a) là xác suất sống tới tuổi a. Mô hình dựa chủ yếu vào dữ liệu bom nguyên tử rồi ngoại suy sang hạt nặng bằng hệ số chất lượng, cho nên có ba nguồn bất định lớn. Một, hiệu quả sinh học tương đối của ion nặng với các tổn thương thoái hoá (tim mạch, thần kinh trung ương) được Simonsen và cs. mô tả là “phần lớn chưa biết”. Hai, hệ số Q và hệ số giảm theo liều–suất liều (DDREF) đi kèm phân bố xác suất, vì vậy rủi ro công bố là trung bình có dải tin cậy rộng chứ không phải một số chính xác. Ba, chính National Academies lưu ý rằng các nghề nghiệp từng làm căn cứ cho mức 3% đã khá cũ và cần xem xét lại có còn phù hợp không. Với Mars, chính báo cáo này kết luận hành trình dài như thế rất có thể vượt giới hạn đề xuất, nên NASA sẽ cần khung rõ ràng để cấp miễn trừ nếu không cải thiện được kỹ thuật bảo vệ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giảm thiểu: cái làm được và cái còn mở",
+      "html": "<p>Với SPE, NASA khuyến nghị tàu bay hơn 6 tháng có chắn tối thiểu 20 g/cm² và thêm buồng trú ẩn với 10 cm nước tương đương để chống sự kiện “một lần trong một thế kỷ”; sự kiện “một lần trong nghìn năm” cần cỡ 20 cm nước tương đương. Bố trí lại nước và hàng hoá cũng hiệu quả: trong một kịch bản SPE cho khoang ngoài quỹ đạo thấp, liều hiệu dụng của bốn thành viên là 210–259 mSv (trung bình khoảng 229 mSv), và giảm còn 65–68 mSv (trung bình khoảng 66 mSv) khi xếp hàng tối ưu trước phóng, tức giảm khoảng 71%.</p><p>Với GCR thì chắn kém hiệu quả, nên các hướng còn lại là rút ngắn hành trình (NASA có ví dụ: tàu đẩy hạt nhân tiết kiệm 90 ngày quá cảnh ở 1,5 mSv/ngày tức “tiết kiệm” 135 mSv, và trừ đi liều phát sinh từ nguồn hạt nhân), chọn tổ bay theo tuổi và mức phơi nhiễm trước đó, canh thời điểm trong chu kỳ Mặt Trời, và biện pháp y sinh. Thuốc như aspirin hay warfarin liên quan tới tỉ lệ ung thư thấp hơn ở dân thường, nhưng việc chúng giảm rủi ro do <em>bức xạ</em> vẫn là câu hỏi mở theo chính NASA; phân tích độ nhạy cho thấy chúng chưa đủ để đạt mức REID 95% cũ.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Lửa Mặt Trời lớn nhất thập kỷ qua nhìn từ SDO",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA21949/PIA21949~medium.jpg",
+      "caption": "Vết đen lớn là nguồn của lửa Mặt Trời cấp X9,3 và một vụ phun trào vành nhật hoa ngày 6/9/2017, ảnh của Solar Dynamics Observatory. Những sự kiện như thế sinh ra các đợt proton năng lượng cao gây SPE. Ảnh: NASA/GSFC/SDO (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Chỉ cần làm tàu dày hơn là hết bức xạ.” Không đúng với tia vũ trụ: chắn nhôm hoặc polyethylene chỉ giảm GCR trung bình khoảng 7% vì sinh ra bức xạ thứ cấp; chắn hiệu quả chủ yếu với hạt Mặt Trời. “Vượt 600 mSv nghĩa là chắc chắn bị ung thư.” Không: 600 mSv là ngưỡng quản lý ứng với REID trung bình 3%, không phải ngưỡng mà vượt qua thì xảy ra bệnh; rủi ro tăng dần theo liều và có độ bất định lớn. “Sao Hỏa an toàn vì có khí quyển.” Khí quyển Sao Hỏa quá mỏng: liều bề mặt vẫn khoảng 0,7 mSv/ngày, bằng khoảng 38% liều ngoài không gian sâu."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Sao Hỏa, quan sát khoảng cách giữa Trái Đất và Sao Hỏa trong quỹ đạo của hai hành tinh: hành trình dài hơn 6 tháng một chiều chính là thời gian tích lũy dose, và hãy thử đoán vì sao thời điểm xuất phát ảnh hưởng tới độ dài chuyến đi."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "RAD đo quá cảnh Sao Hỏa ≈ 1,84 mSv/ngày (0,48 mGy/ngày) và bề mặt ≈ 0,7 mSv/ngày; Q trung bình ≈ 3,5–3,8.",
+        "Hai kịch bản Sao Hỏa cho khoảng 1.120–1.160 mSv theo phép cộng đơn giản (các mô hình khác: 870–1.200 mSv), cao hơn giới hạn 600 mSv của NASA-STD-3001 khoảng 1,5–2 lần.",
+        "Chắn che giảm SPE cỡ một nửa nhưng chỉ ~7% với GCR; GCR chủ yếu bị chi phối bởi ion nặng (~89% liều tương đương).",
+        "Giới hạn 600 mSv tương ứng REID trung bình 3%; mô hình có bất định lớn ở hiệu ứng ion nặng, Q, DDREF và các bệnh phi ung thư, nên biện pháp giảm thiểu y sinh vẫn là hướng nghiên cứu mở."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>SwRI — Zeitlin và cs.: ước tính bức xạ cho chuyến đi Sao Hỏa từ MSL-RAD: <a href=\"https://www.swri.org/newsroom/press-releases/swri-led-team-calculates-the-radiation-exposure-associated-trip-mars\">https://www.swri.org/newsroom/press-releases/swri-led-team-calculates-the-radiation-exposure-associated-trip-mars</a></li><li>Simonsen và cs. (2020), PLoS Biology — NASA's first ground-based Galactic Cosmic Ray Simulator: <a href=\"https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3000669\">https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3000669</a></li><li>NASA OCHMO — NASA-STD-3001 Technical Brief: Design for Ionizing Radiation Protection: <a href=\"https://www.nasa.gov/wp-content/uploads/2023/03/radiation-protection-technical-brief-ochmo.pdf\">https://www.nasa.gov/wp-content/uploads/2023/03/radiation-protection-technical-brief-ochmo.pdf</a></li><li>National Academies (2021) — NASA should update astronaut radiation exposure limits: <a href=\"https://www.nationalacademies.org/news/2021/06/nasa-should-update-astronaut-radiation-exposure-limits-improve-communication-of-cancer-risks\">https://www.nationalacademies.org/news/2021/06/nasa-should-update-astronaut-radiation-exposure-limits-improve-communication-of-cancer-risks</a></li><li>Werneth (NASA, 2023) — Space radiation environment, risks and medical countermeasures, ICRR 2023: <a href=\"https://ntrs.nasa.gov/citations/20230011742\">https://ntrs.nasa.gov/citations/20230011742</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "SwRI — Zeitlin và cs.: ước tính bức xạ cho chuyến đi Sao Hỏa từ MSL-RAD",
+      "url": "https://www.swri.org/newsroom/press-releases/swri-led-team-calculates-the-radiation-exposure-associated-trip-mars"
+    },
+    {
+      "label": "Simonsen và cs. (2020), PLoS Biology — NASA's first ground-based Galactic Cosmic Ray Simulator",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3000669"
+    },
+    {
+      "label": "NASA OCHMO — NASA-STD-3001 Technical Brief: Design for Ionizing Radiation Protection",
+      "url": "https://www.nasa.gov/wp-content/uploads/2023/03/radiation-protection-technical-brief-ochmo.pdf"
+    },
+    {
+      "label": "National Academies (2021) — NASA should update astronaut radiation exposure limits",
+      "url": "https://www.nationalacademies.org/news/2021/06/nasa-should-update-astronaut-radiation-exposure-limits-improve-communication-of-cancer-risks"
+    },
+    {
+      "label": "Werneth (NASA, 2023) — Space radiation environment, risks and medical countermeasures, ICRR 2023",
+      "url": "https://ntrs.nasa.gov/citations/20230011742"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1855
+}

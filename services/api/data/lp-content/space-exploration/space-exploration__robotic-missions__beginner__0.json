@@ -1,0 +1,143 @@
+{
+  "id": "space-exploration__robotic-missions__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một con tàu từ năm 1977 vẫn đang nói chuyện với chúng ta",
+      "html": "<p>Nếu bạn gửi một tín hiệu vô tuyến tới <strong>Voyager 1</strong> hôm nay, nó phải mất cả một ngày mới tới nơi. Ngày 18/11/2026, tàu này trở thành vật thể nhân tạo đầu tiên cách Trái Đất đúng một <strong>ngày ánh sáng</strong> — quãng đường ánh sáng đi trong 24 giờ, khoảng 25,9 tỉ km. Con tàu được phóng năm 1977, vậy mà gần nửa thế kỷ sau nó vẫn gửi dữ liệu về.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Voyager 1 và 2 đã thăm những hành tinh nào, và chúng xa Trái Đất đến mức nào.",
+        "Nhật quyển và heliopause là gì, vì sao vượt qua heliopause nghĩa là bước vào không gian giữa các vì sao.",
+        "Điều gì cấp điện cho con tàu ở xa Mặt Trời như vậy, và vì sao thiết bị đang lần lượt bị tắt.",
+        "“Đĩa vàng” chứa gì, và một phép tính cho thấy chặng đường tới ngôi sao gần nhất dài ra sao."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chuyến “Grand Tour” của hai tàu",
+      "html": "<p>Voyager 2 rời bệ phóng ngày 20/8/1977, Voyager 1 theo sau ngày 5/9/1977 nhưng đi nhanh hơn. Voyager 1 bay gần Sao Mộc ngày 5/3/1979 và Sao Thổ ngày 12/11/1980, rồi rẽ lên phía bắc để khảo sát vệ tinh Titan nên không đi tiếp tới các hành tinh xa hơn.</p><p>Voyager 2 là tàu duy nhất từng ghé thăm cả bốn hành tinh khổng lồ: Sao Mộc (7/1979), Sao Thổ (8/1981), Sao Thiên Vương (1/1986) và Sao Hải Vương (25/8/1989). Ở Sao Hải Vương nó thấy “Vết Tối Lớn” cùng 5 vệ tinh và 4 vành đai mới. Mỗi lần bay ngang một hành tinh, lực hấp dẫn của nó bẻ hướng và tăng tốc cho tàu — kỹ thuật “ná cao su hấp dẫn” giúp tiết kiệm nhiên liệu.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Đĩa vàng được chuẩn bị gắn lên Voyager 1",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA21741/PIA21741~medium.jpg",
+      "caption": "Đĩa vàng của Voyager 1 được chuẩn bị lắp lên tàu, ảnh lưu trữ năm 1977. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Rời khỏi “bong bóng” của Mặt Trời",
+      "html": "<p>Mặt Trời liên tục thổi ra dòng hạt mang điện gọi là gió Mặt Trời. Dòng hạt này thổi phồng một vùng khổng lồ bao quanh cả Hệ Mặt Trời, gọi là <strong>nhật quyển</strong> (heliosphere). Biên ngoài của nó, nơi gió Mặt Trời không còn đẩy lùi nổi vật chất giữa các vì sao, gọi là <strong>heliopause</strong>.</p><p>Ngày 25/8/2012, Voyager 1 trở thành tàu đầu tiên rời nhật quyển và đo môi trường liên sao. Voyager 2, bay chậm hơn và theo hướng khác, tới ranh giới đó năm 2018. Đến nay chỉ hai tàu này từng hoạt động bên ngoài nhật quyển. Voyager 1 bay khoảng 61.000 km/h (gần 17 km/s), rời xa Mặt Trời thêm khoảng 3,5 đơn vị thiên văn (AU) mỗi năm; 1 AU là khoảng cách Trái Đất – Mặt Trời, gần 150 triệu km.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "title": "Khoảng cách của Voyager 1 theo năm (AU) — NASA/JPL, 1990: 40; 1998: 69,4; 2006: 100; 2026: ≈173",
+      "caption": "Nguồn: NASA Science (trang Voyager 1 và “Where are Voyager 1 and Voyager 2 now?”). Giá trị 2026 quy đổi từ 25,902 tỉ km (khoảng cách tới Trái Đất ngày 18/11/2026) chia 149,6 triệu km/AU; các mốc trước là khoảng cách tới Mặt Trời.",
+      "chartData": [
+        {
+          "x": 1990,
+          "y": 40
+        },
+        {
+          "x": 1998,
+          "y": 69.4
+        },
+        {
+          "x": 2006,
+          "y": 100
+        },
+        {
+          "x": 2026,
+          "y": 173
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: nếu bay tới ngôi sao gần nhất",
+      "html": "<p>Đường trên biểu đồ gần như thẳng: tàu bay đều khoảng 3,5 AU mỗi năm. Thử tính mất bao lâu để đi tới Proxima Centauri, cách chúng ta khoảng 4,24 năm ánh sáng (≈ 40,15 nghìn tỉ km). Tàu thực ra không bay về hướng đó, nên đây chỉ là phép so sánh.</p><p><strong>Bước 1.</strong> Tốc độ: 61.000 km/h. <strong>Bước 2.</strong> Thời gian = quãng đường ÷ tốc độ = 40,15 × 10¹² ÷ 61.000 ≈ 6,6 × 10⁸ giờ. <strong>Bước 3.</strong> Một năm có khoảng 8.766 giờ, nên 6,6 × 10⁸ ÷ 8.766 ≈ <strong>75.000 năm</strong>. Thực tế, NASA cho biết tàu hướng về ngôi sao AC +79 3888 trong chòm Tiểu Hùng và sẽ đi qua cách nó khoảng 1,7 năm ánh sáng sau khoảng 40.000 năm nữa.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Điện từ plutôni và những thiết bị đang tắt dần",
+      "html": "<p>Ở xa thế này, ánh sáng Mặt Trời quá yếu cho pin mặt trời. Mỗi tàu dùng ba máy phát nhiệt điện đồng vị phóng xạ (RTG), biến nhiệt từ sự phân rã tự nhiên của plutôni-238 thành điện. Lúc phóng, mỗi chiếc cho khoảng 158 W; đến năm 2023 cả hệ thống còn khoảng 225 W và tiếp tục giảm. Nhu cầu của tàu không được vượt nguồn cung, nên các kỹ sư tắt dần thiết bị. Theo cập nhật ngày 17/4/2026 của NASA, trên Voyager 1 chỉ còn từ kế và thiết bị sóng plasma hoạt động (máy đo tia vũ trụ tắt từ 25/2/2025, máy đo hạt năng lượng thấp tắt từ 17/4/2026); Voyager 2 còn ba thiết bị.</p><p>Cuối năm 2026 còn có sự cố khác: Voyager 1 ngừng truyền dữ liệu ngày 14/11, đến 8/12 dữ liệu kỹ thuật mới trở lại sau khi kỹ sư đặt lại hệ thống dữ liệu bay; tàu chưa trả dữ liệu khoa học trong lúc được kiểm tra (NASA, 10/12/2026).</p>"
+    },
+    {
+      "type": "image",
+      "title": "“Chấm xanh nhạt” — Trái Đất nhìn từ xa",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA23645/PIA23645~medium.jpg",
+      "caption": "Phiên bản xử lý lại (2020) của ảnh “Pale Blue Dot”, Voyager 1 chụp từ khoảng 6 tỉ km năm 1990: Trái Đất chỉ là một đốm sáng trong tia nắng, hơi lệch phải tâm ảnh. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đĩa vàng: thông điệp gửi các vì sao",
+      "html": "<p>Mỗi tàu mang một chiếc đĩa đồng mạ vàng đường kính 30 cm (12 inch), chứa âm thanh và hình ảnh chọn để gợi lên sự đa dạng của sự sống và văn hóa trên Trái Đất: tiếng sấm, tiếng chim, nhạc nhiều nền văn hóa và lời chào bằng 55 thứ tiếng. Ủy ban chọn nội dung do Carl Sagan dẫn đầu. Vì tàu sẽ không tới gần ngôi sao nào trong hàng chục nghìn năm, đĩa vàng giống thông điệp gửi tới tương lai hơn là lá thư sẽ sớm có người đọc.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Voyager 1 đã rời khỏi Hệ Mặt Trời.” Chưa đúng: nó mới rời nhật quyển, tức bong bóng gió Mặt Trời. Theo các mô hình, vùng chịu hấp dẫn của Mặt Trời còn kéo dài xa hơn nhiều (Đám mây Oort). Hiểu nhầm khác: “không gian liên sao trống rỗng nên không đo được gì”. Thực ra nó có plasma loãng và từ trường, chính là thứ các thiết bị còn lại đang đo."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Voyager 1 (và Voyager 2) trong Explore 3D: thu nhỏ để thấy quỹ đạo hai tàu so với các hành tinh, quan sát hai tàu đi theo hai hướng khác nhau và so sánh khoảng cách của chúng."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Voyager 1 và 2 phóng năm 1977; Voyager 2 là tàu duy nhất thăm cả bốn hành tinh khổng lồ.",
+        "Voyager 1 rời nhật quyển ngày 25/8/2012, Voyager 2 năm 2018; hai tàu vẫn là những tàu duy nhất hoạt động ngoài heliopause.",
+        "Ngày 18/11/2026, Voyager 1 cách Trái Đất 25,902 tỉ km (một ngày ánh sáng, số liệu NASA/JPL), bay khoảng 61.000 km/h.",
+        "Điện từ plutôni-238 suy giảm nên thiết bị bị tắt dần; trên Voyager 1 chỉ còn hai thiết bị chạy theo cập nhật 17/4/2026."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Where Are Voyager 1 and Voyager 2 Now? (cập nhật 17/4/2026): <a href=\"https://science.nasa.gov/mission/voyager/where-are-they-now/\">https://science.nasa.gov/mission/voyager/where-are-they-now/</a></li><li>NASA Science — Voyager 1: What Is a Light-Day?: <a href=\"https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/\">https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/</a></li><li>NASA Science — Voyager 1: <a href=\"https://science.nasa.gov/mission/voyager/voyager-1/\">https://science.nasa.gov/mission/voyager/voyager-1/</a></li><li>NASA Science — Voyager 1 Sending Data to Earth Again (10/12/2026): <a href=\"https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/\">https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/</a></li><li>NASA Science — The Golden Record: <a href=\"https://science.nasa.gov/mission/voyager/voyager-golden-record-overview/\">https://science.nasa.gov/mission/voyager/voyager-golden-record-overview/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Where Are Voyager 1 and Voyager 2 Now? (cập nhật 17/4/2026)",
+      "url": "https://science.nasa.gov/mission/voyager/where-are-they-now/"
+    },
+    {
+      "label": "NASA Science — Voyager 1: What Is a Light-Day?",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/"
+    },
+    {
+      "label": "NASA Science — Voyager 1",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-1/"
+    },
+    {
+      "label": "NASA Science — The Golden Record",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-golden-record-overview/"
+    },
+    {
+      "label": "NASA Science — Voyager 1 Sending Data to Earth Again (10/12/2026)",
+      "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1095
+}

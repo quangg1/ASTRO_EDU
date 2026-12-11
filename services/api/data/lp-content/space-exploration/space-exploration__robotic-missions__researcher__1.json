@@ -1,0 +1,158 @@
+{
+  "id": "space-exploration__robotic-missions__researcher__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Năm tháng không có dữ liệu, và một con chip chết",
+      "html": "<p>Ngày 14/11/2023, Voyager 1 vẫn phát đều một sóng mang về Trái Đất — nhưng bên trong sóng ấy chỉ là chuỗi bit vô nghĩa. Mất 158 ngày, đến 20/4/2024, các kỹ sư mới nhận lại được dữ liệu kỹ thuật dùng được, bằng cách di chuyển các đoạn mã ra khỏi một con chip nhớ hỏng mà không ai có thể chạm tới. Ngày 14/11/2026 sự cố lại tái diễn: dữ liệu ngừng chảy, sóng mang vẫn còn.</p><p>Một tàu 49 năm tuổi, ở nơi bức xạ hà khắc nhất mà con người từng gửi máy móc tới, không thể sửa phần cứng. Khả năng sống sót của nó là <strong>chịu lỗi</strong> (fault tolerance): phát hiện, cô lập, bù trừ lỗi, và khi mọi thứ khác thất bại thì sửa bằng phần mềm từ cách xa hàng chục tỉ km. Bài này phân tích cơ chế đó bằng số liệu thật từ nhật ký sự cố của Voyager và một số tàu khác.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Kiến trúc dự phòng của Voyager và vì sao dự phòng không phải lúc nào cũng làm tàu đáng tin hơn (độ tin cậy của duplex, TMR và dự phòng nguội).",
+        "Cơ chế gây lỗi trong không gian: tia vũ trụ, bức xạ, hao mòn; và cách mã sửa lỗi hoạt động.",
+        "Nhật ký sự cố của Voyager 1 từ 1981 đến 12/2026 và cách mỗi sự cố được xử lý với vòng lệnh–phản hồi dài 48 giờ.",
+        "Những điều chưa biết: nguyên nhân thật của nhiều sự cố vẫn là giả thuyết."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Kiến trúc: nhiều máy tính, nhiều bản dự phòng",
+      "html": "<p>Voyager mang ba hệ máy tính: Command Computer Subsystem (CCS) giải mã lệnh và chạy các thủ tục phát hiện–sửa lỗi cố định; Flight Data Subsystem (FDS) gom và đóng gói dữ liệu khoa học lẫn kỹ thuật để truyền về; Attitude and Articulation Control Subsystem (AACS) giữ ăng-ten hướng về Trái Đất. AACS có bản dự phòng cho hầu hết thiết bị và tám động cơ đẩy dự phòng trong tổng số 16 động cơ hydrazine. Theo IEEE Spectrum, mỗi máy tính chỉ có khoảng 69,63 kB bộ nhớ, bộ nhớ CMOS tạm thời, và Voyager là nhiệm vụ đầu tiên có máy tính lập trình lại được trong chuyến bay — chính điều đó cho phép các bản vá hôm nay.</p><p>Thiết kế cũng tính trước bức xạ. Khi bay qua Sao Mộc, Voyager 1 nhận liều bức xạ khoảng một nghìn lần mức gây chết người cho con người, làm nhiễu nặng một số ảnh Io và Ganymede; thiết bị điện tử được che chắn, thậm chí còn thêm lá nhôm quấn quanh một số dây cáp ngay trước phóng. Lớp che chắn đó nay vẫn có ích ngoài nhật quyển, nơi tia vũ trụ thiên hà không còn bị gió Mặt Trời làm yếu bớt.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Các thiết bị của Voyager 2, tàu có thiết kế giống hệt",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA22915/PIA22915~small.jpg",
+      "caption": "Hình minh hoạ của nghệ sĩ/kỹ sư về vị trí các thiết bị khoa học còn hoạt động trên Voyager 2 (hai tàu Voyager gần như giống nhau). Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dự phòng và độ tin cậy: một phép tính",
+      "html": "<p>Gọi R là xác suất một mô-đun còn hoạt động đến cuối nhiệm vụ. Nếu hỏng ngẫu nhiên theo phân bố mũ với tốc độ λ thì R = e<sup>−λt</sup>. Ba cấu hình dự phòng thường gặp được viết dưới đây, giả sử bộ chuyển mạch hay bộ bỏ phiếu hoàn hảo: duplex (hai mô-đun cùng chạy, một cái còn sống là đủ), TMR (triple modular redundancy: ba mô-đun, bỏ phiếu đa số) và dự phòng nguội (cold standby: bản dự phòng tắt cho tới khi bản chính hỏng, nên không bị lão hoá trong lúc chờ).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Ba cấu hình dự phòng",
+      "latex": "\\begin{gathered} R_{\\text{duplex}}=1-(1-R)^{2}=2R-R^{2} \\\\ R_{\\text{TMR}}=3R^{2}-2R^{3} \\\\ R_{\\text{standby}}=e^{-\\lambda t}\\,(1+\\lambda t) \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có lời giải: khi nào bỏ phiếu lại làm hại",
+      "html": "<p>Xét một mô-đun mà sau toàn bộ nhiệm vụ có λt = 1, tức R = e<sup>−1</sup> ≈ 0,368. Duplex: 1 − (1 − 0,368)² = 1 − 0,3994 ≈ 0,601. TMR: 3 × 0,368² − 2 × 0,368³ = 0,406 − 0,0996 ≈ 0,306. Dự phòng nguội: 0,368 × (1 + 1) ≈ 0,736. Kết quả: TMR còn kém cả một mô-đun đơn (0,306 &lt; 0,368), vì TMR chỉ có lợi khi R &gt; 0,5 — trong nhiệm vụ dài thập kỷ, mô-đun đơn lẻ thường rơi dưới ngưỡng đó, nên dự phòng nguội, kèm khả năng sửa từ mặt đất, hiệu quả hơn. Thanh trượt dưới đây vẽ độ tin cậy của TMR theo R: kết quả f(x) cắt đường y = x tại x = 0,5.</p><p>Cũng cần nói rõ giới hạn: phép tính coi các lỗi độc lập và bộ chuyển mạch hoàn hảo. Các sự cố thật của Voyager lại chủ yếu là lỗi <em>cấu hình</em> và lỗi phần mềm (xem phần dưới), không thuộc loại mà bỏ phiếu phần cứng cứu được.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Độ tin cậy của TMR (3R² − 2R³) khi mỗi mô-đun có độ tin cậy R = x",
+      "sliderMin": 0,
+      "sliderMax": 1,
+      "sliderStep": 0.05,
+      "sliderFormula": "3*x^2-2*x^3",
+      "sliderLabel": "Độ tin cậy mô-đun R",
+      "sliderUnit": ""
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tia vũ trụ, bức xạ và bộ nhớ",
+      "html": "<p><strong>Tia vũ trụ</strong> (cosmic ray) thiên hà là hạt mang điện năng lượng cao từ ngoài Hệ Mặt Trời; một hạt đi qua chip có thể lật một bit (single-event upset) hoặc làm cổng nhớ kẹt cố định. Đây là bài học của Cassini: ngày 12/9/2007 một tia vũ trụ đánh vào công tắc bán dẫn cấp điện cho một bộ khuếch đại ống sóng chạy của máy phát; công tắc ngắt, máy phát mất điện và tàu tự vào chế độ an toàn (safe mode) — hủy các chương trình đang chạy, thu thập dữ liệu sức khoẻ cơ bản, tìm cách liên lạc với Trái Đất. Vì lúc đó đã có liên lạc, mặt đất khôi phục rất nhanh.</p><p>Với bộ nhớ, giải pháp chuẩn của tàu đời sau là mã sửa lỗi dạng SECDED (sửa lỗi một bit, phát hiện lỗi hai bit). Mã Hamming cần r bit kiểm tra cho m bit dữ liệu sao cho 2<sup>r</sup> ≥ m + r + 1, thêm một bit chẵn lẻ tổng để phát hiện lỗi đôi. Với m = 64: 2<sup>6</sup> = 64 &lt; 71 nên r = 6 không đủ; r = 7 cho 128 ≥ 72; cộng một bit chẵn lẻ là 8 bit kiểm tra, tức từ mã (72, 64), tốn thêm 8 ÷ 64 = 12,5% dung lượng. Các nguồn công khai mà bài này dựa vào không nói Voyager dùng mã như vậy; khi chip FDS hỏng, giải pháp là đi vòng bằng phần mềm chứ không sửa bit.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Mã Hamming SECDED cho 64 bit dữ liệu",
+      "latex": "\\begin{gathered} 2^{r}\\ge m+r+1,\\quad m=64 \\\\ r=6:\\ 64<71 \\ (\\text{không đủ}),\\quad r=7:\\ 128\\ge 72 \\\\ \\text{tổng}=7+1=8\\ \\text{bit},\\quad \\dfrac{8}{64}=12{,}5\\% \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhật ký sự cố và cách sửa từ xa",
+      "html": "<p><strong>1981.</strong> Voyager 1 từng ngừng gửi dữ liệu vì cấu hình “state vector” sai — các kỹ sư năm 2026 đã đào lại tài liệu cũ để so sánh. <strong>2017.</strong> Động cơ định hướng suy giảm từ 2014 (cần nhiều xung hơn cho cùng xung lượng); ngày 28/11/2017, bốn động cơ hiệu chỉnh quỹ đạo (TCM) lần đầu bắn sau 37 năm với xung 10 mili-giây, hoạt động tốt, kéo dài đời tàu thêm hai đến ba năm. <strong>2022.</strong> AACS gửi dữ liệu sức khoẻ lộn xộn vì gửi qua một máy tính đã hỏng nhiều năm; sửa bằng lệnh bảo AACS dùng lại đúng máy tính, và nguyên nhân gốc (có lẽ một lệnh sai từ máy tính khác) chưa rõ.</p><p><strong>2023–2024.</strong> Khoảng 3% bộ nhớ FDS bị hỏng, do một chip có thể bị tia vũ trụ đánh trúng hoặc hao mòn sau 46 năm — NASA nói không xác định chắc chắn. Chip không sửa được, nên mã bị chuyển đi. Không có chỗ trống đủ lớn nên đoạn mã phải chia nhỏ, và các chế độ dữ liệu không còn cần (như chế độ nhanh dùng gần Trái Đất) bị ghi đè để lấy chỗ. Lệnh dời mã gửi ngày 18/4/2024, mất khoảng 22,5 giờ để tới tàu; ngày 20/4 dữ liệu trở lại, nhưng toàn bộ dữ liệu khoa học trong thời gian sự cố bị mất. Với 3% của khoảng 69,6 kB, lượng mã bị ảnh hưởng cỡ 2 kB.</p><p><strong>2026.</strong> Tháng 4, tàu tắt thiết bị LECP để tiết kiệm điện; tháng 9, “Big Bang” thay ba thiết bị giữ ấm bằng ba thiết bị tốn ít điện hơn. Ngày 18–19/10, mất liên lạc khoảng 48 giờ: một nhóm động cơ ngừng hoạt động và bản dự phòng tự bật, hệ thống bảo vệ lỗi tự đưa tàu vào cấu hình an toàn; chưa rõ nguyên nhân. Ngày 14/11, dữ liệu ngừng lại: các “state vector” của FDS bị cấu hình sai. Kỹ sư đặt lại FDS và state vector, dữ liệu trở lại ngày 8/12; họ sẽ đọc toàn bộ bộ nhớ FDS để tìm nguyên nhân, và nghiên cứu xem có liên quan sự cố tháng 10 hay không.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Số ngày Voyager 1 không có dữ liệu kỹ thuật dùng được (tính từ mốc NASA nêu)",
+      "caption": "Nguồn: NASA Science Voyager blog (4/4/2024; 10/12/2026); NASA Science (29/10/2026); IEEE Spectrum. 14/11/2023–20/4/2024 = 158 ngày; 14/11–8/12/2026 = 24 ngày; 18–20/10/2026 ≈ 2 ngày (mất liên lạc hoàn toàn).",
+      "chartData": [
+        {
+          "x": "2023–2024 (chip FDS)",
+          "y": 158
+        },
+        {
+          "x": "11–12/2026 (state vector FDS)",
+          "y": 24
+        },
+        {
+          "x": "10/2026 (mất liên lạc)",
+          "y": 2
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quy trình chịu lỗi khi ở cách một ngày ánh sáng",
+      "html": "<p>Ở khoảng cách một ngày ánh sáng (khoảng 25,9 tỉ km), mỗi lệnh mất 24 giờ tới tàu và 24 giờ để nhận phản hồi, nên mỗi bước chẩn đoán tốn 48 giờ. Quy trình vì thế dựa vào ba lớp: (1) bảo vệ lỗi tự động trên tàu, như vụ tháng 10/2026 — tàu tự chuyển sang bản dự phòng và vào cấu hình an toàn; (2) kiến thức thể chế, như tài liệu 1981 và kinh nghiệm 2023 giúp rút ngắn chẩn đoán 2026; (3) sửa lỗi bằng lệnh, ưu tiên phương án ít rủi ro nhất như sự cố 2022. Nguyên tắc chung: đọc toàn bộ bộ nhớ (memory readout), chỉ thay đổi một thứ mỗi lần, giữ tàu ở chế độ không trả về dữ liệu khoa học cho tới khi chắc chắn khoẻ.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Voyager sống lâu vì chưa bao giờ hỏng.” Không đúng: nó đã hỏng nhiều lần (1981, 2017, 2022, 2023–2024, 2026) và được cứu bằng sửa lỗi từ xa. “Chip hỏng là do tia vũ trụ.” Chưa chứng minh: NASA nói không thể xác định chắc chắn giữa tia vũ trụ và hao mòn sau 46 năm. “Thêm dự phòng luôn làm tàu tin cậy hơn.” Sai: TMR chỉ có lợi khi độ tin cậy mỗi mô-đun trên 0,5; sai sót cấu hình và phần mềm không được dự phòng phần cứng cứu."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Voyager 1 để xem hướng bay và khoảng cách tới Trái Đất, rồi so với Cassini: Voyager ở ngoài nhật quyển, Cassini từng ở Sao Thổ. Nghĩ xem vì sao Cassini, cách Trái Đất chỉ cỡ một đến hai giờ ánh sáng, có thể phục hồi sau safe mode nhanh hơn nhiều so với Voyager."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Voyager có ba hệ máy tính (CCS, FDS, AACS), thiết bị dự phòng và che chắn bức xạ; bộ nhớ chỉ cỡ 70 kB nên mọi bản vá đều phải tiết kiệm.",
+        "Duplex, TMR và dự phòng nguội cho độ tin cậy khác nhau; với λt = 1, TMR (0,306) còn kém mô-đun đơn (0,368) còn dự phòng nguội đạt 0,736.",
+        "Tia vũ trụ có thể lật bit hoặc cắt công tắc (Cassini 2007); mã sửa lỗi SECDED cho 64 bit cần 8 bit kiểm tra.",
+        "Các sự cố 2022, 2023–2024, 2026 được xử lý bằng sửa lỗi từ xa với vòng lệnh 48 giờ; nguyên nhân gốc nhiều vụ chưa chắc chắn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Voyager blog, “NASA's Voyager 1 Sending Data to Earth Again” (10/12/2026): <a href=\"https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/\">https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/</a></li><li>NASA Science — NASA's Voyager 1 Conserves Power, Resolves Brief Communications Pause (29/10/2026): <a href=\"https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/\">https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/</a></li><li>NASA Science — Engineers Pinpoint Cause of Voyager 1 Issue (4/4/2024): <a href=\"https://science.nasa.gov/blogs/voyager/2024/04/04/engineers-pinpoint-cause-of-voyager-1-issue-are-working-on-solution/\">https://science.nasa.gov/blogs/voyager/2024/04/04/engineers-pinpoint-cause-of-voyager-1-issue-are-working-on-solution/</a></li><li>IEEE Spectrum — Voyager 1: <a href=\"https://spectrum.ieee.org/voyager-1\">https://spectrum.ieee.org/voyager-1</a></li><li>The Planetary Society — Update on Cassini's safing situation: <a href=\"https://www.planetary.org/articles/1157\">https://www.planetary.org/articles/1157</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Voyager blog: NASA's Voyager 1 Sending Data to Earth Again (10/12/2026)",
+      "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/"
+    },
+    {
+      "label": "NASA Science — NASA's Voyager 1 Conserves Power, Resolves Brief Communications Pause (29/10/2026)",
+      "url": "https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/"
+    },
+    {
+      "label": "NASA Science — Engineers Pinpoint Cause of Voyager 1 Issue (4/4/2024)",
+      "url": "https://science.nasa.gov/blogs/voyager/2024/04/04/engineers-pinpoint-cause-of-voyager-1-issue-are-working-on-solution/"
+    },
+    {
+      "label": "IEEE Spectrum — Voyager 1",
+      "url": "https://spectrum.ieee.org/voyager-1"
+    },
+    {
+      "label": "The Planetary Society — Update on Cassini's safing situation",
+      "url": "https://www.planetary.org/articles/1157"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1853
+}

@@ -1,0 +1,152 @@
+{
+  "id": "space-exploration__rockets-launch__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đi tới sao Hỏa không phải đường thẳng",
+      "html": "<p>Ở thời điểm gần nhất, Trái Đất và sao Hỏa cách nhau khoảng 54,6 triệu km (số liệu của NASA). Thế nhưng tàu Perseverance cất cánh ngày 30/7/2020 và hạ cánh ngày 18/2/2021 — mất khoảng 203 ngày. Vì sao không bay thẳng cho nhanh?</p><p>Vì cả hai hành tinh đang chạy quanh Mặt Trời với tốc độ hàng chục km/s, và lực hấp dẫn của Mặt Trời uốn cong mọi đường bay. Tàu vũ trụ rời Trái Đất đã “mang” sẵn tốc độ gần 30 km/s của hành tinh này; việc cần làm không phải là phóng thẳng vào sao Hỏa mà là <strong>chọn một quỹ đạo quanh Mặt Trời</strong> sao cho tới đúng lúc sao Hỏa cũng ở đó. Quỹ đạo tiết kiệm năng lượng nhất có tên chuyển tiếp Hohmann.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Quỹ đạo chuyển tiếp Hohmann là gì: một nửa elip với điểm cận nhật ở Trái Đất, điểm viễn nhật ở sao Hỏa.",
+        "Cách dùng phương trình vis-viva để tính hai lần đốt động cơ (Δv) và thời gian bay (khoảng 259 ngày tới sao Hỏa).",
+        "Vì sao chỉ có “cửa sổ phóng” cứ khoảng 26 tháng một lần.",
+        "Giới hạn của mô hình: nhanh hơn thì tốn nhiều nhiên liệu hơn, và quỹ đạo thật không tròn, không đồng phẳng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ý tưởng: một nửa elip chạm hai quỹ đạo",
+      "html": "<p>Coi quỹ đạo Trái Đất và sao Hỏa là hai đường tròn đồng tâm quanh Mặt Trời, bán kính 149,6 và 228,0 triệu km (bán trục lớn theo NASA). Muốn từ đường tròn trong sang đường tròn ngoài, tàu cần một <strong>elip</strong> tiếp xúc cả hai: tại chỗ rời Trái Đất tàu ở <strong>điểm cận nhật</strong> (gần Mặt Trời nhất) của elip này, còn khi tới quỹ đạo sao Hỏa tàu ở <strong>điểm viễn nhật</strong> (xa nhất). NASA mô tả đúng như vậy: một lần đốt động cơ tiếp tuyến, cùng chiều Trái Đất quay quanh Mặt Trời, nâng điểm viễn nhật tới quỹ đạo sao Hỏa. Đây là quỹ đạo chuyển tiếp Hohmann.</p><p>Elip này có bán trục lớn a = (149,6 + 228,0)/2 ≈ 188,8 triệu km và độ lệch tâm e = (228,0 − 149,6)/(228,0 + 149,6) ≈ 0,21. Tàu chỉ đi nửa elip, tức một cung dài khoảng 587 triệu km (tính bằng tích phân số) — gấp hơn mười lần khoảng cách gần nhất giữa hai hành tinh.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Atlas V mang Perseverance rời bệ phóng",
+      "imageUrl": "https://images-assets.nasa.gov/image/KSC-20200730-PH-FMX01_0036/KSC-20200730-PH-FMX01_0036~medium.jpg",
+      "caption": "Tên lửa Atlas V 541 phóng tàu Perseverance và trực thăng Ingenuity từ Cape Canaveral ngày 30/7/2020. Ảnh: NASA/Frank Michaux (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tính hai lần đốt và thời gian bay",
+      "html": "<p>Công cụ chính là <strong>phương trình vis-viva</strong>: tốc độ tại khoảng cách <em>r</em> trên elip bán trục lớn <em>a</em> quanh Mặt Trời (μ = GM<sub>☉</sub> ≈ 1,327 × 10¹¹ km³/s²). Thời gian bay bằng nửa chu kỳ elip. Công thức và các bước tính nằm ở hai khối dưới đây; Trái Đất có tốc độ quỹ đạo trung bình 29,78 km/s và sao Hỏa 24,08 km/s (NASA, có thể xem là xấp xỉ vòng tròn).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Vis-viva và thời gian chuyển tiếp",
+      "latex": "v=\\sqrt{\\mu\\left(\\frac{2}{r}-\\frac{1}{a}\\right)},\\qquad a=\\frac{r_1+r_2}{2},\\qquad t=\\pi\\sqrt{\\frac{a^{3}}{\\mu}}"
+    },
+    {
+      "type": "math",
+      "title": "Thay số cho Trái Đất → sao Hỏa",
+      "latex": "\\begin{gathered} a=\\frac{149{,}6+228{,}0}{2}\\approx 188{,}8\\times 10^{6}\\ \\text{km} \\\\ v_p=\\sqrt{\\mu\\left(\\tfrac{2}{r_1}-\\tfrac{1}{a}\\right)}\\approx 32{,}73\\ \\text{km/s},\\quad \\Delta v_1=32{,}73-29{,}78\\approx 2{,}95\\ \\text{km/s} \\\\ v_a=\\sqrt{\\mu\\left(\\tfrac{2}{r_2}-\\tfrac{1}{a}\\right)}\\approx 21{,}48\\ \\text{km/s},\\quad \\Delta v_2=24{,}13-21{,}48\\approx 2{,}65\\ \\text{km/s} \\\\ t=\\pi\\sqrt{a^{3}/\\mu}\\approx 2{,}24\\times 10^{7}\\ \\text{s}\\approx 259\\ \\text{d} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ý nghĩa các con số",
+      "html": "<p><strong>Δv₁ ≈ 2,95 km/s</strong> là tốc độ dư so với Trái Đất cần có sau khi tàu đã thoát khỏi hấp dẫn Trái Đất. Tính từ quỹ đạo thấp 300 km quanh Trái Đất (tốc độ 7,73 km/s), động cơ chỉ cần thêm khoảng <strong>3,6 km/s</strong> — con số khớp với ước lượng thường dùng, và chỉ cao hơn chút so với việc thoát khỏi Trái Đất (xem bài về delta-v). <strong>Δv₂ ≈ 2,65 km/s</strong> là mức cần để hòa vào tốc độ của sao Hỏa nếu muốn tàu ở lại cùng quỹ đạo; thực tế tàu dùng khí quyển và hấp dẫn của sao Hỏa để hãm, nên không phải trả hết số này bằng nhiên liệu.</p><p>Thời gian bay 259 ngày chính là 0,71 năm. Định luật Kepler cho cách tính nhanh khi dùng đơn vị thiên văn: chu kỳ năm = a<sup>1,5</sup>, với a tính bằng AU, và Hohmann đi nửa chu kỳ. Với sao Hỏa (1,524 AU), a = 1,262 AU nên chu kỳ 1,418 năm và nửa là 0,709 năm. Kéo thanh trượt để xem chuyến đi tới các hành tinh khác.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Thời gian bay Hohmann (năm) từ Trái Đất tới quỹ đạo bán kính x AU",
+      "sliderMin": 0.7,
+      "sliderMax": 9.6,
+      "sliderStep": 0.1,
+      "sliderFormula": "0.5*Math.pow((1+x)/2,1.5)",
+      "sliderLabel": "Bán kính quỹ đạo đích (AU)",
+      "sliderUnit": "năm"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "So sánh các hành tinh: càng xa càng đắt",
+      "html": "<p>Cùng công thức cho tốc độ dư cần có khi rời Trái Đất tới các hành tinh khác (Venus ở bên trong nên cần hãm lại thay vì tăng tốc). Bán trục lớn lấy theo bảng số liệu NASA: Venus 108,2, sao Mộc 778,5 và sao Thổ 1.432,0 triệu km. Kết quả: Venus 2,50 km/s và 146 ngày; sao Hỏa 2,95 km/s và 259 ngày; sao Mộc 8,79 km/s và khoảng 2,7 năm; sao Thổ 10,30 km/s và khoảng 6,1 năm. Tốc độ dư 10 km/s để tới sao Thổ là rất lớn — một lý do các chuyến tới hành tinh ngoài thường dùng thêm “súng cao su hấp dẫn” (bài kế tiếp).</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Tốc độ dư Δv₁ (km/s) cần khi rời quỹ đạo Trái Đất theo đường Hohmann — tính từ số liệu NASA",
+      "caption": "Nguồn: tính toán từ phương trình vis-viva với bán trục lớn và tốc độ quỹ đạo trong NASA/NSSDCA Planetary Fact Sheets (Venus, Earth, Mars, Jupiter, Saturn), giả sử quỹ đạo tròn đồng phẳng.",
+      "chartData": [
+        {
+          "x": "Venus",
+          "y": 2.5
+        },
+        {
+          "x": "Sao Hỏa",
+          "y": 2.95
+        },
+        {
+          "x": "Sao Mộc",
+          "y": 8.79
+        },
+        {
+          "x": "Sao Thổ",
+          "y": 10.3
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cửa sổ phóng và những giới hạn của mô hình",
+      "html": "<p>Trong 259 ngày tàu bay, sao Hỏa cũng chạy: với chu kỳ 686,98 ngày nó quét được 360° × 259/686,98 ≈ 136° quỹ đạo. Vì tàu đi nửa vòng (180°) tới điểm viễn nhật, lúc rời Trái Đất sao Hỏa phải ở <strong>phía trước Trái Đất khoảng 44°</strong>. Thế đứng này lặp lại sau mỗi chu kỳ giao hội của hai hành tinh, 779,94 ngày (NASA), khoảng 26 tháng. Đó là một “cửa sổ phóng” — NASA ghi cơ hội tới sao Hỏa lặp lại cỡ 25–26 tháng một lần. Lỡ cửa sổ thì phải đợi tới lần sau.</p><p>Hohmann là quỹ đạo <em>tiết kiệm năng lượng nhất</em> giữa hai quỹ đạo tròn đồng phẳng, không phải nhanh nhất. Perseverance bay 203 ngày, ngắn hơn 259 ngày, vì đi theo cung ngắn hơn 180° quanh Mặt Trời (NASA gọi là đường bay loại I), đổi lại tốn thêm năng lượng. Mô hình cũng đơn giản hóa: sao Hỏa có quỹ đạo elip, khoảng cách tới Mặt Trời từ 206,65 đến 249,26 triệu km, và nghiêng so với mặt phẳng quỹ đạo Trái Đất, nên con số mỗi cửa sổ phóng khác nhau đôi chút.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Tàu bay thẳng từ Trái Đất tới sao Hỏa.” Không: sao Hỏa đang chuyển động và hấp dẫn của Mặt Trời uốn cong đường bay; tàu đi theo cung elip và tới nơi lúc sao Hỏa cũng vừa tới. “Hohmann là đường nhanh nhất.” Sai: nó tiết kiệm nhiên liệu nhất; đi nhanh hơn thì tốn nhiều Δv hơn. “Phóng lúc nào cũng được.” Sai: chỉ khoảng 26 tháng mới có một cửa sổ thuận lợi."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Sao Hỏa, so sánh vị trí của sao Hỏa với Trái Đất trên quỹ đạo quanh Mặt Trời và thử nghĩ cần phóng khi sao Hỏa ở vị trí nào (khoảng 44° phía trước Trái Đất). Để ý quỹ đạo sao Hỏa hơi elip chứ không tròn."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Quỹ đạo Hohmann là nửa elip có điểm cận nhật tại quỹ đạo xuất phát và điểm viễn nhật tại quỹ đạo đích; hai lần đốt tiếp tuyến.",
+        "Trái Đất → sao Hỏa (mô hình tròn, đồng phẳng): Δv₁ ≈ 2,95 km/s, Δv₂ ≈ 2,65 km/s, bay khoảng 259 ngày; từ LEO 300 km cần cỡ 3,6 km/s.",
+        "Sao Hỏa phải ở trước Trái Đất khoảng 44° lúc phóng, nên cửa sổ lặp lại mỗi 779,94 ngày (khoảng 26 tháng).",
+        "Hohmann tiết kiệm nhiên liệu nhưng chậm; tới sao Mộc mất khoảng 2,7 năm và sao Thổ khoảng 6,1 năm."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA JPL — Basics of Space Flight, chương 4 (quỹ đạo giữa các hành tinh): <a href=\"https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/\">https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/</a></li><li>NASA Goddard (NSSDCA) — Mars Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li><li>NASA Goddard (NSSDCA) — Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li><li>NASA Science — Mars 2020 Perseverance: <a href=\"https://science.nasa.gov/mission/mars-2020-perseverance/\">https://science.nasa.gov/mission/mars-2020-perseverance/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA JPL — Basics of Space Flight, chương 4",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Mars Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "label": "NASA Science — Mars 2020 Perseverance",
+      "url": "https://science.nasa.gov/mission/mars-2020-perseverance/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1250
+}

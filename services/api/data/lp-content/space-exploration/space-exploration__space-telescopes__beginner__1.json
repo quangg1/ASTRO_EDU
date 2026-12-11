@@ -1,0 +1,113 @@
+{
+  "id": "space-exploration__space-telescopes__beginner__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chiếc kính đi tìm ánh sáng đã già hơn 13 tỉ năm",
+      "html": "<p>Những thiên hà đầu tiên của vũ trụ đã phát sáng cách đây hơn 13 tỉ năm. Suốt chặng đường dài, vũ trụ giãn nở và kéo dài bước sóng ánh sáng ấy, đẩy nó từ vùng mắt ta thấy được sang vùng mà mắt ta không thấy: <strong>tia hồng ngoại</strong>. Muốn bắt được nó, ta cần một chiếc kính nhạy với hồng ngoại, đặt ở nơi đủ lạnh và đủ tối.</p><p>Đó là lý do <strong>Kính viễn vọng Không gian James Webb</strong> ra đời. NASA, ESA và CSA phóng nó ngày 25/12/2021. Nó không bay quanh Trái Đất như Hubble, mà đứng ở một vị trí đặc biệt cách chúng ta 1,5 triệu km.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Tia hồng ngoại là gì và vì sao Webb được thiết kế để nhìn bằng nó.",
+        "Gương vàng 18 mảnh của Webb lớn hơn gương Hubble bao nhiêu lần về diện tích.",
+        "Điểm Lagrange L2 là gì và vì sao Webb đứng ở đó thay vì quanh Trái Đất.",
+        "Tấm chắn nắng năm lớp giữ cho kính lạnh như thế nào."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao phải là hồng ngoại?",
+      "html": "<p>Ánh sáng hồng ngoại có bước sóng dài hơn ánh sáng đỏ. Webb thu bước sóng từ khoảng 0,6 đến gần 29 micrômét (µm), từ đỏ, cam, vàng của vùng thấy được qua hồng ngoại gần đến hồng ngoại trung. Có ba lý do cho lựa chọn này.</p><p>Thứ nhất, ánh sáng của thiên hà rất xa bị kéo dài sang hồng ngoại như đã nói. Thứ hai, hồng ngoại xuyên qua đám khí bụi dày, nơi các ngôi sao và hành tinh đang hình thành, tốt hơn ánh sáng thấy được. Thứ ba, các vật mát như hành tinh, đĩa bụi, sao lùn nâu chủ yếu phát ra hồng ngoại. Đổi lại, mọi vật ấm cũng phát hồng ngoại, kể cả chính chiếc kính. Vì thế Webb phải <em>rất lạnh</em>, và đó là câu chuyện của tấm chắn nắng bên dưới.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Tinh vân Vòng Nam qua mắt Webb",
+      "imageUrl": "https://images-assets.nasa.gov/image/southern_ring_nebula/southern_ring_nebula~medium.jpg",
+      "caption": "Tinh vân hành tinh Vòng Nam (NGC 3132) trong hồng ngoại gần (trái) và hồng ngoại trung (phải), do kính Webb chụp. Hai kênh cho thấy hai cảnh khác nhau của cùng một vật thể. Màu trong ảnh được gán cho các bước sóng hồng ngoại. Ảnh: NASA, ESA, CSA, STScI (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 85
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chiếc gương vàng gấp lại như origami",
+      "html": "<p>Gương chính của Webb rộng khoảng 6,5 m, gồm <strong>18 mảnh lục giác</strong> bằng berili phủ một lớp vàng dày khoảng 100 nanômét; vàng phản xạ tốt ánh sáng đỏ đến hồng ngoại trung. Diện tích thu sáng khoảng 25 m², gấp khoảng 5,6 lần Hubble (4,55 m²). Gương quá to để lọt vừa tên lửa nên các mảnh được gập lại khi phóng và bung ra trong không gian.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Các mảnh gương vàng của Webb",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20161102_2016-21507_012/GSFC_20161102_2016-21507_012~medium.jpg",
+      "caption": "Gương chính của kính Webb tại Trung tâm Bay Không gian Goddard của NASA, trước khi phóng. Ảnh: NASA/GSFC/Bill Hrybyk (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Điểm Lagrange L2: chỗ đứng đặc biệt",
+      "html": "<p>Webb không quay quanh Trái Đất mà quay quanh Mặt Trời, ở gần <strong>điểm Lagrange L2</strong> của hệ Mặt Trời – Trái Đất, cách chúng ta khoảng <strong>1,5 triệu km</strong>. Điểm Lagrange là vị trí mà lực hấp dẫn của hai thiên thể lớn cân bằng với lực cần để một vật nhỏ đi cùng chúng. Ở L2, vật nằm trên đường nối Mặt Trời và Trái Đất, phía sau Trái Đất, nên đi cùng Trái Đất quanh Mặt Trời.</p><p>Lợi thế lớn: Mặt Trời, Trái Đất và Mặt Trăng, ba nguồn nhiệt và ánh sáng mạnh nhất, đều nằm cùng một phía, nên một tấm chắn là đủ che cho kính. Webb không đậu đúng tại L2 mà vẽ một vòng quanh nó, mỗi vòng khoảng 6 tháng, và chỉ cần chút ít lực đẩy để giữ vị trí. Chuyến đi mất khoảng 30 ngày; nó tới nơi ngày 24/1/2022.</p><h4>Ví dụ: tín hiệu từ Webb mất bao lâu?</h4><p>1,5 triệu km ÷ 299.792 km/s ≈ 5 giây, so với khoảng 1,3 giây từ Mặt Trăng (384.400 km). Cái giá phải trả: ở xa như vậy, không phi hành gia nào có thể bay đến sửa Webb như từng làm với Hubble, nên mọi thứ phải chạy đúng ngay từ đầu.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tấm chắn nắng và nhiệt độ",
+      "html": "<p>Tấm chắn nắng của Webb gồm <strong>5 lớp</strong> màng mỏng, rộng cỡ một sân quần vợt (khoảng 21 m × 14 m). Mặt hướng Mặt Trời nóng tới khoảng 383 K (110 °C), còn lớp lạnh nhất mô hình dự báo xuống khoảng 36 K, tức −237 °C. Nhờ vậy kính và máy ảnh được giữ dưới 50 K (−223 °C). Nhiều lớp mỏng cách nhau bằng chân không cách nhiệt tốt hơn một lớp dày. Sau chuyến đi, Webb chụp những bức ảnh đầu tiên và NASA công bố chúng vào tháng 7/2022.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Ảnh Webb là ảnh màu thật.” Không hẳn: mắt người không thấy hồng ngoại, nên các nhà khoa học gán màu cho từng dải bước sóng để ta nhìn được. “Webb quay quanh Trái Đất như Hubble.” Không: nó quay quanh Mặt Trời, gần điểm L2. “Webb ở xa nên tín hiệu rất chậm.” Cũng không đáng kể: chỉ khoảng 5 giây một chiều."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Kính viễn vọng James Webb. Hãy tìm vị trí của nó so với Trái Đất và Mặt Trời: nó nằm ngược phía Mặt Trời, sau Trái Đất, và rất xa Mặt Trăng, nơi tàu vũ trụ có người ghé tới. Thử so khoảng cách đó với quỹ đạo Hubble."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Webb là kính viễn vọng hồng ngoại (khoảng 0,6–29 µm), phóng ngày 25/12/2021, nhằm thu ánh sáng bị kéo dài từ những thiên hà xa và nhìn xuyên khí bụi.",
+        "Gương vàng 18 mảnh rộng khoảng 6,5 m, diện tích thu sáng khoảng 25 m², gấp khoảng 5,6 lần Hubble.",
+        "Webb quay quanh Mặt Trời gần điểm Lagrange L2, cách Trái Đất khoảng 1,5 triệu km, một vòng quanh L2 khoảng 6 tháng.",
+        "Tấm chắn nắng 5 lớp giữ kính dưới 50 K; vì ở xa nên không thể có chuyến sửa chữa như Hubble."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Webb: <a href=\"https://science.nasa.gov/mission/webb/\">https://science.nasa.gov/mission/webb/</a></li><li>NASA Science — Webb orbit (L2): <a href=\"https://science.nasa.gov/mission/webb/orbit/\">https://science.nasa.gov/mission/webb/orbit/</a></li><li>NASA Science — Webb fact sheet: <a href=\"https://science.nasa.gov/mission/webb/fact-sheet\">https://science.nasa.gov/mission/webb/fact-sheet</a></li><li>NASA Science — Webb's sunshield: <a href=\"https://science.nasa.gov/mission/webb/webbs-sunshield\">https://science.nasa.gov/mission/webb/webbs-sunshield</a></li><li>NASA Science — Telescope overview (Webb và Hubble): <a href=\"https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview\">https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Webb",
+      "url": "https://science.nasa.gov/mission/webb/"
+    },
+    {
+      "label": "NASA Science — Webb orbit (L2)",
+      "url": "https://science.nasa.gov/mission/webb/orbit/"
+    },
+    {
+      "label": "NASA Science — Webb fact sheet",
+      "url": "https://science.nasa.gov/mission/webb/fact-sheet"
+    },
+    {
+      "label": "NASA Science — Webb's sunshield",
+      "url": "https://science.nasa.gov/mission/webb/webbs-sunshield"
+    },
+    {
+      "label": "NASA Science — Telescope overview (Webb và Hubble)",
+      "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 959
+}

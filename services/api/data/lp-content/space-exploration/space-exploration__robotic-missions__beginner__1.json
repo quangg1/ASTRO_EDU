@@ -1,0 +1,141 @@
+{
+  "id": "space-exploration__robotic-missions__beginner__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai nhà địa chất bằng sắt trên một thế giới đá",
+      "html": "<p>Hãy tưởng tượng một chiếc xe nặng cỡ một chiếc ô tô nhỏ, tự khoan đá, tự phân tích hóa học mẫu vừa khoan, và tự lái vòng qua những tảng đá mà không cần ai cầm vô-lăng. Trên Sao Hỏa có hai chiếc như vậy: <strong>Curiosity</strong> (hạ cánh năm 2012) và <strong>Perseverance</strong> (hạ cánh năm 2021). Cả hai đang trả lời cùng một câu hỏi lớn: Sao Hỏa từng có điều kiện cho sự sống hay chưa?</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Sao Hỏa là hành tinh dạng Trái Đất như thế nào so với Trái Đất của chúng ta.",
+        "Vì sao NASA chọn hai hố thiên thạch — Gale và Jezero — làm nơi hạ cánh.",
+        "Hai xe tự hành khác nhau ở đâu, và chúng đã đạt những kỷ lục nào tính đến tháng 12/2026.",
+        "Vì sao rover phải tự lái, và “dấu hiệu sự sống” khác với “bằng chứng sự sống” ra sao."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao Hỏa: hành tinh đá nhỏ, lạnh, ít ánh sáng",
+      "html": "<p>Sao Hỏa là một <strong>hành tinh dạng Trái Đất</strong> (terrestrial planet): có bề mặt đá rắn, lõi kim loại và khí quyển. Nhưng nó nhỏ hơn nhiều: bán kính trung bình 3.389,5 km, chỉ bằng 53% Trái Đất, và khối lượng chỉ bằng khoảng 10,7% Trái Đất. Gia tốc rơi tự do trên bề mặt là 3,73 m/s², bằng 38% so với Trái Đất; vì vậy một người nặng 60 kg trên Trái Đất chỉ cảm thấy như nặng khoảng 23 kg ở đó. Một ngày Sao Hỏa (gọi là sol) dài khoảng 24 giờ 39 phút.</p><p>Nó cũng ở xa Mặt Trời hơn, nên ánh nắng chỉ bằng khoảng 43% so với ở Trái Đất (586 so với 1.361 W/m²). Ngày nay Sao Hỏa là một thế giới khô và lạnh, nhưng các tàu thăm dò cho thấy dòng sông và hồ nước từng chảy ở đây.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Sao Hỏa so với Trái Đất (Trái Đất = 100%) — NASA Mars Fact Sheet",
+      "caption": "Nguồn: NASA Goddard (NSSDCA), Mars Fact Sheet — tỉ số Sao Hỏa/Trái Đất của bán kính trung bình, khối lượng riêng trung bình, ánh sáng Mặt Trời nhận được, gia tốc bề mặt và khối lượng.",
+      "chartData": [
+        {
+          "x": "Bán kính",
+          "y": 53.2
+        },
+        {
+          "x": "Khối lượng riêng",
+          "y": 71.4
+        },
+        {
+          "x": "Ánh nắng",
+          "y": 43.1
+        },
+        {
+          "x": "Gia tốc bề mặt",
+          "y": 38
+        },
+        {
+          "x": "Khối lượng",
+          "y": 10.7
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Curiosity: leo núi trong hố Gale",
+      "html": "<p>Curiosity phóng ngày 26/11/2011 và hạ cánh ngày 6/8/2012 trong <strong>hố thiên thạch</strong> Gale — một lòng chảo hình thành khi thiên thạch va vào bề mặt. Giữa hố là núi Sharp, một chồng trầm tích cao. Xe nặng 899 kg, dài 3 m, mang 10 dụng cụ khoa học, 17 camera, một tia laser để làm bốc hơi điểm nhỏ trên đá từ xa và một mũi khoan lấy bột đá. Nhờ đó nó tìm thấy bằng chứng hóa học và khoáng vật về những môi trường từng có thể sống được.</p><p>Hành trình lên núi giống như đọc sách địa chất từ trang đầu: theo nhóm khoa học, các lớp thấp của núi hình thành từ bùn trong các hồ cổ, còn lớp xe đang khám phá được tạo bởi cồn cát trong khí hậu khô hơn. Ngày 26/8/2026, Curiosity đã leo cao thêm 1 km so với nơi hạ cánh, và đến ngày 23/12/2026 nó sẽ hoạt động được 5.112 sol, vượt kỷ lục 5.111 sol của Opportunity để trở thành tàu hoạt động lâu nhất trên một hành tinh khác.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Curiosity tự chụp trên núi Sharp",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA19807/PIA19807~medium.jpg",
+      "caption": "Ảnh tự chụp góc thấp của Curiosity tại điểm khoan “Buckskin”, khu vực Marias Pass trên núi Sharp (ghép từ nhiều ảnh). Ảnh: NASA/JPL-Caltech/MSSS (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Perseverance: săn dấu vết sự sống trong hố Jezero",
+      "html": "<p>Perseverance phóng ngày 30/7/2020 và hạ cánh ngày 18/2/2021 trong hố Jezero, rộng khoảng 45 km và nằm cách chỗ Curiosity khoảng 3.700 km. Các nhà khoa học tin nơi này từng bị ngập nước, với một châu thổ sông cổ; hơn 3,5 tỉ năm trước, nước sông tràn qua vành hố tạo thành hồ. Nếu vi sinh vật từng sống ở đó, tàn tích của chúng có thể nằm trong trầm tích bờ hồ.</p><p>Xe nặng 1.025 kg, mang bộ máy lấy mẫu: nó khoan lõi đá và đóng vào ống để một sứ mệnh tương lai có thể mang về Trái Đất. Perseverance cũng là rover tự lái giỏi nhất cho đến nay: ngày 11/10/2026 nó đạt quãng đường 45,22 km, phá kỷ lục 45,16 km của Opportunity, với phần mềm tự lái đánh giá địa hình trên hơn 90% quãng đường. Mang theo nó khi hạ cánh còn có trực thăng Ingenuity, chuyến bay có động cơ đầu tiên trên một hành tinh khác ngày 19/4/2021; trực thăng đã bay 72 chuyến trước khi kết thúc vào 18/1/2024.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Perseverance chụp ảnh tự sướng cạnh tảng đá “Cheyava Falls”",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA26344/PIA26344~medium.jpg",
+      "caption": "Ảnh tự chụp của Perseverance ngày 23/7/2024 (sol thứ 1.218); tảng đá hình mũi tên “Cheyava Falls” nằm bên trái xe, có những đặc điểm liên quan đến khả năng từng có sự sống. Ảnh: NASA/JPL-Caltech/MSSS (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: Perseverance chạy nhanh cỡ nào?",
+      "html": "<p>Tốc độ tối đa của Perseverance trên nền phẳng, cứng chỉ khoảng 152 m/h, tức dưới 0,1 dặm/giờ. Hãy tính nếu nó chạy hết tốc độ không nghỉ để đi 45,22 km: 45.220 m ÷ 152 m/h ≈ 297 giờ, khoảng 12 ngày liên tục. Thực tế nó mất 5,5 năm vì phải dừng để khoan, chụp ảnh, sạc pin, tránh địa hình khó và dừng lại cho các phép đo khoa học. Điều đó cho thấy quãng đường không phải mục tiêu của rover: điểm dừng khoa học mới là mục tiêu. Theo NASA, khi chạy nó dùng chưa tới 200 W, trong khi một ô tô 200 mã lực dùng gần 150.000 W.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Rover được lái từ xa như xe điều khiển.” Không: tín hiệu giữa Trái Đất và Sao Hỏa mất từ khoảng 3 đến 22 phút mỗi chiều, nên kỹ sư gửi kế hoạch lên và rover tự thực hiện, với phần mềm tự đánh giá địa hình. “Perseverance đã tìm thấy sự sống.” Chưa: tảng đá Cheyava Falls có những đặc điểm có thể liên quan đến sự sống, nhưng đó mới là dấu hiệu tiềm năng cần phân tích thêm; chưa phải bằng chứng. Đáp án thật có thể chỉ có khi mẫu được mang về phòng thí nghiệm trên Trái Đất."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Sao Hỏa (hoặc chọn tàu Perseverance) trong Explore 3D: xem vị trí tàu trên bề mặt, so sánh kích thước Sao Hỏa với Trái Đất, và thử tìm khu vực hố Jezero cũng như trực thăng Ingenuity."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Sao Hỏa là hành tinh dạng Trái Đất nhỏ: bán kính 53%, gia tốc bề mặt 38% so với Trái Đất; ánh nắng chỉ bằng 43%.",
+        "Curiosity (2012, hố Gale) đọc lịch sử khí hậu bằng cách leo núi Sharp, đã lên cao 1 km và sắp thành tàu hoạt động lâu nhất trên hành tinh khác.",
+        "Perseverance (2021, hố Jezero) tìm dấu vết sự sống cổ, lấy mẫu đá và đạt kỷ lục quãng đường 45,22 km nhờ tự lái trên 90% chặng đường.",
+        "Tín hiệu mất 3–22 phút mỗi chiều nên rover phải tự lái; dấu hiệu tiềm năng chưa phải bằng chứng sự sống."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA — Mars Rovers Close Out Year of Records, New Science (8/12/2026): <a href=\"https://www.nasa.gov/solar-system/planets/mars/nasas-mars-rovers-close-out-year-of-records-new-science/\">https://www.nasa.gov/solar-system/planets/mars/nasas-mars-rovers-close-out-year-of-records-new-science/</a></li><li>NASA Science — Mars Science Laboratory: Curiosity Rover: <a href=\"https://science.nasa.gov/mission/msl-curiosity/\">https://science.nasa.gov/mission/msl-curiosity/</a></li><li>NASA Science — Mars 2020: Perseverance Rover: <a href=\"https://science.nasa.gov/mission/mars-2020-perseverance/\">https://science.nasa.gov/mission/mars-2020-perseverance/</a></li><li>NASA Science — Ingenuity Mars Helicopter: <a href=\"https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/\">https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/</a></li><li>NASA Goddard (NSSDCA) — Mars Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA — Mars Rovers Close Out Year of Records, New Science (8/12/2026)",
+      "url": "https://www.nasa.gov/solar-system/planets/mars/nasas-mars-rovers-close-out-year-of-records-new-science/"
+    },
+    {
+      "label": "NASA Science — Mars Science Laboratory: Curiosity Rover",
+      "url": "https://science.nasa.gov/mission/msl-curiosity/"
+    },
+    {
+      "label": "NASA Science — Mars 2020: Perseverance Rover",
+      "url": "https://science.nasa.gov/mission/mars-2020-perseverance/"
+    },
+    {
+      "label": "NASA Science — Ingenuity Mars Helicopter",
+      "url": "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Mars Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1086
+}

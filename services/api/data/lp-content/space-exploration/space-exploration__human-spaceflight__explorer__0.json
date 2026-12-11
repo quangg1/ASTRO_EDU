@@ -1,0 +1,138 @@
+{
+  "id": "space-exploration__human-spaceflight__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "340 ngày không có “trên” và “dưới”",
+      "html": "<p>Năm 2015–2016, phi hành gia Scott Kelly ở trên Trạm Vũ trụ Quốc tế (ISS) suốt 340 ngày, trong khi người anh em sinh đôi giống hệt Mark Kelly ở lại Trái Đất làm “mẫu đối chứng”. Khi Scott trở về, các nhà khoa học đo hàng nghìn khác biệt giữa hai người, từ gene, vi khuẩn đường ruột đến thành động mạch. Đó là một trong những thí nghiệm y học vũ trụ lớn nhất từng làm.</p><p>Cơ thể con người được “thiết kế” để sống dưới lực hấp dẫn 1 g suốt hàng triệu năm. Khi lực đó biến mất, mọi cơ quan phải thích nghi, có cái thích nghi vô hại, có cái đáng lo. Bài này đi qua các thay đổi chính, con số thật từ NASA, và cách tập luyện chống lại chúng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao “vi trọng lực” thực chất là rơi tự do, và vì sao cơ thể phản ứng với việc mất tải trọng.",
+        "Dịch chuyển chất lỏng lên đầu và hội chứng thần kinh–mắt (SANS): cơ chế, tỉ lệ, điều chưa biết.",
+        "Mất xương và cơ: tốc độ, tiêu chuẩn của NASA, và vai trò của tập luyện.",
+        "Điều Twins Study cho thấy (và không cho thấy) về cơ thể sau gần một năm trong không gian."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vi trọng lực: không phải “hết trọng lực”",
+      "html": "<p>ISS là một <strong>vệ tinh</strong> bay ở độ cao khoảng 400 km, nơi lực <strong>hấp dẫn</strong> của Trái Đất vẫn còn khoảng 89% so với mặt đất. Người và trạm lơ lửng vì cùng rơi tự do quanh Trái Đất. Trong cabin không có phản lực của sàn nên cơ thể không còn “cân nặng”, và đó là gốc của mọi thay đổi bên dưới.</p><p>Hãy nghĩ cơ thể như hệ thống luôn được kích thích bởi tải trọng. Trên mặt đất, xương và cơ chân phải chống lại trọng lượng mỗi ngày, máu và dịch bị kéo xuống chân, tai trong dùng trọng lực làm “mốc dọc”. Bỏ hết các tín hiệu này, cơ thể làm điều hợp lý: giảm chi phí cho những mô không còn bị dùng tới. Xương mất khoáng, cơ teo, tim nhỏ đi và dịch dồn lên đầu. Phần lớn các thay đổi này đảo ngược được sau khi về, nhưng không phải tất cả, và không phải với mọi người.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dịch dồn lên đầu và con mắt",
+      "html": "<p>Ngay khi vào vi trọng lực, trọng lực không còn kéo dịch xuống chân. Theo báo cáo bằng chứng của NASA, khoảng <strong>1–2 lít</strong> dịch dồn từ phần dưới cơ thể lên phần trên; một nghiên cứu ghi nhận thể tích chân giảm 12% (khoảng 1 lít mỗi chân). Mặt phi hành gia vì thế hơi phù, còn chân thì gầy đi.</p><p>Tác động lên mắt đủ nghiêm trọng để có tên riêng: <strong>hội chứng thần kinh–mắt liên quan đến bay vũ trụ (SANS)</strong>, gồm phù đĩa thị, dẹt phía sau nhãn cầu, nếp gấp võng–mạc mạch mạc và thay đổi độ viễn thị. Theo bản tóm tắt kỹ thuật của NASA, 70% phi hành gia có ít nhất một dấu hiệu SANS trong chuyến bay dài và 18% được chẩn đoán SANS đáng lo ngại về lâm sàng; tính đến thời điểm báo cáo, chưa ai bị thay đổi thị lực không thể điều chỉnh sau khi về. Nguyên nhân chính xác vẫn chưa rõ: giả thuyết hàng đầu là áp lực nội sọ tăng do dịch dồn lên đầu, nhưng điều này chưa được chứng minh vì chưa từng đo áp lực nội sọ trong chuyến bay. Hiện chưa có thuốc nào được chứng minh hiệu quả; các biện pháp đang thử gồm băng ép đùi và thiết bị tạo áp suất âm ở phần thân dưới.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "SANS ở phi hành gia bay dài ngày (% phi hành đoàn) — NASA OCHMO-MTB-001",
+      "caption": "Nguồn: NASA-STD-3001 Medical Technical Brief OCHMO-MTB-001 (SANS). Mức 70% là tỉ lệ có ít nhất một dấu hiệu; 18% là chẩn đoán SANS đáng lo ngại về lâm sàng.",
+      "chartData": [
+        {
+          "x": "Có ≥ 1 dấu hiệu SANS",
+          "y": 70
+        },
+        {
+          "x": "SANS đáng lo ngại lâm sàng",
+          "y": 18
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Xương và cơ: mất tải là mất mô",
+      "html": "<p>Xương luôn được tái tạo: tế bào hủy xương lấy bớt khoáng, tế bào tạo xương xây lại, và tải cơ học quyết định thiên về bên nào. Trong vi trọng lực, quá trình hủy xương chiếm ưu thế. Lượng canxi bài tiết qua nước tiểu tăng 60–70% chỉ trong vài ngày đầu. Các nghiên cứu trước đây cho thấy mật độ khoáng xương giảm với tốc độ cao nhất khoảng 0,5–1,5% mỗi tháng (NASA SP-20250000273), mất nhiều nhất ở xương chịu tải như hông và cột sống. Canxi thoát ra qua nước tiểu cũng làm tăng nguy cơ sỏi thận, một vấn đề NASA đang theo dõi.</p><p>Cơ cũng vậy. Khi bớt tải, sợi cơ nhỏ lại, quá trình tổng hợp protein giảm và phân hủy protein tăng. NASA ghi nhận các cơ duỗi và gấp có thể mất tới 30% mô-men xoắn đẳng động trong các chuyến bay dài, và khả năng hấp thụ ôxi tối đa (VO₂max) giảm tới 22% trong chuyến bay ngắn 9–14 ngày (nghiên cứu trước đây). Tim cũng “lười” đi: khối cơ tim giảm và thể tích máu giảm.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Tập luyện trên máy chạy bộ COLBERT",
+      "imageUrl": "https://images-assets.nasa.gov/image/iss031e144502/iss031e144502~medium.jpg",
+      "caption": "Phi hành gia ESA Andre Kuipers, mang dây đai cố định, tập trên máy chạy bộ COLBERT trong module Tranquility của ISS (19/6/2012). Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tập luyện để giữ cơ thể “có tải”",
+      "html": "<p>Vì căn nguyên là mất tải, đối phó chính là <strong>tạo tải nhân tạo</strong>. Trên ISS, phi hành đoàn dùng ba thiết bị: máy chạy bộ T2 (COLBERT) buộc người vào bằng dây đai, xe đạp CEVIS và thiết bị tập kháng lực ARED. Theo tài liệu NASA, lịch trên trạm dành chừng 2,5 giờ mỗi ngày cho tập luyện (gồm cả thay đồ và dọn dẹp), sáu ngày trong bảy.</p><p>Tiêu chuẩn của NASA (NASA-STD-3001) quy định mật độ xương hông và cột sống không được tụt dưới 95% giá trị trước chuyến bay (xương cổ đùi: 90%) và khả năng hiếu khí không dưới 80%. Một nghiên cứu năm 2023 trên phi hành gia ISS (chuyến bay trung bình khoảng 180 ngày) cho thấy trung bình họ vẫn đạt các ngưỡng này, với xương cổ đùi giảm khoảng 3%. Điều đó có nghĩa hệ thống tập hiện nay hiệu quả với các chuyến ISS. Nhưng NASA cũng lưu ý mất xương vùng hông chưa được ngăn hoàn toàn bằng tập kháng lực, và liều tập tối thiểu vẫn chưa được biết rõ. Với các chuyến đi Sao Hỏa, nơi thiết bị phải nhỏ gọn hơn nhiều, đó là câu hỏi lớn.</p><h4>Ví dụ: thử tính “không đối phó”</h4><p>Giả sử xương mất 1% mỗi tháng, trong khoảng 0,5–1,5% mà NASA nêu. Sau 5 tháng bạn còn 100 − 5 = 95%, đúng ngưỡng tối thiểu của NASA. Một chuyến ISS 6 tháng sẽ xuống còn khoảng 94%, vượt ngưỡng. Thực tế phi hành gia trên ISS có tập luyện giữ mức mất thấp hơn thế, nhưng bài toán này cho thấy vì sao tập luyện là bắt buộc, không phải tùy chọn. Kéo thanh trượt để xem.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Mật độ xương còn lại (% so với trước chuyến bay) nếu mất đều 1%/tháng — ước tính minh họa, f(x) tính bằng %",
+      "sliderMin": 0,
+      "sliderMax": 12,
+      "sliderStep": 1,
+      "sliderFormula": "100-1*x",
+      "sliderLabel": "Số tháng trong vi trọng lực",
+      "sliderUnit": "% mật độ xương còn lại"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bài học từ Twins Study",
+      "html": "<p>Twins Study (công bố trên tạp chí <em>Science</em>, 4/2019) gồm 10 nhóm nghiên cứu theo dõi Scott Kelly 340 ngày. Một số kết quả theo NASA: Scott giảm khoảng 7% khối lượng cơ thể và ăn ít hơn dự kiến khoảng 30% calo; khoảng 91,3% các thay đổi trong biểu hiện gene trở về mức ban đầu sau khi hạ cánh, một nhóm nhỏ gene miễn dịch và sửa chữa DNA vẫn chưa trở lại bình thường sau sáu tháng. Đầu mút nhiễm sắc thể (telomere) của Scott dài ra trong không gian rồi ngắn lại sau khi về, và trở về mức bình thường khoảng sáu tháng sau. Hệ miễn dịch hoạt động bình thường (vắc-xin cúm tiêm trên quỹ đạo vẫn hiệu quả). Tuy vậy thành động mạch cảnh dày lên và có dấu hiệu viêm, tốc độ và độ chính xác nhận thức giảm sau khi hạ cánh và kéo dài sáu tháng; chưa rõ các thay đổi này có đảo ngược hay không.</p><p>Kết luận chính của NASA là cơ thể “bền bỉ và có khả năng phục hồi” sau một năm trong không gian. Nhưng đây chỉ là <strong>một</strong> cặp sinh đôi, nên không thể suy ra cho cả quần thể; kết quả chỉ mang tính gợi ý.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Phi hành gia trẻ lại hoặc già đi nhanh trong không gian.” Twins Study thấy đầu mút nhiễm sắc thể của Scott dài ra tạm thời rồi ngắn lại sau khi về; nhà nghiên cứu nói rõ điều đó không có nghĩa là anh “trẻ lại”. “Xương không mất nếu tập đủ.” NASA ghi nhận tập luyện giúp giữ trong ngưỡng cho phép nhưng chưa ngăn hoàn toàn mất xương vùng hông. “Về Trái Đất là mọi thứ trở lại bình thường.” Phần lớn thay đổi đảo ngược, nhưng Twins Study cho thấy một số gene, nhận thức và thành mạch vẫn lệch sau sáu tháng."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Trạm Vũ trụ Quốc tế (ISS) và quan sát một vòng quanh Trái Đất. Hãy nhớ rằng mỗi vòng khoảng 90 phút; trong 340 ngày Scott Kelly đã bay hơn 5.000 vòng, và cơ thể anh trải qua từng vòng không có trọng lượng."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Vi trọng lực là rơi tự do chứ không phải hết lực hấp dẫn; mất tải trọng khiến cơ thể giảm duy trì xương, cơ và tim.",
+        "Khoảng 1–2 lít dịch dồn lên đầu; 70% phi hành gia bay dài có ít nhất một dấu hiệu SANS, 18% đáng lo ngại lâm sàng, nguyên nhân chưa rõ.",
+        "Xương có thể mất tới 0,5–1,5% mỗi tháng nếu không đối phó; tập luyện (lịch khoảng 2,5 giờ mỗi ngày) giữ phi hành gia ISS trong ngưỡng 95% của NASA, nhưng chưa phải giải pháp trọn vẹn.",
+        "Twins Study (340 ngày) cho thấy cơ thể phục hồi tốt phần lớn, nhưng vẫn có thay đổi tồn tại; kết quả mới từ một cặp sinh đôi."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA SP-20250000273 — Astronaut physiological deconditioning and exercise prescription countermeasures in spaceflight (2025): <a href=\"https://www.nasa.gov/wp-content/uploads/2025/02/sp-20250000273.pdf\">https://www.nasa.gov/wp-content/uploads/2025/02/sp-20250000273.pdf</a></li><li>NASA OCHMO-MTB-001 — Spaceflight Associated Neuro-ocular Syndrome (SANS): <a href=\"https://www.nasa.gov/wp-content/uploads/2024/02/ochmo-mtb-001-sans.pdf\">https://www.nasa.gov/wp-content/uploads/2024/02/ochmo-mtb-001-sans.pdf</a></li><li>NASA Evidence Report — Risk of SANS (2018): <a href=\"https://ntrs.nasa.gov/citations/20180000936\">https://ntrs.nasa.gov/citations/20180000936</a></li><li>NASA — Twins Study reveals resilience of the human body in space: <a href=\"https://www.nasa.gov/news-release/nasas-landmark-twins-study-reveals-resilience-of-human-body-in-space/\">https://www.nasa.gov/news-release/nasas-landmark-twins-study-reveals-resilience-of-human-body-in-space/</a></li><li>NASA — Twins Study results published in Science: <a href=\"https://www.nasa.gov/humans-in-space/nasas-twins-study-results-published-in-science-journal/\">https://www.nasa.gov/humans-in-space/nasas-twins-study-results-published-in-science-journal/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA SP-20250000273 — Astronaut physiological deconditioning and exercise prescription countermeasures in spaceflight (2025)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2025/02/sp-20250000273.pdf"
+    },
+    {
+      "label": "NASA OCHMO-MTB-001 — Spaceflight Associated Neuro-ocular Syndrome (SANS)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2024/02/ochmo-mtb-001-sans.pdf"
+    },
+    {
+      "label": "NASA Evidence Report — Risk of SANS (2018)",
+      "url": "https://ntrs.nasa.gov/citations/20180000936"
+    },
+    {
+      "label": "NASA — Twins Study reveals resilience of the human body in space",
+      "url": "https://www.nasa.gov/news-release/nasas-landmark-twins-study-reveals-resilience-of-human-body-in-space/"
+    },
+    {
+      "label": "NASA — Twins Study results published in Science",
+      "url": "https://www.nasa.gov/humans-in-space/nasas-twins-study-results-published-in-science-journal/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1633
+}

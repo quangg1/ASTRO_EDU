@@ -1,0 +1,181 @@
+{
+  "id": "space-exploration__robotic-missions__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Những con tàu bị “xử tử” để bảo vệ một đại dương",
+      "html": "<p>Ngày 21/9/2003, tàu Galileo — hết nhiên liệu, không còn điều khiển được ăng-ten hay quỹ đạo — được cố ý lao vào khí quyển Sao Mộc. Ngày 15/9/2017, Cassini cũng kết thúc cuộc đời tương tự ở Sao Thổ. Cả hai quyết định đều có cùng lý do: loại bỏ khả năng, dù rất nhỏ, tàu rơi vào Europa hay Enceladus và đưa vi sinh vật Trái Đất vào những đại dương ngầm có thể chứa sự sống.</p><p>Đó là <strong>bảo vệ hành tinh</strong> (planetary protection): bộ quy tắc nhằm tránh làm nhiễm bẩn thiên thể khác bằng vật chất từ Trái Đất (nhiễm xuôi), và tránh đưa vật chất ngoài Trái Đất về làm hại sinh quyển (nhiễm ngược). Bài này đọc chính sách của COSPAR như một nhà nghiên cứu: định nghĩa, các con số, cách chúng được suy ra, và những điểm còn mơ hồ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Hai mục tiêu của chính sách bảo vệ hành tinh và nền tảng pháp lý của nó (Điều IX Hiệp ước Không gian Bên ngoài 1967).",
+        "Phân loại Category I–V của COSPAR và các mức bào tử cho Mars (IVa, IVb, IVc).",
+        "Cách viết và đọc một phép tính xác suất nhiễm bẩn, kèm ví dụ số có lời giải.",
+        "Những thay đổi của bản chính sách 2026 về các Thế giới băng (Icy Worlds) và những giới hạn còn bất định."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai mục tiêu và vị thế pháp lý",
+      "html": "<p>Điều IX Hiệp ước Không gian Bên ngoài (1967) yêu cầu các quốc gia thăm dò sao cho tránh “nhiễm bẩn có hại” các thiên thể và tránh gây thay đổi bất lợi cho môi trường Trái Đất do đưa vật chất ngoài Trái Đất (extraterrestrial matter) vào. Để thực hiện điều khoản này, Ủy ban Nghiên cứu Không gian (COSPAR) duy trì Chính sách Bảo vệ Hành tinh — một chuẩn <em>tự nguyện và không ràng buộc pháp lý</em>, nhưng được các cơ quan vũ trụ lớn áp dụng.</p><p>Chính sách nhắm hai đích: (1) bảo vệ việc tìm kiếm sự sống và nghiên cứu tiến hoá hoá học, tức tránh để mẫu hay thiết bị bị lẫn chất hữu cơ và vi sinh vật từ Trái Đất; (2) bảo vệ Trái Đất khỏi vật chất mang về. Bản năm 2024 (được COSPAR Bureau thông qua ngày 20/3/2024) là lần viết lại biên tập toàn diện; bản 2026 được thông qua ngày 7/11/2025 và bổ sung hướng dẫn cho các Thế giới băng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Năm hạng nhiệm vụ",
+      "html": "<ul><li><strong>Category I:</strong> mục tiêu không đáng quan tâm với tiến hoá hoá học hay nguồn gốc sự sống; không có yêu cầu.</li><li><strong>Category II:</strong> có quan tâm nhưng khả năng bị nhiễm rất xa vời; chủ yếu là tài liệu hoá.</li><li><strong>Category III:</strong> bay ngang hoặc quỹ đạo tới nơi có cơ hội đáng kể bị nhiễm; cần tài liệu chi tiết, có thể phải làm lệch quỹ đạo, dùng phòng sạch, giảm tải sinh học.</li><li><strong>Category IV:</strong> tàu đổ bộ hoặc thiết bị thăm dò tới các mục tiêu đó. Với Mars chia IVa (không dò sự sống hiện tại), IVb (dò sự sống) và IVc (tiếp cận vùng đặc biệt).</li><li><strong>Category V:</strong> mọi nhiệm vụ đưa mẫu về, tính thêm vào hạng chiều đi; chia “không hạn chế” và “hạn chế” (restricted Earth return).</li></ul><p>Chữ “vùng đặc biệt” (Special Region) chỉ nơi sinh vật Trái Đất có khả năng nhân lên, hoặc nơi có khả năng cao tồn tại sự sống Sao Hỏa hiện tại. Điều kiện sinh sản được COSPAR hiện dùng: hoạt độ nước (water activity) tối thiểu 0,5 và nhiệt độ tối thiểu −28 °C, thay vì chỉ dựa vào sự có mặt của nước lỏng.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Kiểm tra sạch sinh học ống mẫu của Perseverance",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA23718/PIA23718~small.jpg",
+      "caption": "Kỹ sư bảo vệ hành tinh tại JPL lấy mẫu phết bề mặt các mô hình ống chứa mẫu của Perseverance (Mars 2020). Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đếm bào tử: từ chính sách đến phòng sạch",
+      "html": "<p>Với Mars, mọi giới hạn được định nghĩa theo số <strong>bào tử</strong> — thực chất là vi sinh vật hiếu khí sống sót sau xử lý sốc nhiệt 80 °C trong 15 phút, rồi nuôi cấy trên thạch TSA ở 32 °C trong 72 giờ. Chúng được chọn làm “đại diện” cho loài chịu nhiệt thường bám trên phần cứng. Quy trình tiêu chuẩn của NASA lấy mẫu bằng phết hoặc khăn lau, rung siêu âm 2 phút, sốc nhiệt, cấy rồi đếm khuẩn lạc để quy ra bào tử trên mét vuông.</p><p>Bản chính sách quy định cho Category IVa tại Mars: tổng tải sinh học (kể cả phần bên trong và đã bọc kín) không quá 5 × 10⁵ bào tử; riêng bề mặt không quá 3 × 10⁵; mật độ trung bình không quá 300 bào tử/m². Với Category IVb và IVc, hệ thống đổ bộ (hoặc phần phân hệ tiếp xúc mẫu) phải giảm xuống khoảng 30 bào tử; COSPAR ghi chú con số này giả định đã đạt mức sạch IVa rồi giảm thêm ít nhất bốn bậc độ lớn.</p><p>Số liệu thực tế: theo JPL, toàn bộ tải của Mars 2020 khi phóng mang ít hơn 500.000 bào tử; phần cứng hạ cánh (rover, dù, tầng hạ cánh) không quá 300.000 bào tử tổng cộng; riêng rover được phân bổ tối đa 41.000, trải trên toàn bộ bề mặt. Biểu đồ dưới đặt các mức này trên thang log₁₀ (tức 5,70 nghĩa là khoảng 5 × 10⁵ bào tử).</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "log₁₀ số bào tử — giới hạn COSPAR 2024/2026 và Perseverance (JPL)",
+      "caption": "Nguồn: COSPAR Policy on Planetary Protection (SRT 220, 2024; SRT 224, 2026); NASA/JPL, Mars 2020 Biological Cleanliness (planetaryprotection.jpl.nasa.gov).",
+      "chartData": [
+        {
+          "x": "IVa: tổng (5×10⁵)",
+          "y": 5.7
+        },
+        {
+          "x": "IVa: bề mặt (3×10⁵)",
+          "y": 5.48
+        },
+        {
+          "x": "Rover Perseverance (phân bổ 41.000)",
+          "y": 4.61
+        },
+        {
+          "x": "IVb/IVc (30)",
+          "y": 1.48
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ bào tử đến xác suất nhiễm bẩn",
+      "html": "<p>Các con số cho Mars là kết quả của cách tiếp cận dựa trên xác suất mà chính COSPAR nhắc đến: chúng được chọn để đưa xác suất có điều kiện sinh trưởng thích hợp trên Mars về cỡ 10⁻⁴. Dạng tổng quát (kiểu Coleman–Sagan) viết xác suất nhiễm bẩn <em>P</em><sub>c</sub> bằng số sinh vật ban đầu N₀ nhân với tích các xác suất thành phần. Với Thế giới băng, COSPAR nêu rõ các thành phần tối thiểu cần tính: tải sinh học lúc phóng, sống sót khi bay, sống sót trong bức xạ gần thiên thể, xác suất rơi xuống, cơ chế và thời gian vận chuyển tới nước lỏng dưới bề mặt, và sống sót cùng nhân lên sau đó.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Xác suất nhiễm bẩn (dạng rút gọn)",
+      "latex": "\\begin{gathered} P_c = N_0\\,P_{\\text{cruise}}\\,P_{\\text{rad}}\\,P_{\\text{land}}\\,P_{\\text{transfer}}\\,P_{\\text{grow}} \\le 10^{-4} \\\\ N_0=5\\times 10^{5} \\Rightarrow \\prod_i P_i \\le \\dfrac{10^{-4}}{5\\times 10^{5}} = 2\\times 10^{-10} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có lời giải",
+      "html": "<p><strong>Bài toán 1 (ngược).</strong> Một nhiệm vụ mang tải N₀ = 5 × 10⁵ bào tử và phải giữ P<sub>c</sub> ≤ 10⁻⁴ trong thời gian bảo vệ. Khi đó tích mọi xác suất thành phần phải ≤ 10⁻⁴ ÷ (5 × 10⁵) = 2 × 10⁻¹⁰. Nếu năm thành phần bằng nhau, mỗi thành phần phải ≈ (2 × 10⁻¹⁰)<sup>1/5</sup> ≈ 0,011 — tức chỉ khoảng 1% sinh vật “vượt” được mỗi chặng. Đây là phép tính minh hoạ về bậc độ lớn, không phải phân tích của một nhiệm vụ cụ thể; trong thực tế, từng thành phần rất khác nhau và nhiều thông số chỉ biết gần đúng.</p><p><strong>Bài toán 2 (mật độ so với tổng).</strong> Giới hạn mật độ 300 bào tử/m² và giới hạn bề mặt 3 × 10⁵ chỉ trùng nhau khi diện tích là 3 × 10⁵ ÷ 300 = 1.000 m². Một tàu đổ bộ có 10 m² bề mặt bị khống chế bởi mật độ: tối đa 10 × 300 = 3.000 bào tử. Chính mật độ, chứ không phải tổng, mới là ràng buộc “chặt” với phần lớn tàu.</p><p><strong>Bài toán 3 (giảm bốn bậc).</strong> Từ 3 × 10⁵ xuống 30 là hệ số 10⁴, tức n = log₁₀(3 × 10⁵ ÷ 30) = 4 bậc. Với phương pháp giảm nhiệt khô, số bào tử giảm theo hàm mũ; nếu thời gian giảm thập phân là D thì cần t = 4D. Giả sử minh hoạ D = 5 giờ thì t = 20 giờ; giá trị thật phụ thuộc nhiệt độ, độ ẩm và chủng vi sinh vật.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Giảm tải bằng nhiệt khô",
+      "latex": "\\begin{gathered} N(t)=N_0\\,10^{-t/D} \\\\ n=\\log_{10}\\dfrac{3\\times 10^{5}}{30}=4 \\Rightarrow t=4D \\end{gathered}"
+    },
+    {
+      "type": "slider",
+      "title": "Số bào tử còn lại khi bắt đầu từ 3×10⁵ và giảm n bậc độ lớn",
+      "sliderMin": 0,
+      "sliderMax": 6,
+      "sliderStep": 0.5,
+      "sliderFormula": "300000*Math.pow(10,-x)",
+      "sliderLabel": "Số bậc giảm n",
+      "sliderUnit": "bậc"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thế giới băng: tiêu chuẩn 10⁻⁴ và 1.000 năm",
+      "html": "<p>Với các mục tiêu có đại dương ngầm, COSPAR đặt “thời kỳ thăm dò sinh học” (biological exploration period) là 1.000 năm kể từ đầu thế kỷ 21 cho Europa, Enceladus và nay mọi Thế giới băng; với Mars là 50 năm. Trong khoảng đó, xác suất đưa một sinh vật Trái Đất còn sống vào môi trường có nhiệt độ trên giới hạn dưới của sự sống (−28 °C) phải nhỏ hơn 1 × 10⁻⁴ cho mỗi nhiệm vụ. Cả Category III lẫn IV đều phải chứng minh điều này, và các thông số còn nhiều bất định phải được ước lượng bảo thủ.</p><p>Điểm mới của bản 2026: một Thế giới băng được định nghĩa là thiên thể có lớp ngoài cùng chủ yếu là băng nước và đủ khối lượng để gần tròn; mặc định xếp Category III trừ khi nhóm nhiệm vụ chứng minh được xác suất dưới 10⁻⁴ để hạ xuống Category II. Hạng “II*” cũ bị bỏ. Ganymede, Titan và Ceres nay cũng được xét như Thế giới băng. Chính sách còn thêm hướng dẫn cho việc đưa mẫu về từ các thiên thể này, điều trước đây vắng mặt.</p><p>Hệ quả thực tế: Galileo (phóng 18/10/1989) bị huỷ năm 2003 vì đã tìm được bằng chứng đại dương dưới băng Europa; Cassini hạ xuống Sao Thổ năm 2017 sau chuỗi 22 quỹ đạo Grand Finale để tránh va vào Enceladus hoặc Titan. Tàu Europa Clipper, phóng 14/10/2024, sẽ thực hiện 49 lần bay sát Europa sau khi tới Sao Mộc vào tháng 4/2030 — và bị ràng buộc bởi chính các nguyên tắc này.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Europa trong dữ liệu của Galileo",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA16827/PIA16827~medium.jpg",
+      "caption": "Ghép ảnh vùng của Europa (mặt trăng Sao Mộc) từ nhiều lần bay sát của tàu Galileo, phủ trên bản đồ toàn cầu độ phân giải thấp hơn. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhiễm ngược: Category V",
+      "html": "<p>Với mẫu mang về, đích bảo vệ là Trái Đất (và Mặt Trăng). Mẫu từ vật thể được cho là không có sự sống bản địa chỉ chịu hướng dẫn ở chiều đi (“không hạn chế”). “Hạn chế” nghĩa là cấm tuyệt đối va chạm phá huỷ khi trở về, phải cô lập suốt chặng về, “bẻ gãy chuỗi tiếp xúc” với thiên thể đích, và chỉ phân phối mẫu chưa khử trùng sau khi đã thử nghiệm phát hiện sự sống và nguy cơ sinh học hoặc khử trùng được chứng minh.</p><p>Với tiểu thể và Thế giới băng, bản 2026 đưa ra sáu câu hỏi (chưa bao giờ có nước lỏng? chưa bao giờ có nguồn năng lượng cho chuyển hoá? chưa bao giờ đủ chất hữu cơ? từng bị nung trên 160 °C? bức xạ đủ để khử trùng? đã có mẫu tương đương rơi xuống Trái Đất qua thiên thạch?). Chỉ khi cả sáu câu trả lời là “không” hoặc “không chắc” thì mới phải cô lập. Nhờ vậy mỗi nhiệm vụ được đánh giá riêng theo bằng chứng khoa học.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn và tranh luận",
+      "html": "<p>Cần phân biệt “đã xác lập” với “còn bàn”. Đã xác lập: các mức bào tử là quy ước kỹ thuật được hiệu chỉnh từ thực nghiệm, bào tử chịu nhiệt chỉ là <em>đại diện</em>, không đại diện cho mọi loài; ngoài ra bản thân chính sách là hướng dẫn tự nguyện. Còn bất định: giới hạn dưới của sự sống (−28 °C, hoạt độ nước 0,5) có thể thay đổi khi phát hiện vi sinh vật mới; các thông số như vận chuyển qua lớp băng dày hay sống sót trong bức xạ Europa được ước lượng thô; chính COSPAR nhấn mạnh phải dùng giá trị bảo thủ. Với nhiệm vụ có người, chính sách thừa nhận không thể chỉ định mọi khía cạnh quần thể vi sinh mà con người mang theo, nên cần giám sát liên tục và kiểm dịch.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Tàu vũ trụ được khử trùng hoàn toàn.” Không đúng: Category IVa cho phép tới vài trăm nghìn bào tử; chỉ phân hệ tiếp xúc mẫu cho nhiệm vụ dò sự sống mới phải xuống cỡ 30. “Giới hạn 300.000 bào tử là mật độ trên mét vuông.” Sai: 300 bào tử/m² là mật độ, 3×10⁵ là tổng bề mặt. “Các quy định này là luật bắt buộc quốc tế.” Sai: chính sách COSPAR là chuẩn tự nguyện, dựa trên Điều IX của Hiệp ước không gian. “Gặp nước lỏng là phải báo động.” Với Thế giới băng, bản 2026 chuyển ngưỡng cảnh báo từ “có nước lỏng” sang nhiệt độ, vì nước muối đậm đặc có thể lỏng dưới −40 °C nhưng vẫn không cho sinh vật Trái Đất nhân lên."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Sao Hỏa để xem địa hình quanh các điểm đổ bộ và tưởng tượng một tàu chỉ được phép mang vài trăm nghìn bào tử. Sau đó chuyển sang Europa (mặt trăng Sao Mộc) và quan sát lớp băng nứt gãy bề mặt: lớp vỏ này là lá chắn giữa tàu và đại dương mà chính sách nhắm bảo vệ."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Bảo vệ hành tinh có hai chiều: nhiễm xuôi (bảo vệ khoa học về sự sống) và nhiễm ngược (bảo vệ Trái Đất); chuẩn COSPAR là tự nguyện, dựa trên Điều IX Hiệp ước Không gian 1967.",
+        "Mars Category IVa: ≤ 5×10⁵ bào tử tổng, ≤ 3×10⁵ trên bề mặt, ≤ 300 bào tử/m²; IVb/IVc xuống cỡ 30 bào tử (giảm thêm ≥ 4 bậc).",
+        "Với Thế giới băng, phải chứng minh P_c < 10⁻⁴ trong 1.000 năm; bản 2026 đặt mặc định Category III và dùng ngưỡng nhiệt độ −28 °C.",
+        "Mẫu mang về cần cô lập khi cả sáu câu hỏi đánh giá đều là “không” hoặc “không chắc”; nhiều thông số vẫn bất định nên phải ước lượng bảo thủ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>COSPAR — Policy on Planetary Protection (Space Research Today 220, 7/2024): <a href=\"https://cosparhq.cnes.fr/assets/uploads/2024/07/PP-Policy_SRT_220-July-2024.pdf\">https://cosparhq.cnes.fr/assets/uploads/2024/07/PP-Policy_SRT_220-July-2024.pdf</a></li><li>COSPAR — Editorial và Policy bản 2026 (Space Research Today 224, 1/2026): <a href=\"https://cosparhq.cnes.fr/assets/uploads/2026/01/SRT_224_Editorial_PPP-Nov-2025.pdf\">https://cosparhq.cnes.fr/assets/uploads/2026/01/SRT_224_Editorial_PPP-Nov-2025.pdf</a></li><li>NASA/JPL — Mars 2020 Biological Cleanliness (Planetary Protection): <a href=\"https://planetaryprotection.jpl.nasa.gov/resources/pdf/FINAL-Mars-2020-Bio-Cleanliness.pdf\">https://planetaryprotection.jpl.nasa.gov/resources/pdf/FINAL-Mars-2020-Bio-Cleanliness.pdf</a></li><li>NASA Science — Cassini Grand Finale: <a href=\"https://science.nasa.gov/mission/cassini/grand-finale/overview/\">https://science.nasa.gov/mission/cassini/grand-finale/overview/</a></li><li>NASA Science — Galileo: <a href=\"https://science.nasa.gov/mission/galileo/\">https://science.nasa.gov/mission/galileo/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "COSPAR — Policy on Planetary Protection (Space Research Today 220, 7/2024)",
+      "url": "https://cosparhq.cnes.fr/assets/uploads/2024/07/PP-Policy_SRT_220-July-2024.pdf"
+    },
+    {
+      "label": "COSPAR — Editorial và Policy bản 2026 (Space Research Today 224, 1/2026)",
+      "url": "https://cosparhq.cnes.fr/assets/uploads/2026/01/SRT_224_Editorial_PPP-Nov-2025.pdf"
+    },
+    {
+      "label": "NASA/JPL — Mars 2020 Biological Cleanliness (Planetary Protection)",
+      "url": "https://planetaryprotection.jpl.nasa.gov/resources/pdf/FINAL-Mars-2020-Bio-Cleanliness.pdf"
+    },
+    {
+      "label": "NASA Science — Cassini Grand Finale",
+      "url": "https://science.nasa.gov/mission/cassini/grand-finale/overview/"
+    },
+    {
+      "label": "NASA Science — Galileo",
+      "url": "https://science.nasa.gov/mission/galileo/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 2250
+}

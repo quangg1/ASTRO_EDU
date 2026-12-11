@@ -1,0 +1,214 @@
+{
+  "id": "space-exploration__rockets-launch__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tàu phóng năm 2025, nhưng chỉ lên đường tới Sao Hỏa năm 2026",
+      "html": "<p>Ngày 13/11/2025, cặp tàu ESCAPADE của NASA rời Cape Canaveral trên tên lửa New Glenn. Nhưng chúng không bay thẳng tới Sao Hỏa: lúc đó Trái Đất và Sao Hỏa ở hai phía của Mặt Trời, nên hai tàu được đưa vào một quỹ đạo “chờ” quanh điểm Lagrange L2 Mặt Trời–Trái Đất, cách Trái Đất khoảng một triệu dặm. Gần một năm sau, vào ngày 7 và 9/11/2026, chúng quay lại sượt qua Trái Đất, đốt động cơ khoảng chín phút để lao về Sao Hỏa, với kế hoạch vào quỹ đạo ngày 7 và 9/9/2027.</p><p>Chi tiết đó nói lên điều quan trọng: đi tới một hành tinh không chỉ là bài toán “đủ nhiên liệu”, mà còn là bài toán <strong>khi nào</strong>. Bài này đi từ hình học của hai quỹ đạo, qua năng lượng cần để rời Trái Đất, tới biểu đồ “porkchop” mà các nhà thiết kế quỹ đạo thật sự dùng để chọn ngày phóng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Tính chu kỳ giao hội của Trái Đất và Sao Hỏa từ hai chu kỳ quỹ đạo, và hiểu vì sao các cơ hội phóng lặp lại sau khoảng 26 tháng.",
+        "Tính thời gian bay và góc pha của quỹ đạo chuyển tiếp Hohmann, rồi đổi sang năng lượng phóng C3 và Δv cần từ quỹ đạo thấp quanh Trái Đất.",
+        "Đọc biểu đồ porkchop: trục, đường đồng mức C3, kiểu chuyển tiếp Type I và Type II, và số liệu NASA cho cơ hội 2026.",
+        "Nhận ra giới hạn của mô hình quỹ đạo tròn đồng phẳng và các cách linh hoạt hoá cửa sổ phóng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chu kỳ giao hội: vì sao là 26 tháng",
+      "html": "<p>Trái Đất quay quanh Mặt Trời một vòng trong 365,256 ngày, Sao Hỏa trong 686,980 ngày (NASA Planetary Fact Sheet). Trái Đất chạy nhanh hơn, nên cứ một thời gian lại “vượt vòng” Sao Hỏa. Hai hành tinh ở <strong>giao hội</strong> (cùng nằm trên một nửa đường thẳng xuất phát từ Mặt Trời) vào những thời điểm cách nhau một <strong>chu kỳ giao hội</strong> <em>S</em>. Vì mỗi hành tinh quét một góc đều theo thời gian, hiệu tốc độ góc quyết định <em>S</em>.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Chu kỳ giao hội Trái Đất–Sao Hỏa",
+      "latex": "\\begin{gathered} \\frac{1}{S} = \\left|\\frac{1}{P_E} - \\frac{1}{P_M}\\right| \\\\ S = \\frac{1}{1/365.256 - 1/686.980}\\ \\text{d} \\approx 779.9\\ \\text{d} \\approx 2.135\\ \\text{yr} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Kiểm tra bằng thanh trượt",
+      "html": "<p>Kết quả 779,9 ngày trùng với giá trị 779,94 ngày trong NASA Planetary Fact Sheet và 779,935 ngày trong cẩm nang NASA/TM-2010-216764. Thanh trượt bên dưới tính chu kỳ giao hội theo năm khi biết chu kỳ quỹ đạo của một hành tinh ngoài (đơn vị năm, lấy chu kỳ của Trái Đất là 1). Thử 1,881 (Sao Hỏa) rồi 11,86 (Sao Mộc): hành tinh càng chậm thì chu kỳ giao hội càng gần 1 năm, nghĩa là cơ hội phóng tới Sao Mộc lặp lại chỉ sau khoảng 13 tháng.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Chu kỳ giao hội (năm) theo chu kỳ quỹ đạo của hành tinh ngoài",
+      "sliderMin": 1.1,
+      "sliderMax": 30,
+      "sliderStep": 0.01,
+      "sliderFormula": "1 / Math.abs(1 - 1 / x)",
+      "sliderLabel": "Chu kỳ quỹ đạo của hành tinh đích (năm)",
+      "sliderUnit": "năm"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thời gian bay và góc pha của quỹ đạo Hohmann",
+      "html": "<p>Quỹ đạo chuyển tiếp Hohmann là nửa elip tiếp xúc quỹ đạo Trái Đất ở một đầu và quỹ đạo Sao Hỏa ở đầu kia. Với bán trục lớn Sao Hỏa 1,5237 AU, bán trục lớn của elip chuyển tiếp là trung bình cộng 1 và 1,5237, tức khoảng 1,262 AU. Định luật Kepler thứ ba (<em>T</em> tính bằng năm, <em>a</em> bằng AU thì <em>T</em><sup>2</sup> = <em>a</em><sup>3</sup>) cho chu kỳ của elip này là 1,417 năm, hay khoảng 517,7 ngày; tàu chỉ đi nửa elip nên mất khoảng <strong>259 ngày</strong>. Con số này khớp với bài tính của NASA Goddard (khoảng 8,5 tháng).</p><p>Trong 259 ngày đó Sao Hỏa tiếp tục chạy quanh Mặt Trời một góc 360° × 259/686,98 ≈ 135,7°. Để tàu và Sao Hỏa gặp nhau ở đầu kia của elip (cách điểm phóng 180°), lúc phóng Sao Hỏa phải đi trước Trái Đất một <strong>góc pha</strong> 180° − 135,7° ≈ <strong>44°</strong>, gần với mức khoảng 45° trong bài tính của NASA Goddard.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Thời gian bay và góc pha Hohmann cho Sao Hỏa",
+      "latex": "\\begin{gathered} a_t = \\frac{1 + a_M}{2} \\approx 1.262\\ \\text{AU},\\quad t_H = \\frac{1}{2} a_t^{3/2} \\approx 0.709\\ \\text{yr} \\approx 259\\ \\text{d} \\\\ \\varphi = 180^\\circ - 360^\\circ \\frac{t_H}{P_M} \\approx 180^\\circ - 135.7^\\circ \\approx 44^\\circ \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Góc pha theo bán kính quỹ đạo đích",
+      "html": "<p>Cùng một công thức áp dụng cho mọi hành tinh. Thanh trượt dưới đây tính góc pha φ (độ) khi bán trục lớn của hành tinh đích là <em>a</em> (AU). Đặt <em>a</em> = 1,524 cho kết quả cỡ 44°; đặt 5,2 (Sao Mộc) cho khoảng 97°; đặt 0,72 (Sao Kim) cho khoảng −54°, dấu âm nghĩa là Sao Kim phải ở <em>phía sau</em> Trái Đất lúc phóng.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Góc pha Hohmann φ (độ) theo bán trục lớn quỹ đạo hành tinh đích",
+      "sliderMin": 0.5,
+      "sliderMax": 10,
+      "sliderStep": 0.01,
+      "sliderFormula": "180 - 180 * Math.pow((1 + x) / 2, 1.5) / Math.pow(x, 1.5)",
+      "sliderLabel": "Bán trục lớn của hành tinh đích (AU)",
+      "sliderUnit": "độ"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Năng lượng phóng C3 và Δv từ quỹ đạo thấp",
+      "html": "<p>Thời điểm phóng quyết định <em>năng lượng</em> cần có. Tàu phải thoát khỏi Trái Đất với <strong>vận tốc dư</strong> <em>v</em><sub>∞</sub> so với Trái Đất, và các nhà thiết kế dùng <strong>năng lượng đặc trưng C3 = <em>v</em><sub>∞</sub><sup>2</sup></strong> (km²/s²). Trong mô hình quỹ đạo tròn, đồng phẳng, Trái Đất có vận tốc quỹ đạo 29,78 km/s; ở điểm cận nhật của elip Hohmann, tàu cần 29,78 × √(2 × 1,5237 / 2,5237) ≈ 32,73 km/s, nên <em>v</em><sub>∞</sub> ≈ 2,94 km/s và C3 ≈ 8,67 km²/s².</p><p>Từ quỹ đạo tròn cao 407 km (vận tốc 7,665 km/s), vận tốc cần để thoát với <em>v</em><sub>∞</sub> đó là √(C3 + 2μ/<em>r</em>) ≈ 11,23 km/s, nên cú đốt rời quỹ đạo cần Δv ≈ <strong>3,57 km/s</strong>. Cẩm nang NASA/TM-2010-216764 tính toán đầy đủ hơn (quỹ đạo thật, có độ lệch tâm) và cho C3 tối thiểu cho cơ hội 2026 là 9,144 km²/s², tương ứng Δv khoảng 3,59 km/s — rất gần xấp xỉ tròn.</p>"
+    },
+    {
+      "type": "math",
+      "title": "C3 và Δv rời quỹ đạo từ độ cao 407 km",
+      "latex": "\\begin{gathered} v_\\infty = v_E\\left(\\sqrt{\\tfrac{2a_M}{1+a_M}} - 1\\right) \\approx 2.94\\ \\text{km/s},\\quad C_3 = v_\\infty^2 \\approx 8.67\\ \\text{km}^2/\\text{s}^2 \\\\ \\Delta v = \\sqrt{C_3 + \\tfrac{2\\mu}{r}} - \\sqrt{\\tfrac{\\mu}{r}} \\approx 11.23 - 7.67 \\approx 3.57\\ \\text{km/s} \\end{gathered}"
+    },
+    {
+      "type": "image",
+      "title": "Mars 2020 rời bệ phóng trên Atlas V",
+      "imageUrl": "https://images-assets.nasa.gov/image/KSC-20200730-PH-FMX01_0036/KSC-20200730-PH-FMX01_0036~medium.jpg",
+      "caption": "Tên lửa Atlas V 541 mang tàu Perseverance của sứ mệnh Mars 2020 cất cánh từ Cape Canaveral ngày 30/7/2020, trong cửa sổ phóng của cơ hội 2020. Ảnh: NASA/Frank Michaux (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Porkchop plot: bản đồ của mọi cặp ngày phóng–ngày đến",
+      "html": "<p>Mỗi cặp (ngày rời Trái Đất, ngày tới Sao Hỏa) xác định một quỹ đạo duy nhất giữa hai vị trí hành tinh vào hai ngày đó, và với quỹ đạo ấy ta tính được C3 và vận tốc dư lúc tới. <strong>Biểu đồ porkchop</strong> vẽ các đường đồng mức của chúng trên mặt phẳng này, cộng thêm các đường chéo thời gian bay. Trong cẩm nang của NASA Glenn, mỗi biểu đồ phủ 160 ngày ngày phóng và 400 ngày ngày đến, cắt ở C3 = 50 km²/s², vì trên mức đó cú đốt rời Trái Đất quá lớn.</p><p>Hai “vùng trũng” xuất hiện: <strong>Type I</strong> khi tàu đi một góc nhật tâm nhỏ hơn 180° (đến sớm, thời gian bay ngắn) và <strong>Type II</strong> khi đi góc lớn hơn 180° (đến muộn; ở 9 trong 10 cơ hội 2026–2045, C3 tối ưu của Type II thấp hơn). Cho cơ hội 2026, cẩm nang cho: Type I tối ưu C3 = 11,11 km²/s², phóng 14/11/2026, tới 9/8/2027 (268 ngày), vận tốc dư lúc tới 2,915 km/s; Type II tối ưu C3 = 9,144 km²/s², phóng 31/10/2026, tới 19/8/2027 (292 ngày), vận tốc dư lúc tới 2,729 km/s. Cẩm nang giả định xuất phát từ quỹ đạo tròn cao 407 km.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "C3 tối thiểu (km²/s²) của cơ hội phóng tới Sao Hỏa, 2026–2045 — NASA/TM-2010-216764",
+      "caption": "Nguồn: Burke, Falck, McGuire (2010), NASA/TM-2010-216764, Table 1 — C3 tối ưu cho chuyển tiếp ballistic Trái Đất–Sao Hỏa, xuất phát từ quỹ đạo tròn 407 km.",
+      "chartData": [
+        {
+          "x": "2026",
+          "y": 9.144
+        },
+        {
+          "x": "2028",
+          "y": 8.928
+        },
+        {
+          "x": "2031",
+          "y": 8.237
+        },
+        {
+          "x": "2033",
+          "y": 7.781
+        },
+        {
+          "x": "2035",
+          "y": 10.19
+        },
+        {
+          "x": "2037",
+          "y": 14.84
+        },
+        {
+          "x": "2039",
+          "y": 12.17
+        },
+        {
+          "x": "2041",
+          "y": 9.818
+        },
+        {
+          "x": "2043",
+          "y": 8.969
+        },
+        {
+          "x": "2045",
+          "y": 8.587
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao các cơ hội không giống nhau",
+      "html": "<p>Biểu đồ cho thấy C3 tối thiểu dao động từ 7,78 km²/s² (cơ hội 2033) đến 14,84 km²/s² (2037), khác nhau gần gấp đôi. Nguyên nhân là quỹ đạo thật không tròn và không đồng phẳng: Sao Hỏa có độ lệch tâm 0,0935, khoảng cách tới Mặt Trời từ 206,65 đến 249,26 triệu km, và vận tốc quỹ đạo từ 21,97 đến 26,50 km/s (NASA Fact Sheet). Theo cẩm nang, ở cơ hội 2035 chuyến Type II sẽ tới gần điểm viễn nhật của Sao Hỏa nên đòi hỏi C3 lớn, và Type I (10,19) trở thành lựa chọn tối ưu duy nhất trong cả chuỗi; Trái Đất và Sao Hỏa gần như trở về cùng vị trí tương đối sau 7–8 chu kỳ giao hội, tức 15–17 năm.</p><p>Giới hạn của cách tiếp cận này cũng cần nêu rõ. Các biểu đồ trong cẩm nang là <em>ballistic</em> (chỉ một cú đốt ban đầu, rồi bay tự do) nên chưa tính chỉnh quỹ đạo giữa đường, cú đốt vào quỹ đạo Sao Hỏa, ràng buộc hạ cánh, liên lạc hay thời tiết. Ngoài ra, cửa sổ phóng thực tế còn bị giới hạn theo ngày và giờ: tuỳ nhiệm vụ, nó có thể chỉ kéo dài vài phút hoặc tới vài tuần.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ thực tế: Mars 2020 và ESCAPADE",
+      "html": "<p>Perseverance cất cánh ngày 30/7/2020 lúc 7:50 EDT và hạ cánh vào ngày 18/2/2021: 203 ngày, ngắn hơn đáng kể so với 259 ngày của Hohmann. Đó là một chuyển tiếp nhanh (đi góc nhật tâm nhỏ hơn 180°, kiểu Type I), thường đòi hỏi C3 cao hơn mức tối thiểu. NASA nhấn mạnh rằng nếu lỡ cửa sổ, tàu sẽ phải nằm chờ khoảng hai năm đến cơ hội kế tiếp.</p><p>ESCAPADE chọn cách khác: thay vì chờ, tàu phóng sớm vào quỹ đạo chờ quanh L2 rồi dùng một lần sượt Trái Đất có đốt động cơ để lấy năng lượng. Nhà thiết kế mô tả cách này cho phép phóng “gần như bất cứ lúc nào”, đổi lại tổng thời gian từ lúc phóng (11/2025) đến lúc tới Sao Hỏa (9/2027) kéo dài gần hai năm. Đây là minh hoạ rằng cửa sổ phóng không phải định luật tự nhiên mà là kết quả của một bài toán tối ưu nhiều ràng buộc.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“26 tháng là thời gian bay tới Sao Hỏa.” Không đúng: 26 tháng là chu kỳ giao hội, tức khoảng cách giữa hai cơ hội phóng; chuyến bay Hohmann kéo dài khoảng 259 ngày, còn Mars 2020 bay 203 ngày. Hiểu nhầm khác: “Phóng khi Sao Hỏa gần Trái Đất nhất.” Thực ra lúc phóng Sao Hỏa còn đi trước Trái Đất khoảng 44° trên quỹ đạo và khoảng cách còn rất xa; khoảng cách giữa hai hành tinh từ 54,6 đến 401,4 triệu km và tàu gặp Sao Hỏa sau gần chín tháng. Cuối cùng, “quỹ đạo C3 thấp nhất cũng là nhanh nhất” là sai: Type II tiết kiệm năng lượng nhưng chậm hơn Type I."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Sao Hỏa, bật hiển thị quỹ đạo, rồi so sánh vị trí Trái Đất và Sao Hỏa quanh Mặt Trời ở những thời điểm khác nhau. Hãy tìm lúc Sao Hỏa đi trước Trái Đất một góc cỡ 44° và ước lượng sau bao lâu thì Trái Đất bắt kịp lại."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Chu kỳ giao hội Trái Đất–Sao Hỏa là 1/|1/365,256 − 1/686,980| ≈ 779,9 ngày (~26 tháng); các cơ hội phóng lặp lại theo chu kỳ đó.",
+        "Hohmann cho Sao Hỏa mất khoảng 259 ngày và cần Sao Hỏa đi trước Trái Đất khoảng 44° lúc phóng.",
+        "C3 = v∞²; mô hình tròn cho C3 ≈ 8,7 km²/s² (Δv ≈ 3,6 km/s từ quỹ đạo 407 km), còn cẩm nang NASA cho tối thiểu 9,144 km²/s² năm 2026.",
+        "Biểu đồ porkchop là bản đồ C3 theo ngày phóng–ngày đến; Type I nhanh hơn, Type II tiết kiệm năng lượng hơn, và C3 tối ưu thay đổi từ 7,8 đến 14,8 km²/s² giữa các cơ hội.",
+        "Mô hình ballistic bỏ qua nhiều ràng buộc thực; ESCAPADE cho thấy có thể linh hoạt hoá cửa sổ bằng quỹ đạo chờ và sượt Trái Đất."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Mars Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li><li>Burke, Falck, McGuire (2010), NASA/TM-2010-216764 — Interplanetary Mission Design Handbook: Earth-to-Mars Mission Opportunities 2026 to 2045: <a href=\"https://ntrs.nasa.gov/citations/20100037210\">https://ntrs.nasa.gov/citations/20100037210</a></li><li>NASA Goddard — Flight to Mars: Calculations: <a href=\"https://pwg.gsfc.nasa.gov/stargaze/Smars2.htm\">https://pwg.gsfc.nasa.gov/stargaze/Smars2.htm</a></li><li>NASA Science — ESCAPADE completes powered Earth flybys: <a href=\"https://science.nasa.gov/science-research/heliophysics/nasas-escapade-completes-powered-earth-flybys-now-en-route-to-mars/\">https://science.nasa.gov/science-research/heliophysics/nasas-escapade-completes-powered-earth-flybys-now-en-route-to-mars/</a></li><li>NASA Science — Successful Launch Sends Perseverance on Seven-Month Journey to Mars: <a href=\"https://science.nasa.gov/blogs/perseverance-mars-rover/2020/07/30/successful-launch-sends-perseverance-on-seven-month-journey-to-mars/\">https://science.nasa.gov/blogs/perseverance-mars-rover/2020/07/30/successful-launch-sends-perseverance-on-seven-month-journey-to-mars/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Mars Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+    },
+    {
+      "label": "NASA/TM-2010-216764 — Earth-to-Mars Mission Opportunities 2026 to 2045",
+      "url": "https://ntrs.nasa.gov/citations/20100037210"
+    },
+    {
+      "label": "NASA Goddard — Flight to Mars: Calculations",
+      "url": "https://pwg.gsfc.nasa.gov/stargaze/Smars2.htm"
+    },
+    {
+      "label": "NASA Science — ESCAPADE completes powered Earth flybys",
+      "url": "https://science.nasa.gov/science-research/heliophysics/nasas-escapade-completes-powered-earth-flybys-now-en-route-to-mars/"
+    },
+    {
+      "label": "NASA Science — Perseverance launch (30/7/2020)",
+      "url": "https://science.nasa.gov/blogs/perseverance-mars-rover/2020/07/30/successful-launch-sends-perseverance-on-seven-month-journey-to-mars/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1848
+}

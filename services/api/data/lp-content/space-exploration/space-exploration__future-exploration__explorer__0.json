@@ -1,0 +1,150 @@
+{
+  "id": "space-exploration__future-exploration__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đừng mang theo thứ có thể tự làm ra",
+      "html": "<p>Để đưa bốn phi hành gia từ bề mặt Sao Hỏa trở lại quỹ đạo, theo ước tính của NASA/JPL cần khoảng 7 tấn nhiên liệu và tới <strong>25 tấn ôxi</strong> để đốt nhiên liệu đó. Nếu mọi thứ phải mang từ Trái Đất thì khối lượng lên tới hàng chục tấn chỉ để quay về. Thiết bị MOXIE trên rover Perseverance từng làm ra ôxi trên Sao Hỏa, nhưng lần đầu nó chỉ tạo được 5,4 gam, đủ cho một phi hành gia thở khoảng 10 phút. Khoảng cách từ 5,4 gam đến 25 tấn chính là bài toán của <strong>ISRU</strong>.</p><p>ISRU (in-situ resource utilization, khai thác tài nguyên tại chỗ) là cách “sống nhờ đất”: lấy nước, khí và khoáng chất sẵn có trên Mặt Trăng, Sao Hỏa để làm nhiên liệu, nước uống, khí thở và vật liệu xây dựng. Bài này đi từ cơ chế hóa học đến những phép tính độ lớn, và tách rõ cái đã chứng minh với cái mới là hy vọng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "ISRU là gì và vì sao nó thay đổi bài toán khối lượng của các chuyến đi xa.",
+        "Cách MOXIE tách ôxi từ khí CO₂ của Sao Hỏa, kèm kết quả đo thật.",
+        "Cách lấy ôxi và nước trên Mặt Trăng: từ đất đá (regolith) và từ băng ở vùng cực.",
+        "Tự tính được lượng CO₂ cần xử lý và lượng đất cần đào cho một nhu cầu cụ thể."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao Hỏa: tách ôxi từ CO₂",
+      "html": "<p>Sao Hỏa là một hành tinh dạng Trái Đất (hành tinh đá có bề mặt rắn) nhưng khí quyển của nó rất khác: gồm 95,1% CO₂ theo thể tích (Mars Fact Sheet của NASA), mỗi phân tử CO₂ chứa hai nguyên tử ôxi. MOXIE tách một nguyên tử ôxi ra khỏi mỗi phân tử, thải khí CO (cacbon monôxit) và giữ lại ôxi. Quá trình cần nhiệt độ khoảng <strong>800 °C</strong>, nên thiết bị có lò nung nhỏ; phản ứng tổng quát là 2CO₂ → 2CO + O₂.</p><p>MOXIE (cỡ một lò vi sóng) hoạt động 16 lần từ ngày 20/4/2021 đến ngày 7/8/2023, ở nhiều điều kiện khác nhau trong suốt một năm Sao Hỏa. Kết quả: tổng cộng <strong>122 gam</strong> ôxi, công suất cao nhất <strong>12 gam mỗi giờ</strong> (gấp đôi mục tiêu ban đầu) với độ tinh khiết từ 98% trở lên. Lần chạy đầu tạo 5,4 gam, lần cuối 9,8 gam. Đây là bằng chứng <em>khả thi</em>, không phải năng lực thật sự: bước tiếp theo, theo NASA, là hệ thống quy mô đầy đủ gồm máy tạo ôxi và cách hóa lỏng, lưu trữ ôxi.</p>"
+    },
+    {
+      "type": "image",
+      "title": "MOXIE được lắp vào bụng rover Perseverance",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA24203/PIA24203~medium.jpg",
+      "caption": "Thiết bị MOXIE mạ vàng đã lắp trong rover Perseverance. Ống trắng lớn trên đỉnh hút không khí Sao Hỏa giàu CO₂ đã lọc. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính toán: 25 tấn ôxi cần bao nhiêu CO₂?",
+      "html": "<p>Từ phản ứng 2CO₂ → 2CO + O₂: 2 phân tử CO₂ (2 × 44 = 88 đơn vị khối lượng nguyên tử) cho ra 1 phân tử O₂ (32). Vậy mỗi kilôgam ôxi cần khoảng 2,75 kg CO₂. Với 25 tấn ôxi, ta cần 25 × 2,75 = <strong>68,75 tấn CO₂</strong>.</p><p>Khí ở bề mặt Sao Hỏa loãng: áp suất 6,36 mb (636 Pa), nhiệt độ trung bình 214 K. Theo phương trình khí lý tưởng, mật độ CO₂ ≈ 0,0157 kg/m³, vậy 68.750 kg tương ứng khoảng 4,4 triệu m³ khí, bằng hơn 1.700 bể bơi Olympic (mỗi bể 2.500 m³). Đó là lý do hệ thống thật cần máy nén và nén khí trước khi xử lý.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Khối lượng CO₂ và mật độ khí ở bề mặt Sao Hỏa",
+      "latex": "\\begin{gathered} 2\\,\\text{CO}_2 \\rightarrow 2\\,\\text{CO} + \\text{O}_2 \\\\ m_{\\text{CO}_2}=m_{\\text{O}_2}\\cdot\\dfrac{2\\times 44}{32}=2{,}75\\,m_{\\text{O}_2} \\\\ \\rho=\\dfrac{PM}{RT}=\\dfrac{636\\times 0{,}044}{8{,}314\\times 214}\\approx 0{,}0157\\ \\text{kg/m}^{3} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Giải thích ký hiệu và thử với thanh trượt",
+      "html": "<p>P là áp suất (pascal), M là khối lượng mol của CO₂ (0,044 kg/mol), R là hằng số khí 8,314 J/(mol·K), T là nhiệt độ (kelvin). Tiếp theo là một thí nghiệm tưởng tượng: nếu chạy liên tục 24 giờ mỗi ngày ở công suất đỉnh 12 g/giờ của MOXIE, một thiết bị cần 25.000.000 ÷ 12 ÷ 24 ≈ 86.800 ngày (khoảng 238 năm) để làm đủ 25 tấn ôxi. Kéo thanh trượt để xem cần bao nhiêu thiết bị như vậy để làm xong trong thời gian ngắn hơn. Đây là phép tính lý tưởng: MOXIE thật chỉ chạy gián đoạn, và hệ thống thật còn cần điện, làm lạnh và lưu trữ.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Số ngày để làm 25 tấn ôxi nếu chạy liên tục (ngày), theo số thiết bị cỡ MOXIE",
+      "sliderMin": 1,
+      "sliderMax": 300,
+      "sliderStep": 1,
+      "sliderFormula": "86806/x",
+      "sliderLabel": "Số thiết bị cỡ MOXIE (12 g/giờ mỗi thiết bị) → số ngày",
+      "sliderUnit": "ngày"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mặt Trăng: ôxi trong đất và nước trong bóng tối",
+      "html": "<p>Mặt Trăng có hai nguồn tài nguyên khác Sao Hỏa. Thứ nhất là đất đá bề mặt (<strong>regolith</strong>, lớp bụi và mảnh đá vỡ do va chạm phủ gần như toàn bộ Mặt Trăng). Theo ESA, regolith chứa khoảng 40–45% ôxi theo khối lượng, nhưng ôxi này bị khoá trong khoáng chất với sắt và titan nên không thở được. Các <strong>mare</strong> (biển Mặt Trăng, những đồng bằng tối do dung nham lấp đầy các bồn va chạm từ 4,2 đến 1,2 tỉ năm trước) khác với cao nguyên sáng về thành phần đá (theo NASA), nên lượng ôxi và kim loại thu được cũng sẽ khác nhau tuỳ nơi chọn. Phương pháp ESA thử nghiệm là điện phân muối nóng chảy: đất nằm trong canxi clorua nóng chảy ở khoảng 950 °C, dòng điện kéo ôxi ra khỏi khoáng chất và để lại hỗn hợp kim loại (có thể in 3D thành vật liệu xây dựng). Đây mới ở mức phòng thí nghiệm với đất giả lập và mẫu Apollo, chưa chạy trên Mặt Trăng.</p><p>Thứ hai là <strong>băng nước</strong> trong các hố vùng cực không bao giờ được Mặt Trời chiếu tới. NASA ghi nhận nồng độ băng cao ở đó; trong bóng tối nhiệt độ xuống khoảng −173 °C, còn dưới nắng bề mặt nóng tới khoảng 127 °C. Có nước là có thể điện phân thành hiđrô và ôxi, tức là vừa có khí thở vừa có thành phần nhiên liệu.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Thử nghiệm làm nóng chảy đất Mặt Trăng giả lập để lấy ôxi",
+      "imageUrl": "https://images-assets.nasa.gov/image/KSC-20201029-PH-CSH01_0027/KSC-20201029-PH-CSH01_0027~medium.jpg",
+      "caption": "Nhóm dự án GaLORE (Gaseous Lunar Oxygen from Regolith Electrolysis) kiểm tra thiết bị làm nóng chảy đất Mặt Trăng tại Trung tâm Vũ trụ Kennedy của NASA, tháng 10/2020. Ảnh: NASA/Cory Huston (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính toán: một người cần bao nhiêu đất?",
+      "html": "<p>NASA cho biết 5,4 gam ôxi đủ cho một phi hành gia khoảng 10 phút hoạt động bình thường, tức khoảng 0,54 g/phút. Một ngày là 1.440 phút, vậy nhu cầu xấp xỉ 0,54 × 1.440 ≈ 778 g/ngày, và một năm cần 0,778 × 365 ≈ <strong>284 kg</strong> ôxi. Nếu regolith chứa 45% ôxi và ta lấy được toàn bộ, lượng đất cần xử lý là 284 ÷ 0,45 ≈ 631 kg. Thực tế hiệu suất không đạt 100% nên cần nhiều hơn, như thanh trượt dưới đây cho thấy. Con số này chưa tính ôxi cho nhiên liệu, thứ cần lượng lớn hơn nhiều.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Khối lượng đất Mặt Trăng cần xử lý cho ôxi một người trong một năm (kg), theo hiệu suất tách ôxi (%)",
+      "sliderMin": 10,
+      "sliderMax": 100,
+      "sliderStep": 1,
+      "sliderFormula": "63111/x",
+      "sliderLabel": "Hiệu suất tách ôxi (%) → kg đất mỗi năm (giả sử regolith chứa 45% ôxi)",
+      "sliderUnit": "kg"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đã làm và kế hoạch",
+      "html": "<p><strong>Đã làm:</strong> MOXIE (2021–2023) chứng minh việc tạo ôxi từ khí quyển Sao Hỏa là khả thi; ESA đã có nhà máy thử nghiệm làm ôxi từ đất Mặt Trăng giả lập trong phòng thí nghiệm (khai trương tháng 1/2020). <strong>Chưa làm:</strong> chưa có hệ thống ISRU quy mô đầy đủ nào hoạt động trên Mặt Trăng hay Sao Hỏa, và chưa có nhà máy khai thác băng. Ngay cả các hệ thống tương lai cũng đối mặt thách thức về điện, nhiệt độ cực đoan, bụi mài mòn và khai thác băng ở vùng tối. Mọi mốc triển khai trong tương lai chỉ nên xem là hy vọng cho đến khi thiết bị thật hạ cánh và hoạt động.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“MOXIE đã cung cấp ôxi cho phi hành gia.” Không phải: nó làm ra 122 gam trong cả sứ mệnh, đó là một thí nghiệm công nghệ chứ không phải nguồn cung khí thở. “Có băng nước trên Mặt Trăng nghĩa là có nhiên liệu sẵn.” Chưa hẳn: nước còn phải được khai thác, tinh lọc và điện phân bằng điện, mà nhiệt độ vùng tối thấp tới −173 °C. “ISRU thay hoàn toàn đồ tiếp tế từ Trái Đất.” Không: nó chỉ giảm bớt khối lượng phải mang theo; thiết bị ISRU đầu tiên vẫn phải do tàu từ Trái Đất đưa tới."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trăng để phân biệt các vùng tối (mare) với cao nguyên sáng, rồi nhìn các cực để hình dung nơi có hố không bao giờ thấy Mặt Trời. Sau đó chuyển sang Sao Hỏa và nhớ rằng bầu khí quyển 95% CO₂ của nó là “nguyên liệu” của MOXIE."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "ISRU giúp giảm khối lượng phải mang từ Trái Đất; chuyến lên quỹ đạo từ Sao Hỏa với 4 người cần khoảng 7 tấn nhiên liệu và 25 tấn ôxi (ước tính NASA/JPL).",
+        "MOXIE tách ôxi từ CO₂ ở khoảng 800 °C: 16 lần chạy, tổng 122 g, tối đa 12 g/giờ, độ tinh khiết từ 98%. Để làm 25 tấn cần khoảng 68,75 tấn CO₂.",
+        "Trên Mặt Trăng, regolith chứa khoảng 40–45% ôxi theo khối lượng (cần điện phân ở khoảng 950 °C) và có băng ở các hố cực.",
+        "Hiện mới ở mức chứng minh nguyên lý và thử nghiệm phòng thí nghiệm; chưa có hệ thống quy mô đầy đủ trên bất kỳ thiên thể nào."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA — NASA's Oxygen-Generating Experiment MOXIE Completes Mars Mission: <a href=\"https://www.nasa.gov/missions/mars-2020-perseverance/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/\">https://www.nasa.gov/missions/mars-2020-perseverance/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/</a></li><li>NASA — Perseverance Mars Rover Extracts First Oxygen from Red Planet: <a href=\"https://www.nasa.gov/press-release/nasa-s-perseverance-mars-rover-extracts-first-oxygen-from-red-planet\">https://www.nasa.gov/press-release/nasa-s-perseverance-mars-rover-extracts-first-oxygen-from-red-planet</a></li><li>ESA — Turning Moon dust into oxygen: <a href=\"https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Turning_Moon_dust_into_oxygen\">https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Turning_Moon_dust_into_oxygen</a></li><li>NASA Science — Moon Facts: <a href=\"https://science.nasa.gov/moon/facts/\">https://science.nasa.gov/moon/facts/</a></li><li>NASA Goddard (NSSDCA) — Mars Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA — NASA's Oxygen-Generating Experiment MOXIE Completes Mars Mission",
+      "url": "https://www.nasa.gov/missions/mars-2020-perseverance/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/"
+    },
+    {
+      "label": "NASA — Perseverance Mars Rover Extracts First Oxygen from Red Planet",
+      "url": "https://www.nasa.gov/press-release/nasa-s-perseverance-mars-rover-extracts-first-oxygen-from-red-planet"
+    },
+    {
+      "label": "ESA — Turning Moon dust into oxygen",
+      "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Turning_Moon_dust_into_oxygen"
+    },
+    {
+      "label": "NASA Science — Moon Facts",
+      "url": "https://science.nasa.gov/moon/facts/"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Mars Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1491
+}

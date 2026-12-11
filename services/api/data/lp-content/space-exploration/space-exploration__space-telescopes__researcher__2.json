@@ -1,0 +1,181 @@
+{
+  "id": "space-exploration__space-telescopes__researcher__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một ngôi sao, hai kính, một kết luận",
+      "html": "<p>Vệ tinh TESS thấy một ngôi sao mờ đi chừng 0,2% mỗi 19 giờ: một hành tinh đi ngang trước mặt nó. Nhưng một cái bóng chỉ cho biết hành tinh to cỡ nào. Muốn biết nó nặng bao nhiêu, rắn hay khí, phải chờ một phổ kế đặt trên mặt đất đo ngôi sao bị kéo lắc lư vài mét mỗi giây. Chỉ khi ghép hai phép đo ta mới biết khối lượng riêng — và mới đáng tốn thời gian của một kính vũ trụ để nhìn khí quyển của nó.</p><p>Câu chuyện “kính không gian đối đầu kính mặt đất” là sai ngay từ cách đặt vấn đề. Phần lớn khoa học hiện nay nằm ở chỗ chúng bổ sung cho nhau. Bài này định lượng sự bổ sung đó: mỗi bên mạnh ở đâu, những phép tính đứng sau, ba ví dụ phối hợp có số liệu, và những giới hạn thực tế.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "So sánh định lượng khẩu độ, độ phân giải nhiễu xạ và thời gian phơi sáng giữa kính mặt đất và kính không gian.",
+        "Phương trình biên độ vận tốc xuyên tâm và cách ghép với phép đo chuyển động của TESS để ra khối lượng riêng hành tinh.",
+        "Ba ví dụ phối hợp có thật: TESS với phổ kế mặt đất, Euclid với ảnh mặt đất, Gaia với quang phổ mặt đất.",
+        "Giới hạn của việc phối hợp: hiệu chuẩn chéo, lịch quan sát và thời điểm hoạt động của từng thiết bị."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mỗi nền tảng mạnh ở đâu",
+      "html": "<p>Kính mặt đất thắng ở <strong>khẩu độ và khả năng nâng cấp</strong>. Gương của Kính Cực Lớn (ELT) của ESO có đường kính 39 m và gồm 798 mảnh; theo lịch trình ESO hiện hành, kính sẽ có lần quan sát thử đầu tiên vào năm 2029 và thiết bị khoa học đầu tiên cho dữ liệu vào tháng 12/2030. Phổ kế đặt cạnh kính có thể to, nặng, được thay mới nhiều lần, thứ không thể có trên kính vũ trụ. Quang học thích ứng (adaptive optics) với sao laser giúp khử phần lớn nhiễu loạn khí quyển, đưa độ phân giải gần giới hạn nhiễu xạ.</p><p>Kính không gian thắng ở <strong>độ ổn định và dải phổ</strong>. Khí quyển (atmosphere) hấp thụ gần hết tia cực tím và nhiều dải hồng ngoại, tự phát sáng ở hồng ngoại, và làm cho dạng hình ảnh sao (PSF) thay đổi từng giây. Trên quỹ đạo, PSF ổn định và được mô hình hóa tốt, nền trời tối, và có thể nhìn liên tục một vùng trời trong nhiều ngày, đặc điểm quyết định cho phép đo trắc quang chính xác và đường cong ánh sáng.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Quang học thích ứng: một ngôi sao nhân tạo để đo nhiễu loạn",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Yepun%27s_Laser_Guide_Star_%28abrightnightatvlt%29.jpg/1280px-Yepun%27s_Laser_Guide_Star_%28abrightnightatvlt%29.jpg",
+      "caption": "Tia laser màu cam tạo “sao nhân tạo” ở tầng cao khí quyển, phát ra từ Yepun, một trong bốn kính 8,2 m của VLT trên Cerro Paranal (Chile); vệt sao là do Trái Đất quay. Ảnh: ESO/F. Char (CC BY 4.0).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai phép so sánh bằng số",
+      "html": "<p>Khi nhiễu chủ yếu đến từ nền trời (background-limited) và nguồn là điểm sáng, tỷ số tín hiệu trên nhiễu của một phép phơi sáng tỷ lệ với D√t/θ: D là khẩu độ, t là thời gian phơi sáng, θ là kích thước ảnh sao (PSF) trên trời, vì nền chiếm diện tích tỷ lệ với θ². Nghịch đảo ra thời gian cần thiết để đạt cùng S/N.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Thời gian phơi sáng cần thiết và giới hạn nhiễu xạ",
+      "latex": "\\begin{gathered} \\frac{S}{N}\\propto\\frac{D\\sqrt{t}}{\\theta}\\;\\Rightarrow\\;t\\propto\\frac{\\theta^{2}}{D^{2}} \\\\ \\theta_{\\text{diff}}\\approx 1.22\\,\\frac{\\lambda}{D} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính",
+      "html": "<ol><li><strong>Thời gian phơi sáng.</strong> Lấy một kính mặt đất 8,2 m bị giới hạn bởi seeing 0,8″ (giá trị điển hình ở địa điểm tốt) và một kính không gian 6,5 m cho PSF 0,1″. Với cùng nền trời, t<sub>đất</sub>/t<sub>không gian</sub> = (0,8/0,1)² × (6,5/8,2)² = 64 × 0,628 ≈ <strong>40</strong>. Đây chỉ là minh họa: ở hồng ngoại, nền trời mặt đất còn sáng hơn nhiều, nên khoảng cách thật còn lớn hơn.</li><li><strong>Độ phân giải nhiễu xạ ở λ = 2 μm.</strong> Kính 6,5 m cho θ = 1,22 × 2×10⁻⁶ ÷ 6,5 ≈ 3,75×10⁻⁷ rad ≈ 77 mas. Kính 39 m cho 1,22 × 2×10⁻⁶ ÷ 39 ≈ 6,3×10⁻⁸ rad ≈ 13 mas, nhỏ hơn 6 lần, và diện tích thu sáng lớn hơn khoảng (39/6,5)² = 36 lần. Nhưng ELT chỉ đạt được giới hạn này trong một trường nhìn nhỏ và khi quang học thích ứng đủ tốt (tỷ số Strehl, xem bài trước, thay đổi theo điều kiện khí quyển).</li></ol><p>Bức tranh chung: ELT sẽ thắng ở phân giải và độ nhạy phổ ở vùng gần hồng ngoại trong trường hẹp; kính không gian thắng ở trường rộng, độ ổn định PSF, vùng cực tím và hồng ngoại trung, và các phép đo cần tính lặp lại cao.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ 1: TESS cho bóng, phổ kế mặt đất cho khối lượng",
+      "html": "<p>Kính không gian TESS (NASA, phóng 18/4/2018) phát hiện hành tinh bằng độ mờ đi của ngôi sao khi hành tinh đi ngang: độ sâu cho biết bán kính (R<sub>p</sub>/R<sub>*</sub>)². Còn khối lượng đến từ <strong>vận tốc xuyên tâm</strong>: hành tinh kéo sao quanh khối tâm, và phổ kế độ phân giải cao ở mặt đất đo dịch chuyển Doppler của vạch hấp thụ. Biên độ K của dao động ấy cho khối lượng tối thiểu.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Biên độ vận tốc xuyên tâm (quỹ đạo tròn, sin i = 1)",
+      "latex": "K=\\left(\\frac{2\\pi G}{P}\\right)^{1/3}\\frac{m_p\\sin i}{\\left(M_{*}+m_p\\right)^{2/3}}\\frac{1}{\\sqrt{1-e^{2}}}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính: LTT 9779 b",
+      "html": "<p>Theo NASA Exoplanet Archive (truy vấn 11/12/2026), LTT 9779 b là hành tinh phát hiện bằng TESS năm 2020: chu kỳ 0,792 ngày, tỷ số bán kính R<sub>p</sub>/R<sub>*</sub> = 0,0455, bán kính 4,72 R<sub>⊕</sub>, khối lượng 29,3 M<sub>⊕</sub> quanh sao 1,02 M<sub>☉</sub>.</p><ol><li>Độ sâu của lần đi ngang: 0,0455² ≈ 2,07×10⁻³, tức khoảng <strong>0,21%</strong>. Một Trái Đất trước Mặt Trời chỉ cho (1/109,1)² ≈ 84 phần triệu.</li><li>Biên độ K: P = 0,792 ngày = 6,84×10⁴ s, (2πG/P)<sup>1/3</sup> ≈ 1,83×10⁻⁵ (đơn vị SI); m<sub>p</sub> = 29,3 × 5,97×10²⁴ = 1,75×10²⁶ kg; (M<sub>*</sub>)<sup>2/3</sup> với M<sub>*</sub> = 2,03×10³⁰ kg là 1,60×10²⁰. Vậy K ≈ 1,83×10⁻⁵ × 1,75×10²⁶ ÷ 1,60×10²⁰ ≈ <strong>20 m/s</strong>. Archive ghi biên độ 19,65 m/s; chênh lệch nhỏ đến từ việc mỗi bài báo dùng khối lượng sao và nghiệm tối ưu khác nhau.</li><li>Khối lượng riêng ρ = ρ<sub>⊕</sub> × M/R³ = 5,51 × 29,3 ÷ 4,72³ ≈ <strong>1,5 g/cm³</strong>, khớp giá trị 1,536 trong archive. Vậy đó là một hành tinh loại Neptune, không phải siêu Trái Đất đá.</li></ol><p>Để so sánh, K của một Trái Đất quanh Mặt Trời chỉ khoảng 0,09 m/s và của Sao Mộc khoảng 12,5 m/s. Phổ kế ESPRESSO của VLT được thiết kế để đạt độ chính xác vận tốc “cuối cùng” 10 cm/s trong 10 năm, cùng bậc với tín hiệu của Trái Đất; đạt mức ấy đòi hỏi độ ổn định rất cao của phổ kế, thứ mà mặt đất có thể đầu tư mạnh vì không bị ràng buộc khối lượng phóng. Kéo thanh trượt để thấy K cho một hành tinh 1 M<sub>⊕</sub> quanh sao 1 M<sub>☉</sub> thay đổi thế nào theo chu kỳ: x là chu kỳ (ngày), f(x) là K tính bằng m/s.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "K (m/s) cho hành tinh 1 M⊕ quanh sao 1 M☉ theo chu kỳ quỹ đạo",
+      "sliderMin": 1,
+      "sliderMax": 400,
+      "sliderStep": 1,
+      "sliderFormula": "0.0894*Math.pow(365.25/x,1/3)",
+      "sliderLabel": "Chu kỳ quỹ đạo P",
+      "sliderUnit": "ngày"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bức tranh lớn: các phương pháp tìm hành tinh",
+      "html": "<p>Tính đến 11/12/2026, NASA Exoplanet Archive liệt kê 6.476 hành tinh xác nhận. Trong đó 4.801 được phát hiện bằng phương pháp đi ngang (transit), 1.206 bằng vận tốc xuyên tâm, 296 bằng vi thấu kính hấp dẫn, 99 bằng chụp ảnh trực tiếp và 8 bằng đo vị trí (astrometry); còn lại 74 hành tinh thuộc các phương pháp khác. Riêng TESS là cơ sở phát hiện của 1.028 hành tinh, và danh sách ứng viên TESS (TOI) có 8.175 mục. Phần lớn ứng viên cần được kiểm tra bằng quan sát mặt đất để loại trừ nhiễu loạn giả (ví dụ đôi sao che khuất nhau) trước khi được xác nhận.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "pie",
+      "title": "Hành tinh xác nhận theo phương pháp phát hiện (số hành tinh, ngày 11/12/2026) — NASA Exoplanet Archive",
+      "caption": "Nguồn: NASA Exoplanet Archive, bảng Planetary Systems (cờ default), truy vấn ngày 11/12/2026; nhóm “Khác” gồm 74 hành tinh.",
+      "chartData": [
+        {
+          "name": "Transit",
+          "value": 4801
+        },
+        {
+          "name": "Vận tốc xuyên tâm",
+          "value": 1206
+        },
+        {
+          "name": "Vi thấu kính",
+          "value": 296
+        },
+        {
+          "name": "Chụp ảnh trực tiếp",
+          "value": 99
+        },
+        {
+          "name": "Khác",
+          "value": 74
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ 2 và 3: Euclid và Gaia cần mặt đất",
+      "html": "<p><strong>Euclid</strong> (ESA) chụp ảnh hàng tỉ thiên hà trong ánh sáng khả kiến bằng một dải rộng duy nhất (VIS). Dải VIS đơn không lấy mẫu được phổ quang học, nên không đủ để ước lượng dịch chuyển đỏ trắc quang (photo-z) chính xác, điều kiện cần cho phép đo thấu kính yếu. Bài báo tổng quan sứ mệnh (mục 4.4) và các bài chuẩn bị của Euclid nêu cần ảnh quang học ugriz từ mặt đất, với Rubin là nguồn cho bầu trời phía nam và các khảo sát như CFIS (kính CFHT) và Pan-STARRS cho phía bắc; yêu cầu hiệu chuẩn trắc quang tương đối cỡ 10 mmag trên các “ô” của Euclid. Không thiết bị đơn lẻ nào bao được cả hai bán cầu, nên phải phối hợp nhiều kính mặt đất.</p><p><strong>Gaia</strong>, bài trước, đo vị trí và chuyển động riêng cho 1,47 tỉ nguồn nhưng vận tốc xuyên tâm cho 33.812.183 nguồn (DR3), tức ≈ <strong>2,3%</strong>. Vận tốc xuyên tâm, và độ kim loại của sao, phải đến từ quang phổ — chủ yếu từ các khảo sát phổ mặt đất. Muốn dựng quỹ đạo sao trong Ngân Hà theo ba chiều, hai bộ dữ liệu phải được ghép đôi.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn của việc phối hợp",
+      "html": "<p>Ghép dữ liệu không miễn phí. Thứ nhất, <strong>hiệu chuẩn chéo</strong>: mỗi hệ thống có hệ quy chiếu, điểm không và hệ màu riêng; sai khác nhỏ nhưng có hệ thống dễ biến thành sai lệch trong kết quả vũ trụ học (xem yêu cầu 10 mmag của Euclid). Thứ hai, <strong>thời điểm</strong>: kính không gian có tuổi thọ hữu hạn (Gaia đã ngừng quan sát từ 1/2025), trong khi ELT dự kiến mới có ánh sáng khoa học cuối 2030, nên các cặp quan sát không phải lúc nào cũng trùng nhau. Thứ ba, <strong>cạnh tranh thời gian quan sát</strong>: ứng viên từ TESS rất nhiều nhưng thời gian phổ kế độ chính xác cao có hạn. Thứ tư, <strong>sai số hệ thống</strong>: các giả định ở phần trên, như coi nền trời như nhau hay PSF 0,1″, chỉ có tính minh họa; kế hoạch thật phải tính cho từng thiết bị, bước sóng và điều kiện khí quyển cụ thể.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Kính mặt đất sắp lỗi thời vì đã có JWST và các kính vũ trụ.” Ngược lại: ELT và các phổ kế mới được xây để làm điều kính vũ trụ không làm được (phổ độ phân giải cao, khẩu độ rất lớn). “Quang học thích ứng biến kính mặt đất thành kính không gian.” Không: nó cải thiện độ phân giải trong trường hẹp, còn khí quyển vẫn chặn cực tím và nhiều dải hồng ngoại, vẫn tự phát sáng và làm Strehl biến đổi. “Hành tinh chỉ cần kính vũ trụ phát hiện là đủ.” TESS chỉ cho bán kính; khối lượng và việc loại trừ dương tính giả cần quan sát mặt đất."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Mặt đất mạnh ở khẩu độ (ELT 39 m) và khả năng nâng cấp; không gian mạnh ở ổn định PSF, nền tối và dải cực tím – hồng ngoại.",
+        "Ở giới hạn nhiễu nền, thời gian phơi sáng t ∝ θ²/D²: minh họa 8,2 m và seeing 0,8″ so với 6,5 m và 0,1″ cho t gấp khoảng 40 lần.",
+        "Khối lượng riêng hành tinh cần cả transit (không gian) lẫn K từ vận tốc xuyên tâm (mặt đất): LTT 9779 b có ρ ≈ 1,5 g/cm³, K ≈ 20 m/s.",
+        "Euclid cần ảnh ugriz mặt đất cho photo-z; Gaia chỉ có vận tốc xuyên tâm cho khoảng 2,3% số nguồn có đo vị trí.",
+        "Phối hợp đòi hỏi hiệu chuẩn chéo và lịch quan sát, và các kế hoạch như ELT (2029–2030) còn có thể thay đổi."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>ESO — Extremely Large Telescope, tiến độ: <a href=\"https://elt.eso.org/about/timeline/\">https://elt.eso.org/about/timeline/</a></li><li>ESO — ESPRESSO: <a href=\"https://www.eso.org/sci/facilities/paranal/instruments/espresso.html\">https://www.eso.org/sci/facilities/paranal/instruments/espresso.html</a></li><li>NASA Exoplanet Archive (truy vấn 11/12/2026): <a href=\"https://exoplanetarchive.ipac.caltech.edu/\">https://exoplanetarchive.ipac.caltech.edu/</a></li><li>Euclid Collaboration 2024, Euclid. I. Overview of the Euclid mission (arXiv): <a href=\"https://arxiv.org/abs/2405.13491\">https://arxiv.org/abs/2405.13491</a></li><li>ESA Gaia — Gaia DR3: <a href=\"https://www.cosmos.esa.int/web/gaia/dr3\">https://www.cosmos.esa.int/web/gaia/dr3</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "ESO — Extremely Large Telescope, tiến độ",
+      "url": "https://elt.eso.org/about/timeline/"
+    },
+    {
+      "label": "ESO — ESPRESSO",
+      "url": "https://www.eso.org/sci/facilities/paranal/instruments/espresso.html"
+    },
+    {
+      "label": "NASA Exoplanet Archive (truy vấn 11/12/2026)",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/"
+    },
+    {
+      "label": "Euclid Collaboration 2024, Euclid. I. Overview of the Euclid mission (arXiv)",
+      "url": "https://arxiv.org/abs/2405.13491"
+    },
+    {
+      "label": "ESA Gaia — Gaia DR3",
+      "url": "https://www.cosmos.esa.int/web/gaia/dr3"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1942,
+  "images": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Yepun%27s_Laser_Guide_Star_%28abrightnightatvlt%29.jpg/1280px-Yepun%27s_Laser_Guide_Star_%28abrightnightatvlt%29.jpg",
+      "credit": "ESO/F. Char",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yepun%27s_Laser_Guide_Star_(abrightnightatvlt).jpg"
+    }
+  ]
+}

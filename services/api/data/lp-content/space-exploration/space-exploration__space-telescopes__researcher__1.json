@@ -1,0 +1,146 @@
+{
+  "id": "space-exploration__space-telescopes__researcher__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chụp một hành tinh bên cạnh ngọn đèn pha",
+      "html": "<p>Đặt Trái Đất ở cách chúng ta 10 parsec (khoảng 33 năm ánh sáng). Từ đó, Mặt Trời sáng gấp chừng <strong>mười tỉ lần</strong> hành tinh của nó, và hai vật thể chỉ cách nhau khoảng 0,1 giây cung trên bầu trời. Tìm ra cái chấm mờ ấy rồi phân tích ánh sáng của nó để dò khí oxy hay mêtan là bài toán mà <strong>Habitable Worlds Observatory (HWO)</strong> của NASA được thiết kế để giải — kính thiên văn đầu tiên được nói là thiết kế cho mục tiêu tìm sự sống.</p><p>HWO là hậu duệ của các ý tưởng LUVOIR và HabEx. Bài này đi từ lịch sử khái niệm, qua hai phép tính cho thấy vì sao nó phải lớn, ổn định tới mức picomet và dùng bộ che sao, đến tình trạng dự án theo các nguồn đã công bố. Tình trạng này thay đổi theo thời gian nên các mốc dưới đây ghi rõ ngày.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Ký ức khoa học: LUVOIR, HabEx và vì sao Astro2020 khuyến nghị một kính hậu duệ (HWO).",
+        "Tính được độ tương phản của một hành tinh kiểu Trái Đất so với sao mẹ và độ sáng biểu kiến của nó.",
+        "Tính được giới hạn khoảng cách của một kính theo khẩu độ và vì sao yêu cầu ổn định mặt sóng cỡ picomet.",
+        "Nắm tình trạng HWO tính đến 12/2026 và phân biệt điều đã xác lập với điều chưa chốt."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ LUVOIR và HabEx đến HWO",
+      "html": "<p>Cuối thập niên 2010, NASA nghiên cứu bốn khái niệm cho thập kỷ 2020, trong đó có hai kính chuyên cho hành tinh giống Trái Đất. <strong>LUVOIR</strong> (Large UV/Optical/IR Surveyor) có hai phương án: LUVOIR-A, ban đầu là gương 15 m trên trục (bản cuối giảm vật cản trung tâm xuống khoảng 1%), và LUVOIR-B với gương 8 m ngoài trục, không bị vật cản. <strong>HabEx</strong> khảo sát 9 kiến trúc với khẩu độ từ 2,4 đến 4 m; phương án ưu tiên là kính 4 m dùng cả bộ che sao bên trong (coronagraph) và bộ che sao rời (starshade). Các nghiên cứu năng suất cho thấy số “Trái Đất ngoài hệ” (exoEarth) tìm được tăng xấp xỉ theo bình phương khẩu độ, nên khẩu độ là yếu tố trung tâm.</p><p>Báo cáo khảo sát thiên văn thập niên 2020 (Astro2020) coi HWO là ưu tiên hàng đầu loại sứ mệnh lớn: kính khoảng 6 m, hồng ngoại – khả kiến – cực tím, chụp ảnh tương phản cao, mục tiêu phóng vào nửa đầu thập niên 2040. Cái tên “Habitable Worlds Observatory” do NASA đặt năm 2023. NASA lập <strong>Văn phòng Dự án Hoàn thiện Công nghệ (TMPO)</strong> cho HWO; trang chương trình của NASA (cập nhật 7/4/2026) nêu mục tiêu chính là chụp trực tiếp 25 thế giới có thể ở được và dùng quang phổ tìm dấu hiệu sinh học như oxy và mêtan.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Trái Đất khi nhìn từ 6 tỉ km: chưa tới một điểm ảnh",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA23645/PIA23645~medium.jpg",
+      "caption": "“Pale Blue Dot Revisited”: Trái Đất là chấm sáng nằm trong tia nắng tán xạ, chụp bởi Voyager 1 từ khoảng 6 tỉ km năm 1990 (xử lý lại 2020). Hành tinh chiếm chưa tới một điểm ảnh. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phép tính 1: độ tương phản của một Trái Đất thứ hai",
+      "html": "<p>Hành tinh không tự phát sáng mà phản xạ ánh sao. Tỷ số độ sáng hành tinh trên sao mẹ phụ thuộc albedo hình học A<sub>g</sub>, bán kính hành tinh R<sub>p</sub>, khoảng cách quỹ đạo a và góc pha α; hàm pha Lambert Φ(α) là mô hình đơn giản cho một cầu tán xạ đều.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Tương phản phản xạ của một hành tinh",
+      "latex": "\\begin{gathered} C(\\alpha)=A_g\\,\\Phi(\\alpha)\\left(\\frac{R_p}{a}\\right)^{2} \\\\ \\Phi(\\alpha)=\\frac{\\sin\\alpha+(\\pi-\\alpha)\\cos\\alpha}{\\pi} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính cho Trái Đất ở 1 AU",
+      "html": "<ol><li>R<sub>p</sub>/a = 6.371 km ÷ 149,6 triệu km ≈ 4,26 × 10⁻⁵, bình phương ≈ 1,81 × 10⁻⁹.</li><li>Albedo hình học của Trái Đất theo bảng số liệu NASA là 0,434. Ở pha vuông góc (α = 90°), Φ = 1/π ≈ 0,318.</li><li>C ≈ 0,434 × 0,318 × 1,81 × 10⁻⁹ ≈ <strong>2,5 × 10⁻¹⁰</strong>.</li><li>Độ chênh cấp sao: 2,5 × log₁₀(1/2,5 × 10⁻¹⁰) ≈ 24,0. Mặt Trời có cấp sao tuyệt đối V ≈ 4,83, nên hành tinh ở 10 pc có V ≈ <strong>28,8</strong> — mờ hơn nhiều so với những gì kính mặt đất chụp được.</li></ol><p>Đây là lý do độ tương phản mục tiêu của HWO, theo bài báo năm 2026 của nhóm dự án, là ≤ 1 × 10⁻¹⁰. Kết quả cỡ 10⁻¹⁰ này là ước lượng bậc độ lớn: albedo, pha và bản chất mây của Trái Đất “khác” có thể làm nó lệch cỡ vài lần.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phép tính 2: khẩu độ quyết định bao nhiêu ngôi sao nằm trong tầm với",
+      "html": "<p>Hành tinh ở 1 AU quanh sao ở khoảng cách d (pc) nằm cách sao 1/d giây cung. Bộ che sao chỉ loại được ánh sáng sao ở xa tâm hơn một “góc làm việc trong” (inner working angle) cỡ vài lần λ/D. Với λ = 500 nm và D = 6 m, λ/D = 8,3 × 10⁻⁸ rad ≈ 17 mili giây cung (mas). Nếu ta giả định minh họa góc làm việc trong là 3 λ/D, ngưỡng là khoảng 52 mas. Hành tinh ở 1 AU nằm ngoài ngưỡng ấy khi 1/d ≥ 0,052″, tức d ≤ 19 pc. Với kính 2,4 m cỡ Hubble thì d ≤ 7,8 pc; kính 8 m cho d ≤ 26 pc. Số sao trong một thể tích tăng theo d³, nên mô hình ngây thơ này cho gương 6 m nhiều hơn gương 2,4 m cỡ (6/2,4)³ ≈ 16 lần mục tiêu. Các nghiên cứu năng suất thực tế, tính cả vùng ở được hẹp hơn quanh sao nhạt và cấu hình bộ che sao, chỉ cho năng suất tăng xấp xỉ theo D², tức cỡ 6 lần. Vì vậy hãy xem phép tính trên như minh họa quy mô, không phải dự báo năng suất khoa học.</p><p>Kéo thanh trượt để xem khoảng cách tối đa d (pc) theo đường kính gương D (m) với các giả định trên: x là D tính bằng mét, kết quả f(x) là khoảng cách tối đa tính bằng parsec.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Khoảng cách tối đa (pc) để một hành tinh ở 1 AU nằm ngoài 3 λ/D, tại λ = 500 nm",
+      "sliderMin": 2,
+      "sliderMax": 15,
+      "sliderStep": 0.5,
+      "sliderFormula": "x/(3*0.0000005*206265)",
+      "sliderLabel": "Đường kính gương D",
+      "sliderUnit": "m"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phép tính 3: vì sao cần ổn định cỡ picomet",
+      "html": "<p>Một bộ che sao hoàn hảo chỉ loại bỏ phần ánh sáng đi theo mặt sóng lý tưởng. Mọi sai lệch mặt sóng còn lại, dù cỡ rất nhỏ, tán xạ một phần ánh sao thành những đốm sáng (speckle) có thể bắt chước hành tinh. Theo bậc độ lớn, cường độ speckle tương đối bằng bình phương độ lệch pha, nên sai số mặt sóng cho phép là:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Bậc độ lớn của sai số mặt sóng cho phép",
+      "latex": "\\begin{gathered} C_{\\text{speckle}}\\sim\\left(\\frac{2\\pi\\,\\sigma}{\\lambda}\\right)^{2} \\\\ \\sigma\\sim\\frac{\\lambda}{2\\pi}\\sqrt{C} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính",
+      "html": "<p>Với C = 10⁻¹⁰ và λ = 500 nm: σ ≈ (500 nm ÷ 2π) × 10⁻⁵ ≈ 80 nm × 10⁻⁵ ≈ 8 × 10⁻⁴ nm, tức khoảng <strong>0,8 pm</strong>. Nhóm dự án viết rằng cần ổn định mặt sóng cỡ picomet; bài báo nêu kết quả thử nghiệm phòng thí nghiệm khoảng ≥ 15 pm trong môi trường không khí, và mức một chữ số picomet trong buồng chân không cho các phép đo tương đối (pít-tông, nghiêng). So với JWST, vốn giữ mặt sóng ở cỡ nanomet (bài trước), HWO phải ổn định hơn khoảng một nghìn lần. Cách tính bậc độ lớn này bỏ qua nhiều chi tiết (cách bộ che sao lọc từng kiểu méo, điều khiển chủ động, bù hiệu chỉnh trong xử lý ảnh), nên không thay cho yêu cầu kỹ thuật chính thức.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Kiến trúc đang được cân nhắc và tình trạng đến 12/2026",
+      "html": "<p>Nhóm dự án dùng các “trường hợp kiến trúc kỹ thuật” (Exploratory Analytic Cases, EAC) để khảo sát không gian thiết kế. Theo bài báo của Feinberg và cộng sự (arXiv, v4 năm 2026): EAC1 có gương chính 6 m nội tiếp (đường kính ngoài 7,2 m), ngoài trục; EAC3 là 8 m trên trục; hai trường hợp mới EAC4 và EAC5 có gương 6,5–7 m và 8–8,5 m. Kết luận của bài báo là kiến trúc đã hội tụ về kính 6–8 m, ngoài trục, gương chính phân mảnh. Dải bước sóng của kính khoảng 100–2.500 nm; bộ che sao khoảng 450–1.700 nm. Gương hoạt động ở khoảng 20 °C, không phải ở nhiệt độ cryo như JWST, còn detector hồng ngoại gần ở khoảng 65 K được làm lạnh thụ động. Dự án có ba nhánh công nghệ: hệ che sao, kính siêu ổn định, và thiết bị UV/khả kiến độ nhạy cao, mục tiêu là đạt mức độ sẵn sàng công nghệ TRL 5 trước Mission Concept Review (MCR).</p><p>Kính được thiết kế để có thể bảo dưỡng trên quỹ đạo (đổi thiết bị, tiếp nhiên liệu), và bài báo nhắc tới điểm Lagrange L2 Mặt Trời – Trái Đất trong bối cảnh tiếp nhiên liệu. Về tiến độ: bài báo chỉ nói giai đoạn hiện tại là tiền hình thành (CML 2–3) và hai năm tới sẽ khảo sát EAC4, EAC5 để chọn một đường cơ sở tại MCR. Theo một bài báo khoa học đại chúng đưa tin lại thông tin dự án, nhóm hy vọng tổ chức MCR khoảng năm 2029 và nhắm phóng vào đầu thập niên 2040 (khớp với mục tiêu nửa đầu thập niên 2040 của Astro2020), nhưng ngày chính thức chỉ chốt ở MCR và bài báo đó lưu ý tiến độ còn phụ thuộc kinh phí và các biến động chính sách. Trang NASA không nêu ngày phóng; trang đó chỉ nói HWO theo sau Nancy Grace Roman, dự kiến phóng muộn nhất tháng 5/2027 và mang theo một thiết bị chắn sao thử nghiệm công nghệ.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Tiền thân công nghệ: Roman Coronagraph",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA26272/PIA26272~medium.jpg",
+      "caption": "Roman Coronagraph, một thiết bị trình diễn công nghệ chắn ánh sao của Kính Roman, được thử nghiệm trong phòng sạch tại JPL, tháng 10/2023. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“HWO đã được phê duyệt và có ngày phóng.” Chưa: đến 12/2026 dự án ở giai đoạn tiền hình thành, thiết kế cuối chưa chốt, và ngày phóng thuộc về các ước lượng chưa chính thức. “HWO sẽ nhìn thấy cư dân hay thành phố ngoài hành tinh.” Không: nó sẽ chụp hành tinh dưới dạng một chấm và đọc phổ khí quyển để tìm dấu hiệu sinh học (như oxy cùng mêtan), thứ vẫn cần giải thích thận trọng vì các quá trình không sinh học cũng có thể tạo ra những khí này. “HWO là JWST phiên bản lớn hơn.” Khác hẳn: HWO tối ưu cho UV – khả kiến – hồng ngoại gần, ổn định cỡ picomet, chứ không phải kính hồng ngoại lạnh."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "HWO kế thừa LUVOIR (15 m và 8 m) và HabEx (4 m); Astro2020 nhắm kính khoảng 6 m; mục tiêu NASA là chụp trực tiếp 25 thế giới có thể ở được và tìm dấu hiệu sinh học.",
+        "Một Trái Đất ở 1 AU quanh sao Mặt Trời có độ tương phản cỡ 10⁻¹⁰ (tính được ≈ 2,5 × 10⁻¹⁰), tương đương V ≈ 29 ở 10 pc.",
+        "Khẩu độ càng lớn càng nhiều sao nằm trong tầm che sao (d tối đa ∝ D, năng suất exoEarth ∝ D² xấp xỉ); mặt sóng phải ổn định cỡ picomet.",
+        "Kiến trúc đang hội tụ về kính 6–8 m, ngoài trục, phân mảnh, thiết kế để bảo dưỡng trên quỹ đạo, ở khoảng 20 °C.",
+        "Đến 12/2026: giai đoạn tiền hình thành; MCR khoảng 2029 và phóng đầu thập niên 2040 là mục tiêu chưa chính thức."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Habitable Worlds Observatory (cập nhật 7/4/2026): <a href=\"https://science.nasa.gov/astrophysics/programs/habitable-worlds-observatory/\">https://science.nasa.gov/astrophysics/programs/habitable-worlds-observatory/</a></li><li>Feinberg et al. 2026, HWO Concept and Technology Maturation (arXiv): <a href=\"https://arxiv.org/abs/2601.11803\">https://arxiv.org/abs/2601.11803</a></li><li>Postman &amp; Stapelfeldt 2026, The Habitable Worlds Observatory in Historical Context (arXiv): <a href=\"https://arxiv.org/abs/2602.14823\">https://arxiv.org/abs/2602.14823</a></li><li>NASA Goddard (NSSDCA) — Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li><li>Universe Today — The HWO Must Be Picometer Perfect To Observe Earth 2.0: <a href=\"https://www.universetoday.com/articles/the-hwo-must-be-picometer-perfect-to-observe-earth-20\">https://www.universetoday.com/articles/the-hwo-must-be-picometer-perfect-to-observe-earth-20</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Habitable Worlds Observatory (cập nhật 7/4/2026)",
+      "url": "https://science.nasa.gov/astrophysics/programs/habitable-worlds-observatory/"
+    },
+    {
+      "label": "Feinberg et al. 2026, HWO Concept and Technology Maturation (arXiv)",
+      "url": "https://arxiv.org/abs/2601.11803"
+    },
+    {
+      "label": "Postman & Stapelfeldt 2026, The Habitable Worlds Observatory in Historical Context (arXiv)",
+      "url": "https://arxiv.org/abs/2602.14823"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "label": "Universe Today — The HWO Must Be Picometer Perfect To Observe Earth 2.0",
+      "url": "https://www.universetoday.com/articles/the-hwo-must-be-picometer-perfect-to-observe-earth-20"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1859
+}

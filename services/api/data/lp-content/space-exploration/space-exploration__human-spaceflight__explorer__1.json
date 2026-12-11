@@ -1,0 +1,123 @@
+{
+  "id": "space-exploration__human-spaceflight__explorer__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Làm sao giữ bốn người sống trong một chiếc hộp bay?",
+      "html": "<p>Một người trưởng thành tiêu thụ khoảng 0,84 kg ôxi mỗi ngày và thải ra khoảng 1,01 kg cacbonic cùng hơn 2 kg hơi nước, theo bảng giá trị tham chiếu của NASA. Nhân với một phi hành đoàn bốn người trong 180 ngày và bạn có hơn 600 kg ôxi và hơn 2,7 tấn nước uống, nấu ăn, vệ sinh phải mang theo, nếu không có cách nào tái sử dụng.</p><p>Mà trạm ở cách mặt đất 400 km, không thể “chạy ra siêu thị”. Đó là lý do ISS có một hệ thống hỗ trợ sự sống tái sinh (ECLSS): biến nước tiểu, mồ hôi, hơi thở thành nước uống, ôxi và khí sạch gần như liên tục. Bài này đi qua các vòng tuần hoàn đó và tự tính được vòng ôxi “khép kín” đến đâu.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Ba hệ con của ECLSS (nước, ôxi, không khí) và chúng nối với nhau thế nào.",
+        "Tính được lượng ôxi, nước và khí thải mỗi ngày từ phản ứng hóa học.",
+        "Vì sao tái chế nước đạt 98% là một mốc quan trọng, và 2% còn lại nghĩa là gì.",
+        "Vì sao vòng ôxi bằng phản ứng Sabatier chỉ khép kín khoảng một nửa."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khí quyển nhân tạo và nhu cầu mỗi người",
+      "html": "<p>Cabin ISS có <strong>khí quyển</strong> (atmosphere) mô phỏng mặt đất: áp suất khoảng 100 kPa, 79% nitơ và 21% ôxi (Gernhardt và cộng sự, NASA). Việc của ECLSS là giữ cho cái “bong bóng” đó thở được: cấp ôxi, rút cacbonic, lọc các khí vết do thiết bị điện tử, nhựa và cơ thể người thải ra, kiểm soát nhiệt độ, độ ẩm, phát hiện cháy.</p><p>Theo bảng tham chiếu của NASA cho một phi hành gia điển hình (tính cho 24 giờ, có tập thể dục), nhu cầu hằng ngày là: ôxi 0,84 kg, thải cacbonic 1,01 kg, hơi nước 2,27 kg. Ngoài ra mỗi người cần khoảng một gallon (3,8 lít) nước mỗi ngày để uống, chế biến thức ăn và vệ sinh. Hệ thống được đóng gói trong bốn tủ cỡ tủ lạnh trong module Tranquility.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vòng nước: từ nước tiểu quay lại thành nước uống",
+      "html": "<p>Hệ thu hồi nước (Water Recovery System) gom nước từ nhiều nguồn: nước tiểu, hơi ẩm ngưng tụ trong cabin và cả nước từ túi uống trong bộ đồ vũ trụ. Quy trình gồm ba cụm, theo NASA:</p><ul><li><strong>Bộ xử lý nước tiểu (UPA)</strong> chưng cất nước tiểu trong chân không, để lại phần nước muối đặc.</li><li><strong>Bộ xử lý nước muối (BPA)</strong> lấy nốt nước trong phần đặc đó bằng một màng và không khí ấm khô; hơi ẩm thu được quay về hệ ngưng tụ của trạm.</li><li><strong>Bộ xử lý nước (WPA)</strong> lọc qua nhiều lớp, đi qua một lò phản ứng xúc tác để phân hủy chất vết, đo độ tinh khiết bằng cảm biến điện dẫn (nước không đạt thì xử lý lại) rồi thêm iốt để ngăn vi sinh vật phát triển.</li></ul><p>Trước khi có BPA, tổng tỉ lệ thu hồi nước vào khoảng 93–94%; với BPA, NASA công bố đạt <strong>98%</strong> vào tháng 6/2023. Như một kỹ sư của NASA mô tả: nếu thu 100 pound nước thì chỉ mất 2 pound.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Nước phải tiếp tế từ Trái Đất (kg) cho 4 người trong 180 ngày, nếu tái chế được x% — mô hình đơn giản, 1 gallon ≈ 3,785 kg mỗi người mỗi ngày",
+      "sliderMin": 0,
+      "sliderMax": 100,
+      "sliderStep": 1,
+      "sliderFormula": "2725.2*(1-x/100)",
+      "sliderLabel": "Tỉ lệ nước được tái chế (%)",
+      "sliderUnit": "kg nước cần tiếp tế"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: tiết kiệm nước nhờ tái chế",
+      "html": "<p>Tổng nhu cầu của bốn người trong 180 ngày là 4 × 3,785 × 180 ≈ 2.725 kg nước. Nếu không tái chế (0%), toàn bộ 2.725 kg phải đưa từ Trái Đất lên. Ở mức 93,5% (giữa 93–94% trước BPA) bạn chỉ cần tiếp tế khoảng 2.725 × 0,065 ≈ 177 kg. Ở mức 98%, con số chỉ còn 2.725 × 0,02 ≈ 54,5 kg. Từ 93,5% lên 98%, việc cải tiến này tiết kiệm chừng 120 kg mỗi 180 ngày với bốn người. Mô hình này đã đơn giản hóa (bỏ qua nước dùng cho thí nghiệm và các hao hụt khác), nhưng cho thấy vì sao mỗi vài phần trăm đều có giá trị.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vòng ôxi: điện phân và phản ứng Sabatier",
+      "html": "<p>Ôxi trên ISS được tạo ra chủ yếu bằng <strong>điện phân nước</strong>: dòng điện từ các tấm pin Mặt Trời tách nước thành ôxi (cấp vào cabin) và hiđrô. Hiđrô có thể xả ra không gian, hoặc cho phản ứng với cacbonic mà phi hành gia thở ra trong một lò phản ứng Sabatier, tạo ra mêtan (xả ra ngoài) và nước (quay lại vòng nước). Phần cacbonic còn lại được các “sàng phân tử” bắt giữ và đưa ra ngoài; các khí vết được loại bằng than hoạt tính, lò ôxi hóa xúc tác và lớp liti hiđrôxit.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Hai phản ứng quyết định vòng ôxi (điện phân nước và phản ứng Sabatier)",
+      "latex": "\\begin{gathered} 2\\,\\mathrm{H_2O} \\longrightarrow 2\\,\\mathrm{H_2} + \\mathrm{O_2} \\\\ \\mathrm{CO_2} + 4\\,\\mathrm{H_2} \\longrightarrow \\mathrm{CH_4} + 2\\,\\mathrm{H_2O} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: vòng ôxi khép kín được bao nhiêu?",
+      "html": "<p>Dùng nhu cầu 0,84 kg ôxi mỗi người mỗi ngày. Khối lượng mol: O₂ ≈ 32 g/mol, H₂O ≈ 18 g/mol, CO₂ ≈ 44 g/mol.</p><ol><li><strong>Điện phân.</strong> 840 g O₂ ÷ 32 = 26,25 mol O₂. Phản ứng thứ nhất cho 2 mol H₂O ra 1 mol O₂, nên cần 52,5 mol H₂O ≈ 946 g nước và tạo ra 52,5 mol H₂ (≈ 106 g).</li><li><strong>Cacbonic thải ra.</strong> 1.010 g CO₂ ÷ 44 ≈ 23 mol CO₂ mỗi ngày. Để xử lý hết lượng này bằng phản ứng Sabatier cần 4 × 23 ≈ 92 mol H₂.</li><li><strong>Giới hạn.</strong> Điện phân chỉ cho 52,5 mol H₂, nên Sabatier xử lý được 52,5 ÷ 4 ≈ 13,1 mol CO₂ (≈ 578 g), sinh ra 2 × 13,1 ≈ 26,25 mol H₂O ≈ 473 g nước và 13,1 mol CH₄ (≈ 210 g).</li><li><strong>Kết quả.</strong> Nước thu hồi 473 ÷ 946 = 50%. Lượng CO₂ còn lại khoảng 1.010 − 578 ≈ 432 g mỗi ngày phải được tách và xả ra ngoài.</li></ol><p>Vậy nếu chỉ dùng hiđrô từ chính vòng này, Sabatier chỉ lấy lại khoảng một nửa nước (và vì thế khoảng một nửa ôxi) đã dùng. Đây là kết quả tính ở điều kiện lý tưởng, không phải số đo thật của ISS: hệ thực tế còn có các hệ thống khác và các hao hụt. Nhưng nó giải thích vì sao việc khép kín hoàn toàn vòng ôxi cho các chuyến đi xa vẫn là bài toán mở.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Phi hành gia làm việc với tủ tạo ôxi (OGS)",
+      "imageUrl": "https://images-assets.nasa.gov/image/iss030e236919/iss030e236919~medium.jpg",
+      "caption": "Phi hành gia NASA Dan Burbank làm việc với tủ Oxygen Generator System (OGS) trong module Tranquility của ISS, ngày 18/4/2012. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Tái chế 98% nghĩa là ISS không cần tiếp tế nước.” Không đúng: 2% còn lại vẫn mất đi (cộng thêm nhu cầu thí nghiệm) và phải được bù. “Phi hành gia uống nước tiểu thô.” Thực tế nước đi qua chưng cất, lọc nhiều lớp, lò xúc tác và kiểm tra độ tinh khiết bằng cảm biến trước khi dùng. “Ôxi trên ISS lấy từ không khí hoặc cây xanh.” Chủ yếu nó được tạo ra bằng điện phân nước, nhờ điện từ pin Mặt Trời."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Trạm Vũ trụ Quốc tế (ISS) và nhìn vào các dàn pin Mặt Trời lớn của trạm. Điện từ đó chạy máy điện phân tạo ôxi; hãy ước lượng xem diện tích pin so với thân trạm, rồi nhớ rằng cả hệ thống chỉ có bốn tủ cỡ tủ lạnh lo nước và khí."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Mỗi người cần khoảng 0,84 kg ôxi, thải khoảng 1,01 kg CO₂ và dùng khoảng 3,8 lít nước mỗi ngày (giá trị tham chiếu NASA).",
+        "Hệ thu hồi nước của ISS (UPA, BPA, WPA) đạt khoảng 98% tổng tỉ lệ tái chế từ năm 2023, tăng từ 93–94% trước khi có bộ xử lý nước muối.",
+        "Ôxi tạo ra bằng điện phân nước; CO₂ cùng hiđrô qua phản ứng Sabatier cho nước và mêtan (xả ra ngoài).",
+        "Tính theo ví dụ lý tưởng, Sabatier chỉ lấy lại khoảng 50% nước điện phân, nên vòng ôxi chưa khép kín hoàn toàn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA MSFC — Environmental Control and Life Support System (ECLSS) fact sheet (2025): <a href=\"https://www.nasa.gov/wp-content/uploads/2025/08/g-657270-59-hp-environmental-control-and-life-support-system-eclss.pdf\">https://www.nasa.gov/wp-content/uploads/2025/08/g-657270-59-hp-environmental-control-and-life-support-system-eclss.pdf</a></li><li>NASA — NASA Achieves Water Recovery Milestone on International Space Station: <a href=\"https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/\">https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/</a></li><li>NASA — Life Support Baseline Values and Assumptions Document (BVAD), NASA/TP-2015-218570 Rev2: <a href=\"https://ntrs.nasa.gov/citations/20210024855\">https://ntrs.nasa.gov/citations/20210024855</a></li><li>Gernhardt và cộng sự, NASA — Extravehicular Activity (Chương 5.4): <a href=\"https://www.nasa.gov/wp-content/uploads/2023/03/gernhardt-eva-ops-chp-5.4-2013.pdf\">https://www.nasa.gov/wp-content/uploads/2023/03/gernhardt-eva-ops-chp-5.4-2013.pdf</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA MSFC — Environmental Control and Life Support System (ECLSS) fact sheet (2025)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2025/08/g-657270-59-hp-environmental-control-and-life-support-system-eclss.pdf"
+    },
+    {
+      "label": "NASA — NASA Achieves Water Recovery Milestone on International Space Station",
+      "url": "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/"
+    },
+    {
+      "label": "NASA — Life Support Baseline Values and Assumptions Document (BVAD), NASA/TP-2015-218570 Rev2",
+      "url": "https://ntrs.nasa.gov/citations/20210024855"
+    },
+    {
+      "label": "Gernhardt và cộng sự, NASA — Extravehicular Activity (Chương 5.4)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2023/03/gernhardt-eva-ops-chp-5.4-2013.pdf"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1300
+}

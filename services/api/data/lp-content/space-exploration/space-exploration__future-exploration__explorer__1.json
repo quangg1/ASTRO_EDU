@@ -1,0 +1,164 @@
+{
+  "id": "space-exploration__future-exploration__explorer__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hàng nghìn vệ tinh, một mạng lưới",
+      "html": "<p>Theo bảng thống kê của nhà thiên văn Jonathan McDowell, cập nhật ngày 8/12/2026, SpaceX đã phóng <strong>13.122</strong> vệ tinh Starlink; trong đó <strong>11.171</strong> chiếc vẫn còn trên quỹ đạo và 1.951 chiếc đã rơi xuống hoặc không lên được quỹ đạo. Chỉ một mạng lưới Internet đã chiếm một phần rất lớn số vệ tinh đang bay quanh Trái Đất.</p><p>Đó là một <strong>bầy vệ tinh</strong> (mega-constellation): hàng nghìn <strong>vệ tinh</strong> nhỏ, giống nhau, bay ở quỹ đạo thấp và phối hợp để phủ sóng toàn cầu. Bài này giải thích vì sao thiết kế ấy hợp lý về vật lý, rồi đến cái giá: rác không gian, va chạm và ảnh hưởng tới thiên văn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao dùng nhiều vệ tinh thấp thay vì ít vệ tinh cao: độ trễ tín hiệu và vùng phủ sóng.",
+        "Tính được chu kỳ, tốc độ vệ tinh và số vệ tinh tối thiểu để phủ kín Trái Đất.",
+        "Đọc số liệu thực về Starlink (12/2026) và tiến độ của Amazon Leo theo hồ sơ FCC.",
+        "Những rủi ro đã được ghi nhận: rác không gian, hội chứng Kessler, độ sáng đối với thiên văn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao thấp và nhiều?",
+      "html": "<p>Một vệ tinh ở quỹ đạo địa tĩnh cao 35.786 km đứng yên so với mặt đất và nhìn được một vùng rất rộng, nên chỉ vài vệ tinh là phủ được phần lớn hành tinh (trừ các vùng cực). Nhưng tín hiệu phải đi xa: chỉ riêng quãng mặt đất – vệ tinh – mặt đất đã mất ít nhất 2 × 35.786 ÷ 299.792 ≈ 0,24 giây, chưa kể xử lý. Người gọi video sẽ thấy độ trễ rõ rệt.</p><p>Ở độ cao khoảng 550 km (độ cao mà hàng nghìn vệ tinh Starlink đã dùng), quãng đó chỉ là 2 × 550 ÷ 299.792 ≈ 3,7 mili giây. Cái giá phải trả là mỗi vệ tinh chỉ thấy một vùng nhỏ trên mặt đất và bay rất nhanh qua đầu người dùng, nên phải có hàng nghìn vệ tinh, truyền tín hiệu tiếp sức cho nhau. Kéo thanh trượt để so độ trễ tối thiểu theo độ cao.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Độ trễ tối thiểu mặt đất – vệ tinh – mặt đất khi vệ tinh ở ngay trên đầu (ms), theo độ cao (km)",
+      "sliderMin": 300,
+      "sliderMax": 36000,
+      "sliderStep": 50,
+      "sliderFormula": "2*x/299.792",
+      "sliderLabel": "Độ cao quỹ đạo (km) → độ trễ lan truyền tối thiểu",
+      "sliderUnit": "ms"
+    },
+    {
+      "type": "math",
+      "title": "Chu kỳ và tốc độ vệ tinh ở độ cao 550 km",
+      "latex": "\\begin{gathered} T=2\\pi\\sqrt{\\dfrac{a^{3}}{GM}},\\quad a=R+h \\\\ T=2\\pi\\sqrt{\\dfrac{6921^{3}}{398600}}\\approx 5730\\ \\text{s}\\approx 95{,}5\\ \\text{min} \\\\ v=\\sqrt{\\dfrac{GM}{a}}\\approx 7{,}59\\ \\text{km/s} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc phép tính chu kỳ",
+      "html": "<p>R = 6.371 km là bán kính Trái Đất, h = 550 km là độ cao nên a = 6.921 km; GM ≈ 398.600 km³/s² là tích hằng số hấp dẫn và khối lượng Trái Đất. Kết quả: một vệ tinh đi hết một vòng quanh Trái Đất chỉ trong khoảng 95 phút với tốc độ khoảng 7,6 km/s. Vệ tinh vì vậy qua đầu một điểm trên mặt đất chỉ trong vài phút, và người dùng liên tục được “chuyền” từ vệ tinh này sang vệ tinh khác.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Số vệ tinh tối thiểu để phủ kín (ví dụ minh hoạ)",
+      "latex": "\\begin{gathered} \\lambda=\\arccos\\!\\left(\\dfrac{R\\cos\\varepsilon}{R+h}\\right)-\\varepsilon \\\\ A_{\\text{cap}}=2\\pi R^{2}\\left(1-\\cos\\lambda\\right)\\approx 2{,}8\\times 10^{6}\\ \\text{km}^{2} \\\\ N_{\\min}\\approx\\dfrac{4\\pi R^{2}}{A_{\\text{cap}}}\\approx 184 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đây là cận dưới, không phải thiết kế thật",
+      "html": "<p>ε là góc ngẩng tối thiểu mà người dùng còn nhìn thấy vệ tinh; ví dụ này giả định ε = 25° (giả định minh hoạ, không phải thông số công bố), nên bán kính vùng phủ là λ ≈ 8,5° góc tâm và diện tích mỗi vệ tinh khoảng 2,8 triệu km², so với 510 triệu km² của toàn Trái Đất. Chia ra được tối thiểu khoảng 184 vệ tinh, với điều kiện xếp được vùng phủ khít không chồng lấn. Thực tế các vùng phủ chồng lên nhau và mạng còn phải đủ <em>dung lượng</em> cho hàng triệu người dùng đồng thời, nên số vệ tinh thật lớn hơn con số này nhiều lần.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Falcon 9 phóng một loạt vệ tinh Starlink",
+      "imageUrl": "https://images-assets.nasa.gov/image/KSC-20220421-PH-KLS01_0042/KSC-20220421-PH-KLS01_0042~medium.jpg",
+      "caption": "Tên lửa Falcon 9 mang một đợt vệ tinh Starlink cất cánh từ Cape Canaveral ngày 21/4/2022 (bên phải ảnh là tên lửa SLS với tàu Orion đang chờ trên bệ phóng). Ảnh: NASA/Kim Shiflett (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 75
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đọc số liệu: “trên quỹ đạo” khác “đang phục vụ”",
+      "html": "<p>Biểu đồ dưới chia 11.171 vệ tinh Starlink đang trên quỹ đạo (số liệu của McDowell, 8/12/2026) theo trạng thái. Chỉ riêng nhóm “quỹ đạo vận hành” đã có 9.278 chiếc; số còn lại đang được nâng lên quỹ đạo, đang trôi (drift) sang vị trí khác, đang hạ xuống để chấm dứt hoạt động, hoặc nằm trong các nhóm khác của bảng phân loại. Cần nhớ đây là thống kê trạng thái <em>quỹ đạo</em>, không phải số vệ tinh đang phục vụ khách hàng.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "pie",
+      "title": "Starlink còn trên quỹ đạo (11.171 vệ tinh) theo trạng thái, 8/12/2026 — J. McDowell",
+      "caption": "Nguồn: Jonathan McDowell, Starlink Statistics (planet4589.org), cập nhật 8/12/2026. Nhóm “Khác” gồm vệ tinh dự trữ/di chuyển (25), hỏng đang rơi (14) và đang sàng lọc (1).",
+      "chartData": [
+        {
+          "name": "Quỹ đạo vận hành",
+          "value": 9278
+        },
+        {
+          "name": "Nhóm L (ngoài chòm sao)",
+          "value": 1295
+        },
+        {
+          "name": "Đang hạ xuống để kết thúc",
+          "value": 348
+        },
+        {
+          "name": "Đang trôi (drift)",
+          "value": 109
+        },
+        {
+          "name": "Đang nâng quỹ đạo",
+          "value": 101
+        },
+        {
+          "name": "Khác",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cái giá: rác, va chạm và bầu trời",
+      "html": "<p><strong>Mật độ vệ tinh.</strong> Báo cáo Môi trường Không gian 2026 của ESA (dữ liệu hết năm 2025) ghi nhận hơn 300 lần phóng và hơn 4.000 tải trọng mới trong năm 2025, khoảng 10 vật thể mỗi ngày, và hơn 3 vật thể còn nguyên vẹn rơi trở lại khí quyển mỗi ngày. Chỉ số “sức khoẻ môi trường không gian” của ESA tăng từ khoảng 4 lên 50 chỉ trong một năm, nghĩa là tác động lâu dài xấu đi gần một bậc độ lớn. ESA cảnh báo nguy cơ <em>hội chứng Kessler</em> (các va chạm dây chuyền tạo ra mảnh vỡ làm tăng thêm va chạm) đang tăng và nói việc dọn rác chủ động phải trở thành một phần giải pháp.</p><p><strong>Phản ứng của nhà vận hành.</strong> Ngày 1/1/2026, Michael Nicolls (SpaceX) thông báo sẽ hạ khoảng 4.400 vệ tinh Starlink từ độ cao khoảng 550 km xuống khoảng 480 km trong năm 2026, vì mảnh vỡ ở dưới 500 km ít hơn và thời gian rơi tự nhiên giảm hơn 80% (từ trên 4 năm xuống còn vài tháng khi Mặt Trời ít hoạt động). Quy định cũng đang siết: ESA ghi nhận mục tiêu thời hạn đưa vệ tinh LEO ra khỏi quỹ đạo đã được rút từ 25 năm xuống 5 năm.</p><p><strong>Thiên văn.</strong> Một bài báo năm 2025 của Mallama và Cole (arXiv, ngày 30/6/2025), được IAU CPS xem xét, báo cáo rằng hầu như mọi vệ tinh trong các chòm Starlink, BlueBird, Qianfan, Guowang, OneWeb đều sáng hơn giới hạn cấp sao 7 mà IAU CPS đề ra để bảo vệ nghiên cứu chuyên nghiệp, và đa số cũng sáng hơn mốc cấp sao 6 cho việc ngắm sao bằng mắt thường.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đã làm và kế hoạch: không chỉ Starlink",
+      "html": "<p><strong>Đã làm:</strong> Starlink có hơn 11.000 vệ tinh trên quỹ đạo (12/2026). <strong>Kế hoạch có thể trễ:</strong> Amazon Leo (trước là Kuiper) được FCC cấp phép Gen1 với yêu cầu triển khai 1.616 vệ tinh (50%) trước 30/7/2026 và 3.232 vệ tinh trước 30/7/2029. Khi nộp hồ sơ ngày 30/1/2026, Amazon báo đã phóng 180 vệ tinh và ước tính khoảng 700 vệ tinh vào hạn 30/7/2026, tức xấp xỉ 21%. Ngày 5/6/2026, FCC cho phép Amazon một ngoại lệ có điều kiện, vẫn giữ hạn cuối 2029; vệ tinh không kịp vận hành đúng hạn mất ưu tiên xử lý tần số cho tới ngày 30/3/2028 hoặc khi 50% chòm sao hoạt động (tuỳ cái nào đến trước).</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“11.171 vệ tinh nghĩa là từng ấy vệ tinh đang phục vụ khách hàng.” Không: đó là số vệ tinh còn trên quỹ đạo, thống kê theo trạng thái quỹ đạo. “Vệ tinh hỏng sẽ thành rác vĩnh viễn.” Ở độ cao thấp chúng tự rơi vào khí quyển sau một thời gian: theo SpaceX, từ hơn 4 năm ở 550 km xuống còn vài tháng ở 480 km (khi Mặt Trời ít hoạt động). Tuy vậy ESA vẫn cảnh báo về tổng số vật thể đang tăng. “Hạ độ cao là hết vấn đề.” Không: hạ thấp giúp giảm thời gian tồn tại của mảnh vỡ chứ không giảm nhu cầu phối hợp quỹ đạo giữa hàng chục nghìn vật thể."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Quỹ đạo thấp (~550 km) cho độ trễ tối thiểu chỉ cỡ 3,7 ms thay vì ~239 ms ở quỹ đạo địa tĩnh, đổi lại phải dùng rất nhiều vệ tinh (chu kỳ khoảng 95,5 phút, tốc độ ~7,6 km/s).",
+        "12/2026: Starlink đã phóng 13.122 vệ tinh, còn 11.171 trên quỹ đạo (McDowell, 8/12/2026). Amazon Leo đang chậm hơn hạn FCC ban đầu và nhận ngoại lệ có điều kiện.",
+        "Rủi ro được ESA ghi nhận: mật độ tăng nhanh, hội chứng Kessler, vệ tinh sáng hơn giới hạn thiên văn (Mallama & Cole 2025).",
+        "SpaceX hạ khoảng 4.400 vệ tinh từ ~550 km xuống ~480 km trong 2026 để giảm thời gian rơi."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Jonathan McDowell — Starlink Statistics: <a href=\"https://planet4589.org/space/con/star/stats.html\">https://planet4589.org/space/con/star/stats.html</a></li><li>ESA — Space Environment Report 2026: <a href=\"https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2026\">https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2026</a></li><li>FCC Space Bureau — order DA 26-553 (Kuiper Systems LLC / Amazon Leo, 5/6/2026): <a href=\"https://docs.fcc.gov/public/attachments/DA-26-553A1.txt\">https://docs.fcc.gov/public/attachments/DA-26-553A1.txt</a></li><li>The Register — Starlink to lower orbits of thousands of satellites (2/1/2026): <a href=\"https://www.theregister.com/2026/01/02/starlink_lower_orbits/\">https://www.theregister.com/2026/01/02/starlink_lower_orbits/</a></li><li>Mallama & Cole — Satellite Constellations Exceed the Limits of Acceptable Brightness Established by the IAU (arXiv): <a href=\"https://arxiv.org/abs/2507.00107\">https://arxiv.org/abs/2507.00107</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Jonathan McDowell — Starlink Statistics",
+      "url": "https://planet4589.org/space/con/star/stats.html"
+    },
+    {
+      "label": "ESA — Space Environment Report 2026",
+      "url": "https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2026"
+    },
+    {
+      "label": "FCC Space Bureau — order DA 26-553 (Kuiper Systems LLC / Amazon Leo)",
+      "url": "https://docs.fcc.gov/public/attachments/DA-26-553A1.txt"
+    },
+    {
+      "label": "The Register — Starlink to lower orbits of thousands of satellites",
+      "url": "https://www.theregister.com/2026/01/02/starlink_lower_orbits/"
+    },
+    {
+      "label": "Mallama & Cole — Satellite Constellations Exceed the Limits of Acceptable Brightness Established by the IAU (arXiv:2507.00107)",
+      "url": "https://arxiv.org/abs/2507.00107"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1353
+}
