@@ -1,0 +1,146 @@
+{
+  "id": "sky-motion__day-night__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một vòng quay Trái Đất dài bao nhiêu giây?",
+      "html": "<p>Câu hỏi nghe đơn giản, nhưng đáp án phụ thuộc vào việc bạn đo vòng quay <em>so với cái gì</em>. So với Mặt Trời, một ngày Mặt Trời trung bình là 86.400 giây. So với điểm phân xuân đang tiến động, một ngày sao là khoảng 86.164,0905 giây. So với hệ quy chiếu thiên văn quốc tế dựa trên các quasar, vòng quay (IERS gọi là <em>stellar day</em>) là 86.164,0989 giây. Ba con số, cùng một hành tinh, chênh nhau tới 235,9 giây và 8,4 mili giây.</p><p>Bài này dựng lại bức tranh chính xác: các hệ quy chiếu ITRS và GCRS, góc quay Trái Đất (ERA) làm cầu nối giữa chúng, và vì sao ngày sao ngắn hơn ngày Mặt Trời khoảng 3 phút 56 giây.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phân biệt hệ quy chiếu trời (GCRS/ICRS) và hệ quy chiếu đất (ITRS), và phép biến đổi giữa chúng theo IAU 2000/2006.",
+        "Định nghĩa Góc quay Trái Đất (ERA) và mối liên hệ tuyến tính của nó với giờ vũ trụ UT1.",
+        "Suy ra độ dài ngày sao so với ngày Mặt Trời và kiểm tra bằng số liệu IERS.",
+        "Giới hạn của mô hình: tốc độ quay không đều, UT1 so với UTC, và cuộc tranh luận về giây nhuận."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai hệ quy chiếu: một gắn với bầu trời, một gắn với mặt đất",
+      "html": "<p>Để nói “ngôi sao nằm ở đâu” ta cần một thiên cầu (celestial sphere) — mặt cầu tưởng tượng bán kính vô hạn, nơi hướng tới mọi thiên thể được ghi bằng hai góc (xích kinh và xích vĩ). Hệ quy chiếu thiên văn hiện hành là ICRS, được hiện thực hoá bởi ICRF: một danh mục vị trí của các nguồn vô tuyến ngoài thiên hà, nên gần như không có chuyển động riêng đo được. ICRF thay hệ quy chiếu dựa trên sao trong danh mục năm 1998. Hệ quy chiếu <strong>GCRS</strong> (Geocentric Celestial Reference System) là ICRS có gốc đặt ở tâm Trái Đất; trục của nó không quay theo Trái Đất.</p><p>Ngược lại, <strong>ITRS</strong> (International Terrestrial Reference System) gắn chặt với vỏ Trái Đất rắn và quay cùng nó; vị trí của đài quan sát, tức tọa độ mặt đất, được ghi trong ITRS (hiện thực hoá bởi ITRF). Theo IERS Conventions (2010), chương 5, phép biến đổi giữa hai hệ tại thời điểm quan sát t gồm ba ma trận: Q(t) mô tả chuyển động của cực thiên cầu (tiến động – chương động), R(t) mô tả sự quay của Trái Đất quanh trục gắn với cực đó, và W(t) mô tả chuyển động cực (polar motion) của trục so với vỏ Trái Đất.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Biến đổi ITRS → GCRS (IERS Conventions 2010, phương trình 5.1)",
+      "latex": "\\mathbf{r}_{\\mathrm{GCRS}} = Q(t)\\,R(t)\\,W(t)\\,\\mathbf{r}_{\\mathrm{ITRS}}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Góc quay Trái Đất và giờ vũ trụ UT1",
+      "html": "<p>Ma trận R(t) chỉ phụ thuộc vào một góc: <strong>Góc quay Trái Đất</strong> (Earth Rotation Angle, ERA), là góc đo dọc xích đạo của cực trung gian CIP, giữa gốc thiên cầu trung gian (CIO) và gốc trung gian mặt đất (TIO). Nghị quyết B1.8 của IAU năm 2000 định nghĩa <strong>giờ vũ trụ</strong> UT1 qua tỉ lệ tuyến tính với ERA. Công thức quy ước (IERS Conventions 2010, phương trình 5.14), với T<sub>u</sub> là ngày Julian theo UT1 trừ 2451545,0, được cho trong phần công thức dưới đây.</p><p>Hệ số 1,00273781191135448 chính là số vòng quay (so với CIO) mà Trái Đất thực hiện trong một ngày UT1. Vì UT1 được đồng bộ với ERA theo định nghĩa, nên “độ dài vòng quay chuẩn” 86.400 ÷ 1,00273781191135448 ≈ 86.164,0989 giây UT1 là hệ quả định nghĩa chứ không phải hằng số thiên nhiên.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Góc quay Trái Đất theo UT1 (IERS Conventions 2010, phương trình 5.14)",
+      "latex": "\\begin{gathered} \\mathrm{ERA}(T_u) = 2\\pi\\,\\bigl(0.7790572732640 + 1.00273781191135448\\,T_u\\bigr) \\\\ T_u = \\mathrm{JD}(\\mathrm{UT1}) - 2451545.0 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: ERA lúc 12:00 UT1 ngày 11/12/2026",
+      "html": "<p>Ngày 11/12/2026 lúc 12:00 UT1 ứng với ngày Julian 2461386,0, nên T<sub>u</sub> = 2461386,0 − 2451545,0 = 9841 ngày. Phần thập phân của 1,00273781191135448 là 0,00273781191135448; nhân với 9841 được 26,9428070. Cộng với 0,7790573 được 27,7218643; bỏ phần nguyên (số vòng) còn 0,7218643 vòng. ERA = 0,7218643 × 360° ≈ <strong>259,871°</strong>, tương đương khoảng 17 giờ 19 phút 29 giây theo thang góc 15°/giờ. Trên thực tế UT1 chỉ lệch UTC tối đa 0,9 giây (theo quy ước UTC hiện hành), tương ứng sai số ERA ≤ 13,5″ nếu bạn lấy nhầm UTC thay UT1, vì một giây UT1 ứng với 360° ÷ 86.164,1 giây ≈ 15,04″.</p><p>Hãy thử kéo thanh trượt bên dưới: nó cho ERA (độ, đã lấy phần dư 360°) theo số giờ UT1 trôi qua từ 12:00 UT1 ngày 1/1/2000 (T<sub>u</sub> = 0, ERA ≈ 280,46°).</p>"
+    },
+    {
+      "type": "slider",
+      "title": "ERA (độ) theo số giờ UT1 x tính từ 12:00 UT1 ngày 1/1/2000: f(x) = ERA, đã lấy phần dư 360°",
+      "sliderMin": 0,
+      "sliderMax": 48,
+      "sliderStep": 1,
+      "sliderFormula": "(360*(0.7790572732640+1.00273781191135448*x/24))%360",
+      "sliderLabel": "Giờ UT1 trôi qua x",
+      "sliderUnit": "độ"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ngày sao và ngày Mặt Trời",
+      "html": "<p>Theo IERS, <strong>ngày sao</strong> (sidereal day) là chu kỳ quay của Trái Đất so với điểm phân xuân trung bình đang tiến động, dài 86.164,090531 giây UT1 (23 giờ 56 phút 4,0905 giây). Chu kỳ quay so với ICRF — stellar day — là 86.164,098904 giây UT1. Hai giá trị lệch nhau 8,4 mili giây vì điểm phân xuân trôi dọc xích đạo do tiến động, nên một vòng quay so với điểm phân ngắn hơn một chút. Cả hai ngắn hơn ngày Mặt Trời trung bình (86.400 giây UT1) khoảng 3 phút 56 giây.</p><p>Nguyên nhân là chuyển động quỹ đạo: sau một vòng quay so với sao, Trái Đất đã đi thêm khoảng 1° quanh Mặt Trời nên phải quay thêm gần 1° nữa để Mặt Trời trở lại cùng vị trí. Nói cách khác, trong một năm có đúng nhiều hơn một ngày sao so với ngày Mặt Trời, vì Mặt Trời dường như đi hết một vòng ngược chiều quay. Đó là cách ta suy ra độ dài ngày sao mà không cần đo trực tiếp.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Suy dẫn độ dài ngày sao",
+      "latex": "\\begin{gathered} N_{\\mathrm{sao}} = N_{\\mathrm{MT}} + 1 \\\\ T_{\\mathrm{sao}} = T_{\\mathrm{MT}}\\,\\frac{P}{P+1} \\\\ T_{\\mathrm{MT}} - T_{\\mathrm{sao}} = \\frac{T_{\\mathrm{MT}}}{P+1} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: tự kiểm tra con số 86.164,09 giây",
+      "html": "<p>Ở đây N<sub>sao</sub> và N<sub>MT</sub> là số vòng quay so với điểm phân xuân và số ngày Mặt Trời trong một chu kỳ; P là độ dài năm hồi quy tính bằng ngày Mặt Trời (365,24219 ngày, năm của các mùa); T<sub>MT</sub> = 86.400 giây. Mặt Trời trở về điểm phân xuân sau một năm hồi quy, trong thời gian đó có P ngày Mặt Trời nhưng P + 1 vòng quay so với điểm phân.</p><p>Thay số: T<sub>sao</sub> = 86.400 × 365,24219 ÷ 366,24219 ≈ <strong>86.164,0905 giây</strong>, khớp với giá trị IERS tới 0,1 mili giây. Hiệu T<sub>MT</sub> − T<sub>sao</sub> = 86.400 ÷ 366,24219 ≈ 235,909 giây ≈ 3,932 phút mỗi ngày. Kiểm tra ngược: sau 365,24219 ngày sao lệch tích luỹ 365,24219 × 235,909 ≈ 86.164 giây — đúng bằng một ngày sao, tức một vòng quay “dư”. Dùng năm hằng tinh 365,256363 ngày thì cũng ra ≈ 86.164,10 giây, gần với stellar day 86.164,0989 giây (lệch cỡ mili giây vì tỉ lệ ERA là quy ước, không chỉ do chu kỳ quỹ đạo trung bình). Cũng nhờ đó, một ngôi sao mọc sớm hơn khoảng 3,93 phút mỗi đêm so với đêm hôm trước, tức khoảng 2 giờ sau một tháng.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Ngôi sao mọc sớm dần: f(x) = số phút mọc sớm hơn sau x ngày Mặt Trời",
+      "sliderMin": 0,
+      "sliderMax": 90,
+      "sliderStep": 1,
+      "sliderFormula": "x*(86400-86164.0905)/60",
+      "sliderLabel": "Số ngày Mặt Trời x",
+      "sliderUnit": "phút"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn của mô hình: tốc độ quay không cố định",
+      "html": "<p>Công thức ERA là một <em>định nghĩa</em> UT1, không phải dự báo vật lý. Tốc độ quay thực của Trái Đất thay đổi vì ma sát thuỷ triều, trao đổi mômen với lõi lỏng và khí quyển, đại dương, băng. Theo tổng hợp trên Wikipedia dựa trên dữ liệu IERS, từ năm 1972 ngày Mặt Trời trung bình dài hơn 86.400 giây SI khoảng 0–2 mili giây; các dao động ngẫu nhiên do liên kết lõi – lớp phủ có biên độ cỡ 5 mili giây. Ngày 29/6/2022 Trái Đất hoàn thành một vòng quay sớm hơn 24 giờ khoảng 1,59 mili giây, kỷ lục ngắn nhất được ghi nhận khi đó, sau khi tốc độ quay tăng trong khoảng năm 2020. Vì vậy UT1 − UTC phải được đo liên tục — chủ yếu bằng giao thoa vô tuyến đường cơ sở dài (VLBI) và các kỹ thuật vệ tinh — và IERS công bố định kỳ.</p><p>Giây nhuận là hệ quả của khoảng lệch này. UTC dùng giây SI nhưng được giữ trong vòng 0,9 giây so với UT1; từ 1972 đã chèn 27 giây nhuận, lần cuối vào 31/12/2016. Việc chèn giây nhuận gây rắc rối cho hệ thống số, nên CGPM (Nghị quyết 4, 11/2022) yêu cầu nới giới hạn UT1 − UTC “vào hoặc trước năm 2035”. Theo ghi nhận mới nhất trong nguồn tham khảo, CGPM họp tháng 10/2026 đã thông qua mức giới hạn mới (một giờ, hiệu lực từ 20/5/2027); đây là thông tin cần đối chiếu thêm với thông báo chính thức của BIPM. Điều đó không đổi bản chất vật lý: UT1 vẫn là thước đo góc quay thực, còn UTC chỉ là thang thời gian dân sự.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "1) “Trái Đất quay 360° trong một ngày 24 giờ.” Trong một ngày Mặt Trời trung bình, Trái Đất quay khoảng 360° × 1,0027379 ≈ 360,986° so với sao; vòng quay 360° đúng mất khoảng 23 giờ 56 phút. 2) “Giờ sao và giờ Mặt Trời là hai ‘loại giây’ khác nhau.” Cả hai đều đếm theo cùng một đơn vị thời gian; chúng khác nhau ở mốc tham chiếu (điểm phân hay Mặt Trời). 3) “Ngày luôn đúng 86.400 giây SI.” Ngày UT1 trung bình có thể lệch vài mili giây so với 86.400 giây SI, và độ lệch đó biến thiên theo thời gian."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Trái Đất và xoay mô hình quanh trục. Hãy tưởng tượng một lưới tọa độ gắn với vỏ Trái Đất (ITRS) quay trong khi các ngôi sao trên thiên cầu (GCRS) đứng yên, rồi so sánh với cách Mặt Trời dịch chuyển. Sau một vòng quay, hãy hỏi: Trái Đất cần quay thêm bao nhiêu độ để Mặt Trời trở lại cùng vị trí?"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "GCRS (không quay, gốc ở tâm Trái Đất) và ITRS (gắn với vỏ Trái Đất) được nối bằng [GCRS] = Q·R·W·[ITRS]; R chỉ phụ thuộc ERA.",
+        "ERA(Tu) = 2π(0,7790572732640 + 1,00273781191135448·Tu) và UT1 được định nghĩa tỉ lệ tuyến tính với ERA.",
+        "Ngày sao ≈ 86.164,0905 giây UT1, stellar day ≈ 86.164,0989 giây; cả hai ngắn hơn ngày Mặt Trời trung bình khoảng 235,9 giây vì một vòng quay thêm mỗi năm.",
+        "Tốc độ quay thực biến thiên cỡ mili giây mỗi ngày nên UT1 phải được đo, và giây nhuận là cách UTC bám theo UT1; quy tắc này đang được thay đổi theo các nghị quyết CGPM."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>IERS Conventions (2010), chương 5 — Transformation between the ITRS and the GCRS: <a href=\"https://iers-conventions.obspm.fr/content/chapter5/icc5.pdf\">https://iers-conventions.obspm.fr/content/chapter5/icc5.pdf</a></li><li>Wikipedia — Earth's rotation (tổng hợp số liệu IERS): <a href=\"https://en.wikipedia.org/wiki/Earth%27s_rotation\">https://en.wikipedia.org/wiki/Earth%27s_rotation</a></li><li>Wikipedia — Sidereal time: <a href=\"https://en.wikipedia.org/wiki/Sidereal_time\">https://en.wikipedia.org/wiki/Sidereal_time</a></li><li>Wikipedia — Leap second: <a href=\"https://en.wikipedia.org/wiki/Leap_second\">https://en.wikipedia.org/wiki/Leap_second</a></li><li>NASA Goddard (NSSDCA) — Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "IERS Conventions (2010), chương 5 — Transformation between the ITRS and the GCRS",
+      "url": "https://iers-conventions.obspm.fr/content/chapter5/icc5.pdf"
+    },
+    {
+      "label": "Wikipedia — Earth's rotation",
+      "url": "https://en.wikipedia.org/wiki/Earth%27s_rotation"
+    },
+    {
+      "label": "Wikipedia — Sidereal time",
+      "url": "https://en.wikipedia.org/wiki/Sidereal_time"
+    },
+    {
+      "label": "Wikipedia — Leap second",
+      "url": "https://en.wikipedia.org/wiki/Leap_second"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1757
+}

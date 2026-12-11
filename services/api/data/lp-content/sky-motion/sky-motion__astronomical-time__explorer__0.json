@@ -1,0 +1,156 @@
+{
+  "id": "sky-motion__astronomical-time__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao sao mọc sớm hơn 4 phút mỗi đêm?",
+      "html": "<p>Giả sử tối nay bạn thấy sao Thiên Lang (Sirius) vừa nhô lên ở chân trời lúc 20:00. Đêm mai, nếu muốn bắt được khoảnh khắc ấy, bạn phải ra ngoài sớm hơn gần 4 phút. Sau một tháng, ngôi sao mọc sớm hơn khoảng hai giờ; sau nửa năm, nó mọc giữa ban ngày và biến mất khỏi bầu trời đêm. Đó là lý do mùa nào có chòm sao ấy.</p><p>Nguyên nhân không nằm ở các vì sao mà ở chính “chiếc đồng hồ” ta dùng để đo ngày. Trái Đất có hai cách để đếm một vòng quay, và chúng không bằng nhau. Bài này cho bạn công cụ để tính độ chênh ấy và kiểm tra nó trên các hành tinh khác.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phân biệt ngày sao (một vòng tự quay so với các vì sao) và ngày Mặt Trời (từ trưa này đến trưa hôm sau).",
+        "Suy ra độ chênh khoảng 3 phút 56 giây mỗi ngày từ chuyển động của Trái Đất trên quỹ đạo.",
+        "Tính vận tốc tự quay theo vĩ độ và thời điểm mọc của một ngôi sao theo ngày trong năm.",
+        "So sánh ngày sao và ngày Mặt Trời trên Trái Đất, Sao Hỏa, Sao Thủy và Sao Kim."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai cách đếm một vòng quay",
+      "html": "<p><strong>Ngày sao</strong> (sidereal day) là thời gian Trái Đất <strong>tự quay</strong> đúng một vòng so với các vì sao ở rất xa, được coi là đứng yên. Một ngôi sao vừa qua kinh tuyến trời của bạn (đường chạy từ chính bắc qua <strong>thiên đỉnh</strong> xuống chính nam) sẽ trở lại đúng đường đó sau một ngày sao. Giá trị này là khoảng 86.164,09 giây, tức 23 giờ 56 phút 4,09 giây (NASA ghi 23,9345 giờ).</p><p><strong>Ngày Mặt Trời</strong> (solar day) là thời gian từ lúc Mặt Trời qua kinh tuyến trời hôm nay đến lúc nó qua kinh tuyến hôm sau: 24 giờ trung bình, tức 86.400 giây. Vì sao nó dài hơn? Trong một ngày, Trái Đất cũng đi được khoảng 1/365 vòng quanh Mặt Trời, tức khoảng 1° trên quỹ đạo. Vì vậy sau khi quay đủ 360°, Mặt Trời vẫn chưa trở lại đúng chỗ cũ; Trái Đất phải quay thêm khoảng 1° nữa, mất khoảng 4 phút.</p><p>Hãy nhớ chi tiết này: một năm có đúng một vòng quay “bị mất”. Trong 365,2422 ngày Mặt Trời, Trái Đất quay 366,2422 vòng so với các vì sao. Đó là toàn bộ bí mật của con số 4 phút.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Quan hệ giữa ngày sao, ngày Mặt Trời và năm",
+      "latex": "\\begin{gathered} \\frac{1}{P_{\\text{sao}}} = \\frac{1}{P_{\\text{Mặt Trời}}} + \\frac{1}{P_{\\text{năm}}} \\\\ P_{\\text{sao}} = 86400 \\times \\frac{365{,}2422}{366{,}2422} \\approx 86164{,}09\\ \\text{s} \\\\ \\Delta = 86400 - 86164{,}09 \\approx 235{,}91\\ \\text{s} = 3\\,\\text{phút}\\ 55{,}9\\,\\text{s} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giải thích các ký hiệu và kiểm tra con số",
+      "html": "<p>Ở trên, P<sub>Mặt Trời</sub> = 86.400 s là ngày Mặt Trời trung bình, P<sub>năm</sub> = 365,2422 ngày = 365,2422 × 86.400 s là năm chí tuyến (độ dài của chu kỳ mùa, theo bảng NASA là 365,242 ngày), còn P<sub>sao</sub> là ngày sao. Công thức nói rằng tốc độ quay so với sao bằng tốc độ quay so với Mặt Trời <em>cộng</em> tốc độ góc mà Mặt Trời “trôi” trên bầu trời do quỹ đạo của Trái Đất. Tính từng bước: 365,2422 ÷ 366,2422 ≈ 0,997269; nhân với 86.400 s được 86.164,09 s, khớp với giá trị 23 giờ 56 phút 4,09 giây ở trên. Nếu thay năm chí tuyến bằng năm thiên văn (365,256 ngày, cũng theo NASA), kết quả chỉ thay đổi cỡ một phần trăm giây, nên không ảnh hưởng đến các ví dụ trong bài.</p><p>Chênh lệch 235,91 giây mỗi ngày nghe nhỏ, nhưng nó cộng dồn. Kéo thanh trượt dưới đây để xem ngôi sao mọc sớm hơn bao nhiêu phút sau x ngày (kết quả f(x) đo bằng phút). Tại x = 30 ngày, nó bằng khoảng 118 phút (gần 2 giờ); tại x = 365 ngày, nó đạt khoảng 1.435 phút, gần đủ 24 giờ, tức ngôi sao gần như trở lại giờ mọc cũ.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Sao mọc sớm hơn bao nhiêu phút sau x ngày? (phút)",
+      "sliderMin": 0,
+      "sliderMax": 365,
+      "sliderStep": 1,
+      "sliderFormula": "x*235.909/60",
+      "sliderLabel": "Số ngày trôi qua (x)",
+      "sliderUnit": "ngày"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: Thiên Lang mọc lúc nào?",
+      "html": "<p>Giả sử đêm nay sao Thiên Lang mọc lúc 20:00 theo đồng hồ. Mỗi ngày nó mọc sớm hơn 3 phút 55,9 giây, vậy:</p><ul><li>Sau 30 ngày: 30 × 235,91 s ≈ 7.077 s ≈ 118 phút, nên nó mọc lúc khoảng 18:02.</li><li>Sau 91 ngày (một quý): 91 × 235,91 s ≈ 21.468 s ≈ 5 giờ 58 phút, nên nó mọc lúc khoảng 14:02, giữa ban ngày, chẳng thể thấy.</li><li>Sau khoảng 182,6 ngày (nửa năm): chênh gần 12 giờ, ngôi sao mọc lúc xấp xỉ 08:00, nghĩa là nó nằm trên trời gần hết ban ngày và đêm đó ta không còn thấy nó.</li></ul><p>Đây chính là lý do ta nói “chòm sao mùa đông” hay “chòm sao mùa hè”: cùng giờ đêm, hướng nhìn của ta ra ngoài Hệ Mặt Trời đổi dần theo mùa vì Trái Đất đi quanh Mặt Trời.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Bóng nắng cho ta đọc “giờ Mặt Trời” trên Sao Hỏa",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA05018/PIA05018~orig.jpg",
+      "caption": "Đồng hồ mặt trời trên tàu thám hiểm Mars Exploration Rover: bóng của cây kim ngắn khi Mặt Trời cao (trái) và dài khi Mặt Trời thấp (phải). Ảnh: NASA/JPL/Cornell University (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cùng một logic cho các hành tinh khác",
+      "html": "<p>Sự chênh giữa ngày sao và ngày Mặt Trời không phải đặc quyền của Trái Đất. Theo bảng số liệu NASA, Sao Hỏa tự quay mất 24,6229 giờ nhưng ngày Mặt Trời của nó (còn gọi là một “sol”) dài 24,6597 giờ, chênh khoảng 2,2 phút. Chênh lệch nhỏ hơn Trái Đất vì quỹ đạo Sao Hỏa dài hơn (686,98 ngày) nên mỗi sol nó chỉ trôi được góc quỹ đạo nhỏ hơn.</p><p>Sao Thủy khác hẳn: chu kỳ tự quay 1.407,6 giờ, nhưng ngày Mặt Trời tới 4.222,6 giờ, gấp đúng khoảng ba lần. Ngày Mặt Trời ấy cũng bằng khoảng hai “năm” của nó (2 × 87,969 ngày), nên 3 vòng tự quay vừa khít với 2 vòng quỹ đạo. Sao Kim thì quay ngược chiều (chu kỳ −5.832,6 giờ), nên chuyển động quỹ đạo lại <em>giúp</em> ngày Mặt Trời ngắn đi còn 2.802,0 giờ. Biểu đồ dưới đây chia ngày Mặt Trời cho chu kỳ tự quay (trị tuyệt đối), tính từ số liệu NASA Planetary Fact Sheet.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Ngày Mặt Trời ÷ chu kỳ tự quay (tỉ số, không đơn vị) — NASA Planetary Fact Sheet",
+      "caption": "Nguồn: NASA Goddard (NSSDCA) Planetary Fact Sheets; tỉ số tự tính từ chu kỳ tự quay và độ dài ngày Mặt Trời (Sao Kim lấy trị tuyệt đối).",
+      "chartData": [
+        {
+          "x": "Trái Đất",
+          "y": 1.0027
+        },
+        {
+          "x": "Sao Hỏa",
+          "y": 1.0015
+        },
+        {
+          "x": "Sao Thủy",
+          "y": 3
+        },
+        {
+          "x": "Sao Kim",
+          "y": 0.4804
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tốc độ tự quay thay đổi theo vĩ độ",
+      "html": "<p>Mỗi điểm trên Trái Đất hoàn thành một vòng sau một ngày sao, nhưng vòng tròn mà nó vạch ra to hay nhỏ phụ thuộc vĩ độ φ. Bán kính vòng tròn là R cos φ, nên tốc độ là v = 2πR cos φ ÷ P<sub>sao</sub>. Với R = 6.378,137 km (bán kính xích đạo, NASA) và P<sub>sao</sub> = 86.164,09 s, ta được v(0°) ≈ 0,4651 km/s ≈ <strong>1.674 km/h</strong>. Ở Hà Nội (khoảng 21°B) v ≈ 1.563 km/h; ở vĩ độ 60° chỉ còn một nửa, khoảng 837 km/h. Kéo thanh trượt để xem f(φ) là tốc độ (km/h) tại vĩ độ φ độ.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Tốc độ tự quay tại vĩ độ φ (km/h)",
+      "sliderMin": 0,
+      "sliderMax": 90,
+      "sliderStep": 1,
+      "sliderFormula": "1674.36*Math.cos(x*Math.PI/180)",
+      "sliderLabel": "Vĩ độ φ",
+      "sliderUnit": "độ"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Ngày sao ngắn hơn vì Trái Đất quay nhanh hơn.” Không đúng: Trái Đất chỉ quay một nhịp; hai “ngày” khác nhau vì ta chọn hai mốc tham chiếu khác nhau (các vì sao hay Mặt Trời). “Ngày dài đúng 24 giờ.” Chỉ đúng khi lấy trung bình: ngày Mặt Trời thật, tính từ trưa đến trưa, dài ngắn chênh nhau chút ít quanh năm. “Chênh 4 phút thì chẳng quan trọng.” Ngược lại, nó cộng dồn thành 24 giờ mỗi năm, và các nhà thiên văn dùng giờ sao để biết sao nào đang ở kinh tuyến."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Ngày sao ≈ 23 giờ 56 phút 4,09 giây là thời gian để Trái Đất tự quay đúng một vòng so với các vì sao.",
+        "Ngày Mặt Trời trung bình dài 24 giờ, dài hơn ngày sao khoảng 3 phút 55,9 giây vì Trái Đất đồng thời đi trên quỹ đạo.",
+        "Hệ thức 1/P_sao = 1/P_Mặt Trời + 1/P_năm cho kết quả khớp NASA; một năm có 366,2422 vòng quay nhưng chỉ 365,2422 ngày Mặt Trời.",
+        "Sao mọc sớm hơn ~236 giây mỗi ngày, cộng dồn thành ~2 giờ mỗi tháng và 24 giờ mỗi năm.",
+        "Tốc độ tự quay giảm theo cos φ; cùng logic ngày sao – ngày Mặt Trời áp dụng cho mọi hành tinh."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li><li>NASA Goddard (NSSDCA) — Mars Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li><li>NASA Goddard (NSSDCA) — Mercury Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html</a></li><li>NASA Goddard (NSSDCA) — Venus Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html</a></li><li>Wikipedia — Sidereal time: <a href=\"https://en.wikipedia.org/wiki/Sidereal_time\">https://en.wikipedia.org/wiki/Sidereal_time</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Mars Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Mercury Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Venus Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+    },
+    {
+      "label": "Wikipedia — Sidereal time",
+      "url": "https://en.wikipedia.org/wiki/Sidereal_time"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1328
+}

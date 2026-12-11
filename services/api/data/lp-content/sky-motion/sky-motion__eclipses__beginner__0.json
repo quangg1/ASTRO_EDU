@@ -1,0 +1,103 @@
+{
+  "id": "sky-motion__eclipses__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khi bầu trời bỗng tối sầm giữa ban ngày",
+      "html": "<p>Giữa trưa nắng gắt, ánh sáng đột nhiên nhạt đi, chim ngừng hót, nhiệt độ tụt xuống, và nơi Mặt Trời vừa chói lòa chỉ còn một cái đĩa đen với vầng sáng trắng bạc bao quanh. Đó là <strong>nhật thực toàn phần</strong>. Vài tuần trước hoặc sau, có thể bạn lại thấy Trăng tròn ngả sang màu đồng đỏ giữa đêm — <strong>nguyệt thực toàn phần</strong>.</p><p>Hai cảnh tượng khác hẳn nhau nhưng cùng một nguyên nhân: một thiên thể rơi vào bóng của thiên thể khác. Hiện tượng chung ấy gọi là <strong>thiên thực</strong> (eclipse).</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Nhật thực và nguyệt thực khác nhau thế nào, và mỗi loại xảy ra vào pha Trăng nào.",
+        "Vùng tối toàn phần (umbra) và vùng nửa tối (penumbra) là gì, và vì sao đứng ở chỗ này thấy thực toàn phần còn chỗ kia chỉ thấy một phần.",
+        "Vì sao Mặt Trăng chuyển màu đỏ khi bị nguyệt thực, và vì sao Mặt Trăng che vừa khít Mặt Trời.",
+        "Cách xem thiên thực an toàn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cái bóng của Mặt Trăng và cái bóng của Trái Đất",
+      "html": "<p>Trái Đất và Mặt Trăng không tự phát sáng, nên phía sau mỗi vật kéo dài một cái bóng trong không gian. Thiên thực xảy ra khi một vật bước vào bóng của vật kia.</p><ul><li><strong>Nhật thực</strong>: xảy ra lúc <em>Trăng non</em>. Mặt Trăng đi ngang giữa Mặt Trời và Trái Đất, và bóng của nó rơi lên một vệt hẹp trên mặt đất.</li><li><strong>Nguyệt thực</strong>: xảy ra lúc <em>Trăng tròn</em>. Trái Đất nằm giữa Mặt Trời và Mặt Trăng, và Mặt Trăng chui vào bóng của Trái Đất.</li></ul><p>Mỗi cái bóng gồm hai phần. <strong>Vùng tối toàn phần</strong> (umbra) là lõi tối nhất, nơi Mặt Trời bị che hoàn toàn. <strong>Vùng nửa tối</strong> (penumbra) là rìa nhạt hơn bao quanh, nơi Mặt Trời chỉ bị che một phần. Chiếu đèn pin vào một quả bóng là thấy ngay: lõi bóng đổ trên tường rất đen, quanh viền mờ dần.</p><p>Người đứng trong vùng tối toàn phần của Mặt Trăng thấy nhật thực toàn phần; người trong vùng nửa tối chỉ thấy nhật thực một phần. Theo NASA, bóng Mặt Trăng trên Trái Đất rộng chỉ khoảng 480 km, nên nhật thực toàn phần chỉ hiện ra trên một dải hẹp. Ngược lại, nguyệt thực nhìn được từ khoảng một nửa Trái Đất.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Vành nhật hoa khi nhật thực toàn phần",
+      "imageUrl": "https://images-assets.nasa.gov/image/AFRC2017-0233-005/AFRC2017-0233-005~medium.jpg",
+      "caption": "Nhật thực toàn phần ngày 21/8/2017: lúc Mặt Trăng che kín đĩa Mặt Trời, vành nhật hoa (corona) hiện ra như một chiếc vương miện sáng. Ảnh: NASA/Carla Thomas (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Các kiểu nhật thực và nguyệt thực",
+      "html": "<h4>Nhật thực</h4><ul><li><strong>Toàn phần</strong>: Mặt Trời bị che kín, bầu trời tối, vành nhật hoa lộ ra.</li><li><strong>Hình khuyên</strong>: Mặt Trăng ở gần điểm xa Trái Đất nhất nên trông nhỏ hơn Mặt Trời, để lại một vòng sáng quanh rìa.</li><li><strong>Một phần</strong>: ba thiên thể không thẳng hàng hẳn, Mặt Trời chỉ bị cắn một phần thành hình lưỡi liềm.</li><li><strong>Lai</strong> (hybrid): dọc đường đi, thực chuyển giữa toàn phần và hình khuyên vì mặt đất cong.</li></ul><h4>Nguyệt thực</h4><ul><li><strong>Toàn phần</strong>: cả Mặt Trăng chui vào vùng tối toàn phần của Trái Đất và chuyển màu cam hoặc đỏ.</li><li><strong>Một phần</strong>: chỉ một phần Mặt Trăng vào vùng tối.</li><li><strong>Nửa tối</strong>: Mặt Trăng chỉ qua vùng nửa tối, mờ đi nhẹ đến mức khó nhận ra.</li></ul><p>Vì sao Mặt Trăng lại đỏ thay vì biến mất? Ánh sáng Mặt Trời gồm nhiều màu. Qua khí quyển Trái Đất, ánh sáng xanh và tím bị tán xạ mạnh hơn đỏ và cam, nên phần đỏ cam lọt qua, bị bẻ cong và rọi lên Mặt Trăng — NASA ví như mọi bình minh và hoàng hôn trên thế giới chiếu lên Mặt Trăng cùng lúc. Bụi hay mây càng nhiều thì Mặt Trăng càng đỏ.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Nguyệt thực toàn phần",
+      "imageUrl": "https://images-assets.nasa.gov/image/NHQ202211080005/NHQ202211080005~medium.jpg",
+      "caption": "Mặt Trăng trong lúc nguyệt thực toàn phần ngày 8/11/2022, chụp tại Trung tâm Vũ trụ Kennedy (Florida). Ảnh: NASA/Joel Kowsky (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một sự trùng hợp kỳ lạ",
+      "html": "<p>Mặt Trời có đường kính khoảng 1.391.400 km, lớn hơn Mặt Trăng (đường kính khoảng 3.475 km) cỡ <strong>400 lần</strong>. Nhưng Mặt Trời cũng ở xa hơn Mặt Trăng cỡ 389 lần (149,6 triệu km so với 384.400 km). Hai tỉ lệ gần bằng nhau nên từ Trái Đất cả hai trông cỡ nửa độ trên bầu trời, và Mặt Trăng che vừa khít Mặt Trời. Đây là trùng hợp của thời đại chúng ta: Mặt Trăng đang rời xa khoảng 3,8 cm mỗi năm, và theo NASA, sau hơn 600 triệu năm nữa nó sẽ quá nhỏ để che kín Mặt Trời.</p><p>Vì khoảng cách Trái Đất – Mặt Trăng thay đổi, lần thì Mặt Trăng che kín (toàn phần), lần thì hơi nhỏ (hình khuyên). Trong giai đoạn 2001–2100, NASA liệt kê 224 lần nhật thực: 68 toàn phần, 72 hình khuyên, 77 một phần, 7 lai. Mỗi năm có khoảng 4 đến 7 thiên thực (cả hai loại).</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Tháng nào cũng có nhật thực và nguyệt thực.” Không đúng: quỹ đạo Mặt Trăng nghiêng khoảng 5° so với quỹ đạo Trái Đất quanh Mặt Trời nên bóng thường bay lệch qua trên hoặc dưới; thiên thực chỉ xảy ra khi Mặt Trăng ở gần giao điểm hai mặt phẳng, khoảng hai mùa mỗi năm. “Nhật thực một phần thì nhìn được bằng mắt thường.” Sai: dù Mặt Trời bị che khoảng 99%, phần lưỡi liềm còn lại vẫn có thể làm hỏng mắt. Chỉ trong giai đoạn toàn phần mới được bỏ kính ra, và phải đeo lại ngay khi tia sáng đầu tiên xuất hiện; kính râm thông thường không đủ an toàn. Nguyệt thực thì an toàn: bạn chỉ nhìn ánh sáng phản chiếu từ Mặt Trăng."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trăng, xoay quanh Mặt Trăng và Trái Đất rồi tự hỏi: Mặt Trăng ở đâu so với Trái Đất và Mặt Trời thì có nhật thực, ở đâu thì có nguyệt thực? So sánh kích thước hai thiên thể để thấy vì sao bóng Trái Đất to hơn Mặt Trăng nhiều lần."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Thiên thực xảy ra khi một thiên thể đi vào bóng của thiên thể khác: nhật thực lúc Trăng non, nguyệt thực lúc Trăng tròn.",
+        "Mỗi bóng có vùng tối toàn phần (umbra) và vùng nửa tối (penumbra): trong umbra thấy thực toàn phần, trong penumbra chỉ thấy một phần.",
+        "Mặt Trăng ngả đỏ khi nguyệt thực vì khí quyển Trái Đất lọc bớt ánh sáng xanh và chỉ để lọt ánh sáng đỏ cam.",
+        "Chỉ nhật thực toàn phần mới được bỏ kính lọc, và chỉ trong lúc Mặt Trời bị che kín hoàn toàn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Eclipses and the Moon: <a href=\"https://science.nasa.gov/moon/eclipses/\">https://science.nasa.gov/moon/eclipses/</a></li><li>NASA Science — Types of solar eclipses: <a href=\"https://science.nasa.gov/eclipses/types/\">https://science.nasa.gov/eclipses/types/</a></li><li>NASA GSFC — Solar eclipses 2001–2100 (catalog): <a href=\"https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html\">https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html</a></li><li>NASA Science — Total solar eclipse safety: <a href=\"https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/\">https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Eclipses and the Moon",
+      "url": "https://science.nasa.gov/moon/eclipses/"
+    },
+    {
+      "label": "NASA Science — Types of solar eclipses",
+      "url": "https://science.nasa.gov/eclipses/types/"
+    },
+    {
+      "label": "NASA GSFC — Solar eclipses 2001–2100 (catalog)",
+      "url": "https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html"
+    },
+    {
+      "label": "NASA Science — Total solar eclipse safety",
+      "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1093
+}

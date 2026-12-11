@@ -1,0 +1,110 @@
+{
+  "id": "sky-motion__coordinate-systems__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "“Nhìn kìa, ngôi sao ấy!” — nhưng ở đâu?",
+      "html": "<p>Bạn muốn chỉ cho bạn mình một ngôi sao sáng, nhưng bầu trời không có biển chỉ đường. Bạn có thể nói: “Hướng đông-nam, cao cỡ ba nắm tay trên đường chân trời.” Chỉ với hai con số — một hướng và một độ cao — người kia đã tìm được đúng ngôi sao.</p><p>Đó chính là ý tưởng của <strong>hệ tọa độ chân trời</strong> (alt–az, viết tắt của altitude – azimuth): xác định vị trí vật thể trên bầu trời bằng <strong>độ cao</strong> và <strong>góc phương vị</strong>, tính từ chỗ bạn đang đứng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Chân trời, thiên đỉnh và nadir là gì, và vì sao chúng là “khung” của bầu trời quanh bạn.",
+        "Độ cao và góc phương vị đo cái gì, và dùng nắm tay để ước lượng chúng.",
+        "Vì sao cùng một ngôi sao có tọa độ chân trời khác nhau tùy giờ và nơi quan sát.",
+        "Cách dùng Sao Bắc Cực để biết vĩ độ của mình."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khung của bầu trời quanh bạn",
+      "html": "<p>Hãy tưởng tượng bạn đứng giữa một cái bát úp khổng lồ, đó là bầu trời nhìn thấy. Có vài điểm và đường quan trọng:</p><ul><li><strong>Chân trời</strong> (horizon): đường tròn nơi trời “chạm” đất, chia bầu trời thành nửa thấy được và nửa khuất.</li><li><strong>Thiên đỉnh</strong> (zenith): điểm cao nhất trên bầu trời, ngay trên đầu bạn. NASA mô tả nó cách chân trời 90°.</li><li><strong>Nadir</strong> (còn gọi là điểm đế): điểm đối diện thiên đỉnh, ngay dưới chân bạn, bị Trái Đất che mất.</li><li><strong>Kinh tuyến trời</strong> (meridian): cung tròn đi từ điểm chính bắc, qua thiên đỉnh, tới điểm chính nam; theo NASA, nó đi qua cả hai cực bầu trời và thiên đỉnh. Khi một ngôi sao vượt qua cung này, nó đang ở điểm cao nhất của nó trong ngày.</li></ul><p>Những điểm này gắn với <em>nơi bạn đứng</em>: sang chỗ khác, thiên đỉnh của bạn chỉ vào một phần khác của vũ trụ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai con số: độ cao và góc phương vị",
+      "html": "<p><strong>Độ cao</strong> (altitude) là góc từ chân trời lên tới vật thể, đo bằng độ. Vật ở sát chân trời có độ cao 0°, vật ở thiên đỉnh có độ cao 90°. Đây là <em>góc</em> trên bầu trời, không liên quan tới việc bạn đang ở cao bao nhiêu mét so với mặt biển.</p><p><strong>Góc phương vị</strong> (azimuth) là hướng la bàn, đo dọc chân trời bắt đầu từ chính bắc và xoay theo hướng đông. Quy ước thường dùng: bắc = 0°, đông = 90°, nam = 180°, tây = 270°. Một ngôi sao ở độ cao 30°, phương vị 90° nghĩa là nó mọc ở chính đông và lên cao khoảng ba nắm tay.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Chòm Orion nhìn từ quỹ đạo",
+      "imageUrl": "https://images-assets.nasa.gov/image/sts054-97-018/sts054-97-018~medium.jpg",
+      "caption": "Chòm sao Orion do phi hành đoàn tàu con thoi Endeavour (STS-54) chụp bằng máy ảnh cầm tay 70 mm vào tháng 1/1993. Như phần lớn các sao, các sao của chòm này mọc ở phía đông và lặn ở phía tây, nên độ cao và phương vị của chúng thay đổi liên tục. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đo bầu trời bằng tay",
+      "html": "<p>Bạn không cần dụng cụ để ước lượng góc. Giơ thẳng tay hết cỡ, độ rộng các phần bàn tay gần như là thước đo của bầu trời:</p><ul><li>ngón út: khoảng 1° (Mặt Trăng tròn rộng chỉ cỡ nửa ngón út, tức nửa độ);</li><li>ba ngón giữa: khoảng 5°;</li><li>nắm tay: khoảng 10°;</li><li>xòe thẳng từ ngón cái tới ngón út: khoảng 25° — gần bằng cả chòm Gấu Lớn (Big Dipper).</li></ul><p>Các số này chỉ xấp xỉ vì cánh tay mỗi người dài ngắn khác nhau. Muốn tự hiệu chỉnh, hãy so với hai ngôi sao đầu “gáo” Gấu Lớn là Dubhe và Merak: chúng cách nhau khoảng 5,5°. Dưới đây là phép đổi từ số nắm tay xếp chồng sang độ cao.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Độ cao (độ) khi xếp chồng x nắm tay từ đường chân trời",
+      "sliderMin": 0,
+      "sliderMax": 9,
+      "sliderStep": 1,
+      "sliderFormula": "10*x",
+      "sliderLabel": "Số nắm tay",
+      "sliderUnit": "°"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: Sao Bắc Cực cho biết vĩ độ của bạn",
+      "html": "<p>Sao Bắc Cực (Polaris) nằm rất gần cực bắc bầu trời — năm 2018 chỉ cách điểm đó khoảng 0,66° — nên nó hầu như đứng yên trong khi các sao khác quay quanh nó. Hệ quả thú vị: <strong>độ cao của Sao Bắc Cực gần bằng vĩ độ của nơi bạn đứng</strong> (NASA). Ở Bắc Cực, nó nằm ngay thiên đỉnh (độ cao 90°); ở xích đạo nó nằm sát đường chân trời phía bắc (độ cao 0°).</p><p>Một ví dụ bằng số: Hà Nội có vĩ độ khoảng 21°B, nên Sao Bắc Cực ở độ cao cỡ 21° — hơi hơn hai nắm tay — và phương vị gần 0°, tức gần chính bắc. Một người ở TP. Hồ Chí Minh (vĩ độ cỡ 11°B) sẽ thấy nó thấp hơn, chỉ cao cỡ một nắm tay. Điều đó nói lên rằng <em>tọa độ chân trời phụ thuộc nơi quan sát</em>.</p><p>Còn vì sao nó phụ thuộc cả thời gian? Trái Đất quay khiến các sao (trừ vùng gần cực) liên tục mọc ở phía đông, lên cao, rồi lặn ở phía tây: cùng một ngôi sao, vài phút sau độ cao và phương vị đã khác.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Độ cao” trong thiên văn là một góc từ 0° đến 90°, không phải độ cao so với mặt biển tính bằng mét. “Một ngôi sao có tọa độ chân trời cố định.” Không: độ cao và phương vị thay đổi liên tục theo giờ và theo vị trí người quan sát, nên chúng không thể ghi vào danh mục sao. Cũng đừng nhầm phương vị 0° với “hướng đông” — 0° là chính bắc, đông là 90°."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Hệ tọa độ chân trời gắn với người quan sát: dùng chân trời làm đường gốc và thiên đỉnh (cách chân trời 90°) làm điểm đỉnh.",
+        "Độ cao là góc từ chân trời lên vật (0°–90°); góc phương vị là hướng la bàn từ chính bắc theo chiều đông (bắc 0°, đông 90°, nam 180°, tây 270°).",
+        "Nắm tay giơ hết cỡ tay ≈ 10°, ba ngón ≈ 5°, ngón út ≈ 1°.",
+        "Độ cao Sao Bắc Cực ≈ vĩ độ của bạn; tọa độ chân trời của sao đổi theo giờ và theo nơi quan sát."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Basics of Space Flight, Chapter 2: Reference Systems: <a href=\"https://science.nasa.gov/learn/basics-of-space-flight/chapter2-2/\">https://science.nasa.gov/learn/basics-of-space-flight/chapter2-2/</a></li><li>NASA/JPL Night Sky Network — Measure the Night Sky: <a href=\"https://nightsky.jpl.nasa.gov/news/236\">https://nightsky.jpl.nasa.gov/news/236</a></li><li>NASA MSFC — Finding Polaris: <a href=\"https://solarscience.msfc.nasa.gov/suntime/talk3.stm\">https://solarscience.msfc.nasa.gov/suntime/talk3.stm</a></li><li>Time and Date — Measuring the sky by hand: <a href=\"https://www.timeanddate.com/astronomy/measuring-the-sky-by-hand.html\">https://www.timeanddate.com/astronomy/measuring-the-sky-by-hand.html</a></li><li>Astropy — AltAz frame: <a href=\"https://docs.astropy.org/en/stable/api/astropy.coordinates.AltAz.html\">https://docs.astropy.org/en/stable/api/astropy.coordinates.AltAz.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Basics of Space Flight, Chapter 2: Reference Systems",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-2/"
+    },
+    {
+      "label": "NASA/JPL Night Sky Network — Measure the Night Sky",
+      "url": "https://nightsky.jpl.nasa.gov/news/236"
+    },
+    {
+      "label": "NASA MSFC — Finding Polaris",
+      "url": "https://solarscience.msfc.nasa.gov/suntime/talk3.stm"
+    },
+    {
+      "label": "Time and Date — Measuring the sky by hand",
+      "url": "https://www.timeanddate.com/astronomy/measuring-the-sky-by-hand.html"
+    },
+    {
+      "label": "Astropy — AltAz frame",
+      "url": "https://docs.astropy.org/en/stable/api/astropy.coordinates.AltAz.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 983
+}

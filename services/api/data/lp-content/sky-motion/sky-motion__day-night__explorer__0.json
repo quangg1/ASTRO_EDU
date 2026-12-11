@@ -1,0 +1,139 @@
+{
+  "id": "sky-motion__day-night__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao Hà Nội tháng 12 có ngày ngắn hơn tháng 6 gần ba tiếng?",
+      "html": "<p>Theo tính toán hình học, vào ngày đông chí Mặt Trời ở Hà Nội chỉ chiếu sáng khoảng 10 giờ 43 phút; sáu tháng sau, vào hạ chí, ban ngày kéo dài khoảng 13 giờ 17 phút. Chênh lệch gần ba giờ, trong khi Trái Đất vẫn xoay đều 15° mỗi giờ. Điều lạ hơn: Trái Đất ở gần Mặt Trời nhất vào <em>đầu tháng 1</em> (ngày 3/1/2026), đúng lúc Bắc bán cầu đang vào mùa đông.</p><p>Thủ phạm không phải khoảng cách, mà là một góc nghiêng: trục quay của Trái Đất không dựng thẳng so với mặt phẳng quỹ đạo. Bài này đi từ góc nghiêng ấy tới mùa, độ dài ngày và hai thời điểm đặc biệt gọi là điểm phân.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Độ nghiêng trục là gì và vì sao nó, chứ không phải khoảng cách tới Mặt Trời, tạo ra mùa.",
+        "Điểm phân và điểm chí là gì; điểm phân xuân đánh dấu điều gì trên bầu trời.",
+        "Cách tính độ dài ban ngày theo vĩ độ bằng công thức cos H₀ = −tan φ · tan δ.",
+        "Độ nghiêng trục có thay đổi theo thời gian không, và hệ quả với khí hậu."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Độ nghiêng trục: 23,44°",
+      "html": "<p><strong>Độ nghiêng trục</strong> (axial inclination), còn gọi là <strong>độ nghiêng (trục)</strong> hay obliquity, là góc giữa trục quay của Trái Đất và đường vuông góc với mặt phẳng quỹ đạo quanh Mặt Trời. Theo NASA, giá trị hiện nay là <strong>23,44°</strong>. Bạn có thể hình dung: nếu đặt Trái Đất lên một chiếc bàn tròn (mặt phẳng quỹ đạo), chiếc que xuyên qua hai cực bị nghiêng khỏi phương thẳng đứng gần một phần tám góc vuông.</p><p>Điều quan trọng là trong cả năm, trục này giữ gần như nguyên hướng trong không gian. Vì thế, khi Trái Đất đi tới một phía của quỹ đạo, Bắc bán cầu nghiêng về phía Mặt Trời (khoảng tháng 6); đi sang phía đối diện, nó nghiêng ra xa (khoảng tháng 12). Nam bán cầu thì ngược lại. Hệ quả là điểm trên Trái Đất nơi tia Mặt Trời chiếu thẳng đứng dịch chuyển giữa vĩ tuyến 23,44° Bắc và 23,44° Nam. Góc này chính là giá trị cực đại của <em>xích vĩ</em> Mặt Trời δ — độ cao của Mặt Trời so với xích đạo trời — nên δ dao động từ −23,44° đến +23,44° trong một năm.</p><p>Độ nghiêng gây mùa theo hai cách cùng lúc. Thứ nhất, mùa hè Mặt Trời lên cao hơn nên cùng một lượng ánh sáng dồn vào diện tích nhỏ hơn, mặt đất nóng hơn. Thứ hai, ngày dài hơn nên có nhiều giờ để hấp thụ nhiệt. Mùa đông thì ngược lại.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Khoảng cách Trái Đất – Mặt Trời (triệu km) — NASA Earth Fact Sheet",
+      "caption": "Nguồn: NASA Goddard (NSSDCA), Earth Fact Sheet — điểm cận nhật (perihelion) 147,095 triệu km; điểm viễn nhật (aphelion) 152,100 triệu km.",
+      "chartData": [
+        {
+          "x": "Cận nhật (đầu tháng 1)",
+          "y": 147.095
+        },
+        {
+          "x": "Viễn nhật (đầu tháng 7)",
+          "y": 152.1
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khoảng cách không phải là nguyên nhân",
+      "html": "<p>Hai cột ở biểu đồ trên gần như bằng nhau, và đó là điểm mấu chốt: quỹ đạo của Trái Đất hầu như tròn (độ lệch tâm 0,0167). Khoảng cách tới Mặt Trời chỉ đổi từ 147,1 đến 152,1 triệu km, tức khoảng 3,4%. Vì cường độ ánh sáng giảm theo bình phương khoảng cách, tỉ lệ giữa hai thái cực là (152,1 ÷ 147,1)² ≈ 1,07 — chênh khoảng 7% giữa tháng 1 và tháng 7. Trong khi đó, tại Hà Nội, buổi trưa đông chí Mặt Trời chỉ lên cao khoảng 45,5° (90° − 21,03° − 23,44°), còn buổi trưa hạ chí nó lên tới khoảng 87,6° — gần như ngay đỉnh đầu. Vì lượng ánh sáng trên mỗi mét vuông mặt đất tỉ lệ với sin của độ cao Mặt Trời, tỉ số là sin 45,5° ÷ sin 87,6° ≈ 0,71, tức ít hơn khoảng 29% (chưa kể ngày ngắn hơn và khí quyển hấp thụ nhiều hơn khi tia chiếu xiên). Hiệu ứng nghiêng trục lấn át hiệu ứng khoảng cách, và còn khiến hai bán cầu có mùa trái ngược nhau — điều mà nguyên nhân khoảng cách không giải thích được.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Điểm phân và điểm chí",
+      "html": "<p>Khi Mặt Trời dịch chuyển trên bầu trời trong năm, có bốn thời điểm đặc biệt. Hai trong số đó là <strong>điểm phân</strong> (equinox), khi xích vĩ Mặt Trời bằng 0°: tâm Mặt Trời nằm đúng trên xích đạo trời, trục Trái Đất không nghiêng về hay ra xa Mặt Trời, và ngày đêm gần bằng nhau trên toàn cầu. Hai thời điểm còn lại là <strong>điểm chí</strong> (solstice), khi δ đạt cực đại +23,44° (hạ chí Bắc, khoảng 21/6) hoặc cực tiểu −23,44° (đông chí Bắc, khoảng 21–22/12).</p><p>Hai điểm phân là <strong>điểm phân xuân</strong> (vernal equinox), vào khoảng 20–21/3, khi Mặt Trời đi từ nam lên bắc xích đạo trời, và điểm phân thu vào khoảng 22–23/9. Vào năm 2026, điểm phân thu rơi vào lúc 00:05 UTC ngày 23/9 (7:05 sáng giờ Việt Nam) và đông chí rơi vào 20:50 UTC ngày 21/12, tức 3:50 sáng ngày 22/12 theo giờ Việt Nam. Điểm phân xuân còn có một vai trò khác: nó là gốc để đo xích kinh của các thiên thể trên thiên cầu, mà bạn sẽ gặp lại ở mức nâng cao.</p><p>Một chi tiết nhỏ: ngày điểm phân không dài đúng 12 giờ. Khí quyển bẻ cong tia sáng và Mặt Trời có kích thước đĩa, nên Mặt Trời “mọc sớm, lặn muộn” hơn so với tính hình học — ngày hơi dài hơn đêm vài phút.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tính độ dài ban ngày",
+      "html": "<p>Công thức bên dưới (xem trong phần công thức) cho góc giờ H₀ — góc Trái Đất cần quay từ giữa trưa đến lúc Mặt Trời mọc hoặc lặn — ở vĩ độ φ khi Mặt Trời có xích vĩ δ. Vì mỗi giờ Trái Đất quay 15°, ban ngày dài D = 2H₀ ÷ 15 giờ. Công thức này tính cho tâm Mặt Trời và bỏ qua khúc xạ khí quyển.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ dài ban ngày theo vĩ độ",
+      "latex": "\\begin{gathered} \\cos H_0 = -\\tan\\varphi\\,\\tan\\delta \\\\ D = \\frac{2H_0}{15^{\\circ}\\,\\mathrm{h}^{-1}} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: Hà Nội (φ ≈ 21,03° Bắc) ở hạ chí và đông chí",
+      "html": "<p>Tính từng bước. tan 21,03° ≈ 0,3845 và tan 23,44° ≈ 0,4336, nên tích của chúng ≈ 0,1667.</p><ul><li><strong>Hạ chí</strong> (δ = +23,44°): cos H₀ = −0,1667 ⇒ H₀ ≈ 99,59° ⇒ D = 2 × 99,59 ÷ 15 ≈ 13,28 giờ, tức khoảng 13 giờ 17 phút.</li><li><strong>Đông chí</strong> (δ = −23,44°): cos H₀ = +0,1667 ⇒ H₀ ≈ 80,41° ⇒ D = 2 × 80,41 ÷ 15 ≈ 10,72 giờ, tức khoảng 10 giờ 43 phút.</li></ul><p>Hiệu số là 13,28 − 10,72 ≈ 2,56 giờ (khoảng 2 giờ 34 phút). Ở xích đạo (φ = 0), tan φ = 0 nên H₀ = 90° và ngày luôn 12 giờ quanh năm. Còn từ vĩ độ 66,56° trở lên (90° − 23,44°), cos H₀ vượt ngoài khoảng [−1; 1]: Mặt Trời không lặn hoặc không mọc, tạo ra ngày vùng cực. Hãy thử kéo thanh trượt dưới đây để thấy ngày dài dần theo vĩ độ.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Độ dài ban ngày (giờ) ngày hạ chí, δ = +23,44°: f(x) = số giờ ban ngày tại vĩ độ Bắc x",
+      "sliderMin": 0,
+      "sliderMax": 66,
+      "sliderStep": 1,
+      "sliderFormula": "(24/Math.PI)*Math.acos(-Math.tan(x*Math.PI/180)*Math.tan(23.44*Math.PI/180))",
+      "sliderLabel": "Vĩ độ Bắc x (°)",
+      "sliderUnit": "giờ"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Độ nghiêng trục có cố định mãi không?",
+      "html": "<p>Không. Theo NASA, trong một triệu năm qua độ nghiêng trục đã dao động giữa khoảng 22,1° và 24,5° theo một chu kỳ khoảng 41.000 năm. Hiện nay là 23,4° và đang giảm dần: lần gần nhất đạt cực đại là khoảng 10.000 năm trước và sẽ chạm cực tiểu sau khoảng 10.000 năm nữa. Độ nghiêng càng lớn thì mùa càng khắc nghiệt; độ nghiêng giảm làm mùa dịu hơn, và đây là một trong những chu kỳ Milankovitch ảnh hưởng tới các kỷ băng hà. Trong thời gian một đời người, góc này gần như không đổi.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "1) “Mùa hè vì Trái Đất lại gần Mặt Trời.” Sai: Trái Đất gần nhất vào đầu tháng 1, khi Bắc bán cầu đang mùa đông; mùa do độ nghiêng trục. 2) “Ngày điểm phân dài đúng 12 giờ.” Gần đúng, nhưng khúc xạ khí quyển và đĩa Mặt Trời khiến ban ngày dài hơn một chút. 3) “Mặt Trời luôn mọc đúng hướng đông.” Chỉ đúng vào hai điểm phân; ở các ngày khác điểm mọc dịch về phía bắc hoặc phía nam theo xích vĩ Mặt Trời."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Trái Đất và xoay mô hình để nhìn rõ trục nghiêng so với phương vuông góc quỹ đạo. Nếu có thể đổi ngày hoặc vị trí trên quỹ đạo, hãy so sánh khoảng tháng 6 và tháng 12: cực nào nghiêng về phía Mặt Trời, và đường phân cách ngày – đêm cắt ngang vĩ độ của Việt Nam ra sao?"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Độ nghiêng trục hiện là 23,44° và là nguyên nhân tạo ra các mùa, không phải khoảng cách tới Mặt Trời (chỉ đổi khoảng 3,4% trong năm).",
+        "Xích vĩ Mặt Trời dao động từ −23,44° đến +23,44°; điểm phân xảy ra khi nó bằng 0°, điểm chí khi nó đạt cực trị.",
+        "Điểm phân xuân (khoảng 20–21/3) là lúc Mặt Trời vượt xích đạo trời từ nam lên bắc.",
+        "Độ dài ban ngày tính bằng cos H₀ = −tan φ · tan δ; Hà Nội có khoảng 13 giờ 17 phút (hạ chí) và 10 giờ 43 phút (đông chí).",
+        "Độ nghiêng thay đổi trong khoảng 22,1°–24,5° với chu kỳ khoảng 41.000 năm."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li><li>NASA Science — Milankovitch (Orbital) Cycles and Their Role in Earth's Climate: <a href=\"https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/\">https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/</a></li><li>Wikipedia — Sunrise equation: <a href=\"https://en.wikipedia.org/wiki/Sunrise_equation\">https://en.wikipedia.org/wiki/Sunrise_equation</a></li><li>timeanddate.com — Equinoxes &amp; Solstices 2026: <a href=\"https://www.timeanddate.com/calendar/seasons.html?year=2026\">https://www.timeanddate.com/calendar/seasons.html?year=2026</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "label": "NASA Science — Milankovitch (Orbital) Cycles and Their Role in Earth's Climate",
+      "url": "https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/"
+    },
+    {
+      "label": "Wikipedia — Sunrise equation",
+      "url": "https://en.wikipedia.org/wiki/Sunrise_equation"
+    },
+    {
+      "label": "timeanddate.com — Equinoxes & Solstices 2026",
+      "url": "https://www.timeanddate.com/calendar/seasons.html?year=2026"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1541
+}

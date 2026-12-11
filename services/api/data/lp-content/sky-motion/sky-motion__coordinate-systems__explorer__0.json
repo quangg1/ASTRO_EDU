@@ -1,0 +1,135 @@
+{
+  "id": "sky-motion__coordinate-systems__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một “địa chỉ” gắn với các vì sao, không gắn với bạn",
+      "html": "<p>Ở bài trước, độ cao và góc phương vị cho ta chỉ một ngôi sao cho người đứng cạnh mình. Nhưng nếu bạn muốn ghi vị trí Sirius vào sổ để người ở Hà Nội, Sydney hay một kính thiên văn ngoài không gian đều dùng được, thì độ cao và phương vị vô dụng: chúng đổi theo giờ và theo nơi đứng.</p><p>Ta cần một hệ tọa độ <strong>dán lên các vì sao</strong>, giống kinh độ và vĩ độ dán lên Trái Đất. Đó là hệ tọa độ xích đạo với hai con số: <strong>xích kinh</strong> (RA, α) và <strong>xích vĩ</strong> (Dec, δ).</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Thiên cầu, xích đạo bầu trời và cực bầu trời là gì, và chúng liên hệ với Trái Đất ra sao.",
+        "Đọc và đổi tọa độ RA (giờ–phút–giây) sang độ; hiểu xích vĩ δ như “vĩ độ của bầu trời”.",
+        "Dùng δ và vĩ độ người quan sát để tính độ cao cực đại của một sao.",
+        "Vì sao tọa độ phải kèm “kỷ nguyên” (epoch) J2000."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thiên cầu, xích đạo và các cực",
+      "html": "<p><strong>Thiên cầu</strong> (celestial sphere) là một quả cầu tưởng tượng, có tâm là Trái Đất, bán kính vô hạn, và các vì sao như bị dán lên mặt trong của nó. Theo NASA, cực và mặt phẳng xích đạo của thiên cầu trùng với cực và xích đạo của Trái Đất: kéo dài trục quay Trái Đất ra ngoài là ta được hai <strong>cực bầu trời</strong> (Bắc và Nam), và kéo dài mặt phẳng xích đạo ra là được <strong>xích đạo bầu trời</strong>.</p><p>Hệ quả: khi Trái Đất quay, thiên cầu như quay quanh trục nối hai cực bầu trời, nhưng tọa độ xích đạo của mỗi sao — vì gắn với thiên cầu — không đổi theo ngày đêm. Mặt phẳng quỹ đạo của Trái Đất, gọi là hoàng đạo, nghiêng 23,4° so với xích đạo bầu trời; Mặt Trời và các hành tinh đi dọc đường này.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Xích vĩ δ: vĩ độ của bầu trời",
+      "html": "<p><strong>Xích vĩ</strong> (declination, δ) đo bằng độ, là góc từ xích đạo bầu trời lên hoặc xuống: xích đạo có δ = 0°, cực bắc bầu trời δ = +90°, cực nam bầu trời δ = −90°; dấu + và − chỉ phía bắc và phía nam. Một ngôi sao ngay trên xích đạo bầu trời (δ = 0°) mọc đúng hướng đông và lặn đúng hướng tây ở mọi nơi trên Trái Đất.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Xích kinh α: kinh độ tính bằng giờ",
+      "html": "<p><strong>Xích kinh</strong> (right ascension, α) là kinh độ của bầu trời, đo dọc xích đạo bầu trời về phía đông. Vì bầu trời có vẻ quay 360° trong 24 giờ (NASA: 15° mỗi giờ), người ta ghi α theo giờ, phút, giây: 24 giờ = 360°, nên <strong>1 giờ = 15°</strong>; 1 phút thời gian = 15′ (phút cung) và 1 giây thời gian = 15″ (giây cung).</p><p>Điểm gốc α = 0 là <strong>điểm xuân phân</strong>, nơi hoàng đạo cắt xích đạo bầu trời và Mặt Trời đi từ nam sang bắc vào đầu mùa xuân, còn gọi là “điểm đầu Bạch Dương”.</p><h4>Ví dụ: tọa độ của Sirius</h4><p>Sirius, ngôi sao sáng nhất bầu trời đêm, có (J2000) α = 6h 45m 08,917s và δ = −16° 42′ 58,02″. Đổi sang độ: α = (6 + 45/60 + 8,917/3600) giờ = 6,7525 giờ, nhân 15 được <strong>α ≈ 101,29°</strong>. Phần xích vĩ: −(16 + 42/60 + 58,02/3600) = <strong>δ ≈ −16,72°</strong>. Tức Sirius nằm ở phía nam xích đạo bầu trời, cỡ 17° — khớp với con số 6h 45m và −16°43′ mà NASA nêu trong tài liệu Basics of Space Flight.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Xích vĩ δ (độ, J2000) của ba ngôi sao sáng — Wikipedia (infobox)",
+      "caption": "Nguồn: Wikipedia, mục từ Sirius, Betelgeuse và Vega (toạ độ ICRS J2000), đổi từ độ–phút–giây sang độ thập phân.",
+      "chartData": [
+        {
+          "x": "Sirius",
+          "y": -16.72
+        },
+        {
+          "x": "Betelgeuse",
+          "y": 7.41
+        },
+        {
+          "x": "Vega",
+          "y": 38.78
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ tọa độ xích đạo tới độ cao thật",
+      "html": "<p>Dù α và δ không đổi, ngôi sao vẫn lên cao nhất khi nó đi qua kinh tuyến trời của bạn. Hình học đơn giản cho ra: <strong>độ cao cực đại h = 90° − |φ − δ|</strong>, trong đó φ là vĩ độ người quan sát. Ngôi sao đi qua thiên đỉnh khi φ = δ.</p><p>Ví dụ tại Hà Nội (φ ≈ 21°B):</p><ul><li>Sirius (δ = −16,72°): h = 90 − |21 + 16,72| = <strong>52,3°</strong> về phía nam.</li><li>Betelgeuse (δ = +7,41°): h = 90 − |21 − 7,41| = <strong>76,4°</strong>.</li><li>Vega (δ = +38,78°): h = 90 − |21 − 38,78| = <strong>72,2°</strong>, nhưng về phía bắc của thiên đỉnh.</li></ul><p>Thanh trượt dưới đây tính độ cao cực đại của Sirius theo vĩ độ φ của người quan sát (kết quả âm nghĩa là nó không bao giờ mọc ở đó).</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Độ cao cực đại h (độ) của Sirius theo vĩ độ x của người quan sát (x dương là bắc bán cầu)",
+      "sliderMin": -90,
+      "sliderMax": 90,
+      "sliderStep": 1,
+      "sliderFormula": "90-Math.abs(x+16.72)",
+      "sliderLabel": "Vĩ độ φ",
+      "sliderUnit": "°"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc từ thanh trượt",
+      "html": "<p>Kéo tới φ = −16 gần như bằng 90: ở vĩ độ ấy Sirius đi qua thiên đỉnh. Kéo đến φ ≈ 73°B: độ cao cực đại bằng 0, tức sao chỉ lướt qua chân trời; từ đó trở lên (vùng cực Bắc) Sirius không bao giờ mọc. Quy tắc chung: một sao có δ nam sẽ không mọc ở những nơi φ > 90° + δ (73,28° với Sirius).</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ngày thiên văn và “kỷ nguyên” J2000",
+      "html": "<p>Một ngày sao (Trái Đất quay một vòng so với các sao) dài 23 giờ 56 phút 4,09 giây, ngắn hơn ngày Mặt Trời gần 3 phút 56 giây. Vì thế mỗi đêm cùng một ngôi sao mọc sớm hơn đêm trước cỡ 4 phút và trên một năm, các chòm sao thay đổi theo mùa. Nhưng α, δ của sao thì không đổi theo ngày đêm hay mùa.</p><p>Chúng chỉ đổi <em>rất chậm</em>, vì trục quay Trái Đất tiến động: cực bầu trời vẽ một vòng tròn trong khoảng 26.000 năm (NASA), nửa góc 23,5°. Mọi bảng tọa độ vì thế phải kèm kỷ nguyên; chuẩn hiện nay là J2000.0, tức vị trí vào đầu năm 2000; hệ quy chiếu ICRS mà IAU chọn làm chuẩn tương thích với hệ J2000.0 này (NASA). Ví dụ Sao Bắc Cực có α khoảng 2,5 giờ vào năm 2000 nhưng sẽ khoảng 6 giờ vào năm 2100, vì cực bầu trời đang trôi sát qua nó (khoảng 0,66° năm 2018, gần nhất khoảng 0,45° sau năm 2100).</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Phút xích kinh là phút cung.” Sai: giờ, phút, giây của RA là đơn vị thời gian; 1 phút RA = 15 phút cung. “Xích vĩ đo từ cực xuống.” Sai: δ đo từ xích đạo bầu trời (0°) tới cực (±90°). “Tọa độ xích đạo của Mặt Trời cố định.” Sai: vì hoàng đạo nghiêng 23,4°, δ của Mặt Trời dao động quanh năm giữa khoảng +23,4° và −23,4°. Và “α, δ của sao bất biến” chỉ đúng gần đúng: kỷ nguyên, tiến động và chuyển động riêng làm chúng trôi chậm."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Hệ tọa độ xích đạo gắn với thiên cầu: α (xích kinh, tính bằng giờ) và δ (xích vĩ, −90° đến +90°) không đổi theo ngày đêm.",
+        "1 giờ RA = 15°; điểm gốc α = 0 là điểm xuân phân; δ = 0° là xích đạo bầu trời.",
+        "Sirius: α = 6h45m08,9s ≈ 101,29°, δ ≈ −16,72°; độ cao cực đại tại vĩ độ φ là h = 90° − |φ − δ| (52,3° ở Hà Nội).",
+        "Tọa độ phải ghi kèm kỷ nguyên (J2000) vì tiến động trục Trái Đất, chu kỳ khoảng 26.000 năm."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Basics of Space Flight, Chapter 2: Reference Systems: <a href=\"https://science.nasa.gov/learn/basics-of-space-flight/chapter2-2/\">https://science.nasa.gov/learn/basics-of-space-flight/chapter2-2/</a></li><li>NASA GSFC — Precession (lesson plan): <a href=\"https://pwg.gsfc.nasa.gov/stargaze/Lprecess.htm\">https://pwg.gsfc.nasa.gov/stargaze/Lprecess.htm</a></li><li>Wikipedia — Sirius: <a href=\"https://en.wikipedia.org/wiki/Sirius\">https://en.wikipedia.org/wiki/Sirius</a></li><li>Wikipedia — Polaris: <a href=\"https://en.wikipedia.org/wiki/Polaris\">https://en.wikipedia.org/wiki/Polaris</a></li><li>Wikipedia — Sidereal time: <a href=\"https://en.wikipedia.org/wiki/Sidereal_time\">https://en.wikipedia.org/wiki/Sidereal_time</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Basics of Space Flight, Chapter 2: Reference Systems",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-2/"
+    },
+    {
+      "label": "NASA GSFC — Precession (lesson plan)",
+      "url": "https://pwg.gsfc.nasa.gov/stargaze/Lprecess.htm"
+    },
+    {
+      "label": "Wikipedia — Sirius",
+      "url": "https://en.wikipedia.org/wiki/Sirius"
+    },
+    {
+      "label": "Wikipedia — Polaris",
+      "url": "https://en.wikipedia.org/wiki/Polaris"
+    },
+    {
+      "label": "Wikipedia — Sidereal time",
+      "url": "https://en.wikipedia.org/wiki/Sidereal_time"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1243
+}

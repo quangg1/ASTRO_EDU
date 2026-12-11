@@ -1,0 +1,172 @@
+{
+  "id": "sky-motion__moon-phases__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai con số lệch nhau hơn hai ngày",
+      "html": "<p>Mặt Trăng chỉ cần 27,32 ngày để đi hết một vòng quanh Trái Đất so với các vì sao, nhưng phải mất 29,53 ngày mới trở lại cùng một pha. Hai ngày chênh lệch ấy từ đâu ra? Và vì sao chỉ cần liếc nhìn hình dạng Mặt Trăng, bạn có thể đoán được nó đang đứng ở đâu so với Mặt Trời?</p><p>Câu trả lời nằm ở một góc duy nhất — góc giữa Mặt Trời và Mặt Trăng khi nhìn từ Trái Đất — và ở việc Trái Đất cũng đang trôi quanh Mặt Trời trong lúc Mặt Trăng chạy vòng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Ly giác là gì và cách dùng nó để tính phần đĩa trăng được chiếu sáng.",
+        "Vì sao tháng âm lịch (29,53 ngày) dài hơn chu kỳ quỹ đạo (27,32 ngày), kèm phép tính từng bước.",
+        "Cách suy ra giờ Mặt Trăng mọc và lặn từ pha của nó.",
+        "Vì sao độ dài mỗi chu kỳ không đều và vì sao không phải tháng nào cũng có nhật thực, nguyệt thực."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ba thiên thể, một góc: ly giác",
+      "html": "<p>Luôn có đúng một nửa Mặt Trăng được Mặt Trời chiếu sáng. Ranh giới giữa nửa sáng và nửa tối là <strong>đường phân cách</strong> (terminator). Khi ta nhìn từ Trái Đất, tuỳ vị trí Mặt Trăng trên quỹ đạo mà ta thấy nhiều hay ít nửa sáng ấy; đường phân cách chiếu lên đĩa trăng thành một đường cong (lưỡi liềm, khuyết) hoặc đường thẳng (đúng một nửa).</p><p>Để mô tả vị trí, thiên văn học dùng <strong>ly giác</strong> (elongation) ψ: góc Mặt Trời – Trái Đất – Mặt Trăng, đo từ Trái Đất. Ly giác 0° là lúc Mặt Trăng cùng hướng với Mặt Trời (Trăng Non); 90° là một phần tư vòng; 180° là Mặt Trăng ở phía đối diện Mặt Trời (trăng tròn). Ly giác càng lớn, ta thấy càng nhiều phần sáng. Khi Mặt Trăng ở phía đông Mặt Trời (ly giác “đông”), trăng đang tăng (waxing); khi ở phía tây, trăng đang giảm (waning).</p><p>Vì Mặt Trời ở rất xa (khoảng 389 lần khoảng cách Trái Đất – Mặt Trăng), tia sáng tới Mặt Trăng gần như song song, và tỉ lệ phần đĩa trăng được chiếu sáng là k = (1 − cos ψ) ÷ 2 = sin²(ψ ÷ 2). Hãy kéo thanh trượt để xem k thay đổi: ψ = 0° cho k = 0; ψ = 90° cho k = 0,5; ψ = 180° cho k = 1. Nhân k với 100 để ra phần trăm.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Phần đĩa trăng được chiếu sáng: f(x) = k theo ly giác x (độ)",
+      "sliderMin": 0,
+      "sliderMax": 180,
+      "sliderStep": 5,
+      "sliderFormula": "(1-Math.cos(x*Math.PI/180))/2",
+      "sliderLabel": "Ly giác x",
+      "sliderUnit": "(phần của đĩa trăng, nhân 100 để ra %)"
+    },
+    {
+      "type": "image",
+      "title": "Trăng thượng huyền nhìn từ Trạm Vũ trụ Quốc tế",
+      "imageUrl": "https://images-assets.nasa.gov/image/iss071e081873/iss071e081873~medium.jpg",
+      "caption": "Trăng thượng huyền (first quarter) chụp từ Trạm Vũ trụ Quốc tế ngày 16/5/2024, khi trạm bay ở độ cao khoảng 255 dặm trên Thái Bình Dương. Đường phân cách là gần như đường thẳng. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tháng âm lịch dài hơn một vòng quỹ đạo",
+      "html": "<p>Chu kỳ các tuần trăng (pha) lặp lại sau một <strong>tháng âm lịch</strong> (chu kỳ lunation), tính từ Trăng Non này đến Trăng Non kế tiếp, trung bình 29,53059 ngày. Trong khi đó, chu kỳ quỹ đạo của Mặt Trăng so với các vì sao (chu kỳ thiên văn) chỉ là 27,3217 ngày, theo NASA. Lý do: sau khi Mặt Trăng đi hết một vòng so với sao, Trái Đất đã đi tiếp khoảng 27° trên quỹ đạo quanh Mặt Trời, nên Mặt Trăng còn phải chạy thêm khoảng hai ngày nữa để “bắt kịp” hướng về Mặt Trời.</p><h4>Ví dụ: tự tính 29,53 ngày</h4><p>Mặt Trăng chuyển động so với sao với tốc độ 360° ÷ 27,3217 ≈ 13,176° mỗi ngày. Mặt Trời dường như trôi về cùng hướng so với sao 360° ÷ 365,256 ≈ 0,986° mỗi ngày (do Trái Đất quay quanh Mặt Trời). Tốc độ Mặt Trăng tiến lên so với Mặt Trời là 13,176° − 0,986° ≈ 12,19° mỗi ngày. Để ly giác tăng đủ 360° ta cần 360° ÷ 12,19° ≈ <strong>29,53 ngày</strong>, đúng như quan sát.</p><p>Cũng từ đó, mỗi ngày ly giác tăng khoảng 12,2°, nên mỗi pha chính (0°, 90°, 180°, 270°) cách nhau khoảng 29,53 ÷ 4 ≈ 7,38 ngày (khoảng một tuần). Cũng vì tốc độ này, Mặt Trăng mọc muộn đi khoảng 12,2 ÷ 15 ≈ 0,81 giờ ≈ 49 phút mỗi ngày (trung bình).</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Pha trăng cho biết giờ mọc và lặn",
+      "html": "<p>Mặt Trăng mọc muộn hơn Mặt Trời khoảng ψ ÷ 15 giờ, vì Trái Đất quay 15° mỗi giờ (quy tắc gần đúng; thực tế còn phụ thuộc vĩ độ và mùa). Áp dụng với ly giác điển hình:</p><ul><li>ψ = 0° (Trăng Non): mọc cùng lúc Mặt Trời, nằm trên trời ban ngày.</li><li>ψ ≈ 90° đông (thượng huyền): mọc khoảng 6 giờ sau Mặt Trời, tức quanh trưa, lên cao nhất lúc hoàng hôn và lặn quanh nửa đêm.</li><li>ψ = 180° (trăng tròn): mọc khoảng 12 giờ sau Mặt Trời, đúng lúc hoàng hôn, và lặn khi bình minh.</li><li>ψ ≈ 90° tây (hạ huyền): mọc quanh nửa đêm, lặn quanh trưa.</li></ul><p>Nhờ quy tắc này, bạn có thể nhìn một Mặt Trăng ban ngày với phần sáng ở bên phải rồi đoán: đó là trăng thượng huyền (đang ở đông Mặt Trời), và đang tiến tới trăng tròn.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Độ dài mỗi tháng âm lịch năm 2026 so với trung bình 29,53059 ngày (giờ), tính từ bảng pha trăng của AstroPixels",
+      "caption": "Nguồn: AstroPixels, Moon Phases 2001–2100 (giờ UTC); tính toán: hiệu thời điểm Trăng Non liên tiếp trừ 29,53059 ngày. Nhãn x là ngày Trăng Non mở đầu mỗi chu kỳ.",
+      "chartData": [
+        {
+          "x": "18/1",
+          "y": 3.4
+        },
+        {
+          "x": "17/2",
+          "y": 0.6
+        },
+        {
+          "x": "19/3",
+          "y": -2.3
+        },
+        {
+          "x": "17/4",
+          "y": -4.6
+        },
+        {
+          "x": "16/5",
+          "y": -5.9
+        },
+        {
+          "x": "15/6",
+          "y": -5.9
+        },
+        {
+          "x": "14/7",
+          "y": -4.9
+        },
+        {
+          "x": "12/8",
+          "y": -2.9
+        },
+        {
+          "x": "11/9",
+          "y": -0.4
+        },
+        {
+          "x": "10/10",
+          "y": 2.5
+        },
+        {
+          "x": "9/11",
+          "y": 5.1
+        },
+        {
+          "x": "9/12",
+          "y": 6.8
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao các chu kỳ không đều, và vì sao không có nhật thực mỗi tháng",
+      "html": "<p>Biểu đồ trên cho thấy trong năm 2026, các tháng âm lịch dài từ khoảng 29,285 đến 29,814 ngày, lệch so với trung bình tới gần 7 giờ. Lý do là cả quỹ đạo của Trái Đất quanh Mặt Trời lẫn quỹ đạo của Mặt Trăng quanh Trái Đất đều là hình elip chứ không tròn: tốc độ góc nhanh hơn ở gần điểm cận, chậm hơn ở xa (quỹ đạo Mặt Trăng có độ lệch tâm 0,0549, lớn hơn nhiều so với 0,0167 của Trái Đất). Theo Wikipedia, giới hạn rộng hơn của một chu kỳ là từ khoảng 29,274 đến 29,829 ngày.</p><p>Một điều tương tự: tại sao Trăng Non không luôn cho nhật thực, và trăng tròn không luôn cho nguyệt thực? Vì quỹ đạo của Mặt Trăng nghiêng 5,145° so với mặt phẳng quỹ đạo của Trái Đất (hoàng đạo). Thường thì Mặt Trăng ở phía trên hoặc dưới đường nối Mặt Trời – Trái Đất, nên bóng không rơi đúng vào đích. Chỉ khi Trăng Non hoặc trăng tròn trùng với lúc Mặt Trăng gần mặt phẳng hoàng đạo mới có nhật thực hoặc nguyệt thực. Năm 2026 có nhật thực hình khuyên 17/2 và toàn phần 12/8, nguyệt thực toàn phần 3/3 và một phần 28/8 (theo bảng AstroPixels).</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "1) “Mặt Trăng quay một vòng quanh Trái Đất thì các pha lặp lại.” Chưa đủ: các pha lặp lại sau 29,53 ngày, chậm hơn quỹ đạo 27,32 ngày vì Trái Đất cũng đang di chuyển quanh Mặt Trời. 2) “Khi ly giác bằng 90° ta thấy chính xác nửa đĩa sáng.” Gần đúng; vì Mặt Trời ở xa hữu hạn, tính theo hình học, phần sáng ở ly giác 90° là xấp xỉ 50,1%. 3) “Trăng tròn luôn bị nguyệt thực.” Sai: vì quỹ đạo nghiêng 5,145°, hầu hết trăng tròn đi qua phía trên hoặc dưới bóng Trái Đất."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trăng và đặt góc nhìn từ Trái Đất. Hãy di chuyển Mặt Trăng quanh quỹ đạo và để ý ba điều: nửa nào luôn sáng, đường phân cách thẳng hay cong ở từng vị trí, và ly giác (góc giữa Mặt Trời và Mặt Trăng nhìn từ Trái Đất) bằng bao nhiêu khi bạn thấy đúng một nửa đĩa sáng."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Một nửa Mặt Trăng luôn sáng; ta thấy phần sáng k = (1 − cos ψ) ÷ 2 theo ly giác ψ (góc Mặt Trời – Trái Đất – Mặt Trăng).",
+        "Tháng âm lịch (chu kỳ) trung bình 29,53059 ngày, dài hơn chu kỳ quỹ đạo 27,3217 ngày vì Trái Đất cũng quay quanh Mặt Trời: 360° ÷ (13,176° − 0,986°) ≈ 29,53 ngày.",
+        "Mặt Trăng mọc muộn hơn Mặt Trời khoảng ψ ÷ 15 giờ, và mỗi ngày mọc muộn thêm khoảng 49 phút.",
+        "Độ dài từng chu kỳ lệch trung bình tới khoảng 7 giờ do hai quỹ đạo là elip; quỹ đạo nghiêng 5,145° nên không phải tháng nào cũng có nhật thực hay nguyệt thực."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Moon Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html</a></li><li>NASA Science — Moon Phases: <a href=\"https://science.nasa.gov/moon/moon-phases/\">https://science.nasa.gov/moon/moon-phases/</a></li><li>AstroPixels — Moon Phases 2001–2100: <a href=\"https://astropixels.com/ephemeris/phasescat/phases2001.html\">https://astropixels.com/ephemeris/phasescat/phases2001.html</a></li><li>AstroPixels — Length of the Synodic Month 2001–2100: <a href=\"https://astropixels.com/ephemeris/moon/synodicmonth2001.html\">https://astropixels.com/ephemeris/moon/synodicmonth2001.html</a></li><li>Wikipedia — Lunar month: <a href=\"https://en.wikipedia.org/wiki/Lunar_month\">https://en.wikipedia.org/wiki/Lunar_month</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Moon Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+    },
+    {
+      "label": "NASA Science — Moon Phases",
+      "url": "https://science.nasa.gov/moon/moon-phases/"
+    },
+    {
+      "label": "AstroPixels — Moon Phases 2001–2100",
+      "url": "https://astropixels.com/ephemeris/phasescat/phases2001.html"
+    },
+    {
+      "label": "AstroPixels — Length of the Synodic Month 2001–2100",
+      "url": "https://astropixels.com/ephemeris/moon/synodicmonth2001.html"
+    },
+    {
+      "label": "Wikipedia — Lunar month",
+      "url": "https://en.wikipedia.org/wiki/Lunar_month"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1368
+}

@@ -1,0 +1,88 @@
+{
+  "id": "sky-motion__astronomical-time__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mặt Trời không hề “mọc”",
+      "html": "<p>Sáng nay bạn thấy Mặt Trời nhô lên khỏi đường chân trời, chiều nay bạn sẽ thấy nó chìm xuống. Loài người sống với cảnh ấy hàng trăm nghìn năm và gọi nó là “mặt trời mọc, mặt trời lặn”. Nhưng nếu đứng ngoài không gian, bạn sẽ thấy Mặt Trời gần như đứng yên. Kẻ chuyển động chính là mặt đất dưới chân bạn.</p><p>Mỗi ngày Trái Đất xoay trọn một vòng quanh trục của nó, và vòng quay ấy là “chiếc đồng hồ” đầu tiên của nhân loại. Bài này giải thích vì sao có ngày và đêm, vì sao buổi trưa là lúc Mặt Trời cao nhất, và vì sao ngày hè dài hơn ngày đông dù Trái Đất quay đều đặn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao Mặt Trời có vẻ mọc ở đông, lặn ở tây: do Trái Đất tự quay.",
+        "Thiên đỉnh là gì và vì sao Mặt Trời cao nhất vào buổi trưa.",
+        "Trái Đất quay nhanh cỡ nào (hơn 1.600 km/h ở xích đạo) mà ta không hề cảm thấy.",
+        "Vì sao ngày dài, đêm ngắn thay đổi theo mùa."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tự quay: chiếc bàn xoay khổng lồ",
+      "html": "<p>Hãy hình dung Trái Đất là quả cầu xoay quanh một trục tưởng tượng đi qua hai cực Bắc và Nam. Chuyển động này gọi là <strong>tự quay</strong> (rotation). Trái Đất quay từ tây sang đông, nên người trên mặt đất bị “mang” dần về phía đông và bầu trời có vẻ trôi ngược lại, từ đông sang tây. Cảm giác giống như ngồi trên tàu hỏa đang chạy: cảnh bên cửa sổ lùi về phía sau dù thực ra chúng đứng yên.</p><p>Tại mỗi thời điểm, một nửa Trái Đất được Mặt Trời chiếu sáng (ban ngày), nửa kia chìm trong bóng tối (ban đêm). Ranh giới giữa hai nửa gọi là <strong>đường phân chia sáng – tối</strong> (terminator). Khi mặt đất xoay tới sát đường này từ phía tối, bạn thấy bình minh; khi mặt đất rời phía sáng, bạn thấy hoàng hôn.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Ranh giới ngày – đêm nhìn từ không gian",
+      "imageUrl": "https://images-assets.nasa.gov/image/iss072e838362/iss072e838362~medium.jpg",
+      "caption": "Bình minh trên Ấn Độ Dương, chụp từ Trạm Vũ trụ Quốc tế ngày 26/3/2025: đường phân chia ngày – đêm hiện rõ trên mây. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thiên đỉnh và buổi trưa",
+      "html": "<p>Ngẩng đầu nhìn thẳng lên trời, điểm nằm ngay trên đỉnh đầu bạn gọi là <strong>thiên đỉnh</strong> (zenith). Mỗi ngày Mặt Trời vạch một cung trên bầu trời: leo cao dần, đạt điểm cao nhất, rồi hạ thấp. Thời khắc cao nhất là <em>buổi trưa theo Mặt Trời</em>, khi nó vượt qua đường chạy từ chính bắc xuống chính nam ngang qua đầu bạn (kinh tuyến trời). Lúc đó bóng của mọi vật ngắn nhất trong ngày.</p><p>Điều đáng ngạc nhiên là <strong>Mặt Trời thường không lên đúng thiên đỉnh</strong>. Trục Trái Đất nghiêng khoảng 23,44° so với mặt phẳng quỹ đạo (số liệu NASA), nên chỉ những nơi nằm giữa hai vĩ tuyến 23,44° Bắc và Nam mới có ngày Mặt Trời đứng bóng. Hà Nội ở khoảng 21° Bắc nên có hai ngày như vậy mỗi năm, theo tính xấp xỉ vào cuối tháng 5 và giữa tháng 7. Ở vĩ độ cao hơn, như châu Âu hay Bắc Mỹ, Mặt Trời không bao giờ tới thiên đỉnh.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: Trái Đất quay nhanh đến đâu?",
+      "html": "<p>Một vòng quay là 360°. Chia cho 24 giờ, Trái Đất quay <strong>15° mỗi giờ</strong>. Vì thế Mặt Trời có vẻ di chuyển 15° trên bầu trời trong mỗi giờ, và hai nơi cách nhau 15° kinh độ lệch nhau 1 giờ theo Mặt Trời.</p><p>Còn tốc độ trên mặt đất? Bán kính Trái Đất ở xích đạo là 6.378 km (NASA), nên chu vi xích đạo khoảng 2 × π × 6.378 ≈ 40.075 km. Trái Đất quay một vòng hết khoảng 23,9345 giờ, nên một điểm trên xích đạo đi với tốc độ 40.075 ÷ 23,9345 ≈ <strong>1.674 km/h</strong>, gần 0,47 km mỗi giây. Càng xa xích đạo, vòng tròn bạn vạch ra càng nhỏ: tại Hà Nội tốc độ còn khoảng 1.560 km/h; ở hai cực, chỉ còn xoay tại chỗ.</p><p>Vậy sao ta không chóng mặt? Vì chuyển động ấy đều và êm, giống như ngồi trên máy bay bay ổn định: không có gia tốc mạnh thì cơ thể không cảm nhận được.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ngày dài, đêm ngắn: chuyện của trục nghiêng",
+      "html": "<p>Khi nửa cầu Bắc ngả về phía Mặt Trời (mùa hè), đường đi của Mặt Trời trên bầu trời cao và dài hơn nên có nắng lâu hơn; khi nó ngả ra xa (mùa đông), điều ngược lại xảy ra. Tính theo công thức hình học và có kể khúc xạ khí quyển, ở Hà Nội ngày dài nhất (khoảng 21/6) kéo dài xấp xỉ 13 giờ 25 phút, còn ngày ngắn nhất (khoảng 21/12) chỉ xấp xỉ 10 giờ 51 phút. Trên xích đạo, ngày chỉ hơn 12 giờ một chút quanh năm.</p><p>Một chi tiết nữa: Trái Đất chỉ cần khoảng <strong>23 giờ 56 phút</strong> (23,9345 giờ, theo NASA) để quay đủ một vòng so với các vì sao, còn “ngày” trên đồng hồ là 24 giờ. Phần chênh lệch ấy sẽ được giải thích ở bài sau.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Trưa 12 giờ là lúc Mặt Trời ở đúng thiên đỉnh.” Không đúng: buổi trưa theo Mặt Trời chỉ gần 12 giờ trên đồng hồ, và ở hầu hết nơi trên thế giới Mặt Trời không bao giờ lên tới thiên đỉnh. “Mùa hè nóng vì Trái Đất gần Mặt Trời hơn.” Cũng sai: mùa là do trục nghiêng; quỹ đạo gần tròn nên khoảng cách thay đổi rất ít."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Mặt Trời mọc rồi lặn là cảm giác sinh ra từ việc Trái Đất tự quay từ tây sang đông.",
+        "Thiên đỉnh là điểm ngay trên đầu; Mặt Trời cao nhất vào buổi trưa nhưng hiếm khi lên đúng thiên đỉnh.",
+        "Trái Đất quay 15° mỗi giờ; tốc độ ở xích đạo khoảng 1.674 km/h nhưng ta không cảm nhận được vì nó đều và êm.",
+        "Độ dài ngày – đêm thay đổi theo mùa và vĩ độ vì trục nghiêng, không phải vì tốc độ quay thay đổi."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li><li>NASA Image and Video Library — ISS072-E-838362: <a href=\"https://images.nasa.gov/details/iss072e838362\">https://images.nasa.gov/details/iss072e838362</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "label": "NASA Image and Video Library — ISS072-E-838362",
+      "url": "https://images.nasa.gov/details/iss072e838362"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1013
+}

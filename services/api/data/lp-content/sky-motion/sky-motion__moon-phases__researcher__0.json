@@ -1,0 +1,138 @@
+{
+  "id": "sky-motion__moon-phases__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Trăng thượng huyền có đúng 50% không?",
+      "html": "<p>Vào thế kỷ 3 trước Công nguyên, Aristarchus ở Samos nhận ra rằng khi Mặt Trăng hiện đúng nửa đĩa sáng, tam giác Mặt Trời – Mặt Trăng – Trái Đất vuông góc tại Mặt Trăng; chỉ cần đo góc giữa Mặt Trời và Mặt Trăng từ Trái Đất là suy ra được tỉ số khoảng cách. Ông đo được 87° và kết luận Mặt Trời xa gấp khoảng 18–20 lần Mặt Trăng. Thực tế tỉ số này khoảng 389, nghĩa là góc đúng chỉ là khoảng 89,85°: một sai lệch 3° dẫn tới sai lệch hàng chục lần ở kết quả.</p><p>Chính chi tiết nhỏ này — “nửa đĩa sáng” và “ly giác 90°” không hoàn toàn trùng nhau — là cửa ngõ để xây một mô hình hình học chính xác cho các tuần trăng (pha): từ góc pha, phần đĩa được chiếu sáng, tới ảnh hưởng của khoảng cách.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phân biệt ly giác ψ (góc tại Trái Đất) với góc pha i (góc tại Mặt Trăng) và suy ra liên hệ chính xác giữa chúng khi có khoảng cách hữu hạn.",
+        "Dẫn ra phần đĩa được chiếu sáng k = (1 + cos i) ÷ 2 và điều kiện vị trí góc vuông (quadrature).",
+        "Tính từng bước các hiệu chỉnh nhỏ: sai lệch 0,147°, vĩ độ hoàng đạo của Mặt Trăng, và kích thước góc theo khoảng cách.",
+        "Hiểu giới hạn của mô hình và cách các lịch thiên văn hiện đại định nghĩa pha."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Định nghĩa: ly giác, góc pha và phần chiếu sáng",
+      "html": "<p>Đặt Trái Đất (E) ở gốc, Mặt Trời (S) cách R, Mặt Trăng (M) cách Δ. Hai góc quan trọng nhưng khác nhau: <strong>ly giác</strong> ψ là góc S–E–M, đo tại Trái Đất; <strong>góc pha</strong> i là góc S–M–E, đo tại Mặt Trăng. Góc pha cho biết ta nhìn nửa sáng từ hướng nào: i = 0° khi trăng tròn và i = 180° khi Trăng Non. Phần đĩa nhìn thấy được chiếu sáng là k = (1 + cos i) ÷ 2.</p><p>Với tam giác rất “dẹt” (Δ ≪ R), i xấp xỉ 180° − ψ, và k xấp xỉ (1 − cos ψ) ÷ 2, công thức bạn đã gặp ở mức trước. Nhưng vì Δ không bằng 0, hai góc khác nhau một lượng nhỏ mà ta sẽ tính chính xác.</p><p><strong>Suy dẫn.</strong> Đặt Mặt Trời trên trục x tại (R, 0) và Mặt Trăng tại (Δ cos ψ, Δ sin ψ). Vectơ từ Mặt Trăng tới Mặt Trời là (R − Δ cos ψ, −Δ sin ψ), từ Mặt Trăng tới Trái Đất là (−Δ cos ψ, −Δ sin ψ). Gọi ρ là khoảng cách Mặt Trăng – Mặt Trời. Tích vô hướng cho cos i, và định lý sin trong tam giác SEM cho sin i; kết quả tóm tắt trong phần công thức dưới đây.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Góc pha chính xác theo ly giác và khoảng cách",
+      "latex": "\\begin{gathered} \\rho = \\sqrt{R^{2}+\\Delta^{2}-2R\\Delta\\cos\\psi} \\\\ \\cos i = \\frac{\\Delta - R\\cos\\psi}{\\rho} \\\\ \\sin i = \\frac{R\\sin\\psi}{\\rho} \\\\ \\tan i = \\frac{R\\sin\\psi}{\\Delta - R\\cos\\psi} \\\\ k = \\frac{1+\\cos i}{2} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vị trí góc vuông và sai lệch 0,147°",
+      "html": "<p>Ở <strong>vị trí góc vuông</strong> (quadrature), đúng một nửa đĩa trăng được chiếu sáng, tức i = 90° và cos i = 0. Từ công thức trên suy ra Δ − R cos ψ = 0, tức cos ψ<sub>q</sub> = Δ ÷ R. Vì Δ ÷ R rất nhỏ (cỡ 1 phần 389), ψ<sub>q</sub> chỉ nhỏ hơn 90° một lượng xấp xỉ Δ ÷ R tính bằng radian.</p><h4>Ví dụ: tính ψ<sub>q</sub> với số liệu NASA</h4><p>Khoảng cách trung bình Mặt Trăng – Trái Đất Δ = 3,844 × 10⁵ km (bán trục lớn, theo NASA Moon Fact Sheet) và R = 1,496 × 10⁸ km (1 AU). Khi đó Δ ÷ R = 0,0025695. Vậy cos ψ<sub>q</sub> = 0,0025695, nên ψ<sub>q</sub> = arccos(0,0025695) ≈ 89,853°, lệch khỏi 90° khoảng 0,147° (≈ 8,8 phút cung). Tại ψ = 90° chính xác, tan i = R ÷ Δ = 389,17, nên i = 89,853° và k = (1 + cos 89,853°) ÷ 2 ≈ 0,5013 — tức 50,13%, không phải 50%.</p><p>Ly giác tăng với tốc độ khoảng 12,19° mỗi ngày (xem bài trước), nên sai lệch 0,147° tương ứng 0,147 ÷ 12,19 ≈ 0,0121 ngày ≈ <strong>17 phút</strong>. Nói cách khác, trăng thượng huyền theo định nghĩa lịch (ly giác 90° theo kinh độ) rơi sau thời điểm “đúng nửa đĩa” khoảng 17 phút, và trăng hạ huyền thì rơi trước chừng ấy. Khoảng cách Δ thay đổi từ cận điểm 3,633 × 10⁵ km tới viễn điểm 4,055 × 10⁵ km, nên độ lệch thời gian này nằm trong khoảng 16,4 đến 18,3 phút. Quá nhỏ để quan sát bằng mắt, nhưng đủ để minh họa vì sao Aristarchus, với độ chính xác cỡ 3°, không thể thu được tỉ số đúng.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Sai khác giữa k chính xác và (1 − cos ψ) ÷ 2, tính bằng điểm phần trăm, f(x) tại ly giác x (độ), với R ÷ Δ = 389,17",
+      "sliderMin": 0,
+      "sliderMax": 180,
+      "sliderStep": 10,
+      "sliderFormula": "100*((1+(1-389.17*Math.cos(x*Math.PI/180))/Math.sqrt(1+389.17*389.17-2*389.17*Math.cos(x*Math.PI/180)))/2-(1-Math.cos(x*Math.PI/180))/2)",
+      "sliderLabel": "Ly giác x",
+      "sliderUnit": "điểm %"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ly giác ba chiều và vĩ độ hoàng đạo",
+      "html": "<p>Các lịch thiên văn định nghĩa pha bằng <em>hiệu kinh độ hoàng đạo</em> giữa Mặt Trăng và Mặt Trời (Trăng Non là lúc hai kinh độ hoàng đạo, đo từ tâm Trái Đất, bằng nhau, theo AstroPixels), không phải bằng góc ba chiều ψ. Vì quỹ đạo Mặt Trăng nghiêng 5,145° so với hoàng đạo, Mặt Trăng thường nằm lệch khỏi hoàng đạo một vĩ độ β (tối đa cỡ vài độ). Trên mặt cầu thiên văn, với Mặt Trời gần như ở β ≈ 0, góc ba chiều ψ liên hệ với hiệu kinh độ Δλ qua công thức cầu trong phần công thức dưới đây.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Ly giác ba chiều từ hiệu kinh độ và vĩ độ hoàng đạo",
+      "latex": "\\cos\\psi = \\cos\\beta\\,\\cos\\Delta\\lambda"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: Trăng Non với β = 5°",
+      "html": "<p>Tại thời điểm Trăng Non theo lịch (Δλ = 0), nếu Mặt Trăng đang ở vĩ độ β = 5° thì cos ψ = cos 5° · cos 0° = 0,99619, nên ψ = 5°, không phải 0°. Khi đó k ≈ (1 − cos 5°) ÷ 2 ≈ 0,0019, tức khoảng 0,19% — một vành cực mỏng mà ta vẫn chưa thấy được vì Mặt Trăng chìm trong ánh Mặt Trời. Đây cũng là lý do không có nhật thực mỗi tháng: khi |β| lớn hơn cỡ 1,5° (gồm bán kính góc của hai thiên thể và thị sai), bóng Mặt Trăng trượt qua phía trên hoặc dưới Trái Đất. Theo bảng pha trăng AstroPixels, năm 2026 chỉ có hai nhật thực (17/2 và 12/8) trong số 12 lần Trăng Non.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Lưỡi liềm mảnh: góc pha lớn, đường phân cách cong",
+      "imageUrl": "https://images-assets.nasa.gov/image/art002e019570/art002e019570~medium.jpg",
+      "caption": "Mặt Trăng lưỡi liềm do phi hành đoàn Artemis II chụp ngày 7/4/2026 trên đường về Trái Đất, sau khi bay vòng qua Mặt Trăng. Dọc đường phân cách, ánh sáng xiên làm lộ rõ miệng núi lửa và gờ địa hình. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 75
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khoảng cách và kích thước góc",
+      "html": "<p>Mặt Trăng có bán kính trung bình 1.737,4 km (NASA). Đường kính góc α = 2 arcsin(r ÷ Δ). Ở khoảng cách trung bình 3,844 × 10⁵ km, α ≈ 0,518°; ở cận điểm (3,633 × 10⁵ km) α ≈ 0,548°; ở viễn điểm (4,055 × 10⁵ km) α ≈ 0,491°. Tỉ lệ 0,548 ÷ 0,491 ≈ 1,116, tức đường kính góc đổi khoảng 11,6% giữa hai thái cực — đủ để Mặt Trăng ở cận điểm che khít Mặt Trời (đường kính góc trung bình 0,533°) và tạo nhật thực toàn phần, nhưng ở viễn điểm thì không (nhật thực hình khuyên). Vì thế, hai kiểu nhật thực 17/2 (hình khuyên) và 12/8/2026 (toàn phần) khác nhau một phần do Δ và R tại thời điểm đó.</p><p>Một lưu ý thực tế: k là diện tích hình học, không phải độ sáng. Độ sáng của Mặt Trăng còn phụ thuộc vào cách bề mặt đá phản xạ ánh sáng ở các góc pha khác nhau (hàm pha), nên trăng thượng huyền kém sáng hơn nhiều so với một nửa độ sáng trăng tròn. Ngoài ra, người quan sát ở bề mặt Trái Đất đứng cách tâm một bán kính nên thấy Mặt Trăng lệch tới khoảng 0,95° (thị sai ngang), một hiệu chỉnh quan trọng cho dự báo chính xác nhưng đã bị bỏ qua ở mô hình địa tâm này.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn của mô hình và nghiên cứu hiện nay",
+      "html": "<p>Mô hình trên coi Mặt Trời, Trái Đất, Mặt Trăng như các điểm và khoảng cách R, Δ như hằng số. Thực tế, Δ biến thiên theo thời gian vì quỹ đạo Mặt Trăng elip (độ lệch tâm 0,0549) và bị Mặt Trời nhiễu loạn; R cũng đổi 3,4% trong năm. Cho dự báo chính xác, người ta tích phân số quỹ đạo thay vì dùng công thức đóng. Các lịch thiên văn của JPL như DE440 và DE441 (Park và cộng sự 2021) được khớp từ các quan sát trên mặt đất và trong không gian; DE440 bao phủ các năm 1550–2650, còn DE441 mở rộng tới khoảng −13.200 đến +17.191 nhưng kém chính xác hơn cho thế kỷ này. Về mặt cấu trúc, Mặt Trăng đang rời xa Trái Đất với tốc độ khoảng 3,8 cm mỗi năm (NASA), nên Δ tăng chậm; tác động lên các con số hình học ở trên là cực nhỏ trong thời gian một đời người.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "1) “Ly giác 90° nghĩa là đúng 50% đĩa trăng sáng.” Gần đúng nhưng không chính xác: do khoảng cách hữu hạn, phần sáng ở ly giác 90° là khoảng 50,13%, và nửa đĩa sáng chính xác xảy ra ở ψ ≈ 89,853°. 2) “Trăng Non luôn có ly giác 0°.” Chỉ đúng nếu định nghĩa theo kinh độ hoàng đạo; ly giác ba chiều có thể lên tới cỡ 5° vì quỹ đạo nghiêng. 3) “Độ sáng tỉ lệ với diện tích phần sáng k.” Không: độ sáng còn phụ thuộc hàm pha của bề mặt; k chỉ là diện tích hình học."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trăng, quan sát hình học Mặt Trời – Trái Đất – Mặt Trăng. Hãy thử ước lượng ly giác khi Mặt Trăng hiện đúng một nửa, rồi so sánh với 90°; và để ý Mặt Trăng ở trên hay dưới mặt phẳng quỹ đạo Trái Đất vào các thời điểm Trăng Non."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Ly giác ψ (tại Trái Đất) và góc pha i (tại Mặt Trăng) liên hệ chính xác qua tan i = R sin ψ ÷ (Δ − R cos ψ); k = (1 + cos i) ÷ 2.",
+        "Nửa đĩa sáng chính xác (i = 90°) xảy ra ở ψ = arccos(Δ ÷ R) ≈ 89,853°, tức khoảng 17 phút trước trăng thượng huyền theo lịch.",
+        "Ly giác ba chiều khác hiệu kinh độ do vĩ độ hoàng đạo: cos ψ = cos β · cos Δλ; điều này liên quan đến việc không phải tháng nào cũng có nhật thực.",
+        "Mô hình hình học đủ cho trực giác; dự báo chính xác cần lịch thiên văn số (DE440) và hiệu chỉnh thị sai, độ sáng bề mặt."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Moon Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html</a></li><li>NASA Goddard (NSSDCA) — Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li><li>Park, R. S. và cộng sự (2021), The JPL Planetary and Lunar Ephemerides DE440 and DE441, The Astronomical Journal 161, 105: <a href=\"https://iopscience.iop.org/article/10.3847/1538-3881/abd414\">https://iopscience.iop.org/article/10.3847/1538-3881/abd414</a></li><li>AstroPixels — Length of the Synodic Month 2001–2100: <a href=\"https://astropixels.com/ephemeris/moon/synodicmonth2001.html\">https://astropixels.com/ephemeris/moon/synodicmonth2001.html</a></li><li>Wikipedia — On the Sizes and Distances (Aristarchus): <a href=\"https://en.wikipedia.org/wiki/On_the_Sizes_and_Distances_(Aristarchus)\">https://en.wikipedia.org/wiki/On_the_Sizes_and_Distances_(Aristarchus)</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Moon Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "label": "Park et al. (2021) — The JPL Planetary and Lunar Ephemerides DE440 and DE441, AJ 161, 105",
+      "url": "https://iopscience.iop.org/article/10.3847/1538-3881/abd414"
+    },
+    {
+      "label": "AstroPixels — Length of the Synodic Month 2001–2100",
+      "url": "https://astropixels.com/ephemeris/moon/synodicmonth2001.html"
+    },
+    {
+      "label": "Wikipedia — On the Sizes and Distances (Aristarchus)",
+      "url": "https://en.wikipedia.org/wiki/On_the_Sizes_and_Distances_(Aristarchus)"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1762
+}

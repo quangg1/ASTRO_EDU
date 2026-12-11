@@ -1,0 +1,140 @@
+{
+  "id": "sky-motion__eclipses__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao tháng nào cũng có Trăng non mà không có nhật thực?",
+      "html": "<p>Cứ khoảng 29,5 ngày, Mặt Trăng lại đi ngang giữa Trái Đất và Mặt Trời, và cứ khoảng 29,5 ngày, Trái Đất lại nằm giữa Mặt Trời và Mặt Trăng. Nếu chỉ cần “thẳng hàng” thì mỗi tháng phải có hai thiên thực. Thực tế trong năm 2026, bốn thiên thực nổi bật đều dồn vào hai khoảng thời gian: tháng 2–3 và tháng 8.</p><p>Câu trả lời nằm ở một chi tiết hình học: <strong>Mặt Trăng không quay trong cùng mặt phẳng với Trái Đất quanh Mặt Trời</strong>. Bài này đi qua điều kiện chính xác để một thiên thực xảy ra, bằng những con số bạn có thể tự kiểm tra bằng máy tính.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Độ nghiêng quỹ đạo Mặt Trăng và hai điểm nút (node) quyết định chuyện có thực hay không.",
+        "Giới hạn khoảng 17° quanh điểm nút xuất phát từ đâu, và cách tự ước lượng nó.",
+        "Vì sao thiên thực đến theo “mùa” cách nhau khoảng 173 ngày (một “năm thiên thực” ngắn hơn năm thường).",
+        "Vì sao nguyệt thực nhìn được từ nửa Trái Đất còn nhật thực toàn phần chỉ trên một dải hẹp."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai mặt phẳng và hai điểm nút",
+      "html": "<p>Mặt phẳng quỹ đạo Trái Đất quanh Mặt Trời gọi là mặt phẳng hoàng đạo. Quỹ đạo Mặt Trăng quanh Trái Đất <strong>nghiêng</strong> so với nó một góc <strong>i = 5,145°</strong> (NASA Moon Fact Sheet). Hai mặt phẳng cắt nhau theo một đường thẳng; hai điểm mà quỹ đạo Mặt Trăng xuyên qua hoàng đạo gọi là <strong>điểm nút</strong> (node) — nút lên và nút xuống. Ở xa điểm nút, Mặt Trăng nằm cao hơn hoặc thấp hơn hoàng đạo tới 5°, nên lúc Trăng non bóng của nó bay lướt qua phía trên hoặc dưới Trái Đất, và lúc Trăng tròn bóng Trái Đất đổ lệch phía trên hoặc dưới Mặt Trăng.</p><p>Độ cao của Mặt Trăng so với hoàng đạo (vĩ độ hoàng đạo β) phụ thuộc vào việc nó cách điểm nút bao xa dọc quỹ đạo, gọi là góc u. Hình học cho tan β = tan i · sin u. Kéo thanh trượt để xem: f(x) là vĩ độ hoàng đạo β của Mặt Trăng, tính bằng độ, khi nó cách điểm nút x độ.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Vĩ độ hoàng đạo β (độ) của Mặt Trăng theo khoảng cách x tới điểm nút",
+      "sliderMin": 0,
+      "sliderMax": 90,
+      "sliderStep": 1,
+      "sliderFormula": "Math.atan(Math.tan(5.145*Math.PI/180)*Math.sin(x*Math.PI/180))*180/Math.PI",
+      "sliderLabel": "Khoảng cách tới điểm nút",
+      "sliderUnit": "°"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn khoảng 17° quanh điểm nút",
+      "html": "<p>Khi nào bóng đủ gần để tạo thiên thực? Thử x = 17°: kết quả trên thanh trượt là β ≈ 1,51°. Con số này không ngẫu nhiên. Với nhật thực, Mặt Trăng và Mặt Trời mỗi vật có bán kính biểu kiến cỡ 0,26–0,27° (tổng khoảng 0,53°), cộng thêm hiệu ứng thị sai: người quan sát ở các điểm khác nhau trên Trái Đất thấy Mặt Trăng lệch đi tối đa bằng góc mà bán kính Trái Đất nhìn từ Mặt Trăng, tức arcsin(6371/384.400) ≈ 0,95°. Tổng: 0,53° + 0,95° ≈ 1,5° — khớp với β tại u ≈ 17°.</p><p>Vì vậy, theo NASA, Trăng non phải nằm trong khoảng cỡ <strong>17° quanh điểm nút</strong> (thực tế từ 15,4° đến 18,6°, tuỳ khoảng cách Trái Đất – Mặt Trăng và Mặt Trời) thì mới có nhật thực; với nguyệt thực, Trăng tròn phải trong khoảng 15,3°–17,1°. “Vùng thiên thực” quanh mỗi điểm nút rộng khoảng <strong>34°</strong>.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mùa thiên thực và “năm thiên thực”",
+      "html": "<p>Mặt Trời đi dọc hoàng đạo khoảng 0,99° mỗi ngày, nên cần khoảng 34/0,99 ≈ <strong>34,5 ngày</strong> để băng qua một vùng thiên thực rộng 34°. Khoảng thời gian ấy là <strong>mùa thiên thực</strong>; trong mùa đó mọi Trăng non và Trăng tròn đều có thể gây thiên thực. ESA ghi mùa thiên thực kéo dài cỡ 35 ngày, và hai mùa mỗi năm cách nhau khoảng 173 ngày.</p><p>Vì sao 173 ngày chứ không phải nửa năm đúng (182,6 ngày)? Vì các điểm nút không đứng yên: chúng lùi dần về phía tây khoảng 19,3° mỗi năm, chu kỳ đầy đủ 18,6 năm. Mặt Trời gặp lại cùng một điểm nút sau khoảng 365,24 × 360/(360 + 19,3) ≈ <strong>346,7 ngày</strong> — một “năm thiên thực”. Một nửa của nó là khoảng 173 ngày, khớp với con số của NASA (173,3 ngày). Vì thế mùa thiên thực dịch sớm dần mỗi năm khoảng 19 ngày.</p><p>NASA cũng ghi rằng khoảng cách giữa hai nguyệt thực liên tiếp là 1, 5 hoặc 6 tháng âm lịch (tương ứng 12,7%, 24,1% và 63,2% trong 2000 năm TCN–3000 sau Công nguyên), và mỗi mùa có một, có thể hai nguyệt thực.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "pie",
+      "title": "Nhật thực 2001–2100 theo loại (số lần, tổng 224) — NASA GSFC",
+      "caption": "Nguồn: NASA GSFC, Five Millennium Catalog of Solar Eclipses 2001–2100.",
+      "chartData": [
+        {
+          "name": "Một phần",
+          "value": 77
+        },
+        {
+          "name": "Hình khuyên",
+          "value": 72
+        },
+        {
+          "name": "Toàn phần",
+          "value": 68
+        },
+        {
+          "name": "Lai",
+          "value": 7
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có thật: hai mùa của năm 2026",
+      "html": "<p>Ghép các mốc do NASA và ESA công bố: nhật thực hình khuyên 17/2/2026, nguyệt thực toàn phần 3/3/2026, nhật thực toàn phần 12/8/2026 (đi qua Greenland, Iceland, Tây Ban Nha), nguyệt thực một phần 28/8/2026.</p><ul><li>Mùa thứ nhất: 17/2 đến 3/3 — cách nhau 14 ngày, một Trăng non (nhật thực) rồi một Trăng tròn (nguyệt thực).</li><li>Mùa thứ hai: 12/8 đến 28/8 — cách nhau 16 ngày, cùng quy luật.</li><li>Trung điểm của hai cặp thiên thực rơi vào 24/2 và 20/8, cách nhau 177 ngày — gần với 173,3 ngày lý thuyết (thiên thực không rơi đúng giữa mùa nên lệch vài ngày là bình thường).</li></ul><p>Còn chuyện ai nhìn thấy thì khác hẳn. Trong nguyệt thực, chính Mặt Trăng bị tối đi nên mọi người đang thấy Mặt Trăng — khoảng một nửa Trái Đất — đều chứng kiến. Trong nhật thực, bóng Mặt Trăng rơi lên mặt đất chỉ rộng khoảng 480 km, nên chỉ người đứng trong bóng mới thấy toàn phần.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Bóng của Mặt Trăng trên Trái Đất",
+      "imageUrl": "https://images-assets.nasa.gov/image/iss070e003785/iss070e003785~medium.jpg",
+      "caption": "Bóng Mặt Trăng làm tối một vùng mặt đất trong nhật thực hình khuyên ngày 14/10/2023, chụp từ Trạm Vũ trụ Quốc tế (ISS). Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Thiên thực xảy ra mỗi khi ba thiên thể thẳng hàng.” Thẳng hàng theo kinh độ hoàng đạo thì tháng nào cũng có, nhưng ba vật còn phải thẳng hàng theo vĩ độ — nghĩa là Mặt Trăng phải gần điểm nút. “Mùa thiên thực rơi đúng cùng ngày hằng năm.” Không: vì các nút lùi 19,3°/năm nên mùa dịch sớm hơn khoảng 19 ngày mỗi năm. “Nhật thực hiếm hơn nguyệt thực.” Trên toàn cầu thì không: trong 2001–2100 NASA đếm 224 nhật thực và 228 nguyệt thực. Nhật thực chỉ hiếm hơn khi tính tại một địa điểm cố định, vì dải bóng hẹp."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trăng, xoay góc nhìn để xem quỹ đạo Mặt Trăng từ cạnh bên thay vì từ trên xuống: quan sát xem nó có nằm phẳng với mặt phẳng Trái Đất – Mặt Trời không, và hai chỗ nó cắt qua mặt phẳng ấy (hai điểm nút). Từ đó suy ra lúc nào Trăng non hay Trăng tròn có thể gây thiên thực."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Quỹ đạo Mặt Trăng nghiêng 5,145° so với hoàng đạo; thiên thực chỉ xảy ra khi Trăng non hoặc Trăng tròn gần một điểm nút (trong khoảng ~17°, tức vĩ độ hoàng đạo dưới ~1,5°).",
+        "Mỗi lần Mặt Trời băng qua vùng nút (~34,5 ngày) là một mùa thiên thực; hai mùa cách nhau ~173 ngày vì các nút lùi 19,3° mỗi năm.",
+        "Trong một mùa thường có nhật thực và nguyệt thực cách nhau khoảng nửa tháng, như năm 2026 (tháng 2–3 và tháng 8).",
+        "Nguyệt thực nhìn được từ nửa Trái Đất; nhật thực toàn phần chỉ trên dải bóng rộng chừng 480 km."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA GSFC — Periodicity of Solar Eclipses: <a href=\"https://eclipse.gsfc.nasa.gov/SEsaros/SEperiodicity.html\">https://eclipse.gsfc.nasa.gov/SEsaros/SEperiodicity.html</a></li><li>NASA GSFC — Periodicity of Lunar Eclipses: <a href=\"https://eclipse.gsfc.nasa.gov/LEsaros/LEperiodicity.html\">https://eclipse.gsfc.nasa.gov/LEsaros/LEperiodicity.html</a></li><li>NASA GSFC — Moon Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html</a></li><li>ESA — Predicting eclipses with lunar nodes: <a href=\"https://www.esa.int/ESA_Multimedia/Images/2026/05/Predicting_eclipses_with_lunar_nodes\">https://www.esa.int/ESA_Multimedia/Images/2026/05/Predicting_eclipses_with_lunar_nodes</a></li><li>NASA Science — Eclipses and the Moon: <a href=\"https://science.nasa.gov/moon/eclipses/\">https://science.nasa.gov/moon/eclipses/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA GSFC — Periodicity of Solar Eclipses",
+      "url": "https://eclipse.gsfc.nasa.gov/SEsaros/SEperiodicity.html"
+    },
+    {
+      "label": "NASA GSFC — Periodicity of Lunar Eclipses",
+      "url": "https://eclipse.gsfc.nasa.gov/LEsaros/LEperiodicity.html"
+    },
+    {
+      "label": "NASA GSFC — Moon Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+    },
+    {
+      "label": "ESA — Predicting eclipses with lunar nodes",
+      "url": "https://www.esa.int/ESA_Multimedia/Images/2026/05/Predicting_eclipses_with_lunar_nodes"
+    },
+    {
+      "label": "NASA Science — Eclipses and the Moon",
+      "url": "https://science.nasa.gov/moon/eclipses/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1232
+}

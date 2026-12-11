@@ -1,0 +1,171 @@
+{
+  "id": "sky-motion__coordinate-systems__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ danh mục sao tới con trỏ của kính thiên văn",
+      "html": "<p>Một danh mục sao ghi vị trí theo (α, δ); còn chiếc kính thiên văn gắn trên giá đỡ alt–az chỉ hiểu hai góc quay: độ cao và phương vị. Giữa hai thế giới ấy là một chuỗi phép quay, và gần như mọi phần mềm thiên văn (Astropy, Stellarium, hệ điều khiển kính) đều chạy chuỗi này ở lõi.</p><p>Bài này suy ra các phép chuyển đổi đó từ đầu bằng ma trận quay, làm một ví dụ có số liệu thật cho Sirius, rồi nói rõ phần nào là xấp xỉ và phần nào cần hiệu chỉnh thêm trong thực tế.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Biểu diễn vị trí trên thiên cầu bằng vectơ đơn vị và mô tả mỗi hệ tọa độ như một khung trục.",
+        "Suy ra công thức chuyển (α, δ) sang (độ cao, phương vị) qua góc giờ và một phép quay quanh một trục.",
+        "Tính ví dụ bằng số cho Sirius và kiểm tra bằng điều kiện đi qua kinh tuyến.",
+        "Biết các hiệu chỉnh bỏ qua trong mô hình đơn giản: tiến động, chuyển động riêng, khúc xạ, kèm độ lớn và độ bất định."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khung quy chiếu và vectơ đơn vị",
+      "html": "<p>Mỗi hướng trên thiên cầu là một vectơ đơn vị. Với xích kinh α và xích vĩ δ, trong hệ xích đạo ta viết như dưới đây. Hệ ICRS (hệ quy chiếu thiên cầu quốc tế) có gốc ở khối tâm Hệ Mặt Trời và các trục cố định so với các quasar xa quan sát bằng VLBI; hiện thực hóa mới nhất là ICRF3, gồm 4.588 nguồn (303 nguồn “xác định” trục) và sàn nhiễu 0,03 mas, được IAU thông qua tháng 8/2018 (Charlot và cộng sự 2020). Các trục ICRS khớp với xích đạo và điểm xuân phân trung bình J2000.0 trong phạm vi dưới 0,1″ (theo IERS: cực J2000.0 lệch 17,3 mas và 5,1 mas, điểm xuân phân lệch 78 ± 10 mas).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Vectơ đơn vị xích đạo, góc giờ và thời gian thiên văn địa phương",
+      "latex": "\\begin{gathered} \\hat{s} = (\\cos\\delta\\cos\\alpha,\\ \\cos\\delta\\sin\\alpha,\\ \\sin\\delta) \\\\ H = \\theta_L - \\alpha,\\qquad \\theta_L = \\theta_G + \\lambda_E \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Góc giờ và thời gian thiên văn",
+      "html": "<p><strong>Góc giờ</strong> H của một sao là khoảng cách góc (tính về phía tây) từ kinh tuyến người quan sát tới vòng giờ của sao; H = 0 khi sao đi qua kinh tuyến. Ở đây θ<sub>L</sub> là thời gian thiên văn địa phương (góc giữa kinh tuyến và điểm xuân phân), θ<sub>G</sub> là thời gian thiên văn Greenwich, và λ<sub>E</sub> là kinh độ <em>đông</em> của nơi quan sát. Góc quay của Trái Đất ERA (Earth Rotation Angle) theo IAU là θ = 2π(0,7790572732640 + 1,00273781191135448·t<sub>U</sub>) với t<sub>U</sub> là số ngày Julian UT1 tính từ 2451545,0; thời gian thiên văn Greenwich bằng ERA trừ một số hạng tiến động chuẩn IAU 2006. Một ngày sao dài 23 giờ 56 phút 4,0905 giây.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phép quay từ xích đạo sang chân trời",
+      "html": "<p>Đặt trục x* hướng tới giao điểm của kinh tuyến và xích đạo bầu trời (nằm về phía nam với người ở bắc bán cầu), trục y* hướng tây, trục z* hướng cực bắc bầu trời. Khi đó vectơ của sao là (cos δ cos H, cos δ sin H, sin δ). Trong hệ chân trời, trục x<sub>h</sub> hướng điểm nam, y<sub>h</sub> hướng tây và z<sub>h</sub> hướng thiên đỉnh, vectơ là (cos h cos A<sub>S</sub>, cos h sin A<sub>S</sub>, sin h), với h là độ cao và A<sub>S</sub> là phương vị đo từ điểm nam về phía tây. Hai khung này chỉ khác nhau bằng một phép quay quanh trục tây, góc (90° − φ), với φ là vĩ độ:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Ma trận quay xích đạo → chân trời",
+      "latex": "\\begin{pmatrix} x_h\\\\ y_h\\\\ z_h \\end{pmatrix} = \\begin{pmatrix} \\sin\\varphi & 0 & -\\cos\\varphi\\\\ 0 & 1 & 0\\\\ \\cos\\varphi & 0 & \\sin\\varphi \\end{pmatrix}\\begin{pmatrix} \\cos\\delta\\cos H\\\\ \\cos\\delta\\sin H\\\\ \\sin\\delta \\end{pmatrix}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Rút ra công thức quen thuộc",
+      "html": "<p>Ma trận có định thức bằng sin²φ + cos²φ = 1 nên là phép quay thuần túy. Dòng thứ ba của nó cho độ cao, và tỉ số hai dòng đầu cho phương vị. Dùng atan2 thay vì arctan để giữ đúng góc phần tư. Phương vị theo quy ước IAU và Astropy đo từ bắc về đông (N = 0°, E = 90°), nên cộng thêm 180° so với A<sub>S</sub>:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ cao và phương vị",
+      "latex": "\\begin{gathered} \\sin h = \\sin\\varphi\\sin\\delta + \\cos\\varphi\\cos\\delta\\cos H \\\\ A = \\operatorname{atan2}(y_h,\\,x_h) + 180^\\circ \\pmod{360^\\circ} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ bằng số: Sirius nhìn từ vĩ độ 21°B",
+      "html": "<p>Dữ liệu: Sirius (J2000, ICRS) α = 6h 45m 08,917s = 101,2872°, δ = −16° 42′ 58,02″ = −16,7161° (Wikipedia, infobox Sirius); người quan sát ở φ = 21,0°B (gần Hà Nội). Giả sử thời gian thiên văn địa phương là θ<sub>L</sub> = 8h 00m 00s (giả thiết minh họa). Khi đó H = 8h − 6h 45m 08,917s = 1h 14m 51,083s = 1,24752 giờ = 18,7128°, tức Sirius đã qua kinh tuyến khoảng 1 giờ 15 phút.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Kết quả cho Sirius",
+      "latex": "\\begin{gathered} \\hat{s} = (0{,}9071;\\ 0{,}3073;\\ -0{,}2876) \\\\ (x_h,\\,y_h,\\,z_h) = (0{,}5936;\\ 0{,}3073;\\ 0{,}7438) \\\\ h = \\arcsin(0{,}7438) \\approx 48{,}05^\\circ \\\\ A_S = \\operatorname{atan2}(0{,}3073;\\,0{,}5936) \\approx 27{,}37^\\circ \\Rightarrow A \\approx 207{,}37^\\circ \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Kiểm tra kết quả",
+      "html": "<p>Kết quả: Sirius ở độ cao 48,05°, phương vị 207,4° (nam hơi về tây, đúng vì sao đã qua kinh tuyến). Kiểm tra: khi H = 0, độ cao cực đại phải là 90° − |φ − δ| = 90° − 37,72° = 52,28°. Thanh trượt dưới đây vẽ h theo góc giờ H (giờ): ở H = 0 cho 52,28°, đối xứng hai bên, và độ cao âm (sao ở dưới chân trời) khi |H| lớn.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Độ cao h (độ) của Sirius tại φ = 21°B theo góc giờ x (giờ)",
+      "sliderMin": -6,
+      "sliderMax": 6,
+      "sliderStep": 0.25,
+      "sliderFormula": "Math.atan((-0.103077+0.894129*Math.cos(15*x*Math.PI/180))/Math.sqrt(1-(-0.103077+0.894129*Math.cos(15*x*Math.PI/180))**2))*180/Math.PI",
+      "sliderLabel": "Góc giờ H",
+      "sliderUnit": "giờ"
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "title": "Độ cao h (độ) của Sirius tại 21°B theo góc giờ H (giờ) — tính từ công thức trong bài, không phải số đo",
+      "caption": "Nguồn: tính từ sin h = sin φ sin δ + cos φ cos δ cos H với δ = −16,716° (Wikipedia, infobox Sirius), φ = 21,0°B.",
+      "chartData": [
+        { "x": -5, "y": 7.37 },
+        { "x": -4, "y": 20.12 },
+        { "x": -3, "y": 31.95 },
+        { "x": -2, "y": 42.16 },
+        { "x": -1, "y": 49.52 },
+        { "x": 0, "y": 52.28 },
+        { "x": 1, "y": 49.52 },
+        { "x": 2, "y": 42.16 },
+        { "x": 3, "y": 31.95 },
+        { "x": 4, "y": 20.12 },
+        { "x": 5, "y": 7.37 }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hệ hoàng đạo và các hiệu chỉnh thực tế",
+      "html": "<p>Chuyển giữa xích đạo và hoàng đạo là một phép quay quanh trục x (hướng điểm xuân phân) góc bằng độ nghiêng hoàng đạo ε. Giá trị trung bình J2000.0 theo chuẩn IAU 2006 là ε = 84.381,406″ = 23°26′21,406″, giảm khoảng 46,84″ mỗi thế kỷ (Hilton và cộng sự 2006, cài đặt trong SOFA/ERFA). Với Sirius, tọa độ hoàng đạo tính ra khoảng λ ≈ 104,08°, β ≈ −39,61°. Năm 2026 ε ≈ 23,4358°.</p><p>Chuỗi đầy đủ trong phần mềm thực chất dài hơn: ICRS → GCRS (vị trí hướng tâm, thêm thị sai, chuyển động riêng, độ lệch ánh sáng) → CIRS (tiến động và chương động) → ITRS (quay Trái Đất, chuyển động cực) → AltAz. Astropy ghi rõ biến đổi sang AltAz cần UT1−UTC và chuyển động cực, tự tải từ IERS. Mô hình gọn ở trên bỏ qua các điều đó:</p><ul><li><strong>Chuyển động riêng</strong>: Sirius dịch (−546,01; −1.223,07) mas/năm, tức khoảng 1,34″/năm, hay ≈ 35″ (0,6′) trong 26 năm từ J2000 tới 2026 — nhỏ với mắt thường nhưng cần tính khi dẫn kính chính xác cao.</li><li><strong>Khúc xạ khí quyển</strong>: làm sao hiện cao hơn thật. Công thức Sæmundsson cho độ cao thật h (độ) trả về R (phút cung) ở 101 kPa, 10 °C, sai khác Bennett dưới 0,1′.</li></ul>"
+    },
+    {
+      "type": "math",
+      "title": "Khúc xạ khí quyển (Sæmundsson)",
+      "latex": "\\begin{gathered} R = 1{,}02\\,\\cot\\!\\left(h + \\frac{10{,}3}{h + 5{,}11}\\right)\\ [\\text{phút cung}] \\\\ h = 48{,}05^\\circ \\Rightarrow R \\approx 0{,}91'\\quad (h=10^\\circ \\Rightarrow R\\approx 5{,}4') \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Giới hạn của mô hình",
+      "html": "<p>Với Sirius ở 48°, khúc xạ chỉ khoảng 0,9′ — không đáng kể với mắt, nhưng đáng kể với kính điều khiển tự động. Gần chân trời khúc xạ lên tới 34′ (giá trị danh nghĩa ở độ cao biểu kiến 0°) và có thể lệch vài phút cung tùy điều kiện; Astropy mặc định đặt áp suất 0 (không khúc xạ), và mô hình khúc xạ của ERFA không chính xác dưới 5° độ cao. Vì thế các phép tính alt–az dưới ~5° nên coi là không chắc chắn. Với vật gần như Mặt Trăng, ta còn phải dùng tọa độ tâm kính (topocentric), vì thị sai ngang của Mặt Trăng khoảng arcsin(6371/384400) ≈ 0,95° ≈ 57′, gấp chừng 60 lần khúc xạ ở độ cao 48°.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Phương vị luôn đo từ bắc.” Không: một số giáo trình cổ điển đo từ nam về tây, còn Astropy (và hầu hết phần mềm hiện đại) đo từ bắc về đông; hai quy ước lệch 180°. “J2000 và ICRS là một.” Gần đúng: chúng lệch nhau dưới 0,1″, và đừng nhầm J2000.0 trung bình với tọa độ “của ngày” đã tính tiến động. “Dùng arctan là đủ.” Không: tan A chỉ xác định A mod 180°, cần atan2 và đúng dấu của H. Và quên rằng λ phải là kinh độ đông khi lập θ_L = θ_G + λ sẽ làm sai góc giờ một lượng lớn."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Mỗi hệ tọa độ là một khung trục; chuyển hệ là nhân với ma trận quay: xích đạo ↔ hoàng đạo quanh trục x với góc ε ≈ 23,44°, xích đạo → chân trời quanh trục tây với góc (90° − φ).",
+        "H = θ_L − α, sin h = sin φ sin δ + cos φ cos δ cos H, và phương vị lấy bằng atan2 rồi quy ước (N = 0°, E = 90°).",
+        "Sirius tại φ = 21°B, θ_L = 8h: H = 18,71°, h = 48,05°, A = 207,4°; ở H = 0, h = 90° − |φ − δ| = 52,28°.",
+        "Mô hình gọn bỏ qua chuyển động riêng (~1,34″/năm với Sirius), tiến động, chương động và khúc xạ (≈ 0,9′ ở 48°, đến 34′ ở chân trời); ICRS khớp J2000.0 trong phạm vi vài chục mas."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Charlot et al. 2020 — ICRF3 (arXiv:2010.13625): <a href=\"https://arxiv.org/abs/2010.13625\">https://arxiv.org/abs/2010.13625</a></li><li>IERS ICRS Product Center — ICRS: <a href=\"https://hpiers.obspm.fr/icrs-pc/misc/icrs.php\">https://hpiers.obspm.fr/icrs-pc/misc/icrs.php</a></li><li>Astropy — AltAz frame: <a href=\"https://docs.astropy.org/en/stable/api/astropy.coordinates.AltAz.html\">https://docs.astropy.org/en/stable/api/astropy.coordinates.AltAz.html</a></li><li>Wikipedia — Atmospheric refraction: <a href=\"https://en.wikipedia.org/wiki/Atmospheric_refraction\">https://en.wikipedia.org/wiki/Atmospheric_refraction</a></li><li>Wikipedia — Sidereal time: <a href=\"https://en.wikipedia.org/wiki/Sidereal_time\">https://en.wikipedia.org/wiki/Sidereal_time</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Charlot et al. 2020 — The third realization of the ICRF by VLBI (arXiv:2010.13625)",
+      "url": "https://arxiv.org/abs/2010.13625"
+    },
+    {
+      "label": "IERS ICRS Product Center — ICRS",
+      "url": "https://hpiers.obspm.fr/icrs-pc/misc/icrs.php"
+    },
+    {
+      "label": "Astropy — AltAz frame",
+      "url": "https://docs.astropy.org/en/stable/api/astropy.coordinates.AltAz.html"
+    },
+    {
+      "label": "Wikipedia — Atmospheric refraction",
+      "url": "https://en.wikipedia.org/wiki/Atmospheric_refraction"
+    },
+    {
+      "label": "Wikipedia — Sidereal time",
+      "url": "https://en.wikipedia.org/wiki/Sidereal_time"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1474
+}

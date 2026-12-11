@@ -1,0 +1,185 @@
+{
+  "id": "sky-motion__eclipses__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ba nhật thực, một dòng họ",
+      "html": "<p>Ngày 29/3/2006, 8/4/2024 và 20/4/2042 đều có nhật thực toàn phần, cách nhau đúng cỡ 18 năm 11 ngày. Thời gian toàn phần ở điểm lâu nhất của ba lần là 4 phút 07 giây, 4 phút 28 giây và 4 phút 51 giây; bề rộng dải bóng là 184, 198 và 210 km (NASA GSFC). Chúng thuộc cùng một <strong>chuỗi Saros</strong> — số 139 — một dòng họ gồm 71 thiên thực kéo dài từ 1501 đến 2763.</p><p>Bài này đi từ hình học nón bóng (vùng tối toàn phần, vùng nửa tối) tới chu kỳ Saros, bằng suy dẫn ngắn và các phép tính có số liệu thật, rồi chỉ ra chu kỳ ấy vì sao chỉ là <em>gần đúng</em>.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Suy ra chiều dài nón vùng tối toàn phần và bán kính vùng tối toàn phần / vùng nửa tối của Mặt Trăng và Trái Đất từ bán kính và khoảng cách.",
+        "Giải thích bằng số vì sao nhật thực có lúc toàn phần, lúc hình khuyên, và ước lượng thời gian nguyệt thực toàn phần.",
+        "Chứng minh Saros là sự trùng hợp 223 tháng giao hội ≈ 242 tháng chí tuyến ≈ 239 tháng cận điểm, và tính độ lệch kinh độ mỗi chu kỳ.",
+        "Biết giới hạn của Saros: độ bất định, vì sao chuỗi chỉ kéo dài ~1.200–1.500 năm."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hình học nón bóng",
+      "html": "<p>Mặt Trời là nguồn sáng có kích thước, nên bóng của một thiên thể cầu (bán kính R, cách Mặt Trời d) gồm ba vùng: <strong>vùng tối toàn phần</strong> (umbra) hình nón thu nhỏ dần, nơi Mặt Trời bị che hoàn toàn; <strong>vùng nửa tối</strong> (penumbra) hình nón loe rộng, nơi chỉ che một phần; và <strong>antumbra</strong> — phần kéo dài của nón umbra ra sau đỉnh, từ đó thiên thể che chỉ một phần đĩa Mặt Trời nên thấy nhật thực hình khuyên (định nghĩa theo bảng thuật ngữ của NASA).</p><p>Với tam giác đồng dạng giữa Mặt Trời (bán kính R<sub>☉</sub> = 695.700 km) và thiên thể, ta có chiều dài nón umbra L và bán kính bóng ở khoảng cách D sau thiên thể:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Nón bóng của một thiên thể cầu",
+      "latex": "\\begin{gathered} L_u = \\frac{R\\,d}{R_\\odot - R} \\\\ r_u(D) = R - D\\,\\frac{R_\\odot - R}{d} \\\\ r_p(D) = R + D\\,\\frac{R_\\odot + R}{d} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ 1: vì sao có nhật thực hình khuyên",
+      "html": "<p>Lấy R = 1.737,4 km (bán kính trung bình Mặt Trăng), d ≈ 1 AU = 149,6 triệu km (NASA Fact Sheets). Ta tính chiều dài nón umbra của Mặt Trăng:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Chiều dài nón umbra của Mặt Trăng",
+      "latex": "L_u = \\frac{1737{,}4 \\times 1{,}496\\times 10^{8}}{695\\,700 - 1737{,}4} \\approx 3{,}745\\times 10^{5}\\ \\text{km}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "So sánh với khoảng cách tới Trái Đất",
+      "html": "<p>Đỉnh nón umbra cách Mặt Trăng khoảng <strong>374.500 km</strong>. Điểm gần Mặt Trăng nhất trên mặt đất cách nó xấp xỉ khoảng cách tâm – tâm trừ 6.371 km (bán kính Trái Đất):</p><ul><li>Lúc Mặt Trăng ở điểm cận (363.300 km): 363.300 − 6.371 ≈ 356.900 km &lt; 374.500 km → đỉnh nón vượt qua mặt đất, ta đứng trong umbra: <strong>toàn phần</strong>. Đường kính biểu kiến của Mặt Trăng khi đó 2×1.737,4/363.300 rad ≈ 1.973″, lớn hơn Mặt Trời (1.887–1.952″).</li><li>Lúc ở điểm viễn (405.500 km): 405.500 − 6.371 ≈ 399.100 km &gt; 374.500 km → nón không chạm đất, ta đứng trong antumbra: <strong>hình khuyên</strong>. Đường kính biểu kiến chỉ ≈ 1.768″ &lt; 1.887″.</li></ul><p>Ngưỡng chuyển ở khoảng cách tâm – tâm ≈ 374.500 + 6.371 ≈ 380.900 km (với Mặt Trời ở 1 AU). Số liệu 1.887–1.952″ là đường kính biểu kiến cực tiểu/cực đại của Mặt Trời theo NASA Sun Fact Sheet; các lần “lai” xảy ra khi đỉnh nón chạm đúng gần mặt đất cong. Thời gian toàn phần dài nhất có thể tới 7 phút 32 giây và hình khuyên dài nhất 12 phút 29 giây (bảng thuật ngữ NASA).</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ 2: bóng của Trái Đất và nguyệt thực",
+      "html": "<p>Áp dụng cùng công thức cho Trái Đất (R = 6.371 km) tại khoảng cách tâm – tâm trung bình tới Mặt Trăng D = 384.400 km:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Bán kính umbra và penumbra của Trái Đất tại quỹ đạo Mặt Trăng",
+      "latex": "\\begin{gathered} r_u = 6371 - 384400\\times\\frac{695700-6371}{1{,}496\\times10^{8}} \\approx 4600\\ \\text{km} \\\\ r_p = 6371 + 384400\\times\\frac{695700+6371}{1{,}496\\times10^{8}} \\approx 8175\\ \\text{km} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ý nghĩa của kết quả",
+      "html": "<p>Bán kính umbra khoảng 4.600 km, tức đường kính ≈ 9.200 km ≈ <strong>2,65 lần đường kính Mặt Trăng</strong> (3.475 km), hay ≈ 1,37° trên bầu trời. Penumbra rộng hơn nhiều (bán kính ≈ 8.175 km). Vì vậy nguyệt thực toàn phần xảy ra dễ và kéo dài hơn nhiều so với nhật thực toàn phần ở một điểm.</p><p>Ước lượng thời gian toàn phần cực đại: Mặt Trăng chạy trên quỹ đạo với tốc độ v = 2π×384.400/(27,3217×86.400 s) ≈ 1,023 km/s; bóng Trái Đất dịch theo Mặt Trời 0,9856°/ngày, tức ≈ 0,077 km/s ở khoảng cách đó. Tốc độ tương đối ≈ 0,946 km/s. Một lần đi qua trung tâm bóng, Mặt Trăng phải di chuyển (9.200 − 3.475) = 5.725 km mới từ lúc chạm trong bóng tới lúc rời, nên toàn phần kéo dài ≈ 5.725/0,946 ≈ 6.050 s ≈ <strong>1 giờ 41 phút</strong>. Đây là cận trên hình học; khí quyển làm bóng hiệu dụng lớn hơn một chút. So sánh: lần ngày 7/9/2025 toàn phần kéo dài 1 giờ 22 phút (NASA), ngắn hơn vì Mặt Trăng đi lệch tâm bóng.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Mặt Trăng đi qua bóng Trái Đất",
+      "imageUrl": "https://images-assets.nasa.gov/image/NHQ202211080009/NHQ202211080009~medium.jpg",
+      "caption": "Ảnh ghép từ mười ảnh cho thấy Mặt Trăng chuyển động trong nguyệt thực toàn phần ngày 8/11/2022 phía trên Tòa nhà Lắp ráp Phương tiện, Trung tâm Vũ trụ Kennedy; sao Hỏa ở phía sau Mặt Trăng. Ảnh: NASA/Joel Kowsky (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chu kỳ Saros: một sự trùng hợp ba chu kỳ",
+      "html": "<p>Ba tháng thiên văn của Mặt Trăng (giá trị năm 2000 theo NASA): tháng giao hội (Trăng non tới Trăng non) S = 29,530589 ngày; tháng chí tuyến (nút tới nút) D = 27,212221 ngày; tháng cận điểm (cận điểm tới cận điểm) A = 27,554550 ngày. Thiên thực lặp lại khi Mặt Trăng trở về cùng pha (S), cùng điểm nút (D), và cùng khoảng cách (A). Chu kỳ <strong>Saros</strong> là một tổ hợp số nguyên gần như thỏa cả ba:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Điều kiện trùng hợp của Saros",
+      "latex": "\\begin{gathered} 223\\,S = 6585{,}3223\\ \\text{ngày} \\\\ 242\\,D = 6585{,}3575\\ \\text{ngày} \\\\ 239\\,A = 6585{,}5375\\ \\text{ngày} \\\\ 242\\,D - 223\\,S = 0{,}0352\\ \\text{ngày} \\approx 51\\ \\text{phút} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc kết quả",
+      "html": "<p>Ba tổ hợp khớp nhau trong vòng vài giờ, chu kỳ Saros ≈ 6.585,32 ngày = 18 năm 11 ngày 8 giờ. Độ lệch tháng chí tuyến chỉ ≈ 51 phút, nhưng tháng cận điểm lệch 239A − 223S ≈ 0,215 ngày ≈ 5,2 giờ — nghĩa là sau mỗi chu kỳ, khoảng cách Mặt Trăng (và do đó kích thước biểu kiến, thời lượng toàn phần) đã thay đổi chút ít.</p><p><strong>Vì sao dòng họ dịch kinh độ?</strong> Phần lẻ 0,3223 ngày ≈ 7 giờ 44 phút khiến Trái Đất quay thêm 0,3223 × 360° ≈ 116° nữa; NASA ghi cỡ 8 giờ ≈ 120°, và đường bóng dịch về phía tây. Kiểm tra bằng chuỗi 139: kinh độ điểm thực lớn nhất là 16,7°Đ (2006), 104,1°T (2024), 137,3°Đ (2042). Đổi 104,1°T = 255,9°Đ: từ 2006 sang 2024 điểm này dịch 239,2° về đông, tức 120,8° về tây; từ 2024 sang 2042 dịch 118,6° về tây — sát với 116°–120° dự đoán. Ba chu kỳ Saros (<em>exeligmos</em>, 19.756 ngày ≈ 54 năm 34 ngày) đưa thực về gần cùng một vùng.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "title": "Chuỗi Saros 145 — thời gian toàn phần trung tâm (giây) theo năm — NASA GSFC",
+      "caption": "Nguồn: NASA GSFC, Saros Series Catalog of Solar Eclipses, series 145 (1999, 2017, 2035, 2053).",
+      "chartData": [
+        {
+          "x": "1999",
+          "y": 143
+        },
+        {
+          "x": "2017",
+          "y": 160
+        },
+        {
+          "x": "2035",
+          "y": 174
+        },
+        {
+          "x": "2053",
+          "y": 184
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn: vì sao dòng họ có đầu và có cuối",
+      "html": "<p>Biểu đồ trên (số liệu NASA, chuỗi 145: 1999 Aug 11 là 2 phút 23 giây, 2017 Aug 21 là 2 phút 40 giây, 2035 Sep 2 là 2 phút 54 giây, 2053 Sep 12 là 3 phút 04 giây) cho thấy thời lượng toàn phần tăng dần qua các thành viên, đồng thời trục bóng tiến gần tâm Trái Đất hơn (tham số γ — khoảng cách từ trục bóng tới tâm Trái Đất tính theo bán kính Trái Đất — giảm từ 0,5062 xuống 0,3140).</p><p>Nguyên nhân là độ lệch 0,0352 ngày ở trên: mỗi Saros Mặt Trăng “trượt” so với điểm nút một góc 0,0352/27,2122 × 360° ≈ 0,47° (NASA ghi 0,4668°). Vùng thiên thực quanh nút rộng ≈ 34°, nên số thành viên của chuỗi cỡ:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Số thiên thực trong một chuỗi Saros",
+      "latex": "\\begin{gathered} N \\approx \\frac{W}{\\delta} = \\frac{34^\\circ}{0{,}4668^\\circ} \\approx 73 \\\\ T \\approx N \\times 18{,}03\\ \\text{năm} \\approx 1300\\ \\text{năm} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "So với thực tế và độ bất định",
+      "html": "<p>NASA liệt kê chuỗi có từ 69 đến 89 thiên thực, kéo dài khoảng 1.226 đến 1.587 năm; chuỗi 139 có 71 thiên thực trong 1.262 năm (16 một phần, 43 toàn phần, 12 lai). Ước lượng 73 thiên thực là cùng bậc độ lớn, sai khác vì W thực tế thay đổi (15,4°–18,6° mỗi bên nút).</p><p>Còn các độ bất định? Ba tháng thiên văn không cố định: tháng giao hội tăng ~0,2 s, chí tuyến ~0,4 s, cận điểm giảm ~0,8 s mỗi thiên niên kỷ (NASA). Dự báo nhật thực xa trong tương lai bị giới hạn chủ yếu bởi ΔT — độ lệch giữa thời gian theo quay Trái Đất và thời gian đều, do ma sát thủy triều — mà Espenak &amp; Meeus (NASA/TP-2006-214141, danh mục 11.898 nhật thực từ 2000 TCN đến 3000 SCN) ngoại suy từ giá trị hiện tại. Xa hơn, Mặt Trăng rời Trái Đất 3,8 cm mỗi năm; sau hơn 600 triệu năm nữa nó sẽ quá nhỏ để che kín Mặt Trời, và nhật thực toàn phần sẽ chấm dứt.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Saros cho thấy thiên thực lặp lại đúng chỗ cũ sau 18 năm.” Không: phần lẻ ~8 giờ làm Trái Đất xoay thêm ~120°, nên lần sau xảy ra ở kinh độ khác; muốn về gần chỗ cũ phải đợi ba Saros (~54 năm 34 ngày). “Bóng Trái Đất chính là cái bóng hình học.” Khí quyển làm bóng hiệu dụng lớn hơn một chút và đỏ hoá ánh sáng lọt vào. “Chuỗi Saros là vĩnh cửu.” Không: ba tháng thiên văn chỉ gần khớp chứ không chính xác, nên mỗi chuỗi chỉ kéo dài cỡ 12–13 thế kỷ."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trăng và Trái Đất để cảm nhận tỉ lệ thật giữa chúng: so đường kính Mặt Trăng (3.475 km) với Trái Đất và với khoảng cách ~384.400 km, rồi hình dung nón bóng dài 374.500 km của Mặt Trăng có chạm tới mặt đất hay không khi Mặt Trăng ở gần hoặc xa hơn ngưỡng 380.900 km."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Bóng của thiên thể cầu có nón umbra (L = Rd/(R☉−R)), penumbra loe rộng và antumbra; nón umbra Mặt Trăng dài ≈ 374.500 km, nên toàn phần khi Mặt Trăng ở gần và hình khuyên khi ở xa (ngưỡng ≈ 380.900 km).",
+        "Umbra Trái Đất ở khoảng cách Mặt Trăng có đường kính ≈ 9.200 km ≈ 2,65 lần Mặt Trăng, cho nguyệt thực toàn phần tối đa cỡ 1 giờ 41 phút (cận trên hình học).",
+        "Saros: 223 S ≈ 242 D ≈ 239 A ≈ 6.585,32 ngày (18 năm 11 ngày 8 giờ); phần lẻ ~8 giờ dịch đường bóng ~120° kinh độ về phía tây.",
+        "Độ lệch 51 phút (tháng chí tuyến) làm chuỗi Saros có đầu có cuối, ~69–89 thiên thực trong ~1.200–1.600 năm; dự báo xa còn bị giới hạn bởi ΔT."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA GSFC — Periodicity of Solar Eclipses: <a href=\"https://eclipse.gsfc.nasa.gov/SEsaros/SEperiodicity.html\">https://eclipse.gsfc.nasa.gov/SEsaros/SEperiodicity.html</a></li><li>NASA GSFC — Eclipses and the Saros: <a href=\"https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros.html\">https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros.html</a></li><li>Espenak &amp; Meeus — Five Millennium Canon of Solar Eclipses (NASA/TP-2006-214141): <a href=\"https://eclipse.gsfc.nasa.gov/SEpubs/5MCSE.html\">https://eclipse.gsfc.nasa.gov/SEpubs/5MCSE.html</a></li><li>NASA GSFC — Saros series 139: <a href=\"https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros139.html\">https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros139.html</a></li><li>NASA GSFC — Moon Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA GSFC — Periodicity of Solar Eclipses",
+      "url": "https://eclipse.gsfc.nasa.gov/SEsaros/SEperiodicity.html"
+    },
+    {
+      "label": "NASA GSFC — Eclipses and the Saros",
+      "url": "https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros.html"
+    },
+    {
+      "label": "Espenak & Meeus — Five Millennium Canon of Solar Eclipses (NASA/TP-2006-214141)",
+      "url": "https://eclipse.gsfc.nasa.gov/SEpubs/5MCSE.html"
+    },
+    {
+      "label": "NASA GSFC — Saros series 139",
+      "url": "https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros139.html"
+    },
+    {
+      "label": "NASA GSFC — Moon Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1760
+}

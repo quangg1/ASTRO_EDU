@@ -1,0 +1,99 @@
+{
+  "id": "sky-motion__moon-phases__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đêm Giáng sinh với một vầng trăng gần tròn",
+      "html": "<p>Tối 24/12/2026, nếu trời quang, bạn sẽ thấy một vầng trăng gần như tròn trịa mọc ở phía đông ngay sau hoàng hôn. Mười lăm ngày trước đó, vào ngày 9/12, Mặt Trăng gần như vô hình: khoảnh khắc Trăng Non rơi vào khoảng 7 giờ 52 phút sáng giờ Việt Nam, và không ai thấy được nó.</p><p>Mặt Trăng vẫn là cùng một quả cầu đá, vậy mà hình dạng thay đổi từng đêm: khi là lưỡi liềm mảnh, khi là nửa vầng, khi tròn vành vạnh. Vì sao? Bí mật không nằm ở bóng của Trái Đất như nhiều người tưởng, mà ở góc nhìn của chúng ta.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Mặt Trăng không tự phát sáng, và vì sao ta thấy các tuần trăng (pha) khác nhau.",
+        "Cách nhận biết Trăng Non, lưỡi liềm, bán nguyệt (trăng một phần tư), khuyết và trăng tròn.",
+        "Chu kỳ tháng âm lịch dài bao lâu, và mỗi đêm Mặt Trăng mọc muộn hơn bao nhiêu.",
+        "Những hiểu nhầm phổ biến về pha trăng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mặt Trăng chỉ phản chiếu ánh sáng Mặt Trời",
+      "html": "<p>Mặt Trăng không tự phát sáng. Giống như quả bóng mà bạn rọi đèn pin vào, lúc nào cũng có đúng một nửa Mặt Trăng được Mặt Trời chiếu sáng, còn nửa kia chìm trong đêm. Điều thay đổi là <strong>phần sáng mà ta nhìn thấy từ Trái Đất</strong>.</p><p>Mặt Trăng đi vòng quanh Trái Đất, nên vị trí của nó so với Mặt Trời và chúng ta liên tục đổi. Khi Mặt Trăng ở gần phía Mặt Trời, nửa sáng quay lưng về chúng ta; khi nó ở phía đối diện Mặt Trời, nửa sáng hướng thẳng vào ta. Những hình dạng khác nhau đó gọi là <strong>tuần trăng</strong> (pha, phase). Chu kỳ lặp lại của chúng, từ Trăng Non này tới Trăng Non kế tiếp, kéo dài khoảng 29,53 ngày (29 ngày 12 giờ 44 phút) — đó là một <strong>tháng âm lịch</strong> (lunar month, hay tháng giao hội).</p>"
+    },
+    {
+      "type": "image",
+      "title": "Lưỡi liềm trăng và ánh sáng đất, nhìn từ Trạm Vũ trụ Quốc tế",
+      "imageUrl": "https://images-assets.nasa.gov/image/iss071e067226_stk/iss071e067226_stk~medium.jpg",
+      "caption": "Mặt Trăng lưỡi liềm đang tròn dần, chụp từ Trạm Vũ trụ Quốc tế ngày 8/5/2024; phần còn lại của đĩa trăng sáng mờ nhờ ánh sáng đất (earthshine). Ảnh: phi hành gia NASA Matt Dominick (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 75
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhận diện các pha chính",
+      "html": "<p>Dưới đây là chuỗi pha khi nhìn từ Bắc bán cầu (bao gồm Việt Nam), kèm thời điểm Mặt Trăng mọc điển hình theo mô tả của NASA:</p><ul><li><strong>Trăng Non</strong> (new moon): nửa sáng quay đi, ta không thấy Mặt Trăng. Nó mọc và lặn cùng lúc với Mặt Trời nên nằm giữa ban ngày và bị ánh nắng che mất.</li><li><strong>Lưỡi liềm tăng</strong> (waxing crescent): vài ngày sau, một vành mỏng hiện ở phía tây sau hoàng hôn, phần sáng ở bên phải và dày lên mỗi ngày.</li><li><strong>Trăng thượng huyền</strong> (first quarter): Mặt Trăng đi được một phần tư vòng; ta thấy một nửa đĩa sáng. Nó mọc quanh trưa và lặn quanh nửa đêm.</li><li><strong>Trăng tròn</strong> (full moon): đối diện Mặt Trời; mọc lúc hoàng hôn, lặn lúc bình minh, sáng cả đêm.</li><li><strong>Trăng hạ huyền</strong> (last quarter) và <strong>lưỡi liềm giảm</strong>: phần sáng ở bên trái và mỏng dần; Mặt Trăng mọc quanh nửa đêm, nên ta thấy nó lúc gần sáng, rồi dần trở lại Trăng Non.</li></ul><p>Mẹo ghi nhớ ở Bắc bán cầu: phần sáng ở bên phải thì trăng đang “lớn” (tăng); phần sáng ở bên trái thì trăng đang “nhỏ” (giảm).</p>"
+    },
+    {
+      "type": "image",
+      "title": "Trăng tròn mọc trên Trung tâm Vũ trụ Kennedy",
+      "imageUrl": "https://images-assets.nasa.gov/image/KSC-20240819-PH-JBS01_0022/KSC-20240819-PH-JBS01_0022~medium.jpg",
+      "caption": "Trăng tròn mọc trên Trung tâm Vũ trụ Kennedy (Florida) ngày 18/8/2024; gần chân trời, Mặt Trăng thường trông cam vì ánh sáng đi qua nhiều khí quyển. Ảnh: NASA/Ben Smegelsky (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: tính ngày trăng tròn từ ngày Trăng Non",
+      "html": "<p>Một tháng âm lịch dài khoảng 29,53 ngày, và trăng tròn rơi vào giữa chu kỳ, tức sau Trăng Non khoảng 29,53 ÷ 2 ≈ 14,77 ngày. Lấy mốc Trăng Non lúc 00:52 UTC ngày 9/12/2026 (7:52 giờ Việt Nam). Cộng thêm 14,77 ngày (khoảng 14 ngày 18,5 giờ) ta được khoảng 19:20 UTC ngày 23/12. Thực tế, theo bảng pha trăng của AstroPixels, trăng tròn xảy ra lúc 01:28 UTC ngày 24/12 (8:28 sáng giờ Việt Nam) — chỉ lệch khoảng 6 giờ, vì các tháng âm lịch không đều nhau.</p><p>Nhờ đó bạn hiểu một điều thú vị: thời điểm “tròn nhất” rơi vào 8:28 sáng, khi Mặt Trăng đã lặn khỏi bầu trời Việt Nam, nên những người ngắm trăng ở Việt Nam sẽ thấy trăng gần tròn vào cả tối 23 và tối 24/12.</p><p>Một con số hữu ích khác: Mặt Trăng dịch về phía đông so với Mặt Trời khoảng 360° ÷ 29,53 ≈ 12,2° mỗi ngày. Trái Đất quay 15° mỗi giờ, nên Mặt Trăng mọc muộn hơn mỗi ngày khoảng 12,2 ÷ 15 ≈ 0,81 giờ, tức xấp xỉ <strong>49 phút</strong> (trung bình; thực tế dao động quanh con số này).</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "1) “Pha trăng là do bóng của Trái Đất che Mặt Trăng.” Không đúng: bóng Trái Đất chỉ che Mặt Trăng trong nguyệt thực, hiếm khi xảy ra; pha trăng là do ta nhìn nửa sáng từ các góc khác nhau. 2) “Trăng Non là lưỡi liềm mảnh.” Trong thiên văn, Trăng Non là lúc ta không thấy Mặt Trăng; còn lưỡi liềm mảnh vài ngày sau thường được dân gian gọi là “trăng non”. 3) “Trăng một phần tư là nửa vầng trăng.” Nó gọi vậy vì Mặt Trăng đi được một phần tư vòng quỹ đạo; ta thấy một nửa đĩa sáng."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trăng và quan sát Mặt Trăng cùng Trái Đất. Hãy để ý: nửa nào của Mặt Trăng luôn được Mặt Trời chiếu sáng, và nếu bạn đứng trên Trái Đất nhìn lên, bạn sẽ thấy bao nhiêu phần nửa sáng đó ở từng vị trí trên quỹ đạo?"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Mặt Trăng chỉ phản chiếu ánh sáng Mặt Trời; luôn có một nửa sáng, nhưng ta thấy phần sáng khác nhau tùy vị trí trên quỹ đạo.",
+        "Chu kỳ các tuần trăng (pha) là một tháng âm lịch, khoảng 29,53 ngày, đi từ Trăng Non qua trăng tròn rồi trở lại.",
+        "Trăng tròn mọc lúc hoàng hôn; trăng Non mọc cùng Mặt Trời nên không thấy được.",
+        "Mỗi đêm Mặt Trăng mọc muộn hơn trung bình khoảng 49 phút."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Moon Phases: <a href=\"https://science.nasa.gov/moon/moon-phases/\">https://science.nasa.gov/moon/moon-phases/</a></li><li>NASA Goddard (NSSDCA) — Moon Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html</a></li><li>AstroPixels — Moon Phases 2001–2100: <a href=\"https://astropixels.com/ephemeris/phasescat/phases2001.html\">https://astropixels.com/ephemeris/phasescat/phases2001.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Moon Phases",
+      "url": "https://science.nasa.gov/moon/moon-phases/"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Moon Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+    },
+    {
+      "label": "AstroPixels — Moon Phases 2001–2100",
+      "url": "https://astropixels.com/ephemeris/phasescat/phases2001.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1001
+}

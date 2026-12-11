@@ -1,0 +1,92 @@
+{
+  "id": "sky-motion__day-night__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sáng ở Hà Nội, đêm ở New York",
+      "html": "<p>Khi bạn đang ăn sáng ở Hà Nội vào mùa đông, đồng hồ ở New York chỉ khoảng nửa đêm hôm trước: cả thành phố đang ngủ. Hai nơi dùng chung một Mặt Trời, vậy mà một nơi sáng, một nơi tối. Vì sao?</p><p>Câu trả lời nghe có vẻ lạ: không phải Mặt Trời đi vòng quanh chúng ta, mà là chính mặt đất dưới chân bạn đang <strong>xoay</strong>. Mỗi ngày bạn được “chở” qua một vòng quanh trục của hành tinh, lần lượt hướng mặt về phía Mặt Trời rồi quay lưng lại với nó.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Tự quay của Trái Đất là gì, quay theo hướng nào và mất bao lâu cho một vòng.",
+        "Trục quay là gì và vì sao Mặt Trời “mọc ở đông, lặn ở tây”.",
+        "Đường phân cách giữa ngày và đêm là gì, và bạn đi qua nó mỗi sáng, mỗi chiều như thế nào.",
+        "Cách tính nhanh vì sao hai thành phố xa nhau lệch giờ, và những hiểu nhầm hay gặp về ngày – đêm."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Trái Đất tự quay như một con quay khổng lồ",
+      "html": "<p>Hãy nghĩ tới một quả bóng bàn xoay tròn trên mặt bàn. Trái Đất cũng vậy, chỉ khác là nó khổng lồ và lơ lửng trong không gian. Chuyển động quay quanh chính mình ấy gọi là <strong>tự quay</strong> (rotation), khác với việc đi vòng quanh Mặt Trời.</p><p>Hãy tưởng tượng một chiếc que xuyên qua tâm quả bóng, hai đầu chạm hai cực. Que đó chính là <strong>trục</strong> của Trái Đất: đường tưởng tượng đi qua Cực Bắc, tâm Trái Đất và Cực Nam. Trái Đất quay quanh trục này theo hướng <strong>từ tây sang đông</strong>. Nếu nhìn xuống từ phía trên Cực Bắc, bạn sẽ thấy hành tinh quay ngược chiều kim đồng hồ.</p><p>Một vòng quay hết khoảng 24 giờ — đó là lý do ta chia ngày thành 24 giờ. Vì Trái Đất quay về phía đông, từ mặt đất ta thấy bầu trời và mọi thứ trên đó (Mặt Trời, Mặt Trăng, các vì sao) dường như trôi về phía tây. Mặt Trời nhô lên ở phía đông và lặn ở phía tây không phải vì nó di chuyển, mà vì ta bị mang theo về hướng ngược lại.</p><p>Bạn có thể thắc mắc: quay nhanh như vậy sao ta không cảm thấy gì? Con số cho thấy tốc độ này rất lớn. Theo thông số NASA, bán kính xích đạo của Trái Đất là 6.378 km, nên một điểm ở xích đạo đi hết chu vi khoảng 40.075 km trong khoảng 23,93 giờ, tức khoảng <strong>1.674 km/h</strong>. Ở Hà Nội (vĩ độ khoảng 21° Bắc), vòng tròn mà bạn vạch ra nhỏ hơn nên tốc độ còn khoảng 1.563 km/h. Ta không cảm thấy vì tốc độ gần như không đổi và cả không khí, đại dương lẫn chúng ta cùng quay, giống như ngồi yên trong máy bay bay đều.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Ranh giới giữa ngày và đêm, nhìn từ Trạm Vũ trụ Quốc tế",
+      "imageUrl": "https://images-assets.nasa.gov/image/iss071e439624/iss071e439624~medium.jpg",
+      "caption": "Bình minh trên quỹ đạo chiếu sáng khí quyển Trái Đất và làm lộ ranh giới giữa đêm và ngày, chụp từ Trạm Vũ trụ Quốc tế ngày 6/8/2024. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 80
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đường phân cách: ranh giới ngày – đêm",
+      "html": "<p>Ánh sáng Mặt Trời luôn chiếu lên đúng một nửa Trái Đất — nửa quay mặt về phía nó. Nửa còn lại chìm trong bóng tối của chính hành tinh. Đường ranh giới giữa hai nửa ấy là <strong>đường phân cách</strong> (terminator). Trong ảnh phía trên, đó là dải sáng cong ở rìa Trái Đất, nơi ánh Mặt Trời vừa lướt tới.</p><p>Đường phân cách không đứng yên trên mặt đất. Vì Trái Đất tự quay, nó quét dần qua từng nơi. Khi đường này tiến tới chỗ bạn từ phía đông, bạn thấy <strong>bình minh</strong>; khi nó rời khỏi chỗ bạn về phía tây, bạn thấy <strong>hoàng hôn</strong>. Nói cách khác, bình minh và hoàng hôn là hai khoảnh khắc bạn đi qua đường phân cách. Ở xích đạo, đường này “chạy” qua mặt đất cũng với tốc độ khoảng 1.674 km/h.</p><p>Trời cũng không tối ngay khi Mặt Trời khuất: khí quyển tán xạ ánh sáng nên đường phân cách trông mềm và nhoè, tạo ra chạng vạng và dải màu cam – xanh trong ảnh.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: vì sao Hà Nội và New York lệch nhau nửa ngày?",
+      "html": "<p>Một vòng quay là 360° và hết khoảng 24 giờ, nên mỗi giờ Trái Đất quay được 360° ÷ 24 = <strong>15°</strong>. Cứ cách nhau 15° kinh độ thì giờ mặt trời lệch nhau khoảng một giờ.</p><p>Hà Nội ở kinh độ khoảng 105,9° Đông, New York ở khoảng 74° Tây. Tính từ New York về phía đông qua Đại Tây Dương, châu Âu và châu Á, hai thành phố cách nhau khoảng 105,9° + 74° ≈ 180°. Chia cho 15° mỗi giờ: 180° ÷ 15° = 12 giờ. Hai thành phố gần như nằm ở hai phía đối nhau của Trái Đất, nên khi Hà Nội ở giữa ban ngày thì New York ở giữa ban đêm. Múi giờ về mùa đông cũng lệch đúng 12 giờ (UTC+7 và UTC−5), khớp với phép tính.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "1) “Mặt Trời quay quanh Trái Đất mỗi ngày.” Không đúng: ta thấy Mặt Trời di chuyển trên trời vì Trái Đất tự quay. 2) “Có đêm vì Trái Đất ra xa Mặt Trời.” Cũng không: khoảng cách gần như không đổi trong ngày; đêm đến khi nơi bạn đứng quay lưng về phía Mặt Trời. 3) “Một vòng quay đúng 24 giờ.” Gần đúng: một vòng quay thật so với các vì sao mất khoảng 23 giờ 56 phút; ngày 24 giờ dài hơn một chút vì Trái Đất đồng thời đi được một đoạn trên quỹ đạo quanh Mặt Trời."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Trái Đất rồi xoay mô hình quanh trục. Tìm đường phân cách giữa phần sáng và phần tối, rồi định vị Việt Nam: nó nằm ở nửa sáng hay nửa tối, và đang gần bình minh hay hoàng hôn?"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Trái Đất tự quay quanh một trục tưởng tượng nối hai cực, theo hướng từ tây sang đông; một vòng mất khoảng 24 giờ.",
+        "Mặt Trời mọc ở đông và lặn ở tây vì ta bị mang theo chuyển động quay, không phải vì Mặt Trời đi vòng quanh ta.",
+        "Mặt Trời luôn chiếu sáng một nửa Trái Đất; ranh giới giữa nửa sáng và nửa tối là đường phân cách, quét qua mỗi nơi lúc bình minh và hoàng hôn.",
+        "Mỗi giờ Trái Đất quay 15°, vì thế hai nơi cách nhau 15° kinh độ lệch nhau khoảng một giờ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li><li>Wikipedia — Earth's rotation: <a href=\"https://en.wikipedia.org/wiki/Earth%27s_rotation\">https://en.wikipedia.org/wiki/Earth%27s_rotation</a></li><li>NASA Image and Video Library — iss071e439624: <a href=\"https://images.nasa.gov/details/iss071e439624\">https://images.nasa.gov/details/iss071e439624</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "label": "Wikipedia — Earth's rotation",
+      "url": "https://en.wikipedia.org/wiki/Earth%27s_rotation"
+    },
+    {
+      "label": "NASA Image and Video Library — iss071e439624",
+      "url": "https://images.nasa.gov/details/iss071e439624"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1096
+}
