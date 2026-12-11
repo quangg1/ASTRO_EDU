@@ -1,10 +1,11 @@
 'use client'
 
 import { useRef, useMemo, useState, useEffect, useCallback } from 'react'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls, Stars, PerformanceMonitor } from '@react-three/drei'
-import { Suspense } from 'react'
 import * as THREE from 'three'
+import { StandaloneSceneCanvas } from '../scene-host/SceneCanvas'
+import { SHOWCASE_SCENE_PRESET } from '../scenePresets'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import { planetsData } from '@/features/content3d/showcase/lib/solarSystemData'
 import {
@@ -500,19 +501,7 @@ function ShowcaseSceneContent({
   )
 }
 
-export default function ShowcaseScene({
-  showcaseActiveItemId,
-  onShowcaseItemSelect,
-  flightTargetIndex,
-  onPlanetSelect,
-  observerDisableAutoTarget,
-  observerExploreEntityId,
-  observerTargetLock,
-  initialSpherical,
-  onCameraSettled,
-  orbitEntities,
-  showcaseContent,
-}: {
+export type ShowcaseSceneProps = {
   showcaseActiveItemId: string | null
   onShowcaseItemSelect?: (id: string) => void
   flightTargetIndex?: number | null
@@ -524,7 +513,44 @@ export default function ShowcaseScene({
   onCameraSettled?: (spherical: ShowcaseCameraSpherical) => void
   orbitEntities?: ShowcaseOrbitEntity[]
   showcaseContent?: ShowcaseEntityContentDTO[]
-}) {
+}
+
+/**
+ * Độ phân giải động cho Showcase, chạy được trong Canvas riêng lẫn Canvas dùng chung:
+ * trần = min(devicePixelRatio, 1.5); PerformanceMonitor hạ dần về 1 khi khung chậm.
+ */
+function ShowcaseAdaptiveDpr() {
+  const setDpr = useThree((s) => s.setDpr)
+  const [dprCap] = useState(() =>
+    Math.min(typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1, 1.5),
+  )
+  const dprRef = useRef(dprCap)
+  useEffect(() => {
+    dprRef.current = dprCap
+    setDpr(dprCap)
+  }, [dprCap, setDpr])
+  if (dprCap <= 1) return null
+  const step = (delta: number) => {
+    const next = Math.min(dprCap, Math.max(1, Math.round((dprRef.current + delta) * 100) / 100))
+    if (next === dprRef.current) return
+    dprRef.current = next
+    setDpr(next)
+  }
+  return (
+    <PerformanceMonitor
+      // Khi đứng yên vòng render chỉ ~30 Hz (IdleFrameDriver) → FPS đo được thấp giả.
+      // Chỉ hạ DPR khi đã render đủ tốc độ liên tục > 3 s; tăng thì luôn được.
+      onDecline={() => {
+        if (performance.now() - frameActivity.idleAt < 3000) return
+        step(-0.25)
+      }}
+      onIncline={() => step(0.25)}
+    />
+  )
+}
+
+/** Nội dung cảnh Showcase (không có Canvas) — Explore gắn vào Canvas dùng chung. */
+export function ShowcaseSceneRoot(props: ShowcaseSceneProps) {
   useEffect(() => {
     return () => {
       useShowcaseStore.getState().setPreloadGroup(null)
@@ -533,65 +559,20 @@ export default function ShowcaseScene({
     }
   }, [])
 
-  const onPointerMissed = useCallback(() => {
-    useShowcaseStore.getState().setFocusedEntity(null)
-  }, [])
-
-  // Độ phân giải động: trần = min(devicePixelRatio, 1.5); PerformanceMonitor hạ xuống 1 khi khung chậm (chỉ chạy khi trần > 1).
-  // MSAA tắt khi màn DPR >= 1.5 (pixel đủ dày, tiết kiệm fill-rate); không đổi được sau khi tạo context.
-  const [{ dprCap, msaa }] = useState(() => {
-    const d = typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1
-    return { dprCap: Math.min(d, 1.5), msaa: d < 1.5 }
-  })
-  const [dpr, setDpr] = useState(dprCap)
-
   return (
-    <Canvas
-      frameloop="demand"
-      camera={{ position: [0, 19, 58], fov: 45 }}
-      dpr={dpr}
-      gl={{
-        antialias: msaa,
-        alpha: false,
-        powerPreference: 'high-performance',
-        stencil: false,
-      }}
-      style={{ background: '#000', touchAction: 'none' }}
-      onPointerMissed={onPointerMissed}
-      onCreated={({ gl }) => {
-        gl.outputColorSpace = THREE.SRGBColorSpace
-        gl.toneMapping = THREE.ACESFilmicToneMapping
-        gl.toneMappingExposure = 1.24
-      }}
-    >
-      <Suspense fallback={null}>
-        <ShowcaseSceneContent
-          showcaseActiveItemId={showcaseActiveItemId}
-          onShowcaseItemSelect={onShowcaseItemSelect}
-          flightTargetIndex={flightTargetIndex}
-          onPlanetSelect={onPlanetSelect}
-          observerDisableAutoTarget={observerDisableAutoTarget}
-          observerExploreEntityId={observerExploreEntityId}
-          observerTargetLock={observerTargetLock}
-          initialSpherical={initialSpherical}
-          onCameraSettled={onCameraSettled}
-          orbitEntities={orbitEntities}
-          showcaseContent={showcaseContent}
-        />
-      </Suspense>
-      {dprCap > 1 && (
-        <PerformanceMonitor
-          // Khi đứng yên vòng render chỉ ~30 Hz (IdleFrameDriver) → FPS đo được thấp giả.
-          // Chỉ hạ DPR khi đã render đủ tốc độ liên tục > 3 s; tăng thì luôn được.
-          onDecline={() => {
-            if (performance.now() - frameActivity.idleAt < 3000) return
-            setDpr((d) => Math.max(1, Math.round((d - 0.25) * 100) / 100))
-          }}
-          onIncline={() => setDpr((d) => Math.min(dprCap, Math.round((d + 0.25) * 100) / 100))}
-        />
-      )}
+    <>
+      <ShowcaseSceneContent {...props} />
+      <ShowcaseAdaptiveDpr />
       <IdleFrameDriver />
       {isPerfHudEnabled() && <ShowcasePerfHud />}
-    </Canvas>
+    </>
+  )
+}
+
+export default function ShowcaseScene(props: ShowcaseSceneProps) {
+  return (
+    <StandaloneSceneCanvas preset={SHOWCASE_SCENE_PRESET}>
+      <ShowcaseSceneRoot {...props} />
+    </StandaloneSceneCanvas>
   )
 }
