@@ -149,6 +149,7 @@ function listContentFiles() {
   const files = [];
   if (!fs.existsSync(CONTENT_DIR)) return files;
   for (const mod of fs.readdirSync(CONTENT_DIR)) {
+    if (mod.startsWith('_')) continue; // _backups, … — không phải module nội dung
     const dir = path.join(CONTENT_DIR, mod);
     if (!fs.statSync(dir).isDirectory()) continue;
     for (const f of fs.readdirSync(dir)) {

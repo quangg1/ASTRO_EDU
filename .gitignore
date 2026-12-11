@@ -57,3 +57,6 @@ lich_su_trai_dat_course/
 /*.mp4
 
 /tmp-ktx2/
+
+# Bản sao lưu DB do lp-content --apply-db tạo (không commit)
+services/api/data/lp-content/_backups/
