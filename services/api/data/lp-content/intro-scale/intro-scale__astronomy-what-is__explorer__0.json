@@ -1,0 +1,112 @@
+{
+  "id": "intro-scale__astronomy-what-is__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hành tinh được tìm thấy trên giấy trước khi thấy trên trời",
+      "html": "<p>Đêm 23 rạng 24/9/1846, tại Đài thiên văn Berlin, Johann Galle chĩa kính thiên văn vào một điểm trên nền sao theo toạ độ do nhà toán học Urbain Le Verrier gửi từ Paris. Điểm đầu tiên ông quan sát chỉ lệch khoảng 1 độ so với vị trí được tính ra — và đó chính là hành tinh thứ tám, Sao Hải Vương.</p><p>Chưa ai nhìn thấy hành tinh này khi Le Verrier tính. Ông suy ra nó từ một thứ rất khó nhìn: những chỗ “lệch” nhỏ trong quỹ đạo Sao Thiên Vương. Câu chuyện này là ví dụ đẹp nhất cho cách thiên văn học vận hành: <strong>lý thuyết</strong> dự đoán, <strong>quan sát</strong> kiểm chứng, và chính chỗ hai bên bất đồng là nơi khám phá mới bắt đầu.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao thiên văn học là khoa học quan sát: ta không thể làm thí nghiệm trực tiếp với ngôi sao, nên phải đối chiếu lý thuyết với những gì thu được từ xa.",
+        "Lịch thiên văn (ephemeris) là gì và vì sao nó là cầu nối giữa lý thuyết và kính viễn vọng.",
+        "Cách dùng định luật Kepler thứ ba để dự đoán chu kỳ quỹ đạo rồi so với số liệu quan sát.",
+        "Khi dữ liệu không khớp lý thuyết, có hai lối thoát — “có vật thể chưa thấy” hoặc “lý thuyết chưa đủ” — và lịch sử đã xảy ra cả hai."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quan sát và lý thuyết: hai chân của một bước đi",
+      "html": "<p>Trong phòng thí nghiệm, nhà vật lý có thể đổi một điều kiện rồi xem điều gì xảy ra. Nhà thiên văn không thể làm vậy với một thiên hà hay một ngôi sao. Họ chỉ có thể <em>chờ ánh sáng đến</em>, thu nó bằng <strong>kính viễn vọng</strong>, rồi suy luận. Vì thế thiên văn học dựa vào hai chân: dữ liệu quan sát và lý thuyết giải thích chúng.</p><p>Chu trình thường diễn ra như sau. Lý thuyết (ví dụ: định luật hấp dẫn của Newton) cho phép tính trước vị trí của một thiên thể tại mọi thời điểm. Kết quả tính được xếp thành một bảng gọi là <strong>lịch thiên văn</strong> (ephemeris). Đến đêm quan sát, người ta chĩa kính vào đúng chỗ bảng chỉ và so sánh. Nếu khớp, lý thuyết được củng cố; nếu lệch, ta phải hỏi vì sao. Ngày nay dịch vụ Horizons của Phòng thí nghiệm Sức đẩy Phản lực (JPL) của NASA tạo ra các lịch thiên văn chính xác cao cho các thiên thể trong Hệ Mặt Trời, được dùng cả để vận hành tàu vũ trụ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Câu chuyện Sao Hải Vương",
+      "html": "<p>Sao Thiên Vương được tìm ra năm 1781, nâng số hành tinh đã biết lên bảy. Nhưng khi tính quỹ đạo của nó bằng định luật hấp dẫn của Newton, người ta thấy những bất thường mà lý thuyết lúc ấy không giải thích hết. Một ý tưởng nảy ra: có thể một hành tinh xa hơn, chưa ai thấy, đang kéo Sao Thiên Vương bằng lực hấp dẫn của nó.</p><p>Năm 1845, Le Verrier (ở Paris) và John Couch Adams (ở Cambridge) độc lập tính vị trí của hành tinh giả định này. Galle tìm đúng nơi Le Verrier chỉ, và theo NASA, điểm đầu tiên ông quan sát chỉ lệch khoảng 1 độ so với vị trí tính toán. Sao Hải Vương xa Mặt Trời gấp khoảng 30 lần Trái Đất nên quá mờ để thấy bằng mắt thường — chỉ có tính toán mới biết chỗ để tìm.</p><p>Một chi tiết thú vị: Galileo đã quan sát Sao Hải Vương từ năm 1612 nhưng không nhận ra đó là hành tinh. Quan sát một mình chưa đủ; cần có khung lý thuyết để biết mình đang nhìn thấy gì.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Sao Hải Vương qua mắt tàu Voyager 2",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA01492/PIA01492~medium.jpg",
+      "caption": "Sao Hải Vương trong ảnh ghép từ các ảnh toàn đĩa cuối cùng của camera góc hẹp tàu Voyager 2 (bộ lọc xanh lá và cam), chụp trước lần tiếp cận gần nhất năm 1989. Ảnh: NASA/JPL (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dự đoán bằng định luật Kepler thứ ba",
+      "html": "<p>Ta không cần toán cao cấp để thử “làm lý thuyết” như thế. Định luật Kepler thứ ba cho các hành tinh quay quanh Mặt Trời nói rằng: nếu đo chu kỳ T bằng năm và bán trục lớn a của quỹ đạo bằng đơn vị thiên văn (AU, khoảng cách Trái Đất–Mặt Trời), thì <strong>T² = a³</strong>, hay T = a<sup>1,5</sup>. Trượt thanh bên dưới để xem chu kỳ dự đoán thay đổi theo khoảng cách (kết quả f(x) là chu kỳ T tính bằng năm).</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Chu kỳ quỹ đạo T = a^1,5 (T tính bằng năm; a tính bằng AU)",
+      "sliderMin": 0.3,
+      "sliderMax": 31,
+      "sliderStep": 0.1,
+      "sliderFormula": "Math.pow(x, 1.5)",
+      "sliderLabel": "Bán trục lớn a",
+      "sliderUnit": "AU"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: lý thuyết có khớp số liệu quan sát không?",
+      "html": "<p>Số liệu quan sát lấy từ Bảng dữ liệu hành tinh của NASA (khoảng cách trung bình tới Mặt Trời và chu kỳ quỹ đạo tính bằng ngày). Đổi sang AU bằng cách chia cho 149,6 triệu km, và đổi ngày sang năm bằng cách chia cho 365,25.</p><p><strong>Sao Mộc</strong>: khoảng cách 778,5 triệu km ÷ 149,6 ≈ 5,204 AU. Dự đoán: T = 5,204<sup>1,5</sup> ≈ 5,204 × 2,281 ≈ <strong>11,87 năm</strong>. Quan sát: 4.331 ngày ÷ 365,25 ≈ <strong>11,86 năm</strong>. Lệch khoảng 0,1%.</p><p><strong>Sao Thiên Vương</strong>: 2.867 triệu km ÷ 149,6 ≈ 19,16 AU. Dự đoán: T = 19,16 × √19,16 ≈ 19,16 × 4,378 ≈ <strong>83,9 năm</strong>. Quan sát: 30.589 ngày ÷ 365,25 ≈ <strong>83,7 năm</strong>. Lệch khoảng 0,2%.</p><p>Lưu ý: khoảng cách trong bảng là giá trị trung bình, còn định luật dùng bán trục lớn, nên sai lệch nhỏ còn lại là bình thường. Điều quan trọng là một phép tính ngắn đã cho kết quả sát với đo đạc — đó là sức mạnh của lý thuyết. Và cũng chính độ chính xác này khiến những chỗ lệch dù nhỏ trong quỹ đạo Sao Thiên Vương đáng để truy tìm nguyên nhân.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khi lý thuyết lệch: hai kết cục khác nhau",
+      "html": "<p>Năm 1859, Le Verrier lại phát hiện một bất thường khác: sau khi tính hết ảnh hưởng của các hành tinh khác và hiệu ứng tiến động của hệ toạ độ, điểm cận nhật của Sao Thuỷ vẫn dịch dần theo thời gian nhiều hơn dự đoán. Giá trị hiện đại của phần dư này là khoảng <strong>43 giây cung mỗi thế kỷ</strong> (1 giây cung = 1/3600 độ).</p><p>Giống như với Sao Thiên Vương, một số người đề nghị có hành tinh chưa thấy — lần này là “Vulcan” gần Mặt Trời. Người khác đề xuất một vành tiểu hành tinh, hoặc sửa định luật nghịch đảo bình phương. Theo tổng quan của Clifford Will, không đề xuất nào thành công. Phải đến thuyết tương đối rộng của Einstein (1915), phần dư 43 giây cung mới được giải thích một cách tự nhiên mà không phá vỡ sự phù hợp với các quan sát hành tinh khác.</p><p>Hai chuyện cùng xuất phát từ một dạng bất thường quỹ đạo, nhưng kết cục ngược nhau: với Sao Thiên Vương, đáp án là một <em>vật thể mới</em>; với Sao Thuỷ, đáp án là một <em>lý thuyết mới</em>. Chỉ riêng chỗ lệch không cho biết thuộc loại nào — phải thử cả hai giả thuyết với bằng chứng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Lý thuyết chỉ là phỏng đoán.” Trong khoa học, lý thuyết là khung giải thích đã được kiểm tra lặp đi lặp lại và có sức dự đoán, như việc tính ra Sao Hải Vương. Hiểu nhầm khác: “Quan sát là sự thật trần trụi.” Dữ liệu luôn đi qua kính, cảm biến và hiệu chuẩn, và ta cần lý thuyết để biết đang nhìn thấy gì (Galileo từng thấy Sao Hải Vương mà không biết). Và “Sao Hải Vương được tìm thấy do tình cờ” cũng sai: nó được tìm ra nhờ tính toán trước rồi mới kiểm chứng bằng kính viễn vọng."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Thiên văn học không làm thí nghiệm trực tiếp với thiên thể xa; nó dựa vào vòng lặp lý thuyết → dự đoán (lịch thiên văn) → quan sát → so sánh.",
+        "Sao Hải Vương được dự đoán từ nhiễu loạn quỹ đạo Sao Thiên Vương rồi tìm thấy đêm 23–24/9/1846, lệch khoảng 1 độ so với vị trí tính toán.",
+        "Định luật Kepler thứ ba (T = a^1,5) dự đoán chu kỳ Sao Mộc ≈ 11,87 năm và Sao Thiên Vương ≈ 83,9 năm, sát với số liệu quan sát (11,86 và 83,7 năm).",
+        "Bất thường của Sao Thuỷ (43 giây cung/thế kỷ) cần thuyết tương đối rộng, chứ không phải một hành tinh mới — chỗ lệch có thể chỉ tới vật thể mới hoặc lý thuyết mới."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA — 175 Years Ago: Astronomers Discover Neptune, the Eighth Planet: <a href=\"https://www.nasa.gov/history/175-years-ago-astronomers-discover-neptune-the-eighth-planet\">https://www.nasa.gov/history/175-years-ago-astronomers-discover-neptune-the-eighth-planet</a></li><li>Will (2014) — The Confrontation between General Relativity and Experiment: <a href=\"https://arxiv.org/abs/1403.7377\">https://arxiv.org/abs/1403.7377</a></li><li>NASA NSSDCA — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>NASA JPL — Horizons System: <a href=\"https://ssd.jpl.nasa.gov/horizons/\">https://ssd.jpl.nasa.gov/horizons/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA — 175 Years Ago: Astronomers Discover Neptune, the Eighth Planet",
+      "url": "https://www.nasa.gov/history/175-years-ago-astronomers-discover-neptune-the-eighth-planet"
+    },
+    {
+      "label": "Will (2014) — The Confrontation between General Relativity and Experiment",
+      "url": "https://arxiv.org/abs/1403.7377"
+    },
+    {
+      "label": "NASA NSSDCA — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "label": "NASA JPL — Horizons System",
+      "url": "https://ssd.jpl.nasa.gov/horizons/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1431
+}

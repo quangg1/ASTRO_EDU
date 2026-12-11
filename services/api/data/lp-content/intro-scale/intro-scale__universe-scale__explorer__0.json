@@ -1,0 +1,179 @@
+{
+  "id": "intro-scale__universe-scale__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một khoảng cách, nhiều cách viết",
+      "html": "<p>Khoảng cách từ Trái Đất đến Mặt Trời có thể viết là 149.597.870.700 m, hoặc 1 AU, hoặc 8 phút 19 giây ánh sáng, hoặc 4,85 × 10⁻⁶ parsec. Cả bốn đều đúng — nhưng chỉ một cách hợp với câu chuyện bạn đang kể. Nói về quỹ đạo Sao Hải Vương mà dùng mét thì con số dài lê thê; nói về Ngân Hà mà dùng AU thì phải viết mười tỉ rồi lại mười tỉ.</p><p>Thiên văn học có ba thước đo chủ lực cho ba tầng quy mô: <strong>Đơn Vị Thiên Văn (AU)</strong> cho Hệ Mặt Trời, <strong>Năm Ánh Sáng</strong> cho các sao láng giềng, và <strong>Parsec</strong> (cùng <strong>Kiloparsec</strong>) cho cấu trúc của thiên hà. Bài này chỉ ra mỗi đơn vị sinh ra từ đâu, chuyển đổi giữa chúng thế nào và khi nào nên chọn đơn vị nào.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Định nghĩa chính xác của AU, năm ánh sáng và parsec, cùng các hệ số đổi giữa chúng.",
+        "Vì sao parsec gắn với phép đo thị sai, và cách tính d = 1/p.",
+        "Ước lượng sai số khoảng cách từ sai số thị sai trong dữ liệu Gaia.",
+        "Quy tắc chọn đơn vị: AU cho Hệ Mặt Trời, năm ánh sáng cho truyền thông, parsec/kiloparsec cho nghiên cứu thiên hà."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "AU: thước đo của Hệ Mặt Trời",
+      "html": "<p>Ban đầu AU là khoảng cách trung bình Trái Đất – Mặt Trời, nhưng con số này khó đo trực tiếp và đổi theo cách định nghĩa. Năm 2012, Đại hội đồng IAU (Bắc Kinh) chốt nó thành một <em>quy ước</em>: <strong>1 AU = 149.597.870.700 m chính xác</strong>, không còn sai số, và ký hiệu chuẩn là chữ thường “au”. Giá trị này được chọn sát với ước tính tốt nhất trước đó, nên các bảng số cũ hầu như không đổi.</p><p>AU rất tiện vì đối chiếu thẳng với Trái Đất. Sao Hải Vương ở cách Mặt Trời trung bình khoảng 30,07 AU, và theo định luật III Kepler, với quỹ đạo quanh Mặt Trời, chu kỳ P (năm) và bán trục lớn a (AU) liên hệ bằng P² = a³. Thử với Sao Hải Vương: P = 30,07<sup>1,5</sup> ≈ 164,9 năm — khớp với chu kỳ quỹ đạo 164,79 năm trong bảng số liệu của NASA.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Năm ánh sáng: đo bằng tốc độ ánh sáng",
+      "html": "<p><strong>Năm ánh sáng</strong> là quãng đường ánh sáng đi trong chân không trong một năm Julian (365,25 ngày = 31.557.600 s). Với c = 299.792.458 m/s ta có 1 năm ánh sáng ≈ 9,4607 × 10¹⁵ m, tức khoảng 63.241 AU. Nó cùng loại với “giờ ánh sáng” hay “ngày ánh sáng”: Voyager 1 vừa đạt một ngày ánh sáng, tương ứng 86.400 s × c ≈ 173 AU, hay khoảng 1/365 năm ánh sáng.</p><p>Điểm mạnh của năm ánh sáng là gắn khoảng cách với thời gian truyền tin: Proxima Centauri cách 4,2465 năm ánh sáng nghĩa là ta thấy nó như cách đây hơn 4 năm. Điểm yếu là nó không sinh ra từ phép đo thiên văn nào — nó chỉ là hệ quả của c và độ dài một năm, nên các bài báo chuyên môn ít dùng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Parsec: đơn vị sinh ra từ phép đo",
+      "html": "<p>Khi Trái Đất đi từ phía này sang phía kia quỹ đạo, một ngôi sao gần dịch chuyển nhẹ so với nền sao xa hơn. Nửa góc dịch chuyển lớn nhất gọi là <strong>thị sai</strong> p. Một ngôi sao có thị sai đúng 1 giây cung (1″ = 1/3600 độ) thì ở cách ta đúng 1 <strong>parsec</strong> (parallax-second). Vì góc nhỏ nên tan p ≈ p (radian), và khoảng cách bằng 1 AU chia cho thị sai: ta nhận được công thức ở khối bên dưới. Về chính xác, IAU định nghĩa 1 pc = 648000/π AU, với AU là giá trị cố định nói trên.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Từ thị sai ra khoảng cách và các hệ số đổi",
+      "latex": "\\begin{gathered} d\\,[\\text{pc}] = \\frac{1}{p\\,[\\text{arcsec}]} = \\frac{1000}{p\\,[\\text{mas}]} \\\\ 1\\ \\text{pc} = \\frac{648000}{\\pi}\\ \\text{AU} \\approx 206\\,265\\ \\text{AU} \\approx 3.2616\\ \\text{ly} \\approx 3.0857\\times10^{16}\\ \\text{m} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: Proxima Centauri từ thị sai",
+      "html": "<p>Dữ liệu Gaia cho Proxima Centauri thị sai khoảng 768 mili-giây cung (mas), tức p ≈ 0,768″. Từng bước: d = 1 ÷ 0,768 ≈ <strong>1,30 pc</strong>. Đổi sang năm ánh sáng: 1,302 × 3,2616 ≈ <strong>4,25 năm ánh sáng</strong>. Đổi sang AU: 1,302 × 206.265 ≈ <strong>268.600 AU</strong>. Kết quả khớp mức “4,2 năm ánh sáng (1,3 parsec)” mà NASA nêu.</p><p>Hãy thử trượt p trong thanh bên dưới: p = 768 mas cho đúng khoảng cách của Proxima; p nhỏ hơn thì ngôi sao xa hơn.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Khoảng cách d (pc) theo thị sai p (mas): d = 1000/p",
+      "sliderMin": 1,
+      "sliderMax": 800,
+      "sliderStep": 1,
+      "sliderFormula": "1000/x",
+      "sliderLabel": "Thị sai p",
+      "sliderUnit": "mas"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sai số khoảng cách và vì sao parsec hợp với Gaia",
+      "html": "<p>Vì d = 1/p nên sai số tương đối của khoảng cách bằng sai số tương đối của thị sai: σ<sub>d</sub>/d ≈ σ<sub>p</sub>/p. Theo tài liệu Gaia DR3 của ESA, với các sao sáng hơn cấp G = 15 sai số thị sai trung vị chỉ khoảng 0,02–0,03 mas. Một ngôi sao ở cách 1 kpc có p = 1 mas, nên sai số khoảng cách chỉ chừng 3%. Nhưng ở 5 kpc, p = 0,2 mas và sai số đã lên tới khoảng 15%. Càng xa, thị sai càng nhỏ và phép đo càng kém — đó là lý do các khoảng cách lớn phải dựa vào phương pháp khác.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Phần trong của Ngân Hà trong ảnh hồng ngoại",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA10750/PIA10750~medium.jpg",
+      "caption": "Chân dung hồng ngoại của vùng trong Ngân Hà ghép từ hơn 800.000 khung hình của Kính viễn vọng Không gian Spitzer. Ảnh: NASA/JPL-Caltech/Univ. of Wisconsin (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Kiloparsec: thước đo của thiên hà",
+      "html": "<p>Một <strong>Kiloparsec</strong> (kpc) = 1000 pc ≈ 3.262 năm ánh sáng. Đây là đơn vị tự nhiên của Ngân Hà: Mặt Trời cách tâm thiên hà khoảng R₀ = 8,2 ± 0,1 kpc (tổng hợp của Bland-Hawthorn và Gerhard, 2016), tức chừng 26.700 năm ánh sáng. Đĩa sao rộng hơn 100.000 năm ánh sáng, tức khoảng 30 kpc. Với thiên hà láng giềng Andromeda ở cách 2,5 triệu năm ánh sáng, người ta chuyển sang megaparsec: 2,5 triệu ly ≈ 0,77 Mpc.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Thang khoảng cách: log₁₀ của khoảng cách tính bằng mét — NASA, IAU, Bland-Hawthorn & Gerhard",
+      "caption": "Nguồn: NASA Planetary Fact Sheet (Mặt Trăng, Sao Hải Vương), NASA Voyager 1 (một ngày ánh sáng), NASA (Proxima, Andromeda), Bland-Hawthorn & Gerhard 2016 (tâm Ngân Hà); đổi sang mét bởi tác giả bài.",
+      "chartData": [
+        {
+          "x": "Mặt Trăng",
+          "y": 8.58
+        },
+        {
+          "x": "Mặt Trời (1 AU)",
+          "y": 11.17
+        },
+        {
+          "x": "Sao Hải Vương",
+          "y": 12.65
+        },
+        {
+          "x": "Voyager 1 (1 ngày ánh sáng)",
+          "y": 13.41
+        },
+        {
+          "x": "Proxima Centauri",
+          "y": 16.6
+        },
+        {
+          "x": "Tâm Ngân Hà",
+          "y": 20.4
+        },
+        {
+          "x": "Andromeda",
+          "y": 22.37
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khi nào dùng đơn vị nào",
+      "html": "<p>Biểu đồ trên dùng log₁₀ vì các khoảng cách trải dài hơn 14 bậc độ lớn: cột cao 8,58 nghĩa là 10<sup>8,58</sup> m. Tóm lại cách chọn đơn vị:</p><ul><li><strong>AU</strong>: quỹ đạo hành tinh, tiểu hành tinh, tàu vũ trụ; định luật Kepler dạng P² = a³.</li><li><strong>Năm ánh sáng</strong>: truyền thông đại chúng và khi cần nhấn mạnh thời gian ánh sáng đi — từ vài năm (sao láng giềng) đến hàng triệu năm (thiên hà).</li><li><strong>Parsec, kpc, Mpc</strong>: nghiên cứu chuyên môn, vì đo thị sai cho thẳng ra parsec và vì kích thước thiên hà chọn tự nhiên theo kpc.</li></ul><p>Vì vậy bạn sẽ gặp “thị sai” trong catalog sao, “năm ánh sáng” trên tin tức và “kpc” trong bài báo về Ngân Hà — cùng một thước đo ở các vai trò khác nhau.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Thời gian ánh sáng đi quãng x AU (giờ): t = x × 499,005 s ÷ 3600",
+      "sliderMin": 1,
+      "sliderMax": 200,
+      "sliderStep": 1,
+      "sliderFormula": "x*499.005/3600",
+      "sliderLabel": "Khoảng cách",
+      "sliderUnit": "AU"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "(1) “Năm ánh sáng đo thời gian”: sai, đó là độ dài ≈ 9,46 × 10¹⁵ m. (2) “1 parsec ≈ 1 năm ánh sáng”: sai, 1 pc ≈ 3,26 năm ánh sáng. (3) “AU thay đổi theo mùa vì quỹ đạo Trái Đất hình elip”: AU hiện là hằng số định nghĩa (149.597.870.700 m); khoảng cách thật Trái Đất – Mặt Trời dao động giữa khoảng 147,1 và 152,1 triệu km, nhưng AU không dao động theo."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "1 AU = 149.597.870.700 m (định nghĩa IAU 2012); dùng cho Hệ Mặt Trời, tiện với định luật Kepler P² = a³.",
+        "1 năm ánh sáng = c × 1 năm Julian ≈ 9,4607 × 10¹⁵ m ≈ 63.241 AU; là độ dài, không phải thời gian.",
+        "1 parsec = 648000/π AU ≈ 206.265 AU ≈ 3,2616 năm ánh sáng; d(pc) = 1/p(″), và 1 kpc = 1000 pc.",
+        "Sai số khoảng cách tăng khi thị sai nhỏ đi: ở 1 kpc cỡ 3%, ở 5 kpc cỡ 15% với sao sáng trong dữ liệu Gaia."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Observatoire de Paris/SYRTE — IAU 2012 Resolution B2 (định nghĩa AU): <a href=\"https://syrte.obspm.fr/IAU_resolutions/Sumredef_au.html\">https://syrte.obspm.fr/IAU_resolutions/Sumredef_au.html</a></li><li>Mamajek et al. 2015 — IAU 2015 Resolution B2 (có định nghĩa parsec = 648000/π au): <a href=\"https://arxiv.org/abs/1510.06262\">https://arxiv.org/abs/1510.06262</a></li><li>ESA — Gaia DR3 overview (sai số thị sai): <a href=\"https://www.cosmos.esa.int/web/gaia/dr3\">https://www.cosmos.esa.int/web/gaia/dr3</a></li><li>Bland-Hawthorn &amp; Gerhard 2016 — The Galaxy in Context: <a href=\"https://arxiv.org/abs/1602.07702\">https://arxiv.org/abs/1602.07702</a></li><li>NASA Science — Proxima Centauri (4,2 năm ánh sáng, 1,3 parsec): <a href=\"https://science.nasa.gov/asset/hubble/proper-motion-path-of-proxima-centauri/\">https://science.nasa.gov/asset/hubble/proper-motion-path-of-proxima-centauri/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Observatoire de Paris/SYRTE — IAU 2012 Resolution B2 (định nghĩa AU)",
+      "url": "https://syrte.obspm.fr/IAU_resolutions/Sumredef_au.html"
+    },
+    {
+      "label": "Mamajek et al. 2015 — IAU 2015 Resolution B2 (có định nghĩa parsec = 648000/π au)",
+      "url": "https://arxiv.org/abs/1510.06262"
+    },
+    {
+      "label": "ESA — Gaia DR3 overview (sai số thị sai)",
+      "url": "https://www.cosmos.esa.int/web/gaia/dr3"
+    },
+    {
+      "label": "Bland-Hawthorn & Gerhard 2016 — The Galaxy in Context",
+      "url": "https://arxiv.org/abs/1602.07702"
+    },
+    {
+      "label": "NASA Science — Proxima Centauri (4,2 năm ánh sáng, 1,3 parsec)",
+      "url": "https://science.nasa.gov/asset/hubble/proper-motion-path-of-proxima-centauri/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1297
+}

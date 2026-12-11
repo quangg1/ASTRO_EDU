@@ -1,0 +1,135 @@
+{
+  "id": "intro-scale__hierarchical-structure__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Địa chỉ vũ trụ của bạn",
+      "html": "<p>Nếu phải viết địa chỉ nhà mình đầy đủ nhất, bạn sẽ ghi: số nhà, phố, thành phố, quốc gia, châu lục, Trái Đất… rồi dừng lại. Nhưng vũ trụ còn có những “dòng địa chỉ” dài hơn thế: Trái Đất thuộc Hệ Mặt Trời, Hệ Mặt Trời thuộc Ngân Hà, Ngân Hà thuộc một nhóm thiên hà, và cứ thế lớn dần lên.</p><p>Điều thú vị là vũ trụ được xếp thành từng bậc: vật nhỏ bị vật lớn hơn giữ lại bằng lực hấp dẫn, rồi cả cụm đó lại bị một cấu trúc lớn hơn nữa giữ. Bài này đi qua ba bậc đầu tiên của chiếc thang ấy — hành tinh, sao, thiên hà — và chạm nhẹ vào bậc thứ tư.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Hành tinh, sao và thiên hà khác nhau thế nào, và cái nào “chứa” cái nào.",
+        "Vì sao các sao cách nhau rất xa, xa đến mức khó hình dung nếu không có phép so sánh.",
+        "Ngân Hà có cỡ nào, và Hệ Mặt Trời nằm ở đâu trong đó.",
+        "Nhóm địa phương là gì và ánh sáng từ thiên hà láng giềng đã đi bao lâu để tới mắt ta."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bậc 1: hành tinh quay quanh sao",
+      "html": "<p>Một <strong>hành tinh</strong> (planet) là vật thể tròn, quay quanh một ngôi sao và không tự phát ra ánh sáng riêng — nó chỉ sáng lên vì phản xạ ánh sáng của sao. Trái Đất là một hành tinh. Theo NASA, Hệ Mặt Trời gồm Mặt Trời, tám hành tinh, năm hành tinh lùn được đặt tên chính thức, hàng trăm vệ tinh tự nhiên cùng hàng nghìn tiểu hành tinh và sao chổi.</p><p>Hành tinh xa nhất trong tám hành tinh, Sao Hải Vương, cách Mặt Trời trung bình khoảng 30 lần khoảng cách Trái Đất – Mặt Trời. Ánh sáng đi từ Mặt Trời tới Trái Đất mất khoảng 8 phút 19 giây; tới Sao Hải Vương thì mất khoảng 30 × 499 giây ≈ 15.000 giây, tức hơn 4 giờ. Vậy mà đó mới chỉ là “sân nhà” của một ngôi sao.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Trái Đất trong ảnh Pale Blue Dot",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA23645/PIA23645~medium.jpg",
+      "caption": "“Chấm xanh nhạt”: Trái Đất (điểm sáng nhỏ ở gần giữa ảnh, trong dải nắng) do tàu Voyager 1 chụp ngày 14/2/1990 từ khoảng 6 tỉ km. Bản xử lý lại năm 2020. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 50
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bậc 2: sao gom lại thành thiên hà",
+      "html": "<p><strong>Sao</strong> (star) là quả cầu khí nóng tự phát sáng nhờ phản ứng nhiệt hạch ở lõi; Mặt Trời là ngôi sao gần ta nhất. Ngôi sao gần nhất sau Mặt Trời là Proxima Centauri, cách khoảng 4,2 năm ánh sáng. Một năm ánh sáng là quãng đường ánh sáng đi trong một năm, vào khoảng 9,46 nghìn tỉ km.</p><p>Để thấy khoảng trống ấy lớn cỡ nào, hãy thu nhỏ: Mặt Trời rộng khoảng 1,39 triệu km. Proxima Centauri cách ta khoảng 4,2 × 9,46 nghìn tỉ ≈ 40 nghìn tỉ km, gấp gần 29 triệu lần đường kính Mặt Trời. Nếu Mặt Trời chỉ là viên bi rộng 1 cm đặt ở Hà Nội, ngôi sao láng giềng sẽ nằm cách đó khoảng 290 km — gần ngang quãng đường tới Vinh. Giữa các sao gần như là chân không.</p><p>Hàng trăm tỉ sao như vậy, cùng khí, bụi và vật chất tối, bị hấp dẫn gom lại thành một <strong>thiên hà</strong> (galaxy). Thiên hà của chúng ta là Ngân Hà (Milky Way), một thiên hà xoắn ốc có thanh. Theo NASA, nó có khoảng 100 tỉ sao (nhiều ước tính cao hơn) và đĩa sao rộng chừng 100.000 năm ánh sáng. Hệ Mặt Trời nằm cách tâm khoảng 25.000 năm ánh sáng, tức ở vùng ngoại ô chứ không phải trung tâm, và mất khoảng 230–250 triệu năm để đi hết một vòng quanh tâm.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bậc 3: thiên hà cũng sống thành nhóm",
+      "html": "<p>Ngân Hà không cô đơn. Nó thuộc <strong>Nhóm địa phương</strong> (Local Group), một vùng gồm hơn 50 thiên hà theo cách đếm của NASA; khảo sát của McConnachie (2012) tìm thấy hơn 100 thiên hà ở trong vòng 3 triệu parsec quanh Mặt Trời, phần lớn là thiên hà lùn nhỏ và mờ. Hai thành viên lớn nhất là Ngân Hà và thiên hà Tiên Nữ (Andromeda), nằm cách ta khoảng 2,5 triệu năm ánh sáng.</p><p>Con số đó có nghĩa gì? Ánh sáng ta thấy từ Andromeda tối nay đã rời khỏi nó cách đây khoảng 2,5 triệu năm — trước cả khi loài người hiện đại xuất hiện. Càng lên bậc cao, khoảng cách càng thôi “tính bằng km” mà phải tính bằng thời gian ánh sáng đi.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Thiên hà Tiên Nữ (Andromeda, M31)",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA04921/PIA04921~medium.jpg",
+      "caption": "Thiên hà Tiên Nữ, thiên hà lớn nhất trong Nhóm địa phương, chụp bằng kính Galaxy Evolution Explorer trong ánh sáng cực tím. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Ánh sáng đi tới mỗi bậc mất bao lâu (log10 của số giây) — số liệu NASA",
+      "caption": "Nguồn: NASA Goddard (khoảng cách Mặt Trời – Trái Đất, Sao Hải Vương), NASA Science (Proxima Centauri), NASA Imagine the Universe (tâm Ngân Hà, Andromeda). Giá trị y = log10(thời gian ánh sáng đi, tính bằng giây).",
+      "chartData": [
+        {
+          "x": "Mặt Trời (8 phút 19 giây)",
+          "y": 2.7
+        },
+        {
+          "x": "Sao Hải Vương (4,2 giờ)",
+          "y": 4.18
+        },
+        {
+          "x": "Proxima Centauri (4,2 năm)",
+          "y": 8.12
+        },
+        {
+          "x": "Tâm Ngân Hà (25.000 năm)",
+          "y": 11.9
+        },
+        {
+          "x": "Andromeda (2,5 triệu năm)",
+          "y": 13.9
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đọc biểu đồ trên thế nào",
+      "html": "<p>Trục dọc là <em>logarit cơ số 10</em> của số giây: tăng 1 đơn vị nghĩa là thời gian lớn gấp 10 lần. Từ Mặt Trời (2,70) tới Andromeda (13,90) cách nhau 11,2 đơn vị, nghĩa là ánh sáng từ Andromeda đi lâu hơn ánh sáng từ Mặt Trời cỡ 10<sup>11</sup> lần — một trăm tỉ lần. Nếu vẽ theo thang thường, cột Mặt Trời sẽ nhỏ đến mức không nhìn thấy.</p><p>Phía trên Nhóm địa phương, nhóm lại tụ thành đám và siêu đám thiên hà, nhưng đó là câu chuyện của các bài sau.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Hệ Mặt Trời và Ngân Hà là một.” Không: Hệ Mặt Trời chỉ là một ngôi sao cùng các hành tinh của nó; Ngân Hà chứa hàng trăm tỉ hệ sao như thế. “Ngân Hà là toàn bộ vũ trụ.” Cũng không: nó chỉ là một thiên hà trong Nhóm địa phương, và còn vô số thiên hà khác ngoài đó. “Các hành tinh cũng là sao nhỏ.” Sai: hành tinh không có phản ứng nhiệt hạch nên không tự phát sáng."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Vũ trụ xếp thành bậc: hành tinh quay quanh sao, sao gom thành thiên hà, thiên hà tụ thành nhóm.",
+        "Hệ Mặt Trời có Mặt Trời và tám hành tinh; ánh sáng đi hơn 4 giờ để tới Sao Hải Vương.",
+        "Ngân Hà có khoảng 100 tỉ sao hoặc hơn, rộng chừng 100.000 năm ánh sáng; Hệ Mặt Trời cách tâm khoảng 25.000 năm ánh sáng.",
+        "Ngân Hà thuộc Nhóm địa phương; Andromeda, thành viên lớn nhất, cách ta khoảng 2,5 triệu năm ánh sáng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Galaxies: <a href=\"https://science.nasa.gov/universe/galaxies/\">https://science.nasa.gov/universe/galaxies/</a></li><li>NASA Science — Solar System: <a href=\"https://science.nasa.gov/solar-system/\">https://science.nasa.gov/solar-system/</a></li><li>NASA Imagine the Universe — Milky Way: <a href=\"https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html\">https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html</a></li><li>NASA Science — Hubble and Proxima Centauri: <a href=\"https://science.nasa.gov/missions/hubble/hubbles-new-shot-of-proxima-centauri-our-nearest-neighbor/\">https://science.nasa.gov/missions/hubble/hubbles-new-shot-of-proxima-centauri-our-nearest-neighbor/</a></li><li>McConnachie 2012, The Observed Properties of Dwarf Galaxies in and around the Local Group: <a href=\"https://arxiv.org/abs/1204.1562\">https://arxiv.org/abs/1204.1562</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Galaxies",
+      "url": "https://science.nasa.gov/universe/galaxies/"
+    },
+    {
+      "label": "NASA Science — Solar System",
+      "url": "https://science.nasa.gov/solar-system/"
+    },
+    {
+      "label": "NASA Imagine the Universe — Milky Way",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html"
+    },
+    {
+      "label": "NASA Science — Hubble and Proxima Centauri",
+      "url": "https://science.nasa.gov/missions/hubble/hubbles-new-shot-of-proxima-centauri-our-nearest-neighbor/"
+    },
+    {
+      "label": "McConnachie 2012, The Observed Properties of Dwarf Galaxies in and around the Local Group",
+      "url": "https://arxiv.org/abs/1204.1562"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1018
+}

@@ -1,0 +1,116 @@
+{
+  "id": "intro-scale__astronomy-what-is__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai cách nhìn lên cùng một bầu trời",
+      "html": "<p>Bạn hỏi một người bạn: “Cung của cậu là gì?” và nhận được câu trả lời “Sư Tử”. Bạn hỏi một nhà khoa học: “Hôm nay Mặt Trời đang nằm trong chòm sao nào?” và có thể nhận được một câu trả lời khác hẳn. Hai người cùng nhìn một bầu trời, nhưng đang làm hai việc rất khác nhau.</p><p>Một việc là <strong>Thiên Văn Học</strong> (astronomy) — môn khoa học nghiên cứu mọi thứ ở ngoài không gian. Việc kia là chiêm tinh (astrology) — niềm tin rằng vị trí các ngôi sao và hành tinh có thể báo trước tương lai hay mô tả tính cách một con người. Bài này giúp bạn phân biệt hai thứ ấy, đồng thời hiểu vì sao “cung hoàng đạo” trong lá số không còn khớp với bầu trời thật.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Điểm khác nhau cốt lõi giữa thiên văn học (khoa học dựa trên bằng chứng) và chiêm tinh (không dựa trên bằng chứng khoa học).",
+        "Chòm sao thật ra là gì: một hình mẫu ta tưởng tượng ra trên nền trời, không phải một nhóm sao nằm sát nhau.",
+        "Hoàng đạo là gì, vì sao nó đi qua 13 chòm sao chứ không phải 12.",
+        "Vì sao Mặt Trời ở lâu trong chòm sao này nhưng chỉ lướt nhanh qua chòm sao khác."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khoa học khác chiêm tinh ở đâu?",
+      "html": "<p>Theo NASA, thiên văn học là ngành khoa học nghiên cứu mọi thứ trong không gian vũ trụ. Điều làm nó trở thành khoa học là cách làm việc: đưa ra ý tưởng, thu thập dữ liệu bằng kính thiên văn và tàu vũ trụ, rồi kiểm tra ý tưởng với bằng chứng. Bằng chứng không ủng hộ thì ý tưởng phải đổi.</p><p>Chiêm tinh thì khác. Theo NASA, các tuyên bố của chiêm tinh không dựa trên bằng chứng khoa học, nên nó không được coi là một ngành khoa học. Dù vậy, NASA cũng ghi nhận chiêm tinh có ý nghĩa với một số truyền thống văn hoá — ta có thể tôn trọng văn hoá mà vẫn phân biệt rõ điều đã được kiểm chứng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chòm sao: hình vẽ trên nền trời",
+      "html": "<p><strong>Chòm sao</strong> (constellation) là một nhóm sao tạo nên hình dạng dễ nhận ra và được đặt tên — Orion (Thợ Săn), Sư Tử, Bọ Cạp… Điều quan trọng nhưng ít người biết: các ngôi sao trong một chòm sao <em>không hề liên kết với nhau</em>. Chúng có thể nằm ở những khoảng cách rất khác nhau so với Trái Đất; chỉ là từ chỗ ta đứng, chúng tình cờ xếp thành hình.</p><p>Mỗi nền văn hoá vẽ nên những chòm sao riêng, với tên và số lượng khác nhau. Ngày nay, Liên đoàn Thiên văn Quốc tế (IAU) công nhận <strong>88 chòm sao</strong>. Ranh giới của chúng được IAU thông qua năm 1928 và công bố năm 1930, sao cho mọi điểm trên bầu trời đều thuộc về đúng một chòm sao — giống như cách bản đồ chia đất liền thành các tỉnh.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Các ngôi sao của chòm sao Orion nhìn từ… Sao Hỏa",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA05546/PIA05546~small.jpg",
+      "caption": "Một phần chòm sao Orion, gồm sao Betelgeuse và ba ngôi sao của “thắt lưng”, do xe tự hành Spirit chụp từ bề mặt Sao Hỏa ngày 11/3/2004 (phơi sáng 8 giây). Ảnh: NASA/JPL/Cornell (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hoàng đạo và 13 chòm sao",
+      "html": "<p>Hãy tưởng tượng một đường thẳng kéo từ Trái Đất qua Mặt Trời rồi đi tiếp ra không gian. Khi Trái Đất đi hết một vòng quanh Mặt Trời trong một năm, đường thẳng ấy quét ra một chiếc đĩa phẳng trên bầu trời. Những chòm sao nằm gần chiếc đĩa này làm thành <strong>hoàng đạo</strong> (zodiac, hay “vòng hoàng đạo”). Mặt Trời, Mặt Trăng và các hành tinh đều đi qua dải này.</p><p>Cách đây hơn 3.000 năm, người Babylon chia dải ấy thành 12 phần bằng nhau, mỗi phần ứng với một tháng trong lịch của họ. Theo NASA, họ biết dải này thật ra có 13 chòm sao đi qua, và đã bỏ qua chòm thứ 13 — <strong>Xà Phu</strong> (Ophiuchus) — để cho khớp 12 tháng.</p><p>Nhưng các chòm sao có kích thước rất khác nhau, nên Mặt Trời không thể “ở” mỗi chòm sao một khoảng thời gian bằng nhau.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Số ngày Mặt Trời ở trong mỗi chòm sao (xấp xỉ) — NASA",
+      "caption": "Nguồn: NASA, “Constellations and the Calendar” (20/9/2016). Cột giữa là 365 ngày chia đều cho 12 phần (≈ 30 ngày).",
+      "chartData": [
+        {
+          "x": "Xử Nữ (thực tế)",
+          "y": 45
+        },
+        {
+          "x": "Chia đều 12 phần",
+          "y": 30
+        },
+        {
+          "x": "Bọ Cạp (thực tế)",
+          "y": 7
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: Mặt Trời ở lâu hay mau trong mỗi chòm sao?",
+      "html": "<p>Biểu đồ trên dùng số liệu NASA đưa ra: Mặt Trời ở trong chòm Xử Nữ khoảng <strong>45 ngày</strong>, nhưng chỉ lướt qua chòm Bọ Cạp trong khoảng <strong>7 ngày</strong>. Nếu chia đều một năm cho 12 cung, mỗi cung có 365 ÷ 12 ≈ <strong>30 ngày</strong>.</p><p>Vậy chòm Xử Nữ “lớn” hơn phần chia đều khoảng 1,5 lần (45 ÷ 30), còn Bọ Cạp chỉ bằng khoảng một phần tư (7 ÷ 30 ≈ 0,23). Việc chia đều chỉ là quy ước để làm lịch, không phản ánh bầu trời thật.</p><p>Có thêm một điều làm hai hệ thống lệch nhau: trục quay của Trái Đất đổi hướng rất chậm theo thời gian (một chu kỳ cỡ 26.000 năm). Vì thế vị trí của Mặt Trời trên nền các chòm sao tại một ngày nhất định đã dịch đi so với thời người Babylon lập lịch. Ngày sinh gán cho từng cung được định ra từ rất lâu trước, nên ngày nay thường không còn khớp với chòm sao mà Mặt Trời thực sự đang ở.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“NASA vừa thêm cung hoàng đạo thứ 13.” Không đúng: NASA chỉ trả lời rằng Mặt Trời đi qua 13 chòm sao, và nói rõ họ không hề thay đổi cung nào — họ chỉ làm phép tính. Hiểu nhầm khác: “Các sao trong một chòm sao ở gần nhau.” Thực ra chúng có thể cách Trái Đất những khoảng rất khác nhau và chỉ trùng hướng nhìn. Và “thiên văn học và chiêm tinh là một.” Thiên văn học là khoa học dựa trên bằng chứng; các tuyên bố của chiêm tinh không dựa trên bằng chứng khoa học."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Thiên văn học là khoa học nghiên cứu mọi thứ trong vũ trụ, kiểm tra ý tưởng bằng quan sát và dữ liệu; chiêm tinh không dựa trên bằng chứng khoa học.",
+        "Chòm sao là hình mẫu ta nhìn thấy từ Trái Đất; các sao trong đó không liên kết với nhau. IAU công nhận 88 chòm sao, ranh giới thông qua năm 1928.",
+        "Hoàng đạo là dải trời mà Mặt Trời đi qua; thực tế có 13 chòm sao nằm trên dải này, người Babylon chia thành 12 phần đều nhau để làm lịch.",
+        "Mặt Trời ở trong chòm Xử Nữ khoảng 45 ngày nhưng chỉ khoảng 7 ngày trong chòm Bọ Cạp."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Space Place — What Are Constellations?: <a href=\"https://spaceplace.nasa.gov/constellations/en/\">https://spaceplace.nasa.gov/constellations/en/</a></li><li>NASA — Constellations and the Calendar (2016): <a href=\"https://nasa.tumblr.com/post/150688852794/zodiac\">https://nasa.tumblr.com/post/150688852794/zodiac</a></li><li>NASA StarChild — 88 Officially Recognized Constellations: <a href=\"https://starchild.gsfc.nasa.gov/docs/StarChild/questions/88constellations.html\">https://starchild.gsfc.nasa.gov/docs/StarChild/questions/88constellations.html</a></li><li>Wikipedia — IAU designated constellations: <a href=\"https://en.wikipedia.org/wiki/IAU_designated_constellations\">https://en.wikipedia.org/wiki/IAU_designated_constellations</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Space Place — What Are Constellations?",
+      "url": "https://spaceplace.nasa.gov/constellations/en/"
+    },
+    {
+      "label": "NASA — Constellations and the Calendar (2016)",
+      "url": "https://nasa.tumblr.com/post/150688852794/zodiac"
+    },
+    {
+      "label": "NASA StarChild — 88 Officially Recognized Constellations",
+      "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/88constellations.html"
+    },
+    {
+      "label": "Wikipedia — IAU designated constellations",
+      "url": "https://en.wikipedia.org/wiki/IAU_designated_constellations"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1095
+}

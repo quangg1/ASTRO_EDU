@@ -1,0 +1,113 @@
+{
+  "id": "intro-scale__universe-scale__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một chấm sáng nhỏ hơn một điểm ảnh",
+      "html": "<p>Ngày 14/2/1990, tàu Voyager 1 quay máy ảnh về phía sau và chụp lại Trái Đất từ khoảng 6 tỉ km. Trong bức ảnh, hành tinh của chúng ta — nơi có mọi thành phố, mọi đại dương và mọi con người từng sống — nhỏ hơn cả một điểm ảnh, chỉ là một đốm sáng nằm trong vệt nắng tán xạ trong ống kính.</p><p>Gần đây, Voyager 1 còn đi xa hơn nhiều: ngày 18/11/2026, NASA thông báo tàu đã đạt khoảng cách “một ngày ánh sáng” so với Trái Đất. Tín hiệu vô tuyến mất trọn một ngày mới tới được nó, vậy mà với vũ trụ đó mới chỉ là bước chân đầu tiên. Hãy dựng ba nấc thang: <strong>Trái Đất → Mặt Trời → Thiên hà</strong>.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Đơn Vị Thiên Văn (AU) là gì và vì sao ánh sáng cần hơn 8 phút để đi từ Mặt Trời đến Trái Đất.",
+        "Năm Ánh Sáng là đơn vị đo quãng đường (không phải thời gian) và dài cỡ nào.",
+        "Thiên hà lớn đến mức nào so với Hệ Mặt Trời, và Ngân Hà nằm ở đâu so với Andromeda.",
+        "Cách thu nhỏ vũ trụ thành mô hình “1 AU = 1 mét” để cảm nhận khoảng trống giữa các sao."
+      ]
+    },
+    {
+      "type": "image",
+      "title": "Pale Blue Dot — Trái Đất nhìn từ Voyager 1",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA23645/PIA23645~medium.jpg",
+      "caption": "Phiên bản xử lý lại (2020) của ảnh “Pale Blue Dot” do Voyager 1 chụp ngày 14/2/1990; Trái Đất là đốm sáng nhỏ nằm trong vệt nắng bên phải tâm ảnh. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nấc thứ nhất: từ Trái Đất đến Mặt Trời",
+      "html": "<p>Bắt đầu từ chính nhà ta. Trái Đất có đường kính khoảng 12.742 km. Mặt Trăng, người hàng xóm gần nhất, ở cách chừng 384.000 km — ánh sáng đi quãng đó mất khoảng 1,3 giây. Còn Mặt Trời ở xa hơn nữa: trung bình khoảng 149,6 triệu km.</p><p>Con số 149,6 triệu km dùng đi dùng lại nhiều đến mức các nhà thiên văn đặt cho nó một cái tên: <strong>Đơn Vị Thiên Văn (AU)</strong>. Một AU chính là khoảng cách Trái Đất – Mặt Trời. Từ năm 2012, Liên hiệp Thiên văn Quốc tế (IAU) quy ước chính xác 1 AU = 149.597.870.700 mét. Dùng AU, Hệ Mặt Trời gọn lại rất nhiều: Sao Hải Vương, hành tinh xa nhất, ở cách Mặt Trời khoảng 30 AU.</p><p>Ánh sáng chạy 299.792 km mỗi giây. Chia 149,6 triệu km cho tốc độ ấy, ta được khoảng 499 giây, tức <strong>8 phút 19 giây</strong>. Cũng cách tính đó cho thấy ánh sáng cần khoảng 4 giờ để tới Sao Hải Vương, và một ngày để tới Voyager 1 hôm nay — chừng 173 AU.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thu nhỏ vũ trụ: mô hình “1 AU = 1 mét”",
+      "html": "<p>Con số lớn thì khó hình dung, nên hãy co mọi thứ lại sao cho khoảng cách Trái Đất – Mặt Trời chỉ còn đúng <strong>1 mét</strong> (hệ số thu nhỏ khoảng 150 tỉ lần). Ta tính từng bước:</p><ul><li>Trái Đất: 12.742 km ÷ 149,6 triệu km × 1 m ≈ 0,085 mm — một hạt bụi mịn.</li><li>Mặt Trời: đường kính khoảng 1,39 triệu km, vậy chỉ cỡ 9,3 mm — bằng hạt đậu nhỏ, đặt cách hạt bụi 1 mét.</li><li>Sao Hải Vương: 30 mét từ hạt đậu.</li><li>Voyager 1 ở “một ngày ánh sáng”: khoảng 173 mét.</li></ul><p>Gần như toàn bộ quãng đó là khoảng trống.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nấc thứ hai: Năm Ánh Sáng",
+      "html": "<p>Ngôi sao gần Mặt Trời nhất là Proxima Centauri. Trong mô hình 1 AU = 1 mét, nó nằm cách hạt đậu <strong>hơn 268 km</strong>. Với những khoảng cách như thế, AU trở nên bất tiện, và người ta chuyển sang <strong>Năm Ánh Sáng</strong>.</p><p>Hãy nhớ: năm ánh sáng là đơn vị <em>độ dài</em>. Nó bằng quãng đường ánh sáng đi được trong một năm, khoảng 9,46 nghìn tỉ km, hay khoảng 63.000 AU. Proxima Centauri cách chúng ta khoảng 4,2 năm ánh sáng, nghĩa là ánh sáng ta thấy từ nó đã lên đường hơn bốn năm trước.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nấc thứ ba: Thiên hà",
+      "html": "<p>Các ngôi sao không nằm rải rác vô tổ chức mà tụ lại thành những đảo sao khổng lồ gọi là <strong>Thiên hà</strong>: sao, hành tinh, mây khí và bụi, tất cả gắn kết với nhau bằng lực hấp dẫn. Thiên hà của chúng ta là Ngân Hà, một thiên hà xoắn ốc có đĩa sao rộng hơn 100.000 năm ánh sáng. Hệ Mặt Trời nằm trên một nhánh xoắn ốc, vào khoảng nửa đường từ tâm ra rìa, và mất khoảng 240 triệu năm để đi hết một vòng quanh tâm Ngân Hà.</p><p>Quay về mô hình 1 AU = 1 mét: đĩa Ngân Hà rộng cỡ 6,3 triệu km — gấp khoảng 16 lần khoảng cách từ Trái Đất tới Mặt Trăng thật. Trong thiên hà ấy có cỡ hàng trăm tỉ ngôi sao.</p><p>Thiên hà lớn gần nhất, Andromeda (M31), cách khoảng 2,5 triệu năm ánh sáng. Đứng ở nơi tối, bạn có thể thấy nó bằng mắt thường như một vệt mờ — vậy là bạn đang nhìn ánh sáng đã rời khỏi Andromeda từ trước khi loài người hiện đại xuất hiện.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Thiên hà Andromeda (M31)",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA04921/PIA04921~medium.jpg",
+      "caption": "Thiên hà Andromeda (Messier 31) trong ảnh của kính Galaxy Evolution Explorer, thiên hà lớn gần Ngân Hà nhất. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Năm ánh sáng là đơn vị thời gian.” Không phải: đó là quãng đường, khoảng 9,46 nghìn tỉ km. Hiểu nhầm khác: “các sao trong thiên hà nằm sát nhau”. Thực tế, trong mô hình 1 AU = 1 mét, ngôi sao gần nhất vẫn ở cách hơn 268 km; khoảng trống giữa các sao là rất lớn. Và 30 AU chỉ là quỹ đạo hành tinh xa nhất; Voyager 1 đã ở xa hơn thế khoảng sáu lần."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Trái Đất để xem hành tinh của chúng ta, rồi chuyển sang Mặt Trời. Hãy để ý Mặt Trời lớn hơn Trái Đất bao nhiêu và khoảng trống giữa hai vật rộng cỡ nào so với kích thước của chúng — đúng cảm giác của mô hình “hạt bụi và hạt đậu cách nhau 1 mét”."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "1 Đơn Vị Thiên Văn (AU) = khoảng cách Trái Đất – Mặt Trời ≈ 149,6 triệu km; ánh sáng đi quãng này mất khoảng 8 phút 19 giây.",
+        "Năm Ánh Sáng là đơn vị độ dài (≈ 9,46 nghìn tỉ km ≈ 63.000 AU); ngôi sao gần nhất cách khoảng 4,2 năm ánh sáng.",
+        "Thiên hà là đảo sao liên kết bằng hấp dẫn; Ngân Hà rộng hơn 100.000 năm ánh sáng, Andromeda cách khoảng 2,5 triệu năm ánh sáng.",
+        "Trong mô hình 1 AU = 1 mét: Trái Đất ≈ 0,085 mm, Mặt Trời ≈ 9,3 mm, sao gần nhất > 268 km, Ngân Hà ≈ 6,3 triệu km."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Voyager 1: <a href=\"https://science.nasa.gov/mission/voyager/voyager-1/\">https://science.nasa.gov/mission/voyager/voyager-1/</a></li><li>NASA/JPL Photojournal — Pale Blue Dot Revisited (PIA23645): <a href=\"https://photojournal.jpl.nasa.gov/catalog/PIA23645\">https://photojournal.jpl.nasa.gov/catalog/PIA23645</a></li><li>NASA Science — Galaxies: <a href=\"https://science.nasa.gov/universe/galaxies/\">https://science.nasa.gov/universe/galaxies/</a></li><li>NASA NSSDCA — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Observatoire de Paris/SYRTE — IAU 2012 Resolution B2 (định nghĩa AU): <a href=\"https://syrte.obspm.fr/IAU_resolutions/Sumredef_au.html\">https://syrte.obspm.fr/IAU_resolutions/Sumredef_au.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Voyager 1",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-1/"
+    },
+    {
+      "label": "NASA/JPL Photojournal — Pale Blue Dot Revisited (PIA23645)",
+      "url": "https://photojournal.jpl.nasa.gov/catalog/PIA23645"
+    },
+    {
+      "label": "NASA Science — Galaxies",
+      "url": "https://science.nasa.gov/universe/galaxies/"
+    },
+    {
+      "label": "NASA NSSDCA — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "label": "Observatoire de Paris/SYRTE — IAU 2012 Resolution B2 (định nghĩa AU)",
+      "url": "https://syrte.obspm.fr/IAU_resolutions/Sumredef_au.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1099
+}

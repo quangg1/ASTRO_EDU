@@ -121,6 +121,18 @@ test('ảnh: chỉ nhận URL NASA hợp lệ hoặc ảnh có giấy phép khai
   assert.deepEqual(run(wiki).errors, []);
 });
 
+test('math: latex phải 1 dòng và render được bằng KaTeX', () => {
+  const ok = makeValid();
+  ok.sections.splice(4, 0, { type: 'math', title: 'Công thức', latex: '\\begin{gathered} a=b \\\\ c=d \\end{gathered}' });
+  assert.deepEqual(run(ok).errors, []);
+  const multi = makeValid();
+  multi.sections.splice(4, 0, { type: 'math', title: 'Công thức', latex: 'a=b\nc=d' });
+  assert.match(run(multi).errors.join('\n'), /1 dòng/);
+  const broken = makeValid();
+  broken.sections.splice(4, 0, { type: 'math', title: 'Công thức', latex: '\\frac{a}{' });
+  assert.match(run(broken).errors.join('\n'), /latex|KaTeX/);
+});
+
 test('html: chặn thẻ không cho phép và thẻ không cân', () => {
   const c = makeValid();
   c.sections[0].html = '<p>ok <script>alert(1)</script></p>';

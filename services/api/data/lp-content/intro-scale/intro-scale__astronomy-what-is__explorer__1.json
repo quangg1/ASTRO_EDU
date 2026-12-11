@@ -1,0 +1,134 @@
+{
+  "id": "intro-scale__astronomy-what-is__explorer__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khi bảng số lớn hơn bầu trời bạn nhìn được",
+      "html": "<p>Mắt trần chỉ thấy được một phần rất nhỏ các ngôi sao trong Ngân Hà. Bản dữ liệu thứ ba của vệ tinh Gaia (ESA, công bố 13/6/2022) liệt kê <strong>1.811.709.771</strong> nguồn sáng, mỗi nguồn kèm vị trí, độ sáng, và với phần lớn là cả khoảng cách lẫn chuyển động. Không ai có thể “xem từng ngôi sao một”. Làm thiên văn bây giờ nhiều khi nghĩa là đặt câu hỏi cho một bảng số khổng lồ.</p><p>Bài này nói về lối làm khoa học đó — <strong>khoa học hướng dữ liệu</strong> (data-driven science) — và cách nó dựa trên một công cụ rất cũ của thiên văn học: tách ánh sáng thành quang phổ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Khoa học hướng dữ liệu khác gì cách làm “đặt giả thuyết trước, đo sau”, và vì sao hai cách bổ sung cho nhau.",
+        "Quang phổ học cho biết gì về một ngôi sao từ xa: thành phần, và tốc độ chuyển động qua hiệu ứng Doppler.",
+        "Quy mô dữ liệu hiện nay: Gaia và Đài quan sát Vera C. Rubin, và vì sao phải có thuật toán tự động.",
+        "Những cái bẫy khi để dữ liệu “tự nói”."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ giả thuyết đến dữ liệu: bốn kiểu làm khoa học",
+      "html": "<p>Nhà khoa học máy tính Jim Gray, trong bài nói cuối cùng của ông năm 2007, mô tả khoa học đã đi qua nhiều “mô hình”: kinh nghiệm (quan sát và mô tả), lý thuyết (xây mô hình và định luật), tính toán (mô phỏng bằng máy tính), và mô hình thứ tư là <strong>khoa học chuyên sâu về dữ liệu</strong>, gồm ba việc: thu thập, quản lý và phân tích dữ liệu quy mô lớn. Ý tưởng này được Microsoft Research tập hợp trong cuốn <em>The Fourth Paradigm</em> (2009).</p><p>Với thiên văn học, điều này nghĩa là: thay vì chỉ chọn một ngôi sao và hỏi “nó có đúng như lý thuyết không?”, ta có thể quét cả tỉ ngôi sao rồi hỏi “có kiểu nhóm hay quy luật nào trong dữ liệu mà ta chưa nghĩ tới?”. Quy luật tìm được sau đó lại trở thành giả thuyết để kiểm tra bằng quan sát mới. Hai hướng — hướng giả thuyết và hướng dữ liệu — tạo thành một vòng lặp chứ không loại trừ nhau.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Gaia DR3: số nguồn theo loại dữ liệu (log₁₀ của số nguồn) — ESA",
+      "caption": "Nguồn: ESA, Gaia Data Release 3 (13/6/2022). Giá trị là log₁₀ của số nguồn: 1.811.709.771 tổng; 1.467.744.818 có vị trí, thị sai, chuyển động; 219.197.643 có quang phổ BP/RP trung bình; 999.645 có quang phổ RVS trung bình.",
+      "chartData": [
+        {
+          "x": "Tổng nguồn",
+          "y": 9.26
+        },
+        {
+          "x": "Có vị trí + chuyển động",
+          "y": 9.17
+        },
+        {
+          "x": "Quang phổ BP/RP",
+          "y": 8.34
+        },
+        {
+          "x": "Quang phổ RVS",
+          "y": 6
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quang phổ học: đọc “vân tay” của ánh sáng",
+      "html": "<p>Biểu đồ trên dùng thang log vì các số chênh nhau rất lớn: cứ tăng 1 đơn vị trên trục là gấp 10 lần. Hãy đọc nó như sau: có hơn 1,8 tỉ nguồn, hơn 1,4 tỉ nguồn có đủ vị trí và chuyển động, nhưng chỉ khoảng 219 triệu nguồn có quang phổ BP/RP và gần một triệu nguồn có quang phổ RVS trung bình. Quang phổ “đắt” hơn vị trí rất nhiều.</p><p>Vì sao quang phổ đáng giá? <strong>Quang phổ học</strong> (spectroscopy) tách ánh sáng ra thành dải màu để xem độ sáng ở từng bước sóng. Theo NASA, mỗi nguyên tố có một bộ vạch hấp thụ và phát xạ riêng — một “chữ ký quang phổ” — và vạch hấp thụ xuất hiện ở đúng những bước sóng mà nguyên tử hấp thụ ánh sáng. Nhờ vậy ta biết thành phần của ngôi sao dù đứng cách rất xa. Lịch sử có ví dụ đẹp: khí heli được phát hiện không phải trên Trái Đất mà là dưới dạng những vạch lạ trong quang phổ Mặt Trời.</p><p>Quang phổ còn đo được chuyển động. Khi ngôi sao tiến lại gần, các vạch dịch về phía bước sóng ngắn (xanh hơn); khi nó lùi xa, các vạch dịch về phía bước sóng dài (đỏ hơn). NASA gọi đó là dịch chuyển Doppler của quang phổ. Với tốc độ nhỏ hơn nhiều so với tốc độ ánh sáng, độ dịch Δλ liên hệ với vận tốc dọc theo tia nhìn v qua v = c × Δλ / λ₀, trong đó λ₀ là bước sóng đo trong phòng thí nghiệm.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Một quang phổ thật: khí quyển của ngoại hành tinh WASP-96 b",
+      "imageUrl": "https://images-assets.nasa.gov/image/wasp-96_b_transmission_spectrum/wasp-96_b_transmission_spectrum~medium.jpg",
+      "caption": "Quang phổ truyền qua của hành tinh khí khổng lồ nóng WASP-96 b do Kính viễn vọng Không gian James Webb (thiết bị NIRISS) thu từ một lần quan sát. Mỗi điểm là độ sáng ở một bước sóng; hình dạng đường cong cho biết đặc điểm khí quyển. Đồ thị dựng từ dữ liệu quan sát: NASA, ESA, CSA, STScI (ảnh NASA).",
+      "imageWidthPct": 80
+    },
+    {
+      "type": "slider",
+      "title": "Vận tốc từ độ dịch vạch Hα: v = 299.792 × Δλ / 656,28 (v tính bằng km/s, Δλ bằng nm)",
+      "sliderMin": 0,
+      "sliderMax": 3,
+      "sliderStep": 0.01,
+      "sliderFormula": "299792.458 * x / 656.28",
+      "sliderLabel": "Độ dịch bước sóng Δλ của vạch Hα",
+      "sliderUnit": "nm"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: một vạch hiđrô dịch đi 0,22 nm",
+      "html": "<p>Vạch Hα của hiđrô có bước sóng trong phòng thí nghiệm là 656,28 nm (trong không khí). Giả sử ta đo được vạch này của một ngôi sao ở 656,50 nm. Độ dịch là Δλ = 656,50 − 656,28 = 0,22 nm, dương nên vạch dịch về phía đỏ, tức ngôi sao đang lùi xa.</p><p>Vận tốc: v = 299.792 km/s × 0,22 / 656,28 ≈ <strong>100 km/s</strong>. (Đây là ví dụ giả định để tập tính, không phải số đo của một ngôi sao cụ thể.) Dùng thanh trượt để thấy: độ dịch cỡ 1 nm tương đương khoảng 457 km/s. Vì tốc độ ánh sáng quá lớn, vạch phải dịch rất nhỏ ứng với tốc độ cỡ trăm km/s — nên cần máy quang phổ có độ phân giải cao.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dữ liệu quá nhiều để con người xem",
+      "html": "<p>Số liệu công bố của Đài quan sát Vera C. Rubin cho thấy quy mô còn lớn hơn: gương chính 8,4 m, camera 3.200 megapixel, khoảng 700 ảnh khoa học mỗi đêm, khoảng 10 terabyte dữ liệu mỗi đêm, khoảng 30 petabyte ảnh thô sau cuộc khảo sát 10 năm, và khoảng 7 triệu cảnh báo (những thay đổi như sao nổ hay thiên thể di chuyển) mỗi đêm. Dự kiến sẽ phát hiện khoảng 20 tỉ thiên hà và 17 tỉ ngôi sao.</p><p>Hãy thử tính: nếu một nhà thiên văn dành 10 giây xem xét mỗi cảnh báo, thì 7.000.000 × 10 giây = 70.000.000 giây ≈ 810 ngày làm việc không nghỉ — chỉ cho dữ liệu của <em>một đêm</em>. Vì vậy việc lọc, phân loại và xếp hạng phải do phần mềm đảm nhận (bao gồm cả học máy), còn con người xem xét những trường hợp thú vị nhất.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Có đủ dữ liệu thì không cần lý thuyết.” Không đúng: dữ liệu không tự giải thích, và mẫu càng lớn thì càng dễ thấy những “quy luật” chỉ là ngẫu nhiên hay do cách đo. Hiểu nhầm khác: “Dữ liệu càng nhiều càng chính xác.” Dữ liệu nhiều giúp giảm sai số ngẫu nhiên nhưng không tự sửa sai lệch hệ thống hay thiên kiến chọn mẫu (bài nâng cao trong node này bàn về chúng). Và “khoa học hướng dữ liệu thay thế khoa học dựa trên giả thuyết” cũng sai: hai cách bổ sung cho nhau trong cùng một vòng lặp."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Khoa học hướng dữ liệu là mô hình thứ tư (sau kinh nghiệm, lý thuyết, tính toán): thu thập, quản lý và phân tích dữ liệu quy mô lớn; nó bổ sung chứ không thay thế cách làm dựa trên giả thuyết.",
+        "Gaia DR3 có 1.811.709.771 nguồn, trong đó 1.467.744.818 có đủ vị trí và chuyển động, nhưng chỉ khoảng 219 triệu có quang phổ BP/RP.",
+        "Quang phổ cho biết thành phần (vạch của từng nguyên tố) và tốc độ chuyển động (dịch chuyển Doppler): v = c × Δλ / λ₀, ví dụ Δλ = 0,22 nm ở vạch Hα cho v ≈ 100 km/s.",
+        "Rubin sinh ra khoảng 10 TB và 7 triệu cảnh báo mỗi đêm — quá nhiều để con người xem, nên cần thuật toán tự động, nhưng dữ liệu vẫn cần lý thuyết và kiểm tra thiên kiến."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>ESA — Gaia Data Release 3: <a href=\"https://www.cosmos.esa.int/web/gaia/dr3\">https://www.cosmos.esa.int/web/gaia/dr3</a></li><li>Rubin Observatory — Numbers: <a href=\"https://rubinobservatory.org/explore/how-rubin-works/numbers\">https://rubinobservatory.org/explore/how-rubin-works/numbers</a></li><li>NASA Webb — Spectroscopy 101, types of spectra: <a href=\"https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-types-of-spectra-and-spectroscopy/\">https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-types-of-spectra-and-spectroscopy/</a></li><li>NASA Webb — Doppler Shift of a Star's Spectrum: <a href=\"https://science.nasa.gov/asset/webb/doppler-shift-of-a-stars-spectrum/\">https://science.nasa.gov/asset/webb/doppler-shift-of-a-stars-spectrum/</a></li><li>Microsoft Research — The Fourth Paradigm: <a href=\"https://www.microsoft.com/en-us/research/publication/fourth-paradigm-data-intensive-scientific-discovery/\">https://www.microsoft.com/en-us/research/publication/fourth-paradigm-data-intensive-scientific-discovery/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "ESA — Gaia Data Release 3",
+      "url": "https://www.cosmos.esa.int/web/gaia/dr3"
+    },
+    {
+      "label": "Rubin Observatory — Numbers",
+      "url": "https://rubinobservatory.org/explore/how-rubin-works/numbers"
+    },
+    {
+      "label": "NASA Webb — Spectroscopy 101, types of spectra",
+      "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-types-of-spectra-and-spectroscopy/"
+    },
+    {
+      "label": "NASA Webb — Doppler Shift of a Star's Spectrum",
+      "url": "https://science.nasa.gov/asset/webb/doppler-shift-of-a-stars-spectrum/"
+    },
+    {
+      "label": "Microsoft Research — The Fourth Paradigm",
+      "url": "https://www.microsoft.com/en-us/research/publication/fourth-paradigm-data-intensive-scientific-discovery/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1239
+}

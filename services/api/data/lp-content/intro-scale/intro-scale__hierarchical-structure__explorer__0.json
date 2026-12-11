@@ -1,0 +1,111 @@
+{
+  "id": "intro-scale__hierarchical-structure__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một thiên hà đang lao về phía chúng ta",
+      "html": "<p>Gần như mọi thiên hà trong vũ trụ đang rời xa nhau, nhưng có một ngoại lệ ngay sát nhà: thiên hà Tiên Nữ (Andromeda) đang tiến lại gần Ngân Hà với tốc độ cỡ 250.000 dặm/giờ (khoảng 112 km/s), theo số liệu NASA công bố năm 2012. Lý do không nằm ở “lực đẩy vũ trụ” hay “lực hút kỳ lạ”, mà đơn giản là hấp dẫn: hai thiên hà là thành viên của cùng một hệ liên kết.</p><p>Hệ liên kết ấy chỉ là nấc đầu tiên trên chiếc thang các cấu trúc tập hợp thiên hà. Bài này đi từ <strong>Nhóm địa phương</strong> lên <strong>đám thiên hà</strong> điển hình gần nhất, <strong>Đám Xử Nữ</strong> (Virgo Cluster), và cho bạn các con số để tự ước lượng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phân biệt nhóm thiên hà và đám thiên hà theo số thành viên, khối lượng và mật độ.",
+        "Ước lượng thời gian Andromeda tiến tới Ngân Hà từ khoảng cách và vận tốc, và hiểu vì sao kết quả thô khác kết quả mô phỏng.",
+        "Biết Đám Xử Nữ cách xa bao nhiêu, nặng bao nhiêu và đặc hơn mật độ trung bình của vũ trụ cỡ nào.",
+        "Hiểu thiên hà bị ràng buộc hấp dẫn khác với việc vũ trụ giãn nở ra sao."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhóm địa phương: hai ông lớn và đám tùy tùng",
+      "html": "<p>Ngân Hà và Andromeda (cách nhau khoảng 2,5 triệu năm ánh sáng, tức xấp xỉ 0,77 Mpc) là hai thành viên lớn nhất của <strong>Nhóm địa phương</strong> (Local Group). Theo NASA, ở đây có hơn 50 thiên hà; tổng hợp chi tiết hơn của McConnachie (2012) xác định hơn 100 thiên hà nằm trong bán kính 3 Mpc quanh Mặt Trời, phần lớn là thiên hà lùn mờ nhạt đi theo hai thiên hà lớn. Thiên hà Tam Giác (M33) cũng thuộc nhóm và, theo NASA, có thể bị cuốn vào vụ gặp gỡ giữa hai thiên hà lớn.</p><p>Chính vì liên kết hấp dẫn, Andromeda không giãn ra theo vũ trụ mà đang lại gần. Ta ước lượng thô: thời gian = khoảng cách ÷ vận tốc. Đổi 1 Mpc ≈ 3,086 × 10¹⁹ km, và 1 Mpc ÷ (1 km/s) ≈ 978 tỉ năm, nên 0,77 Mpc ÷ 112 km/s ≈ 0,77 × 978 ÷ 112 ≈ <strong>6,7 tỉ năm</strong>.</p><p>Kết quả này cao hơn dự đoán chính thức vì phép tính coi tốc độ không đổi, trong khi hấp dẫn càng gần càng mạnh và kéo hai thiên hà nhanh hơn. Khi nhóm của van der Marel dùng quan sát Hubble năm 2012, họ dự đoán va chạm khoảng 4 tỉ năm nữa, rồi thêm khoảng 2 tỉ năm để hai thiên hà hòa thành một thiên hà elip duy nhất. Dùng thanh trượt dưới đây để thử với các khoảng cách khác nhau.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Thời gian tiếp cận (tỉ năm) nếu giữ nguyên 112 km/s, theo khoảng cách x (Mpc)",
+      "sliderMin": 0.1,
+      "sliderMax": 1,
+      "sliderStep": 0.01,
+      "sliderFormula": "x*977.8/112",
+      "sliderLabel": "Khoảng cách x (Mpc); f(x) = thời gian tính bằng tỉ năm",
+      "sliderUnit": "Mpc"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đám Xử Nữ: khi “nhóm” trở thành “đám”",
+      "html": "<p>Theo NASA, nhóm thiên hà có khoảng 100 thành viên trở xuống, còn <strong>đám thiên hà</strong> có thể chứa hàng nghìn. Nhóm địa phương nằm ngay rìa của <strong>Đám Xử Nữ</strong> (Virgo Cluster), đám thiên hà giàu thành viên gần chúng ta nhất.</p><p>Phép đo khoảng cách chính xác nhất dựa trên dao động độ sáng bề mặt (surface brightness fluctuation) của 84 thiên hà elip bằng kính Hubble (Mei và cộng sự, 2007): phần lớn các thành viên nằm ở khoảng 16,5 Mpc, sai số ngẫu nhiên 0,1 Mpc, sai số hệ thống cỡ 1,1 Mpc. Đổi sang năm ánh sáng: 16,5 × 3,26 triệu ≈ 54 triệu năm ánh sáng. Độ sâu từ mặt gần tới mặt xa vào khoảng 2,4 Mpc, và đám có hình dạng ba trục hơi dẹt, không phải quả cầu hoàn hảo. Mối liên hệ yếu giữa vận tốc và khoảng cách theo hướng nhìn cũng gợi ý rằng đám có thể chưa hoàn toàn đạt trạng thái cân bằng (virial hoá).</p><p>Về khối lượng, Fouqué và cộng sự (2001) ước tính khoảng <strong>1,2 × 10¹⁵ M☉</strong> trong bán kính 2,2 Mpc (tương ứng 8° trên bầu trời), bằng khoảng 1,7 lần khối lượng virial. Vì khối lượng đo từ chuyển động thiên hà, đây là một ước tính phụ thuộc mô hình chứ không phải con số cân đo trực tiếp.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Một góc của Đám Xử Nữ",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA07906/PIA07906~medium.jpg",
+      "caption": "Một vùng nhỏ của Đám Xử Nữ trong ánh sáng cực tím, chụp bởi kính Galaxy Evolution Explorer. Ảnh: NASA/JPL-Caltech/SSC (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 55
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có số: đám đặc cỡ nào?",
+      "html": "<p>Bài báo Laniakea (Tully và cộng sự, 2014) cho biết một khối cầu đường kính 160 Mpc, ở mật độ trung bình của vũ trụ, chứa khoảng 10¹⁷ M☉. Từ đó ta suy ra mật độ vật chất trung bình: thể tích khối cầu bán kính 80 Mpc là 4/3 × π × 80³ ≈ 2,1 × 10⁶ Mpc³, nên mật độ ≈ 10¹⁷ ÷ 2,1 × 10⁶ ≈ <strong>4,7 × 10¹⁰ M☉/Mpc³</strong> (con số này phụ thuộc giá trị hằng số Hubble mà nhóm tác giả dùng).</p><p>Thể tích hình cầu bán kính 2,2 Mpc quanh Đám Xử Nữ là 4/3 × π × 2,2³ ≈ 44,6 Mpc³. Mật độ khối lượng của đám: 1,2 × 10¹⁵ ÷ 44,6 ≈ 2,7 × 10¹³ M☉/Mpc³. Chia cho mật độ trung bình: 2,7 × 10¹³ ÷ 4,7 × 10¹⁰ ≈ <strong>570</strong>. Nói cách khác, trong bán kính 2,2 Mpc, Đám Xử Nữ đặc hơn mức trung bình của vũ trụ khoảng 600 lần (bậc độ lớn; sai số của các ước tính khối lượng còn lớn), trong khi những vùng trống có thể thưa hơn trung bình nhiều. Đó là mầm mống của bức tranh “xốp” mà bài kế tiếp sẽ nói tới.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ Đám Xử Nữ lên siêu đám",
+      "html": "<p>Tầng tiếp theo là <strong>siêu đám thiên hà</strong>. Năm 2014, Tully và cộng sự không định nghĩa siêu đám bằng “nơi có nhiều thiên hà” mà bằng dòng chuyển động: ranh giới là mặt mà bên trong nó các thiên hà đều chảy vào cùng một điểm hút sau khi đã trừ giãn nở trung bình. Vùng chứa chúng ta được đặt tên Laniakea, rộng khoảng 160 Mpc và chứa khoảng 10¹⁷ M☉. Đám Xử Nữ chỉ là một thành phần trong vùng này.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Mọi thiên hà đều đang rời xa nhau.” Không đúng: thiên hà bị ràng buộc hấp dẫn trong nhóm hoặc đám không giãn ra, và Andromeda còn đang lại gần. “Hai thiên hà va nhau là các sao va nhau.” Cũng không: khoảng cách giữa các sao quá lớn nên va chạm trực tiếp giữa hai sao rất hiếm, điều xảy ra là quỹ đạo bị xáo trộn. “Va chạm với Andromeda là chắc chắn.” NASA nay ghi chú rằng các quan sát Hubble và Gaia sau đó làm giảm độ chắc chắn của kết luận năm 2012, nên đây vẫn là dự đoán, không phải sự kiện đã định."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Nhóm địa phương có Ngân Hà và Andromeda làm trung tâm; hơn 100 thiên hà nằm trong bán kính 3 Mpc.",
+        "Ước lượng thô thời gian Andromeda tiến lại là d ÷ v ≈ 6,7 tỉ năm, còn mô phỏng Hubble 2012 cho khoảng 4 tỉ năm; độ chắc chắn của kết luận này đang bị đặt lại.",
+        "Đám Xử Nữ cách khoảng 16,5 Mpc (≈ 54 triệu năm ánh sáng), nặng khoảng 1,2 × 10¹⁵ M☉ trong 2,2 Mpc.",
+        "Trong bán kính 2,2 Mpc, đám đặc hơn mật độ trung bình của vũ trụ cỡ 600 lần.",
+        "Siêu đám Laniakea gom cả Nhóm địa phương và Đám Xử Nữ trong một vùng rộng khoảng 160 Mpc."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Galaxies: <a href=\"https://science.nasa.gov/universe/galaxies/\">https://science.nasa.gov/universe/galaxies/</a></li><li>NASA Science — Hubble: Milky Way destined for collision with Andromeda (2012): <a href=\"https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision-with-andromeda-galaxy\">https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision-with-andromeda-galaxy</a></li><li>Mei et al. 2007, ACS Virgo Cluster Survey XVI: <a href=\"https://arxiv.org/abs/astro-ph/0702510\">https://arxiv.org/abs/astro-ph/0702510</a></li><li>Fouqué et al. 2001, Structure, mass and distance of the Virgo cluster: <a href=\"https://arxiv.org/abs/astro-ph/0106261\">https://arxiv.org/abs/astro-ph/0106261</a></li><li>Tully et al. 2014, The Laniakea supercluster of galaxies: <a href=\"https://arxiv.org/abs/1409.0880\">https://arxiv.org/abs/1409.0880</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Galaxies",
+      "url": "https://science.nasa.gov/universe/galaxies/"
+    },
+    {
+      "label": "NASA Science — Hubble: Milky Way destined for collision with Andromeda (2012)",
+      "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision-with-andromeda-galaxy"
+    },
+    {
+      "label": "Mei et al. 2007, ACS Virgo Cluster Survey XVI",
+      "url": "https://arxiv.org/abs/astro-ph/0702510"
+    },
+    {
+      "label": "Fouqué et al. 2001, Structure, mass and distance of the Virgo cluster",
+      "url": "https://arxiv.org/abs/astro-ph/0106261"
+    },
+    {
+      "label": "Tully et al. 2014, The Laniakea supercluster of galaxies",
+      "url": "https://arxiv.org/abs/1409.0880"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1258
+}

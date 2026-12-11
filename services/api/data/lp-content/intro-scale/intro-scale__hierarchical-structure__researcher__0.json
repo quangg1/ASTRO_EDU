@@ -1,0 +1,193 @@
+{
+  "id": "intro-scale__hierarchical-structure__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một nửa khối lượng nằm trong 6% thể tích",
+      "html": "<p>Trong mô phỏng vũ trụ học hiện đại, nếu bạn đánh dấu mọi hạt vật chất rồi phân loại nó theo môi trường chứa nó, một kết quả nổi bật hiện ra: khoảng một nửa tổng khối lượng nằm trong các sợi (filament) chiếm chỉ cỡ 6% thể tích, trong khi những vùng trống (void) chiếm hơn ba phần tư thể tích nhưng chỉ chứa khoảng 15% khối lượng. Vũ trụ ở quy mô hàng chục đến hàng trăm Mpc không đồng đều, mà có cấu trúc giống một mạng lưới.</p><p>Bài này cho bạn định nghĩa chính xác của bốn môi trường của <em>mạng vũ trụ</em> (cosmic web), một mô hình giải tích đơn giản cho thấy chúng hình thành thế nào, các con số mô phỏng, và những điểm mà mô hình còn bất định. Đây là bước kế tiếp sau Đám Xử Nữ: nếu đám là một “nút”, thì câu hỏi bây giờ là các nút nối với nhau ra sao.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Bốn môi trường của mạng vũ trụ (nút, sợi, tường, void) và phần khối lượng, thể tích mà mỗi loại chiếm trong mô phỏng.",
+        "Cách tính mật độ trung bình của từng môi trường từ tỉ số khối lượng trên thể tích.",
+        "Xấp xỉ Zel'dovich: vì sao sụp đổ bất đẳng hướng sinh ra tường, sợi rồi nút, kèm ví dụ tính số.",
+        "Giới hạn của các con số: phụ thuộc phương pháp phân loại, mô phỏng chỉ có vật chất tối, và hướng quan sát hiện nay."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bốn môi trường của mạng vũ trụ",
+      "html": "<p>Cautun và cộng sự (2014) dùng mô phỏng Millennium, một mô phỏng N-body chỉ có <strong>vật chất tối</strong> (dark matter), với 2160³ ≈ 10 tỉ hạt trong hộp 500 h⁻¹ Mpc, rồi phân loại từng điểm theo thuật toán NEXUS+ (bộ lọc hình thái đa tỉ lệ trên trường mật độ). Kết quả là bốn lớp:</p><ul><li><strong>Nút</strong> (node): vùng gồm các đám thiên hà, nơi các sợi gặp nhau.</li><li><strong>Sợi</strong> (filament): cấu trúc dạng ống nối các nút.</li><li><strong>Tường</strong> (wall hoặc sheet): cấu trúc dạng tấm mỏng bao quanh void.</li><li><strong>Void</strong>: phần còn lại, nơi thưa nhất.</li></ul><p>Ở thời điểm hiện nay, theo phương pháp NEXUS+, phần khối lượng là 11% (nút), 50% (sợi), 24% (tường), 15% (void). Phần thể tích là khoảng 6% (sợi), 18% (tường), 77% (void), còn các nút chiếm thể tích không đáng kể (cỡ 0,1% hoặc ít hơn). Hai biểu đồ dưới đây vẽ lại các con số này. Đơn vị là phần trăm của tổng; tổng thể tích cộng lại có thể lệch 1% vì làm tròn.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "pie",
+      "title": "Phần khối lượng theo môi trường (% tổng khối lượng, z = 0) — Cautun et al. 2014, NEXUS+",
+      "caption": "Nguồn: Cautun et al. 2014, MNRAS 441, 2923 (arXiv:1401.7866), Hình 8, mô phỏng Millennium (chỉ vật chất tối).",
+      "chartData": [
+        {
+          "name": "Nút",
+          "value": 11
+        },
+        {
+          "name": "Sợi",
+          "value": 50
+        },
+        {
+          "name": "Tường",
+          "value": 24
+        },
+        {
+          "name": "Void",
+          "value": 15
+        }
+      ]
+    },
+    {
+      "type": "chart",
+      "chartType": "pie",
+      "title": "Phần thể tích theo môi trường (% tổng thể tích, z = 0; nút ≈ 0,1% hoặc ít hơn) — Cautun et al. 2014",
+      "caption": "Nguồn: Cautun et al. 2014 (arXiv:1401.7866), Hình 8; phần thể tích của nút không đáng kể, vẽ ở mức 0,1% chỉ để hiển thị.",
+      "chartData": [
+        {
+          "name": "Nút (≈ 0,1% hoặc ít hơn)",
+          "value": 0.1
+        },
+        {
+          "name": "Sợi",
+          "value": 6
+        },
+        {
+          "name": "Tường",
+          "value": 18
+        },
+        {
+          "name": "Void",
+          "value": 77
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính: mật độ của từng môi trường",
+      "html": "<p>Gọi f<sub>M</sub> là phần khối lượng và f<sub>V</sub> là phần thể tích của một môi trường. Mật độ trung bình của môi trường đó, so với mật độ trung bình toàn vũ trụ ρ̄, là tỉ số f<sub>M</sub> ÷ f<sub>V</sub>, vì mật độ là khối lượng chia cho thể tích. Đại lượng này thường viết là 1 + δ, với δ là độ chênh mật độ.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Mật độ trung bình của môi trường từ phần khối lượng và phần thể tích",
+      "latex": "\\begin{gathered} 1+\\delta_i=\\frac{\\rho_i}{\\bar{\\rho}}=\\frac{f_{M,i}}{f_{V,i}} \\\\ 1+\\delta_{\\text{sợi}}\\approx\\frac{0{,}50}{0{,}06}\\approx 8{,}3 \\\\ 1+\\delta_{\\text{tường}}\\approx\\frac{0{,}24}{0{,}18}\\approx 1{,}3 \\\\ 1+\\delta_{\\text{void}}\\approx\\frac{0{,}15}{0{,}77}\\approx 0{,}19 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đọc kết quả",
+      "html": "<p>Sợi đặc hơn mức trung bình cỡ 8 lần, cùng bậc độ lớn với giá trị cỡ 10 mà Cautun và cộng sự báo cáo cho mật độ trung bình của sợi; chênh lệch nhỏ do làm tròn phần trăm. Tường chỉ hơi đặc hơn mức trung bình (khoảng 1,3 lần). Void có 1 + δ ≈ 0,19, khớp với giá trị 0,2 (δ ≈ −0,8) trong bài báo và với dự đoán của lý thuyết tập mức (excursion set). Nút nhỏ về thể tích tới mức mật độ trung bình có bậc 10² hoặc lớn hơn.</p><p>Một hệ quả quan sát được: ít thiên hà sáng nằm trong tường hay void. Theo Cautun và cộng sự, dưới 10% quầng vật chất tối có khối lượng lớn hơn 10¹² h⁻¹ M☉ nằm trong tường, và tối đa khoảng 5% quầng có khối lượng từ 10¹¹ h⁻¹ M☉ trở lên nằm trong void. Vì vậy các khảo sát thiên hà thấy những vùng gần như không có thiên hà sáng, còn tường và sợi mảnh rất khó nhận ra từ vị trí thiên hà.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Cụm thiên hà Abell 2744 (Pandora)",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA20920/PIA20920~small.jpg",
+      "caption": "Cụm thiên hà Abell 2744, còn gọi là Cụm Pandora, trong ảnh hồng ngoại của Spitzer; trường hấp dẫn của cụm đủ mạnh để làm thấu kính khuếch đại các thiên hà xa hơn phía sau. Một cụm giàu như vậy là ví dụ về một “nút” trong mạng. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 55
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao có mạng: xấp xỉ Zel'dovich",
+      "html": "<p>Mô hình giải tích tự nhiên nhất cho sự sụp đổ bất đẳng hướng là xấp xỉ Zel'dovich (1970). Mỗi phần tử khối lượng ở vị trí Lagrange ban đầu <strong>q</strong> được đẩy đi theo một đường thẳng, với độ lệch tỉ lệ với hệ số tăng trưởng tuyến tính D(t) (chuẩn hoá D = 1 ở hiện tại) và gradient của thế dịch chuyển ψ. Bảo toàn khối lượng cho ρ d³x = ρ̄ d³q, suy ra mật độ là nghịch đảo của định thức Jacobi.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Xấp xỉ Zel'dovich và mật độ",
+      "latex": "\\begin{gathered} \\mathbf{x}(\\mathbf{q},t)=\\mathbf{q}-D(t)\\,\\nabla_{\\mathbf{q}}\\psi(\\mathbf{q}) \\\\ \\rho\\,d^3x=\\bar{\\rho}\\,d^3q\\;\\Rightarrow\\;\\frac{\\rho}{\\bar{\\rho}}=\\frac{1}{\\left|\\det\\left(\\partial x_i/\\partial q_j\\right)\\right|} \\\\ \\frac{\\rho(\\mathbf{x},t)}{\\bar{\\rho}}=\\frac{1}{\\left[1-D\\lambda_1\\right]\\left[1-D\\lambda_2\\right]\\left[1-D\\lambda_3\\right]},\\quad \\lambda_1\\ge\\lambda_2\\ge\\lambda_3 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ý nghĩa của các giá trị riêng",
+      "html": "<p>Ba số λ₁ ≥ λ₂ ≥ λ₃ là giá trị riêng của ma trận ∂²ψ/∂q<sub>i</sub>∂q<sub>j</sub> tại điểm q (tensor biến dạng). Dấu của chúng quyết định môi trường: cả ba dương cho nút, hai dương một âm cho sợi, một dương hai âm cho tường, cả ba âm cho void. Phần tử vật chất co lại mạnh nhất theo hướng λ₁; khi 1 − Dλ₁ = 0 thì sụp đổ hoàn toàn theo hướng ấy, tạo thành một tấm (pancake). Sau đó tới λ₂ (sợi) và cuối cùng là λ₃ (nút).</p><p><strong>Ví dụ.</strong> Giả sử một điểm có λ = (1,5; 0,8; 0,3) (giá trị giả định để minh hoạ). Tại D = 0,5: 1 − 0,75 = 0,25; 1 − 0,40 = 0,60; 1 − 0,15 = 0,85. Tích là 0,25 × 0,60 × 0,85 = 0,1275, nên ρ/ρ̄ = 1 ÷ 0,1275 ≈ <strong>7,8</strong>. Tấm sụp đổ khi D = 1/λ₁ = 2/3 ≈ 0,67, lúc đó mật độ trong mô hình tiến tới vô hạn (đây là chỗ mô hình dừng đúng). Với void, lấy λ = (−0,7; −0,7; −0,7) và D = 1: ρ/ρ̄ = 1 ÷ 1,7³ ≈ <strong>0,20</strong>, đúng cỡ mật độ void trong mô phỏng. Dùng thanh trượt để xem mật độ tăng thế nào khi D tiến tới 2/3.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Mật độ ρ/ρ̄ theo hệ số tăng trưởng x = D cho điểm λ = (1,5; 0,8; 0,3); chỉ hợp lệ khi x < 2/3",
+      "sliderMin": 0,
+      "sliderMax": 0.65,
+      "sliderStep": 0.01,
+      "sliderFormula": "1/((1-1.5*x)*(1-0.8*x)*(1-0.3*x))",
+      "sliderLabel": "D (hệ số tăng trưởng, hiện nay = 1); f(x) = ρ/ρ̄",
+      "sliderUnit": ""
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hạt giống nằm trong điều kiện ban đầu",
+      "html": "<p>Bond, Kofman và Pogosyan (1996) lập luận rằng mạng cuối cùng đã tồn tại ở dạng phôi trong mô hình dao động mật độ ban đầu: hình khung của mạng do vị trí và trường thuỷ triều nguyên thuỷ của các đỉnh hiếm của trường mật độ quyết định. Sợi đặc nhất thường nối các cụm gần nhau có tensor thuỷ triều gần thẳng hàng. Sau đó, động lực học hấp dẫn phi tuyến mài sắc cấu trúc ấy.</p><p>Điều này liên quan trực tiếp tới vật chất tối. Theo NASA, mô phỏng với vật chất tối <em>lạnh</em> (chuyển động chậm) tạo ra cấu trúc giống quan sát, còn vật chất tối nóng hoặc ấm thì không. Vì thế mạng vũ trụ vừa là hệ quả vừa là phép thử của Vũ Trụ Học hiện đại: tỉ lệ giữa các môi trường phụ thuộc vào phổ nhiễu loạn ban đầu và bản chất vật chất tối.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ mạng tới siêu đám: Laniakea",
+      "html": "<p>Năm 2014, Tully và cộng sự đề xuất định nghĩa siêu đám bằng <em>dòng chuyển động</em> thay vì mật độ: dùng vận tốc riêng của hơn 8.000 thiên hà trong danh mục Cosmicflows-2, họ vạch ra mặt phân thuỷ mà bên trong đó các thiên hà chảy về cùng một điểm hút. Vùng chứa Ngân Hà, gọi là Laniakea, rộng khoảng 160 Mpc và chứa khoảng 10¹⁷ M☉, trong đó có Đám Xử Nữ. Theo tác giả, nhiều khả năng Laniakea chỉ là một phần của cấu trúc lớn hơn nữa. Phân tích mới hơn của Dupuy và Courtois (2023) dùng Cosmicflows-4 xác nhận kích thước của Laniakea và tách thêm năm siêu đám khác cũng theo kiểu phân thuỷ. Chính Tully và cộng sự cũng thừa nhận thuật ngữ “siêu đám” vốn chưa có định nghĩa chính xác, nên ranh giới Laniakea là một quy ước theo dòng chảy chứ không phải một vật thể tách biệt.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn và nghiên cứu hiện nay",
+      "html": "<p><strong>Phụ thuộc phương pháp.</strong> Cautun và cộng sự so sánh năm phương pháp. Thể tích khá ổn định giữa các phương pháp (chênh dưới 10%), còn phần khối lượng thì không: các phương pháp dựa trên mật độ cho sợi nhiều khối lượng hơn các phương pháp dựa trên vận tốc. Chỉ khoảng 60% thể tích của sợi được cả năm phương pháp cùng xếp vào sợi, trong khi 90% khối lượng của sợi thì cả năm cùng nhất trí.</p><p><strong>Mô phỏng chỉ có vật chất tối.</strong> Các con số trên bỏ qua khí và sao; tác động của vật chất thường (baryon) lên cấu trúc ở quy mô nhỏ cần mô phỏng thuỷ động lực học. Phân loại cũng có giới hạn phân giải: các tác giả dùng độ phân giải 0,4 h⁻¹ Mpc.</p><p><strong>Giới hạn của mô hình giải tích.</strong> Xấp xỉ Zel'dovich cho mật độ vô hạn tại điểm sụp đổ, chứng tỏ nó không còn đúng sau khi các dòng vật chất cắt nhau (shell-crossing); các cải tiến như mô hình kết dính (adhesion) khắc phục một phần.</p><p><strong>Quan sát.</strong> Euclid của ESA dự kiến chụp hơn 1,5 tỉ thiên hà trong 6 năm, phủ khoảng một phần ba bầu trời, nhằm lập bản đồ 3D phân bố vật chất tối. Đợt dữ liệu công bố ngày 19/3/2025 chứa 26 triệu thiên hà trong chỉ 0,1% bầu trời và theo nhóm công bố, bắt đầu gợi ra cách các thiên hà ấy tổ chức theo mạng vũ trụ. Việc đối chiếu cấu trúc đo được với bản đồ mô phỏng sẽ cho phép kiểm chứng các mô hình trên chặt hơn nhiều.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Mạng vũ trụ là thứ ta nhìn thấy trực tiếp.” Không: phần lớn mạng là vật chất tối; các thiên hà sáng chỉ đánh dấu thưa thớt các sợi và nút, và các bản mô phỏng đẹp mắt không phải ảnh chụp. “Void là chân không hoàn toàn.” Không: void mất trung bình khoảng 80% mật độ nhưng vẫn chứa khoảng 15% khối lượng. “Mạng đứng yên.” Không: vật chất chảy từ void sang tường, từ tường vào sợi, từ sợi vào nút, nên void thưa dần và các nút nặng dần."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Mạng vũ trụ gồm nút, sợi, tường, void; trong mô phỏng, sợi chứa khoảng 50% khối lượng trong cỡ 6% thể tích, còn void chiếm khoảng 77% thể tích với 15% khối lượng.",
+        "Mật độ trung bình của môi trường bằng f_M/f_V: sợi ≈ 8, tường ≈ 1,3, void ≈ 0,19 lần mức trung bình.",
+        "Xấp xỉ Zel'dovich cho ρ/ρ̄ = 1/∏(1 − Dλ_i): sụp đổ tạo tấm, rồi sợi, rồi nút; mô hình hỏng sau khi các dòng cắt nhau.",
+        "Số liệu phụ thuộc phương pháp phân loại và mô phỏng chỉ có vật chất tối; Euclid đang đo cấu trúc thật.",
+        "Laniakea (khoảng 160 Mpc, 10¹⁷ M☉) là một vùng định nghĩa theo dòng chuyển động, không phải một ranh giới tuyệt đối."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Cautun et al. 2014, The evolution of the cosmic web: <a href=\"https://arxiv.org/abs/1401.7866\">https://arxiv.org/abs/1401.7866</a></li><li>Bond, Kofman, Pogosyan 1996, How filaments are woven into the cosmic web: <a href=\"https://arxiv.org/abs/astro-ph/9512141\">https://arxiv.org/abs/astro-ph/9512141</a></li><li>Tully et al. 2014, The Laniakea supercluster of galaxies: <a href=\"https://arxiv.org/abs/1409.0880\">https://arxiv.org/abs/1409.0880</a></li><li>NASA Science — Dark Matter and Dark Energy: <a href=\"https://science.nasa.gov/universe/dark-matter-dark-energy/\">https://science.nasa.gov/universe/dark-matter-dark-energy/</a></li><li>Max Planck Society — First comprehensive data release of Euclid: <a href=\"https://www.mpg.de/24349746/euclid-data-release\">https://www.mpg.de/24349746/euclid-data-release</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Cautun et al. 2014, The evolution of the cosmic web",
+      "url": "https://arxiv.org/abs/1401.7866"
+    },
+    {
+      "label": "Bond, Kofman, Pogosyan 1996, How filaments are woven into the cosmic web",
+      "url": "https://arxiv.org/abs/astro-ph/9512141"
+    },
+    {
+      "label": "Tully et al. 2014, The Laniakea supercluster of galaxies",
+      "url": "https://arxiv.org/abs/1409.0880"
+    },
+    {
+      "label": "NASA Science — Dark Matter and Dark Energy",
+      "url": "https://science.nasa.gov/universe/dark-matter-dark-energy/"
+    },
+    {
+      "label": "Max Planck Society — First comprehensive data release of Euclid",
+      "url": "https://www.mpg.de/24349746/euclid-data-release"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1869
+}

@@ -1,0 +1,159 @@
+{
+  "id": "intro-scale__astronomy-what-is__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai con số, một vũ trụ, năm độ lệch chuẩn",
+      "html": "<p>Hằng số Hubble H₀ cho biết các thiên hà ở xa chạy ra xa nhanh đến đâu: cứ mỗi megaparsec (Mpc) khoảng cách, vận tốc lùi xa tăng thêm H₀ km/s. Đội Planck suy ra từ nền vi sóng vũ trụ, trong mô hình ΛCDM sáu tham số, giá trị H₀ = 67,4 ± 0,5 km/s/Mpc. Đội SH0ES đo trực tiếp bằng “thang khoảng cách” Cepheid–siêu tân tinh và thu H₀ = 73,04 ± 1,04 km/s/Mpc, và bài báo của họ mô tả độ chênh với dự đoán Planck+ΛCDM là khoảng 5σ.</p><p>Hai phép đo, mỗi phép đều tự nhận sai số chỉ cỡ 1–2% hoặc nhỏ hơn, nhưng không khớp nhau. Điều đó có nghĩa là một trong hai chưa tính đủ độ bất định, hoặc mô hình vũ trụ đang thiếu thứ gì đó, hoặc cả hai. Bài này không giải quyết “căng thẳng Hubble” — nó chưa được giải quyết — mà dùng nó để học cách <strong>phân loại và truyền độ bất định</strong> của một mô hình thiên văn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phân biệt sai số thống kê, sai số hệ thống và bất định của chính mô hình (cấu trúc mô hình, giả thiết).",
+        "Truyền sai số từ thị sai sang khoảng cách, và vì sao một độ lệch điểm không rất nhỏ vẫn quan trọng.",
+        "Tính độ lệch chuẩn (số σ) của một “căng thẳng” giữa hai phép đo và hiểu giới hạn của phép tính này.",
+        "Đọc các kết quả hiện nay về H₀ một cách phê phán, kể cả cách chọn mẫu làm đổi kết quả."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ba tầng bất định",
+      "html": "<p>Một phép đo thiên văn đi từ photon đến một con số qua nhiều bước, và mỗi bước có thể thêm bất định.</p><ul><li><strong>Sai số thống kê</strong>: ngẫu nhiên, giảm khi thu thêm dữ liệu (thường như 1/√N). Ví dụ: nhiễu photon.</li><li><strong>Sai số hệ thống</strong>: lệch có hướng, không giảm khi tăng N. Ví dụ: hiệu chuẩn điểm không, hiệu ứng bụi, thiên kiến chọn mẫu.</li><li><strong>Bất định mô hình</strong>: ta phải <em>giả sử</em> một hình thức toán học cho thực tại — ví dụ vũ trụ phẳng, mô hình ΛCDM sáu tham số, hay quan hệ chu kỳ–độ sáng của sao Cepheid. Nếu giả sử sai, ngay cả sai số thống kê và hệ thống nhỏ cũng không cứu được.</li></ul><p>Trường hợp H₀ minh hoạ cả ba. Giá trị 67,4 của Planck là kết quả “trong khuôn khổ” mô hình ΛCDM cơ sở: dữ liệu CMB được khớp với mô hình rồi H₀ là hệ quả. Giá trị 73,04 của SH0ES dựa vào chuỗi hiệu chuẩn: các điểm neo hình học (thị sai Gaia EDR3, sao đôi che khuất ở Mây Magellan Lớn, maser ở NGC 4258) chuẩn độ sáng Cepheid; Cepheid chuẩn các siêu tân tinh Ia; siêu tân tinh đo khoảng cách ra xa. Sai ở mắt xích nào cũng truyền sang kết quả cuối.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ thị sai đến khoảng cách: truyền sai số",
+      "html": "<p>Mắt xích nền móng là <strong>thị sai</strong> (parallax) ϖ: góc mà một ngôi sao gần dịch trên nền sao xa khi Trái Đất quay quanh Mặt Trời. Với ϖ tính bằng giây cung thì khoảng cách d = 1/ϖ tính bằng parsec. Gọi σ<sub>ϖ</sub> là sai số của ϖ, truyền sai số bậc nhất cho σ<sub>d</sub>/d = σ<sub>ϖ</sub>/ϖ. Nếu thị sai đo bị lệch một hằng số z (ϖ<sub>đo</sub> = ϖ<sub>thật</sub> + z), khoảng cách ước lượng lệch tương đối khoảng −z/ϖ.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Truyền sai số thị sai và độ lệch điểm không",
+      "latex": "\\begin{gathered} d = \\frac{1}{\\varpi} \\\\ \\sigma_d = \\left|\\frac{\\partial d}{\\partial \\varpi}\\right|\\sigma_\\varpi = \\frac{\\sigma_\\varpi}{\\varpi^{2}} \\;\\Rightarrow\\; \\frac{\\sigma_d}{d} = \\frac{\\sigma_\\varpi}{\\varpi} \\\\ \\varpi_{\\text{đo}} = \\varpi_{\\text{thật}} + z \\;\\Rightarrow\\; \\frac{\\delta d}{d} \\approx -\\frac{z}{\\varpi} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính số: sai số thống kê và điểm không của Gaia",
+      "html": "<p>Lindegren và cộng sự (Gaia EDR3) chỉ ra rằng thị sai quasar bị lệch khỏi giá trị không “vài chục micro giây cung” (µas) và độ lệch này phụ thuộc phi tuyến vào độ sáng, màu và vĩ độ hoàng đạo của nguồn. Hãy lấy z có độ lớn 20 µas = 0,020 mas làm ví dụ.</p><p><strong>Bước 1 — sai số thống kê.</strong> Một sao có ϖ = 5,00 ± 0,50 mas: d = 1/0,00500″ = 200 pc; σ<sub>d</sub>/d = 0,50/5,00 = 10%, tức σ<sub>d</sub> = 20 pc.</p><p><strong>Bước 2 — độ lệch điểm không.</strong> Với ϖ = 5,00 mas, |δd|/d ≈ 0,020/5,00 = 0,4%, nhỏ hơn nhiều so với 10% thống kê. Nhưng với một Cepheid có ϖ = 0,65 mas (xấp xỉ thị sai trung bình 650 µas của mẫu Cepheid Ngân Hà trong bài của Riess và cộng sự), |δd|/d ≈ 0,020/0,65 ≈ 3,1% — tương ứng độ lệch modul khoảng cách 5 log₁₀(1,031) ≈ 0,07 mag.</p><p><strong>Bước 3 — ý nghĩa cho H₀.</strong> Vì H₀ tỉ lệ nghịch với thang khoảng cách, lệch 1% khoảng cách kéo H₀ lệch khoảng 1% (≈ 0,7 km/s/Mpc quanh 73). Riess và cộng sự báo cáo rằng độ bất định 6 µas của điểm không, trên thị sai trung bình 650 µas, đóng góp 0,9% bất định cho hiệu chuẩn Cepheid Ngân Hà (6/650 ≈ 0,92%). Điểm không không bị “bỏ qua”; nó được mô hình hoá và lấy tích phân bù trong phân tích.</p><p><strong>Bước 4 — cái bẫy của phép nghịch đảo.</strong> Khi sai số tương đối của thị sai lớn, đảo ngược thị sai không cho khoảng cách không thiên lệch. Riess và cộng sự chỉ ra rằng nếu sai số khoảng cách &gt; 5%, biến đổi trực tiếp từ thị sai sang modul khoảng cách gây thiên lệch kiểu Lutz–Kelker, nên họ phân tích thẳng trong không gian thị sai; Luri và cộng sự (Gaia DR2) khuyến nghị coi ước lượng khoảng cách là bài toán suy luận, tốt nhất theo khung Bayes đầy đủ.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Sai lệch khoảng cách (%) do độ lệch điểm không 0,02 mas: 100 × 0,02 / ϖ (ϖ tính bằng mas)",
+      "sliderMin": 0.1,
+      "sliderMax": 10,
+      "sliderStep": 0.1,
+      "sliderFormula": "2 / x",
+      "sliderLabel": "Thị sai ϖ của nguồn",
+      "sliderUnit": "mas"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đo độ “căng thẳng” bằng số σ",
+      "html": "<p>Giả sử hai phép đo độc lập A và B của cùng một đại lượng, sai số Gauss không tương quan. Hiệu A − B có sai số √(σ<sub>A</sub>² + σ<sub>B</sub>²), nên số độ lệch chuẩn N<sub>σ</sub> của hiệu so với không là:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ lệch chuẩn của căng thẳng giữa hai phép đo",
+      "latex": "\\begin{gathered} N_\\sigma = \\frac{|H_A - H_B|}{\\sqrt{\\sigma_A^{2} + \\sigma_B^{2}}} \\\\ N_\\sigma = \\frac{73{,}04 - 67{,}4}{\\sqrt{1{,}04^{2} + 0{,}5^{2}}} = \\frac{5{,}64}{\\sqrt{1{,}3316}} = \\frac{5{,}64}{1{,}154} \\approx 4{,}9 \\\\ N_\\sigma = \\frac{73{,}04 - 70{,}39}{\\sqrt{1{,}04^{2} + 1{,}94^{2}}} \\approx \\frac{2{,}65}{2{,}20} \\approx 1{,}2 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đọc kết quả: sai số lớn hơn làm căng thẳng biến mất?",
+      "html": "<p>Dòng thứ hai ở trên cho ≈ 4,9σ, phù hợp con số “khoảng 5σ” trong bài báo của SH0ES. Dòng thứ ba so sánh SH0ES với ước lượng của chương trình CCHP (Freedman và cộng sự), H₀ = 70,39 ± 1,22 (thống kê) ± 1,33 (hệ thống) ± 0,70 (σ<sub>SN</sub>) km/s/Mpc từ nhánh đỏ khổng lồ (TRGB) với 24 siêu tân tinh hiệu chuẩn. Cộng theo bình phương: √(1,22² + 1,33² + 0,70²) ≈ 1,94, nên N<sub>σ</sub> chỉ khoảng 1,2. So với Planck (67,4 ± 0,5), CCHP lệch (70,39 − 67,4)/√(1,94² + 0,5²) ≈ 1,5σ. Ước lượng này không mâu thuẫn rõ ràng với cả hai.</p><p>Bài học: N<sub>σ</sub> phụ thuộc mạnh vào <em>ngân sách sai số</em>, mà ngân sách ấy chứa các phán đoán. Kéo thanh trượt dưới đây: nếu sai số của phép đo cục bộ là x thì căng thẳng với Planck bằng 5,64 / √(x² + 0,25) (kết quả f(x) là số σ). Ở x = 1,04 được 4,9σ; ở x = 2,5 chỉ còn khoảng 2,2σ.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Số σ của căng thẳng với Planck khi sai số phép đo cục bộ là x (km/s/Mpc), tâm tại 73,04",
+      "sliderMin": 0.5,
+      "sliderMax": 4,
+      "sliderStep": 0.1,
+      "sliderFormula": "5.64 / Math.sqrt(x^2 + 0.25)",
+      "sliderLabel": "Sai số của H₀ cục bộ",
+      "sliderUnit": "km/s/Mpc"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Một số ước lượng H₀ (km/s/Mpc) từ các bài báo Planck 2018, Freedman 2025, Riess 2022",
+      "caption": "Nguồn: arXiv:1807.06209 (Planck: 67,4 ± 0,5); arXiv:2408.06153 (CCHP: JAGB-JWST 67,80 ± 2,17 stat ± 1,64 sys; TRGB HST+JWST 70,39 ± 1,22 ± 1,33 ± 0,70); arXiv:2112.04510 (SH0ES: 73,04 ± 1,04). Cột chỉ vẽ giá trị trung tâm, không vẽ sai số.",
+      "chartData": [
+        {
+          "x": "Planck 2018 (ΛCDM)",
+          "y": 67.4
+        },
+        {
+          "x": "CCHP JAGB (JWST)",
+          "y": 67.8
+        },
+        {
+          "x": "CCHP TRGB (HST+JWST)",
+          "y": 70.39
+        },
+        {
+          "x": "SH0ES 2022",
+          "y": 73.04
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khi cách chọn mẫu đổi kết quả, và những điều chưa biết",
+      "html": "<p>Biểu đồ chỉ vẽ giá trị trung tâm; các sai số (ghi trong chú thích) lớn bằng khoảng cách giữa nhiều cột. Quan trọng hơn, cùng một phương pháp có thể cho kết quả khác nhau tuỳ mẫu. Li và cộng sự (2025) lập mẫu TRGB đầy đủ hơn gồm 35 thiên hà chủ và báo cáo H₀ trong khoảng 72,1–73,3 ± 1,8 tuỳ phương pháp; họ cho rằng giá trị thấp hơn của CCHP (70,4) liên quan đến cách chọn mẫu: 11 thiên hà bị loại khỏi bộ 24 sao cho riêng H₀ = 74,1, cao hơn khoảng 2σ so với mẫu được chọn. Đây là lập luận của một nhóm, và nhóm CCHP có thể có phản biện; chọn mẫu là một lựa chọn mô hình cần được công khai và kiểm tra.</p><p>Điều ta thực sự biết: nhiều phương pháp độc lập, với nhiều nhóm, cho kết quả trải từ khoảng 67 đến 74 km/s/Mpc; phép đo CMB phụ thuộc mô hình, phép đo thang khoảng cách phụ thuộc hiệu chuẩn. Điều ta chưa biết: sai lệch đến từ sai số hệ thống chưa nhận ra, hay từ vật lý mới ngoài ΛCDM. Đừng đọc “5σ” như “vật lý mới” — nó chỉ nói rằng, <em>với các giả thiết Gauss, độc lập, và ngân sách sai số đã nêu</em>, hai phép đo khó cùng đúng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Sai số = ai đó làm sai.” Không: sai số là phần bất định định lượng được của một phép đo đúng quy trình; điều nguy hiểm là sai số hệ thống chưa được nhận ra. “5σ nghĩa là chắc chắn có vật lý mới.” Không: N_σ chỉ đúng với các giả thiết thống kê (Gauss, độc lập) và ngân sách sai số hiện có; sai số hệ thống bị đánh giá thấp cũng cho N_σ lớn. “Giá trị chính xác hơn thì đúng hơn.” Không: độ chính xác (sai số nhỏ) khác độ đúng (không lệch hệ thống), và kết quả phụ thuộc mô hình có thể rất chính xác mà vẫn sai nếu mô hình sai."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Bất định có ba tầng: thống kê (giảm khi tăng dữ liệu), hệ thống (không giảm khi tăng dữ liệu), và bất định mô hình (giả thiết về hình thức của thực tại).",
+        "Với thị sai ϖ: σ_d/d = σ_ϖ/ϖ; độ lệch điểm không z gây lệch khoảng cách ≈ −z/ϖ, rất quan trọng với nguồn xa; đảo nghịch thị sai khi sai số lớn gây thiên lệch nên cần suy luận Bayes hoặc phân tích trong không gian thị sai.",
+        "N_σ = |H_A − H_B| / √(σ_A² + σ_B²): Planck (67,4 ± 0,5) và SH0ES (73,04 ± 1,04) lệch ≈ 4,9σ, còn CCHP (70,39 ± 1,94) chỉ lệch ≈ 1,2σ với SH0ES.",
+        "Căng thẳng Hubble chưa có lời giải; kết quả phụ thuộc cả ngân sách sai số lẫn cách chọn mẫu và mô hình."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Planck Collaboration (2018/2020) — Planck 2018 results. VI. Cosmological parameters: <a href=\"https://arxiv.org/abs/1807.06209\">https://arxiv.org/abs/1807.06209</a></li><li>Riess et al. (2022) — A Comprehensive Measurement of the Local Value of the Hubble Constant: <a href=\"https://arxiv.org/abs/2112.04510\">https://arxiv.org/abs/2112.04510</a></li><li>Freedman et al. (2025) — Status Report on the Chicago-Carnegie Hubble Program: <a href=\"https://arxiv.org/abs/2408.06153\">https://arxiv.org/abs/2408.06153</a></li><li>Li et al. (2025) — The Complete Sample of Available SNe Ia Luminosity Calibrations from the TRGB: <a href=\"https://arxiv.org/abs/2504.08921\">https://arxiv.org/abs/2504.08921</a></li><li>Lindegren et al. (2021) — Gaia EDR3: Parallax bias versus magnitude, colour, and position: <a href=\"https://arxiv.org/abs/2012.01742\">https://arxiv.org/abs/2012.01742</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Planck Collaboration — Planck 2018 results. VI. Cosmological parameters",
+      "url": "https://arxiv.org/abs/1807.06209"
+    },
+    {
+      "label": "Riess et al. (2022) — A Comprehensive Measurement of the Local Value of the Hubble Constant",
+      "url": "https://arxiv.org/abs/2112.04510"
+    },
+    {
+      "label": "Freedman et al. (2025) — Status Report on the Chicago-Carnegie Hubble Program",
+      "url": "https://arxiv.org/abs/2408.06153"
+    },
+    {
+      "label": "Li et al. (2025) — The Complete Sample of Available SNe Ia Luminosity Calibrations from the TRGB",
+      "url": "https://arxiv.org/abs/2504.08921"
+    },
+    {
+      "label": "Lindegren et al. (2021) — Gaia EDR3: Parallax bias versus magnitude, colour, and position",
+      "url": "https://arxiv.org/abs/2012.01742"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1699
+}

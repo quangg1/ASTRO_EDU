@@ -1,0 +1,127 @@
+{
+  "id": "intro-scale__universe-scale__researcher__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đếm sao mà không cần đếm",
+      "html": "<p>Có bao nhiêu ngôi sao trong Ngân Hà? Không ai đếm hết được — phần lớn bị bụi che hoặc quá mờ. Nhưng chỉ với một con số mà thiên văn học đã đo khá tốt (tổng khối lượng sao) và một giả định về khối lượng trung bình của một ngôi sao, bạn có thể ước lượng đáp số trong một phút, đúng đến khoảng một hệ số 2. Đó là tinh thần của <strong>ước lượng Fermi</strong>, theo tên nhà vật lý Enrico Fermi: không tìm con số chính xác, mà tìm <em>bậc độ lớn</em> đáng tin và biết mình sai tối đa bao nhiêu.</p><p>Với những đại lượng như Đơn Vị Thiên Văn (AU) hay Năm Ánh Sáng, kỹ năng này còn là công cụ kiểm tra: một sai sót lũy thừa mười trong bài báo hay trong code sẽ lộ ngay khi đối chiếu với ước lượng bằng đầu óc.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Quy trình Fermi: phân rã bài toán, gán giá trị cho từng thừa số, nhân lại và kiểm tra đơn vị.",
+        "Phân tích bất định: vì sao sai số của các thừa số cộng theo bình phương trong thang log.",
+        "Ba ví dụ có số: tự suy ra AU và năm ánh sáng, kiểm tra khoảng cách của Voyager 1, ước lượng số sao của Ngân Hà.",
+        "Giới hạn: sai số hệ thống, ranh giới định nghĩa và khi nào ước lượng Fermi thất bại."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quy trình và mô hình sai số",
+      "html": "<p>Các bước: (1) viết đại lượng cần tìm thành tích của những thừa số dễ ước lượng hơn; (2) gán cho mỗi thừa số một giá trị gần đúng cùng độ bất định; (3) nhân, theo dõi đơn vị; (4) đối chiếu với một ràng buộc độc lập. Hãy thuộc vài “mốc neo”: c ≈ 3 × 10⁸ m/s, một năm ≈ π × 10⁷ s ≈ 3,14 × 10⁷ s, 1 AU ≈ 1,5 × 10¹¹ m.</p><p>Nếu mỗi thừa số f<sub>i</sub> được biết đến một hệ số nhân/chia (ví dụ “sai ×/÷ 2”), thì ta nên làm việc với logarit: log₁₀ N là tổng các log₁₀ f<sub>i</sub>. Giả sử các sai số độc lập và không thiên lệch, bất định (độ lệch chuẩn tính theo dex, tức bậc mười) cộng theo kiểu bình phương như ở khối bên dưới, trong đó σ<sub>i</sub> là bất định của log₁₀ f<sub>i</sub>. Một sai số ×/÷ 2 ứng với σ = log₁₀ 2 ≈ 0,30 dex.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Ước lượng Fermi trong không gian logarit",
+      "latex": "\\begin{gathered} N=\\prod_{i=1}^{n} f_i \\;\\Longrightarrow\\; \\log_{10}N=\\sum_{i=1}^{n}\\log_{10}f_i \\\\ \\sigma_{\\log N}=\\sqrt{\\sum_{i=1}^{n}\\sigma_i^{2}},\\qquad \\text{hệ số bất định}=10^{\\sigma_{\\log N}} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ 1: tự suy ra AU và năm ánh sáng",
+      "html": "<p>AU: ánh sáng từ Mặt Trời tới Trái Đất mất khoảng 8 phút 19 giây ≈ 500 s. Khoảng cách ≈ 500 s × 3 × 10⁸ m/s = <strong>1,5 × 10¹¹ m</strong>. Giá trị chính xác theo IAU là 1,495979 × 10¹¹ m, nên ước lượng chỉ lệch khoảng 0,3%.</p><p>Năm ánh sáng: ≈ (π × 10⁷ s) × (3 × 10⁸ m/s) ≈ <strong>9,4 × 10¹⁵ m</strong>, so với giá trị 9,4607 × 10¹⁵ m — lệch khoảng 0,4%. Đổi sang AU: 9,4 × 10¹⁵ ÷ 1,5 × 10¹¹ ≈ <strong>6,3 × 10⁴ AU</strong>, trong khi giá trị thật là 63.241 AU. Cả ba kết quả đều đúng đến vài phần trăm chỉ với các “số neo” bạn thuộc lòng.</p><p>Hãy so với một phép làm tròn thô hơn: nếu làm tròn một ngày thành 10⁵ s thay vì 86.400 s, thì “1 ngày ánh sáng” ≈ 10⁵ s × 3 × 10⁵ km/s ÷ 1,5 × 10⁸ km = 200 AU, lệch khoảng 15% so với giá trị đúng 173 AU. Làm tròn có thể đổi lấy tốc độ, nhưng bạn cần biết mình đang bỏ bao nhiêu.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ 2: Voyager 1 đã đi bao xa?",
+      "html": "<p>NASA cho biết Voyager 1 phóng ngày 5/9/1977, hiện chuyển động với tốc độ khoảng 17,0 km/s so với Mặt Trời và vừa đạt khoảng cách một ngày ánh sáng ngày 18/11/2026. Từng bước ước lượng: 17,0 km/s × 3,156 × 10⁷ s/năm ≈ 5,4 × 10⁸ km/năm; chia cho 1,496 × 10⁸ km/AU ≈ <strong>3,6 AU/năm</strong>. Hành trình kéo dài khoảng 49,2 năm, nên khoảng cách dự đoán là 3,59 × 49,2 ≈ <strong>176 AU</strong>.</p><p>Một ngày ánh sáng chính xác là 86.400 s × 299.792 km/s ÷ 1,496 × 10⁸ km/AU ≈ 173,1 AU. Ước lượng lệch chỉ khoảng 2%. Lưu ý trung thực: vận tốc của tàu không hằng số (nó nhận thêm tốc độ khi bay qua Sao Mộc và Sao Thổ, rồi chậm dần vì lực hấp dẫn Mặt Trời), nên sự trùng khớp này tốt hơn mức ta có quyền kỳ vọng; vận tốc trung bình thật cả hành trình là 173,1 ÷ 49,2 ≈ 3,52 AU/năm. Hãy thử trượt số năm bên dưới.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Khoảng cách ước lượng của Voyager 1 (AU) sau x năm, với 3,586 AU/năm (17,0 km/s)",
+      "sliderMin": 0,
+      "sliderMax": 60,
+      "sliderStep": 0.1,
+      "sliderFormula": "3.586*x",
+      "sliderLabel": "Thời gian từ khi phóng",
+      "sliderUnit": "năm → kết quả là AU"
+    },
+    {
+      "type": "image",
+      "title": "Voyager 1 chạm mốc một ngày ánh sáng",
+      "imageUrl": "https://images-assets.nasa.gov/image/NHQ202611170013/NHQ202611170013~medium.jpg",
+      "caption": "Toà nhà Empire State được chiếu sáng màu vàng ngày 17/11/2026 để mừng Voyager 1 sắp vượt mốc một ngày ánh sáng. Ảnh: NASA/Bill Ingalls (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ 3: Ngân Hà có bao nhiêu sao?",
+      "html": "<p>Bland-Hawthorn và Gerhard (2016) tổng hợp tổng khối lượng sao của Ngân Hà vào khoảng M<sub>★</sub> = 5 ± 1 × 10¹⁰ M<sub>☉</sub> (một số ước tính khác cho 6 ± 1 × 10¹⁰). Chia cho khối lượng trung bình mỗi sao, cỡ 0,4 M<sub>☉</sub> (giả định của bài này: đa số sao là sao lùn đỏ nhẹ hơn Mặt Trời): N ≈ 5 × 10¹⁰ ÷ 0,4 ≈ <strong>1,25 × 10¹¹ sao</strong>.</p><p>Ngân sách sai số: tổng khối lượng sai ±20% tương ứng σ ≈ 0,09 dex; khối lượng trung bình là thừa số mờ nhất, giả sử sai hệ số 1,6, tương ứng σ ≈ 0,20 dex. Hợp lại: σ = √(0,09² + 0,20²) ≈ 0,22 dex, tức hệ số ×/÷ 1,66. Vậy N ≈ 1,25 × 10¹¹ nằm trong khoảng 7,5 × 10¹⁰ đến 2,1 × 10¹¹. Nếu dùng M<sub>★</sub> = 6 × 10¹⁰, ta được 1,5 × 10¹¹, vẫn trong khoảng đó.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Hệ số bất định tổng khi có n thừa số độc lập, mỗi thừa số sai ×/÷ 2: 10^(0,301·√n)",
+      "sliderMin": 1,
+      "sliderMax": 12,
+      "sliderStep": 1,
+      "sliderFormula": "Math.pow(10,0.301*Math.sqrt(x))",
+      "sliderLabel": "Số thừa số n",
+      "sliderUnit": "(kết quả là hệ số ×/÷)"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn của ước lượng Fermi",
+      "html": "<p><strong>Sai số hệ thống không triệt tiêu.</strong> Công thức cộng bình phương chỉ đúng khi sai số độc lập và không thiên lệch. Nếu bạn luôn làm tròn lên, sai số cộng thẳng chứ không cộng bình phương: chênh lệch 5 và 6 × 10¹⁰ ở trên cho thấy các “phương pháp hợp lý” vẫn có thể bất đồng nhiều hơn sai số công bố.</p><p><strong>Câu hỏi phải xác định rõ.</strong> “Có bao nhiêu thiên hà trong vũ trụ quan sát được?” phụ thuộc vào việc đếm thiên hà nhỏ đến mức nào. Conselice và cộng sự (2016) ước lượng khoảng 2 × 10¹² thiên hà (với khối lượng sao trên 10⁶ M<sub>☉</sub>), gần gấp mười lần số thiên hà ta đếm được trong một khảo sát toàn trời sâu như Hubble Ultra Deep Field. Con số khác nhau chủ yếu vì định nghĩa và độ sâu, không phải vì ai đó tính sai.</p><p><strong>Thừa số không có ràng buộc.</strong> Khi một thừa số trong chuỗi chưa có dữ liệu — như vài thừa số của những phương trình kiểu Drake — σ của nó có thể là nhiều dex, và theo công thức trên σ tổng nhanh chóng vượt khả năng kết luận. Ước lượng Fermi khi đó là cách trình bày sự thiếu hiểu biết, không phải cách xoá nó.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "(1) “Ước lượng Fermi là đoán mò”: không, mỗi thừa số phải có lý do và độ bất định ghi rõ. (2) “Sai số luôn tự triệt tiêu”: chỉ khi chúng độc lập và không thiên lệch; sai số hệ thống, như làm tròn luôn lên, thì cộng dồn. (3) “Có nhiều thừa số thì chính xác hơn”: ngược lại, mỗi thừa số thêm vào làm bất định tăng (xem thanh trượt: 4 thừa số ×/÷ 2 cho ×/÷ khoảng 4). (4) “Số liệu đã làm tròn nên vô nghĩa”: nếu đúng bậc độ lớn và có sai số kèm theo thì rất hữu ích."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Ước lượng Fermi: viết đại lượng thành tích các thừa số, gán giá trị và bất định, nhân lại, đối chiếu độc lập.",
+        "Trong log₁₀, bất định của các thừa số độc lập cộng bình phương; mỗi thừa số ×/÷ 2 ứng với 0,30 dex.",
+        "Các phép kiểm tra: AU ≈ 500 s × c ≈ 1,5 × 10¹¹ m; năm ánh sáng ≈ π × 10⁷ s × c ≈ 9,4 × 10¹⁵ m ≈ 6,3 × 10⁴ AU; Voyager 1 ở một ngày ánh sáng ≈ 173 AU.",
+        "Số sao trong Ngân Hà ≈ 1,25 × 10¹¹ (×/÷ 1,66), và sai số hệ thống cùng định nghĩa mơ hồ thường lớn hơn sai số thống kê."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Bland-Hawthorn &amp; Gerhard 2016 — The Galaxy in Context: <a href=\"https://arxiv.org/abs/1602.07702\">https://arxiv.org/abs/1602.07702</a></li><li>Conselice et al. 2016 — The Evolution of Galaxy Number Density at z &lt; 8: <a href=\"https://arxiv.org/abs/1607.03909\">https://arxiv.org/abs/1607.03909</a></li><li>NASA Science — Voyager 1: <a href=\"https://science.nasa.gov/mission/voyager/voyager-1/\">https://science.nasa.gov/mission/voyager/voyager-1/</a></li><li>Observatoire de Paris/SYRTE — IAU 2012 Resolution B2 (định nghĩa AU): <a href=\"https://syrte.obspm.fr/IAU_resolutions/Sumredef_au.html\">https://syrte.obspm.fr/IAU_resolutions/Sumredef_au.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Bland-Hawthorn & Gerhard 2016 — The Galaxy in Context",
+      "url": "https://arxiv.org/abs/1602.07702"
+    },
+    {
+      "label": "Conselice et al. 2016 — The Evolution of Galaxy Number Density at z < 8",
+      "url": "https://arxiv.org/abs/1607.03909"
+    },
+    {
+      "label": "NASA Science — Voyager 1",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-1/"
+    },
+    {
+      "label": "Observatoire de Paris/SYRTE — IAU 2012 Resolution B2 (định nghĩa AU)",
+      "url": "https://syrte.obspm.fr/IAU_resolutions/Sumredef_au.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1441
+}

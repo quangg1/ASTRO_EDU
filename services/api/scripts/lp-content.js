@@ -9,9 +9,11 @@
  *       Kiểm tra id, section, dữ liệu chart/math/slider, ảnh, nguồn, số từ; in độ phủ từng module.
  *   node scripts/lp-content.js --stamp [moduleId|lessonId …]
  *       Ghi lại wordCount (và reviewedAt nếu thiếu) cho file nội dung.
+ *   node scripts/lp-content.js --show <lessonId|nodeId prefix|moduleId> …
+ *       In bối cảnh bài (khái niệm, sceneContext, bài anh em, khoảng số từ).
  *   node scripts/lp-content.js --find-image "<từ khoá tiếng Anh>" [--limit 6]
  *       Tìm ảnh NASA, kiểm tra URL ~medium/~small còn tải được, in JSON để chọn.
- *   node scripts/lp-content.js --apply-json
+ *   node scripts/lp-content.js --apply-json [moduleId|lessonId …]
  *       Gộp sections + body (sinh lại) vào data/learningPathDefault.json.
  *   node scripts/lp-content.js --apply-db [--yes]
  *       (Cần MONGODB_URI) sao lưu doc learningpaths slug=main ra JSON, rồi chỉ cập nhật các bài
@@ -196,8 +198,40 @@ function checkHtml(html, where, errors) {
   }
 }
 
+let katexLib;
+function getKatex() {
+  if (katexLib !== undefined) return katexLib;
+  katexLib = null;
+  for (const p of ['katex', path.join(__dirname, '../../../client/node_modules/katex')]) {
+    try {
+      katexLib = require(p);
+      break;
+    } catch {
+      /* thử đường dẫn tiếp theo */
+    }
+  }
+  return katexLib;
+}
+
 function checkLatex(latex, where, errors) {
   if (!String(latex || '').trim()) return errors.push(`${where}: latex rỗng`);
+  if (/[\r\n]/.test(String(latex).trim())) {
+    errors.push(`${where}: latex phải nằm trên 1 dòng (client tự chèn \\\\ giữa các dòng, KaTeX ở display mode sẽ nối chúng lại) — nhiều dòng thì dùng \\begin{gathered} … \\\\ … \\end{gathered} trên cùng một dòng`);
+  }
+  const katex = getKatex();
+  if (katex) {
+    // Giống MathBlock phía client: tách dòng, dòng không có ký hiệu toán → \text{…}.
+    const norm = String(latex).split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) => (/[=^_\\{}+\-*/()[\]<>]/.test(l) ? l : `\\text{${l}}`)).join(' \\\\ ');
+    const warn = console.warn;
+    console.warn = () => {}; // KaTeX cảnh báo thiếu số đo ký tự tiếng Việt — vô hại
+    try {
+      katex.renderToString(norm, { throwOnError: true, displayMode: true, strict: 'ignore' });
+    } catch (e) {
+      errors.push(`${where}: KaTeX không render được (${String(e.message).slice(0, 120)})`);
+    } finally {
+      console.warn = warn;
+    }
+  }
   if (/\$/.test(latex)) errors.push(`${where}: latex không dùng ký hiệu $`);
   let depth = 0;
   for (let i = 0; i < latex.length; i += 1) {
@@ -563,9 +597,38 @@ async function runFindImage(query, limit) {
   return 0;
 }
 
-function runApplyJson() {
+
+/** In thông tin bài (tiêu đề, node, khái niệm, sceneContext, bài anh em) để người viết nắm bối cảnh. */
+function runShow(filters) {
   const { seed, lessons } = loadSeed();
-  const entries = loadEntries(listContentFiles(), lessons);
+  const concepts = new Map(readJson(path.join(__dirname, '../data/concepts.json')).map((c) => [c.id, c]));
+  const nodeTitles = new Map();
+  for (const m of seed.modules) for (const n of m.nodes) nodeTitles.set(n.id, { node: n.titleVi, module: m.titleVi, moduleId: m.id });
+  const ids = [...lessons.keys()].filter((id) => filters.some((f) => id === f || id.startsWith(`${f}__`) || lessons.get(id).moduleId === f));
+  for (const id of ids) {
+    const info = lessons.get(id);
+    const l = info.lesson;
+    const t = nodeTitles.get(info.nodeId);
+    console.log(`\n=== ${id}`);
+    console.log(`Module: ${t.module} (${t.moduleId}) | Node: ${t.node} | Depth: ${info.depth}`);
+    console.log(`Tiêu đề bài: ${l.titleVi}`);
+    console.log('Khái niệm (id: tên Việt) — dùng đúng thuật ngữ này trong bài để app tô sáng liên kết:');
+    for (const cid of l.conceptIds || []) {
+      const c = concepts.get(cid);
+      console.log(`  - ${cid}: ${c ? c.title : '(không có trong concepts.json)'}`);
+    }
+    console.log(`sceneContext: ${l.sceneContext ? JSON.stringify(l.sceneContext) : '(không có)'}`);
+    const sibs = [];
+    for (const [sid, si] of lessons) if (si.nodeId === info.nodeId && sid !== id) sibs.push(`${si.depth}: ${si.lesson.titleVi}`);
+    console.log(`Các bài khác trong node (tránh lặp nội dung): ${sibs.join(' | ')}`);
+    console.log(`Khoảng số từ: ${WORD_RANGE[info.depth].join('–')}`);
+  }
+  return 0;
+}
+
+function runApplyJson(filters = []) {
+  const { seed, lessons } = loadSeed();
+  const entries = loadEntries(selectFiles(filters), lessons);
   let applied = 0;
   const skipped = [];
   for (const e of entries) {
@@ -672,6 +735,7 @@ async function main() {
   const positional = argv.filter((a) => !a.startsWith('--'));
   if (flags.has('--check')) return runCheck(positional, { verify: flags.has('--verify-urls') });
   if (flags.has('--stamp')) return runStamp(positional);
+  if (flags.has('--show')) return runShow(positional);
   if (flags.has('--find-image')) {
     const li = argv.indexOf('--limit');
     const limit = li >= 0 ? Number(argv[li + 1]) || 6 : 6;
@@ -679,7 +743,7 @@ async function main() {
     if (!q) throw new Error('Dùng: --find-image "<từ khoá>"');
     return runFindImage(q, limit);
   }
-  if (flags.has('--apply-json')) return runApplyJson();
+  if (flags.has('--apply-json')) return runApplyJson(positional);
   if (flags.has('--apply-db')) return runApplyDb({ yes: flags.has('--yes') });
   console.log('Dùng: --check [--verify-urls] | --stamp | --find-image "<q>" | --apply-json | --apply-db [--yes]');
   return 0;

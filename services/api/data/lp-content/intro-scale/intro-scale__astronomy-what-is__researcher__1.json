@@ -1,0 +1,164 @@
+{
+  "id": "intro-scale__astronomy-what-is__researcher__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chiếc lưới chỉ giữ lại những con cá to",
+      "html": "<p>Một người đánh cá giăng lưới mắt 5 cm, kéo lên, đo và kết luận: “Cá trong hồ này đều dài trên 5 cm.” Ta thấy ngay chỗ sai: lưới không bắt được cá nhỏ. Nhưng trong thiên văn học, “lưới” kín đáo hơn nhiều — một giới hạn độ nhạy, một hướng nhìn, một khoảng bước sóng, một cách chọn mục tiêu — và rất dễ quên là nó đang lọc dữ liệu.</p><p>Một ví dụ gần: theo bảng đếm của NASA Exoplanet Archive, trong 6.476 ngoại hành tinh đã xác nhận, 4.801 hành tinh (≈ 74%) được tìm bằng phương pháp chuyển tiếp. Không ai tin rằng đa số hành tinh trong Ngân Hà <em>tự nhiên</em> thuộc loại dễ thấy bằng chuyển tiếp; đó là dấu vết của chiếc lưới. Bài này định lượng ba hiệu ứng như thế — <strong>thiên kiến quan sát</strong>, hiệu ứng chọn lọc và thiên kiến Malmquist — và chỉ cách chúng làm sai lệch ước lượng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phân biệt thiên kiến chọn mẫu (hiệu ứng chọn lọc) với sai số đo, và vì sao tăng cỡ mẫu không loại bỏ nó.",
+        "Dùng độ sáng biểu kiến và độ sáng tuyệt đối để tính khoảng cách tối đa của mẫu giới hạn theo độ sáng và hiệu ứng thể tích.",
+        "Suy ra thiên kiến Malmquist: ⟨M⟩ = M₀ − 1,38σ², và tính ảnh hưởng của nó lên khoảng cách.",
+        "Ước lượng xác suất chuyển tiếp ≈ R★/a và hiểu vì sao danh mục ngoại hành tinh không phải một cuộc điều tra dân số."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mẫu giới hạn theo thông lượng và hiệu ứng thể tích",
+      "html": "<p><strong>Độ sáng biểu kiến</strong> m là độ sáng ta đo được từ Trái Đất; <strong>độ sáng tuyệt đối</strong> M là độ sáng nếu thiên thể ở cách 10 pc. Hai đại lượng liên hệ qua khoảng cách d (pc) bằng modul khoảng cách m − M = 5 log₁₀(d/10 pc). Thang độ sáng ngược: số càng nhỏ càng sáng.</p><p>Một khảo sát chỉ ghi nhận nguồn có m ≤ m<sub>lim</sub> (giới hạn độ nhạy). Với mỗi loại sao có M cho trước, khoảng cách tối đa có thể thấy là d<sub>max</sub>; vì khối không gian khảo sát tỉ lệ d³, sao càng sáng thì “thể tích hiệu dụng” càng lớn.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Khoảng cách tối đa và tỉ số thể tích khảo sát",
+      "latex": "\\begin{gathered} d_{\\max} = 10^{\\,(m_{\\lim} - M + 5)/5}\\ \\text{pc} \\\\ V_{\\max} \\propto d_{\\max}^{3} \\propto 10^{\\,0{,}6\\,(m_{\\lim}-M)} \\\\ \\frac{V_1}{V_2} = 10^{\\,0{,}6\\,(M_2 - M_1)} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính số: sao sáng chiếm ưu thế trong mẫu",
+      "html": "<p>Lấy giới hạn m<sub>lim</sub> = 12. Một sao có M = 0 sẽ thấy được tới d<sub>max</sub> = 10<sup>(12−0+5)/5</sup> = 10<sup>3,4</sup> ≈ 2.512 pc. Một sao giống Mặt Trời, có độ sáng tuyệt đối thị giác M = +4,83 (theo Bảng dữ liệu Mặt Trời của NASA), chỉ thấy được tới d<sub>max</sub> = 10<sup>(12−4,83+5)/5</sup> = 10<sup>2,434</sup> ≈ 272 pc.</p><p>Tỉ số thể tích là (2.512/272)³ ≈ 9,24³ ≈ 790; kiểm tra bằng công thức 10<sup>0,6 × 4,83</sup> = 10<sup>2,898</sup> ≈ 790. Nghĩa là nếu hai loại sao có mật độ không gian như nhau, một mẫu giới hạn theo độ sáng sẽ chứa <strong>khoảng 790 sao sáng (M = 0) trên mỗi sao giống Mặt Trời</strong>. Chênh lệch 4,83 mag giữa chúng đủ để mẫu quan sát không còn đại diện cho dân số thật. Muốn có dân số thật, phải chia mỗi nguồn cho thể tích hiệu dụng V<sub>max</sub> của nó (phương pháp 1/V<sub>max</sub>).</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thiên kiến Malmquist",
+      "html": "<p>Giả sử một loại “nến chuẩn” có độ sáng tuyệt đối phân bố Gauss quanh M₀ với độ rộng σ. Nếu ta dùng M₀ để suy ra khoảng cách của các sao ở cùng độ sáng biểu kiến m, mẫu giới hạn theo thông lượng sẽ có <em>nhiều sao sáng hơn mức trung bình</em> (vì sao sáng nhìn thấy từ xa hơn, nơi có nhiều sao hơn). Hiệu ứng này do Malmquist (1922) mô tả — tổng quát hoá kết quả của Eddington ứng với mật độ không gian không đổi — và là thiên kiến chọn mẫu, không phải lỗi của máy đo: nó vẫn còn với một thiết bị hoàn hảo, và không giảm khi tăng số sao.</p><p>Teerikorpi (2015) viết công thức cho độ lệch trung bình của độ sáng tuyệt đối trong vũ trụ nói chung là ⟨M⟩<sub>m</sub> − M₀ = −σ² d ln a(m)/dm, với a(m) là số đếm theo độ sáng biểu kiến. Trong trường hợp đơn giản nhất, mật độ không gian đều, không có bụi, ta có thể suy trực tiếp như sau.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Suy dẫn thiên kiến Malmquist (mật độ đều, phân bố Gauss)",
+      "latex": "\\begin{gathered} \\text{Số sao có } M \\text{ ở độ sáng } m:\\quad d^{2}\\,\\frac{dd}{dm} \\propto d^{3} \\propto 10^{\\,0{,}6\\,(m-M)} \\\\ P(M \\mid m) \\propto \\exp\\!\\left[-\\frac{(M-M_0)^{2}}{2\\sigma^{2}}\\right]\\,10^{-0{,}6\\,M} \\\\ P(M \\mid m) \\propto \\exp\\!\\left[-\\frac{(M-M_0)^{2}}{2\\sigma^{2}} - 0{,}6\\ln 10\\, M\\right] \\\\ \\Rightarrow\\ \\langle M\\rangle_m = M_0 - 0{,}6\\ln 10\\ \\sigma^{2} \\approx M_0 - 1{,}38\\,\\sigma^{2} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính số: khoảng cách bị đánh giá thấp",
+      "html": "<p>Bước hoàn thiện bình phương trong số mũ cho một phân bố Gauss mới có cùng σ nhưng tâm dịch về phía sao sáng hơn (số M nhỏ hơn) một lượng 0,6 ln 10 × σ² ≈ 1,382σ². Điều kiện áp dụng: mẫu đủ đầy ở độ sáng đang xét (chưa chạm giới hạn m<sub>lim</sub>), mật độ không gian đều, không có hấp thụ bụi, phân bố độ sáng Gauss.</p><p><strong>Ví dụ.</strong> Một loại nến chuẩn có M₀ = 0,00 và σ = 0,5 mag; ta đo m = 10,0 cho một sao trong mẫu. Dùng M₀: d = 10<sup>(10−0+5)/5</sup> = 10<sup>3</sup> = 1.000 pc. Nhưng độ sáng tuyệt đối trung bình của các sao ở m = 10 là ⟨M⟩ = 0 − 1,382 × 0,25 ≈ −0,35 mag. Khoảng cách đúng trung bình là 10<sup>(10+0,35+5)/5</sup> = 10<sup>3,069</sup> ≈ 1.172 pc — nghĩa là phép suy khoảng cách bằng M₀ đã <strong>đánh giá thấp khoảng cách khoảng 15%</strong> (1.000/1.172 ≈ 0,85, hay 1.172/1.000 ≈ 1,17).</p><p>Thiên kiến tăng nhanh theo σ²: σ = 1 mag cho −1,38 mag, tức khoảng cách đúng gấp 10<sup>0,2764</sup> ≈ 1,89 lần khoảng cách suy từ M₀. Kéo thanh trượt dưới đây (f(x) = 1,382 x² là độ lệch ⟨M⟩ − M₀ tính bằng mag, âm nghĩa là sáng hơn).</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Độ lớn thiên kiến Malmquist |⟨M⟩ − M₀| = 1,382 σ² (mag) theo độ rộng σ của phân bố độ sáng tuyệt đối (mag)",
+      "sliderMin": 0,
+      "sliderMax": 1.5,
+      "sliderStep": 0.05,
+      "sliderFormula": "1.382 * x^2",
+      "sliderLabel": "Độ rộng σ của độ sáng tuyệt đối",
+      "sliderUnit": "mag"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hiệu ứng chọn lọc trong săn ngoại hành tinh",
+      "html": "<p>Các thiên kiến không chỉ đến từ độ sáng. Với phương pháp chuyển tiếp, một hành tinh chỉ được phát hiện nếu quỹ đạo của nó tình cờ nằm sao cho hành tinh đi ngang đĩa sao theo hướng nhìn của ta. Với quỹ đạo tròn và R<sub>p</sub> ≪ R★, xác suất hình học là p ≈ R★/a; Winn (2010) viết dạng thực hành p ≈ 0,005 (R★/R☉)(a/1 AU)<sup>−1</sup>.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Xác suất chuyển tiếp hình học",
+      "latex": "p_{\\text{chuyển tiếp}} \\approx \\frac{R_\\star}{a} \\approx 0{,}005\\left(\\frac{R_\\star}{R_\\odot}\\right)\\left(\\frac{a}{1\\ \\text{AU}}\\right)^{-1}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: Trái Đất và “Sao Mộc nóng” quanh sao giống Mặt Trời",
+      "html": "<p>Bán kính Mặt Trời là 695.700 km (NASA), 1 AU = 149,6 triệu km, nên R☉/1 AU = 695.700/149.600.000 ≈ 0,00465, tức xác suất chuyển tiếp của một hành tinh ở a = 1 AU quanh sao giống Mặt Trời chỉ khoảng <strong>0,47%</strong>. Với một hành tinh ở a = 0,05 AU, xác suất là 0,00465/0,05 ≈ <strong>9,3%</strong> — gấp 20 lần. Winn lưu ý rằng gần như mọi hành tinh chuyển tiếp biết đến lúc bấy giờ có chu kỳ dưới 10 ngày chính vì xác suất chuyển tiếp giảm theo khoảng cách quỹ đạo.</p><p>Ngoài xác suất hình học, tín hiệu của hành tinh gần sao cũng dễ thấy hơn vì xảy ra thường xuyên. Biểu đồ dưới đây cho thấy cơ cấu số hành tinh theo phương pháp phát hiện (NASA Exoplanet Archive, tổng 6.476). “Khác” gồm 74 hành tinh phát hiện bằng đo thiên văn, thay đổi thời gian chuyển tiếp, thời gian xung, và các phương pháp hiếm. Nhận xét: tỉ lệ của mỗi phương pháp phản ánh <em>độ nhạy của phương pháp</em>, không phải tỉ lệ các loại hành tinh trong tự nhiên.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "pie",
+      "title": "Số ngoại hành tinh xác nhận theo phương pháp phát hiện (tổng 6.476) — NASA Exoplanet Archive",
+      "caption": "Nguồn: NASA Exoplanet Archive, bảng đếm theo phương pháp phát hiện (truy cập tháng 12/2026). Chuyển tiếp 4.801; vận tốc xuyên tâm 1.206; vi thấu kính 296; chụp ảnh trực tiếp 99; khác 74.",
+      "chartData": [
+        {
+          "name": "Chuyển tiếp",
+          "value": 4801
+        },
+        {
+          "name": "Vận tốc xuyên tâm",
+          "value": 1206
+        },
+        {
+          "name": "Vi thấu kính",
+          "value": 296
+        },
+        {
+          "name": "Chụp ảnh trực tiếp",
+          "value": 99
+        },
+        {
+          "name": "Khác",
+          "value": 74
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đối phó với thiên kiến, và giới hạn",
+      "html": "<p>Không có cách “xoá” thiên kiến sau khi mẫu đã chọn; ta chỉ có thể <em>mô hình hoá</em> nó. Thực hành chung gồm: định nghĩa tường minh hàm chọn lọc (xác suất một nguồn có đặc tính cho trước lọt vào mẫu); cắt mẫu ở vùng đủ đầy; trọng số 1/V<sub>max</sub>; chèn tín hiệu giả vào dữ liệu thật rồi xem phần mềm lấy lại được bao nhiêu (kiểm tra “chèn và thu hồi”); và suy luận phân cấp Bayes ước lượng đồng thời dân số và hàm chọn lọc.</p><p>Các giới hạn cần nhớ: công thức −1,38σ² chỉ đúng trong điều kiện lý tưởng ở trên; trong thực tế mật độ không đều (cấu trúc quy mô lớn), có bụi hấp thụ, phân bố độ sáng không Gauss, và sai số đo cũng tạo thêm thiên kiến kiểu Eddington. Thiên kiến chọn mẫu đã được thảo luận rộng rãi trong việc xác định thang khoảng cách ngoài thiên hà (xem tổng quan của Teerikorpi, 1997) — nối với bài trước về bất định mô hình: một sai lệch hệ thống nhỏ trong thang khoảng cách có thể thành một “căng thẳng” trong H₀.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Thiên kiến Malmquist là lỗi của máy đo.” Không: nó là hệ quả thống kê của việc chọn mẫu theo thông lượng, vẫn tồn tại với thiết bị hoàn hảo. “Có nhiều dữ liệu hơn thì thiên kiến sẽ mất.” Không: tăng N chỉ giảm phương sai; thiên kiến chọn mẫu không đổi, thậm chí lộ rõ hơn. “Danh mục những gì ta tìm thấy là bức tranh của vũ trụ.” Không: mỗi danh mục là tích của dân số thật và hàm chọn lọc; muốn nói về dân số phải hiệu chỉnh cho hàm chọn lọc."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Mẫu giới hạn theo thông lượng chỉ thấy được d ≤ d_max = 10^((m_lim − M + 5)/5) pc; thể tích tỉ lệ 10^(0,6(m_lim − M)), nên sao sáng chiếm ưu thế (ví dụ ≈ 790 : 1 giữa M = 0 và M = +4,83 ở m_lim = 12).",
+        "Thiên kiến Malmquist (mật độ đều, phân bố Gauss): ⟨M⟩ = M₀ − 0,6 ln10 σ² ≈ M₀ − 1,38σ²; với σ = 0,5 mag, khoảng cách bị đánh giá thấp khoảng 15–17% nếu dùng M₀.",
+        "Xác suất chuyển tiếp p ≈ R★/a ≈ 0,47% ở 1 AU và ≈ 9,3% ở 0,05 AU quanh sao giống Mặt Trời; 74% trong 6.476 hành tinh xác nhận được tìm bằng chuyển tiếp.",
+        "Thiên kiến không giảm khi tăng cỡ mẫu; cần mô hình hàm chọn lọc, trọng số 1/V_max, kiểm tra chèn–thu hồi và suy luận phân cấp."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Teerikorpi (2015) — Eddington-Malmquist bias in a cosmological context: <a href=\"https://arxiv.org/abs/1503.02812\">https://arxiv.org/abs/1503.02812</a></li><li>Teerikorpi (1997) — Observational selection bias affecting the determination of the extragalactic distance scale (NED): <a href=\"https://ned.ipac.caltech.edu/level5/March03/Teerikorpi/Teerikorpi3_1.html\">https://ned.ipac.caltech.edu/level5/March03/Teerikorpi/Teerikorpi3_1.html</a></li><li>Winn (2010) — Transits and Occultations: <a href=\"https://arxiv.org/abs/1001.2010\">https://arxiv.org/abs/1001.2010</a></li><li>NASA Exoplanet Archive — Exoplanet and Candidate Statistics: <a href=\"https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html\">https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html</a></li><li>NASA NSSDCA — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Teerikorpi (2015) — Eddington-Malmquist bias in a cosmological context",
+      "url": "https://arxiv.org/abs/1503.02812"
+    },
+    {
+      "label": "Teerikorpi (1997) — Observational selection bias affecting the determination of the extragalactic distance scale (NED)",
+      "url": "https://ned.ipac.caltech.edu/level5/March03/Teerikorpi/Teerikorpi3_1.html"
+    },
+    {
+      "label": "Winn (2010) — Transits and Occultations",
+      "url": "https://arxiv.org/abs/1001.2010"
+    },
+    {
+      "label": "NASA Exoplanet Archive — Exoplanet and Candidate Statistics",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html"
+    },
+    {
+      "label": "NASA NSSDCA — Sun Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1734
+}

@@ -1,0 +1,100 @@
+{
+  "id": "intro-scale__astronomy-what-is__beginner__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một ngành, rất nhiều ngăn kéo",
+      "html": "<p>Nếu <strong>Thiên Văn Học</strong> là một thư viện, thì chắc chắn nó không chỉ có một kệ sách. Có người dành cả đời đo xem một ngôi sao nhích đi bao nhiêu trên nền trời. Có người tìm phân tử trong những đám mây khí lạnh giữa các vì sao. Có người hỏi: toàn bộ vũ trụ bắt đầu thế nào và sẽ ra sao?</p><p>Tất cả họ đều là nhà thiên văn, nhưng câu hỏi, công cụ và cách suy nghĩ khác nhau. Bài này đưa bạn đi một vòng quanh các “ngăn kéo” chính để lần sau gặp một tên ngành lạ, bạn biết nó đang nói về điều gì.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Thiên văn học được chia nhánh theo hai cách: theo đối tượng nghiên cứu và theo cách quan sát hoặc tính toán.",
+        "Mỗi nhánh chính — đo vị trí, khoa học hành tinh, vật lý thiên thể, hóa học thiên thể, sinh học vũ trụ, vũ trụ học — hỏi câu hỏi gì.",
+        "Hóa học thiên thể nghiên cứu gì, và hiện đã tìm thấy bao nhiêu loại phân tử trong không gian.",
+        "Các nhánh không tách rời: một khám phá thường cần nhiều nhánh cùng làm việc."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai cách chia nhánh",
+      "html": "<p>Cách thứ nhất là chia theo <em>đối tượng</em>: hành tinh, sao, thiên hà, hay cả vũ trụ. Cách thứ hai là chia theo <em>phương pháp</em>: một số nhà thiên văn quan sát (dùng kính thiên văn, tàu vũ trụ, máy dò), số khác dựng mô hình và tính toán để giải thích điều quan sát được. Phần lớn nhà nghiên cứu hiện đại làm cả hai ở các mức độ khác nhau.</p><p>Ngoài ra, người ta còn phân loại việc quan sát theo loại ánh sáng được thu: sóng vô tuyến, hồng ngoại, ánh sáng nhìn thấy, tia X… Mỗi loại “cửa sổ” cho thấy một mặt khác của cùng một thiên thể. Bài kế tiếp trong lộ trình sẽ nói kỹ hơn về quan sát và lý thuyết.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Các nhánh chính, mỗi nhánh một câu hỏi",
+      "html": "<ul><li><strong>Đo vị trí (astrometry)</strong>: các thiên thể nằm ở đâu và chuyển động thế nào? Đây là nhánh cổ nhất, nay được vệ tinh Gaia của ESA đẩy lên quy mô khổng lồ.</li><li><strong>Khoa học hành tinh</strong>: hành tinh, vệ tinh, sao chổi và các hành tinh quanh sao khác được hình thành và vận hành ra sao?</li><li><strong>Vật lý thiên thể (astrophysics)</strong>: áp dụng các định luật vật lý để hiểu sao, thiên hà, hố đen — vì sao chúng sáng, nóng, sống bao lâu.</li><li><strong>Hóa học thiên thể (astrochemistry)</strong>: những phân tử nào tồn tại trong không gian, chúng hình thành và bị phá huỷ ra sao?</li><li><strong>Sinh học vũ trụ (astrobiology)</strong>: sự sống bắt đầu thế nào, và có thể có ở nơi nào khác không?</li><li><strong>Vũ Trụ Học (cosmology)</strong>: vũ trụ nói chung có nguồn gốc, cấu trúc và số phận ra sao?</li></ul>"
+    },
+    {
+      "type": "image",
+      "title": "Vũ trụ học nhìn bằng một mảnh trời nhỏ xíu",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001651/GSFC_20171208_Archive_e001651~medium.jpg",
+      "caption": "Hubble eXtreme Deep Field: ghép 10 năm ảnh Hubble của một mảnh trời rất nhỏ (nhỏ hơn nhiều so với đường kính góc của Mặt Trăng tròn), chứa khoảng 5.500 thiên hà. Ảnh: NASA, ESA, G. Illingworth, D. Magee, P. Oesch (UC Santa Cruz), R. Bouwens (Leiden) và nhóm HUDF09 (ảnh NASA).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hóa học thiên thể và Vũ Trụ Học: hai đầu của chiếc thang",
+      "html": "<p><strong>Hóa học thiên thể</strong> nghiên cứu cách phân tử hình thành, tồn tại và bị phá huỷ trong không gian: từ những đám mây khí loãng giữa các vì sao, qua lõi nơi sao đang ra đời, đến đĩa bụi quanh sao non và cả khí quyển ngoại hành tinh. Bảng thống kê của Đại học Cologne ghi nhận, tính đến tháng 11/2026, hơn 350 loại phân tử đã được phát hiện trong môi trường giữa các sao hoặc quanh sao, và 74 loại (kể cả 3 phát hiện chưa chắc chắn, số liệu 3/2024) trong các thiên hà khác.</p><p>Ở đầu kia của chiếc thang, <strong>Vũ Trụ Học</strong> hỏi về cả vũ trụ. Theo NASA, các lý thuyết hiện nay mô tả một vũ trụ nóng và đặc ở thuở đầu, rồi nguội và giãn nở suốt khoảng 13,8 tỉ năm; ánh sáng cổ nhất ta quan sát được là nền vi sóng vũ trụ. Người ta cũng nghi ngờ một thứ chưa rõ bản chất gọi là năng lượng tối đang làm vũ trụ giãn nở nhanh dần. Chú ý: đây là hiểu biết đang được kiểm tra liên tục chứ không phải kết luận cuối cùng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: một câu hỏi, nhiều nhánh cùng trả lời",
+      "html": "<p>Hãy lấy vệ tinh Gaia. Trong bản dữ liệu công bố ngày 13/6/2022 (Gaia DR3), ESA liệt kê 1.811.709.771 nguồn sáng, trong đó 1.467.744.818 nguồn có đủ vị trí, thị sai và chuyển động. Tỉ lệ có đủ dữ liệu là 1.467.744.818 ÷ 1.811.709.771 ≈ <strong>0,81</strong>, tức khoảng 81%.</p><p>Bảng số này là sản phẩm của nhánh đo vị trí. Nhưng nhà vật lý thiên thể dùng nó để dựng bản đồ Ngân Hà và tìm hiểu tuổi các ngôi sao. Nhà nghiên cứu hành tinh dùng kết quả đó để biết sao chủ của những hành tinh mới tìm được xa gần ra sao. Còn nhà vũ trụ học dùng chúng như những “cột mốc” trong việc đo khoảng cách. Một bộ dữ liệu, nhiều nhánh cùng khai thác — đó là cách ngành thiên văn thực sự vận hành.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Thiên văn học chỉ là ngồi nhìn qua kính thiên văn.” Không đúng: nhiều nhà thiên văn dành phần lớn thời gian cho tính toán, mô hình và xử lý dữ liệu, và còn cả những người làm thí nghiệm trong phòng lab để hiểu ánh sáng và phân tử. Hiểu nhầm khác: “Vũ trụ học và thiên văn học là một.” Vũ trụ học chỉ là một nhánh, tập trung vào vũ trụ như một tổng thể. Và “hóa học chỉ xảy ra trên Trái Đất” cũng sai: hàng trăm loại phân tử đã được tìm thấy ở giữa các vì sao."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Thiên văn học chia nhánh theo đối tượng (hành tinh, sao, thiên hà, vũ trụ) và theo phương pháp (quan sát hoặc lý thuyết).",
+        "Đo vị trí, khoa học hành tinh, vật lý thiên thể, hóa học thiên thể, sinh học vũ trụ và vũ trụ học mỗi nhánh hỏi một kiểu câu hỏi khác nhau.",
+        "Hóa học thiên thể đã ghi nhận hơn 350 loại phân tử giữa các vì sao (tính đến 11/2026); vũ trụ học cho tuổi vũ trụ khoảng 13,8 tỉ năm.",
+        "Các nhánh hợp tác chặt chẽ: dữ liệu Gaia có 1,47 tỉ nguồn với đủ vị trí và chuyển động (≈ 81% tổng số), được nhiều nhánh cùng sử dụng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Universe overview: <a href=\"https://science.nasa.gov/universe/overview/\">https://science.nasa.gov/universe/overview/</a></li><li>Cologne Database for Molecular Spectroscopy — Molecules in Space: <a href=\"https://cdms.astro.uni-koeln.de/classic/molecules\">https://cdms.astro.uni-koeln.de/classic/molecules</a></li><li>van Dishoeck (2017) — Astrochemistry: overview and challenges: <a href=\"https://arxiv.org/abs/1710.05940\">https://arxiv.org/abs/1710.05940</a></li><li>NASA Science — Astrobiology: <a href=\"https://science.nasa.gov/astrobiology/\">https://science.nasa.gov/astrobiology/</a></li><li>ESA — Gaia DR3: <a href=\"https://www.cosmos.esa.int/web/gaia/dr3\">https://www.cosmos.esa.int/web/gaia/dr3</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Universe overview",
+      "url": "https://science.nasa.gov/universe/overview/"
+    },
+    {
+      "label": "Cologne Database for Molecular Spectroscopy — Molecules in Space",
+      "url": "https://cdms.astro.uni-koeln.de/classic/molecules"
+    },
+    {
+      "label": "van Dishoeck (2017) — Astrochemistry: overview and challenges",
+      "url": "https://arxiv.org/abs/1710.05940"
+    },
+    {
+      "label": "NASA Science — Astrobiology",
+      "url": "https://science.nasa.gov/astrobiology/"
+    },
+    {
+      "label": "ESA — Gaia DR3",
+      "url": "https://www.cosmos.esa.int/web/gaia/dr3"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1095
+}

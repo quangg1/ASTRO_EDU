@@ -1,0 +1,184 @@
+{
+  "id": "intro-scale__universe-scale__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mười tỉ lần mờ hơn mắt thường",
+      "html": "<p>NASA mô tả bức ảnh Hubble eXtreme Deep Field (XDF) như sau: những thiên hà mờ nhất trong ảnh chỉ sáng bằng một phần mười tỉ độ sáng mà mắt người nhìn thấy được. Một tỉ số 10¹⁰ như vậy khó đặt lên trục tuyến tính, nhưng trong ngôn ngữ của các nhà thiên văn, nó chỉ là một con số nhỏ gọn: <strong>25 cấp sao</strong>.</p><p>Đó chính là lý do thiên văn học dùng thang logarit. Cường độ ánh sáng, khoảng cách và khối lượng đều trải trên hàng chục bậc độ lớn; logarit biến phép nhân thành phép cộng và cho phép đọc “số bậc” thay vì “số lần”. Bài này xây dựng thang <strong>độ sáng (magnitude)</strong> từ định nghĩa, nối nó với khoảng cách (đo bằng parsec) qua modun khoảng cách, tính ba ví dụ có số, và chỉ ra những giới hạn của mô hình.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Định nghĩa độ sáng theo logarit và ý nghĩa “5 cấp = 100 lần”.",
+        "Suy ra modun khoảng cách m − M = 5 log₁₀(d/10 pc) từ định luật nghịch đảo bình phương.",
+        "Tính được độ sáng tuyệt đối của Mặt Trời và của thiên hà Andromeda từ số liệu quan sát.",
+        "Nhận ra các giới hạn: bụi, dải sóng, sai số thị sai lớn và thiên lệch khi lấy nghịch đảo."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Định nghĩa: độ sáng là logarit của thông lượng",
+      "html": "<p>Gọi F là <em>thông lượng</em> (năng lượng bức xạ qua một đơn vị diện tích mỗi giây, đơn vị W m⁻²). Thang độ sáng bắt nguồn từ cách người xưa chia sao thành sáu hạng, rồi được Pogson chuẩn hoá năm 1856: cứ chênh nhau 5 cấp thì thông lượng chênh đúng 100 lần. Vì vậy mỗi cấp ứng với hệ số 100<sup>1/5</sup> ≈ 2,512. Công thức ghi ở khối bên dưới, trong đó dấu trừ nhắc rằng <strong>cấp sao càng nhỏ thì sao càng sáng</strong>.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Định nghĩa độ sáng (Pogson)",
+      "latex": "\\begin{gathered} m_1 - m_2 = -2.5\\,\\log_{10}\\!\\left(\\frac{F_1}{F_2}\\right) \\\\ \\Delta m = 5 \\;\\Longleftrightarrow\\; \\frac{F_1}{F_2} = 10^{-0.4\\times 5} = 10^{-2} = \\frac{1}{100} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ 1: bức ảnh XDF đi sâu bao nhiêu cấp?",
+      "html": "<p>Tỉ số thông lượng 10¹⁰ tương ứng Δm = 2,5 × log₁₀(10¹⁰) = <strong>25 cấp</strong>. Nếu lấy giới hạn của mắt thường ở trời tối khoảng m ≈ 6 (giá trị thường dùng, xấp xỉ), các thiên hà mờ nhất trong XDF ở cỡ m ≈ 31. Ngược lại, Mặt Trời có độ sáng biểu kiến bolometric (tổng mọi bước sóng) m<sub>bol</sub> = −26,832 theo IAU 2015. Từ Mặt Trời đến vật mờ nhất của XDF là 31 − (−26,8) ≈ 58 cấp, tức khoảng 10<sup>0,4×58</sup> ≈ 10²³ lần (so sánh thô, vì hai con số thuộc dải sóng khác nhau). Hãy trượt Δm trong thanh dưới đây để thấy tỉ số tăng nhanh thế nào.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Tỉ số thông lượng F₁/F₂ ứng với chênh lệch Δm (cấp sao): 10^(0,4 Δm)",
+      "sliderMin": 0,
+      "sliderMax": 30,
+      "sliderStep": 1,
+      "sliderFormula": "Math.pow(10,0.4*x)",
+      "sliderLabel": "Δm",
+      "sliderUnit": "cấp (kết quả là số lần)"
+    },
+    {
+      "type": "image",
+      "title": "Hubble Deep Field — nhìn xuống đáy của độ sáng",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA12110/PIA12110~medium.jpg",
+      "caption": "Hubble Deep Field (1995–1996): hàng trăm thiên hà chưa từng thấy trong một mảnh trời nhỏ. Ảnh: NASA/JPL/STScI Hubble Deep Field Team (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ độ sáng biểu kiến đến khoảng cách",
+      "html": "<p>Độ sáng biểu kiến m chỉ cho biết ta <em>thấy</em> vật sáng cỡ nào, không cho biết nó <em>thực sự</em> sáng cỡ nào, vì thông lượng giảm theo bình phương khoảng cách. Để so sánh các vật với nhau, người ta định nghĩa <strong>độ sáng tuyệt đối</strong> M: là m mà vật sẽ có nếu đặt cách 10 parsec. IAU 2015 (nghị quyết B2) cũng chuẩn hoá điều này: một nguồn có độ sáng tuyệt đối bolometric M<sub>bol</sub> = 0 có công suất bức xạ đúng L₀ = 3,0128 × 10²⁸ W, và khoảng cách chuẩn là 10 parsec. Từ F = L/(4πd²) ta rút ra modun khoảng cách như ở khối dưới.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Suy dẫn modun khoảng cách",
+      "latex": "\\begin{gathered} F(d)=\\frac{L}{4\\pi d^{2}},\\qquad F_{10}=\\frac{L}{4\\pi (10\\,\\text{pc})^{2}} \\\\ m-M=-2.5\\,\\log_{10}\\!\\frac{F(d)}{F_{10}}=-2.5\\,\\log_{10}\\!\\left(\\frac{10\\,\\text{pc}}{d}\\right)^{2} \\\\ m-M=5\\,\\log_{10}\\!\\left(\\frac{d}{10\\,\\text{pc}}\\right)=5\\log_{10}d_{\\text{pc}}-5 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ 2: kiểm tra độ sáng tuyệt đối của Mặt Trời",
+      "html": "<p>Mặt Trời ở cách ta 1 AU, tức 1 AU ÷ 206.265 AU/pc ≈ 4,848 × 10⁻⁶ pc. Chia cho 10 pc ta được tỉ số 4,848 × 10⁻⁷; log₁₀ của nó ≈ −6,314, nhân 5 ra modun khoảng cách μ ≈ <strong>−31,572</strong>. Biết m<sub>bol</sub> = −26,832, độ sáng tuyệt đối bolometric là M<sub>bol</sub> = m − μ = −26,832 + 31,572 = <strong>4,740</strong>. Giá trị này trùng với M<sub>bol,☉</sub> = 4,74 mà IAU nêu khi chọn điểm không (từ công suất danh định L<sub>☉</sub> = 3,828 × 10²⁶ W: −2,5 log₁₀(3,828 × 10²⁶ ÷ 3,0128 × 10²⁸) ≈ 4,740). Hai đường tính độc lập cho cùng kết quả.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Modun khoảng cách m − M theo x = log₁₀(d/pc): m − M = 5x − 5",
+      "sliderMin": 0,
+      "sliderMax": 7,
+      "sliderStep": 0.1,
+      "sliderFormula": "5*x-5",
+      "sliderLabel": "log₁₀ d (d tính bằng pc)",
+      "sliderUnit": "cấp"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ 3: Andromeda ở 2,5 triệu năm ánh sáng",
+      "html": "<p>NASA ghi Andromeda (M31) có độ sáng biểu kiến 3,1 và khoảng cách 2,5 triệu năm ánh sáng. Đổi: 2,5 × 10⁶ ly ÷ 3,2616 ly/pc ≈ 7,67 × 10⁵ pc. Khi đó μ = 5 log₁₀(7,67 × 10⁵ ÷ 10) = 5 × 4,885 ≈ <strong>24,42</strong>, nên M ≈ 3,1 − 24,42 ≈ <strong>−21,3</strong>. Đây là ước tính thô: ta bỏ qua hấp thụ bụi, coi 3,1 là độ sáng tích phân của cả thiên hà, và dùng khoảng cách tròn số.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Lan truyền sai số trong thang logarit",
+      "html": "<p>Ưu điểm lớn của logarit là sai số tương đối trở thành sai số cộng. Với μ = 5 log₁₀ d + hằng số, đạo hàm cho δμ = (5/ln 10) × δd/d ≈ 2,17 × δd/d. Nghĩa là nếu khoảng cách chỉ biết chính xác 10% (δd/d = 0,1) thì modun khoảng cách bất định khoảng 0,22 cấp; ngược lại, một sai số ảnh quang học 0,1 cấp trong m làm khoảng cách (khi M đã biết) lệch cỡ 0,1 ÷ 2,17 ≈ 4,6%. Tương tự, vì F ∝ 10<sup>−0,4m</sup>, một sai số 0,1 cấp tương ứng sai số thông lượng 0,4 × ln 10 × 0,1 ≈ 9,2%. Những hệ số này cho phép ước lượng nhanh ngân sách sai số của một phép đo “nến chuẩn” mà không cần máy tính.</p><p>Cùng logic ấy giải thích vì sao các biểu đồ khoảng cách phải dùng trục logarit. Andromeda xa Mặt Trăng khoảng 2,365 × 10²² m ÷ 3,84 × 10⁸ m ≈ 6 × 10¹³ lần. Nếu trên trục tuyến tính, khoảng cách Trái Đất – Mặt Trăng dài 1 mm thì Andromeda nằm cách đó chừng 61 triệu km — hơn một phần ba quãng đường tới Mặt Trời. Với trục log₁₀, cả hai chỉ cách nhau 14 vạch.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Sai số của modun khoảng cách và của thông lượng",
+      "latex": "\\begin{gathered} \\delta\\mu=\\frac{5}{\\ln 10}\\,\\frac{\\delta d}{d}\\approx 2.17\\,\\frac{\\delta d}{d} \\\\ \\frac{\\delta F}{F}=0.4\\,\\ln 10\\;\\delta m\\approx 0.921\\,\\delta m \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sai số, giới hạn và nghiên cứu hiện nay",
+      "html": "<p><strong>Bụi.</strong> Công thức đầy đủ là m − M = 5 log₁₀ d<sub>pc</sub> − 5 + A, với A là độ tắt do bụi (cấp). Bỏ qua A khiến khoảng cách bị đánh giá quá lớn.</p><p><strong>Dải sóng.</strong> m<sub>bol</sub> là tổng mọi bước sóng, còn các cấp sao đo qua bộ lọc (V, G…) chỉ phản ánh một dải, nên không so trực tiếp được nếu thiếu hiệu chỉnh bolometric.</p><p><strong>Thị sai.</strong> Gaia DR3 cho sai số thị sai trung vị khoảng 0,07 mas ở G = 17, 0,5 mas ở G = 20 và 1,3 mas ở G = 21. Ví dụ một sao ở 1 kpc (p = 1 mas): sai số tương đối khoảng 7% ở G = 17, 50% ở G = 20 và vượt 100% ở G = 21. Khi sai số tương đối lớn hơn khoảng 20%, lấy nghịch đảo 1/p không còn là ước lượng tốt; Bailer-Jones (2015) chỉ ra điều này đúng với khoảng 80% sao Gaia và đề xuất suy luận Bayes với tiên nghiệm phù hợp.</p><p>Biểu đồ dưới cho thấy sai số tăng theo G. Nếu ảnh bị giới hạn bởi nhiễu photon thì sai số tăng theo 10<sup>0,2G</sup>, nếu bị giới hạn bởi nhiễu nền thì tăng theo 10<sup>0,4G</sup>; số liệu thực nằm giữa hai tình huống đó (suy luận của bài, không phải kết luận của ESA).</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "title": "Sai số thị sai trung vị Gaia DR3 (mas) theo độ sáng G (cấp) — ESA; G = 15 là cận trên của nhóm G < 15",
+      "caption": "Nguồn: ESA, Gaia DR3 overview — median parallax uncertainties (0,02–0,03 mas cho G < 15, 0,07 mas ở G = 17, 0,5 mas ở G = 20, 1,3 mas ở G = 21).",
+      "chartData": [
+        {
+          "x": 15,
+          "y": 0.03
+        },
+        {
+          "x": 17,
+          "y": 0.07
+        },
+        {
+          "x": 20,
+          "y": 0.5
+        },
+        {
+          "x": 21,
+          "y": 1.3
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "title": "Thang khoảng cách theo cấp số mười (minh hoạ của nghệ sĩ)",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA22921/PIA22921~small.jpg",
+      "caption": "Minh hoạ của nghệ sĩ về quy mô Hệ Mặt Trời: mỗi vạch sau 1 AU lớn gấp 10 lần vạch trước — một thang logarit trực quan. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "(1) “Độ sáng lớn hơn nghĩa là sáng hơn”: ngược lại, m nhỏ hơn thì sáng hơn; Mặt Trời là −26,8. (2) “10 cấp = 10 lần”: thực ra 10 cấp ứng với 10⁴ = 10.000 lần. (3) “Modun khoảng cách μ = 5 nghĩa là xa gấp 5 lần”: μ = 5 ứng với d = 100 pc, tức xa gấp 10 lần khoảng cách chuẩn 10 pc, và mỗi thêm 5 cấp của μ ứng với 10 lần xa hơn. (4) Trên biểu đồ logarit, những khác biệt lớn trông nhỏ: hãy đọc nhãn trục."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Độ sáng định nghĩa m₁ − m₂ = −2,5 log₁₀(F₁/F₂); mỗi 5 cấp là 100 lần, mỗi cấp là 100^(1/5) ≈ 2,512 lần.",
+        "Modun khoảng cách m − M = 5 log₁₀(d/10 pc) suy ra từ F = L/(4πd²); thêm A khi có bụi.",
+        "Kiểm tra số: Mặt Trời cho M_bol ≈ 4,74 và Andromeda cho M ≈ −21,3 (ước tính thô).",
+        "Sai số thị sai Gaia tăng nhanh theo G: khoảng cách chỉ đáng tin khi sai số tương đối nhỏ, nếu không phải dùng suy luận Bayes."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Mamajek et al. 2015 — IAU 2015 Resolution B2 (điểm không độ sáng bolometric): <a href=\"https://arxiv.org/abs/1510.06262\">https://arxiv.org/abs/1510.06262</a></li><li>ESA — Gaia DR3 overview (sai số thị sai theo G): <a href=\"https://www.cosmos.esa.int/web/gaia/dr3\">https://www.cosmos.esa.int/web/gaia/dr3</a></li><li>Bailer-Jones 2015 — Estimating distances from parallaxes: <a href=\"https://arxiv.org/abs/1507.02105\">https://arxiv.org/abs/1507.02105</a></li><li>NASA Science — Messier 31 (Andromeda): <a href=\"https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/\">https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/</a></li><li>NASA Image Library — Hubble eXtreme Deep Field: <a href=\"https://images.nasa.gov/details/GSFC_20171208_Archive_e001651\">https://images.nasa.gov/details/GSFC_20171208_Archive_e001651</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Mamajek et al. 2015 — IAU 2015 Resolution B2 (điểm không độ sáng bolometric)",
+      "url": "https://arxiv.org/abs/1510.06262"
+    },
+    {
+      "label": "ESA — Gaia DR3 overview (sai số thị sai theo G)",
+      "url": "https://www.cosmos.esa.int/web/gaia/dr3"
+    },
+    {
+      "label": "Bailer-Jones 2015 — Estimating distances from parallaxes",
+      "url": "https://arxiv.org/abs/1507.02105"
+    },
+    {
+      "label": "NASA Science — Messier 31 (Andromeda)",
+      "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/"
+    },
+    {
+      "label": "NASA Image Library — Hubble eXtreme Deep Field",
+      "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001651"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1463
+}
