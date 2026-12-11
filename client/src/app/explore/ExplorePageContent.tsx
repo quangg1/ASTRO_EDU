@@ -10,7 +10,6 @@ import { useExplorePage } from './hooks/useExplorePage'
 import { usePlanetHistoryEarthScene } from './hooks/usePlanetHistoryEarthScene'
 import { buildExploreAgentSessionContext } from './lib/buildExploreAgentSessionContext'
 import { ExploreSceneCanvas } from './components/ExploreSceneCanvas'
-import { ExploreEarthOverlay } from './components/ExploreEarthOverlay'
 import { ExplorePlanetHistoryOverlay } from './components/ExplorePlanetHistoryOverlay'
 import { ExploreShowcaseOverlay } from './components/ExploreShowcaseOverlay'
 import { ExploreSimTimeBar } from './components/ExploreSimTimeBar'
@@ -159,8 +158,6 @@ function ExplorePageInner() {
       <div className="ui-overlay">
         {explore.exploreView === 'sky' ? (
           <ExploreSkyOverlay {...explore} />
-        ) : explore.sceneMode === 'earth' ? (
-          <ExploreEarthOverlay onBackToShowcase={() => explore.setEarthHistoryOpen(false)} />
         ) : explore.sceneMode === 'planet-history' ? (
           <ExplorePlanetHistoryOverlay
             planetHistoryLabel={explore.planetHistoryLabel}

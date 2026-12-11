@@ -1,7 +1,15 @@
 'use client'
 
 import type { MeshProps } from '@react-three/fiber'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  getProceduralBodyGeometry,
+  getProceduralBodyMaterial,
+  guessSurfaceKind,
+  isIrregularBody,
+  seedFromId,
+  type ProceduralBodySpec,
+} from '@/features/content3d/showcase/lib/proceduralBody'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import {
@@ -130,6 +138,24 @@ export function ShowcaseDiffuseGlobe({
 
   const radius = sphereRadius
   const entityId = String(entity.id || '').trim()
+
+  /**
+   * Thiên thể sinh bằng thuật toán khi chưa có ảnh: vật không có ảnh thật thì dùng mãi (khối méo
+   * nếu nhỏ), vật có ảnh thì dùng bản cầu làm "ảnh giữ chỗ" trong lúc tải.
+   */
+  const hasDiffuseSource = Boolean(resolveShowcaseDiffuseTextureUrl(entity))
+  const procedural = useMemo(() => {
+    if (entityId.startsWith('sc-')) return null
+    const radiusKm = Number(entity.radiusKm)
+    const spec: ProceduralBodySpec = {
+      seed: seedFromId(entityId),
+      kind: guessSurfaceKind(entityId, entity.name, { radiusKm }),
+      irregular: !hasDiffuseSource && isIrregularBody(entityId, radiusKm),
+    }
+    return { geometry: getProceduralBodyGeometry(spec), material: getProceduralBodyMaterial(spec) }
+  }, [entityId, entity.name, entity.radiusKm, hasDiffuseSource])
+  const useProcedural =
+    !bundle.map && !bundle.normalMap && !bundle.specularMap && visualOpacity >= 0.999
   const fallbackColor =
     entityId.startsWith('sc-')
       ? '#d7dbe7'
@@ -198,6 +224,15 @@ export function ShowcaseDiffuseGlobe({
   return (
     <group ref={rootRef}>
       <group ref={spinRef}>
+      {useProcedural && procedural ? (
+        // Không có ảnh thật (hoặc đang tải): thiên thể sinh bằng thuật toán, có ánh sáng + hố.
+        <mesh
+          {...meshProps}
+          geometry={procedural.geometry}
+          material={procedural.material}
+          scale={[radius, radius, radius]}
+        />
+      ) : (
       <mesh {...meshProps}>
         <sphereGeometry args={[radius, 96, 88]} />
         {bundle.map || bundle.normalMap || bundle.specularMap ? (
@@ -224,6 +259,7 @@ export function ShowcaseDiffuseGlobe({
           />
         )}
       </mesh>
+      )}
       {bundle.cloud ? (
         <mesh scale={[1.012, 1.012, 1.012]}>
           <sphereGeometry args={[radius, 96, 88]} />
