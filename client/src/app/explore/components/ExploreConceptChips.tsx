@@ -26,16 +26,16 @@ export function ExploreConceptChips({ chips, loading, quizLoadingId, loggedIn, o
   return (
     <div data-explore-tour="explore-concept-chips" className="pt-0.5">
       <div className="mb-1.5 flex items-center justify-between gap-2">
-        <p className="text-[9px] font-medium uppercase tracking-[0.18em] text-white/40">Khái niệm</p>
+        <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/40">Khái niệm</p>
         {loading ? (
-          <span className="inline-flex items-center gap-1 text-[9px] text-white/35">
+          <span className="inline-flex items-center gap-1 text-[11px] text-white/35">
             <Loader2 className="h-3 w-3 animate-spin" />
             Đang tải
           </span>
         ) : loggedIn ? (
-          <span className="text-[9px] text-white/35">Bấm để quiz / bài / Cosmo</span>
+          <span className="text-[11px] text-white/35">Bấm để quiz / bài / Cosmo</span>
         ) : (
-          <span className="text-[9px] text-white/35">Bấm để mở bài</span>
+          <span className="text-[11px] text-white/35">Bấm để mở bài</span>
         )}
       </div>
       <div className="flex flex-wrap gap-1.5">
@@ -58,9 +58,9 @@ export function ExploreConceptChips({ chips, loading, quizLoadingId, loggedIn, o
             >
               <span className="flex items-center gap-1.5">
                 {busy ? <Loader2 className="h-3 w-3 shrink-0 animate-spin" /> : null}
-                <span className="truncate text-[10px] font-semibold leading-tight">{chip.title}</span>
+                <span className="truncate text-[12.5px] font-semibold leading-tight">{chip.title}</span>
               </span>
-              <span className="mt-0.5 flex items-center gap-1.5 text-[9px] opacity-85">
+              <span className="mt-0.5 flex items-center gap-1.5 text-[11px] opacity-85">
                 <span>{label}</span>
                 {chip.mastery != null ? (
                   <span className="tabular-nums">{Math.round(chip.mastery)}%</span>

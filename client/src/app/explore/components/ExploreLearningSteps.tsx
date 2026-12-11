@@ -34,7 +34,7 @@ export function ExploreLearningSteps({ steps, onStepAction, loggedIn }: Props) {
         className="flex w-full items-center gap-2 rounded-lg py-1 text-left transition hover:bg-white/[0.04]"
         aria-expanded={expanded}
       >
-        <span className="text-[9px] font-medium uppercase tracking-[0.18em] text-ds-accent shrink-0">
+        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-ds-accent shrink-0">
           Bước học
         </span>
         <span className="flex min-w-0 flex-1 items-center gap-1">
@@ -53,7 +53,7 @@ export function ExploreLearningSteps({ steps, onStepAction, loggedIn }: Props) {
             />
           ))}
         </span>
-        <span className="shrink-0 text-[10px] tabular-nums text-white/45">
+        <span className="shrink-0 text-[12.5px] tabular-nums text-white/45">
           {doneCount}/{steps.length}
         </span>
         <ChevronDown
@@ -63,7 +63,7 @@ export function ExploreLearningSteps({ steps, onStepAction, loggedIn }: Props) {
 
       {!expanded && current ? (
         <div className="mt-1 space-y-1">
-          <p className="truncate text-[10px] text-white/50">
+          <p className="truncate text-[12.5px] text-white/50">
             Tiếp theo: <span className="text-white/75">{current.label}</span>
             {!loggedIn ? <span className="text-white/35"> · đăng nhập để lưu mastery</span> : null}
           </p>
@@ -71,7 +71,7 @@ export function ExploreLearningSteps({ steps, onStepAction, loggedIn }: Props) {
             <button
               type="button"
               onClick={() => onStepAction('read')}
-              className="w-full rounded-lg border border-ds-accent-strong/45 bg-ds-accent-soft/80 px-2 py-1.5 text-[10px] font-semibold text-ds-accent transition hover:bg-ds-accent-soft"
+              className="w-full rounded-lg border border-ds-accent-strong/45 bg-ds-accent-soft/80 px-2 py-1.5 text-[12.5px] font-semibold text-ds-accent transition hover:bg-ds-accent-soft"
             >
               Đánh dấu đã đọc panel
             </button>
@@ -125,11 +125,11 @@ export function ExploreLearningSteps({ steps, onStepAction, loggedIn }: Props) {
                       <Icon className="h-2.5 w-2.5" />
                     )}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-[10px] font-medium text-white/85">
+                  <span className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-white/85">
                     {step.label}
                   </span>
                   {actionable && isCurrent && !isDone ? (
-                    <span className="shrink-0 text-[9px] font-semibold uppercase text-ds-accent">
+                    <span className="shrink-0 text-[11px] font-semibold uppercase text-ds-accent">
                       {step.id === 'read' ? 'Xong' : 'Làm'}
                     </span>
                   ) : null}

@@ -721,3 +721,10 @@ select.studio-field:-webkit-autofill:focus {
   border: 1px solid rgba(126, 231, 255, 0.24);
   transition: background-color 9999s ease-out 0s;
 }
+
+/* Explore: cửa sổ quan sát địa danh dạng tấm dưới (màn hẹp) — tạm ẩn trợ lý Cosmo để không che chữ. */
+@media (max-width: 1023.98px) {
+  body[data-anchor-sheet] [data-cosmo-assistant-fab] {
+    display: none;
+  }
+}

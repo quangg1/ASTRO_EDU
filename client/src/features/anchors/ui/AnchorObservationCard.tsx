@@ -93,7 +93,8 @@ export function AnchorObservationCard({
               src={current.url}
               alt={current.captionVi}
               loading="lazy"
-              className="aspect-[16/10] w-full object-cover"
+              // Màn thấp: ảnh không chiếm quá ~28% chiều cao để phần đọc còn chỗ.
+              className="aspect-[16/10] max-h-[28vh] w-full object-cover"
               onError={() => setImgFailed((f) => ({ ...f, [current.url]: true }))}
             />
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-3 pb-2 pt-8 text-[11px] leading-snug text-white/85">
@@ -249,39 +250,47 @@ export function AnchorList({
 }) {
   if (!anchors.length) return null
   return (
-    <section className={cn('space-y-2', className)} aria-label="Địa danh trên bề mặt">
-      <h4 className="ds-eyebrow flex items-center gap-1.5">
-        <MapPin className="h-3.5 w-3.5 text-orange-300" aria-hidden /> Địa danh trên bề mặt · {anchors.length}
-      </h4>
-      <ul className="grid gap-1.5">
-        {anchors.map((a) => (
-          <li key={a.id}>
-            <button
-              type="button"
-              onClick={() => onSelect(a.id)}
-              aria-pressed={activeId === a.id}
-              className={cn(
-                'flex w-full items-center gap-2.5 rounded-ds-control border px-2 py-1.5 text-left transition-colors',
-                activeId === a.id
-                  ? 'border-orange-300/60 bg-orange-300/10'
-                  : 'border-ds-border bg-ds-surface/30 hover:border-orange-300/40 hover:bg-ds-surface/60',
-              )}
-            >
-              {a.thumbUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={a.thumbUrl} alt="" loading="lazy" className="h-9 w-12 shrink-0 rounded object-cover" />
-              ) : (
-                <span className="flex h-9 w-12 shrink-0 items-center justify-center rounded bg-ds-surface/60">
-                  <MapPin className="h-4 w-4 text-ds-muted" aria-hidden />
+    <section className={cn('space-y-3', className)} aria-label="Địa danh trên bề mặt">
+      <p className="text-[13px] leading-relaxed text-ds-muted">
+        Chọn một địa danh: camera bay tới đúng vị trí trên bề mặt và mở ảnh thật, số liệu, câu hỏi kiểm tra.
+      </p>
+      <ul className="grid gap-2">
+        {anchors.map((a) => {
+          const active = activeId === a.id
+          return (
+            <li key={a.id}>
+              <button
+                type="button"
+                onClick={() => onSelect(a.id)}
+                aria-pressed={active}
+                className={cn(
+                  'group flex w-full items-start gap-3 rounded-xl border p-2.5 text-left transition-colors',
+                  active
+                    ? 'border-orange-300/60 bg-orange-300/[0.12] shadow-[inset_0_0_0_1px_rgba(253,186,116,0.35)]'
+                    : 'border-white/[0.08] bg-ds-surface/30 hover:border-orange-300/40 hover:bg-ds-surface/60',
+                )}
+              >
+                {a.thumbUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={a.thumbUrl} alt="" loading="lazy" className="h-14 w-20 shrink-0 rounded-lg object-cover" />
+                ) : (
+                  <span className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg bg-ds-surface/60">
+                    <MapPin className="h-5 w-5 text-ds-muted" aria-hidden />
+                  </span>
+                )}
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center gap-2">
+                    <span className="truncate text-[14.5px] font-semibold text-ds-text">{a.titleVi}</span>
+                  </span>
+                  <span className="mt-0.5 block font-mono text-[10.5px] uppercase tracking-[0.12em] text-orange-200/80">
+                    {ANCHOR_KIND_VI[a.kind]}
+                  </span>
+                  <span className="mt-1 line-clamp-2 text-[12.5px] leading-snug text-ds-muted">{a.blurbVi}</span>
                 </span>
-              )}
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm text-ds-text">{a.titleVi}</span>
-                <span className="block truncate text-[11px] text-ds-muted">{ANCHOR_KIND_VI[a.kind]} · {a.blurbVi}</span>
-              </span>
-            </button>
-          </li>
-        ))}
+              </button>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )

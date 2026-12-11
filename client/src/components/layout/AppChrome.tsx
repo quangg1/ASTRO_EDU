@@ -1,6 +1,7 @@
 'use client'
 
 import { Suspense, useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { AppHeader } from '@/components/ui/AppHeader'
 import { AppShell } from '@/components/layout/AppShell'
 import { useLayoutChrome } from '@/components/layout/LayoutChromeContext'
@@ -9,6 +10,8 @@ import { OnboardingRedirect } from '@/features/onboarding/ui/OnboardingRedirect'
 
 export function AppChrome({ children }: { children: React.ReactNode }) {
   const { options } = useLayoutChrome()
+  // Explore là màn toàn cảnh với HUD cố định — thanh khuyến mãi sẽ đè lên thanh công cụ.
+  const immersive = usePathname()?.startsWith('/explore') ?? false
   const [promoBarVisible, setPromoBarVisible] = useState(false)
 
   useEffect(() => {
@@ -27,9 +30,9 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
           <AppHeader />
         </Suspense>
       ) : null}
-      {options.showHeader ? <PromoCampaignBar /> : null}
+      {options.showHeader && !immersive ? <PromoCampaignBar /> : null}
       <AppShell showMobileNav={options.showMobileNav} showStarfield={options.showStarfield}>
-        <div className={options.showHeader && promoBarVisible ? 'pt-11' : undefined}>
+        <div className={options.showHeader && promoBarVisible && !immersive ? 'pt-11' : undefined}>
           <OnboardingRedirect>{children}</OnboardingRedirect>
         </div>
       </AppShell>

@@ -55,6 +55,15 @@ function ExploreAnchorWindowInner({
   onClose: () => void
   onSelectAnchor: (anchorId: string) => void
 }) {
+  // Màn hẹp: trợ lý Cosmo (portal ra body, z 1002) đè lên tấm này — globals.css ẩn nó theo cờ trên <body>.
+  useEffect(() => {
+    if (!open) return
+    document.body.dataset.anchorSheet = '1'
+    return () => {
+      delete document.body.dataset.anchorSheet
+    }
+  }, [open])
+
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
@@ -67,8 +76,11 @@ function ExploreAnchorWindowInner({
   if (!open) return null
   return (
     <div
-      // Panel thiên thể ở bên trái, thẻ "Bước tiếp theo" ở góc phải dưới → cửa sổ quan sát nằm cột phải, phía trên thẻ đó.
-      className="pointer-events-auto fixed z-[30] inset-x-2 bottom-[4.75rem] flex max-h-[62vh] flex-col sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-24 sm:max-h-[calc(100vh-15rem)] sm:w-[23rem]"
+      // Cột phải: dưới thanh công cụ, trên trợ lý Cosmo (Live2D ~188 px ở góc phải dưới).
+      // Thẻ "Bước tiếp theo" được ẩn khi cửa sổ này mở.
+      // < lg: tấm dưới cùng (không đủ chỗ cho 2 cột cạnh panel thiên thể 420 px).
+      // < lg: panel thiên thể tự ẩn, tấm này nằm trên cả trợ lý Cosmo (z 1002) để không bị che chữ.
+      className="pointer-events-auto fixed z-[1003] inset-x-2 bottom-[4.75rem] flex max-h-[58vh] flex-col lg:z-[30] lg:inset-x-auto lg:right-4 lg:top-[7rem] lg:bottom-[12.5rem] lg:max-h-none lg:w-[26rem]"
       role="dialog"
       aria-label="Cửa sổ quan sát địa danh"
     >

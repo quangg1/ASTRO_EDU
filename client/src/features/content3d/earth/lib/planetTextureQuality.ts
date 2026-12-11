@@ -99,6 +99,98 @@ async function loadKtx2Texture(
   }
 }
 
+/**
+ * Cạnh dài tối đa của texture JPG/PNG đưa lên GPU. Ảnh CMS thường 8192×4096: giải mã + upload + sinh mipmap
+ * một lần chặn luồng chính ~0,6 s (đổi thiên thể bị khựng) và tốn ~170 MB VRAM. 4096 vẫn sắc ở tầm nhìn
+ * địa danh; máy ít RAM thì 2048. Không vượt maxTextureSize của GPU.
+ */
+function jpgMaxEdge(gl: THREE.WebGLRenderer): number {
+  const mem = typeof navigator !== 'undefined' ? (navigator as Navigator & { deviceMemory?: number }).deviceMemory : undefined
+  const wanted = mem !== undefined && mem <= 4 ? 2048 : 4096
+  return Math.min(wanted, gl.capabilities.maxTextureSize || wanted)
+}
+
+// --- Worker giải mã (textureDecode.worker.ts) -------------------------------------------------
+let decodeWorker: Worker | null | undefined
+let decodeSeq = 0
+const decodePending = new Map<number, (bitmap: ImageBitmap | null) => void>()
+
+function getDecodeWorker(): Worker | null {
+  if (decodeWorker !== undefined) return decodeWorker
+  decodeWorker = null
+  if (typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') return null
+  try {
+    const w = new Worker(new URL('./textureDecode.worker.ts', import.meta.url))
+    w.onmessage = (e: MessageEvent<{ id: number; bitmap?: ImageBitmap; error?: string }>) => {
+      const done = decodePending.get(e.data.id)
+      decodePending.delete(e.data.id)
+      done?.(e.data.bitmap ?? null)
+    }
+    w.onerror = () => {
+      // Worker hỏng (CSP, bundler…) → mọi yêu cầu đang chờ rơi về đường luồng chính.
+      for (const done of decodePending.values()) done(null)
+      decodePending.clear()
+      decodeWorker = null
+    }
+    decodeWorker = w
+  } catch {
+    decodeWorker = null
+  }
+  return decodeWorker
+}
+
+function decodeInWorker(url: string, maxEdge: number): Promise<ImageBitmap | null> | null {
+  const w = getDecodeWorker()
+  if (!w) return null
+  const id = ++decodeSeq
+  return new Promise((resolve) => {
+    decodePending.set(id, resolve)
+    w.postMessage({ id, url, maxEdge })
+  })
+}
+
+function bitmapToTexture(bitmap: ImageBitmap): THREE.Texture {
+  const tex = new THREE.Texture(bitmap as unknown as HTMLImageElement)
+  // ImageBitmap không theo flipY của WebGL — đã lật khi giải mã.
+  tex.flipY = false
+  return tex
+}
+
+/**
+ * Tạo Texture từ ảnh đã giải mã + thu nhỏ NGOÀI luồng chính: ưu tiên Web Worker (OffscreenCanvas);
+ * không có thì createImageBitmap trên luồng chính với resizeQuality 'low' (giải mã vẫn ở luồng phụ).
+ * null nếu không làm được → gọi nơi dùng TextureLoader.
+ */
+async function loadBitmapTexture(url: string, gl: THREE.WebGLRenderer): Promise<THREE.Texture | null> {
+  if (typeof createImageBitmap !== 'function' || typeof fetch !== 'function') return null
+  const maxEdge = jpgMaxEdge(gl)
+  const viaWorker = decodeInWorker(url, maxEdge)
+  if (viaWorker) {
+    const bitmap = await viaWorker
+    if (bitmap) return bitmapToTexture(bitmap)
+  }
+  try {
+    const res = await fetch(url, { mode: 'cors', credentials: 'omit' })
+    if (!res.ok) return null
+    const blob = await res.blob()
+    // Đọc kích thước gốc (rẻ — chỉ header) để giữ tỉ lệ khi thu nhỏ.
+    const probe = await createImageBitmap(blob)
+    const { width, height } = probe
+    probe.close()
+    const scale = Math.min(1, maxEdge / Math.max(width, height))
+    const bitmap = await createImageBitmap(blob, {
+      imageOrientation: 'flipY',
+      // 'high'/'medium' thu nhỏ trên luồng chính (~200 ms với ảnh 8k); 'low' ~65 ms.
+      ...(scale < 1
+        ? { resizeWidth: Math.round(width * scale), resizeHeight: Math.round(height * scale), resizeQuality: 'low' as const }
+        : {}),
+    })
+    return bitmapToTexture(bitmap)
+  } catch {
+    return null
+  }
+}
+
 /** JPG/PNG như trước (kèm thử lại có cache-bust). */
 export function loadJpgGlobeTexture(
   resolvedUrl: string,
@@ -106,6 +198,25 @@ export function loadJpgGlobeTexture(
   wrap?: 'clamp' | 'repeat',
 ): Promise<THREE.Texture | null> {
   if (!resolvedUrl) return Promise.resolve(null)
+  const absolute = /^https?:\/\//i.test(resolvedUrl) ? resolvedUrl : null
+  if (absolute && typeof window !== 'undefined') {
+    return loadBitmapTexture(absolute, gl).then((tex) => {
+      if (tex) {
+        applyGlobeTextureQuality(tex, gl, { wrap })
+        return tex
+      }
+      return loadJpgGlobeTextureClassic(resolvedUrl, gl, wrap)
+    })
+  }
+  return loadJpgGlobeTextureClassic(resolvedUrl, gl, wrap)
+}
+
+/** Đường cũ: TextureLoader (giải mã khi upload). Dùng cho URL tương đối hoặc khi createImageBitmap không dùng được. */
+function loadJpgGlobeTextureClassic(
+  resolvedUrl: string,
+  gl: THREE.WebGLRenderer,
+  wrap?: 'clamp' | 'repeat',
+): Promise<THREE.Texture | null> {
   return new Promise((resolve) => {
     let finished = false
     const loader = new THREE.TextureLoader()

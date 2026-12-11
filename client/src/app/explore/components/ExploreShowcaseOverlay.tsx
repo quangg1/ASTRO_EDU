@@ -147,6 +147,8 @@ export function ExploreShowcaseOverlay(props: Props) {
     selectedSurfaceAnchorId,
     selectSurfaceAnchor,
   } = props
+  /** Danh sách địa danh chỉ hợp lệ khi đúng thiên thể đang focus (lúc đổi thiên thể list cũ còn trễ). */
+  const bodyAnchors = surfaceAnchorList[0]?.bodyId === showcaseActiveItemId ? surfaceAnchorList : []
 
   const toast = useToast()
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null)
@@ -346,7 +348,7 @@ export function ExploreShowcaseOverlay(props: Props) {
                   </span>
                 ) : null}
                 {effectiveLessonLinks.length > 0 ? (
-                  <span className="inline-flex h-8 items-center rounded-full border border-emerald-300/30 bg-emerald-400/10 px-3 text-[11px] font-medium text-emerald-100 backdrop-blur-md">
+                  <span className="inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-full border border-emerald-300/30 bg-emerald-400/10 px-3 text-[12px] font-medium text-emerald-100 backdrop-blur-md">
                     Tiến độ {bridgeVisitedLessonsForEntity}/{effectiveLessonLinks.length}
                   </span>
                 ) : null}
@@ -426,12 +428,15 @@ export function ExploreShowcaseOverlay(props: Props) {
 
       {!bridgeDebugOn ? (
         <>
-          <ExploreJourneyCta
-            entityLabel={activeResolved?.displayName}
-            lessonHref={effectiveLessonLinks[0]?.href}
-            lessonTitle={effectiveLessonLinks[0]?.title}
-            exploreHref={`/explore?view=solar&entity=${encodeURIComponent(showcaseActiveItemId)}`}
-          />
+          {/* Cửa sổ quan sát địa danh chiếm cột phải — ẩn thẻ "bước tiếp theo" cho khỏi chồng. */}
+          {!selectedSurfaceAnchorId ? (
+            <ExploreJourneyCta
+              entityLabel={activeResolved?.displayName}
+              lessonHref={effectiveLessonLinks[0]?.href}
+              lessonTitle={effectiveLessonLinks[0]?.title}
+              exploreHref={`/explore?view=solar&entity=${encodeURIComponent(showcaseActiveItemId)}`}
+            />
+          ) : null}
           <ShowcaseEntityPanel
             item={activeResolved}
             orbit={activeOrbitEntity}
@@ -451,28 +456,26 @@ export function ExploreShowcaseOverlay(props: Props) {
             satelliteChildren={satelliteChildren}
             activeEntityId={showcaseActiveItemId}
             onSelectSatellite={(entityId) => onMenuSelect(entityId, 'panel-satellite', false)}
+            anchorsSlot={
+              bodyAnchors.length > 0 ? (
+                <AnchorList anchors={bodyAnchors} activeId={selectedSurfaceAnchorId} onSelect={selectSurfaceAnchor} />
+              ) : null
+            }
+            anchorCount={bodyAnchors.length}
+            preferredTab={selectedSurfaceAnchorId ? 'anchors' : null}
+            hideBelowLg={Boolean(selectedSurfaceAnchorId)}
             crossViewSlot={
-              <>
-                {surfaceAnchorList.length > 0 && surfaceAnchorList[0]?.bodyId === showcaseActiveItemId ? (
-                  <AnchorList
-                    anchors={surfaceAnchorList}
-                    activeId={selectedSurfaceAnchorId}
-                    onSelect={selectSurfaceAnchor}
-                    className="mb-2"
-                  />
-                ) : null}
-                {activeResolved && !isSkyOnlyTarget(showcaseActiveItemId) ? (
-                  <button
-                    type="button"
-                    onClick={() => openSkyForEntity(showcaseActiveItemId)}
-                    className="group mt-1 flex w-full items-center gap-2.5 rounded-xl border border-violet-400/25 bg-violet-500/[0.08] px-3 py-2.5 text-left text-[12px] text-violet-100 transition hover:border-violet-300/45 hover:bg-violet-500/15"
-                  >
-                    <Telescope className="h-4 w-4 shrink-0 text-violet-300" aria-hidden />
-                    <span className="flex-1">Xem trên bầu trời đêm (La bàn chòm sao)</span>
-                    <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-                  </button>
-                ) : null}
-              </>
+              activeResolved && !isSkyOnlyTarget(showcaseActiveItemId) ? (
+                <button
+                  type="button"
+                  onClick={() => openSkyForEntity(showcaseActiveItemId)}
+                  className="group flex w-full items-center gap-3 rounded-xl border border-violet-400/25 bg-violet-500/[0.08] px-3.5 py-3 text-left text-[13.5px] text-violet-100 transition hover:border-violet-300/45 hover:bg-violet-500/15"
+                >
+                  <Telescope className="h-5 w-5 shrink-0 text-violet-300" aria-hidden />
+                  <span className="flex-1">Xem trên bầu trời đêm (La bàn chòm sao)</span>
+                  <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+                </button>
+              ) : null
             }
             learningStepsSlot={
               <ExploreLearningSteps
