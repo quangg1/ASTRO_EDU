@@ -1,0 +1,127 @@
+{
+  "id": "exoplanets-worlds__exoplanet-detection__beginner__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Người ném tạ và ngôi sao đang lắc",
+      "html": "<p>Khi một vận động viên ném tạ xoay người, quả tạ nặng kéo anh ta ngả về phía sau; nếu bạn chỉ nhìn người ấy từ xa, bạn vẫn thấy cả cơ thể đang chao nhẹ theo từng vòng quay. Một ngôi sao có hành tinh cũng “chao” như thế. Ta không thấy hành tinh, nhưng thấy ngôi sao lắc.</p><p>Năm 1995, hai nhà thiên văn Michel Mayor và Didier Queloz đã dùng chính cách này để tìm ra hành tinh 51 Pegasi b — hành tinh đầu tiên quanh một ngôi sao giống Mặt Trời. Phương pháp ấy, gọi là <strong>radial velocity</strong> (vận tốc xuyên tâm), cho tới nay vẫn đã tìm ra <strong>1.206</strong> ngoại hành tinh theo NASA Exoplanet Archive (truy cập ngày 11/12/2026).</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao ngôi sao “lắc” khi có hành tinh, và tâm khối chung của hai vật nằm ở đâu.",
+        "Hiệu ứng Doppler biến chuyển động của sao thành sự đổi màu cực nhỏ của ánh sáng.",
+        "Sao bị hành tinh kéo chuyển động nhanh cỡ nào: Sao Mộc làm Mặt Trời lắc khoảng 12,5 m/s, Trái Đất chỉ khoảng 9 cm/s.",
+        "Vì sao phương pháp này dễ bắt hành tinh nặng, quay gần sao, và chưa phải là phương pháp “cân” hoàn hảo."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao không đứng yên: tâm khối chung",
+      "html": "<p>Ta thường nói “hành tinh quay quanh sao”, nhưng chính xác hơn, cả hai cùng quay quanh một điểm gọi là <strong>tâm khối chung</strong> (barycenter) — điểm cân bằng của hệ. Hãy nghĩ tới bập bênh: một người lớn và một đứa trẻ chỉ cân bằng khi điểm tựa nằm sát người lớn. Ngôi sao chính là “người lớn”, nên tâm khối chung nằm rất gần nó; sao chỉ vạch một vòng tròn bé xíu, còn hành tinh vạch vòng lớn.</p><p>Với Hệ Mặt Trời, điểm cân bằng của cặp Mặt Trời – Sao Mộc nằm cách tâm Mặt Trời khoảng 1,07 lần bán kính Mặt Trời — ngay phía ngoài bề mặt (tính từ khoảng cách 778,5 triệu km và tỉ lệ khối lượng trong số liệu của NASA). Mặt Trời vì thế liên tục “loạng choạng” quanh điểm ấy với chu kỳ gần 12 năm, bằng một vòng quay của Sao Mộc.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ánh sáng đổi màu: hiệu ứng Doppler",
+      "html": "<p>Làm sao biết một ngôi sao cách ta hàng chục năm ánh sáng đang lắc? Nhờ <strong>hiệu ứng Doppler</strong>. Bạn đã quen với nó: tiếng còi xe cứu thương cao hơn khi xe lao về phía bạn và trầm xuống khi xe rời đi. Ánh sáng cũng vậy: sao tiến lại gần thì ánh sáng của nó hơi dịch về phía xanh, sao lùi ra xa thì hơi dịch về phía đỏ.</p><p>Các nhà thiên văn tách ánh sáng sao thành quang phổ bằng một thiết bị gọi là máy quang phổ. Trong đó có những vạch tối đặc trưng của các nguyên tố trong khí quyển sao. Khi sao chuyển động, cả bộ vạch trượt nhẹ sang xanh rồi sang đỏ, lặp lại theo chu kỳ quỹ đạo của hành tinh. Phần chuyển động dọc theo tầm nhìn (tiến lại hoặc lùi ra) gọi là <strong>vận tốc xuyên tâm</strong>. Chuyển động ngang qua bầu trời thì phương pháp này không đo được.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Tốc độ lắc của Mặt Trời (m/s) do từng hành tinh gây ra — tính từ số liệu NASA Planetary Fact Sheet",
+      "caption": "Nguồn: tính toán từ vận tốc quỹ đạo và khối lượng hành tinh/Mặt Trời trong NASA Goddard (NSSDCA) Planetary Fact Sheet; kết quả khớp giá trị 12 m/s và 9 cm/s trong Wright (2017), arXiv:1707.07983.",
+      "chartData": [
+        {
+          "x": "Sao Mộc",
+          "y": 12.5
+        },
+        {
+          "x": "Sao Thổ",
+          "y": 2.8
+        },
+        {
+          "x": "Sao Hải Vương",
+          "y": 0.28
+        },
+        {
+          "x": "Trái Đất",
+          "y": 0.09
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhỏ xíu đến mức nào?",
+      "html": "<p>Biểu đồ cho thấy một điều khiến ai cũng ngạc nhiên: Sao Mộc làm Mặt Trời lắc với tốc độ khoảng 12,5 m/s — chừng 45 km/h, tức một người đạp xe nhanh. Trái Đất chỉ làm Mặt Trời nhúc nhích với 9 cm/s — chưa tới 0,33 km/h, chậm hơn một em bé đang bò. Và vì ánh sáng đi nhanh gần 300.000 km/s, chuyển động ấy chỉ làm vạch quang phổ dịch đi một phần rất nhỏ. Hãy kéo thanh trượt bên dưới để xem độ dịch của một vạch ở bước sóng 500 nm (màu lục) khi sao chuyển động với tốc độ x m/s.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Vạch quang phổ 500 nm dịch bao nhiêu pm (1 pm = 0,001 nm) khi sao chuyển động x m/s",
+      "sliderMin": 0,
+      "sliderMax": 60,
+      "sliderStep": 0.5,
+      "sliderFormula": "x * 500 / 299792458 * 1000",
+      "sliderLabel": "Tốc độ xuyên tâm của sao",
+      "sliderUnit": "m/s"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: 51 Pegasi b và cuộc chơi của máy quang phổ",
+      "html": "<p>51 Pegasi b khiến ngôi sao chủ của nó lắc khoảng <strong>55,8 m/s</strong> (theo NASA Exoplanet Archive) — khoảng 200 km/h, đủ lớn để các máy quang phổ thời 1995 bắt được. Chu kỳ lắc là <strong>4,23 ngày</strong>, cũng là “một năm” của hành tinh; hành tinh này nặng cỡ nửa Sao Mộc nhưng quay cách sao chỉ khoảng 0,05 AU, gần hơn Sao Thủy quanh Mặt Trời nhiều lần. Một “Sao Mộc nóng” như vậy là điều chưa ai ngờ tới.</p><p>Muốn bắt được Trái Đất thứ hai, cần đo tốc độ chính xác cỡ 9 cm/s. Theo ESO, máy quang phổ ESPRESSO ở Chile được thiết kế để thấy chuyển động cỡ 0,35 km/h (xấp xỉ 10 cm/s), trong khi người tiền nhiệm HARPS đạt khoảng 3,5 km/h. Bản thân ngôi sao cũng gây nhiễu: các vết đen, các dòng khí sôi trên bề mặt có thể làm vạch dịch chuyển cỡ 1 m/s, nên tách tín hiệu của hành tinh nhỏ khỏi “tiếng ồn” của sao là thách thức lớn.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Ta nhìn thấy sao di chuyển qua lại trên ảnh.” Không đúng: sao lắc chỉ vài m/s ở khoảng cách rất xa, không thể thấy trên ảnh; ta chỉ đo được sự dịch chuyển của vạch trong quang phổ. Hiểu nhầm khác: “Vận tốc xuyên tâm cho biết chính xác khối lượng hành tinh.” Thực ra nó chỉ cho giới hạn dưới (khối lượng tối thiểu) vì ta không biết quỹ đạo nằm nghiêng bao nhiêu so với tầm nhìn. Và “sao đứng yên, chỉ hành tinh quay” cũng sai: cả hai cùng quay quanh tâm khối chung."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Sao và hành tinh cùng quay quanh tâm khối chung nên sao lắc nhẹ theo chu kỳ quỹ đạo của hành tinh.",
+        "Hiệu ứng Doppler làm vạch quang phổ dịch xanh/đỏ; ta đo vận tốc xuyên tâm của sao từ độ dịch đó.",
+        "Sao Mộc làm Mặt Trời lắc khoảng 12,5 m/s; Trái Đất chỉ khoảng 9 cm/s nên rất khó phát hiện.",
+        "Phương pháp dễ bắt hành tinh nặng quay gần sao như 51 Pegasi b (khoảng 55,8 m/s), và đã tìm ra 1.206 ngoại hành tinh đến 11/12/2026."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Wright (2017), Radial Velocities as an Exoplanet Discovery Method: <a href=\"https://arxiv.org/abs/1707.07983\">https://arxiv.org/abs/1707.07983</a></li><li>ESO — ESPRESSO: <a href=\"https://www.eso.org/public/teles-instr/paranal-observatory/vlt/vlt-instr/espresso/\">https://www.eso.org/public/teles-instr/paranal-observatory/vlt/vlt-instr/espresso/</a></li><li>NASA Exoplanet Archive — Exoplanet and Candidate Statistics (truy cập 11/12/2026): <a href=\"https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html\">https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html</a></li><li>NASA Goddard (NSSDCA) — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>ESA — How to find an exoplanet: <a href=\"https://www.esa.int/Science_Exploration/Space_Science/Exoplanets/How_to_find_an_exoplanet\">https://www.esa.int/Science_Exploration/Space_Science/Exoplanets/How_to_find_an_exoplanet</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Wright (2017) — Radial Velocities as an Exoplanet Discovery Method",
+      "url": "https://arxiv.org/abs/1707.07983"
+    },
+    {
+      "label": "ESO — ESPRESSO",
+      "url": "https://www.eso.org/public/teles-instr/paranal-observatory/vlt/vlt-instr/espresso/"
+    },
+    {
+      "label": "NASA Exoplanet Archive — Exoplanet and Candidate Statistics (truy cập 11/12/2026)",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "label": "ESA — How to find an exoplanet",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Exoplanets/How_to_find_an_exoplanet"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1047
+}

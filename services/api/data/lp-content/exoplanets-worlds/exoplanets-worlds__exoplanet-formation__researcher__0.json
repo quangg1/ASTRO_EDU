@@ -1,0 +1,138 @@
+{
+  "id": "exoplanets-worlds__exoplanet-formation__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hành tinh không thể tạo lại trong phòng thí nghiệm, vậy ta mô phỏng",
+      "html": "<p>Không ai quan sát được một hành tinh hình thành từ đầu đến cuối: quá trình kéo dài hàng triệu năm, diễn ra trong đĩa khí–bụi mờ đục và mỗi hệ chỉ cho ta xem một khung hình. Vì vậy lý thuyết hình thành hành tinh được “thử” bằng máy tính. Có hai họ mô phỏng, đòi hỏi hai kiểu tính toán gần như đối lập: mô phỏng N-body, theo dõi từng thiên thể rắn bằng hấp dẫn, và mô phỏng thuỷ động lực, coi khí của <strong>đĩa</strong> là chất lưu liên tục.</p><p>Con số sau cho thấy khó khăn: tích phân quỹ đạo một hot Jupiter chu kỳ 3 ngày trong 10 triệu năm cần cỡ 2×10<sup>10</sup> bước thời gian. Bài này giải thích vì sao, các thuật toán nào làm cho chuyện đó khả thi, và những gì kết quả mô phỏng thực sự cho phép (và không cho phép) kết luận.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao hai họ mô phỏng (N-body và thuỷ động lực) tồn tại song song, và cái gì bị bỏ qua trong mỗi họ.",
+        "Cấu trúc toán học của tích phân symplectic kiểu Wisdom–Holman, bán kính Hill và quy tắc chọn bước thời gian.",
+        "Điều kiện độ phân giải và điều kiện Courant trong mô phỏng đĩa, kèm ước lượng chi phí tính toán.",
+        "Mô hình lai (N-body kèm khí, pebble) và tổng hợp quần thể cho ra gì, và đâu là giả thuyết cần kiểm chứng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai bài toán, hai công cụ",
+      "html": "<p><strong>N-body</strong> coi mỗi planetesimal, phôi hành tinh hay hành tinh là một chất điểm (hoặc một quả cầu có bán kính vật lý để xét va chạm) chịu hấp dẫn của sao và của nhau. Nó rất mạnh khi cần theo dõi cộng hưởng, va chạm, tán xạ và độ ổn định trong hàng triệu năm. Nhược điểm: khí thường bị thay bằng các công thức kéo hoặc mô-men xoắn đặt sẵn, nên kết quả chỉ tốt bằng công thức đó.</p><p><strong>Thuỷ động lực</strong> giải các phương trình chất lưu trên lưới (thường là hai chiều, tích phân theo độ cao), trong đó hành tinh chỉ là một thế hấp dẫn. Nó cho phép khí tự tạo rãnh, sóng xoắn ốc và mô-men xoắn lên hành tinh, nhưng chi phí cao đến mức chỉ chạy được cho một hoặc vài hành tinh trong thời gian từ nghìn đến trăm nghìn năm. Do đó nghiên cứu hiện đại ghép chúng: kết quả thuỷ động lực được rút thành công thức mô-men xoắn rồi đặt vào N-body, và N-body của các hệ nhiều hành tinh kiểm tra lại bằng thuỷ động lực khi cần.</p><p>Mọi bước ghép này là xây mô hình, không phải đo đạc. Một mô phỏng cho ra hệ giống hệ thật chỉ chứng tỏ kịch bản <em>có thể</em> xảy ra với các tham số đã chọn, không chứng tỏ nó <em>đã</em> xảy ra.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Rãnh trong đĩa tiền hành tinh (minh hoạ của nghệ sĩ)",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA10118/PIA10118~medium.jpg",
+      "caption": "Minh hoạ của nghệ sĩ về hệ sao trẻ UX Tau A, nơi kính Spitzer thấy một rãnh trong đĩa bụi. Rãnh kiểu này là một trong những đặc điểm mà mô phỏng thuỷ động lực tái tạo khi có hành tinh. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng; hình vẽ, không phải dữ liệu).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "N-body: tích phân symplectic và bán kính Hill",
+      "html": "<p>Hệ Hamilton của một sao khối lượng M<sub>★</sub> và các hành tinh có thể tách thành phần Kepler (mỗi hành tinh quay quanh sao như bài toán hai vật, có nghiệm giải tích) cộng một phần tương tác nhỏ giữa các hành tinh, nhỏ cỡ ε ~ m<sub>p</sub>/M<sub>★</sub>. Phương pháp Wisdom–Holman xen kẽ hai việc: “trôi” theo nghiệm Kepler và “đá” theo tương tác. Vì từng bước là một phép biến đổi chính tắc, năng lượng không trôi theo một hướng mà chỉ dao động quanh giá trị thật; theo luật Brouwer, sai số tích luỹ như bước ngẫu nhiên, tăng khoảng √N sau N bước. Các triển khai hiện đại như WHFast cải thiện bộ giải Kepler và dùng các bộ hiệu chỉnh symplectic để giảm thêm sai số.</p><p>Hai thông số định đoạt bước thời gian. Thứ nhất, bán kính Hill, đặc trưng cho vùng mà hấp dẫn của hành tinh lấn át sao. Thứ hai, kinh nghiệm: bước Δt cỡ một phần hai mươi chu kỳ quỹ đạo ngắn nhất để phép xen kẽ còn đủ chính xác. Khi hai thiên thể tiến sát nhau trong vài bán kính Hill, tương tác không còn là nhiễu loạn nhỏ và schema trên mất hiệu lực; các mã “lai” (kiểu Mercury hay MERCURIUS) chuyển cặp đó sang bộ tích phân riêng chính xác hơn.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Tách Hamilton, bước thời gian và bán kính Hill",
+      "latex": "\\begin{gathered} H = H_{\\mathrm{Kep}} + \\varepsilon\\, H_{\\mathrm{int}},\\qquad \\varepsilon \\sim \\dfrac{m_p}{M_\\star} \\\\ e^{\\Delta t\\,(A+B)} \\approx e^{\\frac{\\Delta t}{2}A}\\,e^{\\Delta t\\,B}\\,e^{\\frac{\\Delta t}{2}A}, \\qquad \\delta E_{\\mathrm{loc}} \\sim \\mathcal{O}(\\varepsilon\\,\\Delta t^{2}) \\\\ \\Delta t \\lesssim \\dfrac{P_{\\min}}{20},\\qquad R_H = a\\left(\\dfrac{m_p}{3M_\\star}\\right)^{1/3} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính: chi phí cho hot Jupiter",
+      "html": "<p>Trong phép tách trên, A là phần Kepler (trôi) và B là phần tương tác (đá). Ví dụ: một hot Jupiter với chu kỳ P = 3 ngày, tích phân 10 triệu năm. Bước Δt ≈ P/20 = 0,15 ngày. Số ngày cần mô phỏng là 10<sup>7</sup> × 365,25 ≈ 3,65×10<sup>9</sup> ngày, nên số bước là 3,65×10<sup>9</sup> ÷ 0,15 ≈ 2,4×10<sup>10</sup>. Chỉ cần một hành tinh trong hệ ở gần sao, cả hệ phải dùng bước nhỏ này, dù các hành tinh xa còn lại chỉ cần bước lớn hơn hàng chục lần. Kéo P ra 365 ngày thì số bước giảm xuống khoảng 2×10<sup>8</sup>. Trượt thanh dưới đây để thấy số bước (đơn vị tỉ bước) theo chu kỳ của hành tinh trong cùng.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Số bước N-body (tỉ bước) cho 10 triệu năm khi bước Δt = P/20, theo chu kỳ P (ngày) của hành tinh trong cùng",
+      "sliderMin": 1,
+      "sliderMax": 365,
+      "sliderStep": 1,
+      "sliderFormula": "73.05/x",
+      "sliderLabel": "Chu kỳ hành tinh trong cùng",
+      "sliderUnit": "ngày"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thuỷ động lực: phương trình, độ phân giải và điều kiện Courant",
+      "html": "<p>Ở mô phỏng đĩa, ta giải phương trình liên tục và phương trình động lượng cho mật độ mặt Σ và vận tốc v, với áp suất P, thế hấp dẫn Φ của sao, hành tinh (có làm trơn cỡ vài phần mười chiều cao đĩa H để tránh kỳ dị) và lực nhớt. Độ nhớt thường tham số hoá kiểu Shakura–Sunyaev, ν = α c<sub>s</sub> H, với α cỡ 10<sup>−4</sup> đến 10<sup>−2</sup>; giá trị này là một ẩn số quan trọng, vì nó quyết định cả độ sâu rãnh lẫn tốc độ di cư.</p><p>Hai ràng buộc số học quyết định chi phí. Một là phải phân giải bán kính Hill của hành tinh bằng ít nhất vài ô lưới. Hai là bước thời gian bị giới hạn bởi điều kiện Courant: sóng âm không được đi qua quá một ô trong một bước. Những mã hiện đại như FARGO3D dùng thủ thuật tách chuyển động quay Kepler nền ra khỏi bước tính để nới giới hạn theo hướng phương vị, và chạy trên GPU để chịu nổi khối lượng tính toán.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Thuỷ động lực học đĩa mỏng và điều kiện Courant",
+      "latex": "\\begin{gathered} \\dfrac{\\partial \\Sigma}{\\partial t} + \\nabla\\!\\cdot(\\Sigma\\,\\mathbf{v}) = 0 \\\\ \\Sigma\\left(\\dfrac{\\partial \\mathbf{v}}{\\partial t} + \\mathbf{v}\\!\\cdot\\!\\nabla\\mathbf{v}\\right) = -\\nabla P - \\Sigma\\,\\nabla\\Phi + \\nabla\\!\\cdot\\mathsf{T}_{\\nu} \\\\ \\nu = \\alpha\\, c_s H,\\qquad \\Delta t \\le C\\,\\dfrac{\\Delta x}{c_s + |v|},\\qquad \\dfrac{R_H}{\\Delta x} \\gtrsim 5 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính: một phôi 1 khối lượng Trái Đất trong đĩa",
+      "html": "<p>Lấy đĩa có tỉ số chiều cao h = H/r = 0,05, hành tinh 1 M⊕ ở 1 AU quanh sao 1 M☉. Bán kính Hill: R<sub>H</sub> = a (m<sub>p</sub>/3M★)<sup>1/3</sup> ≈ 1 AU × (10<sup>−6</sup>)<sup>1/3</sup> = 0,01 AU, trong khi H = 0,05 AU, tức R<sub>H</sub> chỉ bằng 0,2 H. Để có 5 ô trong R<sub>H</sub> cần ô lưới Δx ≈ 0,002 AU. Phủ vùng 0,4–2,5 AU cần (2,5−0,4) ÷ 0,002 ≈ 1.050 ô hướng kính và 2π × 1 AU ÷ 0,002 ≈ 3.100 ô phương vị (lưới ô vuông ở 1 AU), tổng cỡ 3,3×10<sup>6</sup> ô trong 2D.</p><p>Tốc độ âm c<sub>s</sub> = h v<sub>K</sub> ≈ 0,05 × 29,8 km/s ≈ 1,5 km/s. Với Δx ≈ 3×10<sup>5</sup> km, Δx/c<sub>s</sub> ≈ 2×10<sup>5</sup> s ≈ 2,3 ngày; lấy C = 0,5 cho Δt ≈ 1,2 ngày, tức cỡ 315 bước mỗi quỹ đạo 1 năm. Nếu muốn theo dõi 10<sup>4</sup> năm (cùng bậc thời gian di cư của một lõi cỡ 10 M⊕ ở 1 AU), cần khoảng 3×10<sup>6</sup> bước × 3,3×10<sup>6</sup> ô ≈ 10<sup>13</sup> lần cập nhật ô, chưa tính 3D (nhân thêm hàng chục ô theo độ cao). Ngược lại, Sao Mộc ở 5,2 AU có R<sub>H</sub>/H ≈ 1,4 nên rẻ hơn nhiều: hành tinh càng lớn càng dễ phân giải, hành tinh nhỏ mới khó.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ghép lại: pebble, di cư và tổng hợp quần thể",
+      "html": "<p>Izidoro và cộng sự mô phỏng N-body có tăng trưởng pebble (<em>pebble accretion</em>, giả thuyết cho rằng lõi lớn lên nhanh nhờ nuốt các hạt cỡ cm–dm trôi qua) cùng mô-men xoắn từ đĩa. Trong mô hình đó, hành tinh dưới khoảng 15 M⊕ thành các siêu Trái Đất hoặc Hải Vương Tinh nóng, còn lõi lớn hơn có thể thành hành tinh khổng lồ. Các hành tinh di cư vào gần sao rồi kẹt thành chuỗi cộng hưởng; sau khi khí tan, tối đa khoảng 95% chuỗi mất ổn định, chỉ khoảng 5% còn lại như TRAPPIST-1. Tác giả rút ra rằng các hệ siêu Trái Đất vốn dĩ có nhiều hành tinh. Đó là một dự đoán của mô hình, có thể đối chiếu với kiến trúc hệ Kepler.</p><p><em>Tổng hợp quần thể</em> (planetary population synthesis) đi xa hơn: ghép mô hình đĩa, tăng trưởng chất rắn và khí, di cư và tương tác N-body thành một chuỗi “đầu–cuối”, rồi chạy cho hàng nghìn sao với các điều kiện ngẫu nhiên để so với thống kê quan sát. Mordasini (2018) liệt kê rõ các thành phần và giả thiết này. Drażkowska và cộng sự (2023) nhấn mạnh sự hình thành không đồng đều trong đĩa: chỗ này thuận lợi cho planetesimal, chỗ kia chất rắn có thể kẹt ở cỡ pebble.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Giới hạn và độ bất định",
+      "html": "<p>Ít nhất bốn nguồn bất định cần ghi nhớ. (1) Độ nhớt α và cường độ rối chưa biết, nên rãnh và tốc độ di cư lệch. (2) Nhiệt động lực: bức xạ, chiếu xạ sao và gradient entropy đổi cả dấu của mô-men xoắn, nhưng nhiều mô phỏng vẫn dùng đĩa đẳng nhiệt cục bộ. (3) 2D khác 3D, đặc biệt gần hành tinh. (4) N-body thường coi va chạm là sáp nhập hoàn toàn, bỏ qua vỡ mảnh. Ngoài ra, chuyển động hỗn loạn khiến chỉ có phân bố thống kê của nhiều lần chạy mới có ý nghĩa, không phải một quỹ đạo đơn lẻ.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Mô phỏng tái tạo đúng hệ X nghĩa là đã chứng minh cách hệ X hình thành.” Không: nhiều kịch bản khác nhau có thể cho kết quả giống nhau (suy biến), và tham số như α, tốc độ pebble hay tốc độ thu khí đều được chỉnh. “Bảo toàn năng lượng tốt nghĩa là mô phỏng đúng”: nó chỉ cho biết tích phân số ổn định, không cho biết mô hình vật lý đúng. “N-body chỉ có hấp dẫn nên chính xác tuyệt đối”: hệ hỗn loạn nhạy với điều kiện đầu, và phần kéo của khí vẫn là giả định."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "N-body theo dõi thiên thể rắn bằng hấp dẫn (symplectic kiểu Wisdom–Holman, bước Δt ≈ P/20, mã lai khi có tiếp cận gần); thuỷ động lực theo dõi khí (Courant, phân giải bán kính Hill).",
+        "Chi phí rất lớn: 10 triệu năm quanh hot Jupiter 3 ngày cần cỡ 2×10^10 bước; một phôi 1 M⊕ trong đĩa 2D cần cỡ 10^13 lần cập nhật ô cho 10^4 năm.",
+        "Mô hình ghép (pebble cộng di cư, tổng hợp quần thể) cho dự đoán kiểm tra được, ví dụ nhiều siêu Trái Đất nằm trong chuỗi cộng hưởng bị phá vỡ về sau.",
+        "Mô phỏng chỉ cho thấy một kịch bản khả dĩ; các tham số như độ nhớt và nhiệt động lực vẫn còn bất định."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Rein & Tamayo (2015), WHFast: <a href=\"https://arxiv.org/abs/1506.01084\">https://arxiv.org/abs/1506.01084</a></li><li>Benítez-Llambay & Masset (2016), FARGO3D: <a href=\"https://arxiv.org/abs/1602.02359\">https://arxiv.org/abs/1602.02359</a></li><li>Izidoro et al. (2021), Formation of planetary systems by pebble accretion and migration: <a href=\"https://arxiv.org/abs/1902.08772\">https://arxiv.org/abs/1902.08772</a></li><li>Mordasini (2018), Planetary population synthesis: <a href=\"https://arxiv.org/abs/1804.01532\">https://arxiv.org/abs/1804.01532</a></li><li>Drążkowska et al. (2023), Planet Formation Theory in the Era of ALMA and Kepler: <a href=\"https://arxiv.org/abs/2203.09759\">https://arxiv.org/abs/2203.09759</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Rein & Tamayo (2015), WHFast",
+      "url": "https://arxiv.org/abs/1506.01084"
+    },
+    {
+      "label": "Benítez-Llambay & Masset (2016), FARGO3D",
+      "url": "https://arxiv.org/abs/1602.02359"
+    },
+    {
+      "label": "Izidoro et al. (2021), Formation of planetary systems by pebble accretion and migration",
+      "url": "https://arxiv.org/abs/1902.08772"
+    },
+    {
+      "label": "Mordasini (2018), Planetary population synthesis",
+      "url": "https://arxiv.org/abs/1804.01532"
+    },
+    {
+      "label": "Drążkowska et al. (2023), Planet Formation Theory in the Era of ALMA and Kepler",
+      "url": "https://arxiv.org/abs/2203.09759"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1911
+}

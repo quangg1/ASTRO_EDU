@@ -1,0 +1,134 @@
+{
+  "id": "exoplanets-worlds__habitable-zone__explorer__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một nửa hành tinh không bao giờ thấy ánh sáng",
+      "html": "<p>Từ Trái Đất bạn chỉ nhìn thấy một mặt của Mặt Trăng. Lý do không phải Mặt Trăng đứng yên: nó tự quay một vòng trong 655,72 giờ, đúng bằng 27,3217 ngày nó đi một vòng quanh Trái Đất. Hiện tượng này gọi là <strong>tự quay đồng bộ</strong> (synchronous rotation), hay khoá thủy triều (tidal locking).</p><p>Với bài toán vùng sống được, điều này quan trọng vì các hành tinh trong vùng sống được của sao lùn đỏ ở rất gần sao mẹ, nên được dự đoán sẽ bị khoá như vậy: một nửa luôn là ban ngày, nửa kia luôn là ban đêm. Bài học đi từ cơ chế vật lý, qua một công thức ước lượng thời gian bị khoá, đến câu hỏi khó nhất: khí hậu của một thế giới như vậy có sống được không?</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Lực thủy triều làm một thiên thể quay chậm dần cho đến khi chu kỳ quay bằng chu kỳ quỹ đạo.",
+        "Công thức gần đúng cho thời gian bị khoá, và vì sao nó tỉ lệ với a⁶ (khoảng cách lũy thừa sáu).",
+        "Tính thời gian khoá cho Mặt Trăng và cho một hành tinh giả định trong vùng sống được của sao lùn đỏ.",
+        "Các mô hình khí hậu ba chiều nói gì về hành tinh bị khoá, và vì sao khoá 1:1 không phải kết cục duy nhất."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Lực thủy triều làm quay chậm dần",
+      "html": "<p>Lực hấp dẫn của thiên thể chủ lên hai phía của một thiên thể khác không bằng nhau: phía gần bị kéo mạnh hơn phía xa. Chênh lệch đó là <strong>lực thủy triều</strong>, kéo thiên thể giãn thành hình bầu dục, tạo hai “bướu” thủy triều. Vì vật chất không đàn hồi hoàn hảo, bướu luôn lệch một chút so với đường nối hai tâm. Lực hấp dẫn lên bướu lệch ấy tạo ra mômen xoắn làm tăng hoặc giảm tốc độ quay, cho tới khi chu kỳ quay bằng chu kỳ quỹ đạo thì bướu thẳng hàng và mômen xoắn biến mất. Quá trình tiêu hao năng lượng thành nhiệt bên trong thiên thể.</p><p>Hiệu ứng yếu đi rất nhanh khi ra xa, nên các thiên thể gần chủ bị khoá sớm hơn nhiều. Khoá thủy triều không phải chỉ có 1:1: Sao Thủy quay ba vòng trong hai năm của nó, trạng thái cộng hưởng 3:2 mà mô hình cho là đạt được trong khoảng 10 đến 20 triệu năm sau khi hình thành.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Ranh giới giữa mặt gần và mặt xa của Mặt Trăng",
+      "imageUrl": "https://images-assets.nasa.gov/image/art002e012216/art002e012216~medium.jpg",
+      "caption": "Phi hành đoàn Artemis II chụp vùng chuyển tiếp giữa mặt gần và mặt xa của Mặt Trăng trong chuyến bay vòng ngày 6/4/2026. Ảnh: NASA/Artemis II (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 75
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thời gian bị khoá: công thức gần đúng",
+      "html": "<p>Có một công thức gần đúng thường dùng để ước lượng thô, dẫn lại trong Gladman và cộng sự (1996) từ Peale (1977). Ký hiệu: a là bán trục lớn quỹ đạo (m), R là bán kính thiên thể bị khoá (m), m<sub>b</sub> là khối lượng của nó (kg), M là khối lượng của thiên thể chủ (kg), μ là độ cứng của vật liệu (khoảng 3 × 10¹⁰ N/m² với đá). Công thức giả định thiên thể hình cầu, hệ số tiêu tán Q = 100 và chu kỳ quay ban đầu khoảng 12 giờ.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Thời gian khoá thủy triều (công thức gần đúng)",
+      "latex": "t_{lock}\\approx 6\\,\\frac{a^{6}\\,R\\,\\mu}{m_{b}\\,M^{2}}\\times 10^{10}\\ \\text{yr}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: Mặt Trăng và một hành tinh quanh sao đỏ",
+      "html": "<p><strong>Mặt Trăng</strong>: a = 3,844 × 10⁸ m, R = 1,737 × 10⁶ m, m<sub>b</sub> = 7,346 × 10²² kg, M = 5,972 × 10²⁴ kg. Tử số: 6 × a⁶ × R × μ ≈ 1,01 × 10⁶⁹ (a⁶ ≈ 3,23 × 10⁵¹). Mẫu số: m<sub>b</sub>M² ≈ 2,62 × 10⁷². Thương ≈ 3,9 × 10⁻⁴, nhân 10¹⁰ năm được t ≈ 4 × 10⁶ năm. Con số nhỏ hơn tuổi Mặt Trăng hàng nghìn lần, phù hợp với việc nó đã bị khoá từ lâu.</p><p><strong>Hành tinh giả định</strong> có khối lượng và bán kính bằng Trái Đất (5,972 × 10²⁴ kg, 6,371 × 10⁶ m) ở a = 0,0485 AU ≈ 7,26 × 10⁹ m quanh sao 0,12 khối lượng Mặt Trời (M ≈ 2,39 × 10²⁹ kg). Số liệu này giống Proxima b, trừ việc bán kính thật của nó chưa biết. Ta có a⁶ ≈ 1,46 × 10⁵⁹, tử số ≈ 1,67 × 10⁷⁷, mẫu số ≈ 5,97 × 10²⁴ × 5,70 × 10⁵⁸ ≈ 3,40 × 10⁸³. Thương ≈ 4,9 × 10⁻⁷, nên t ≈ 5 × 10³ năm.</p><p>So sánh: Trái Đất ở 1 AU quanh Mặt Trời cho t ≈ 5 × 10⁹ năm, gấp hàng triệu lần. Khoảng cách xa hơn khoảng 20 lần làm a⁶ lớn gấp khoảng 8 × 10⁷ lần, trong khi M² của Mặt Trời lớn gấp khoảng 70 lần chỉ bù lại một phần. Nhưng chính con số 5 × 10⁹ năm, sát tuổi Hệ Mặt Trời trong khi Trái Đất thực tế không bị khoá, nhắc rằng công thức này sai số lớn (có thể gấp 10 lần hoặc hơn): hãy tin vào tỉ lệ giữa các hệ hơn là giá trị tuyệt đối.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "log₁₀ của thời gian khoá (năm) theo khoảng cách x (AU), hành tinh cỡ Trái Đất quanh sao 0,12 khối lượng Mặt Trời",
+      "sliderMin": 0.02,
+      "sliderMax": 1,
+      "sliderStep": 0.01,
+      "sliderFormula": "11.5775+6*Math.log10(x)",
+      "sliderLabel": "log10(t_lock / năm)",
+      "sliderUnit": ""
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc kết quả của slider",
+      "html": "<p>Giá trị f(x) là logarit thập phân của số năm: 4 nghĩa là khoảng 10⁴ năm, 9,65 tương ứng với 4,5 tỉ năm. Kéo tới 0,05 AU ta được f ≈ 3,8, tức vài nghìn năm. Đường 4,5 tỉ năm cắt ở khoảng 0,48 AU, nghĩa là theo ước lượng thô này, mọi hành tinh đá trong khoảng 0,48 AU quanh một sao như vậy đều đã bị khoá. Vùng sống được quanh một sao như Proxima (khoảng 0,04 đến 0,08 AU) nằm sâu bên trong giới hạn đó. Kopparapu và cộng sự (2013) cũng kết luận hành tinh trong vùng sống được của các sao M và K muộn (T<sub>eff</sub> ≤ 4000 K) dự kiến bị khoá, nếu quỹ đạo gần tròn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khí hậu của thế giới một mặt luôn ngày",
+      "html": "<p>Mô hình khí hậu một chiều, trung bình toàn cầu, không mô tả được hành tinh tự quay đồng bộ. Các nghiên cứu cũ cho rằng bầu khí quyển dày có thể chuyển nhiệt sang mặt đêm đủ để giữ hành tinh ấm áp. Kopparapu và cộng sự dự đoán điều này dễ xảy ra hơn ở gần mép ngoài, nơi khí quyển nhiều CO₂.</p><p>Yang, Cowan &amp; Abbot (2013) dùng mô hình khí hậu toàn cầu có xử lý mây và đưa ra một kết quả bất ngờ: ở điểm dưới sao, đối lưu mạnh tạo mây nước dày, làm suất phân chiếu tăng, nên hành tinh bị khoá có thể sống được ở thông lượng cao gấp khoảng hai lần so với ước lượng một chiều. Nếu đúng, mép trong dịch gần sao hơn nhiều. Nhưng đây là kết quả của một mô hình cụ thể, cần kiểm chứng độc lập. Các tác giả cho rằng kính JWST có thể phát hiện dấu hiệu của mây nước dưới sao, nên giả thuyết này có thể kiểm tra được trong tương lai.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khoá 1:1 không phải kết cục duy nhất",
+      "html": "<p>Sao Kim quay ngược chiều và rất chậm. Leconte và cộng sự (2015) cho rằng thủy triều nhiệt của khí quyển có thể kéo vòng quay của hành tinh rời khỏi trạng thái đồng bộ. Mô hình của họ dự đoán hành tinh cỡ Trái Đất có khí quyển 1 bar quanh sao nặng hơn khoảng 0,5 đến 0,7 khối lượng Mặt Trời có thể có quay không đồng bộ. Với các sao nhẹ hơn, kết luận đó không áp dụng. Đây là dự đoán của mô hình chứ chưa phải quan sát.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Hành tinh bị khoá thủy triều thì một nửa nóng cháy, một nửa đóng băng, nên không sống được.” Không chắc: khí quyển có thể chuyển nhiệt sang mặt đêm và mây có thể làm mát điểm dưới sao (theo các mô hình khí hậu ba chiều). Nhưng cũng đừng kết luận ngược lại: đó chỉ là kết quả mô hình, chưa được xác nhận bằng quan sát. “Bị khoá nghĩa là Mặt Trăng không quay.” Sai: nó quay đúng một vòng mỗi lần đi một vòng quỹ đạo. “Hành tinh trong vùng sống được thì có sự sống.” Không: vùng sống được chỉ nói về thông lượng sao, và khoá thủy triều là một trong nhiều yếu tố làm chuyện này khó đoán."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trăng. Theo dõi một đặc điểm dễ nhận, chẳng hạn các “biển” tối ở mặt gần, trong khi Mặt Trăng chuyển động quanh Trái Đất. Hãy xem mặt nào luôn quay về phía Trái Đất, và nghĩ xem một hành tinh khoá với sao mẹ sẽ trông thế nào nếu “Trái Đất” là một ngôi sao."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Lực thủy triều làm thiên thể quay chậm dần đến khi tự quay đồng bộ (quay một vòng mỗi vòng quỹ đạo), như Mặt Trăng với 27,3217 ngày.",
+        "Thời gian khoá gần đúng t ≈ 6·a⁶Rμ/(m<sub>b</sub>M²) × 10¹⁰ năm: rất nhạy với khoảng cách (a⁶) nên hành tinh quanh sao đỏ bị khoá nhanh.",
+        "Ví dụ: Mặt Trăng ≈ 4 × 10⁶ năm; hành tinh cỡ Trái Đất ở 0,0485 AU quanh sao 0,12 khối lượng Mặt Trời ≈ 5 × 10³ năm; công thức sai số cỡ 10 lần.",
+        "Mô hình ba chiều cho thấy khí hậu hành tinh bị khoá khác mô hình một chiều (Yang 2013); khí quyển có thể phá khoá 1:1 (Leconte 2015). Cả hai là dự đoán của mô hình.",
+        "Khoá thủy triều làm vùng sống được thêm bất định, không loại trừ khả năng sống được."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Kopparapu et al. 2013, Habitable Zones Around Main-Sequence Stars: New Estimates: <a href=\"https://arxiv.org/abs/1301.6674\">https://arxiv.org/abs/1301.6674</a></li><li>Yang, Cowan &amp; Abbot 2013, Stabilizing Cloud Feedback Dramatically Expands the Habitable Zone of Tidally Locked Planets: <a href=\"https://arxiv.org/abs/1307.0515\">https://arxiv.org/abs/1307.0515</a></li><li>Leconte et al. 2015, Asynchronous rotation of Earth-mass planets in the habitable zone of lower-mass stars: <a href=\"https://arxiv.org/abs/1502.01952\">https://arxiv.org/abs/1502.01952</a></li><li>Wikipedia, Tidal locking (công thức gần đúng, dẫn Gladman et al. 1996): <a href=\"https://en.wikipedia.org/wiki/Tidal_locking\">https://en.wikipedia.org/wiki/Tidal_locking</a></li><li>NASA Goddard (NSSDCA), Moon Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Kopparapu et al. 2013 — Habitable Zones Around Main-Sequence Stars: New Estimates",
+      "url": "https://arxiv.org/abs/1301.6674"
+    },
+    {
+      "label": "Yang, Cowan & Abbot 2013 — Stabilizing Cloud Feedback Dramatically Expands the Habitable Zone of Tidally Locked Planets",
+      "url": "https://arxiv.org/abs/1307.0515"
+    },
+    {
+      "label": "Leconte et al. 2015 — Asynchronous rotation of Earth-mass planets in the habitable zone of lower-mass stars",
+      "url": "https://arxiv.org/abs/1502.01952"
+    },
+    {
+      "label": "Wikipedia — Tidal locking",
+      "url": "https://en.wikipedia.org/wiki/Tidal_locking"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Moon Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1593
+}

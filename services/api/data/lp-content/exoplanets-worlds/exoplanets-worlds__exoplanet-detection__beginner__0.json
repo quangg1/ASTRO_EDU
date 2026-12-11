@@ -1,0 +1,121 @@
+{
+  "id": "exoplanets-worlds__exoplanet-detection__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một con muỗi bay ngang trước ngọn hải đăng",
+      "html": "<p>Hãy tưởng tượng bạn đứng cách một ngọn hải đăng vài kilômét, và có một con muỗi bay ngang qua chùm sáng. Bạn không thể nhìn thấy con muỗi, nhưng nếu có máy đo ánh sáng đủ nhạy, bạn sẽ thấy ngọn đèn tối đi một chút trong giây lát. Các nhà thiên văn dùng đúng mẹo ấy — chỉ khác ở chỗ ngọn hải đăng là một ngôi sao cách ta hàng chục đến hàng trăm năm ánh sáng, còn con muỗi là cả một thế giới.</p><p>Phương pháp này gọi là <strong>transit</strong> — <strong>sự đi qua</strong> của hành tinh trước đĩa sao. Theo NASA Exoplanet Archive (truy cập ngày 11/12/2026), đã có <strong>6.476</strong> ngoại hành tinh được xác nhận, và <strong>4.801</strong> hành tinh trong số đó (khoảng 74%) được tìm ra bằng phương pháp transit — nhiều hơn tất cả các phương pháp khác cộng lại.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Transit là gì và vì sao một hành tinh đi ngang trước sao làm ánh sáng sao giảm đi.",
+        "Cách đọc một đường cong ánh sáng: chỗ lõm cho biết điều gì về kích thước và chu kỳ quỹ đạo.",
+        "Vì sao hành tinh to khiến sao tối nhiều hơn, và vì sao hành tinh cỡ Trái Đất khó bắt được hơn nhiều.",
+        "Giới hạn lớn nhất của phương pháp: quỹ đạo phải “nằm nghiêng đúng” so với tầm nhìn của chúng ta."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao tối đi trong vài giờ",
+      "html": "<p>Hầu hết các ngôi sao quá xa để kính viễn vọng tách riêng được hành tinh khỏi sao: cả hai chỉ hiện ra như một chấm sáng duy nhất. Nhưng nếu quỹ đạo của hành tinh tình cờ nằm sao cho, nhìn từ Trái Đất, hành tinh trượt ngang qua mặt sao, thì mỗi lần như vậy nó che mất một phần rất nhỏ ánh sáng. Chấm sáng tối đi một chút rồi sáng lại.</p><p>Ghi độ sáng của ngôi sao theo thời gian, ta được một <strong>đường cong ánh sáng</strong> (light curve): một đường gần như phẳng, thỉnh thoảng lõm xuống thành một “cái máng” nông, rồi trở lại phẳng. Cái máng ấy lặp lại đều đặn mỗi khi hành tinh đi hết một vòng quanh sao. Khoảng thời gian giữa hai lần lõm chính là <strong>chu kỳ quỹ đạo</strong> — “một năm” của hành tinh đó.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Hai hành tinh cùng đi qua trước một ngôi sao",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA21429/PIA21429~medium.jpg",
+      "caption": "Minh hoạ của nghệ sĩ: hai hành tinh của hệ TRAPPIST-1 cùng lướt qua trước đĩa sao (hai chấm đen). Cách sắp xếp này mô phỏng một thời điểm thật trong đợt quan sát 21 ngày của Kính viễn vọng vũ trụ Spitzer cuối năm 2016. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 40
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hành tinh càng to, chỗ lõm càng sâu",
+      "html": "<p>Độ sâu của chỗ lõm phụ thuộc vào một điều đơn giản: <strong>hành tinh che bao nhiêu phần diện tích đĩa sao</strong>. Diện tích tỉ lệ với bình phương đường kính, nên hành tinh có đường kính gấp đôi làm sao tối đi gấp bốn lần.</p><p>Thử với Hệ Mặt Trời: nếu một nhà thiên văn ở ngôi sao khác quan sát Mặt Trời (đường kính khoảng 1.391.400 km), thì theo số liệu của NASA, Sao Mộc (142.984 km) che khoảng 1,06% đĩa sao, Sao Thổ khoảng 0,75%, Sao Hải Vương khoảng 0,13%, còn Trái Đất (12.756 km) chỉ che khoảng <strong>0,0084%</strong> — tức khoảng 84 phần triệu. Đó là lý do hành tinh khổng lồ được phát hiện trước, còn hành tinh cỡ Trái Đất cần kính đặt trên vũ trụ, nơi khí quyển không làm nhiễu phép đo.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Ánh sáng Mặt Trời sẽ giảm bao nhiêu (%) khi từng hành tinh đi qua — tính từ đường kính trong NASA Planetary Fact Sheet",
+      "caption": "Nguồn: tính toán từ đường kính hành tinh (xích đạo) và Mặt Trời trong NASA Goddard (NSSDCA) Planetary Fact Sheet; độ giảm sáng ≈ (đường kính hành tinh ÷ đường kính sao)².",
+      "chartData": [
+        {
+          "x": "Sao Mộc",
+          "y": 1.06
+        },
+        {
+          "x": "Sao Thổ",
+          "y": 0.75
+        },
+        {
+          "x": "Sao Hải Vương",
+          "y": 0.127
+        },
+        {
+          "x": "Trái Đất",
+          "y": 0.0084
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai ví dụ có thật: HD 209458 b và TRAPPIST-1 b",
+      "html": "<p><strong>HD 209458 b</strong> là ví dụ kinh điển. Năm 1999, nhóm của David Charbonneau ghi nhận ánh sáng của ngôi sao HD 209458 giảm đều đặn mỗi 3,52 ngày, đúng thời điểm mà các phép đo vận tốc đã dự đoán cho một hành tinh ở đó. Theo NASA Exoplanet Archive, mỗi lần đi qua làm sao tối đi khoảng <strong>1,5%</strong> và kéo dài khoảng 3 giờ. Che 1,5% nghĩa là đường kính hành tinh vào cỡ 12% đường kính sao.</p><p><strong>TRAPPIST-1 b</strong> lại là chuyện ngược lại. Hành tinh này chỉ lớn cỡ 1,1 lần Trái Đất, nhưng ngôi sao chủ là một sao lùn đỏ chỉ bằng khoảng 12% bán kính Mặt Trời. Nó che được khoảng <strong>0,74%</strong> ánh sáng — dễ đo hơn nhiều so với 0,0084% mà Trái Đất gây ra cho Mặt Trời. Bài học: sao càng nhỏ thì hành tinh nhỏ càng dễ lộ diện.</p><p>Kepler (phóng năm 2009) đã nhìn chằm chằm vào khoảng 150.000 ngôi sao trong bốn năm; TESS (phóng năm 2018) quét những vùng trời rộng hơn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn: quỹ đạo phải “nằm nghiêng đúng”",
+      "html": "<p>Transit chỉ xảy ra nếu mặt phẳng quỹ đạo gần như song song với hướng nhìn của ta. Nếu hệ nằm nghiêng, hành tinh luôn đi phía trên hoặc phía dưới đĩa sao và ta không thấy gì cả. Xác suất canh thẳng hàng xấp xỉ bằng bán kính sao chia cho khoảng cách hành tinh – sao. Với Trái Đất quanh Mặt Trời, xác suất này chỉ khoảng <strong>0,47%</strong> (cỡ 1 trên 215 hệ). Với một “Sao Mộc nóng” quay sát sao, xác suất hơn 10%. Vì thế phải theo dõi hàng chục nghìn ngôi sao cùng lúc.</p><p>Transit cho biết <strong>kích thước</strong> và <strong>chu kỳ</strong>, nhưng gần như không cho biết hành tinh nặng bao nhiêu. Muốn cân hành tinh, thường phải kết hợp phương pháp khác — bài kế tiếp sẽ nói về cách “nghe” ngôi sao lắc lư.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Transit nghĩa là ta chụp được ảnh hành tinh.” Không đúng: ta chỉ thấy ánh sáng của ngôi sao giảm đi, không hề nhìn thấy chính hành tinh. Hiểu nhầm khác: “Sao nào có hành tinh cũng bị che.” Sai: chỉ hệ có quỹ đạo nằm nghiêng đúng mới có transit, nên không thấy transit không có nghĩa là không có hành tinh. Và “sao tối đi là chắc chắn có hành tinh” cũng chưa đủ: hai ngôi sao che nhau cũng làm sao tối đi, nên cần kiểm tra thêm bằng phương pháp khác."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Transit là khi hành tinh đi ngang trước đĩa sao, làm ánh sáng sao giảm nhẹ và lặp lại theo chu kỳ quỹ đạo.",
+        "Độ giảm sáng xấp xỉ bằng tỉ lệ diện tích: Sao Mộc làm Mặt Trời tối khoảng 1%, Trái Đất chỉ khoảng 0,0084%.",
+        "Sao càng nhỏ thì hành tinh nhỏ càng dễ lộ diện, như TRAPPIST-1 b làm sao giảm khoảng 0,74%.",
+        "Chỉ các hệ có quỹ đạo canh thẳng hàng mới cho transit; xác suất cho Trái Đất quanh Mặt Trời chỉ khoảng 0,47%.",
+        "Đến 11/12/2026, 4.801 trong 6.476 ngoại hành tinh xác nhận được tìm ra bằng transit."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Exoplanet Archive — Exoplanet and Candidate Statistics (truy cập 11/12/2026): <a href=\"https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html\">https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html</a></li><li>NASA Goddard (NSSDCA) — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>NASA Science — How We Find and Characterize Exoplanets: <a href=\"https://science.nasa.gov/exoplanets/how-we-find-and-characterize\">https://science.nasa.gov/exoplanets/how-we-find-and-characterize</a></li><li>Charbonneau, Brown, Latham, Mayor (2000) — Detection of Planetary Transits Across a Sun-like Star: <a href=\"https://arxiv.org/abs/astro-ph/9911436\">https://arxiv.org/abs/astro-ph/9911436</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Exoplanet Archive — Exoplanet and Candidate Statistics (truy cập 11/12/2026)",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "label": "NASA Science — How We Find and Characterize Exoplanets",
+      "url": "https://science.nasa.gov/exoplanets/how-we-find-and-characterize"
+    },
+    {
+      "label": "Charbonneau, Brown, Latham, Mayor (2000) — Detection of Planetary Transits Across a Sun-like Star",
+      "url": "https://arxiv.org/abs/astro-ph/9911436"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1091
+}

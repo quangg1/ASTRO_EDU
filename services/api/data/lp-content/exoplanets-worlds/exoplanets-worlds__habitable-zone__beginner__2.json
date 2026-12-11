@@ -1,0 +1,119 @@
+{
+  "id": "exoplanets-worlds__habitable-zone__beginner__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai nghịch lý của nước lỏng",
+      "html": "<p>Sao Hỏa nằm bên trong vùng sống được bảo thủ của Mặt Trời (1,52 AU, nhỏ hơn mép ngoài 1,70 AU theo mô hình Kopparapu 2013), vậy mà bề mặt nó là sa mạc đóng băng. Ngược lại, Europa, mặt trăng của Sao Mộc, quay ở khoảng 5,2 AU, xa hơn mép ngoài ấy gấp ba lần, nhưng nhiều nhà khoa học tin rằng dưới lớp băng của nó có một đại dương chứa lượng nước nhiều gấp khoảng hai lần các đại dương của Trái Đất.</p><p>Hai ví dụ này cho thấy vùng sống được là điều kiện thuận lợi chứ không phải điều kiện quyết định. Nước lỏng cần nhiều thứ hơn là ánh sáng đúng mức, và nước lỏng cũng chưa phải là sự sống.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Nước lỏng cần cả nhiệt độ lẫn áp suất phù hợp, và vai trò của khí quyển (atmosphere) trong việc giữ cả hai.",
+        "Vì sao Sao Hỏa, dù ở trong vùng sống được, không giữ được nước lỏng trên bề mặt.",
+        "Europa và Enceladus: đại dương ngầm nằm ngoài vùng sống được và nguồn nhiệt của chúng.",
+        "Khác biệt giữa “có điều kiện sống” (habitable) và “có sự sống” (inhabited)."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nước lỏng cần cả nhiệt độ lẫn áp suất",
+      "html": "<p>Nước chỉ có thể ở thể lỏng khi áp suất không thấp hơn <strong>điểm ba</strong> của nó, khoảng 611,657 Pa (≈ 6,12 mbar) tại 273,16 K. Dưới áp suất đó, băng bay thẳng thành hơi mà không qua thể lỏng. Một khí quyển đủ dày là thứ giữ áp suất ấy, đồng thời giữ nhiệt nhờ hiệu ứng nhà kính.</p><p>Sao Hỏa cho thấy hậu quả khi thiếu cả hai. Theo bảng số liệu của NASA, áp suất bề mặt trung bình của nó chỉ khoảng 6,36 mbar, sát với điểm ba và dao động theo mùa từ 4,0 đến 8,7 mbar, nên nhiều nơi và nhiều thời điểm nằm dưới ngưỡng. Nhiệt độ trung bình khoảng 214 K (−59 °C), thấp hơn nhiều so với 273 K. Kết quả: băng nước ở đó thường thăng hoa chứ khó tan thành nước.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đại dương ngầm ở nơi ánh sáng yếu",
+      "html": "<p>Ánh sáng Mặt Trời không phải nguồn nhiệt duy nhất. <strong>Europa</strong> bị Sao Mộc kéo giãn mỗi lần quay quanh hành tinh khổng lồ; NASA gọi đó là sự uốn cong do thủy triều, và nó có thể sinh nhiệt đủ để giữ nước dưới băng ở thể lỏng. Các nhà khoa học ước tính lớp vỏ băng dày khoảng 15 đến 25 km, phía dưới là đại dương sâu khoảng 60 đến 150 km. NASA nhấn mạnh rằng bằng chứng về đại dương này rất mạnh nhưng còn chờ một sứ mệnh xác nhận. Tàu Europa Clipper phóng ngày 14/10/2024, dự kiến tới Sao Mộc vào tháng 4/2030 và bay sát Europa 49 lần.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Cấu trúc bên trong Europa (minh hoạ của nghệ sĩ)",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA26434/PIA26434~medium.jpg",
+      "caption": "Minh hoạ của nghệ sĩ (không theo tỉ lệ) về lớp băng, đại dương, lớp phủ đá và lõi của Europa. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 80
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Enceladus: đại dương phun ra không gian",
+      "html": "<p>Enceladus, mặt trăng đường kính khoảng 500 km của Sao Thổ, có bằng chứng còn trực tiếp hơn. Phép đo hấp dẫn và dao động nhẹ của nó cho thấy một đại dương toàn cầu dưới lớp băng, và tàu Cassini đã bay qua các cột hơi nước cùng hạt băng phun ra từ vùng cực nam. Trong đó có hơi nước, CO₂, mê-tan, muối, silica và các hợp chất hữu cơ nhiều gấp khoảng 20 lần dự kiến. Những hạt nano silica trong vành E của Sao Thổ chỉ hình thành ở nơi nước lỏng tiếp xúc với đá ở trên khoảng 90 °C, gợi ý các miệng phun thủy nhiệt dưới đáy biển. Lớp băng chỉ dày khoảng 1 đến 5 km ở cực nam.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Vùng nguồn của các cột hơi nước trên Enceladus",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA17184/PIA17184~orig.jpg",
+      "caption": "Cassini nhìn ngang qua cực nam của Enceladus, nơi các cột hơi nước phun ra. Ảnh: NASA/JPL-Caltech/Space Science Institute (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: ánh sáng ở Europa mạnh cỡ nào?",
+      "html": "<p>Cường độ ánh sáng Mặt Trời ở Trái Đất là 1.361 W/m². Europa ở xa Mặt Trời cỡ 5,2 AU, nên ánh sáng bị loãng đi 5,2² ≈ 27 lần: 1.361 ÷ 27 ≈ 50 W/m², chưa tới 4% mức Trái Đất. Với Enceladus ở khoảng 9,5 AU, con số là 1.361 ÷ 9,5² ≈ 15 W/m². Cả hai chỉ nhận một phần rất nhỏ so với mép ngoài vùng sống được (khoảng 0,34 lần Trái Đất, tức 470 W/m²). Vậy nếu có nước lỏng ở đó, nhiệt phải đến từ bên trong mặt trăng chứ không từ Mặt Trời.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "“Có điều kiện sống” khác “có sự sống”",
+      "html": "<p>Cả Europa và Enceladus chỉ là những ứng viên cho môi trường sống được (habitable environment). NASA nói Europa có thể là một trong những nơi hứa hẹn nhất để tìm môi trường phù hợp cho sự sống, và Enceladus có hầu hết thành phần hoá học cần thiết, nhưng chưa ai phát hiện sự sống ngoài Trái Đất ở bất cứ đâu. Nước lỏng, nguồn năng lượng và các nguyên tố cần thiết mới là danh sách điều kiện; sự sống còn là câu hỏi mở.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Trong vùng sống được thì có nước lỏng.” Không: Sao Hỏa nằm trong vùng bảo thủ nhưng quá lạnh và khí quyển quá mỏng. “Ngoài vùng sống được thì khô cằn.” Cũng không: Europa và Enceladus có thể có đại dương ngầm nhờ nhiệt từ bên trong. “Có nước lỏng nghĩa là có sự sống.” Sai nốt: nước lỏng chỉ là điều kiện cần, chưa đủ."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Europa rồi chuyển sang Enceladus. Quan sát hai mặt trăng này quay quanh Sao Mộc và Sao Thổ rất xa Mặt Trời, và so sánh kích thước nhỏ bé của chúng với hành tinh chủ. Ở đó nhiệt từ bên trong, chứ không phải ánh sáng Mặt Trời, giữ nước ở thể lỏng."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Nước lỏng cần nhiệt độ lẫn áp suất phù hợp (trên điểm ba, khoảng 611,657 Pa); khí quyển giữ cả hai.",
+        "Sao Hỏa ở trong vùng sống được bảo thủ nhưng lạnh (≈ 214 K) và áp suất ≈ 6,36 mbar, nên nước lỏng không bền.",
+        "Europa và Enceladus có thể có đại dương ngầm dù nhận rất ít nắng, nhờ nhiệt sinh ra bên trong (ở Europa là nhiệt thủy triều).",
+        "Điều kiện sống được khác với có sự sống; chưa có sự sống ngoài Trái Đất nào được phát hiện."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Wikipedia, Triple point (điểm ba của nước): <a href=\"https://en.wikipedia.org/wiki/Triple_point\">https://en.wikipedia.org/wiki/Triple_point</a></li><li>NASA Goddard (NSSDCA), Mars Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li><li>NASA Science, Europa Facts: <a href=\"https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/\">https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/</a></li><li>NASA Science, Europa Clipper: <a href=\"https://science.nasa.gov/mission/europa-clipper/\">https://science.nasa.gov/mission/europa-clipper/</a></li><li>NASA Science, Enceladus: <a href=\"https://science.nasa.gov/saturn/moons/enceladus/\">https://science.nasa.gov/saturn/moons/enceladus/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Wikipedia — Triple point",
+      "url": "https://en.wikipedia.org/wiki/Triple_point"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Mars Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+    },
+    {
+      "label": "NASA Science — Europa Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/"
+    },
+    {
+      "label": "NASA Science — Europa Clipper",
+      "url": "https://science.nasa.gov/mission/europa-clipper/"
+    },
+    {
+      "label": "NASA Science — Enceladus",
+      "url": "https://science.nasa.gov/saturn/moons/enceladus/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1043
+}

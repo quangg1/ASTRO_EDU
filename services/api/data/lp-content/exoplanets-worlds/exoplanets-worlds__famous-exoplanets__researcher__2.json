@@ -1,0 +1,159 @@
+{
+  "id": "exoplanets-worlds__famous-exoplanets__researcher__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chụp ảnh một Trái Đất thứ hai",
+      "html": "<p>Nhìn từ 10 parsec (khoảng 33 năm ánh sáng), Trái Đất sẽ là một chấm sáng mờ hơn Mặt Trời cỡ <strong>vài phần mười tỉ</strong> lần, nằm cách nó chỉ khoảng 0,1 giây cung. Phương pháp đi qua và vận tốc dài đã cho ta hàng nghìn hành tinh, nhưng chỉ chụp ảnh trực tiếp mới đưa ánh sáng của chính hành tinh đến máy quang phổ, để đọc khí quyển của một hành tinh dạng Trái Đất bất kể quỹ đạo của nó nghiêng thế nào.</p><p>Bài này đặt các khái niệm tương lai — HabEx, LUVOIR, <strong>Habitable Worlds Observatory</strong> (HWO) của NASA và đề xuất giao thoa kế hồng ngoại <strong>LIFE</strong> — lên cùng một thước đo định lượng: độ tương phản, khoảng cách góc, và sản lượng hành tinh dự kiến.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Độ tương phản hành tinh–sao ở ánh sáng khả kiến và hồng ngoại, tính từ albedo và nhiệt độ, kèm ví dụ số cho Trái Đất.",
+        "Vì sao khoảng cách góc đặt ra giới hạn cho kính một mặt gương, và vì sao LIFE chọn giao thoa kế bước sóng giữa-hồng ngoại.",
+        "So sánh các hướng tiếp cận: HabEx (gương 4 m, coronagraph + starshade), HWO (cỡ 6 m) và LIFE (giao thoa kế 4 × 2 m) với con số sản lượng đã công bố.",
+        "Những bất định chính: η⊕, bụi hoàng đạo, ổn định thiết bị, và tình trạng của các dự án đến cuối 2026."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thước đo 1: độ tương phản",
+      "html": "<p>Ánh sáng khả kiến từ hành tinh là ánh sáng sao phản xạ. Độ tương phản C<sub>refl</sub> bằng albedo hình học A<sub>g</sub> nhân hàm pha Φ(α) nhân tỉ số diện tích góc rắn (R<sub>p</sub>/a)². Ở hồng ngoại nhiệt, hành tinh tự phát xạ như vật đen ở nhiệt độ T<sub>p</sub>, nên C<sub>th</sub> bằng (R<sub>p</sub>/R<sub>⋆</sub>)² nhân tỉ số hàm Planck B<sub>λ</sub> của hành tinh và của sao. Với hành tinh phản xạ kiểu Lambert, Φ(α) = [sin α + (π − α) cos α]/π, trong đó α là góc pha (α = 0 khi hành tinh “đầy”, α = 90° khi vuông góc).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Tương phản phản xạ và tương phản nhiệt",
+      "latex": "\\begin{gathered} C_{\\mathrm{refl}}=A_g\\,\\Phi(\\alpha)\\left(\\dfrac{R_p}{a}\\right)^{2} \\qquad \\Phi(\\alpha)=\\dfrac{\\sin\\alpha+(\\pi-\\alpha)\\cos\\alpha}{\\pi} \\\\ C_{\\mathrm{th}}\\approx\\left(\\dfrac{R_p}{R_\\star}\\right)^{2}\\dfrac{B_\\lambda(T_p)}{B_\\lambda(T_\\star)} \\qquad B_\\lambda(T)\\propto\\dfrac{1}{e^{hc/\\lambda k T}-1} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính số: Trái Đất quanh Mặt Trời",
+      "html": "<p><strong>Khả kiến.</strong> Theo NASA Earth Fact Sheet, bán kính trung bình Trái Đất là 6.371 km và albedo hình học là 0,434. Tại a = 1 AU = 1,496 × 10⁸ km: (R<sub>p</sub>/a)² = (6.371 / 1,496 × 10⁸)² ≈ 1,81 × 10⁻⁹. Ở “đầy” (α = 0), C ≈ 0,434 × 1,81 × 10⁻⁹ ≈ 7,9 × 10⁻¹⁰. Ở góc pha 90° thì Φ = 1/π ≈ 0,318 nên C ≈ <strong>2,5 × 10⁻¹⁰</strong>. Đây là lý do mục tiêu kỹ thuật được đặt quanh 10⁻¹⁰.</p><p><strong>Hồng ngoại nhiệt, λ = 10 μm.</strong> Lấy T<sub>p</sub> ≈ 255 K (nhiệt độ hiệu dụng của Trái Đất, giả định để tính), T<sub>⋆</sub> = 5.772 K. Với hc/λk = 14.388 μm·K / 10 μm ≈ 1.439 K: B(255 K) tỉ lệ 1/(e<sup>5,64</sup> − 1) ≈ 1/280,6, B(5.772 K) tỉ lệ 1/(e<sup>0,249</sup> − 1) ≈ 1/0,283, nên tỉ số ≈ 1,0 × 10⁻³. Nhân với (R<sub>p</sub>/R<sub>⋆</sub>)² = (6.371/695.700)² ≈ 8,4 × 10⁻⁵ cho C<sub>th</sub> ≈ <strong>8,4 × 10⁻⁸</strong>. Hồng ngoại dễ hơn khả kiến khoảng 300 lần về độ tương phản, và đó là cơ sở của ý tưởng LIFE.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thước đo 2: khoảng cách góc và độ phân giải",
+      "html": "<p>Một hành tinh ở khoảng cách a (AU) quanh sao cách ta d (pc) nằm lệch khỏi sao một góc θ = a/d giây cung. Trái Đất ở 10 pc cho 0,1″ = 100 mas. Kính thiên văn đường kính D có giới hạn nhiễu xạ cỡ λ/D, và coronagraph phải làm tối ánh sao tới một “góc làm việc trong” (inner working angle) cỡ vài λ/D mới có thể thấy hành tinh. Với D = 6 m và λ = 550 nm, λ/D = 9,17 × 10⁻⁸ rad ≈ 18,9 mas, nên Trái Đất ở 10 pc nằm ở khoảng 100/18,9 ≈ <strong>5,3 λ/D</strong>; ở 20 pc chỉ còn khoảng 2,6 λ/D. Kéo thanh trượt để xem vị trí này thay đổi theo khoảng cách.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Khoảng cách góc của Trái Đất (a = 1 AU) tính theo λ/D, với D = 6 m, λ = 550 nm",
+      "sliderMin": 3,
+      "sliderMax": 30,
+      "sliderStep": 1,
+      "sliderFormula": "52.9/x",
+      "sliderLabel": "Khoảng cách tới sao d",
+      "sliderUnit": "pc"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "HabEx và HWO: khả kiến, coronagraph và starshade",
+      "html": "<p>Báo cáo cuối cùng của HabEx (2019) mô tả kính 4 m nguyên khối, trục lệch, giới hạn nhiễu xạ tại 0,4 μm, đặt ở L2, nhìn từ cực tím đến cận hồng ngoại, với hai hệ triệt tiêu ánh sáng sao: coronagraph và starshade, mỗi hệ có thiết bị riêng. Starshade là một tấm chắn hình “hoa” lớn bay cách kính rất xa, ném bóng lên kính để chặn ánh sao nhưng để lọt ánh hành tinh. Nó cho độ tương phản rất tốt ở khoảng cách góc nhỏ nhưng chỉ nhắm được một mục tiêu mỗi lần và phải bay theo đội hình.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Starshade nguyên mẫu nửa tỉ lệ",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA20904/PIA20904~medium.jpg",
+      "caption": "Starshade nguyên mẫu nửa tỉ lệ với bốn cánh, được triển khai tại JPL năm 2014; các cánh hình cánh hoa được thiết kế để làm nhiễu xạ ánh sao đi chỗ khác. Ảnh: NASA/JPL-Caltech/Princeton (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Habitable Worlds Observatory đến cuối 2026",
+      "html": "<p>Khảo sát Thập niên Astro2020 đề xuất mục tiêu định lượng phát hiện và xác định đặc trưng <strong>25 ứng viên exo-Earth</strong> với kính cỡ 6 m (đường kính nội tiếp), dựa trên kỳ vọng sản lượng của một cuộc khảo sát mù. NASA đang phát triển HWO theo hướng này: Văn phòng Dự án Phát triển Công nghệ HWO thành lập tháng 8/2024, kế hoạch công nghệ nhắm đưa các công nghệ lên mức TRL 5 trước khi đánh giá khái niệm sứ mệnh vào cuối thập niên này, với ba hướng: coronagraph, hệ kính siêu ổn định, và thiết bị tử ngoại–khả kiến độ nhạy cao. Theo trang NASA cập nhật ngày 7/4/2026, HWO vẫn đang trong giai đoạn phát triển khái niệm; các “kiến trúc kỹ thuật” mẫu (như EAC-1) chỉ để khảo sát đánh đổi và nhiều khả năng không phải thiết kế cuối cùng.</p><p>Stark và cộng sự (2024) lấy LUVOIR-B thu nhỏ còn 6 m làm cơ sở, với coronagraph vortex có biến dạng gương dự kiến đạt độ tương phản trung bình khoảng 10⁻¹⁰, và danh sách sao mục tiêu của ExEP gồm 160 sao. Họ thấy kỳ vọng sản lượng 22,5 ứng viên exo-Earth khi chỉ tính sai số lấy mẫu hành tinh, hạ xuống 17,3 khi thêm albedo và bụi hoàng đạo (xác suất đạt 25 là 6%). Kính lớn hơn kèm sáu thay đổi thiết kế có thể rút ngắn thời gian phơi sáng của các mục tiêu ưu tiên hơn một bậc độ lớn. Những con số này là kết quả mô phỏng, không phải đo đạc, và phụ thuộc mạnh vào η⊕ (xem bài trước).</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "LIFE: giao thoa kế nulling ở hồng ngoại giữa",
+      "html": "<p>LIFE (Large Interferometer For Exoplanets) là ý tưởng của Quanz và cộng sự: một đội kính nhỏ bay đội hình, kết hợp ánh sáng theo kiểu “nulling” (triệt tiêu giao thoa) để dập ánh sao và để lọt ánh nhiệt của hành tinh ở 4–18,5 μm. Với hai kính, phản ứng theo vị trí góc θ có dạng sin²(πBθ/λ) với B là đường cơ sở: ở tâm (ngôi sao) bằng 0, còn ở một số khoảng cách góc nhất định thì tối đa; thay đổi B và xoay đội hình để quét các khoảng cách góc. Ở 10 μm, kính đơn 6 m có λ/D ≈ 344 mas, lớn hơn cả 100 mas của Trái Đất ở 10 pc; vì vậy hồng ngoại giữa phải dùng giao thoa kế, không dùng kính đơn.</p><p>Quanz và cộng sự (2022), giả định pha tìm kiếm 2,5 năm, tính cấu hình cơ sở bốn kính 2 m (thông lượng tổng 5%) phát hiện tới khoảng 550 hành tinh bán kính 0,5–6 R<sub>⊕</sub> với tỉ số tín hiệu trên nhiễu tích hợp ≥ 7, trong đó ít nhất khoảng 160 hành tinh có bán kính ≤ 1,5 R<sub>⊕</sub> và khoảng 25–45 hành tinh đá nằm trong vùng ở được thực nghiệm (empirical HZ), tuỳ kịch bản quan sát. Kính 3,5 m cho khoảng 770 phát hiện và 60–80 hành tinh đá trong vùng ở được; kính 1 m cho khoảng 315 phát hiện và không quá 20. Phần lớn hành tinh nhỏ, ôn hoà được phát hiện quanh sao lùn M.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "LIFE: tổng số hành tinh dự kiến phát hiện theo cỡ kính (bốn kính) — Quanz và cộng sự 2022",
+      "caption": "Nguồn: Quanz và cộng sự 2022, A&A 664, A21 (arXiv:2101.07500); giả định pha tìm kiếm 2,5 năm, tỉ số tín hiệu trên nhiễu ≥ 7, hành tinh 0,5–6 R⊕; giá trị là ước lượng tối đa/xấp xỉ theo bài báo, kết quả mô phỏng chứ không phải số đã đo.",
+      "chartData": [
+        {
+          "x": "4 kính 1 m",
+          "y": 315
+        },
+        {
+          "x": "4 kính 2 m (cơ sở)",
+          "y": 550
+        },
+        {
+          "x": "4 kính 3,5 m",
+          "y": 770
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai hướng bổ sung nhau",
+      "html": "<p>Khả kiến phản xạ (HWO, HabEx) cho albedo, và các vạch như O₂ ở khoảng 0,76 μm; hồng ngoại nhiệt (LIFE) cho nhiệt độ và kích thước hành tinh từ thông lượng và các dải như O₃ ở 9,6 μm, CO₂, H₂O. Hai cách đo cùng một hành tinh sẽ giải được các suy biến mà mỗi cách đơn lẻ không giải được; ngoài ra, các tác giả LIFE kết luận sản lượng dự kiến có thể cạnh tranh với các sứ mệnh phản xạ một kính lớn. Cần nhấn mạnh sự khác biệt về tình trạng: HabEx và LUVOIR là nghiên cứu khái niệm cho Astro2020; HWO là chương trình của NASA đang phát triển công nghệ; LIFE là sáng kiến nghiên cứu khoa học và kỹ thuật, chưa phải một sứ mệnh được phê duyệt.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Các kính này sẽ chụp được ảnh có lục địa và đại dương của hành tinh khác.” Không: một hành tinh dạng Trái Đất ở 10 pc chỉ là một điểm sáng, và cái ta thu được là quang phổ hoặc đường cong sáng, không phải bản đồ. “HabEx hay LIFE đã được duyệt xây.” Không: HabEx là nghiên cứu khái niệm 2019, còn LIFE đang ở giai đoạn nghiên cứu. “Tương phản 10⁻¹⁰ chỉ có nghĩa là hành tinh mờ.” Thực ra nó đòi hỏi ổn định quang học ở mức rất cao trong nhiều giờ, một thách thức công nghệ chứ không chỉ là độ nhạy."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nguồn bất định và việc cần làm",
+      "html": "<p>Sản lượng của mọi khái niệm phụ thuộc vào ba điều chưa biết rõ: tần suất η<sub>⊕</sub> (từ 0,24 mà Stark dùng đến 0,37–0,88 theo Bryson); mức bụi hoàng đạo quanh các sao mục tiêu (bụi này làm nhiễu và làm tăng thời gian phơi sáng); và các đặc trưng của sao mục tiêu, như khoảng cách và loại sao. Về mặt kỹ thuật, các tiến trình lớn nhất là đạt độ tương phản ổn định, bay đội hình chính xác (với giao thoa kế và starshade), và chi phí. Cho đến cuối 2026, chưa có thiết kế cuối cùng, chưa có ngày phóng được xác nhận, và các dự án này có thể thay đổi theo tiến trình khoa học và ngân sách.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Độ tương phản Trái Đất–Mặt Trời khoảng 2,5 × 10⁻¹⁰ ở khả kiến (góc pha 90°) nhưng khoảng 8 × 10⁻⁸ ở 10 μm, dễ hơn chừng 300 lần.",
+        "Trái Đất ở 10 pc cách sao 100 mas, khoảng 5,3 λ/D cho kính 6 m ở 550 nm; kính đơn không thể phân giải nó ở 10 μm, nên LIFE dùng giao thoa kế.",
+        "HabEx là nghiên cứu khái niệm (gương 4 m, coronagraph và starshade); HWO nhắm 25 ứng viên exo-Earth với kính cỡ 6 m và đang phát triển công nghệ; LIFE cơ sở (4 × 2 m) dự kiến khoảng 550 hành tinh, 25–45 hành tinh đá trong vùng ở được.",
+        "Các sản lượng này là mô phỏng, nhạy với η⊕, bụi hoàng đạo và ổn định thiết bị; chưa dự án nào bước vào giai đoạn xây dựng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Gaudi và cộng sự 2020, HabEx Mission Concept Study Final Report: <a href=\"https://arxiv.org/abs/2001.06683\">https://arxiv.org/abs/2001.06683</a></li><li>Quanz và cộng sự 2022, Large Interferometer For Exoplanets (LIFE) I: <a href=\"https://arxiv.org/abs/2101.07500\">https://arxiv.org/abs/2101.07500</a></li><li>Stark và cộng sự 2024, Paths to Robust Exoplanet Science Yield Margin for the Habitable Worlds Observatory: <a href=\"https://arxiv.org/abs/2405.19418\">https://arxiv.org/abs/2405.19418</a></li><li>NASA Science, Great Observatories Maturation Program (HWO): <a href=\"https://science.nasa.gov/astrophysics/programs/gomap\">https://science.nasa.gov/astrophysics/programs/gomap</a></li><li>NASA Goddard (NSSDCA), Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Gaudi et al. 2020 — HabEx Mission Concept Study Final Report",
+      "url": "https://arxiv.org/abs/2001.06683"
+    },
+    {
+      "label": "Quanz et al. 2022 — Large Interferometer For Exoplanets (LIFE) I",
+      "url": "https://arxiv.org/abs/2101.07500"
+    },
+    {
+      "label": "Stark et al. 2024 — Paths to Robust Exoplanet Science Yield Margin for HWO",
+      "url": "https://arxiv.org/abs/2405.19418"
+    },
+    {
+      "label": "NASA Science — Great Observatories Maturation Program (HWO)",
+      "url": "https://science.nasa.gov/astrophysics/programs/gomap"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1781
+}

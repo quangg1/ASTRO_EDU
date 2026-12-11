@@ -1,0 +1,129 @@
+{
+  "id": "exoplanets-worlds__exoplanet-formation__explorer__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Làm hành tinh từ những hạt sỏi đang bay ngang qua",
+      "html": "<p>Bài trước nêu một nút thắt: lõi hành tinh khổng lồ phải đạt cỡ 10 lần khối lượng Trái Đất trước khi khí trong đĩa tan, mà gom planetesimal cỡ km thì quá chậm ở xa sao. Có một lối thoát khác: đừng chờ vật thể to, hãy hút lấy những hạt cm đang <em>trôi</em> qua. Đó là <strong>tăng trưởng bằng sỏi</strong> (pebble accretion), một mô hình được đón nhận rộng rãi trong thập niên gần đây nhưng vẫn là mô hình, chưa phải kết luận đã được chứng minh.</p><p>Ý tưởng chính: sỏi không đứng yên. Chúng liên tục trôi vào trong, như thức ăn trên băng chuyền chạy ngang qua một hành tinh non. Bài này tính cụ thể sỏi trôi nhanh đến đâu, lõi “ăn” chúng thế nào, và vì sao quá trình ấy tự dừng lại ở một khối lượng nhất định.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Số Stokes là gì, và vì sao cùng một hạt cm lại có “tính cách” khác nhau ở 1 AU và 50 AU.",
+        "Tốc độ trôi vào của sỏi theo số Stokes, và tính thời gian trôi qua một quãng đường.",
+        "Hai chế độ tăng trưởng của lõi, và vì sao thời gian tạo lõi tỉ lệ với khoảng cách.",
+        "Khối lượng cô lập sỏi: vì sao quá trình tự dừng, và hệ quả cho super-Earth lẫn hành tinh khổng lồ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Số Stokes: sỏi bám khí đến mức nào?",
+      "html": "<p>Khí trong <strong>đĩa</strong> kéo các hạt rắn bằng lực cản. Thời gian để một hạt “quên” vận tốc cũ và bị khí cuốn theo gọi là thời gian dừng t<sub>stop</sub>. Đem nó so với chu kì quỹ đạo, ta được <strong>số Stokes</strong>: St = t<sub>stop</sub> × Ω, với Ω là tốc độ góc quỹ đạo. St rất nhỏ nghĩa là hạt bị khí cuốn chặt như khói; St lớn hơn 1 nghĩa là hạt gần như bỏ qua khí. Theo Drążkowska và cộng sự (2022), “sỏi” là các hạt có St trong khoảng 10⁻³–10⁻² tới 1: gắn với khí một phần.</p><p>Với hạt cầu nhỏ trong khí loãng, St ≈ π a ρ<sub>s</sub> ÷ (2 Σ<sub>g</sub>), trong đó a là bán kính hạt, ρ<sub>s</sub> là mật độ hạt, Σ<sub>g</sub> là mật độ mặt của khí. Lấy hạt băng bán kính 1 cm, ρ<sub>s</sub> = 1 g/cm³, và khí theo tinh vân khối lượng tối thiểu (Σ<sub>g</sub> = 1.700 g/cm² × r<sup>−3/2</sup>, r tính bằng AU, như bài trước):</p><ul><li>Ở 1 AU, Σ<sub>g</sub> = 1.700 g/cm²: St ≈ 3,14 ÷ 3.400 ≈ <strong>9×10⁻⁴</strong>.</li><li>Ở 5 AU, Σ<sub>g</sub> ≈ 152 g/cm²: St ≈ <strong>0,010</strong>.</li><li>Ở 50 AU, Σ<sub>g</sub> ≈ 4,8 g/cm²: St ≈ <strong>0,33</strong>.</li></ul><p>Khí càng loãng thì cùng một hạt càng “độc lập”. Đó là lí do các nhà lí thuyết thích tăng trưởng sỏi ở xa sao.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Số Stokes và tốc độ trôi hướng tâm của sỏi",
+      "latex": "\\begin{gathered} \\mathrm{St}=t_{\\rm stop}\\,\\Omega\\approx\\frac{\\pi\\,a\\,\\rho_s}{2\\,\\Sigma_g} \\\\ v_r\\approx-\\frac{2\\,\\mathrm{St}}{1+\\mathrm{St}^2}\\,\\eta v_K,\\qquad \\eta v_K\\approx 25\\ \\text{m s}^{-1} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sỏi trôi nhanh thế nào?",
+      "html": "<p>Khí trong đĩa được áp suất đỡ một phần nên quay chậm hơn tốc độ Kepler một chút, và đối với hạt rắn nó là một cơn “gió ngược” cỡ ηv<sub>K</sub> ≈ 25 m/s. Hạt rắn mất mômen động lượng và xoắn vào trong với tốc độ như trên: nhỏ cho St rất bé, đạt cực đại 25 m/s tại St = 1, rồi giảm lại cho vật rất lớn (Drążkowska và cộng sự, 2022). Kéo thanh trượt để thấy tốc độ ấy theo St.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Tốc độ trôi vào v của sỏi (m/s) theo số Stokes St, với ηv_K = 25 m/s",
+      "sliderMin": 0.01,
+      "sliderMax": 3,
+      "sliderStep": 0.01,
+      "sliderFormula": "2*x/(1+x*x)*25",
+      "sliderLabel": "Số Stokes St",
+      "sliderUnit": ""
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có tính toán: sỏi cần bao lâu để trôi qua?",
+      "html": "<p>Dùng các số Stokes ở trên. Tại 5 AU, St ≈ 0,0103 nên v ≈ 2 × 0,0103 ÷ (1 + 0,0001) × 25 ≈ <strong>0,52 m/s</strong>. Quãng 5 AU là 7,48×10¹¹ m; chia cho 0,52 m/s ra 1,45×10¹² s, tức khoảng <strong>46.000 năm</strong> (ước lượng thô, coi vận tốc không đổi). Tại 50 AU, St ≈ 0,33 nên v ≈ 2 × 0,33 ÷ 1,11 × 25 ≈ <strong>15 m/s</strong> và chỉ mất khoảng <strong>16.000 năm</strong> để trôi qua 50 AU. Cả hai thời gian đều ngắn hơn nhiều so với vài triệu năm sống của đĩa.</p><p>Hệ quả gồm hai mặt. Mặt tốt: một hành tinh non không bị giới hạn bởi nguyên liệu tại chỗ, vì sỏi liên tục được cung cấp từ ngoài (Zhu &amp; Dong, 2021). Mặt xấu: nếu hạt không gặp hành tinh nào, chúng rơi vào sao. Zhu và Dong nêu rằng khoảng 90% vật liệu tạo hành tinh rơi vào sao chủ thay vì vào hành tinh, nên quá trình hao hụt rất lớn.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Cấu trúc trong đĩa bụi, từ một mô phỏng",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA17249/PIA17249~small.jpg",
+      "caption": "Mô phỏng máy tính (không phải ảnh quan sát) về mật độ bụi trong một đĩa rộng khoảng 100 lần khoảng cách Trái Đất–Mặt Trời; các cấu trúc hình thành mà không cần hành tinh. Những vùng dồn bụi như vậy có thể bẫy sỏi. Ảnh: NASA Goddard/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 55
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Lõi “ăn” sỏi: hai chế độ",
+      "html": "<p>Lambrechts và Johansen (2012) tính cách một lõi bắt sỏi và tìm ra hai chế độ. Khi lõi còn nhẹ, chỉ những hạt đi vào gần lõi bị bắt; tốc độ tăng trưởng lúc đó phụ thuộc vào vận tốc trôi tương đối của hạt. Khi lõi vượt một <strong>khối lượng chuyển tiếp</strong>, nó bắt được sỏi từ cả vùng hấp dẫn thống trị của nó (cầu Hill, như đã dùng ở bài trước): tốc độ tăng chuyển sang chế độ Hill, tỉ lệ với M<sup>2/3</sup>. Ở chế độ này, kích thước hạt được bắt hiệu quả nhất là cỡ cm, không phụ thuộc khối lượng lõi.</p><p>Điểm then chốt là thời gian: ở chế độ Hill, lõi cần t<sub>H</sub> ≈ 4×10⁴ năm × (M<sub>crit</sub> ÷ 10 M<sub>⊕</sub>)<sup>1/3</sup> × (r ÷ 5 AU) để lớn tới M<sub>crit</sub>, và tỉ lệ <em>tuyến tính</em> với khoảng cách r. Lõi 10 M<sub>⊕</sub> như vậy hoàn thành sau khoảng 40.000 năm ở 5 AU hoặc khoảng 400.000 năm ở 50 AU, chứ không phải hàng chục triệu năm. Bán kính Hill của lõi 10 M<sub>⊕</sub> ở 5 AU là 5 × (10 × 3,0×10⁻⁶ ÷ 3)<sup>1/3</sup> ≈ 0,11 AU, khoảng 16 triệu km. Con số này đúng trong một giả định đẹp: sỏi chiếm gần như toàn bộ chất rắn, lắng xuống mặt phẳng đĩa, và lõi bắt đầu từ một hạt giống đã khá lớn (Lambrechts &amp; Johansen, 2012). Trong thực tế, những điều kiện này chưa chắc luôn thoả.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khi nào quá trình tự dừng?",
+      "html": "<p>Khi lõi đủ nặng, nó khoét một khe nhẹ trong khí và đảo chiều gradient áp suất ngay phía ngoài. Sỏi dừng trôi tại “gò áp suất” này và không tới được lõi nữa. Khối lượng ấy là <strong>khối lượng cô lập sỏi</strong>. Công thức tham chiếu (Lambrechts và cộng sự, 2014; viết trong Zhu &amp; Dong, 2021): M<sub>iso</sub> ≈ 10 M<sub>⊕</sub> × (h/r ÷ 0,04)³, với h/r là độ dày tương đối của đĩa. Hệ quả: đĩa càng mỏng (h/r nhỏ) thì lõi càng sớm bị cô lập. Khi tới M<sub>iso</sub>, lõi chặn dòng sỏi và “bỏ đói” mọi lõi bên trong quỹ đạo của nó, đồng thời hạ ngưỡng khối lượng cần cho khí đổ vào nên hành tinh khổng lồ hình thành hiệu quả hơn.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Khối lượng cô lập sỏi M_iso (khối lượng Trái Đất) theo độ dày tương đối của đĩa h/r",
+      "sliderMin": 0.02,
+      "sliderMax": 0.08,
+      "sliderStep": 0.005,
+      "sliderFormula": "10*Math.pow(x/0.04,3)",
+      "sliderLabel": "h/r",
+      "sliderUnit": ""
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Còn nhiều điều chưa chắc",
+      "html": "<p>Ở h/r = 0,03, M<sub>iso</sub> ≈ 4 M<sub>⊕</sub>; ở 0,04 là 10 M<sub>⊕</sub>; ở 0,05 là 20 M<sub>⊕</sub>. Nghĩa là một đĩa mỏng, tại vùng trong, có thể khoá lõi ở mức vài lần khối lượng Trái Đất, đúng cỡ của một super-Earth, trong khi đĩa dày hơn ở xa cho phép lõi lên 10 M<sub>⊕</sub> và thành hành tinh khổng lồ. Nhưng Zhu và Dong (2021) lưu ý: tăng trưởng sỏi hiệu quả đến mức khó ngăn các lõi cỡ super-Earth khỏi bị khí đổ vào thoát ly, và đó là một thách thức cho mô hình.</p><p>Thách thức thứ hai là quan sát: nếu lõi ngoài cùng chặn dòng sỏi, mô hình dự đoán các hành tinh trong và ngoài <em>nghịch</em> tương quan. Nhưng khoảng một phần ba super-Earth gần sao có đồng hành là hành tinh khổng lồ ở xa, cao gấp ba lần tỉ lệ ở sao nói chung (Zhu &amp; Dong, 2021). Thứ ba, các cấu trúc dạng gò áp suất trong đĩa có thể bẫy sỏi sớm, cắt nguồn cung (Drążkowska và cộng sự, 2022). Vì thế, nhiều nhà nghiên cứu xem tăng trưởng sỏi là mô hình hứa hẹn, không phải lời giải cuối cùng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Sỏi là những hòn đá cỡ nắm tay.” Không: trong ngữ cảnh này “sỏi” được định nghĩa bởi số Stokes (gắn lỏng với khí), nên cùng một hạt cm là sỏi ở 50 AU nhưng chưa phải ở 1 AU. “Tăng trưởng sỏi đã thay thế hẳn tăng trưởng planetesimal.” Không: hai cơ chế cùng được nghiên cứu, và thách thức quan sát vẫn còn. “Sỏi càng nhiều thì hành tinh càng nhiều.” Không hẳn: khoảng 90% vật liệu rơi vào sao, và khi lõi đạt khối lượng cô lập thì dòng sỏi bị chặn."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Sỏi là hạt có số Stokes từ khoảng 10⁻³–10⁻² đến 1; trôi vào với tốc độ cực đại 25 m/s tại St = 1, và quãng 5–50 AU mất cỡ vài chục nghìn năm.",
+        "Tăng trưởng sỏi rút ngắn thời gian tạo lõi vì lõi bắt sỏi từ vùng Hill; ở chế độ Hill, thời gian tạo lõi 10 lần Trái Đất cỡ 40.000 năm ở 5 AU (điều kiện lí tưởng).",
+        "Khi lõi đạt khối lượng cô lập sỏi, M_iso ≈ 10 M⊕ × (h/r ÷ 0,04)³, dòng sỏi bị chặn và các lõi bên trong bị “bỏ đói”.",
+        "Mô hình còn thách thức: hao hụt ~90% vào sao, khó ngăn super-Earth thành khổng lồ, và quan hệ trong–ngoài khác với quan sát."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Lambrechts &amp; Johansen 2012 — Rapid growth of gas-giant cores by pebble accretion: <a href=\"https://arxiv.org/abs/1205.3030\">https://arxiv.org/abs/1205.3030</a></li><li>Drążkowska et al. 2022 — Planet Formation Theory in the Era of ALMA and Kepler: <a href=\"https://arxiv.org/abs/2203.09759\">https://arxiv.org/abs/2203.09759</a></li><li>Zhu &amp; Dong 2021 — Exoplanet Statistics and Theoretical Implications: <a href=\"https://arxiv.org/abs/2103.02127\">https://arxiv.org/abs/2103.02127</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Lambrechts & Johansen 2012 — Rapid growth of gas-giant cores by pebble accretion",
+      "url": "https://arxiv.org/abs/1205.3030"
+    },
+    {
+      "label": "Drążkowska et al. 2022 — Planet Formation Theory in the Era of ALMA and Kepler",
+      "url": "https://arxiv.org/abs/2203.09759"
+    },
+    {
+      "label": "Zhu & Dong 2021 — Exoplanet Statistics and Theoretical Implications",
+      "url": "https://arxiv.org/abs/2103.02127"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1617
+}

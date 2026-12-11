@@ -1,0 +1,154 @@
+{
+  "id": "exoplanets-worlds__exoplanet-detection__researcher__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một Trái Đất cạnh một Mặt Trời, nhìn từ 10 parsec",
+      "html": "<p>Đặt một bản sao Hệ Mặt Trời cách ta 10 parsec (khoảng 33 năm ánh sáng). Trái Đất sẽ nằm cách Mặt Trời chỉ 0,1 giây cung, tức 100 mili-giây cung, và phản xạ chừng một phần bốn tỉ ánh sáng của nó. Phải chụp một chấm sáng yếu hơn ngôi sao 4 tỉ lần, ở một góc mà ngay cả vết nhòe nhiễu xạ của kính thiên văn cũng đủ nuốt chửng nó.</p><p>Đó là thách thức của chụp ảnh trực tiếp ở cấp độ nghiên cứu. Bài trước ở mức khám phá nói rằng phương pháp này khó; ở đây ta định lượng độ khó, xem coronagraph giải quyết nó thế nào, các kết quả Webb thu được và vì sao các sứ mệnh mới (Roman, Habitable Worlds Observatory) đặt mục tiêu cao đến vậy.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Tính độ tương phản ánh sáng phản xạ giữa hành tinh và sao, và so với phát xạ hồng ngoại.",
+        "Dùng giới hạn nhiễu xạ λ/D để biết kính thiên văn có tách nổi hành tinh khỏi sao hay không.",
+        "Cách coronagraph và gương biến dạng “đào hố tối” quanh ngôi sao, và Webb đã thu được gì.",
+        "Mục tiêu của Roman Coronagraph và Habitable Worlds Observatory, cùng điều còn chưa chắc chắn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai con số quyết định: tương phản và góc tách",
+      "html": "<p>Với hành tinh phản xạ ánh sáng sao, tỉ lệ độ sáng hành tinh trên độ sáng sao (độ tương phản) là C = A<sub>g</sub> (R<sub>p</sub>/a)² Φ(α). Ở đây A<sub>g</sub> là albedo hình học, R<sub>p</sub> bán kính hành tinh, a bán kính quỹ đạo, và Φ(α) là hàm pha (bằng 1/π khi nhìn ở góc vuông, giả sử bề mặt Lambert). Góc tách của hành tinh là θ = a/d, tính bằng giây cung khi a theo AU và d theo parsec. Còn khả năng tách hai nguồn sáng của một kính thiên văn đường kính D ở bước sóng λ bị giới hạn bởi nhiễu xạ, cỡ λ/D, và coronagraph chỉ làm việc hiệu quả ở ngoài một “góc làm việc trong” (inner working angle, IWA), thường vài lần λ/D.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ tương phản, góc tách và giới hạn nhiễu xạ",
+      "latex": "\\begin{gathered} C=A_g\\left(\\frac{R_p}{a}\\right)^{2}\\Phi(\\alpha) \\qquad \\Phi(90^{\\circ})=\\frac{1}{\\pi} \\\\ \\theta[\\mathrm{arcsec}]=\\frac{a[\\mathrm{AU}]}{d[\\mathrm{pc}]} \\qquad \\theta_{\\mathrm{diff}}\\approx\\frac{\\lambda}{D}\\qquad \\theta_{\\mathrm{IWA}}\\approx n\\,\\frac{\\lambda}{D} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính số có lời giải",
+      "html": "<p><strong>Trái Đất và Sao Mộc ở 90°</strong> (albedo hình học 0,434 và 0,538 theo <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">NASA Planetary Fact Sheet</a>):</p><ol><li>Trái Đất: (R<sub>p</sub>/a)² = (6.371/149,6×10⁶)² ≈ 1,8×10⁻⁹. Nhân 0,434 × (1/π) ≈ 0,138 ra C ≈ <strong>2,5×10⁻¹⁰</strong>.</li><li>Sao Mộc: bán kính xích đạo 71.492 km, a = 5,20 AU ≈ 778×10⁶ km, (R<sub>p</sub>/a)² ≈ 8,4×10⁻⁹. Nhân 0,538 × (1/π) ≈ 0,171 ra C ≈ <strong>1,4×10⁻⁹</strong>.</li></ol><p><strong>Hồng ngoại dễ hơn về độ tương phản.</strong> Coi Trái Đất là vật đen ở 255 K và Mặt Trời ở 5.772 K, tỉ số thông lượng ở 10 μm là (R<sub>⊕</sub>/R<sub>☉</sub>)² × B<sub>λ</sub>(255 K)/B<sub>λ</sub>(5.772 K) ≈ <strong>8×10⁻⁸</strong>, hơn 300 lần cao hơn độ tương phản ánh sáng nhìn thấy. Nhưng λ/D ở 10 μm lớn gấp ~18 lần so với 0,55 μm, nên cái được ở tương phản lại mất ở độ phân giải.</p><p><strong>Webb có tách nổi Trái Đất ở 10 pc không?</strong> Gương chính D = 6,5 m, bước sóng 4,4 μm: λ/D = 4,4×10⁻⁶/6,5 ≈ 6,8×10⁻⁷ rad ≈ 140 mili-giây cung, lớn hơn góc tách 100 mili-giây cung của Trái Đất. Hoàn toàn không. Ngược lại, hành tinh 51 Eridani b cách sao ≈ 890 triệu dặm ≈ 9,6 AU (NASA) ở khoảng 97 năm ánh sáng ≈ 29,7 pc, có θ ≈ 9,6/29,7 ≈ 0,32 giây cung ≈ 320 mili-giây cung. Ở 4,1 μm, λ/D ≈ 130 mili-giây cung, tức hành tinh nằm ở ≈ <strong>2,5 λ/D</strong>: khả thi. Đó là lý do Webb chụp được các hành tinh khổng lồ trẻ ở xa sao.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Giới hạn nhiễu xạ λ/D (mili-giây cung) ở 0,55 μm theo đường kính gương D (m)",
+      "sliderMin": 2,
+      "sliderMax": 15,
+      "sliderStep": 0.5,
+      "sliderFormula": "113.45/x",
+      "sliderLabel": "D = đường kính gương chính (m)",
+      "sliderUnit": "mili-giây cung"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc thanh trượt",
+      "html": "<p>Với D = 6 m (cỡ gương mà Habitable Worlds Observatory hướng tới), λ/D ≈ 18,9 mili-giây cung ở 0,55 μm, nên 3 λ/D ≈ 57 mili-giây cung. Một Trái Đất ở 12 pc cách sao 1/12 giây cung ≈ 83 mili-giây cung ≈ 4,4 λ/D, nằm ngoài IWA 3 λ/D. Gương lớn hơn và bước sóng ngắn hơn đều thu nhỏ λ/D, mở rộng số sao có thể khảo sát.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Coronagraph và “hố tối”",
+      "html": "<p>Coronagraph là một cụm quang học đặt sau kính thiên văn để chặn ánh sáng ngôi sao và để lọt ánh sáng của vật thể mờ gần nó: mặt nạ (mask) chặn lõi ngôi sao, các bộ lọc và lăng kính chọn bước sóng. Nhưng chỉ chặn thôi chưa đủ, vì sai lệch gương cỡ nanomet làm ánh sáng sao rò thành các đốm giao thoa gọi là speckle, sáng ngang hành tinh. Hành tinh chỉ hiện ra khi những tàn dư này bị nén xuống dưới mức tín hiệu.</p><p>Giải pháp của Roman Coronagraph Instrument là <strong>gương biến dạng</strong> (deformable mirror): mỗi gương chỉ rộng 5 cm nhưng có hơn 2.000 piston nhỏ thay đổi hình dạng bề mặt để triệt ánh sáng thừa lọt quanh mép mặt nạ. Hình bên dưới là ba ảnh dữ liệu thật từ camera coronagraph trong phòng thí nghiệm: ảnh trái chỉ dùng mặt nạ cố định, các ảnh giữa và phải cho thấy ánh sáng sao còn lại giảm dần khi gương chủ động “đào hố tối”.</p>"
+    },
+    {
+      "type": "image",
+      "title": "“Đào hố tối” bằng gương biến dạng",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA26279/PIA26279~medium.jpg",
+      "caption": "Ba ảnh dữ liệu thật trong phòng thí nghiệm từ camera của Roman Coronagraph Instrument: đỏ nghĩa là còn ít ánh sáng sao, đen là gần như đã triệt hết. Đây là mô phỏng ánh sáng sao bằng laser, không phải ảnh bầu trời. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 80
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Webb đã làm được gì",
+      "html": "<p>Kính Webb mang theo các coronagraph bị động: không có gương biến dạng, nên sau khi che sao, ảnh vẫn phải được xử lý để trừ ánh sáng sao dư. Chúng làm việc trong hồng ngoại, nơi hành tinh trẻ còn nóng sáng nhất. Ngày 17/3/2025, nhóm do William Balmer dẫn đầu công bố ảnh coronagraph NIRCam của cả <strong>bốn hành tinh khổng lồ</strong> quanh HR 8799, hệ cách ta 130 năm ánh sáng và chỉ khoảng 30 triệu năm tuổi, và phát hiện khí CO₂ trong từng hành tinh. NASA nhận xét điều này là bằng chứng mạnh rằng chúng hình thành bằng cách tích tụ lõi rắn như Sao Mộc và Sao Thổ, và chứa nhiều nguyên tố nặng hơn dự tính.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Bốn hành tinh quanh HR 8799 qua coronagraph NIRCam của Webb",
+      "imageUrl": "https://cdn.esawebb.org/archives/images/screen/weic2504a.jpg",
+      "caption": "Ảnh hồng ngoại của Webb (NIRCam): các hành tinh b, c, d, e của HR 8799; ngôi sao bị che nên được đánh dấu bằng biểu tượng. Màu sắc là màu gán cho các bước sóng hồng ngoại. Ảnh: NASA, ESA, CSA, STScI, W. Balmer (JHU), L. Pueyo (STScI), M. Perrin (STScI) (CC BY 4.0).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Một ứng viên mới, và mức độ chắc chắn",
+      "html": "<p>Tháng 6/2025, Webb dùng coronagraph của MIRI (hồng ngoại trung) quanh sao đỏ trẻ TWA 7, cách 111 năm ánh sáng và khoảng 6,4 triệu năm tuổi, và tìm thấy một nguồn mờ ở khoảng cách chiếu cỡ 50 lần khoảng cách Trái Đất–Mặt Trời. Phân tích sơ bộ cho khối lượng khoảng 0,3 khối lượng Sao Mộc (tương đương ≈ 100 khối lượng Trái Đất, cỡ Sao Thổ). Nhưng NASA mô tả đây mới là một <strong>ứng viên mạnh</strong>, và còn khả năng nhỏ đó là thiên hà nền, nên cần quan sát bổ sung để khẳng định. Tính đến ngày 11/12/2026, NASA Exoplanet Archive ghi nhận 99 hành tinh được phát hiện bằng chụp ảnh trực tiếp, so với 6.476 hành tinh đã xác nhận nói chung (khoảng 1,5%). Hầu hết là hành tinh khổng lồ, trẻ và ở xa sao.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Roman và Habitable Worlds Observatory: còn bao xa?",
+      "html": "<p>Roman Space Telescope phóng ngày 30/8/2026 (<a href=\"https://science.nasa.gov/blogs/roman/2026/08/30/nasas-roman-space-telescope-launches/\">NASA</a>). Theo <a href=\"https://www.jpl.nasa.gov/missions/the-roman-coronagraph-instrument/\">trang của JPL</a>, Coronagraph Instrument được thiết kế để phát hiện hành tinh mờ hơn sao cỡ 100 triệu lần (10⁻⁸), tốt hơn 100 đến 1.000 lần so với các coronagraph vũ trụ hiện có, và quan sát dự kiến bắt đầu vào đầu năm 2027. Mục tiêu là chụp ánh sáng phản xạ của một hành tinh giống Sao Mộc về kích thước, nhiệt độ và khoảng cách. Đây là một thiết bị thử nghiệm công nghệ chứ không phải kính chuyên săn hành tinh, và là coronagraph chủ động đầu tiên bay trong không gian. NASA cũng nhắc rằng một hành tinh giống Trái Đất sẽ mờ hơn sao khoảng 10 tỉ lần, cùng bậc với ước tính ở trên.</p><p>Bước kế tiếp là <strong>Habitable Worlds Observatory</strong> (HWO), kế hoạch của NASA dựa trên khuyến nghị Astro2020 nhằm chụp trực tiếp khoảng 25 hành tinh có thể giống Trái Đất và tìm dấu hiệu sinh học. Theo kế hoạch công nghệ công bố tháng 7/2026, coronagraph của HWO nhắm tới độ tương phản thô cỡ 10⁻¹⁰ trên dải bước sóng khoảng 20%, ở góc IWA khoảng 3 λ/D; mục tiêu ấy gần bằng chính C ≈ 2,5×10⁻¹⁰ của Trái Đất ở trên.</p><h4>Ước lượng số photon</h4><p>Giả sử Mặt Trời ở 10 pc (V ≈ 4,83), ta có thông lượng ≈ 12 photon/s/cm²/Å ở 550 nm. Nhân với dải 20% (≈ 1.100 Å) và diện tích gương D = 6 m (≈ 2,8×10⁵ cm²) cho ≈ 3,7×10⁹ photon/s từ sao. Hành tinh chỉ có 2,5×10⁻¹⁰ lần: ≈ <strong>0,9 photon/s</strong>. Nếu hệ quang chỉ cho qua khoảng 10% (giả định), còn ≈ 0,09 photon/s, tức cỡ 3.300 photon trong 10 giờ. Vậy tín hiệu là có, nhưng ánh sáng sao còn sót lại phải nằm sâu dưới 10⁻¹⁰ sau hiệu chỉnh mới không nhấn chìm nó. Đây là ước lượng bậc độ lớn từ các giả định nêu trên, không phải thiết kế thực.</p><p>Điều chưa chắc chắn rất lớn: HWO vẫn ở giai đoạn nghiên cứu khái niệm (đầu thập niên 2040 là mục tiêu, chưa phải ngày phóng chính thức); độ tương phản cần có đòi hỏi các công nghệ vẫn đang được phát triển và kiểm chứng trong phòng thí nghiệm (<a href=\"https://arxiv.org/abs/2404.18036\">Mennesson và cộng sự 2024</a> tổng kết hiệu năng hiện có); và số hành tinh HWO tìm thấy còn phụ thuộc vào số ngôi sao đủ gần cũng như độ sáng của bụi hoàng đạo quanh chúng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → JWST để xem kính viễn vọng Webb trong Explore 3D: chú ý gương chính ghép từ nhiều phân đoạn lục giác và tấm chắn nắng che mọi nguồn nhiệt gần đối với các thiết bị hồng ngoại. Hãy thử đặt mình vào vị trí các thiết bị đo: ngôi sao cần được che đi, phần còn lại của kính phải đủ lạnh để không tự phát hồng ngoại lấn át hành tinh."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "(1) Coronagraph không “che” sao bằng cách chặn hình ảnh như nhật thực: nó còn phải kiểm soát nhiễu xạ và sai lệch gương ở cấp nanomet, và vẫn phải xử lý ảnh sau đó. (2) Ảnh hành tinh của Webb không phải ảnh chi tiết bề mặt: mỗi hành tinh chỉ là một chấm vài điểm ảnh, màu sắc là màu gán cho các bước sóng hồng ngoại. (3) Một ứng viên như TWA 7 b chưa phải hành tinh đã xác nhận, và Roman Coronagraph chưa nhắm tới Trái Đất thứ hai: đó là mục tiêu của HWO."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Độ tương phản phản xạ C = A<sub>g</sub>(R<sub>p</sub>/a)²Φ: ≈ 2,5×10⁻¹⁰ cho Trái Đất và ≈ 1,4×10⁻⁹ cho Sao Mộc; ở hồng ngoại 10 μm tỉ lệ khoảng 8×10⁻⁸ nhưng λ/D lớn hơn.",
+        "Góc tách θ = a/d phải lớn hơn vài λ/D: Webb tách được hành tinh khổng lồ xa sao (ví dụ 51 Eri b ở ≈ 2,5 λ/D), chưa thể tách Trái Đất ở 10 pc.",
+        "Coronagraph kết hợp mặt nạ, gương biến dạng và xử lý ảnh để “đào hố tối”; Webb đã chụp bốn hành tinh quanh HR 8799 và nêu ứng viên TWA 7 b.",
+        "Roman thử công nghệ với mục tiêu 10⁻⁸ (phóng 30/8/2026); HWO cần khoảng 10⁻¹⁰ và vẫn trong giai đoạn nghiên cứu."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Webb images young giant exoplanets, detects carbon dioxide: <a href=\"https://science.nasa.gov/missions/webb/nasas-webb-images-young-giant-exoplanets-detects-carbon-dioxide/\">https://science.nasa.gov/missions/webb/nasas-webb-images-young-giant-exoplanets-detects-carbon-dioxide/</a></li><li>NASA Science — Likely Saturn-mass planet imaged by Webb is lightest ever seen (TWA 7): <a href=\"https://science.nasa.gov/missions/webb/likely-saturn-mass-planet-imaged-by-nasa-webb-is-lightest-ever-seen/\">https://science.nasa.gov/missions/webb/likely-saturn-mass-planet-imaged-by-nasa-webb-is-lightest-ever-seen/</a></li><li>NASA — NASA Tool Gets Ready to Image Faraway Planets (Roman Coronagraph): <a href=\"https://www.nasa.gov/missions/roman-space-telescope/nasa-tool-gets-ready-to-image-faraway-planets/\">https://www.nasa.gov/missions/roman-space-telescope/nasa-tool-gets-ready-to-image-faraway-planets/</a></li><li>Bolcar et al. (2026), The Habitable Worlds Observatory Technology Development Plan: <a href=\"https://arxiv.org/abs/2607.02773\">https://arxiv.org/abs/2607.02773</a></li><li>NASA Exoplanet Archive — Exoplanet and Candidate Statistics (truy cập 11/12/2026): <a href=\"https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html\">https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Webb images young giant exoplanets, detects carbon dioxide",
+      "url": "https://science.nasa.gov/missions/webb/nasas-webb-images-young-giant-exoplanets-detects-carbon-dioxide/"
+    },
+    {
+      "label": "NASA Science — Likely Saturn-mass planet imaged by Webb is lightest ever seen (TWA 7)",
+      "url": "https://science.nasa.gov/missions/webb/likely-saturn-mass-planet-imaged-by-nasa-webb-is-lightest-ever-seen/"
+    },
+    {
+      "label": "NASA — NASA Tool Gets Ready to Image Faraway Planets (Roman Coronagraph)",
+      "url": "https://www.nasa.gov/missions/roman-space-telescope/nasa-tool-gets-ready-to-image-faraway-planets/"
+    },
+    {
+      "label": "Bolcar et al. (2026) — The Habitable Worlds Observatory Technology Development Plan",
+      "url": "https://arxiv.org/abs/2607.02773"
+    },
+    {
+      "label": "NASA Exoplanet Archive — Exoplanet and Candidate Statistics (truy cập 11/12/2026)",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1921,
+  "images": [
+    {
+      "url": "https://cdn.esawebb.org/archives/images/screen/weic2504a.jpg",
+      "credit": "NASA, ESA, CSA, STScI, W. Balmer (JHU), L. Pueyo (STScI), M. Perrin (STScI)",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://esawebb.org/images/weic2504a/"
+    }
+  ]
+}

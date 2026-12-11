@@ -402,6 +402,10 @@ function validateContent(content, ctx) {
     for (const s of sources) if (!txt.includes(s.url)) warnings.push(`mục "Nguồn" chưa chứa URL ${s.url}`);
   }
 
+  const wiki = (Array.isArray(sources) ? sources : []).filter((x) => /wikipedia\.org/i.test(x.url || '')).length;
+  if (wiki > 1) errors.push(`${wiki} nguồn là Wikipedia — tối đa 1; thay bằng nguồn sơ cấp (NASA/ESA/ESO/NIST/OpenStax/bài báo/giáo trình)`);
+  else if (wiki === 1) warnings.push('1 nguồn là Wikipedia — ưu tiên nguồn sơ cấp nếu có');
+
   // hình ảnh trực quan
   const visuals = secs.filter((s) => ['image', 'chart', 'slider'].includes(s.type)).length;
   if (visuals < 1) errors.push('cần ≥1 hình trực quan (image|chart|slider)');

@@ -1,0 +1,100 @@
+{
+  "id": "exoplanets-worlds__exoplanet-formation__beginner__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hành tinh không nhất thiết ở yên nơi sinh ra",
+      "html": "<p>Ta hay hình dung hành tinh như những viên bi trượt trên đường ray: sinh ra ở đâu thì ở đó. Hot Jupiter, những hành tinh khổng lồ chỉ cách sao vài phần trăm AU, làm lung lay hình dung ấy. Nếu chúng không thể sinh ra sát sao như vậy, thì chúng phải <strong>di cư</strong> (migration): đổi <strong>quỹ đạo</strong> từ xa vào gần, hoặc ngược lại.</p><p>Bài này đi qua hai cơ chế di cư rất khác nhau, và nói rõ chỗ nào chắc, chỗ nào vẫn chỉ là giả thuyết.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Di cư là gì, và vì sao lực hấp dẫn của khí trong đĩa có thể kéo một hành tinh vào gần sao.",
+        "Hai kiểu di cư: trong đĩa khí, và do quỹ đạo bị kéo dẹt rồi tròn lại gần sao.",
+        "Cách tính ví dụ: kéo một hành tinh khổng lồ từ 4 AU vào 0,04 AU cần quỹ đạo dẹt đến mức nào.",
+        "Dấu hiệu quan sát nào giúp phân biệt các kịch bản, và vì sao chưa ai chốt được."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Di cư trong đĩa: đổi “đà quay” với khí",
+      "html": "<p>Khi hành tinh còn nằm trong <strong>đĩa</strong> khí, nó không đơn độc. Lực hấp dẫn của nó <strong>làm xáo trộn</strong> khí xung quanh, và khí kéo lại hành tinh. Hai bên trao đổi mômen động lượng (đại lượng đo “đà quay” quanh sao, tỉ lệ với căn bậc hai của khoảng cách quỹ đạo). Hành tinh mất mômen động lượng thì quỹ đạo thu nhỏ; được thêm thì quỹ đạo nở ra. Lực kéo tổng cộng thường hướng vào trong, nhưng tuỳ đĩa nó có thể đổi chiều.</p><p>Tốc độ phụ thuộc vào khối lượng hành tinh. Hành tinh cỡ Sao Hoả trở lên di cư kiểu “loại I”, tốc độ tăng theo khối lượng. Ước tính thường gặp: một hành tinh nặng bằng Trái Đất ở 1 AU rơi vào trong sau khoảng 100.000 năm, ngắn hơn nhiều so với vài triệu năm tồn tại của đĩa (Drążkowska và cộng sự, 2022). Nếu đúng thế, hành tinh lẽ ra đã rơi hết vào sao; nên tốc độ thực chắc chậm hơn hoặc có “bẫy” giữ hành tinh lại, phần này còn nhiều bất định.</p><p>Hành tinh đủ nặng, cỡ Sao Mộc, sẽ <strong>khoét một khe</strong> trong đĩa và di cư chậm hơn. Mô phỏng gần đây cho thấy vẫn có khí lọt qua khe, nên tốc độ không đơn giản bằng tốc độ khí rơi vào sao (Dawson &amp; Johnson, 2018).</p>"
+    },
+    {
+      "type": "image",
+      "title": "Đĩa tiền hành tinh có khe do hành tinh non khoét",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA07099/PIA07099~small.jpg",
+      "caption": "Minh hoạ của nghệ sĩ về một đĩa quanh sao trẻ: trong khoảng 10 triệu năm đầu, các hành tinh non khoét khe trong đĩa. Hình vẽ, không phải ảnh chụp thật. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao hành tinh dừng lại, hoặc thậm chí đi lùi?",
+      "html": "<p>Di cư mãi thì hành tinh sẽ bị sao nuốt, nên cần “phanh”. Đĩa khí tan sau vài triệu năm thì lực kéo biến mất. Từ trường của sao có thể khoét một khoang rỗng ở phần trong cùng của đĩa, nơi hành tinh dừng lại (đề xuất của Lin, Bodenheimer và Richardson năm 1996 cho 51 Pegasi b).</p><p>Di cư không chỉ là chuyện của các hệ ngoài kia. Walsh và cộng sự (2011) đề xuất kịch bản <strong>Grand Tack</strong> cho Hệ Mặt Trời: Sao Mộc di cư vào đến khoảng 1,5 AU rồi quay ra, và chính vì thế vùng đá bị cắt ở khoảng 1 AU, giải thích vì sao Sao Hoả nhỏ. Đây là một mô hình trong số nhiều mô hình, chưa phải kết luận đã chứng minh.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cách thứ hai: quỹ đạo bị kéo dẹt",
+      "html": "<p>Kiểu di cư thứ hai không cần đĩa khí. Một hành tinh khác hoặc một ngôi sao đồng hành <strong>làm xáo trộn quỹ đạo</strong> của hành tinh khổng lồ, đẩy nó vào một elip rất dẹt: lúc ở xa, lúc lướt sát sao. Mỗi lần sượt qua sao, thuỷ triều bào mòn năng lượng quỹ đạo và dần làm nó tròn lại ở khoảng cách gần.</p><p>Ví dụ có tính toán (Dawson &amp; Johnson, 2018). Muốn đưa hành tinh từ 4 AU vào 0,04 AU, mômen động lượng (tỉ lệ √khoảng cách) phải giảm √(4 ÷ 0,04) = 10 lần, và năng lượng (tỉ lệ 1 ÷ khoảng cách) giảm 4 ÷ 0,04 = 100 lần. Khi quỹ đạo tròn lại mà mômen động lượng gần như không đổi, ta có khoảng cách cuối = a × (1 − e²), với a là khoảng cách ban đầu và e là độ dẹt (e = 0 là tròn, gần 1 là rất dẹt). Muốn 4 × (1 − e²) = 0,04 thì 1 − e² = 0,01, nên e ≈ <strong>0,995</strong>. Điểm gần sao nhất khi đó là 4 × (1 − 0,995) = 0,02 AU, sát đến mức thuỷ triều phát huy tác dụng. Quỹ đạo dẹt như vậy có thật: HD 80606 b có e ≈ 0,93 (NASA Exoplanet Archive).</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Làm sao biết hành tinh đi đường nào?",
+      "html": "<p>Chưa có dấu hiệu nào đủ chắc. Hành tinh di cư trong đĩa thường vẫn nằm trong mặt phẳng xích đạo của sao. Nhưng nhiều hot Jupiter lệch nặng, thậm chí quay ngược chiều (WASP-17 b lệch chiếu khoảng 149°, theo NASA Exoplanet Archive); song thuỷ triều có thể làm quỹ đạo thẳng hàng trở lại, nên bằng chứng này khó đọc. Chỉ khoảng 2% hot Jupiter có hành tinh nhỏ hàng xóm gần, gợi ý biến động mạnh (Zhu &amp; Dong, 2021).</p><p>Dawson và Johnson (2018) cho rằng không kênh nào giải thích hết, có thể hai kênh cùng góp mặt; họ nói rõ đó là tổng hợp của riêng họ, chưa phải đồng thuận.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Di cư là hành tinh bay sang sao khác.” Không: chỉ là quỹ đạo quanh chính sao mẹ thu nhỏ hoặc nở ra. “Di cư luôn đi vào trong.” Không: lực kéo có thể hướng ra ngoài; Grand Tack gồm cả hai chiều. “Sao Mộc đã di cư, đã được chứng minh.” Chưa: Grand Tack là giả thuyết."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Di cư là sự đổi quỹ đạo: trong đĩa khí, hành tinh trao đổi mômen động lượng với khí nên quỹ đạo thu nhỏ hoặc nở ra.",
+        "Kiểu loại I rất nhanh (ước tính cỡ 100.000 năm cho khối lượng Trái Đất ở 1 AU); hành tinh cỡ Sao Mộc khoét khe và di cư chậm hơn.",
+        "Cách khác: quỹ đạo bị kéo dẹt rồi thuỷ triều làm tròn lại sát sao; từ 4 AU xuống 0,04 AU cần e ≈ 0,995.",
+        "Cả hai kiểu đều là giả thuyết đang được kiểm chứng; Grand Tack cho Sao Mộc cũng chỉ là một mô hình."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Kley &amp; Nelson 2012 — Planet-disk interaction and orbital evolution: <a href=\"https://arxiv.org/abs/1203.1184\">https://arxiv.org/abs/1203.1184</a></li><li>Dawson &amp; Johnson 2018 — Origins of Hot Jupiters: <a href=\"https://arxiv.org/abs/1801.06117\">https://arxiv.org/abs/1801.06117</a></li><li>Drążkowska et al. 2022 — Planet Formation Theory in the Era of ALMA and Kepler: <a href=\"https://arxiv.org/abs/2203.09759\">https://arxiv.org/abs/2203.09759</a></li><li>Walsh et al. 2011 — A low mass for Mars from Jupiter's early gas-driven migration: <a href=\"https://arxiv.org/abs/1201.5177\">https://arxiv.org/abs/1201.5177</a></li><li>NASA Exoplanet Archive: <a href=\"https://exoplanetarchive.ipac.caltech.edu/\">https://exoplanetarchive.ipac.caltech.edu/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Kley & Nelson 2012 — Planet-disk interaction and orbital evolution",
+      "url": "https://arxiv.org/abs/1203.1184"
+    },
+    {
+      "label": "Dawson & Johnson 2018 — Origins of Hot Jupiters",
+      "url": "https://arxiv.org/abs/1801.06117"
+    },
+    {
+      "label": "Drążkowska et al. 2022 — Planet Formation Theory in the Era of ALMA and Kepler",
+      "url": "https://arxiv.org/abs/2203.09759"
+    },
+    {
+      "label": "Walsh et al. 2011 — A low mass for Mars from Jupiter's early gas-driven migration",
+      "url": "https://arxiv.org/abs/1201.5177"
+    },
+    {
+      "label": "NASA Exoplanet Archive",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1096
+}

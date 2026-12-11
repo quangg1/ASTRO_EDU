@@ -1,0 +1,138 @@
+{
+  "id": "exoplanets-worlds__exoplanet-atmospheres__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một phổ, nhiều đáp án",
+      "html": "<p>Khi Schmidt và cộng sự phân tích lại phổ truyền qua của K2-18 b bằng 60 cách xử lý dữ liệu và hơn 250 lần retrieval, họ xác nhận methane ở mức khoảng 4σ — nhưng abundance (tỉ lệ trộn) của nó trải dài khoảng <strong>hai bậc độ lớn</strong>. Cùng một phổ, cùng một phân tử, đáp án chênh nhau cỡ 100 lần. Đó không phải lỗi tính toán mà là bản chất của bài toán ngược: nhiều bộ tham số vật lý khác nhau cho ra các phổ giống nhau trong sai số đo.</p><p>Bài này đặt <em>degeneracy</em> (sự suy biến, tức nhiều nghiệm tương đương) vào khuôn khổ toán học của retrieval: cái gì <em>có thể</em> đo được từ phổ hấp thu của một khí quyển, cái gì chỉ đo được theo tổ hợp, và vì sao tuyên bố “phát hiện một phân tử ở mức Nσ” phụ thuộc vào cả giả định mô hình lẫn cách xử lý dữ liệu.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Viết được khung Bayes của retrieval (likelihood, prior, evidence) và hiểu vì sao evidence mang “hình phạt Occam”.",
+        "Chỉ ra từ công thức bán kính hiệu dụng rằng abundance tuyệt đối, bán kính tham chiếu và áp suất tham chiếu suy biến với nhau.",
+        "Phân loại các nguồn suy biến thực tế: mây và khối lượng phân tử trung bình, mô hình 1D, hấp thu va chạm, xử lý dữ liệu, phân tử có dải chồng lấn.",
+        "Tính ví dụ bằng số và đọc một tuyên bố phát hiện với đúng mức hoài nghi."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Retrieval là suy luận Bayes",
+      "html": "<p>Dữ liệu là vectơ d = (d<sub>1</sub>, …, d<sub>N</sub>) — độ sụt sáng khi <strong>sự đi qua</strong>, theo từng kênh bước sóng, kèm sai số s<sub>i</sub>. Một mô hình M (khí quyển đẳng nhiệt hay có đủ profile nhiệt độ–áp suất, mây hay không, hoá học cân bằng hay các abundance tự do…) cho phổ dự đoán m<sub>i</sub>(θ) với θ là các tham số. Retrieval tìm phân bố hậu nghiệm p(θ | d, M) bằng MCMC hoặc nested sampling.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Khung Bayes: hậu nghiệm, evidence và likelihood Gauss",
+      "latex": "\\begin{gathered} p(\\boldsymbol{\\theta}\\mid \\mathbf{d},M)=\\dfrac{\\mathcal{L}(\\mathbf{d}\\mid\\boldsymbol{\\theta},M)\\,\\pi(\\boldsymbol{\\theta}\\mid M)}{\\mathcal{Z}_M} \\\\ \\mathcal{Z}_M=\\int \\mathcal{L}\\,\\pi\\,d\\boldsymbol{\\theta},\\qquad B_{10}=\\dfrac{\\mathcal{Z}_{1}}{\\mathcal{Z}_{0}} \\\\ \\ln\\mathcal{L}=-\\dfrac{1}{2}\\sum_{i=1}^{N}\\dfrac{\\left(d_i-m_i(\\boldsymbol{\\theta})\\right)^{2}}{s_i^{2}}+\\text{const} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ý nghĩa của các đại lượng",
+      "html": "<p>π là prior (hiểu biết trước khi nhìn dữ liệu), 𝓛 là likelihood, 𝒵<sub>M</sub> là evidence — tích phân của likelihood trên toàn không gian tham số. Để quyết định “có phân tử X hay không”, người ta so hai mô hình lồng nhau: M<sub>1</sub> có X, M<sub>0</sub> không có X; tỉ số 𝒵<sub>1</sub>/𝒵<sub>0</sub> là <em>Bayes factor</em> B<sub>10</sub>, và sau đó được quy đổi gần đúng sang “số σ” tương đương. Vì evidence tích phân trên cả prior, mô hình có nhiều tham số hoặc prior rộng bị trừng phạt: đó là yếu tố Occam, và nó là lý do cùng một dữ liệu có thể cho mức tin cậy khác nhau khi đổi prior.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cái gì thực sự đo được từ phổ?",
+      "html": "<p>Trong xấp xỉ giải tích thường dùng (khí quyển đẳng nhiệt, tầng cầu, áp suất giảm theo hàm mũ với bề cao H), độ sâu quang học dọc tia sáng tiếp tuyến ở độ cao z là τ ≈ σ(λ) n(z) √(2πR<sub>0</sub>H), với σ là tiết diện hấp thu (m²), n(z) mật độ hạt, R<sub>0</sub> bán kính ứng với áp suất tham chiếu P<sub>0</sub>, x là tỉ lệ trộn thể tích của chất hấp thu, k<sub>B</sub> hằng số Boltzmann và T nhiệt độ. Mặt phẳng “mờ đục hiệu dụng” z<sub>λ</sub> là độ cao tại đó τ đạt một hằng số cỡ đơn vị τ<sub>eq</sub> (khoảng 0,5–1 trong các suy dẫn thường gặp). Giải ra:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Bán kính hiệu dụng của khí quyển trong quang phổ học truyền qua",
+      "latex": "\\begin{gathered} \\tau(z,\\lambda)\\approx \\sigma(\\lambda)\\,n_0\\,e^{-(z-R_0)/H}\\sqrt{2\\pi R_0 H},\\qquad n_0=\\dfrac{x\\,P_0}{k_B T} \\\\ z_\\lambda = R_0 + H\\,\\ln\\!\\left(\\dfrac{x\\,P_0\\,\\sigma(\\lambda)}{k_B T\\,\\tau_{\\mathrm{eq}}}\\sqrt{2\\pi R_0 H}\\right) = \\left[R_0 + H\\ln P_0\\right] + H\\ln\\!\\left(x\\,\\sigma(\\lambda)\\right) + \\mathrm{const} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Hệ quả: những gì suy biến",
+      "html": "<p>Đạo hàm theo ln σ cho <em>độ dốc</em> ∂z<sub>λ</sub>/∂ ln σ = H: cường độ của các đặc trưng đo trực tiếp H = k<sub>B</sub>T/(μ m<sub>H</sub> g), tức tổ hợp T/(μ g). Mọi thứ còn lại gói vào một “độ lệch” duy nhất R<sub>0</sub> + H ln P<sub>0</sub> + H ln x: nhân tất cả abundance lên một hệ số a có tác dụng giống hệt việc dịch R<sub>0</sub> + H ln P<sub>0</sub> đi H ln a. Vì ta không biết bán kính hành tinh ở một áp suất nhất định, <strong>abundance tuyệt đối, P<sub>0</sub> và R<sub>0</sub> suy biến</strong> khi chỉ dùng công thức này; cái đo chắc là tỉ số x<sub>i</sub>/x<sub>j</sub> giữa các chất (từ chênh lệch độ cao của các đặc trưng) và H.</p><p>Benneke và Seager (2012) chỉ ra rằng suy biến này có thể bị phá nếu dữ liệu có đủ hai thứ: biên độ của ít nhất một đặc trưng cho mỗi chất hấp thu, và độ dốc cùng cường độ của tán xạ Rayleigh. Nếu không có tín hiệu Rayleigh, ngay cả những đặc trưng hồng ngoại rất rõ cũng không phân biệt được một chất là thành phần chính hay chỉ là tạp chất dưới 0,1%. Khối lượng phân tử trung bình μ có thể rút ra từ độ dốc Rayleigh hoặc hình dạng đặc trưng, giúp tách khí quyển giàu hiđrô có mây khỏi khí quyển nặng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ bằng số: nhân abundance lên 10 lần",
+      "html": "<p>Lấy lại các thông số của WASP-39 b (bề cao H ≈ 917 km, R<sub>p</sub> ≈ 90.800 km, R<sub>★</sub> ≈ 622.700 km). Nếu giữ nguyên P<sub>0</sub>, R<sub>0</sub>, T và nhân mọi abundance lên 10 lần, bán kính hiệu dụng tăng ΔR = H ln 10 = 917 × 2,303 ≈ <strong>2.112 km</strong>, nên độ sụt sáng tăng Δδ = 2R<sub>p</sub>ΔR/R<sub>★</sub>² = 2 × 90.800 × 2.112 ÷ 622.700² ≈ 9,9×10⁻⁴, tức <strong>khoảng 990 ppm</strong> — một dịch chuyển toàn phổ lên trên, gần như bằng 2,3 lần biên độ của một bề cao.</p><p>Một dịch chuyển phẳng như thế bị “hấp thụ” bởi R<sub>0</sub> tự do: nếu bán kính tham chiếu không được biết trước, 10 lần abundance và một phép dịch R<sub>0</sub> thích hợp cho phổ giống nhau. Kéo thanh trượt dưới đây để thấy độ dịch ứng với từng mức tăng abundance (x là lg của hệ số nhân).</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Độ dịch toàn phổ khi nhân abundance lên 10^x lần (WASP-39 b, H ≈ 917 km) — f(x) tính bằng ppm",
+      "sliderMin": 0,
+      "sliderMax": 3,
+      "sliderStep": 0.25,
+      "sliderFormula": "429.5*Math.log(10)*x",
+      "sliderLabel": "lg của hệ số nhân abundance",
+      "sliderUnit": "ppm độ dịch của độ sụt sáng"
+    },
+    {
+      "type": "image",
+      "title": "Phổ truyền qua của HAT-P-11 b: dữ liệu từ nhiều kính",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA18839/PIA18839~small.jpg",
+      "caption": "Phổ truyền qua của Neptune nóng HAT-P-11 b, kết hợp dữ liệu Kepler, Hubble và Spitzer; Hubble cho thấy hấp thu của nước. Ảnh: NASA/ESA/STScI (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 65
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Các nguồn suy biến trong thực tế",
+      "html": "<p><strong>1. Mây và μ.</strong> Line và Parmentier (2016) chỉ ra mây phủ không đều có thể bắt chước hoàn toàn khí quyển có khối lượng phân tử trung bình cao trong dải WFC3 (1,1–1,7 µm), vì cả hai đều làm các đặc trưng thấp đi; hai trường hợp chỉ tách được nhờ chênh lệch tán xạ Rayleigh. Mây xám còn suy biến với áp suất tham chiếu: tầng mây chính là “mặt” cho P<sub>0</sub>.</p><p><strong>2. Mô hình quá đơn giản.</strong> Welbanks và Madhusudhan (2019) kiểm tra trên HD 209458 b: mô hình giải tích đẳng áp không đủ tin cậy; hấp thu do va chạm H₂–H₂ và H₂–He ảnh hưởng đáng kể abundance. Họ cũng thấy rằng suy biến giữa bán kính và áp suất tham chiếu được mô tả tốt và ít ảnh hưởng đến abundance, trái với các tuyên bố trước dựa trên mô hình bán giải tích — nghĩa là suy biến ở trên có thật nhưng với mô hình đầy đủ và phổ rộng, mức bất định tuyệt đối nhỏ hơn dự đoán ngây thơ.</p><p><strong>3. Giả định 1D.</strong> MacDonald, Goyal và Lewis (2020) lập luận rằng khi hai bên ranh giới ngày–đêm (sáng và tối) khác nhau, retrieval 1D cho nhiệt độ lạnh hơn thực hàng trăm kelvin (có trường hợp lạnh hơn nhiệt độ cân bằng khoảng 1.000 K) và có thể lệch abundance nước hơn một bậc độ lớn.</p><p><strong>4. Công cụ và thư viện opacity.</strong> Barstow và cộng sự (2020) so sánh ba bộ mã (TauREx, NEMESIS, CHIMERA): phần lớn kết quả khớp trong 1σ, nhưng ở độ chính xác rất cao (vùng sai số ~30 ppm) sai khác nhỏ giữa các phổ mô phỏng gây chênh vài σ giữa các bộ mã.</p><p><strong>5. Xử lý dữ liệu và tập phân tử.</strong> Luque và cộng sự (2025) quy lệch ưa thích DMS/DMDS ở K2-18 b cho hai yếu tố: tập phân tử thử còn hạn chế và độ nhạy với những thay đổi nhỏ giữa các cách xử lý dữ liệu; ethane có dải gần giống DMS/DMDS và khớp dữ liệu tương đương. Stevenson và cộng sự (2025) cho biết kết quả phụ thuộc cách gộp kênh bước sóng: với cách gộp của họ, 87,5% retrieval không ưa mô hình có DMS/DMDS.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ bằng số: cùng dữ liệu, hai prior, hai kết luận",
+      "html": "<p>Giả sử (số minh hoạ, không phải dữ liệu thật) ta thử thêm một phân tử vào mô hình, và likelihood cực đại tăng ln 𝓛<sub>max</sub> thêm 5,0 (tức Δχ² = 2 × 5,0 = 10, tương đương √10 ≈ 3,2σ theo cách làm cổ điển cho một tham số tự do). Abundance của phân tử được hậu nghiệm giới hạn với độ rộng hiệu dụng khoảng 0,6 dex.</p><ol><li>Prior log-đều trên 10 dex (10⁻¹² đến 10⁻²): hệ số Occam ≈ 0,6 ÷ 10 = 0,06, ln ≈ −2,8; ln B<sub>10</sub> ≈ 5,0 − 2,8 = 2,2, B<sub>10</sub> ≈ 9.</li><li>Prior thu hẹp còn 4 dex (10⁻⁶ đến 10⁻²): hệ số Occam ≈ 0,6 ÷ 4 = 0,15, ln ≈ −1,9; ln B<sub>10</sub> ≈ 3,1, B<sub>10</sub> ≈ 22.</li></ol><p>Cùng dữ liệu, cùng mô hình, nhưng bằng chứng “mạnh” gấp ~2,5 lần chỉ vì prior. Không có prior nào là “đúng tuyệt đối”: đây là lý do các nhóm phải báo cáo kiểm tra độ bền (robustness) với nhiều prior, nhiều tập phân tử và nhiều cách xử lý dữ liệu, như Schmidt và cộng sự đã làm với 60 cách xử lý và hơn 250 retrieval.</p><p>Một hệ quả đáng nhớ: nếu nhiễu là nhiễu trắng thì σ tăng theo căn bậc hai của số lần quan sát (đưa từ 1σ lên 3σ cần 9 lần số transit). Với nhiễu có tương quan (nhiễu đỏ, ví dụ do dụng cụ), cách mở rộng đó thất bại, nên “thêm dữ liệu” chỉ có tác dụng nếu nhiễu hệ thống được kiểm soát. Luque và cộng sự ước tính cần thêm khoảng 25 lần MIRI transit để loại bỏ đường phẳng ở 3σ nếu mô hình DMS/DMDS tốt nhất là đúng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Khoảng tin cậy hẹp nghĩa là đã đo chính xác.” Không: khoảng hẹp chỉ đúng trong khuôn khổ mô hình đã chọn; nếu mô hình thiếu mây, thiếu phân tử hay giả định 1D sai, kết quả có thể lệch mạnh mà vẫn trông rất chắc. “Số σ là xác suất mô hình đúng.” Không: σ là cách quy đổi bằng chứng so với một mô hình đối chứng và phụ thuộc prior, tập mô hình đối chứng và cách xử lý dữ liệu. “Có suy biến nghĩa là retrieval vô dụng.” Cũng không: tỉ số abundance, bề cao khí quyển và nhiều giới hạn vẫn được đo vững; suy biến chỉ cho biết cần thêm dữ liệu hoặc thêm ràng buộc."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Retrieval là suy luận Bayes: hậu nghiệm ∝ likelihood × prior; so sánh mô hình bằng Bayes factor, vốn chứa hình phạt Occam nên phụ thuộc prior.",
+        "Từ z<sub>λ</sub> = R<sub>0</sub> + H ln(xP<sub>0</sub>σ…): độ dốc cho H, tỉ số abundance đo chắc, còn abundance tuyệt đối suy biến với R<sub>0</sub> và P<sub>0</sub> trừ khi có thêm ràng buộc (Rayleigh, tầng mây, phổ rộng, điều kiện Σx = 1).",
+        "Suy biến thực tế đến từ mây–μ, mô hình đơn giản hoá, giả định 1D, khác biệt giữa các bộ mã/opacity, xử lý dữ liệu và các phân tử có dải chồng lấn.",
+        "Với tuyên bố cận ngưỡng như DMS ở K2-18 b, hãy xem kiểm tra độ bền: nhiều pipeline, nhiều prior, nhiều tập phân tử."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Benneke và Seager 2012 — Atmospheric retrieval for super-Earths: <a href=\"https://arxiv.org/abs/1203.4018\">https://arxiv.org/abs/1203.4018</a></li><li>Welbanks và Madhusudhan 2019 — On degeneracies in retrievals of exoplanetary transmission spectra: <a href=\"https://arxiv.org/abs/1904.05356\">https://arxiv.org/abs/1904.05356</a></li><li>Barstow và cộng sự 2020 — A comparison of exoplanet spectroscopic retrieval tools: <a href=\"https://arxiv.org/abs/2002.01063\">https://arxiv.org/abs/2002.01063</a></li><li>MacDonald, Goyal và Lewis 2020 — Why is it so cold in here?: <a href=\"https://arxiv.org/abs/2003.11548\">https://arxiv.org/abs/2003.11548</a></li><li>Schmidt và cộng sự 2025 — A comprehensive reanalysis of K2-18 b's JWST NIRISS+NIRSpec spectrum: <a href=\"https://arxiv.org/abs/2501.18477\">https://arxiv.org/abs/2501.18477</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Benneke và Seager 2012 — Atmospheric retrieval for super-Earths",
+      "url": "https://arxiv.org/abs/1203.4018"
+    },
+    {
+      "label": "Welbanks và Madhusudhan 2019 — On degeneracies in retrievals of exoplanetary transmission spectra",
+      "url": "https://arxiv.org/abs/1904.05356"
+    },
+    {
+      "label": "Barstow và cộng sự 2020 — A comparison of exoplanet spectroscopic retrieval tools",
+      "url": "https://arxiv.org/abs/2002.01063"
+    },
+    {
+      "label": "MacDonald, Goyal và Lewis 2020 — Why is it so cold in here?",
+      "url": "https://arxiv.org/abs/2003.11548"
+    },
+    {
+      "label": "Schmidt và cộng sự 2025 — A comprehensive reanalysis of K2-18 b's JWST NIRISS+NIRSpec spectrum",
+      "url": "https://arxiv.org/abs/2501.18477"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1996
+}

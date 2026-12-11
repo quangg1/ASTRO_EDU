@@ -1,0 +1,137 @@
+{
+  "id": "exoplanets-worlds__exoplanet-detection__explorer__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một ngôi sao sáng lên rồi tắt, và không bao giờ lặp lại",
+      "html": "<p>Hướng về trung tâm Ngân Hà, các kính thiên văn ở Chile, Nam Phi và Úc theo dõi một lúc rất nhiều ngôi sao. Thỉnh thoảng một ngôi sao trong đó sáng dần lên trong vài tuần, đạt đỉnh, rồi mờ đi đúng theo một đường cong đối xứng. Ngôi sao không hề biến đổi: một vật <em>tối</em> vừa đi ngang qua giữa nó và chúng ta, và lực hấp dẫn của vật ấy đã gom thêm ánh sáng về phía Trái Đất.</p><p>Nếu vật tối đó là một ngôi sao nhẹ có hành tinh đi kèm, đường cong sáng sẽ có thêm một “vết gợn” kéo dài từ vài giờ đến vài ngày. Đó là cách <strong>microlensing</strong> (vi thấu kính hấp dẫn) tìm ra những hành tinh mà transit hay vận tốc xuyên tâm gần như không thấy được: hành tinh nằm xa sao chủ, và cả hành tinh không thuộc về sao nào.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Thấu kính hấp dẫn (gravitational lens) làm sáng sao nền như thế nào, và bán kính Einstein quyết định điều gì.",
+        "Tính được thời gian của một sự kiện và thời gian “vết gợn” do hành tinh Mộc hay hành tinh cỡ Trái Đất gây ra.",
+        "Vì sao microlensing nhạy với hành tinh lạnh, xa sao chủ và hành tinh trôi tự do, nhưng chỉ được “nhìn” một lần.",
+        "Microlensing đóng góp bao nhiêu trong danh sách ngoại hành tinh và kính Roman sẽ mở rộng nó ra sao."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khối lượng bẻ cong ánh sáng: thấu kính hấp dẫn",
+      "html": "<p>Theo thuyết tương đối rộng, mọi khối lượng làm cong không gian xung quanh, nên tia sáng đi gần nó bị lệch hướng. Một ngôi sao nằm chắn giữa người quan sát và một ngôi sao xa hơn hoạt động như một <strong>thấu kính hấp dẫn</strong>: ánh sáng của sao nền (<em>nguồn</em>) bị bẻ quanh sao chắn (<em>thấu kính</em>) và hội tụ một phần về phía ta. Nếu hai ngôi sao và người quan sát thẳng hàng hoàn hảo, ta thấy một vòng sáng gọi là <strong>vòng Einstein</strong>. Kích thước góc của vòng là <strong>bán kính Einstein</strong> θ<sub>E</sub>.</p><p>Với thấu kính là sao trong Ngân Hà, θ<sub>E</sub> chỉ cỡ phần nghìn giây cung, nhỏ đến mức hai hình ảnh của nguồn không thể tách rời. Ta chỉ thấy tổng độ sáng, và nó <em>thay đổi theo thời gian</em> vì các sao chuyển động tương đối với nhau; đường cong sáng đó là dữ liệu.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Bốn công thức của microlensing",
+      "latex": "\\begin{gathered} \\theta_E=\\sqrt{\\kappa M \\pi_{\\mathrm{rel}}} \\\\ t_E=\\frac{\\theta_E}{\\mu_{\\mathrm{rel}}} \\\\ A(u)=\\frac{u^{2}+2}{u\\sqrt{u^{2}+4}} \\\\ t_p \\approx \\sqrt{q}\\,t_E, \\quad q=\\frac{m_p}{M} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc các công thức",
+      "html": "<p>M là khối lượng thấu kính; π<sub>rel</sub> = 1/D<sub>L</sub> − 1/D<sub>S</sub> là thị sai tương đối (D<sub>L</sub>, D<sub>S</sub> là khoảng cách tới thấu kính và nguồn, tính bằng kiloparsec thì π<sub>rel</sub> ra mili-giây cung); hằng số κ ≈ 8,14 mas trên mỗi khối lượng Mặt Trời. t<sub>E</sub> là <strong>thời gian Einstein</strong>: thời gian để nguồn băng qua bán kính Einstein với vận tốc góc tương đối μ<sub>rel</sub>. u là khoảng cách (đo bằng θ<sub>E</sub>) giữa nguồn và thấu kính, A(u) là độ khuếch đại tổng cộng. q là tỉ số khối lượng hành tinh trên sao chủ, t<sub>p</sub> là thời gian của “vết gợn” hành tinh.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Độ khuếch đại A(u) theo khoảng cách u (đơn vị bán kính Einstein)",
+      "sliderMin": 0.05,
+      "sliderMax": 2,
+      "sliderStep": 0.05,
+      "sliderFormula": "(x*x+2)/(x*Math.sqrt(x*x+4))",
+      "sliderLabel": "u = khoảng cách nguồn–thấu kính (θ_E)",
+      "sliderUnit": "lần"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ u đến đường cong sáng",
+      "html": "<p>Kéo thanh trượt: khi u = 1 (nguồn nằm đúng trên vòng Einstein), A = 3/√5 ≈ <strong>1,34</strong>, giá trị nhỏ nhất khi u ≤ 1. Khi nguồn lại gần hơn, u = 0,1 cho A ≈ 10 và u = 0,05 cho A ≈ 20; với u nhỏ, A ≈ 1/u. Khi nguồn trôi qua, u thay đổi theo thời gian theo u(t)² = u₀² + ((t − t₀)/t<sub>E</sub>)², nên đường cong sáng là một “chuông” đối xứng với độ cao 1/u₀ và độ rộng t<sub>E</sub>.</p><p>Hình dưới là một sự kiện có thật, OGLE-2014-BLG-0124. Đường xanh–trắng là số liệu quang học từ mặt đất; chấm đỏ là kính vũ trụ Spitzer, nằm xa Trái Đất nên nhìn cùng sự kiện từ một góc khác. Các vết nhô và lõm ngắn trên đường cong chính là chữ ký của hành tinh: Spitzer thấy ngày 11/6, OGLE thấy ngày 29/6/2014, và độ lệch ấy cho phép đo khoảng cách và khối lượng thấu kính.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Đường cong sáng của sự kiện microlensing OGLE-2014-BLG-0124",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA19331/PIA19331~medium.jpg",
+      "caption": "Độ sáng theo thời gian trong sự kiện microlensing có hành tinh, ghi bằng kính OGLE (Chile, 0,8 μm) và kính vũ trụ Spitzer (3,6 μm). Ảnh: NASA/JPL-Caltech/A. Udalski (Đài thiên văn Đại học Warsaw) (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 75
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dấu vết của hành tinh và ví dụ tính số",
+      "html": "<p>Khi thấu kính là sao đôi gồm một sao và một hành tinh, trường hấp dẫn của hành tinh bẻ thêm ánh sáng và tạo ra một dị thường ngắn trên đường cong chính. Thời gian dị thường tỉ lệ với căn bậc hai của tỉ số khối lượng, nên hành tinh càng nhẹ, dấu hiệu càng ngắn.</p><h4>Ví dụ: sao đỏ nhẹ ở bụng Ngân Hà</h4><p>Lấy thấu kính M = 0,3 M<sub>☉</sub> ở D<sub>L</sub> = 4 kpc, nguồn ở D<sub>S</sub> = 8 kpc, vận tốc góc tương đối μ<sub>rel</sub> = 10,5 mas/năm (các giá trị điển hình cho sự kiện về phía vùng lồi trung tâm, theo Gaudi 2010).</p><ol><li>π<sub>rel</sub> = 1/4 − 1/8 = 0,125 mas.</li><li>θ<sub>E</sub> = √(8,14 × 0,3 × 0,125) ≈ 0,55 mas. Quy ra kích thước thật tại thấu kính: 0,55 mas × 4 kpc ≈ <strong>2,2 AU</strong>.</li><li>t<sub>E</sub> = 0,5525 mas / 10,5 mas/năm ≈ 0,0526 năm ≈ <strong>19 ngày</strong>.</li><li>Hành tinh Mộc quanh sao này: q = 9,55×10⁻⁴ / 0,3 ≈ 3,2×10⁻³, nên t<sub>p</sub> ≈ √q × 19 ngày ≈ 0,056 × 19 ≈ <strong>1,1 ngày (khoảng 26 giờ)</strong>.</li><li>Hành tinh cỡ Trái Đất: q ≈ 1,0×10⁻⁵, nên t<sub>p</sub> ≈ 0,0032 × 19 ngày ≈ 0,06 ngày ≈ <strong>1,5 giờ</strong>.</li></ol><p>Một hành tinh Mộc cho dấu hiệu dài cả ngày, dễ bắt được; một Trái Đất chỉ để lại vài chục phút đến vài giờ, nên phải có các kính đặt ở nhiều châu lục liên tục chụp từng vài phút một.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Thời gian dị thường t_p (giờ) theo khối lượng hành tinh, quanh sao 0,3 M☉ với t_E = 19 ngày",
+      "sliderMin": 1,
+      "sliderMax": 318,
+      "sliderStep": 1,
+      "sliderFormula": "456*Math.sqrt(x*0.000003003/0.3)",
+      "sliderLabel": "m_p = khối lượng hành tinh (M⊕)",
+      "sliderUnit": "giờ"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Microlensing bắt được loại hành tinh nào?",
+      "html": "<p>Khác với transit và vận tốc xuyên tâm, microlensing <strong>không cần ánh sáng của sao chủ hay hành tinh</strong>: chỉ cần khối lượng của chúng làm cong ánh sáng của một ngôi sao nền. Vì vậy nó nhạy nhất với hành tinh nằm gần bán kính Einstein, cỡ vài AU quanh sao chủ, ngay phía ngoài “đường băng” (snow line) — nơi các hành tinh khổng lồ băng giá thường hình thành. Hai phương pháp đầu rất khó chạm tới vùng này (theo tổng quan của Gaudi 2010). Đổi lại, microlensing hầu như bất lực với hành tinh bay sát sao chủ.</p><p>Đó cũng là phương pháp nhạy với <strong>hành tinh trôi tự do</strong> (rogue/free-floating planet), vì chúng không cần có sao chủ để làm thấu kính. Năm 2020, Mróz và cộng sự báo cáo sự kiện OGLE-2016-BLG-1928, ngắn nhất từng ghi nhận: thời gian Einstein chỉ khoảng 0,0288 ngày (≈ 41,5 phút), bán kính Einstein đo được 0,842 ± 0,064 μas. Vật thấu kính có thể nằm giữa cỡ Sao Hỏa và cỡ Trái Đất — một ứng viên hành tinh trôi tự do có khối lượng “đá”. Để so sánh, thấu kính đúng bằng một Trái Đất với π<sub>rel</sub> = 0,125 mas như ví dụ trên cho θ<sub>E</sub> ≈ 1,75 μas; giá trị đo nhỏ hơn, phù hợp với vật nhẹ hơn hoặc ở khoảng cách khác.</p><p>Giới hạn lớn nhất là tính <strong>một lần duy nhất</strong>: xác suất một sao bị khuếch đại đáng kể tại một thời điểm chỉ khoảng một phần triệu, nên phải theo dõi rất nhiều sao cùng lúc; và khi sự kiện trôi qua, sao nền và thấu kính tách nhau ra, không thể lặp lại phép đo. Muốn chốt khối lượng và khoảng cách, đôi khi phải đợi nhiều năm rồi chụp lại để thấy thấu kính tách khỏi nguồn.</p><p>Ngày 11/12/2026, NASA Exoplanet Archive ghi nhận <strong>296 hành tinh</strong> tìm bằng microlensing trong tổng số 6.476 hành tinh đã xác nhận — khoảng 4,6%. Sự kiện OGLE-2014-BLG-0124 cho một ví dụ: hành tinh ≈ 0,5 khối lượng Mộc quanh sao ≈ 0,7 M<sub>☉</sub> với khoảng cách chiếu ≈ 3,1 AU, với khối lượng xác định được nhờ Spitzer (Udalski và cộng sự 2015).</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Roman: microlensing quy mô lớn",
+      "html": "<p>Kính Nancy Grace Roman của NASA, phóng ngày 30/8/2026, sẽ khảo sát vùng lồi Ngân Hà từ ngoài không gian. Mô phỏng của Penny và cộng sự (2019) dự đoán khoảng <strong>1.400 hành tinh gắn kết với sao chủ</strong> có khối lượng trên ≈ 0,1 M<sub>⊕</sub>, trong đó khoảng 200 hành tinh nhẹ hơn ≈ 3 M<sub>⊕</sub>, và độ nhạy xuống tới ≈ 0,02 M<sub>⊕</sub> (cỡ vệ tinh Ganymede). Đó là dự đoán mô phỏng, số thực tế còn phải chờ dữ liệu.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "(1) Microlensing không “phóng đại hành tinh” như kính hiển vi: ta không nhìn thấy hành tinh hay vòng Einstein, chỉ thấy sao nền sáng lên và gợn nhẹ. (2) Khuếch đại không làm sao nền to ra mà chỉ làm nó sáng hơn, vì hai ảnh nằm quá gần nhau để tách rời. (3) Sự kiện không lặp lại: khác với transit có chu kỳ, không thể đợi “chu kỳ sau” để kiểm tra lại, nên dữ liệu phải thu đủ ngay lần đầu."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Thấu kính hấp dẫn khuếch đại ánh sáng sao nền theo A(u) = (u² + 2)/(u√(u² + 4)); sự kiện điển hình ở vùng lồi Ngân Hà kéo dài khoảng 19 ngày.",
+        "Hành tinh tạo dị thường kéo dài t<sub>p</sub> ≈ √q × t<sub>E</sub>: cỡ ngày với hành tinh Mộc, cỡ giờ với hành tinh cỡ Trái Đất.",
+        "Microlensing nhạy với hành tinh lạnh ở vài AU và hành tinh trôi tự do, nhưng mỗi sự kiện chỉ xảy ra một lần.",
+        "Đến ngày 11/12/2026 phương pháp này đã cho 296 hành tinh; mô phỏng dự đoán Roman cho cỡ 1.400 hành tinh nữa."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Gaudi (2010), Exoplanetary Microlensing: <a href=\"https://arxiv.org/abs/1002.0332\">https://arxiv.org/abs/1002.0332</a></li><li>Udalski et al. (2015), Spitzer as Microlens Parallax Satellite (OGLE-2014-BLG-0124L): <a href=\"https://arxiv.org/abs/1410.4219\">https://arxiv.org/abs/1410.4219</a></li><li>Mróz et al. (2020), A terrestrial-mass rogue planet candidate: <a href=\"https://arxiv.org/abs/2009.12377\">https://arxiv.org/abs/2009.12377</a></li><li>Penny et al. (2019), Predictions of the WFIRST Microlensing Survey I: <a href=\"https://arxiv.org/abs/1808.02490\">https://arxiv.org/abs/1808.02490</a></li><li>NASA Exoplanet Archive — Exoplanet and Candidate Statistics (truy cập 11/12/2026): <a href=\"https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html\">https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Gaudi (2010) — Exoplanetary Microlensing",
+      "url": "https://arxiv.org/abs/1002.0332"
+    },
+    {
+      "label": "Udalski et al. (2015) — Spitzer as Microlens Parallax Satellite (OGLE-2014-BLG-0124L)",
+      "url": "https://arxiv.org/abs/1410.4219"
+    },
+    {
+      "label": "Mróz et al. (2020) — A terrestrial-mass rogue planet candidate",
+      "url": "https://arxiv.org/abs/2009.12377"
+    },
+    {
+      "label": "Penny et al. (2019) — Predictions of the WFIRST Microlensing Survey I",
+      "url": "https://arxiv.org/abs/1808.02490"
+    },
+    {
+      "label": "NASA Exoplanet Archive — Exoplanet and Candidate Statistics (truy cập 11/12/2026)",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1680
+}

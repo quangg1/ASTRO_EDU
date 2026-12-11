@@ -1,0 +1,110 @@
+{
+  "id": "exoplanets-worlds__exoplanet-atmospheres__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đọc thành phần một thế giới cách 700 năm ánh sáng",
+      "html": "<p>WASP-39 b là một hành tinh khí khổng lồ cách chúng ta khoảng 700 năm ánh sáng. Không kính thiên văn nào chụp được nó thành một cái đĩa; nó chỉ là chấm mờ lẫn trong ánh chói của sao mẹ. Vậy mà năm 2022, các nhà thiên văn tuyên bố tìm thấy khí cacbon đioxit (CO₂) trong <strong>atmosphere</strong> (khí quyển) của nó. Làm sao biết được thành phần không khí của một nơi mà ta không thể nhìn rõ?</p><p>Câu trả lời là một mẹo đẹp: ngôi sao làm đèn pin, còn hành tinh làm “tấm lọc màu”. Mẹo ấy gọi là phổ truyền qua.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Sự đi qua (transit) là gì và vì sao nó làm ngôi sao mờ đi một chút.",
+        "Vì sao ánh sáng xuyên qua lớp khí quyển của hành tinh mang theo “chữ ký” của các phân tử.",
+        "Quang phổ học và quang phổ hấp thu hoạt động ra sao, và cách đọc một biểu đồ thật của kính Webb.",
+        "Vì sao hành tinh khí to, nóng, phồng là mục tiêu dễ nhất, còn hành tinh cỡ Trái Đất thì rất khó."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bước 1: hành tinh đi ngang mặt ngôi sao",
+      "html": "<p>Khi một hành tinh quay quanh ngôi sao và quỹ đạo của nó nằm đúng hướng nhìn của ta, định kỳ nó đi ngang qua mặt ngôi sao. Hiện tượng này gọi là <strong>sự đi qua (transit)</strong>. Hành tinh chắn một phần ánh sáng nên độ sáng của sao giảm đi một chút rồi trở lại. Đây cũng là cách phần lớn ngoại hành tinh được phát hiện: theo NASA Exoplanet Archive, tính đến ngày 3/12/2026 đã có 6.476 hành tinh được xác nhận.</p><p>Mức độ mờ đi phụ thuộc vào kích thước: hành tinh càng to so với ngôi sao thì sao càng tối đi nhiều. Kéo thanh trượt dưới đây để xem một hành tinh cỡ Sao Mộc (bán kính 71.492 km) che bao nhiêu phần trăm ánh sáng của một ngôi sao cỡ Mặt Trời (bán kính 695.700 km).</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Hành tinh che bao nhiêu ánh sáng của một ngôi sao cỡ Mặt Trời? (% — kết quả f(x))",
+      "sliderMin": 0.5,
+      "sliderMax": 2,
+      "sliderStep": 0.1,
+      "sliderFormula": "Math.pow(x*71492/695700,2)*100",
+      "sliderLabel": "Bán kính hành tinh (tính theo bán kính Sao Mộc)",
+      "sliderUnit": "% ánh sáng bị chắn"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bước 2: ánh sáng xuyên qua lớp khí mỏng",
+      "html": "<p>Hành tinh không phải đĩa đen trơn: quanh nó có khí quyển, và khi hành tinh đi ngang sao, một vành rất mỏng ánh sao xuyên qua lớp khí này trước khi tới kính thiên văn của ta. Hãy nghĩ đến đèn đường nhìn qua làn khói: màu đèn đổi theo thứ ánh sáng đi qua.</p><p>Mỗi loại phân tử (nước, CO₂, natri…) hấp thu ánh sáng ở những màu riêng, tức những bước sóng riêng, như một mã vạch. Ở bước sóng một phân tử hấp thu mạnh, lớp khí “đục” hơn, hành tinh trông to hơn và chắn nhiều ánh sáng hơn; ở bước sóng khí trong suốt, hành tinh trông nhỏ hơn.</p><p>Việc tách ánh sáng thành dải màu rồi đo từng màu gọi là <strong>quang phổ học (spectroscopy)</strong>. Dải màu thu được với các khe tối hoặc vùng bị “ăn mất” là <strong>quang phổ hấp thu (absorption spectrum)</strong>. Vẽ lượng ánh sáng bị chắn theo bước sóng, ta được <em>phổ truyền qua</em>: những “mấu” nhô lên chính là chữ ký của các phân tử.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Phổ truyền qua của WASP-96 b do kính Webb đo",
+      "imageUrl": "https://images-assets.nasa.gov/image/wasp-96_b_transmission_spectrum/wasp-96_b_transmission_spectrum~medium.jpg",
+      "caption": "Phổ truyền qua của hành tinh khí khổng lồ WASP-96 b đo bằng thiết bị NIRISS của kính Webb: các chấm là dữ liệu, đường xanh là mô hình khớp nhất, các nhãn “Water” chỉ nơi hơi nước hấp thu. Nền là hình minh hoạ của nghệ sĩ. Ảnh: NASA, ESA, CSA, STScI (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 85
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: đọc biểu đồ của WASP-96 b",
+      "html": "<p>WASP-96 b cách chúng ta khoảng 1.150 năm ánh sáng, khối lượng chưa tới nửa Sao Mộc nhưng đường kính lớn hơn khoảng 1,2 lần, nên rất “phồng”. Nó quay quanh sao mẹ khoảng 3,5 ngày một vòng, nhiệt độ trên 500 °C. Ngày 21/6/2022, Webb quan sát một lần đi qua của nó trong 6,4 giờ, thu ánh sáng hồng ngoại từ 0,6 đến 2,8 micrômét.</p><p>Hãy nhìn trục tung của biểu đồ: “lượng ánh sáng bị chắn” quanh 14.300 phần triệu, tức khoảng 1,4% ánh sáng sao, đúng với một hành tinh to cỡ Sao Mộc. Điều thú vị nằm ở chênh lệch nhỏ: giữa chỗ thấp và chỗ cao chỉ khác vài trăm phần triệu. Chỗ cao ở gần 1,4 micrômét là nơi hơi nước hấp thu mạnh; ESA gọi đó là dấu hiệu “không thể nhầm lẫn” của nước.</p><p>Lưu ý: từ cùng bộ dữ liệu, thông cáo ban đầu nói có mây và sương mù, còn một phân tích độc lập về sau (Radica và cộng sự, 2023) cho rằng không cần tầng mây dày để khớp phổ. Chuyện mây ở WASP-96 b vẫn đang được thảo luận; hơi nước thì chắc chắn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao bắt đầu từ những hành tinh khổng lồ?",
+      "html": "<p>Tín hiệu khí quyển rất yếu, nên người ta chọn hành tinh “dễ đọc” nhất: to, nóng, khí quyển phồng. Với một hành tinh cỡ Trái Đất đi ngang một ngôi sao cỡ Mặt Trời, độ che sáng chỉ khoảng (6.378 ÷ 695.700)² ≈ 0,0084%, tức chưa tới một phần mười nghìn, và vành khí quyển còn mỏng hơn thế rất nhiều.</p><p>Lần đầu tiên người ta bắt được dấu vết khí quyển của một ngoại hành tinh là năm 2001, với Hubble: hành tinh HD 209458 b hấp thu thêm khoảng 2,3 phần mười nghìn ánh sáng sao ở bước sóng 589 nanômét, đúng màu của natri. Ngày 10/7/2022, Webb thấy một mấu CO₂ trong khoảng 4,1–4,6 micrômét ở WASP-39 b: bằng chứng rõ ràng đầu tiên về CO₂ quanh một ngôi sao khác.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Webb chụp được ảnh khí quyển hành tinh.” Không: biểu đồ là phổ, tức lượng ánh sáng theo từng màu; hình hành tinh đi kèm là minh hoạ của nghệ sĩ. “Phổ cho biết toàn bộ khí quyển.” Không: ánh sao chỉ xuyên qua lớp khí mỏng ở rìa hành tinh, nên ta chỉ đọc được các tầng cao, và mây có thể che phần dưới. “Một lần quan sát là chắc chắn.” Cũng không: hai nhóm có thể diễn giải cùng một phổ khác nhau, như chuyện mây ở WASP-96 b."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Khi hành tinh đi ngang sao (sự đi qua), một vành ánh sao xuyên qua khí quyển của nó và mang theo thông tin về thành phần.",
+        "Mỗi phân tử hấp thu những bước sóng riêng; quang phổ học tách ánh sáng thành các màu để đo, tạo ra quang phổ hấp thu.",
+        "Tín hiệu rất nhỏ: WASP-96 b chắn khoảng 1,4% ánh sáng sao, còn hơi nước chỉ làm biểu đồ nhấp nhô vài trăm phần triệu.",
+        "Hành tinh khí to, nóng, phồng là mục tiêu dễ; hành tinh cỡ Trái Đất khó hơn nhiều."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>ESA/Webb — Webb reveals steamy atmosphere of distant planet in detail (WASP-96 b): <a href=\"https://esawebb.org/news/weic2206/\">https://esawebb.org/news/weic2206/</a></li><li>NASA — Webb detects carbon dioxide in exoplanet atmosphere (WASP-39 b): <a href=\"https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/\">https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/</a></li><li>Charbonneau và cộng sự (2002) — Detection of an Extrasolar Planet Atmosphere: <a href=\"https://arxiv.org/abs/astro-ph/0111544\">https://arxiv.org/abs/astro-ph/0111544</a></li><li>NASA Science — How we find and characterize exoplanets: <a href=\"https://science.nasa.gov/exoplanets/how-we-find-and-characterize/\">https://science.nasa.gov/exoplanets/how-we-find-and-characterize/</a></li><li>NASA Exoplanet Archive: <a href=\"https://exoplanetarchive.ipac.caltech.edu/\">https://exoplanetarchive.ipac.caltech.edu/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "ESA/Webb — Webb reveals steamy atmosphere of distant planet in detail (WASP-96 b)",
+      "url": "https://esawebb.org/news/weic2206/"
+    },
+    {
+      "label": "NASA — Webb detects carbon dioxide in exoplanet atmosphere (WASP-39 b)",
+      "url": "https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/"
+    },
+    {
+      "label": "Charbonneau và cộng sự (2002) — Detection of an Extrasolar Planet Atmosphere",
+      "url": "https://arxiv.org/abs/astro-ph/0111544"
+    },
+    {
+      "label": "NASA Science — How we find and characterize exoplanets",
+      "url": "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/"
+    },
+    {
+      "label": "NASA Exoplanet Archive",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1089
+}

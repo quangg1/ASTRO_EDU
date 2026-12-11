@@ -1,0 +1,259 @@
+{
+  "id": "exoplanets-worlds__famous-exoplanets__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ danh sách hành tinh đến thống kê quần thể",
+      "html": "<p>Kepler nhìn chằm chằm vào một mảng trời trong Thiên Nga suốt bốn năm, theo dõi khoảng 150.000 ngôi sao, và để lại di sản hơn 2.600 hành tinh xác nhận. Trong kho NASA Exoplanet Archive tính đến ngày 3/12/2026, <strong>2.787</strong> trong số <strong>6.476</strong> hành tinh xác nhận được ghi là phát hiện bởi Kepler. Nhưng giá trị khoa học lớn nhất của Kepler không nằm ở những hành tinh nổi tiếng, mà ở chỗ nó là một <em>phép điều tra thống kê có thể hiệu chỉnh</em>: ta biết từng ngôi sao đã được quan sát, biết cách hệ thống bỏ sót tín hiệu, và do đó có thể suy ngược về quần thể thật.</p><p>Bài này đi qua chuỗi suy luận đó: từ <strong>sự đi qua</strong> (transit) và xác suất hình học, qua việc hiệu chỉnh độ đầy đủ của danh mục, đến những kết luận định lượng về phân bố bán kính, kiến trúc hệ nhiều hành tinh và mức độ chắc chắn của chúng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Xác suất hình học, độ sâu và thời lượng của sự đi qua, và vì sao danh mục Kepler thiên lệch mạnh về hành tinh quỹ đạo ngắn.",
+        "Cách danh mục DR25 đo độ đầy đủ và độ tin cậy, và cách ước lượng nghịch đảo hiệu suất hay hàm hợp lý Poisson biến danh sách thành tần suất.",
+        "Các đặc trưng quần thể chính: khe bán kính, “đậu trong một vỏ”, tỉ lệ sao có hệ kiểu Kepler (~30%).",
+        "Những giới hạn: độ tin cậy ở chu kỳ dài, độ bất định bán kính sao, khác biệt giữa hành tinh trong danh mục và hành tinh được xác nhận."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hình học của sự đi qua và thiên lệch quan sát",
+      "html": "<p>Một hành tinh bán kính R<sub>p</sub> quay ở khoảng cách a quanh sao bán kính R<sub>⋆</sub> chỉ đi qua trước sao đối với người quan sát nằm gần mặt phẳng quỹ đạo: xác suất hình học xấp xỉ R<sub>⋆</sub>/a. Độ sâu của sự đi qua là δ ≈ (R<sub>p</sub>/R<sub>⋆</sub>)², và thời lượng đi qua trung tâm là T ≈ (P/π)(R<sub>⋆</sub>/a). Đây là ba đại lượng nền của mọi thống kê Kepler.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Xác suất, độ sâu và thời lượng của sự đi qua",
+      "latex": "\\begin{gathered} p_{\\mathrm{tr}}\\approx\\dfrac{R_\\star}{a} \\qquad \\delta\\approx\\left(\\dfrac{R_p}{R_\\star}\\right)^{2} \\qquad T\\approx\\dfrac{P}{\\pi}\\,\\dfrac{R_\\star}{a} \\\\ a=\\left(\\dfrac{G M_\\star P^{2}}{4\\pi^{2}}\\right)^{1/3}\\;\\Rightarrow\\; p_{\\mathrm{tr}}\\propto P^{-2/3} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính số với sao giống Mặt Trời",
+      "html": "<p>Lấy R<sub>⋆</sub> = 695.700 km. <strong>Trái Đất tại 1 AU</strong> (a = 1,496 × 10⁸ km): p<sub>tr</sub> = 695.700 / 1,496 × 10⁸ ≈ 0,465%. Độ sâu δ = (6.371 / 695.700)² ≈ 8,4 × 10⁻⁵ ≈ 84 ppm. Thời lượng T ≈ (365,25 ngày / π) × 0,00465 ≈ 0,54 ngày ≈ 13 giờ. Nếu <em>mỗi</em> ngôi sao trong mẫu 150.000 sao có một Trái Đất như vậy, chỉ khoảng 700 hệ có quỹ đạo thẳng hàng; sau đó vẫn cần ít nhất vài sự đi qua đủ sâu để vượt ngưỡng phát hiện.</p><p><strong>Hành tinh cỡ mini-Neptune ở chu kỳ 10 ngày</strong>: a = (10/365,25)<sup>2/3</sup> ≈ 0,0908 AU nên p<sub>tr</sub> ≈ 0,00465 / 0,0908 ≈ 5,1%, cao gấp 11 lần Trái Đất, trong khi bán kính lớn hơn cho tín hiệu mạnh hơn. Cả hai hiệu ứng đều thiên về hành tinh gần sao, lớn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Danh mục DR25, độ đầy đủ và độ tin cậy",
+      "html": "<p>Danh mục cuối cùng của Kepler (Data Release 25) do Thompson và cộng sự công bố năm 2018 liệt kê 8.054 “vật thể đáng quan tâm” (KOI), trong đó 4.034 là ứng viên hành tinh với chu kỳ 0,25–632 ngày. Điểm mới so với các bản trước là danh mục được tạo hoàn toàn tự động bởi chương trình Robovetter, nên có thể kiểm thử bằng mô phỏng. Với chu kỳ dưới 100 ngày, Robovetter nhận đúng trên 85% các sự đi qua giả lập, và trên 98% ứng viên không do nhiễu thiết bị hay nhiễu sao. Nhưng với ứng viên tín hiệu thấp ở chu kỳ 200–500 ngày quanh sao FGK, độ đầy đủ chỉ 76,7% và độ tin cậy chỉ 50,5%: chính ở vùng ứng với “hành tinh dạng Trái Đất ở quỹ đạo giống Trái Đất”, nhiều ứng viên có thể là dương tính giả.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Kích thước các ứng viên hành tinh Kepler",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA16607/PIA16607~medium.jpg",
+      "caption": "Số ứng viên Kepler theo kích thước tại bản công bố tháng 1/2013 (2.740 ứng viên quanh 2.036 sao); số lượng đã thay đổi nhiều ở các danh mục sau. Ảnh: NASA/Ames/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phân bố bán kính và khe giữa hai quần thể",
+      "html": "<p>Kết luận nền tảng nhất: kích thước phổ biến nhất của hành tinh Kepler nằm giữa Trái Đất và Sao Hải Vương, một kích thước không có trong Hệ Mặt Trời. Biểu đồ dưới đây đếm trực tiếp các hành tinh do Kepler phát hiện trong NASA Exoplanet Archive theo bán kính (mỗi cột rộng 0,25 R<sub>⊕</sub>); đây là số hành tinh đã xác nhận, <em>chưa</em> hiệu chỉnh thiên lệch quan sát, nên đỉnh quanh 1,5–1,75 R<sub>⊕</sub> phản ánh cả sự phổ biến lẫn độ nhạy của Kepler.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Số hành tinh do Kepler phát hiện theo bán kính (R⊕), chưa hiệu chỉnh — NASA Exoplanet Archive",
+      "caption": "Nguồn: NASA Exoplanet Archive, bảng Planetary Systems Composite Parameters, hành tinh có cơ sở phát hiện là Kepler (2.783 hành tinh có bán kính), truy vấn ngày 11/12/2026; nhóm 0,25 R⊕ từ 0,50 đến 4,50 R⊕ (2.541 hành tinh).",
+      "chartData": [
+        {
+          "x": "0,50-0,75",
+          "y": 39
+        },
+        {
+          "x": "0,75-1,00",
+          "y": 131
+        },
+        {
+          "x": "1,00-1,25",
+          "y": 236
+        },
+        {
+          "x": "1,25-1,50",
+          "y": 294
+        },
+        {
+          "x": "1,50-1,75",
+          "y": 310
+        },
+        {
+          "x": "1,75-2,00",
+          "y": 234
+        },
+        {
+          "x": "2,00-2,25",
+          "y": 239
+        },
+        {
+          "x": "2,25-2,50",
+          "y": 256
+        },
+        {
+          "x": "2,50-2,75",
+          "y": 238
+        },
+        {
+          "x": "2,75-3,00",
+          "y": 190
+        },
+        {
+          "x": "3,00-3,25",
+          "y": 137
+        },
+        {
+          "x": "3,25-3,50",
+          "y": 77
+        },
+        {
+          "x": "3,50-3,75",
+          "y": 58
+        },
+        {
+          "x": "3,75-4,00",
+          "y": 37
+        },
+        {
+          "x": "4,00-4,25",
+          "y": 38
+        },
+        {
+          "x": "4,25-4,50",
+          "y": 20
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khe bán kính và cơ chế mất khí",
+      "html": "<p>Số đếm thô trên không cho thấy khe rõ ràng, một phần vì bán kính sao tổng hợp từ nhiều nguồn có độ chính xác không đồng đều. Khi California-Kepler Survey đo lại bán kính sao bằng quang phổ độ phân giải cao cho 2.025 hành tinh, Fulton và cộng sự (2017) thấy một khe rõ ràng: tần suất giảm ít nhất hai lần ở 1,5–2,0 R<sub>⊕</sub> đối với hành tinh chu kỳ dưới 100 ngày, chia quần thể thành hai nhóm, một nhóm R &lt; 1,5 R<sub>⊕</sub> và một nhóm 2,0–3,0 R<sub>⊕</sub>, với tần suất nội tại gần như nhau. Petigura và cộng sự (2022, <a href=\"https://arxiv.org/abs/2201.10020\">arXiv:2201.10020</a>) đo khe này thay đổi theo chu kỳ như R<sub>p</sub> ∝ P<sup>m</sup> với m = −0,10 ± 0,03, phù hợp với các mô hình mất khí do bức xạ cực tím và tia X của sao hoặc do nhiệt từ lõi hành tinh; kích thước hành tinh phía trên khe tăng từ khoảng 2,1 lên 2,6 R<sub>⊕</sub> khi khối lượng sao tăng từ 0,5 lên 1,4 M<sub>☉</sub>.</p><p>Điều này gợi ý hành tinh “siêu Trái Đất” là lõi đá trơ trụi, còn “mini-Neptune” giữ lại lớp khí; ranh giới giữa hai loại là chữ ký của quá trình tiến hoá khí quyển. Cần nhấn mạnh đây là kết luận ở mức mô hình: dữ liệu bán kính cho thấy khe, còn cơ chế gây ra khe vẫn đang được kiểm chứng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Kiến trúc hệ: “đậu trong một vỏ” và tỉ lệ sao có hành tinh",
+      "html": "<p>Weiss và cộng sự (2018) đo chính xác 909 hành tinh trong 355 hệ nhiều hành tinh Kepler và thấy các hành tinh trong cùng một hệ có kích thước tương quan: hành tinh láng giềng giống nhau hơn so với rút ngẫu nhiên từ quần thể, và tỉ số chu kỳ của các cặp kế tiếp cũng tương quan. Rất ít hành tinh có tỉ số chu kỳ dưới 1,2. Dùng quan hệ khối lượng–bán kính thực nghiệm để ước tính khoảng cách theo bán kính Hill tương hỗ, họ thấy 93% cặp cách nhau ít nhất 10 bán kính Hill tương hỗ, giá trị phổ biến nhất khoảng 20.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Bán kính Hill tương hỗ và khoảng cách giữa hai hành tinh",
+      "latex": "\\begin{gathered} R_{H,\\mathrm{mut}}=\\left(\\dfrac{m_1+m_2}{3M_\\star}\\right)^{1/3}\\dfrac{a_1+a_2}{2} \\qquad \\Delta=\\dfrac{a_2-a_1}{R_{H,\\mathrm{mut}}} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: hai hành tinh 5 khối lượng Trái Đất",
+      "html": "<p>Cho sao 1 M<sub>☉</sub> và hai hành tinh mỗi hành tinh 5 M<sub>⊕</sub> (≈ 1,5 × 10⁻⁵ M<sub>☉</sub>) ở a₁ = 0,10 AU và a₂ = 0,15 AU. Khi đó (m₁+m₂)/(3M<sub>⋆</sub>) = 3,0 × 10⁻⁵ / 3 = 10⁻⁵, nên căn bậc ba ≈ 0,0215; nhân với (a₁+a₂)/2 = 0,125 AU cho R<sub>H,mut</sub> ≈ 0,0027 AU. Do đó Δ = 0,05 / 0,0027 ≈ <strong>19</strong>, ngay quanh giá trị điển hình trong mẫu Kepler; tỉ số chu kỳ tương ứng là (0,15/0,10)<sup>3/2</sup> ≈ 1,84.</p><p>Ở cấp độ toàn quần thể, Zhu và cộng sự (2018) mô hình hoá số hành tinh đi qua quan sát được cùng biến thiên thời gian đi qua và kết luận khoảng <strong>30 ± 3%</strong> các sao giống Mặt Trời có hệ kiểu Kepler (bán kính từ khoảng 1 R<sub>⊕</sub> trở lên, chu kỳ dưới 400 ngày), mỗi hệ trung bình khoảng 3,0 ± 0,3 hành tinh trong 400 ngày, tức khoảng 0,9 hành tinh mỗi sao. Con số này thấp hơn nhiều so với các ước lượng trước đó (trên 50%) và họ không tìm thấy bằng chứng cho “lưỡng phân Kepler” — giả thuyết rằng có thêm một quần thể sao với nhiều hệ chỉ có một hành tinh đi qua.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Số hệ theo số hành tinh Kepler đã xác nhận trong hệ — NASA Exoplanet Archive",
+      "caption": "Nguồn: NASA Exoplanet Archive (Planetary Systems Composite Parameters, truy vấn 11/12/2026); các hành tinh có cơ sở phát hiện Kepler, nhóm theo tên sao chủ; đếm hành tinh Kepler đã xác nhận, nên một số hệ có thêm hành tinh phát hiện bằng phương pháp khác.",
+      "chartData": [
+        {
+          "x": "1 hành tinh",
+          "y": 1479
+        },
+        {
+          "x": "2 hành tinh",
+          "y": 327
+        },
+        {
+          "x": "3 hành tinh",
+          "y": 125
+        },
+        {
+          "x": "4 hành tinh",
+          "y": 45
+        },
+        {
+          "x": "5 hành tinh",
+          "y": 16
+        },
+        {
+          "x": "6 hành tinh",
+          "y": 2
+        },
+        {
+          "x": "7 hành tinh",
+          "y": 1
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ danh sách đến tần suất: hai công cụ chuẩn",
+      "html": "<p>Số hệ một hành tinh ở biểu đồ trên (1.479, so với 516 hệ nhiều hành tinh) <em>không</em> có nghĩa phần lớn sao chỉ có một hành tinh: một hệ nhiều hành tinh gần đồng phẳng khi nhìn từ xa thường chỉ có một hành tinh thẳng hàng. Chuyển danh sách thành tần suất đòi hỏi mô hình rõ ràng. Hai công cụ chuẩn: (i) <em>ước lượng nghịch đảo hiệu suất</em>, mỗi hành tinh phát hiện được đóng góp 1/(p<sub>tr</sub>·c) vào tần suất của ô (P, R) của nó, với c là độ đầy đủ đo bằng cách bơm tín hiệu giả; (ii) <em>hàm hợp lý Poisson</em> cho mô hình tham số của mật độ hành tinh, dùng cho Bayes phân cấp hoặc ABC.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Ước lượng tần suất từ danh mục phát hiện",
+      "latex": "\\begin{gathered} f_{\\mathrm{bin}}=\\dfrac{1}{N_\\star}\\sum_{i\\in \\mathrm{bin}}\\dfrac{1}{p_{\\mathrm{tr},i}\\,c_i} \\qquad \\sigma_f\\approx\\dfrac{f}{\\sqrt{n}} \\\\ \\ln\\mathcal{L}(\\theta)=\\sum_{i=1}^{n}\\ln\\lambda(P_i,R_i;\\theta)-\\iint \\lambda(P,R;\\theta)\\,c(P,R)\\,p_{\\mathrm{tr}}\\,dP\\,dR \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ minh hoạ với số giả định",
+      "html": "<p>Giả sử trong một ô (P, R) có n = 60 hành tinh được phát hiện, quanh N<sub>⋆</sub> = 100.000 sao, với p<sub>tr</sub> trung bình 0,03 và độ đầy đủ trung bình c = 0,5. Khi đó f = 60 / (100.000 × 0,03 × 0,5) = 60/1.500 = 0,04, tức 4 hành tinh trong ô trên 100 sao; σ<sub>f</sub> ≈ 0,04/√60 ≈ 0,005 (13%), chưa tính độ bất định của c và p<sub>tr</sub>. Khi ô chỉ có n = 10 hành tinh, sai số thống kê đã lên tới 32%; đây là lý do kết quả cho hành tinh nhỏ ở chu kỳ dài luôn có độ bất định lớn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn và vấn đề còn mở",
+      "html": "<p>Ba nguồn bất định chi phối. Thứ nhất, <strong>độ tin cậy</strong>: ở chu kỳ dài và tín hiệu thấp, một nửa ứng viên có thể là giả (50,5% tin cậy trong vùng nói trên), nên tần suất hành tinh cỡ Trái Đất dễ bị ước lượng cao. Thứ hai, <strong>tính chất sao</strong>: bán kính hành tinh tỉ lệ với bán kính sao, nên sai số bán kính sao truyền thẳng sang khe và phân bố bán kính; dữ liệu Gaia đã cải thiện đáng kể. Thứ ba, <strong>độ đầy đủ ngoài vùng đã thử</strong>: các đo độ đầy đủ chỉ đáng tin trong khoảng chu kỳ đã có thử nghiệm bơm tín hiệu. Thêm vào đó, mẫu sao của Kepler chủ yếu là sao FGK, nên kết luận cho sao lùn đỏ (đa số sao trong Ngân Hà) phải đến từ phân tích riêng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Kepler phát hiện bao nhiêu hành tinh thì ngoài kia có bấy nhiêu.” Không: danh mục bị thiên lệch mạnh về hành tinh lớn và quỹ đạo ngắn, và chỉ hiệu chỉnh độ đầy đủ mới cho tần suất thật. “Nhiều hệ chỉ có một hành tinh nghĩa là hầu hết sao chỉ có một hành tinh.” Không: hệ nhiều hành tinh gần đồng phẳng thường chỉ để lộ một hành tinh qua sự đi qua. “Khe bán kính đã được giải thích xong.” Chưa: dữ liệu cho thấy khe, còn mất khí do tia X và cực tím hay do nhiệt từ lõi hành tinh vẫn là các mô hình cạnh tranh."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Xác suất đi qua ≈ R⋆/a (≈ 0,47% cho Trái Đất, ≈ 5% cho hành tinh chu kỳ 10 ngày quanh sao giống Mặt Trời), nên Kepler thiên lệch về hành tinh gần và lớn; muốn có quần thể thật phải hiệu chỉnh độ đầy đủ.",
+        "DR25 có 4.034 ứng viên; độ tin cậy giảm còn khoảng 50% ở chu kỳ 200–500 ngày với tín hiệu thấp, một lý do khiến tần suất hành tinh cỡ Trái Đất khó đo.",
+        "Quần thể có khe bán kính ở 1,5–2,0 R⊕ (chu kỳ dưới 100 ngày) và các hệ “đậu trong một vỏ”: kích thước và khoảng cách giữa các hành tinh kế tiếp tương quan, thường cách nhau khoảng 20 bán kính Hill tương hỗ.",
+        "Khoảng 30 ± 3% sao giống Mặt Trời có hệ kiểu Kepler với chừng 3 hành tinh trong 400 ngày; cơ chế gây khe và các hệ phản chứng vẫn là câu hỏi mở."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Exoplanet Archive (truy vấn 11/12/2026): <a href=\"https://exoplanetarchive.ipac.caltech.edu/\">https://exoplanetarchive.ipac.caltech.edu/</a></li><li>Thompson và cộng sự 2018, Planetary Candidates Observed by Kepler VIII (DR25): <a href=\"https://arxiv.org/abs/1710.06758\">https://arxiv.org/abs/1710.06758</a></li><li>Fulton và cộng sự 2017, California-Kepler Survey III: <a href=\"https://arxiv.org/abs/1703.10375\">https://arxiv.org/abs/1703.10375</a></li><li>Weiss và cộng sự 2018, California-Kepler Survey V (Peas in a Pod): <a href=\"https://arxiv.org/abs/1706.06204\">https://arxiv.org/abs/1706.06204</a></li><li>Zhu và cộng sự 2018, About 30% of Sun-like Stars Have Kepler-like Planetary Systems: <a href=\"https://arxiv.org/abs/1802.09526\">https://arxiv.org/abs/1802.09526</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Exoplanet Archive",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/"
+    },
+    {
+      "label": "Thompson et al. 2018 — Planetary Candidates Observed by Kepler VIII (DR25)",
+      "url": "https://arxiv.org/abs/1710.06758"
+    },
+    {
+      "label": "Fulton et al. 2017 — California-Kepler Survey III",
+      "url": "https://arxiv.org/abs/1703.10375"
+    },
+    {
+      "label": "Weiss et al. 2018 — California-Kepler Survey V (Peas in a Pod)",
+      "url": "https://arxiv.org/abs/1706.06204"
+    },
+    {
+      "label": "Zhu et al. 2018 — About 30% of Sun-like Stars Have Kepler-like Planetary Systems",
+      "url": "https://arxiv.org/abs/1802.09526"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 2106
+}

@@ -1,0 +1,120 @@
+{
+  "id": "exoplanets-worlds__exoplanet-atmospheres__beginner__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khi phổ của hành tinh phẳng lì",
+      "html": "<p>Hãy tưởng tượng bạn dành nhiều đêm với kính thiên văn mạnh nhất để đọc <strong>quang phổ hấp thu</strong> của một hành tinh khí khổng lồ, và kết quả là một đường gần như nằm ngang: không hơi nước, không natri, không gì cả. Có phải hành tinh ấy chẳng có phân tử nào? Gần như chắc chắn không. Nhiều khả năng bạn chỉ đang nhìn vào một bức tường.</p><p>Bức tường ấy là <strong>mây</strong> và <strong>sương mù</strong> trong khí quyển. Chúng là một trong những trở ngại lớn nhất khi nghiên cứu khí quyển ngoại hành tinh.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao mây làm một phổ truyền qua trở nên “phẳng” và che mất các phân tử bên dưới.",
+        "Khác biệt giữa mây (cản mọi màu) và sương mù (tán xạ ánh sáng xanh nhiều hơn).",
+        "Cuộc khảo sát 10 hành tinh khí của Hubble và Spitzer đã giải bài toán “nước đi đâu?” như thế nào.",
+        "Phổ phẳng vẫn là thông tin có giá trị, không chỉ là thất bại."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mây là trần nhà của khí quyển",
+      "html": "<p>Ở bài trước ta thấy: khi hành tinh <strong>đi qua</strong> (transit) trước sao, ánh sao xuyên qua rìa <strong>atmosphere</strong> và bị các phân tử hấp thu ở những bước sóng riêng. Nhưng ánh sáng chỉ xuyên được tới độ sâu nào đó. Nếu có một tầng mây dày, nó đóng vai trò như trần nhà: tia sáng bị chặn lại ở đỉnh mây và không thể “nhìn” xuống lớp khí bên dưới, nơi còn nhiều phân tử.</p><p>Hậu quả là các mấu hấp thu bị ép thấp xuống: mây làm hành tinh trông to đều ở mọi bước sóng. Vẽ ra, phổ gần như một đường thẳng: <em>featureless spectrum</em> (phổ không đặc trưng). Phân tử vẫn ở đó, chỉ là ánh sáng không tới được chúng.</p><h4>Hai kiểu “che”</h4><p><strong>Mây xám</strong> (grey cloud) gồm hạt tương đối lớn, cản mọi màu như nhau, nên cho một đường ngang. <strong>Sương mù</strong> (haze) gồm hạt rất nhỏ, dưới 0,1 micrômét, tán xạ ánh sáng xanh mạnh hơn ánh sáng đỏ; vì vậy hành tinh trông hơi lớn hơn ở màu xanh và phổ nghiêng dần xuống về phía bước sóng dài. Chi tiết về độ nghiêng này sẽ nằm ở bài nâng cao.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Mây hay sương mù có thể giấu nước",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA20687/PIA20687~medium.jpg",
+      "caption": "Minh hoạ của nghệ sĩ: một hành tinh kiểu Sao Mộc nóng có tầng mây (khung phóng to bên phải); nước nằm dưới mây khó bị phát hiện. Đây không phải ảnh chụp thật. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 75
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bài toán “nước đi đâu?” và lời giải của mây",
+      "html": "<p>Trước năm 2015, nhiều hành tinh khí nóng cho thấy tín hiệu nước yếu hơn hẳn mô hình dự đoán. Có hai cách giải thích: hoặc chúng thật sự thiếu nước vì hình thành trong vùng đĩa nghèo nước (điều sẽ buộc ta viết lại lý thuyết hình thành hành tinh), hoặc nước vẫn có đó nhưng bị mây và sương mù che.</p><p>Để phân xử, nhóm của David Sing (Đại học Exeter) dùng Hubble và Spitzer quan sát <strong>10 hành tinh khí nóng</strong> trong dải 0,3–5 micrômét: WASP-12b, WASP-6b, WASP-31b, WASP-39b, HD 189733b, HAT-P-12b, WASP-17b, WASP-19b, HAT-P-1b và HD 209458b. Họ so sánh bán kính hành tinh đo ở ánh sáng nhìn thấy với ở hồng ngoại. Kết quả đăng trên tạp chí <em>Nature</em> ngày 14/12/2015: các hành tinh tạo thành một <strong>dải liên tục từ trong suốt đến nhiều mây</strong>, và hành tinh nào có mây hoặc sương mù thì tín hiệu nước càng yếu. Đồng tác giả Jonathan Fortney tóm tắt rằng đơn giản là mây đã che mất nước.</p><p>Nghiên cứu khác do JPL dẫn đầu, dùng dữ liệu Hubble, ước tính rằng mây và sương mù có thể chặn tới khoảng một nửa lượng nước trong khí quyển của những hành tinh kiểu này (đây là ước tính, không phải số đo trực tiếp).</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "pie",
+      "title": "Loại hạt che khuất phù hợp nhất với phổ của 10 hành tinh khí nóng (số hành tinh) — Barstow và cộng sự 2017",
+      "caption": "Nguồn: Barstow, Aigrain, Irwin & Sing (2017), ApJ 834, 50, phân tích đồng nhất 10 phổ truyền qua; HAT-P-1b có nghiệm ở cả hai nhóm nên được xếp riêng.",
+      "chartData": [
+        {
+          "name": "Sương mù tán xạ (WASP-6b, 12b, 17b, 19b, HD 189733b, HAT-P-12b)",
+          "value": 6
+        },
+        {
+          "name": "Mây xám (WASP-31b, WASP-39b, HD 209458b)",
+          "value": 3
+        },
+        {
+          "name": "Cả hai loại đều khớp (HAT-P-1b)",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: HD 189733b, hành tinh phủ sương mù",
+      "html": "<p>HD 189733b nằm cách ta khoảng 63 năm ánh sáng. Năm 2008, nhóm của Frédéric Pont dùng Hubble quan sát ba lần đi qua của nó ở bước sóng 550–1050 nanômét. Phổ gần như phẳng và <em>không</em> có vạch natri, kali mà mô hình trong suốt dự đoán, gợi ý một lớp sương mù hạt cực nhỏ nằm cao trong khí quyển. Một nhóm khác phân tích lại và thấy độ nghiêng của phổ khớp với tán xạ tỉ lệ nghịch với luỹ thừa bốn của bước sóng, kiểu tán xạ làm bầu trời Trái Đất xanh, với nhiệt độ ước tính khoảng 1.340 K (sai số khoảng ±150 K).</p><p>Năm 2013, Hubble đo màu của hành tinh này và thấy nó thiên về xanh lam. NASA đề xuất hạt silicat có thể ngưng tụ thành giọt thuỷ tinh nhỏ, nhưng đó chỉ là giả thuyết, không phải kết quả đo trực tiếp.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Phổ phẳng nghĩa là hành tinh không có khí quyển.” Không: phổ phẳng thường là dấu hiệu của mây hoặc sương mù, tức là có khí quyển nhưng bị che. “Mây ngoại hành tinh giống mây nước trên Trái Đất.” Không: ở hành tinh nóng, mây có thể gồm muối, khoáng chất hay kim loại ngưng tụ. “Nhìn phổ phẳng là biết ngay do mây.” Cũng chưa chắc: một khí quyển chứa toàn phân tử nặng (nên rất mỏng) cũng cho tín hiệu quá yếu để thấy, và các nhà thiên văn phải thử nhiều mô hình mới phân biệt được."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao phổ phẳng vẫn có ích",
+      "html": "<p>Một phổ phẳng không phải thất bại: nó cho biết mây cao cỡ nào, và mục tiêu nào <em>không</em> đáng tốn thêm thời gian quan sát. Thống kê trên cả mẫu hành tinh còn cho thấy mây tuân theo quy luật: nhóm nghiên cứu mô hình hoá của đại học Arizona cho rằng hành tinh nguội hơn thường phủ mây kín, còn hành tinh nóng hơn có mây chủ yếu ở rìa buổi sáng. Đó vẫn là kết quả của mô hình, chưa phải quan sát trực tiếp.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Mây và sương mù chặn ánh sao ở độ cao nào đó, làm các mấu hấp thu của phân tử bị ép thấp, tạo ra phổ phẳng.",
+        "Mây xám cản mọi màu như nhau; sương mù hạt nhỏ tán xạ xanh nhiều hơn đỏ.",
+        "Khảo sát 10 hành tinh khí nóng (Sing và cộng sự, 2015) cho thấy một dải từ trong suốt đến nhiều mây; tín hiệu nước yếu chủ yếu do mây che, không phải do thiếu nước.",
+        "Phổ phẳng là thông tin về mây, không đồng nghĩa với “không có khí quyển”."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard — Missing Water Mystery Solved in Comprehensive Survey of Exoplanets: <a href=\"https://science.nasa.gov/centers-and-facilities/goddard/missing-water-mystery-solved-in-comprehensive-survey-of-exoplanets\">https://science.nasa.gov/centers-and-facilities/goddard/missing-water-mystery-solved-in-comprehensive-survey-of-exoplanets</a></li><li>Sing và cộng sự (2016, Nature) — A continuum from clear to cloudy hot-Jupiter exoplanets: <a href=\"https://arxiv.org/abs/1512.04341\">https://arxiv.org/abs/1512.04341</a></li><li>Barstow và cộng sự (2017) — A consistent retrieval analysis of 10 hot Jupiters: <a href=\"https://arxiv.org/abs/1610.01841\">https://arxiv.org/abs/1610.01841</a></li><li>Pont và cộng sự (2008) — Detection of atmospheric haze on HD 189733b: <a href=\"https://arxiv.org/abs/0712.1374\">https://arxiv.org/abs/0712.1374</a></li><li>NASA — NASA Hubble finds a true blue planet: <a href=\"https://science.nasa.gov/missions/hubble/nasa-hubble-finds-a-true-blue-planet/\">https://science.nasa.gov/missions/hubble/nasa-hubble-finds-a-true-blue-planet/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard — Missing Water Mystery Solved in Comprehensive Survey of Exoplanets",
+      "url": "https://science.nasa.gov/centers-and-facilities/goddard/missing-water-mystery-solved-in-comprehensive-survey-of-exoplanets"
+    },
+    {
+      "label": "Sing và cộng sự (2016, Nature) — A continuum from clear to cloudy hot-Jupiter exoplanets",
+      "url": "https://arxiv.org/abs/1512.04341"
+    },
+    {
+      "label": "Barstow và cộng sự (2017) — A consistent retrieval analysis of 10 hot Jupiters",
+      "url": "https://arxiv.org/abs/1610.01841"
+    },
+    {
+      "label": "Pont và cộng sự (2008) — Detection of atmospheric haze on HD 189733b",
+      "url": "https://arxiv.org/abs/0712.1374"
+    },
+    {
+      "label": "NASA — NASA Hubble finds a true blue planet",
+      "url": "https://science.nasa.gov/missions/hubble/nasa-hubble-finds-a-true-blue-planet/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1077
+}

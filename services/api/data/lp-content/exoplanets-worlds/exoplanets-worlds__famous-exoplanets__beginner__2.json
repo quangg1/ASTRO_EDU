@@ -1,0 +1,124 @@
+{
+  "id": "exoplanets-worlds__famous-exoplanets__beginner__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cột mốc năm 2014: một Trái Đất cỡ vừa trong vùng ở được",
+      "html": "<p>Ngày 17/4/2014, NASA thông báo một kết quả mà các nhà thiên văn chờ đợi nhiều năm: <strong>Kepler-186f</strong>, hành tinh đầu tiên cỡ Trái Đất được xác nhận nằm trong vùng ở được của một ngôi sao khác. Trước đó, các hành tinh trong vùng ở được đã biết đều lớn hơn Trái Đất ít nhất 40%.</p><p>Điều thú vị là nó được tìm ra bằng một “thủ thuật” rất đơn giản: nhìn chằm chằm vào hơn một trăm nghìn ngôi sao và chờ chúng tối đi một chút. Bài này kể cách làm đó và vì sao các nhà khoa học vẫn dặn: đây là “người anh em họ” của Trái Đất, chứ chưa phải “anh em sinh đôi”.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Kính vũ trụ Kepler tìm hành tinh bằng sự đi qua (transit) như thế nào.",
+        "Vùng ở được là gì, và Kepler-186f nằm ở đâu trong vùng đó.",
+        "Kepler-186 là một “Hệ Mặt Trời thu nhỏ” với năm hành tinh.",
+        "Điều đã biết và chưa biết về Kepler-186f, kể cả vì sao “cỡ Trái Đất” chưa có nghĩa là “giống Trái Đất”."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Kepler săn hành tinh bằng sự đi qua",
+      "html": "<p>Kính thiên văn vũ trụ Kepler của NASA liên tục đo độ sáng của hơn 150.000 ngôi sao cùng lúc. Khi một <strong>hành tinh (planet)</strong> đi ngang trước mặt sao của nó, ánh sáng sao giảm đi rất nhẹ và đều đặn theo từng chu kỳ. Hiện tượng đó gọi là <strong>sự đi qua (transit)</strong>. Phần ánh sáng bị che cho biết kích cỡ hành tinh, khoảng thời gian giữa hai lần đi qua cho biết chu kỳ quỹ đạo.</p><p>Hãy thử tính cho Kepler-186f. Theo NASA Exoplanet Archive, bán kính hành tinh khoảng 1,17 lần Trái Đất (sai số ±0,08), còn sao chủ có bán kính khoảng 0,52 lần Mặt Trời, tức khoảng 0,52 × 109,2 ≈ 57 lần bán kính Trái Đất. Phần ánh sáng bị che là (1,17 ÷ 57)² ≈ 0,00042, tức chỉ <strong>khoảng 0,04%</strong>. Nhỏ hơn khoảng 17 lần so với vết giảm 0,7% của hành tinh b ở TRAPPIST-1, và chỉ một kính thiên văn trong không gian, không bị khí quyển Trái Đất làm nhiễu, mới đo nổi.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Kepler-186: một hệ thu nhỏ quanh sao lùn đỏ",
+      "html": "<p>Kepler-186 là một sao lùn đỏ (loại M), cỡ một nửa Mặt Trời về kích thước lẫn khối lượng, nằm trong chòm sao Thiên Nga. Thông báo năm 2014 ghi khoảng 500 năm ánh sáng; số liệu hiện nay trong NASA Exoplanet Archive đặt nó ở khoảng 580 năm ánh sáng (177,6 parsec). Hệ có năm hành tinh đã được xác nhận, cả năm đều chỉ nhỉnh hơn Trái Đất một chút: từ 1,07 đến 1,40 lần bán kính Trái Đất. NASA mô tả cả hệ có thể nằm gọn trong quỹ đạo Sao Thủy.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Kepler-186 so với Hệ Mặt Trời",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA19826/PIA19826~medium.jpg",
+      "caption": "Minh hoạ so sánh quy mô các hệ hành tinh: Kepler-452, Kepler-186 và Hệ Mặt Trời (đồ hoạ của NASA, không phải ảnh chụp). Kepler-186 là một “Hệ Mặt Trời thu nhỏ” có thể nằm gọn trong quỹ đạo Sao Thủy. Ảnh: NASA/Ames/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 85
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Bán kính năm hành tinh Kepler-186 (Trái Đất = 1) — NASA Exoplanet Archive",
+      "caption": "Nguồn: NASA Exoplanet Archive, bảng Planetary Systems Composite Parameters (truy vấn 11/12/2026). Thứ tự từ trong ra (chu kỳ 3,9; 7,3; 13,3; 22,4; 129,9 ngày). Sai số từ ±0,08 đến ±0,16.",
+      "chartData": [
+        {
+          "x": "b",
+          "y": 1.07
+        },
+        {
+          "x": "c",
+          "y": 1.25
+        },
+        {
+          "x": "d",
+          "y": 1.4
+        },
+        {
+          "x": "e",
+          "y": 1.27
+        },
+        {
+          "x": "f",
+          "y": 1.17
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao Kepler-186f nằm trong vùng ở được?",
+      "html": "<p>Vùng ở được là dải khoảng cách mà một hành tinh có bề mặt <em>có thể</em> giữ nước lỏng. Với sao mờ như Kepler-186, vùng này rất gần sao. Bốn hành tinh trong của Kepler-186 (chu kỳ 4, 7, 13 và 22 ngày) quá nóng. Hành tinh f quay một vòng trong khoảng 130 ngày và nhận khoảng một phần ba năng lượng (số liệu hiện nay: ≈ 0,30) mà Trái Đất nhận từ Mặt Trời, ở gần rìa ngoài của vùng ở được.</p><p>Con số 0,30 tương đương khoảng 0,30 × 1.361 ≈ 408 W/m², ít hơn cả Sao Hỏa (≈ 586 W/m²). Ước tính nhiệt độ cân bằng của hành tinh vào khoảng 177 K (−96 °C), nhưng đó là khi chưa tính khí quyển. Với Trái Đất, nhiệt độ cân bằng 254 K, trong khi nhiệt độ trung bình thật là 288 K, nhờ hiệu ứng nhà kính khoảng 34 K. Một khí quyển dày chứa nhiều khí nhà kính có thể làm Kepler-186f ấm hơn đáng kể; nếu không có, nó sẽ là một thế giới băng giá.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đã biết, chưa biết",
+      "html": "<p>Với bán kính khoảng 1,17 lần Trái Đất, Kepler-186f nhiều khả năng là <strong>hành tinh dạng Trái Đất (terrestrial planet)</strong>, tức hành tinh đá thay vì khí. Bài báo gốc năm 2014 đo bán kính 1,11 ± 0,14 lần Trái Đất; số liệu cập nhật là 1,17 ± 0,08, một ví dụ cho thấy các con số hành tinh được tinh chỉnh dần khi có thêm dữ liệu. Khối lượng của nó chưa được đo: giá trị 1,7 lần Trái Đất trong cơ sở dữ liệu chỉ là ước tính từ mối quan hệ giữa kích thước và khối lượng. Vì ở rất xa và sao khá mờ, việc đo thêm khí quyển bằng các kính hiện nay là cực kỳ khó. Ta cũng chưa biết nó có nước hay không.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "1) “Kepler-186f là Trái Đất thứ hai.” Không phải: nhóm khám phá gọi nó là “anh em họ” chứ không phải “anh em sinh đôi” của Trái Đất, vì sao chủ, quỹ đạo và khí quyển đều khác. 2) “Trong vùng ở được nghĩa là ở được.” Vùng ở được chỉ nói về khoảng cách; nhiệt độ bề mặt phụ thuộc rất nhiều vào khí quyển mà ta chưa biết. 3) “Ảnh nghệ sĩ cho thấy cảnh thật.” Mọi hình bề mặt của Kepler-186f đều là tưởng tượng; ta chỉ biết nó qua sự giảm sáng của sao."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Kepler-186f được công bố năm 2014, là hành tinh cỡ Trái Đất đầu tiên được xác nhận trong vùng ở được của sao khác.",
+        "Nó được tìm ra nhờ sự đi qua: ánh sáng sao chỉ giảm khoảng 0,04%, nên cần kính thiên văn vũ trụ Kepler.",
+        "Hành tinh có bán kính ≈ 1,17 lần Trái Đất, chu kỳ ≈ 130 ngày và nhận khoảng 30% năng lượng Trái Đất nhận từ Mặt Trời.",
+        "Khối lượng, khí quyển và nước chưa biết, nên mọi suy đoán về bề mặt vẫn là giả thuyết."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA — Kepler discovers first Earth-size planet in the habitable zone: <a href=\"https://www.nasa.gov/news-release/nasas-kepler-telescope-discovers-first-earth-size-planet-in-habitable-zone/\">https://www.nasa.gov/news-release/nasas-kepler-telescope-discovers-first-earth-size-planet-in-habitable-zone/</a></li><li>Quintana và cộng sự (2014), Science — An Earth-sized Planet in the Habitable Zone of a Cool Star: <a href=\"https://arxiv.org/abs/1404.5667\">https://arxiv.org/abs/1404.5667</a></li><li>NASA Exoplanet Archive: <a href=\"https://exoplanetarchive.ipac.caltech.edu/\">https://exoplanetarchive.ipac.caltech.edu/</a></li><li>NASA Goddard — Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li><li>NASA Goddard — Mars Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA — Kepler discovers first Earth-size planet in the habitable zone",
+      "url": "https://www.nasa.gov/news-release/nasas-kepler-telescope-discovers-first-earth-size-planet-in-habitable-zone/"
+    },
+    {
+      "label": "NASA Exoplanet Archive",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/"
+    },
+    {
+      "label": "NASA Goddard — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "label": "NASA Goddard — Mars Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1012
+}

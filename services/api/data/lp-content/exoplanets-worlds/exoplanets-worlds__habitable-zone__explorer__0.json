@@ -1,0 +1,182 @@
+{
+  "id": "exoplanets-worlds__habitable-zone__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao Kim nhận nắng nhiều gấp đôi, nhưng hấp thụ ít hơn Trái Đất",
+      "html": "<p>Sao Kim nhận khoảng 2.601 W/m² ánh sáng Mặt Trời, gần gấp 1,9 lần Trái Đất. Thế nhưng nó phản xạ tới 77% số đó trở lại không gian, nên phần nó thực sự hấp thụ chỉ khoảng 598 W/m², ít hơn khoảng 961 W/m² của Trái Đất. Bề mặt Sao Kim vẫn nóng tới 737 K. Rõ ràng việc một hành tinh có nằm trong vùng sống được hay không không chỉ phụ thuộc vào lượng ánh sáng đến, mà còn vào việc bao nhiêu ánh sáng bị phản xạ và bầu khí quyển giữ nhiệt thế nào.</p><p>Bài này tách vấn đề thành các bước: sao phát ra bao nhiêu, hành tinh nhận và hấp thụ bao nhiêu, rồi khí quyển (atmosphere) làm bề mặt ấm hơn bao nhiêu. Cuối cùng ta thấy vì sao các mô hình dùng thông lượng sao thay vì nhiệt độ cân bằng để vẽ ranh giới vùng sống được.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Tính thông lượng sao S từ độ sáng L và khoảng cách d, và tính nhiệt độ cân bằng của hành tinh từ S và suất phân chiếu (albedo).",
+        "Dùng số liệu NASA để đo mức nhà kính của Sao Kim, Trái Đất và Sao Hỏa (chênh lệch giữa nhiệt độ bề mặt và nhiệt độ cân bằng).",
+        "Hiểu vì sao Kopparapu và cộng sự (2013) dùng thông lượng sao hiệu dụng S_eff phụ thuộc nhiệt độ sao, và cách tính khoảng cách vùng sống được.",
+        "Biết các giới hạn của mô hình một chiều không mây và những hiệu chỉnh từ mô hình ba chiều."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ độ sáng của sao đến nhiệt độ cân bằng",
+      "html": "<p><strong>Độ sáng</strong> L của sao là công suất phát xạ toàn phần. Ở khoảng cách d, năng lượng trải đều trên mặt cầu diện tích 4πd², nên thông lượng sao là S = L/(4πd²). Với Mặt Trời (L = 3,828 × 10²⁶ W) tại d = 1 AU, S = 1.361 W/m².</p><p>Hành tinh bán kính R chắn một đĩa diện tích πR² và hấp thụ phần (1 − A) của ánh sáng chiếu tới, với A là suất phân chiếu Bond (tỉ lệ ánh sáng bị phản xạ). Nó bức xạ nhiệt từ cả mặt cầu 4πR². Cân bằng hai vế cho nhiệt độ cân bằng T_eq, nhiệt độ một hành tinh sẽ có nếu không có hiệu ứng nhà kính. σ = 5,670 × 10⁻⁸ W m⁻² K⁻⁴ là hằng số Stefan–Boltzmann.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Thông lượng sao và nhiệt độ cân bằng",
+      "latex": "\\begin{gathered} S=\\frac{L}{4\\pi d^{2}} \\\\ T_{eq}=\\left[\\frac{S\\,(1-A)}{4\\sigma}\\right]^{1/4} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: ba hành tinh, tính từng bước",
+      "html": "<p>Với Trái Đất: S = 1.361 W/m², A = 0,294. Phần hấp thụ trên mỗi m² đĩa: 1.361 × 0,706 ≈ 961 W/m². Chia cho 4σ = 2,268 × 10⁻⁷ ta được 4,24 × 10⁹ K⁴. Căn bậc bốn của số đó là T_eq ≈ 255 K. (Bảng NASA ghi 254,0 K vì dùng suất phân chiếu 0,306.) Nhiệt độ bề mặt trung bình thực là 288 K, nên khí quyển nâng nhiệt thêm khoảng 34 K nhờ hiệu ứng nhà kính.</p><p>Làm tương tự với số liệu NASA: Sao Kim (S = 2.601 W/m², A = 0,77) cho T_eq ≈ 227 K, trong khi bề mặt 737 K, chênh khoảng 510 K. Sao Hỏa (S = 586 W/m², A = 0,25) cho T_eq ≈ 210 K so với bề mặt khoảng 214 K, chênh chỉ khoảng 4 K do khí quyển quá mỏng. Cùng công thức, ba bầu khí quyển khác nhau cho ba kết quả hoàn toàn khác.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Thử với suất phân chiếu",
+      "html": "<p>Slider dưới đây tính T_eq tại 1 AU quanh Mặt Trời theo suất phân chiếu A (biến x). Với A = 0 ta được ≈ 278 K, với A = 0,294 (Trái Đất) được ≈ 255 K, còn với A = 0,77 (như Sao Kim) chỉ ≈ 193 K. Giá trị f(x) tính bằng kelvin: đây là nhiệt độ cân bằng, chưa tính nhà kính.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Nhiệt độ cân bằng T_eq tại 1 AU (K) theo suất phân chiếu x",
+      "sliderMin": 0,
+      "sliderMax": 0.9,
+      "sliderStep": 0.01,
+      "sliderFormula": "278.3*Math.pow(1-x,0.25)",
+      "sliderLabel": "T_eq",
+      "sliderUnit": "K"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao dùng thông lượng sao thay vì T_eq?",
+      "html": "<p>Nếu vùng sống được chỉ là dải có T_eq trong khoảng cố định, ta phải biết suất phân chiếu A của hành tinh. Nhưng A phụ thuộc vào loại sao. Theo Kopparapu và cộng sự (2013), quanh một sao M muộn (T_eff = 2600 K) suất phân chiếu Bond của hành tinh chỉ vào cỡ 0,01 ở mép trong và 0,1 ở mép ngoài, vì ánh sáng của sao đỏ nhiều hồng ngoại gần, bị hơi nước và CO₂ hấp thụ hơn là tán xạ. Quanh sao F, A lại tăng từ khoảng 0,38 đến 0,51. Nghĩa là <strong>suất phân chiếu đặc trưng</strong> của hành tinh dịch chuyển theo phổ của sao mẹ, nên một ngưỡng T_eq chung không còn hợp lý. Vì vậy nhóm tác giả đề xuất dùng thông lượng sao S_eff chiếu tới hành tinh làm tiêu chí.</p><p>Mô hình của họ (khí quyển giàu H₂O ở mép trong, giàu CO₂ ở mép ngoài, tính trên hành tinh cỡ Trái Đất) cho S_eff là đa thức bậc bốn của nhiệt độ hiệu dụng của sao T_eff, áp dụng cho 2600 đến 7200 K. Khoảng cách tương ứng tính từ độ sáng sao L/L☉.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Thông lượng hiệu dụng và khoảng cách vùng sống được (Kopparapu 2013)",
+      "latex": "\\begin{gathered} S_{eff}=S_{eff\\odot}+aT+bT^{2}+cT^{3}+dT^{4},\\quad T=T_{eff}-5780\\,\\text{K} \\\\ d=\\left(\\frac{L/L_{\\odot}}{S_{eff}}\\right)^{1/2}\\text{AU} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: vùng sống được quanh Proxima Centauri",
+      "html": "<p>Hệ số a, b, c, d và S_eff☉ có trong Bảng 3 của bài báo. Ví dụ giới hạn nhà kính ẩm (mép trong) có S_eff☉ = 1,014 và giới hạn nhà kính cực đại (mép ngoài bảo thủ) có S_eff☉ = 0,3438. Với Proxima (T_eff ≈ 3050 K, L/L☉ = 0,00155) đa thức cho S_eff ≈ 0,855 ở mép trong và ≈ 0,227 ở mép ngoài. Khoảng cách: d<sub>trong</sub> = √(0,00155/0,855) ≈ 0,043 AU và d<sub>ngoài</sub> = √(0,00155/0,227) ≈ 0,083 AU. Quanh Mặt Trời cùng công thức cho 0,99 và 1,70 AU. Biểu đồ dưới đây vẽ S_eff của mép trong (nhà kính ẩm) theo T_eff: sao càng lạnh thì ngưỡng thông lượng càng thấp (từ 1,118 ở 7200 K xuống 0,842 ở 2600 K).</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "title": "S_eff của mép trong (nhà kính ẩm) theo nhiệt độ sao T_eff (K) — tính từ hệ số Kopparapu 2013",
+      "caption": "Nguồn: tính từ đa thức và hệ số trong Bảng 3 của Kopparapu et al. 2013 (ApJ 765, 131); S_eff so với Trái Đất = 1.",
+      "chartData": [
+        {
+          "x": 2600,
+          "y": 0.842
+        },
+        {
+          "x": 3000,
+          "y": 0.853
+        },
+        {
+          "x": 3500,
+          "y": 0.87
+        },
+        {
+          "x": 4000,
+          "y": 0.892
+        },
+        {
+          "x": 4500,
+          "y": 0.919
+        },
+        {
+          "x": 5000,
+          "y": 0.953
+        },
+        {
+          "x": 5500,
+          "y": 0.991
+        },
+        {
+          "x": 5780,
+          "y": 1.014
+        },
+        {
+          "x": 6000,
+          "y": 1.032
+        },
+        {
+          "x": 6500,
+          "y": 1.072
+        },
+        {
+          "x": 7000,
+          "y": 1.107
+        },
+        {
+          "x": 7200,
+          "y": 1.118
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Độ bất định: mô hình này không biết gì về mây",
+      "html": "<p>Kopparapu và cộng sự nói thẳng rằng mô hình của họ một chiều, không có mây và giả định khí quyển bão hoà hơi nước. Với Trái Đất, mô hình đặt mép trong ngay sát quỹ đạo (S_eff = 1,014 so với 1,00 hiện tại), và nhiệt độ bề mặt ở giới hạn nhà kính ẩm trong mô hình là 340 K. Nhưng chính bài báo chỉ ra rằng mây nước và độ ẩm không bão hoà ở tầng đối lưu trên sẽ ổn định khí hậu Trái Đất, nên mép trong thực có thể nằm gần Mặt Trời hơn.</p><p>Các mô hình ba chiều công bố sau đó cho kết quả khác. Theo Kopparapu và cộng sự (2014), Leconte và cộng sự (2013) tìm mép trong khoảng 0,95 AU và Wolf &amp; Toon (2013) khoảng 0,93 AU cho Mặt Trời. Kết quả còn phụ thuộc khối lượng hành tinh: mép trong dịch khoảng 10% theo thông lượng cho hành tinh 0,1 khối lượng Trái Đất và 7% cho hành tinh 5 khối lượng Trái Đất. Mép ngoài có thể xa hơn nếu có thêm khí nhà kính khác như H₂. Quỹ đạo lệch tâm cũng đổi thông lượng trung bình theo hệ số 1/√(1 − e²), vì thế vùng sống được vẫn chỉ là ước lượng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Nhiệt độ cân bằng là nhiệt độ bề mặt.” Không: T_eq bỏ qua khí quyển. Trái Đất có T_eq ≈ 255 K nhưng bề mặt 288 K, còn Sao Kim chênh tới khoảng 510 K. “Ở trong vùng sống được là có sự sống.” Cũng không: vùng sống được chỉ là kết quả của mô hình khí hậu cho hành tinh giả định có khí quyển và nước, không nói gì về sinh học. “Ranh giới vùng sống được là chính xác.” Sai: nó thay đổi theo mô hình (một chiều hay ba chiều), có tính mây hay không và khối lượng hành tinh."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Thông lượng sao S = L/(4πd²); nhiệt độ cân bằng T_eq = [S(1 − A)/(4σ)]^(1/4) và bỏ qua khí quyển.",
+        "Số liệu NASA cho T_eq ≈ 227, 255, 210 K và nhà kính nâng bề mặt thêm khoảng 510, 34, 4 K cho Sao Kim, Trái Đất, Sao Hỏa.",
+        "Suất phân chiếu phụ thuộc phổ của sao, nên Kopparapu 2013 dùng S_eff (phụ thuộc T_eff) và d = √((L/L☉)/S_eff).",
+        "Mô hình một chiều không mây cho 0,99 đến 1,70 AU quanh Mặt Trời; mô hình ba chiều dời mép trong về khoảng 0,93 đến 0,95 AU.",
+        "Vùng sống được chỉ là ước lượng của mô hình và không phải bằng chứng về sự sống."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Kopparapu et al. 2013, Habitable Zones Around Main-Sequence Stars: New Estimates: <a href=\"https://arxiv.org/abs/1301.6674\">https://arxiv.org/abs/1301.6674</a></li><li>Kopparapu et al. 2014, Habitable Zones Around Main-Sequence Stars: Dependence on Planetary Mass: <a href=\"https://arxiv.org/abs/1404.5292\">https://arxiv.org/abs/1404.5292</a></li><li>NASA Goddard (NSSDCA), Venus Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html</a></li><li>NASA Goddard (NSSDCA), Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li><li>NASA Goddard (NSSDCA), Mars Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Kopparapu et al. 2013 — Habitable Zones Around Main-Sequence Stars: New Estimates",
+      "url": "https://arxiv.org/abs/1301.6674"
+    },
+    {
+      "label": "Kopparapu et al. 2014 — Habitable Zones Around Main-Sequence Stars: Dependence on Planetary Mass",
+      "url": "https://arxiv.org/abs/1404.5292"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Venus Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Mars Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1456
+}

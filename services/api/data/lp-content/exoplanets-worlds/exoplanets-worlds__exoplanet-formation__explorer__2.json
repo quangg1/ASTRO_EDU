@@ -1,0 +1,140 @@
+{
+  "id": "exoplanets-worlds__exoplanet-formation__explorer__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao giàu “kim loại”, nhiều hành tinh khổng lồ",
+      "html": "<p>Năm 2005, hai nhà thiên văn đo thành phần hoá học của 1.040 ngôi sao giống Mặt Trời và nhận ra một quy luật khó bỏ qua: cứ chọn ngẫu nhiên một sao nghèo sắt thì chưa tới 3% có hành tinh khổng lồ được phát hiện; còn trong số sao giàu sắt hơn Mặt Trời nhiều, tỉ lệ ấy lên tới khoảng một phần tư. Thành phần của một ngôi <strong>sao</strong> hoá ra liên quan trực tiếp đến việc nó có “nuôi” được hành tinh hay không.</p><p>Vì sao một đại lượng hoá học lại quyết định chuyện hình học quỹ đạo? Câu trả lời nối thẳng vào cách hành tinh được chế tạo: từ những khối đá và băng gọi là <strong>planetesimal</strong> trong đĩa khí–bụi. Ta sẽ đi từ quy luật thực nghiệm đến lời giải thích, rồi tới chỗ quy luật còn tranh luận, nhất là với các hành tinh nhỏ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Kim loại tính [Fe/H] là gì, và +0,3 dex nghĩa là gì theo tỉ lệ thực tế.",
+        "Hành tinh khổng lồ phụ thuộc kim loại tính mạnh như thế nào (công thức thực nghiệm và ví dụ tính).",
+        "Vì sao hành tinh nhỏ có quan hệ yếu hơn, và đâu là chỗ các nghiên cứu còn bất đồng.",
+        "Hai cách giải thích (sao bị “ô nhiễm” hay đĩa sinh ra đã giàu kim loại) và bằng chứng nghiêng về cách nào."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Kim loại tính: một con số đo “nguyên liệu rắn”",
+      "html": "<p>Trong thiên văn, “kim loại” là mọi nguyên tố nặng hơn heli. Chúng chỉ chiếm vài phần trăm khối lượng của Mặt Trời, nhưng lại là nguyên liệu của đá, băng và lõi hành tinh. Người ta không đo toàn bộ mà lấy sắt làm đại diện, vì sắt có rất nhiều vạch hấp thụ trong phổ. Kim loại tính <strong>[Fe/H]</strong> là logarit thập phân của tỉ số sắt trên hiđrô của sao so với của Mặt Trời, đơn vị là dex. Mặt Trời có [Fe/H] = 0; một sao có [Fe/H] = +0,3 chứa lượng sắt (tương đối so với hiđrô) gấp 10<sup>0,3</sup> ≈ 2 lần Mặt Trời; [Fe/H] = −0,5 nghĩa là chỉ bằng khoảng 0,32 lần.</p><p>Giả định then chốt: sao và đĩa tiền hành tinh sinh ra từ cùng một đám mây, nên đĩa cũng giàu hoặc nghèo kim loại như sao. Nếu giả định này đúng, đĩa giàu kim loại có nhiều vật liệu rắn hơn để kết thành planetesimal và lõi hành tinh. Theo mô hình <em>core accretion</em> (một giả thuyết, không phải sự thật đã được kiểm chứng đầy đủ), lõi phải đủ nặng, cỡ vài đến mười khối lượng Trái Đất, mới bắt đầu thu khí nhanh. Đĩa khí lại chỉ tồn tại vài triệu năm. Nhiều kim loại hơn nghĩa là lõi đạt ngưỡng đó kịp lúc hơn, nên khả năng ra một hành tinh khổng lồ cao hơn.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Công thức thực nghiệm của Fischer và Valenti",
+      "latex": "\\begin{gathered} \\dfrac{Z}{Z_\\odot} = 10^{[\\mathrm{Fe/H}]} \\\\ P_{\\mathrm{giant}} \\approx 0{,}03 \\times 10^{\\,2\\,[\\mathrm{Fe/H}]} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc công thức và tính thử",
+      "html": "<p>Dòng đầu đổi dex sang tỉ lệ kim loại so với Mặt Trời. Dòng sau là khớp luật luỹ thừa cho xác suất P một sao FGK có hành tinh khổng lồ phát hiện được bằng vận tốc xuyên tâm, trong khoảng [Fe/H] từ −0,5 đến +0,5. Số mũ 2 nghĩa là xác suất tỉ lệ với bình phương lượng kim loại.</p><h4>Ví dụ tính</h4><p>Sao có [Fe/H] = 0: P ≈ 0,03 × 10<sup>0</sup> = 3%. Sao có [Fe/H] = +0,3: P ≈ 0,03 × 10<sup>0,6</sup> ≈ 0,03 × 3,98 ≈ 12%, tức gấp khoảng 4 lần chỉ vì giàu kim loại gấp đôi. Sao có [Fe/H] = −0,5: P ≈ 0,03 × 10<sup>−1</sup> = 0,3%. Giữa hai đầu, xác suất chênh nhau cỡ 100 lần. Bản gốc báo cáo giá trị trung bình khoảng 25% cho cả nhóm [Fe/H] > +0,3; công thức chỉ là một phép khớp gần đúng và dựa trên mẫu mà phương pháp vận tốc xuyên tâm chỉ thấy được các hành tinh đủ lớn.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "P = xác suất sao có hành tinh khổng lồ (%) khi [Fe/H] = x (dex), theo khớp Fischer–Valenti 2005",
+      "sliderMin": -0.5,
+      "sliderMax": 0.5,
+      "sliderStep": 0.05,
+      "sliderFormula": "3*Math.pow(10,2*x)",
+      "sliderLabel": "[Fe/H]",
+      "sliderUnit": "dex"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hành tinh nhỏ: quan hệ yếu hơn và còn tranh luận",
+      "html": "<p>Khi Kepler tìm ra hàng nghìn hành tinh nhỏ, câu hỏi được lặp lại. Wang và Fischer (2015) dùng 406 ứng viên Kepler có phổ sao và chia ba nhóm theo bán kính: khổng lồ khí (3,9–22 R⊕), “gas dwarf” (1,7–3,9 R⊕) và đất đá (≤ 1,7 R⊕). Họ tìm thấy cả ba nhóm đều phổ biến hơn quanh sao giàu kim loại, nhưng mức độ rất khác nhau, như biểu đồ dưới đây (tỉ số tần suất giữa sao giàu và sao nghèo kim loại).</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Tỉ số tần suất hành tinh quanh sao giàu so với sao nghèo kim loại (lần) — Wang và Fischer 2015",
+      "caption": "Nguồn: Wang & Fischer (2015), arXiv:1310.7830; các giá trị có sai số khoảng +5,62/−3,04 (khổng lồ), +0,29/−0,26 (gas dwarf), +0,19/−0,17 (đất đá).",
+      "chartData": [
+        {
+          "x": "Khổng lồ khí",
+          "y": 9.3
+        },
+        {
+          "x": "Gas dwarf",
+          "y": 2.03
+        },
+        {
+          "x": "Đất đá",
+          "y": 1.72
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bức tranh chưa hoàn toàn thống nhất",
+      "html": "<p>Đồ thị cho thấy hành tinh càng lớn càng “kén” sao giàu kim loại. Nghiên cứu California-Kepler Survey (Petigura và cộng sự, 2018) đo chính xác hơn: siêu Trái Đất ấm (1,0–1,7 R⊕, chu kỳ 10–100 ngày) xuất hiện với tần suất gần như không đổi, khoảng 20 hành tinh trên 100 sao, từ [Fe/H] = −0,4 đến +0,4; còn tiểu Hải Vương Tinh (1,7–4,0 R⊕) tăng gấp đôi, từ khoảng 20 lên 40 trên 100 sao. Quan hệ càng mạnh khi chu kỳ càng ngắn và hành tinh càng lớn. Buchhave và cộng sự (2014) còn nhận ra ba nhóm hành tinh có dải kim loại tính khác nhau, với ranh giới gần 1,7 và 3,9 R⊕, và giải thích rằng kim loại tính của sao đại diện cho lượng chất rắn ban đầu của đĩa.</p><p>Một nhóm khác (Zhu và cộng sự, 2016) lập luận rằng kết quả “không phụ thuộc” từng thấy với hành tinh nhỏ có thể do chúng quá phổ biến nhưng khó phát hiện, che mất quan hệ. Đó là giả thuyết, đang được kiểm tra, không phải kết luận.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khối lượng sao và số lượng hành tinh",
+      "html": "<p>Kim loại tính không đứng một mình. Johnson và cộng sự (2010) phân tích 1.194 sao từ khoảng 0,2 đến 1,9 khối lượng Mặt Trời và thấy xác suất có hành tinh khổng lồ tăng theo cả khối lượng lẫn kim loại tính, xấp xỉ tỉ lệ với 10<sup>1,2[Fe/H]</sup>. Ở kim loại tính của Mặt Trời, tần suất tăng từ khoảng 3,5% với sao lùn đỏ (0,5 khối lượng Mặt Trời) lên khoảng 14% với sao loại A (2 khối lượng Mặt Trời), tức gấp khoảng 4 lần.</p><p>Còn về số lượng: Fischer và Valenti cũng ghi nhận sao giàu kim loại có xu hướng sở hữu nhiều hành tinh hơn và tổng khối lượng hành tinh lớn hơn. Petigura (2018) gọi gọn đó là “sao giàu kim loại chứa nhiều loại hành tinh đa dạng hơn”.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao bị ô nhiễm, hay đĩa vốn đã giàu kim loại?",
+      "html": "<p>Có một cách giải thích ngược: hành tinh rơi vào sao và làm vỏ sao giàu sắt (giả thuyết “ô nhiễm”). Nếu đúng, sao có lớp đối lưu mỏng sẽ giàu kim loại hơn, và subgiant (đã nở ra, lớp đối lưu dày) với hành tinh sẽ pha loãng dấu hiệu đó. Fischer và Valenti không thấy các dấu hiệu này; Johnson và cộng sự cũng bác trường hợp subgiant ở mức tin cậy 98%. Cả hai kết luận nghiêng về giả thuyết nguyên thuỷ: các sao hình thành trong đám mây giàu kim loại hơn nên có nhiều hành tinh hơn. Điều này là bằng chứng ủng hộ core accretion, chưa chứng minh nó là cơ chế duy nhất.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Sao nghèo kim loại thì không có hành tinh.” Sai: quan hệ chỉ là thống kê. Sao có [Fe/H] khoảng −0,5 vẫn có xác suất khoảng 0,3% theo công thức trên, và hành tinh nhỏ xuất hiện quanh sao ở cả hai phía của Mặt Trời. “Kim loại” cũng không có nghĩa là sắt kim loại: đó là mọi nguyên tố nặng hơn heli. Cuối cùng, tương quan không tự chứng minh nguyên nhân: mẫu quan sát có thể thiên lệch vì phương pháp vận tốc xuyên tâm chỉ thấy hành tinh đủ nặng và chu kỳ đủ ngắn."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "[Fe/H] đo lượng kim loại tương đối so với Mặt Trời; +0,3 dex nghĩa là gấp đôi.",
+        "Xác suất có hành tinh khổng lồ tăng rất nhanh theo kim loại tính (khớp thực nghiệm ∝ 10^(2[Fe/H])): từ khoảng 0,3% đến vài chục phần trăm trong khoảng −0,5 đến +0,5 dex.",
+        "Hành tinh càng nhỏ, quan hệ càng yếu; các nghiên cứu còn bất đồng và đây vẫn là câu hỏi mở.",
+        "Giả thuyết đĩa vốn giàu kim loại được ủng hộ hơn giả thuyết sao bị ô nhiễm, và phù hợp với core accretion."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Fischer & Valenti (2005), The Planet-Metallicity Correlation, ApJ 622, 1102: <a href=\"https://iopscience.iop.org/article/10.1086/428383\">https://iopscience.iop.org/article/10.1086/428383</a></li><li>Johnson et al. (2010), Giant Planet Occurrence in the Stellar Mass-Metallicity Plane: <a href=\"https://arxiv.org/abs/1005.3084\">https://arxiv.org/abs/1005.3084</a></li><li>Wang & Fischer (2015), Revealing a Universal Planet-Metallicity Correlation: <a href=\"https://arxiv.org/abs/1310.7830\">https://arxiv.org/abs/1310.7830</a></li><li>Petigura et al. (2018), California-Kepler Survey IV: <a href=\"https://arxiv.org/abs/1712.04042\">https://arxiv.org/abs/1712.04042</a></li><li>Buchhave et al. (2014), Three regimes of extrasolar planets: <a href=\"https://arxiv.org/abs/1405.7695\">https://arxiv.org/abs/1405.7695</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Fischer & Valenti (2005), The Planet-Metallicity Correlation, ApJ 622, 1102",
+      "url": "https://iopscience.iop.org/article/10.1086/428383"
+    },
+    {
+      "label": "Johnson et al. (2010), Giant Planet Occurrence in the Stellar Mass-Metallicity Plane",
+      "url": "https://arxiv.org/abs/1005.3084"
+    },
+    {
+      "label": "Wang & Fischer (2015), Revealing a Universal Planet-Metallicity Correlation",
+      "url": "https://arxiv.org/abs/1310.7830"
+    },
+    {
+      "label": "Petigura et al. (2018), California-Kepler Survey IV",
+      "url": "https://arxiv.org/abs/1712.04042"
+    },
+    {
+      "label": "Buchhave et al. (2014), Three regimes of extrasolar planets",
+      "url": "https://arxiv.org/abs/1405.7695"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1444
+}

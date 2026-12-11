@@ -1,0 +1,138 @@
+{
+  "id": "exoplanets-worlds__exoplanet-atmospheres__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ vài trăm phần triệu đến “khí quyển này có nước”",
+      "html": "<p>Một phổ truyền qua trông như một đường gợn sóng nhỏ: vài chục điểm dữ liệu, mỗi điểm có sai số cỡ vài chục đến vài trăm phần triệu, mà từ đó người ta tuyên bố “hành tinh này có hơi nước, nhiệt độ khoảng bấy nhiêu, và có tầng mây”. Bước nhảy từ đường gợn sóng đến những con số ấy không phải nhìn bằng mắt. Nó là một bài toán ngược, và có tên riêng là <strong>retrieval</strong> (suy ngược khí quyển).</p><p>Bài này mở hộp đen đó: mô hình thuận sinh ra phổ thế nào, tín hiệu lớn cỡ nào so với sao mẹ, thống kê Bayes chọn ra đáp án ra sao, và vì sao nhiều đáp án khác nhau đôi khi cùng khớp dữ liệu.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phân biệt mô hình thuận (tham số → phổ) với retrieval (phổ → tham số).",
+        "Ước tính độ lớn tín hiệu khí quyển bằng độ cao chuẩn (scale height) và tự tính được cho một hành tinh thật.",
+        "Hiểu ý tưởng của suy luận Bayes trong retrieval và vì sao kết quả luôn đi kèm độ bất định.",
+        "Biết những nguồn mơ hồ chính: mây, thành phần và nhiệt độ có thể bù trừ lẫn nhau."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mô hình thuận và bài toán ngược",
+      "html": "<p>Nhà thiên văn không đo trực tiếp thành phần khí quyển; họ đo <em>bao nhiêu ánh sao bị chắn ở từng bước sóng</em> trong lúc hành tinh <strong>đi qua</strong> (transit). Đó là <strong>quang phổ hấp thu</strong> của vành khí quyển. Để diễn giải, ta cần một <em>mô hình thuận</em>: cho trước nhiệt độ, áp suất, hàm lượng từng khí và mây, một chương trình truyền xạ tính ra phổ truyền qua mà kính thiên văn lẽ ra phải thấy.</p><p><strong>Retrieval</strong> đảo chiều quá trình đó. Theo tổng quan của Nikku Madhusudhan, retrieval suy ra các tính chất như thành phần hoá học, hồ sơ nhiệt độ, mây và sương mù của khí quyển từ phổ quan sát, dùng mô hình tham số cùng các phương pháp suy luận thống kê; kết quả có thể cho biết cả về quá trình hình thành hành tinh. Vì vậy <strong>quang phổ học</strong> chỉ là nửa đầu của câu chuyện: nửa sau là mô hình hoá.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tín hiệu lớn cỡ nào? Độ cao chuẩn",
+      "html": "<p>Khí quyển giảm áp suất theo độ cao. Quãng cao mà áp suất giảm đi e lần (khoảng 2,72 lần) gọi là <strong>độ cao chuẩn</strong> H (scale height). Nó tăng khi khí nóng, và giảm khi trọng lực mạnh hay khí nặng. Trong công thức dưới đây, k<sub>B</sub> là hằng số Boltzmann (1,381 × 10⁻²³ J/K), T là nhiệt độ (K), μ là khối lượng phân tử trung bình tính theo khối lượng nguyên tử hiđrô m<sub>H</sub> (1,6735 × 10⁻²⁷ kg) và g là gia tốc trọng trường bề mặt (m/s²).</p><p>Vành khí dày thêm cỡ vài H ở bước sóng bị hấp thu mạnh. Vì hành tinh bán kính R<sub>p</sub> đi qua sao bán kính R<sub>★</sub>, phần ánh sáng bị chắn thêm do một độ cao chuẩn là ΔD ≈ 2R<sub>p</sub>H / R<sub>★</sub>² (vòng khí có diện tích ≈ 2πR<sub>p</sub>H chia cho diện tích đĩa sao πR<sub>★</sub>²).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ cao chuẩn và biên độ tín hiệu mỗi độ cao chuẩn",
+      "latex": "\\begin{gathered} H = \\frac{k_B T}{\\mu\\, m_H\\, g} \\\\ \\Delta D \\approx \\frac{2\\,R_p\\,H}{R_\\star^{2}} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có số: Trái Đất so với WASP-39 b",
+      "html": "<p><strong>Trái Đất.</strong> Lấy T ≈ 288 K, μ ≈ 29 và g ≈ 9,82 m/s² (NASA Earth Fact Sheet): H ≈ 8,4 km. Với R<sub>p</sub> = 6.371 km và R<sub>★</sub> = 695.700 km (Mặt Trời), ΔD ≈ 2 × 6.371 × 8,4 / 695.700² ≈ 2,2 × 10⁻⁷, tức khoảng 0,2 phần triệu. Đó là tín hiệu nhỏ đến mức gần như không thể đo.</p><p><strong>WASP-39 b.</strong> Theo bài báo phát hiện (Faedi và cộng sự 2011), hành tinh có khối lượng 0,28 M<sub>Jup</sub>, bán kính 1,27 R<sub>Jup</sub> và nhiệt độ cân bằng khoảng 1.116 K. Dùng khối lượng Sao Mộc 1,898 × 10²⁷ kg và bán kính xích đạo 71.492 km (NASA), ta có M ≈ 5,3 × 10²⁶ kg, R<sub>p</sub> ≈ 90.800 km nên g = GM/R² ≈ 4,3 m/s². Với khí hiđrô–heli (μ ≈ 2,3): H = 1,381 × 10⁻²³ × 1.116 / (2,3 × 1,6735 × 10⁻²⁷ × 4,3) ≈ 9,3 × 10⁵ m ≈ 930 km. Lấy R<sub>★</sub> ≈ 1 R<sub>☉</sub> (xấp xỉ, giá trị trong các nguồn dao động khoảng 0,9–1,0 R<sub>☉</sub>), ΔD ≈ 2 × 90.800 × 930 / 695.700² ≈ 3,5 × 10⁻⁴, tức khoảng 350 phần triệu cho mỗi độ cao chuẩn. Đó là một tín hiệu mạnh gấp hơn một triệu lần Trái Đất, và là lý do hành tinh khí nóng nhẹ như WASP-39 b là mục tiêu số một.</p><p>Thanh trượt cho H theo nhiệt độ, giữ g = 4,3 m/s² và μ = 2,3 (hệ số 0,8342 km/K = k_B/(μ·m_H·g)).</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Độ cao chuẩn H của khí quyển hiđrô–heli trên hành tinh có g = 4,3 m/s² (km) — f(x)",
+      "sliderMin": 500,
+      "sliderMax": 2500,
+      "sliderStep": 50,
+      "sliderFormula": "0.8342*x",
+      "sliderLabel": "Nhiệt độ khí quyển T",
+      "sliderUnit": "K"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Suy luận Bayes: tìm tham số khớp dữ liệu nhất",
+      "html": "<p>Gọi D là phổ đo được và θ là tập tham số của mô hình: nhiệt độ, hàm lượng các khí, độ cao của đỉnh mây, bán kính tham chiếu… Định lý Bayes cho biết xác suất của tham số khi đã thấy dữ liệu, tỉ lệ với <em>khả năng</em> (likelihood) mà mô hình tham số θ sinh ra đúng phổ đo, nhân với <em>tiên nghiệm</em> (prior) của ta về θ trước khi có dữ liệu. Likelihood thường tính từ độ lệch giữa mô hình và dữ liệu, chia cho sai số đo; tiên nghiệm có thể chỉ là giới hạn hợp lý (ví dụ hàm lượng một khí nằm giữa 10⁻⁸ và 10⁻¹).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Định lý Bayes cho retrieval",
+      "latex": "P(\\boldsymbol{\\theta}\\mid D) = \\frac{P(D\\mid\\boldsymbol{\\theta})\\,P(\\boldsymbol{\\theta})}{P(D)}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ định lý đến đáp án",
+      "html": "<p>Không gian tham số nhiều chiều quá lớn để thử hết. Các chương trình retrieval dùng thuật toán thăm dò (như MCMC hoặc nested sampling) tính hàng chục nghìn phổ mô hình hoặc nhiều hơn và giữ lại vùng tham số khớp dữ liệu. Kết quả là một <em>phân bố hậu nghiệm</em>: không phải một giá trị mà là một khoảng, ví dụ “hàm lượng hơi nước nằm trong khoảng này với xác suất 68%”. Một số công cụ, như NEMESIS trong nghiên cứu của Barstow, dùng cách ước lượng tối ưu thay cho lấy mẫu, nhưng mục tiêu như nhau: tìm tham số khớp nhất và độ bất định đi kèm.</p><p>Retrieval còn so sánh các mô hình với nhau, như “có mây” và “không mây”, hay “có CO₂” và “không có CO₂”. Mô hình thêm tham số luôn khớp tốt hơn chút ít, nên phải phạt độ phức tạp (bằng chứng Bayes) để khỏi tin vào nhiễu.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Dữ liệu và mô hình cho HAT-P-11 b",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA18839/PIA18839~small.jpg",
+      "caption": "Phổ truyền qua của HAT-P-11 b ghép từ dữ liệu Kepler, Hubble và Spitzer: các chấm là dữ liệu có thanh sai số; đường xanh lục là mô hình khớp nhất, đường xanh dương là mô hình chỉ có nước thuần, đường vàng là mô hình không mây. Hubble phát hiện chắc chắn hấp thu của nước. Ảnh: NASA/ESA/STScI (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đọc hình: mô hình nào chịu nổi dữ liệu?",
+      "html": "<p>Ở hình trên, trục tung chỉ lượng ánh sáng bị chắn (khoảng 3.300–3.600 phần triệu) và trục hoành là bước sóng quanh 1,1–1,65 micrômét. Dữ liệu nhấp nhô nhẹ, với đỉnh gần 1,4 micrômét nơi nước hấp thu. Mô hình không mây (vàng) dự đoán các hố sâu hơn dữ liệu; mô hình khớp nhất (xanh lục) có biên độ nhỏ hơn, hợp với dữ liệu hơn. Với kiểu so sánh này, mỗi mô hình là một giả thuyết, và dữ liệu cho phép loại bớt giả thuyết.</p><p>Khi nhiều giả thuyết cùng chịu nổi, kết quả sẽ hiện ra dưới dạng <strong>suy biến</strong> (degeneracy). Ví dụ trong khảo sát 10 hành tinh khí nóng, Barstow và cộng sự (2017) dùng cùng một phương pháp và thấy cả mười phổ đều khớp với một lớp hạt nào đó (aerosol) trong khí quyển: sáu hành tinh hợp nhất với sương mù tán xạ, ba hợp với mây xám, và HAT-P-1b hợp với cả hai. Họ cũng thấy chỉ có bằng chứng đáng kể cho H₂O, chứ ít chứng cứ cho các phân tử khác.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Retrieval cho biết thành phần đúng của khí quyển.” Không: nó cho một khoảng khả dĩ, phụ thuộc vào mô hình ta chọn; mô hình sai hoặc quá đơn giản (ví dụ coi khí quyển đồng nhất một chiều) có thể cho kết quả tự tin nhưng lệch. “Mô hình khớp dữ liệu nghĩa là mô hình đúng.” Không: nhiều mô hình khác nhau có thể khớp ngang nhau, như trường hợp mây xám so với sương mù. “Phát hiện một phân tử là biết nó nhiều bao nhiêu.” Không: độ chắc chắn về sự có mặt (ví dụ CO₂ ở WASP-39 b được phát hiện tới mức 26σ) khác với độ chắc chắn về hàm lượng, vốn còn bất định hơn."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Retrieval khi dữ liệu tốt: WASP-39 b với Webb",
+      "html": "<p>Dữ liệu càng rộng và tốt, ràng buộc càng chặt. Với phổ NIRSpec của Webb trong dải 3,0–5,5 micrômét, nhóm chương trình Early Release Science thấy hấp thu CO₂ ở khoảng 4,3 micrômét với độ tin cậy 26σ. Họ nhận thấy các mô hình cân bằng hoá học một chiều với độ kim loại khoảng 10 lần Mặt Trời và mây vừa phải khớp tổng thể phổ; những mô hình này cũng dự đoán nước, CO và H₂S nhưng ít CH₄. Đồng thời, một mấu nhỏ gần 4,0 micrômét mà họ mới chỉ tạm phát hiện không được mô hình tái tạo, một lời nhắc rằng ngay mô hình tốt cũng còn thiếu thứ gì đó. Phần sau của lộ trình sẽ nói kỹ về JWST.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Retrieval đảo chiều mô hình thuận: từ phổ truyền qua suy ra nhiệt độ, thành phần, mây, kèm độ bất định.",
+        "Tín hiệu mỗi độ cao chuẩn là ΔD ≈ 2R_pH/R_★²: cỡ 0,2 phần triệu cho Trái Đất nhưng cỡ 350 phần triệu cho WASP-39 b (H ≈ 930 km, tính xấp xỉ).",
+        "Suy luận Bayes cho ra phân bố hậu nghiệm; so sánh mô hình phải phạt độ phức tạp.",
+        "Mây, sương mù, thành phần và nhiệt độ có thể bù trừ nhau (suy biến); dữ liệu rộng hơn, như của Webb, giúp gỡ bớt."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Madhusudhan (2018) — Atmospheric Retrieval of Exoplanets: <a href=\"https://arxiv.org/abs/1808.04824\">https://arxiv.org/abs/1808.04824</a></li><li>Barstow và cộng sự (2017) — A consistent retrieval analysis of 10 hot Jupiters observed in transmission: <a href=\"https://arxiv.org/abs/1610.01841\">https://arxiv.org/abs/1610.01841</a></li><li>JWST Transiting Exoplanet ERS Team (2023) — Identification of carbon dioxide in an exoplanet atmosphere: <a href=\"https://arxiv.org/abs/2208.11692\">https://arxiv.org/abs/2208.11692</a></li><li>Faedi và cộng sự (2011) — WASP-39b: a highly inflated Saturn-mass planet: <a href=\"https://arxiv.org/abs/1102.1375\">https://arxiv.org/abs/1102.1375</a></li><li>NASA Goddard (NSSDCA) — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Madhusudhan (2018) — Atmospheric Retrieval of Exoplanets",
+      "url": "https://arxiv.org/abs/1808.04824"
+    },
+    {
+      "label": "Barstow và cộng sự (2017) — A consistent retrieval analysis of 10 hot Jupiters observed in transmission",
+      "url": "https://arxiv.org/abs/1610.01841"
+    },
+    {
+      "label": "JWST Transiting Exoplanet ERS Team (2023) — Identification of carbon dioxide in an exoplanet atmosphere",
+      "url": "https://arxiv.org/abs/2208.11692"
+    },
+    {
+      "label": "Faedi và cộng sự (2011) — WASP-39b: a highly inflated Saturn-mass planet",
+      "url": "https://arxiv.org/abs/1102.1375"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1673
+}

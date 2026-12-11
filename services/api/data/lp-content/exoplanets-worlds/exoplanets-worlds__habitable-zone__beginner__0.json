@@ -1,0 +1,148 @@
+{
+  "id": "exoplanets-worlds__habitable-zone__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Không quá nóng, không quá lạnh",
+      "html": "<p>Đặt một chậu nước ngoài trời trên Sao Kim: nó sôi và bốc hơi gần như tức thì. Đặt trên Sao Hỏa: nó đóng băng hoặc bay hơi vào bầu không khí loãng. Chỉ trên Trái Đất, nước mới nằm yên ở thể lỏng thành đại dương. Các nhà thiên văn gọi dải quỹ đạo “vừa phải” quanh một <strong>sao</strong> là <strong>vùng sống được</strong> (habitable zone, viết tắt HZ), hay “vùng Goldilocks” theo truyện cô bé tóc vàng chọn bát cháo không nóng không nguội.</p><p>Cái tên dễ gây hiểu lầm: vùng sống được không phải vùng “có sự sống”. Hãy xem nó thật sự đo cái gì và vì sao ngay các nhà khoa học cũng chỉ dám nói “khoảng”.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vùng sống được là gì, và vì sao nó chỉ nói về nước lỏng trên bề mặt chứ không nói về sự sống.",
+        "Vị trí của vùng này phụ thuộc vào độ sáng của sao và định luật bình phương nghịch đảo như thế nào.",
+        "Các mép của vùng sống được quanh Mặt Trời theo mô hình Kopparapu và cộng sự (2013): từ khoảng 0,99 đến 1,70 AU.",
+        "Vì sao Sao Kim, Trái Đất và Sao Hỏa có kết cục khác nhau."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vùng sống được là gì?",
+      "html": "<p>Định nghĩa cổ điển: vùng sống được là dải khoảng cách quanh một ngôi sao mà ở đó một hành tinh đá, có bầu khí quyển phù hợp, có thể giữ <strong>nước lỏng trên bề mặt</strong>. Nước lỏng được chọn vì mọi sự sống đã biết trên Trái Đất đều cần nó. Đó là giả định hợp lý để bắt đầu tìm sự sống ngoài Trái Đất, không phải bằng chứng rằng sự sống ở nơi khác buộc phải giống ta.</p><p>Vị trí của dải này phụ thuộc chủ yếu vào <strong>độ sáng</strong> (luminosity) của sao, tức tổng năng lượng nó phát ra mỗi giây. Ánh sáng loãng dần theo bình phương khoảng cách: đi xa gấp đôi thì mỗi mét vuông chỉ nhận một phần tư năng lượng. Vì thế sao sáng gấp bốn lần thì hành tinh phải đứng xa gấp đôi mới nhận cùng lượng nhiệt.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Trái Đất: hành tinh duy nhất đã biết có đại dương lỏng",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA18033/PIA18033~medium.jpg",
+      "caption": "Ảnh ghép “Blue Marble” của Trái Đất, dựng từ ảnh của thiết bị VIIRS trên vệ tinh Suomi NPP. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ba hành tinh, ba kết cục",
+      "html": "<p>Hệ Mặt Trời có sẵn một thí nghiệm tự nhiên. Biểu đồ vẽ cường độ ánh sáng Mặt Trời (W/m², theo bảng số liệu của NASA) tại Sao Kim (0,72 AU), Trái Đất (1 AU) và Sao Hỏa (1,52 AU). AU là đơn vị thiên văn, khoảng cách Trái Đất – Mặt Trời, xấp xỉ 150 triệu km.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Cường độ ánh sáng Mặt Trời (W/m²) — NASA Planetary Fact Sheet",
+      "caption": "Nguồn: NASA Goddard (NSSDCA), Planetary Fact Sheets — Solar irradiance của Sao Kim, Trái Đất, Sao Hỏa.",
+      "chartData": [
+        {
+          "x": "Sao Kim (0,72 AU)",
+          "y": 2601.3
+        },
+        {
+          "x": "Trái Đất (1 AU)",
+          "y": 1361
+        },
+        {
+          "x": "Sao Hỏa (1,52 AU)",
+          "y": 586.2
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Cùng một ngôi sao, kết quả rất khác",
+      "html": "<p>Nhiệt độ bề mặt trung bình của Sao Kim là 737 K (464 °C) dưới bầu khí quyển gần như toàn CO₂, áp suất khoảng 92 bar. Trái Đất trung bình 288 K (15 °C). Sao Hỏa chỉ khoảng 214 K (−59 °C), áp suất bề mặt cỡ 6,4 mbar. Sao Hỏa nằm trong vùng bảo thủ (1,52 AU, nhỏ hơn mép ngoài 1,70 AU), Sao Kim ở sát mép trong, vậy mà không nơi nào có đại dương. Ánh sáng chỉ là một yếu tố.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai mép của vùng sống được đến từ đâu?",
+      "html": "<p>Các mép là kết quả của mô hình khí hậu, không phải vạch kẻ trên bản đồ. Mô hình Kopparapu và cộng sự (2013) là một mô hình một chiều, không có mây. Với Mặt Trời nó cho:</p><ul><li><strong>Mép trong bảo thủ ≈ 0,99 AU</strong> (giới hạn “nhà kính ẩm”). Gần hơn, hơi nước dâng lên tầng cao, bị tia cực tím phá vỡ và hiđrô thoát vào vũ trụ: hành tinh dần mất đại dương.</li><li><strong>Mép ngoài bảo thủ ≈ 1,70 AU</strong> (giới hạn “nhà kính cực đại”). Xa hơn, ngay cả bầu khí quyển dày CO₂ cũng không đủ giữ ấm cho nước lỏng.</li><li><strong>Giới hạn “lạc quan” ≈ 0,75 và 1,77 AU</strong>, dựa vào quan sát: Sao Kim có lẽ đã khô từ hơn một tỉ năm trước, còn Sao Hỏa cổ đại từng có sông chảy.</li></ul><p>Trong slider, f(x) là cường độ ánh sáng tại x AU so với ở 1 AU. Kéo tới 0,99 và 1,70 AU: các mép bảo thủ nhận khoảng 1,02 và 0,35 lần nắng Trái Đất.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Lượng ánh sáng so với Trái Đất theo khoảng cách (x là khoảng cách tới Mặt Trời, tính bằng AU)",
+      "sliderMin": 0.5,
+      "sliderMax": 2,
+      "sliderStep": 0.01,
+      "sliderFormula": "1/(x*x)",
+      "sliderLabel": "Ánh sáng so với Trái Đất",
+      "sliderUnit": "lần"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: Sao Hỏa nhận bao nhiêu nắng?",
+      "html": "<p>Khoảng cách của Sao Hỏa là 1,524 AU. Bình phương: 1,524² ≈ 2,32. Lượng ánh sáng so với Trái Đất là 1 ÷ 2,32 ≈ 0,43. Nhân với 1.361 W/m² ta được ≈ 586 W/m², khớp với số liệu của NASA trong biểu đồ trên. Với Sao Kim: 1 ÷ 0,723² ≈ 1,91 lần Trái Đất.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Độ bất định: đừng coi con số là chân lý",
+      "html": "<p>Chính nhóm Kopparapu nhắc rằng mô hình của họ bỏ qua mây, mà mây có thể đẩy mép trong lại gần Mặt Trời hơn. Các mô hình ba chiều công bố sau đó cho mép trong cỡ 0,93 đến 0,95 AU. Vì vậy hãy xem vùng sống được là ước lượng có sai số chứ không phải ranh giới tuyệt đối.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Hành tinh trong vùng sống được thì có sự sống, hoặc chắc chắn sống được.” Không đúng: vùng này chỉ nói rằng nếu hành tinh có bầu khí quyển phù hợp thì nước lỏng có thể tồn tại trên bề mặt. Sao Hỏa nằm trong vùng bảo thủ mà vẫn là sa mạc lạnh. “Ranh giới là vạch cứng.” Cũng không: các mép đổi theo mô hình. “Ngoài vùng này không thể có nước lỏng.” Cũng sai: bài sau sẽ nói về đại dương ngầm dưới băng ở những mặt trăng rất xa Mặt Trời."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Trái Đất, rồi chuyển sang Sao Kim và Sao Hỏa. Quan sát vị trí ba hành tinh trên quỹ đạo: Sao Kim bên trong, Sao Hỏa bên ngoài Trái Đất, và so sánh khoảng cách của chúng với các mốc 0,99 AU và 1,70 AU."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Vùng sống được là dải quỹ đạo nơi một hành tinh đá có thể giữ nước lỏng trên bề mặt, không có nghĩa là có sự sống.",
+        "Vị trí vùng này phụ thuộc vào độ sáng của sao: ánh sáng giảm theo bình phương khoảng cách.",
+        "Với Mặt Trời, mô hình Kopparapu 2013 cho mép bảo thủ khoảng 0,99 đến 1,70 AU, mép lạc quan khoảng 0,75 đến 1,77 AU.",
+        "Các mép là ước lượng của mô hình và khác nhau giữa mô hình một chiều và ba chiều."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Kopparapu et al. 2013, Habitable Zones Around Main-Sequence Stars: New Estimates: <a href=\"https://arxiv.org/abs/1301.6674\">https://arxiv.org/abs/1301.6674</a></li><li>Kopparapu et al. 2014, Habitable Zones Around Main-Sequence Stars: Dependence on Planetary Mass: <a href=\"https://arxiv.org/abs/1404.5292\">https://arxiv.org/abs/1404.5292</a></li><li>NASA Goddard (NSSDCA), Venus Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html</a></li><li>NASA Goddard (NSSDCA), Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li><li>NASA Goddard (NSSDCA), Mars Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Kopparapu et al. 2013 — Habitable Zones Around Main-Sequence Stars: New Estimates",
+      "url": "https://arxiv.org/abs/1301.6674"
+    },
+    {
+      "label": "Kopparapu et al. 2014 — Habitable Zones Around Main-Sequence Stars: Dependence on Planetary Mass",
+      "url": "https://arxiv.org/abs/1404.5292"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Venus Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Mars Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1087
+}

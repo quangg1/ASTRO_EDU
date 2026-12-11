@@ -1,0 +1,124 @@
+{
+  "id": "exoplanets-worlds__exoplanet-detection__beginner__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tìm con đom đóm bên cạnh ngọn đèn pha",
+      "html": "<p>Hãy tưởng tượng một ngọn đèn pha cực sáng ở phía xa, và đậu ngay cạnh nó là một con đom đóm. Bạn cần chụp ảnh riêng con đom đóm. Cái khó không phải là con đom đóm quá nhỏ, mà là ánh chói của đèn pha nuốt chửng nó. Đó chính xác là bài toán của việc <strong>chụp ảnh trực tiếp</strong> một ngoại hành tinh.</p><p>Đến ngày 11/12/2026, NASA Exoplanet Archive ghi nhận 6.476 ngoại hành tinh đã xác nhận, nhưng chỉ <strong>99</strong> trong số đó được phát hiện bằng cách chụp ảnh trực tiếp — chưa tới 1,5%. Vì sao con số này nhỏ đến vậy?</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Hai trở ngại chính khi chụp ảnh hành tinh: ngôi sao quá sáng và hành tinh quá gần sao trên bầu trời.",
+        "Con số cụ thể: Trái Đất, nhìn từ xa, mờ hơn Mặt Trời khoảng 10 tỉ lần.",
+        "Các dụng cụ chặn ánh sáng sao: coronagraph (mặt nạ chắn sao) và starshade (tấm che hình hoa).",
+        "Loại hành tinh nào hiện chụp được, và vì sao các kính viễn vọng tương lai đang được chế tạo."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Trở ngại thứ nhất: sao quá sáng",
+      "html": "<p>Một hành tinh không tự phát sáng như ngôi sao (trừ những hành tinh còn rất trẻ và nóng, sẽ nói ở dưới). Nó chủ yếu <strong>phản chiếu</strong> ánh sáng sao, nên <strong>độ sáng</strong> của nó thua xa ngôi sao. Theo NASA, nếu nhìn từ một hệ sao khác, Trái Đất sẽ mờ hơn Mặt Trời khoảng <strong>10 tỉ lần</strong>; nói chung các ngoại hành tinh mờ hơn sao mẹ hàng triệu lần hoặc hơn.</p><p>Mắt người, máy ảnh hay kính viễn vọng đều bị ánh sáng sao lấn át, và ánh sáng sao còn tán xạ ngay trong ống kính làm tình hình tệ hơn nữa.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Trở ngại thứ hai: quá sát nhau",
+      "html": "<p>Ở xa, hành tinh và sao nằm gần như chồng lên nhau. Lấy ví dụ một “Trái Đất thứ hai” cách ta 10 parsec (khoảng 32,6 năm ánh sáng) và quay cách sao 1 AU. Khoảng cách góc giữa chúng chỉ khoảng <strong>0,1 giây cung</strong> — bằng cách nhìn một đồng xu đường kính 2,3 cm từ cách xa chừng 47 km. Muốn tách riêng hai điểm sáng như vậy, <strong>kính viễn vọng</strong> cần gương lớn và phải loại bỏ sự nhòe do khí quyển, thứ thường làm hình ảnh nhòe cỡ một giây cung trên mặt đất. Đây là lý do nhiều kính chụp ảnh hành tinh dùng quang học thích ứng (gương biến dạng) hoặc được đưa lên không gian.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "pie",
+      "title": "Ngoại hành tinh đã xác nhận theo phương pháp phát hiện (6.476 hành tinh) — NASA Exoplanet Archive, 11/12/2026",
+      "caption": "Nguồn: NASA Exoplanet Archive, Exoplanet and Candidate Statistics (truy cập 11/12/2026). “Khác” gồm thay đổi thời điểm transit, thay đổi thời điểm nhật thực đôi, thiên văn đo vị trí, xung pulsar, v.v. (tổng 74 hành tinh).",
+      "chartData": [
+        {
+          "name": "Transit",
+          "value": 4801
+        },
+        {
+          "name": "Vận tốc xuyên tâm",
+          "value": 1206
+        },
+        {
+          "name": "Thấu kính vi mô",
+          "value": 296
+        },
+        {
+          "name": "Chụp ảnh trực tiếp",
+          "value": 99
+        },
+        {
+          "name": "Khác",
+          "value": 74
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cách “che đèn pha” để thấy đom đóm",
+      "html": "<p>Giải pháp tự nhiên là chặn ánh sáng sao trước khi nó vào máy. Có hai cách. <strong>Coronagraph</strong> là một mặt nạ đặt ngay trong kính viễn vọng để che đĩa sao; mặt nạ cũng cần những gương biến dạng nhỏ điều chỉnh liên tục để dọn ánh sáng sao còn lọt qua mép. <strong>Starshade</strong> là một tấm che hình bông hoa nhiều cánh, bay riêng phía trước kính; bản thiết kế quy mô đầy đủ của NASA rộng khoảng 34 m. Hình dạng cánh hoa làm ánh sáng sao nhiễu xạ ra ngoài thay vì vào kính.</p><p>Hình dưới là dữ liệu thật từ bộ thử coronagraph của kính viễn vọng Nancy Grace Roman (NASA). Ba ô cho thấy lượng ánh sáng sao rò vào vùng ảnh: ô trái chỉ dùng mặt nạ cố định; hai ô sau lần lượt dùng thêm gương biến dạng. Màu đỏ sẫm nghĩa là còn ít ánh sáng sao, đen là gần như sạch. Càng sang phải, “lỗ đen” quanh ngôi sao càng sạch, nơi một hành tinh mờ có thể lộ ra.</p>"
+    },
+    {
+      "type": "image",
+      "title": "“Đào lỗ đen” cho ánh sáng sao: thử nghiệm coronagraph của kính Roman",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA26279/PIA26279~medium.jpg",
+      "caption": "Ba hình ghi từ camera coronagraph của kính Roman trong thử nghiệm bằng laser mô phỏng ánh sáng sao: ánh sáng sao còn lọt vào giảm dần từ trái sang phải. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 85
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Những hành tinh đã được chụp",
+      "html": "<p>Cho tới nay, ảnh trực tiếp thường bắt được hành tinh <strong>khổng lồ</strong>, <strong>rất trẻ</strong> và ở <strong>xa sao</strong>. Ví dụ kinh điển là hệ HR 8799, cách chúng ta khoảng 41 parsec (khoảng 134 năm ánh sáng): năm 2008, nhóm của Christian Marois dùng kính Keck và Gemini chụp được ba hành tinh nặng khoảng 5–13 lần Sao Mộc, cách sao từ 24 đến 68 AU; về sau có thêm hành tinh thứ tư. Vì còn trẻ nên chúng vẫn nóng và tự phát sáng khá mạnh ở hồng ngoại. Ngoài ra, HIP 65426 b là ngoại hành tinh đầu tiên được Kính viễn vọng James Webb chụp trực tiếp.</p><p>Một hành tinh như Trái Đất — nhỏ, già, nguội, nằm sát sao — vẫn nằm ngoài tầm. Ngay cả Roman, theo NASA, chỉ được thiết kế để chụp hành tinh cỡ Sao Mộc; chụp “Trái Đất thứ hai” là nhiệm vụ của Đài quan sát Thế giới có thể sống (Habitable Worlds Observatory), một khái niệm đang được nghiên cứu.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Chụp trực tiếp chỉ cần kính viễn vọng thật to.” Không đủ: kính lớn giúp tách hai điểm sáng nhưng không làm mờ ánh chói của sao; vấn đề chính là độ tương phản nên cần coronagraph hoặc starshade. Hiểu nhầm khác: “Ảnh hành tinh trong thông cáo báo chí là ảnh chụp bề mặt.” Hầu hết ảnh trực tiếp chỉ là một chấm sáng mờ cạnh vùng sao bị chặn; những hình tròn đẹp có đại dương, mây là minh hoạ của nghệ sĩ."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Chụp ảnh trực tiếp khó vì hành tinh mờ hơn sao rất nhiều (Trái Đất mờ hơn Mặt Trời khoảng 10 tỉ lần) và nằm sát sao trên bầu trời.",
+        "Coronagraph và starshade là hai cách chặn ánh sáng sao; gương biến dạng giúp dọn ánh sáng sao còn rò.",
+        "Hiện mới có 99 trong 6.476 ngoại hành tinh (đến 11/12/2026) được phát hiện bằng ảnh trực tiếp, chủ yếu là hành tinh khổng lồ, trẻ, xa sao.",
+        "Chụp được hành tinh giống Trái Đất là mục tiêu của các kính viễn vọng thế hệ sau."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA — NASA Tool Gets Ready to Image Faraway Planets: <a href=\"https://www.nasa.gov/universe/exoplanets/nasa-tool-gets-ready-to-image-faraway-planets\">https://www.nasa.gov/universe/exoplanets/nasa-tool-gets-ready-to-image-faraway-planets</a></li><li>NASA Science — How We Find and Characterize Exoplanets: <a href=\"https://science.nasa.gov/exoplanets/how-we-find-and-characterize\">https://science.nasa.gov/exoplanets/how-we-find-and-characterize</a></li><li>NASA Exoplanet Archive — Exoplanet and Candidate Statistics (truy cập 11/12/2026): <a href=\"https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html\">https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html</a></li><li>Marois et al. (2008) — Direct Imaging of Multiple Planets Orbiting the Star HR 8799: <a href=\"https://arxiv.org/abs/0811.2606\">https://arxiv.org/abs/0811.2606</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA — NASA Tool Gets Ready to Image Faraway Planets",
+      "url": "https://www.nasa.gov/universe/exoplanets/nasa-tool-gets-ready-to-image-faraway-planets"
+    },
+    {
+      "label": "NASA Science — How We Find and Characterize Exoplanets",
+      "url": "https://science.nasa.gov/exoplanets/how-we-find-and-characterize"
+    },
+    {
+      "label": "NASA Exoplanet Archive — Exoplanet and Candidate Statistics (truy cập 11/12/2026)",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html"
+    },
+    {
+      "label": "Marois et al. (2008) — Direct Imaging of Multiple Planets Orbiting the Star HR 8799",
+      "url": "https://arxiv.org/abs/0811.2606"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 997
+}

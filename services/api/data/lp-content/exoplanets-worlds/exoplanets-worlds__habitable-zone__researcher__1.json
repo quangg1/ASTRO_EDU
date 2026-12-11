@@ -1,0 +1,160 @@
+{
+  "id": "exoplanets-worlds__habitable-zone__researcher__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Những thế giới nằm ngoài tấm bản đồ",
+      "html": "<p>Enceladus, mặt trăng nhỏ của Sao Thổ, nhận ánh sáng Mặt Trời yếu đến mức bề mặt chỉ khoảng −201 °C. Nó ở cách Mặt Trời khoảng 9 đến 10 AU, xa hơn vùng sống được (khoảng 1 đến 1,7 AU) nhiều lần. Vậy mà Cassini đã bay xuyên qua các vòi phun nước từ một đại dương lỏng toàn cầu bên dưới lớp băng, trong đó có nước muối, chất hữu cơ và dấu vết phản ứng thủy nhiệt. Theo định nghĩa cổ điển, Enceladus bị loại ngay từ đầu.</p><p>Đó là một <strong>âm tính giả (false negative)</strong>: một nơi có nước lỏng và có thể có điều kiện sống nhưng bị khái niệm vùng sống được bỏ sót. Bài này phân loại các kiểu âm tính giả, định lượng nguồn nhiệt thủy triều, và rút ra bài học về việc vùng sống được là một <em>chiến lược tìm kiếm</em> hơn là một định nghĩa về nơi sống được. Cần nhớ ngay từ đầu rằng nó cũng cho dương tính giả: vùng sống được không có nghĩa là có sự sống.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao vùng sống được (nước lỏng trên bề mặt, nhờ ánh sáng sao) bỏ sót những thế giới có đại dương ngầm hay khí quyển đặc biệt.",
+        "Công thức nung nóng thủy triều, độ nhạy của nó theo quỹ đạo, và so sánh với dòng nhiệt của Trái Đất và của Io.",
+        "Số liệu thật từ Enceladus (Cassini): nhiệt phát ra gấp khoảng 11 lần dự đoán trước đó.",
+        "Hiđrô trong khí quyển có thể đẩy mép ngoài vùng sống được ra xa bao nhiêu, và các giới hạn của những ý tưởng này."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vùng sống được là một chiến lược tìm kiếm, không phải ranh giới của sự sống",
+      "html": "<p>Khái niệm này giả định nước lỏng ở <em>bề mặt</em>, được sưởi bằng ánh sáng sao, dưới một khí quyển kiểu Trái Đất (CO₂–N₂–H₂O). Lý do thực tế: chỉ kiểu hành tinh đó mới có thể được chẩn đoán từ xa. Đại dương nằm dưới lớp băng dày chục kilômét không để lại dấu hiệu nào trên phổ truyền qua của một ngoại hành tinh.</p><p>Hệ quả: các khảo sát nhắm vào vùng sống được sẽ nhận dạng đúng một phần nhỏ nơi có nước lỏng. Có ít nhất ba kiểu âm tính giả:</p><ol><li><strong>Đại dương ngầm do nhiệt nội tại hoặc thủy triều</strong> (Europa, Enceladus), không cần ánh sáng sao.</li><li><strong>Khí quyển giàu hiđrô</strong> hoặc có nguồn H₂ núi lửa, giữ nhiệt tốt hơn CO₂ ở khoảng cách xa.</li><li><strong>Hành tinh chịu nung nóng thủy triều hoặc phóng xạ</strong> mạnh, đủ ấm dù nhận rất ít ánh sáng.</li></ol><p>Ba kiểu này khác nhau ở chỗ có thể quan sát được hay không: kiểu thứ hai (khí quyển) có thể lộ ra trong phổ, còn kiểu thứ nhất gần như không thể từ xa.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nung nóng thủy triều: công thức và độ nhạy",
+      "html": "<p>Khi quỹ đạo lệch tâm (e &gt; 0), khoảng cách tới vật chủ thay đổi liên tục, thủy triều làm biến dạng hành tinh rồi thả lỏng, và ma sát trong ruột biến năng lượng quỹ đạo thành nhiệt. Barnes và cộng sự (2009) dùng biểu thức bậc thấp nhất dưới đây, với H là công suất nhiệt (W), G là hằng số hấp dẫn, M<sub>*</sub> khối lượng sao, R bán kính hành tinh, a bán trục lớn, e độ lệch tâm, và Q′ là hệ số tiêu tán thủy triều (đặc trưng đáp ứng của vật chất, ở đây đặt Q′ = 500 như phần lớn thiên thể đá trong Hệ Mặt Trời). Dòng nhiệt bề mặt là h = H ÷ (4πR²).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Công suất nhiệt thủy triều và dòng nhiệt bề mặt",
+      "latex": "\\begin{gathered} H=\\frac{63}{4}\\,\\frac{(GM_*)^{3/2}\\,M_*\\,R^{5}}{Q'}\\,a^{-15/2}\\,e^{2} \\\\ h=\\frac{H}{4\\pi R^{2}} \\propto a^{-15/2}\\,e^{2} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính: hành tinh cỡ Trái Đất ở 0,1 AU quanh một sao như Mặt Trời",
+      "html": "<p>Lấy GM<sub>*</sub> = 1,327 × 10²⁰ m³/s², M<sub>*</sub> = 1,989 × 10³⁰ kg, R = 6,371 × 10⁶ m, Q′ = 500, e = 0,1 và a = 0,1 AU = 1,496 × 10¹⁰ m. Từng thừa số: (GM<sub>*</sub>)<sup>3/2</sup> ≈ 1,53 × 10³⁰; R⁵ ≈ 1,05 × 10³⁴; a<sup>−15/2</sup> ≈ 4,9 × 10⁻⁷⁷; e² = 0,01. Nhân lại: H ≈ (63/4) × 1,53 × 10³⁰ × 1,989 × 10³⁰ × 1,05 × 10³⁴ ÷ 500 × 4,9 × 10⁻⁷⁷ × 0,01 ≈ <strong>4,9 × 10¹⁴ W</strong>. Diện tích bề mặt 4πR² ≈ 5,1 × 10¹⁴ m², nên h ≈ <strong>0,96 W/m²</strong>.</p><p>So sánh: dòng nhiệt từ ruột Trái Đất khoảng 47 TW trên 5,1 × 10¹⁴ m², tức ≈ 0,09 W/m² (Davies và Davies 2010); Io, bị Sao Mộc nung nóng mạnh nhất Hệ Mặt Trời, có h ≈ 2 W/m² và núi lửa tái tạo bề mặt liên tục. Barnes và cộng sự đề xuất rằng h ≲ 0,04 W/m² thì quá yếu để duy trì kiến tạo mảng, còn h ≳ 2 W/m² thì bề mặt giống Io. Ví dụ của chúng ta nằm giữa hai ngưỡng, nhưng độ nhạy rất mạnh: vì h ∝ a<sup>−15/2</sup>, nếu a giảm một nửa thì h tăng 2<sup>7,5</sup> ≈ 181 lần, thành khoảng 170 W/m², vượt Io nhiều bậc. Vì h ∝ e², giảm e một nửa chỉ giảm h còn một phần tư. Còn dòng ánh sáng sao ở 0,1 AU là 1.361 ÷ 0,01 ≈ 136.000 W/m², hơn nhiều so với nhiệt thủy triều: ở khoảng cách này nhiệt thủy triều không thay đổi chuyện hành tinh nóng hay lạnh, mà chỉ ảnh hưởng tới địa chất. Thủy triều quan trọng nhất khi ánh sáng sao yếu, tức là ở các mặt trăng quanh hành tinh khổng lồ.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Dòng nhiệt thủy triều h (W/m²) của hành tinh cỡ Trái Đất theo bán trục lớn a (x, AU), với e = 0,1, Q′ = 500, quanh sao như Mặt Trời",
+      "sliderMin": 0.05,
+      "sliderMax": 0.3,
+      "sliderStep": 0.005,
+      "sliderFormula": "0.96*Math.pow(x/0.1,-7.5)",
+      "sliderLabel": "Dòng nhiệt thủy triều h",
+      "sliderUnit": "W/m²"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Enceladus: nhiệt gấp mười lần dự đoán",
+      "html": "<p>Enceladus cho một thí nghiệm tự nhiên. Theo bản tin của NASA/JPL, một nghiên cứu năm 2007 (Meyer và Wisdom) dự đoán lực thủy triều của Sao Thổ chỉ sinh trung bình dài hạn tối đa khoảng 1,1 GW, cộng thêm khoảng 0,3 GW từ phóng xạ tự nhiên trong lõi. Nhưng phép đo hồng ngoại của Cassini (thiết bị CIRS) cho thấy vùng cực nam phát ra công suất nội sinh khoảng <strong>15,8 GW</strong>, tức gấp khoảng 15,8 ÷ (1,1 + 0,3) ≈ 11 lần dự đoán, và so được với khoảng 20 nhà máy nhiệt điện than. Kết quả này làm nước lỏng dưới bề mặt trở nên khả dĩ hơn nhiều. Cần thận trọng: 15,8 GW là công suất đo ở vùng cực nam tại thời điểm quan sát, còn dự đoán 1,1 GW là của một mô hình năm 2007 mà các tổng quan sau này đã xem xét lại với độ bất định lớn, nên con số \"gấp 11 lần\" nói về một sai khác của mô hình, không phải một hằng số. Cassini còn phát hiện các hạt nano silica chỉ hình thành khi nước tiếp xúc với đá ở trên khoảng 90 °C, gợi ý có các miệng phun thủy nhiệt dưới băng, cùng chất hữu cơ dày đặc hơn kỳ vọng khoảng 20 lần trong chùm phun. Một phân tích khối phổ trong chùm phun (Waite và cộng sự 2017, Science 356, 155) còn thấy hiđrô phân tử, là bằng chứng cho phản ứng thủy nhiệt giữa nước và đá.</p><p>Những điều này đã được đo, nhưng chưa có bằng chứng sự sống nào được tìm thấy. Điều Enceladus chứng minh là một môi trường có nước lỏng, năng lượng hóa học và chất hữu cơ có thể tồn tại ở nơi vùng sống được không bao giờ tìm.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Công suất nhiệt của Enceladus (GW) — dự đoán trước Cassini và đo được, JPL/NASA",
+      "caption": "Nguồn: NASA Photojournal (PIA13891) cho giá trị đo 15,8 GW; NASA/JPL (bản tin Cassini) cho dự đoán trước đó, 1,1 GW thủy triều tối đa và 0,3 GW phóng xạ.",
+      "chartData": [
+        {
+          "x": "Thủy triều dự đoán (tối đa)",
+          "y": 1.1
+        },
+        {
+          "x": "Phóng xạ dự đoán",
+          "y": 0.3
+        },
+        {
+          "x": "Đo được ở cực nam",
+          "y": 15.8
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "title": "Những vòi phun của Enceladus",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA07759/PIA07759~small.jpg",
+      "caption": "Ảnh Cassini chụp ngược sáng cho thấy các vòi phun hạt băng mịn từ vùng cực nam Enceladus. Ảnh: NASA/JPL/Space Science Institute (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 55
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Europa và đại dương dưới băng",
+      "html": "<p>Europa, mặt trăng của Sao Mộc, quay quanh một hành tinh cách Mặt Trời khoảng 5 AU. Theo NASA, lớp vỏ băng dày chừng 15 đến 25 km, đại dương bên dưới sâu khoảng 60 đến 150 km và có thể chứa hơn hai lần lượng nước của mọi đại dương Trái Đất cộng lại. Bằng chứng mạnh nhất là tín hiệu từ trường mà tàu Galileo ghi nhận quanh Europa, gợi ý một đại dương mặn toàn cầu; lực thủy triều của Sao Mộc làm vỏ băng uốn dẻo và nung nóng. Tàu Europa Clipper dự kiến tới Sao Mộc vào tháng 4/2030 để thực hiện hàng chục lần bay sát nhằm xác định liệu có nơi nào dưới bề mặt hỗ trợ sự sống hay không (NASA, science.nasa.gov/mission/europa-clipper/why-europa-europa-up-close/).</p><p>Với ngoại hành tinh, loại thế giới này gần như vô hình với kính thiên văn hiện nay: quan sát qua quang phổ không đọc xuyên qua băng.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Bề mặt băng của Europa",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA19048/PIA19048~medium.jpg",
+      "caption": "Europa trong ảnh màu xử lý lại từ dữ liệu của tàu Galileo thập niên 1990. Ảnh: NASA/JPL-Caltech/SETI Institute (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 55
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khí quyển hiđrô: đẩy mép ngoài ra xa",
+      "html": "<p>Mép ngoài của vùng sống được bị giới hạn bởi sự ngưng tụ của CO₂ và tán xạ Rayleigh. Hiđrô phân tử không ngưng tụ ở nhiệt độ này, và nhờ hấp thụ do va chạm (collision-induced absorption) nó trở thành khí nhà kính hiệu quả. Pierrehumbert và Gaidos (2011) tính rằng một hành tinh 3 lần khối lượng Trái Đất với 40 bar H₂ thuần có thể giữ bề mặt ở 280 K tới 10 AU quanh một sao kiểu G, miễn là có khí quyển nguyên thủy dày và từ trường giữ được nó. Ramirez và Kaltenegger (2017) xét H₂ do núi lửa thải ra, ở nồng độ từ 1% tới 50%: ở mức 50%, dòng bức xạ cần thiết tại mép ngoài giảm khoảng 35–60% tùy loại sao, và khoảng cách quỹ đạo tăng 30–60%.</p><p>Kiểm tra bằng định luật bình phương nghịch đảo. Với Mặt Trời mép ngoài cổ điển là 1,70 AU. Nếu dòng bức xạ cần thiết giảm một nửa (f = 0,5), khoảng cách mới là 1,70 ÷ √(1 − 0,5) = 1,70 × 1,414 ≈ <strong>2,4 AU</strong>, khớp với con số 2,4 AU họ nêu cho Hệ Mặt Trời (khoảng vị trí vành đai tiểu hành tinh).</p><p>Hai lưu ý quan trọng: H₂ thoát nhanh ra không gian nên cần nguồn bổ sung liên tục, và các tính toán đều là mô hình 1D không có mây. Nên đây là khả năng chứ không phải điều đã được quan sát.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "\"Những thế giới ngoài vùng sống được thì không thể sống được.\" Sai: Enceladus và Europa có đại dương lỏng, nhưng nhận ít ánh sáng, và chỉ có sự nung nóng thủy triều giúp chúng duy trì. Ngược lại, \"có đại dương ngầm tức là có sự sống\" cũng sai: chưa có bằng chứng nào về sự sống ở đó. Và \"vùng sống được là ranh giới của sự sống\" cũng không đúng: nó chỉ là vùng mà ta có thể đo được nước lỏng bề mặt từ xa, và nằm trong một giả định về khí quyển; ngay cả khi đúng vị trí, hành tinh vẫn có thể là sa mạc đá, như Sao Hỏa."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Europa rồi Enceladus. Quan sát khoảng cách của hai mặt trăng này tới Sao Mộc và Sao Thổ, và quỹ đạo của hai hành tinh khổng lồ ấy xa Mặt Trời thế nào so với dải vùng sống được. Chú ý chúng nhỏ ra sao so với hành tinh chủ, vì chính sự gần hành tinh chủ mới sinh ra thủy triều."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Vùng sống được là chiến lược tìm kiếm dựa trên nước lỏng bề mặt và khí quyển Trái Đất; nó bỏ sót đại dương ngầm và các khí quyển khác, nên có âm tính giả, và cũng cho dương tính giả.",
+        "Nhiệt thủy triều h ∝ a^(−15/2) e²: ví dụ hành tinh cỡ Trái Đất ở 0,1 AU với e = 0,1 cho h ≈ 0,96 W/m², gấp khoảng 10 lần dòng nhiệt Trái Đất (0,09 W/m²) và bằng khoảng một nửa Io (2 W/m²).",
+        "Enceladus phát ra 15,8 GW, gấp khoảng 11 lần dự đoán (1,1 GW thủy triều + 0,3 GW phóng xạ); các phát hiện về silica, hữu cơ, hiđrô ủng hộ môi trường thủy nhiệt nhưng chưa có bằng chứng sự sống.",
+        "H₂ trong khí quyển có thể đẩy mép ngoài từ 1,70 tới khoảng 2,4 AU (Ramirez và Kaltenegger 2017), hoặc tới 10 AU trong ca cực đoan của Pierrehumbert và Gaidos, nhưng đây là kết quả mô hình."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Photojournal, Enceladus the Powerhouse (PIA13891): <a href=\"https://science.nasa.gov/photojournal/enceladus-the-powerhouse/\">https://science.nasa.gov/photojournal/enceladus-the-powerhouse/</a></li><li>NASA Science, Enceladus: <a href=\"https://science.nasa.gov/saturn/moons/enceladus/\">https://science.nasa.gov/saturn/moons/enceladus/</a></li><li>Barnes et al. 2009, Tidal Limits to Planetary Habitability: <a href=\"https://arxiv.org/abs/0906.1785\">https://arxiv.org/abs/0906.1785</a></li><li>Pierrehumbert và Gaidos 2011, Hydrogen Greenhouse Planets Beyond the Habitable Zone: <a href=\"https://arxiv.org/abs/1105.0021\">https://arxiv.org/abs/1105.0021</a></li><li>Ramirez và Kaltenegger 2017, A Volcanic Hydrogen Habitable Zone: <a href=\"https://arxiv.org/abs/1702.08618\">https://arxiv.org/abs/1702.08618</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Photojournal — Enceladus the Powerhouse (PIA13891)",
+      "url": "https://science.nasa.gov/photojournal/enceladus-the-powerhouse/"
+    },
+    {
+      "label": "NASA Science — Enceladus",
+      "url": "https://science.nasa.gov/saturn/moons/enceladus/"
+    },
+    {
+      "label": "Barnes et al. 2009 — Tidal Limits to Planetary Habitability",
+      "url": "https://arxiv.org/abs/0906.1785"
+    },
+    {
+      "label": "Pierrehumbert & Gaidos 2011 — Hydrogen Greenhouse Planets Beyond the Habitable Zone",
+      "url": "https://arxiv.org/abs/1105.0021"
+    },
+    {
+      "label": "Ramirez & Kaltenegger 2017 — A Volcanic Hydrogen Habitable Zone",
+      "url": "https://arxiv.org/abs/1702.08618"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 2042
+}

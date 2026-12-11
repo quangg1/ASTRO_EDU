@@ -1,0 +1,133 @@
+{
+  "id": "exoplanets-worlds__exoplanet-atmospheres__researcher__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dấu hiệu sinh học xuất hiện trên một sao chổi",
+      "html": "<p>Dimethyl sulfide (DMS) từng được xem là dấu hiệu sinh học rất vững: trên Trái Đất, DMS trong khí quyển đến từ hoạt động sinh học ở biển, và người ta chưa tìm được nguồn phi sinh học tự nhiên nào cho nó. Rồi năm 2024, Hänni và cộng sự phân tích lại phổ khối của tàu Rosetta và thấy DMS trong bụi khí của sao chổi 67P/Churyumov–Gerasimenko, với lượng khoảng 0,13 ± 0,04% so với methanol — ở một vật thể không có sự sống. Bằng chứng này chưa chứng minh DMS có thể tích tụ trong khí quyển hành tinh, nhưng nó phá vỡ giả định “DMS = sinh học” đúng lúc DMS được bàn tới cho K2-18 b.</p><p>Bài này xử lý vấn đề tổng quát hơn: khi một phân tử xuất hiện trong <strong>quang phổ hấp thu</strong> của một khí quyển, cần chứng minh những gì trước khi gọi nó là bio-signature (dấu hiệu sinh học), và false positive (dương tính giả) có thể đến từ đâu — từ vật lý của hành tinh hay từ chính dữ liệu.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phân biệt ba lớp “dương tính giả”: tín hiệu không có thật, nhận diện sai phân tử, và nguồn phi sinh học.",
+        "Viết được dạng odds của định lý Bayes cho giả thuyết có sự sống và tính hệ số “look-elsewhere” khi thử nhiều phân tử.",
+        "Nêu các cơ chế tạo O₂ và DMS không do sinh vật, kèm số liệu từ tài liệu.",
+        "Đọc một tuyên bố như DMS ở K2-18 b với thang bằng chứng thay vì con số σ riêng lẻ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ba câu hỏi trước khi gọi tên sự sống",
+      "html": "<p><strong>1. Tín hiệu có thật không?</strong> Phép quan sát truyền qua dùng <strong>quang phổ học</strong> ở mức vài chục đến vài trăm ppm, nên nhiễu dụng cụ, nhiễu sao và lựa chọn xử lý dữ liệu có thể tạo ra đặc trưng giả. Stevenson và cộng sự (2025) đặt đây làm câu hỏi đầu tiên trong khung “tiêu chuẩn bằng chứng” gồm năm câu hỏi, rồi chỉ ra rằng phổ MIRI của K2-18 b rất dễ bị ảnh hưởng bởi nhiễu hệ thống chưa được giải quyết.</p><p><strong>2. Đúng là phân tử đó không?</strong> Nhiều phân tử hữu cơ có dải hấp thu chồng lấn. Luque và cộng sự (2025) thấy ethane (và các phân tử có nhóm methyl khác) khớp dữ liệu K2-18 b tương đương DMS/DMDS; Stevenson và cộng sự thấy DMS và C₂H₄ gần như hoán đổi được. Đây là suy biến của retrieval được nêu ở bài trước, nay áp dụng cho nhận diện phân tử.</p><p><strong>3. Có nguồn phi sinh học không?</strong> Ngay cả khi phát hiện đúng, ta phải loại trừ các quá trình địa hóa, quang hóa và thoát khí tạo ra cùng chất ấy. Catling và cộng sự (2018) đề xuất khung gồm bốn phần: mô tả sao và hệ hành tinh; mô tả khí hậu và nội thất để đánh giá khả năng ở được; xét tín hiệu trong bối cảnh môi trường; và loại trừ dương tính giả. Kết quả được diễn đạt thành xác suất hậu nghiệm, ánh xạ vào năm mức tin cậy từ “rất có khả năng” (90–100%) đến “rất khó” (≤10%) là hành tinh có sinh vật.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Odds Bayes cho giả thuyết có sự sống và xác suất của dữ liệu dưới các kịch bản phi sinh học",
+      "latex": "\\begin{gathered} \\dfrac{P(\\mathrm{life}\\mid D)}{P(\\mathrm{abio}\\mid D)}=\\dfrac{P(D\\mid\\mathrm{life})}{P(D\\mid\\mathrm{abio})}\\cdot\\dfrac{P(\\mathrm{life})}{P(\\mathrm{abio})} \\\\ P(D\\mid\\mathrm{abio})=\\sum_{k} P(D\\mid A_k)\\,P(A_k) \\\\ p_N = 1-(1-p)^{N} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc các đại lượng",
+      "html": "<p>D là dữ liệu quan sát. Vế trái là tỉ lệ cược sau khi có dữ liệu; thừa số đầu là Bayes factor (dữ liệu “ưa” sinh học bao nhiêu lần so với phi sinh học), thừa số sau là odds tiên nghiệm. Mẫu số P(D | abio) phải cộng <em>mọi</em> kịch bản phi sinh học A<sub>k</sub> — gồm nguồn hóa học, thiết bị và nhiễu thống kê — nên bỏ sót một kịch bản (ví dụ DMS từ sao chổi) làm mẫu số bị đánh giá thấp và đẩy odds lên sai. Dòng cuối là xác suất ít nhất một lần dương tính giả cục bộ trong N lần thử độc lập, khi mỗi lần có p-value cục bộ p.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ bằng số: look-elsewhere và odds",
+      "html": "<p><strong>Look-elsewhere.</strong> Một tín hiệu 3σ hai phía có p ≈ 0,0027. Nếu ta đã thử N = 20 phân tử hoặc dải bước sóng độc lập, xác suất để <em>ít nhất một</em> trong số đó đạt 3σ chỉ do nhiễu là p<sub>20</sub> = 1 − (1 − 0,0027)²⁰ ≈ <strong>5,3%</strong>, tương đương chỉ khoảng 1,9σ toàn cục. Với N = 50, p<sub>50</sub> ≈ 12,6% (khoảng 1,5σ). Khi thử càng nhiều ứng viên, một đỉnh 3σ “đẹp” càng ít nói lên điều gì. (Giả sử các lần thử độc lập; thực tế các lần thử tương quan với nhau, nên số lần thử độc lập hiệu dụng nằm giữa 1 và N.)</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Xác suất có ít nhất một tín hiệu 3σ giả khi thử N ứng viên độc lập — f(x) tính bằng %",
+      "sliderMin": 1,
+      "sliderMax": 100,
+      "sliderStep": 1,
+      "sliderFormula": "100*(1-Math.pow(1-0.0027,x))",
+      "sliderLabel": "Số ứng viên phân tử/dải đã thử (N)",
+      "sliderUnit": "% xác suất dương tính giả toàn cục"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Odds sau khi xét tiên nghiệm",
+      "html": "<p>Giả sử (số minh hoạ, không phải đo thật) dữ liệu ưa giả thuyết sinh học hơn toàn bộ các kịch bản phi sinh học 10 lần (Bayes factor = 10) — một mức hào phóng. Nếu odds tiên nghiệm là 1 : 100 thì odds hậu nghiệm = 10 × (1 ÷ 100) = 1 : 10, tức xác suất sinh học ≈ 9%. Nếu tiên nghiệm là 1 : 1000 thì odds hậu nghiệm là 1 : 100, xác suất ≈ 1%. Cùng dữ liệu nhưng kết luận khác hẳn vì prior; đó là lý do Catling và cộng sự nhấn mạnh việc nêu rõ các giả định và cập nhật theo từng bước, thay vì nói “phát hiện sự sống”.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Thực vật phù du, nguồn DMS trên Trái Đất",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001985/GSFC_20171208_Archive_e001985~medium.jpg",
+      "caption": "Thực vật phù du nở hoa ở biển Barents, ảnh vệ tinh ngày 31/8/2010. Trên Trái Đất, DMS trong khí quyển chủ yếu sinh ra từ hoạt động sinh học ở biển. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 65
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dương tính giả từ vật lý: ôxi và cân bằng hóa học",
+      "html": "<p><strong>O₂ phi sinh học.</strong> Luger và Barnes (2015) tính rằng hành tinh đá trong vùng ở được của sao lùn M có thể trải qua hàng trăm triệu năm ở trạng thái nhà kính tăng tốc khi sao còn tiền dãy chính. Hơi nước bị quang phân và hiđrô thoát đi, để lại ôxi: tốc độ tích tụ khoảng 5 bar/triệu năm với hành tinh cỡ Trái Đất (đến khoảng 25 bar/triệu năm với siêu Trái Đất), và nếu bể hấp thụ ôxi ở bề mặt yếu thì có thể thành hàng trăm đến hàng nghìn bar. Ví dụ ước tính của họ: GJ 667C c có thể tích tụ khoảng 2.000 bar O₂ sau khi mất tới 10 đại dương. So với áp suất riêng phần O₂ của Trái Đất khoảng 0,21 bar, đó gấp gần 10⁴ lần; và nếu không có bể hấp thụ, ở tốc độ 5 bar/triệu năm chỉ cần 0,21 ÷ 5 ≈ 0,042 triệu năm, tức khoảng 42.000 năm, để đạt mức O₂ của Trái Đất.</p><p>Harman và cộng sự (2015) thấy O₂ sinh từ quang phân CO₂ khó đạt mức đo được quanh sao F và G, nhưng có thể tích tụ quanh sao K và đặc biệt sao M do bức xạ cực tím gần thấp, với điều kiện sự tái kết hợp CO + O₂ trong đại dương chậm và các bể hấp thụ nhỏ.</p><p><strong>Âm tính giả.</strong> Ngược lại, Meadows và cộng sự (2018) lưu ý rằng chính Trái Đất giữ O₂ ở mức thấp “vài tỉ năm” dù đã có quang hợp, vì các nguồn và bể hấp thụ cân bằng nhau. Một thế giới có sự sống vẫn có thể không có O₂ dày: O₂ là dấu hiệu mạnh nhưng phụ thuộc bối cảnh, nên mục tiêu cần được chọn sao cho giảm nguy cơ cả dương tính lẫn âm tính giả.</p><p><strong>Mất cân bằng hóa học.</strong> Wogan và Catling (2020) mô hình hóa khí quyển–đại dương Trái Đất có và không có sinh vật. Họ kết luận mất cân bằng lớn giữa H₂ và CO₂ (hoặc CO và nước) ở một hành tinh còn “tiền sinh” là <em>phản</em> dấu hiệu sinh học vì vi sinh vật sẽ tiêu thụ chúng, trong khi hỗn hợp O₂ + N₂ + nước lỏng với chút CH₄ của Trái Đất hiện đại là dấu hiệu tốt vì nó cần rào năng lượng sinh học mới vượt qua. Kết luận của họ: cùng một mức mất cân bằng có thể báo hiệu hành tinh “chết” hoặc “sống” tuỳ bối cảnh.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ca nghiên cứu: DMS ở K2-18 b",
+      "html": "<p>K2-18 b là sub-Neptune ôn hòa (khoảng 250 K). Năm 2023, phổ NIRISS+NIRSpec của Madhusudhan và cộng sự cho CH₄ (5σ) và CO₂ (3σ) và một dấu hiệu DMS còn rất yếu (Hänni và cộng sự mô tả là 1–2,4σ). Năm 2025, phổ MIRI (6–12 µm) khác phẳng 3,4σ và ủng hộ DMS và/hoặc DMDS ở mức 3σ, với tỉ lệ ít nhất một chất khoảng 10 ppmv trở lên; chính nhóm này nói cần thêm quan sát và nghiên cứu về tiết diện và nguồn phi sinh học.</p><p>Phản biện độc lập tập trung đúng vào ba câu hỏi ở trên. Schmidt và cộng sự dùng 60 cách xử lý và hơn 250 retrieval, giữ CH₄ (~4σ), không thấy bằng chứng đáng tin cho CO₂ hay DMS, và cho rằng phổ khớp với một mini-Neptune nghèo ôxi mà không cần đại dương nước hay sự sống. Luque và cộng sự: bằng chứng cho DMS/DMDS không đủ; cần thêm khoảng 25 lần MIRI transit. Stevenson và cộng sự: kết quả phụ thuộc cách gộp kênh, 87,5% retrieval với cách gộp ưa thích của họ không ủng hộ DMS, nên không có bằng chứng thống kê đáng kể cho dấu hiệu sinh học. Hu và cộng sự (2025) dùng thêm bốn lần quan sát NIRSpec để khẳng định CH₄ và CO₂ cùng khả năng một nội thất giàu nước, không phải DMS. Hänni và cộng sự thì bổ sung chiều thứ ba: ngay cả khi DMS có thật, nguồn phi sinh học chưa thể loại trừ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Thang bằng chứng thay cho một con số σ",
+      "html": "<p>Green và cộng sự (2021) đề xuất thang CoLD gồm bảy mức tin cậy về phát hiện sự sống, giống thang Torino với va chạm tiểu hành tinh: mức 1 là phát hiện ban đầu một dấu hiệu sinh học tiềm năng; các mức cao hơn đòi hỏi loại trừ giải thích phi sinh học và có bằng chứng theo dõi liên kết tín hiệu với sự sống. Thang này chưa được áp dụng rộng rãi, nhưng nó cho thấy một số σ riêng lẻ không phải đơn vị bằng chứng: một kết quả 3σ có thể chỉ ở những mức đầu nếu chưa trả lời được ba câu hỏi trên.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Phát hiện 3σ nghĩa là có 99,7% khả năng chất đó có thật.” Không: p-value không phải xác suất giả thuyết đúng, và 3σ cục bộ giảm rõ rệt khi tính số lần đã thử (ví dụ còn khoảng 1,9σ khi thử 20 ứng viên). “Một chất chỉ sinh vật tạo ra được.” Không: DMS đã được thấy trên sao chổi, O₂ có thể tích tụ phi sinh học quanh sao M, và Trái Đất sống mà từng ít O₂. “Chưa chứng minh được sự sống nghĩa là hành tinh không có sự sống.” Cũng sai: thiếu bằng chứng vững chưa phải bằng chứng thiếu vắng."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Gọi một phân tử là bio-signature cần ba bước: tín hiệu có thật, đúng phân tử, và loại trừ nguồn phi sinh học trong bối cảnh hành tinh.",
+        "Odds hậu nghiệm = Bayes factor × odds tiên nghiệm; mẫu số phải gồm mọi kịch bản phi sinh học và nhiễu hệ thống.",
+        "Dương tính giả có thật: O₂ phi sinh học quanh sao M (hàng trăm đến hàng nghìn bar theo mô hình), DMS trên sao chổi 67P; âm tính giả cũng có (Trái Đất từng ít O₂).",
+        "K2-18 b: CH₄ được nhiều nhóm xác nhận, còn DMS/DMDS đang tranh luận, nhiều phân tích độc lập cho rằng bằng chứng chưa đủ; thang CoLD nhắc ta rằng σ chưa là bằng chứng sự sống."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Catling và cộng sự 2018 — Exoplanet biosignatures: a framework for their assessment: <a href=\"https://arxiv.org/abs/1705.06381\">https://arxiv.org/abs/1705.06381</a></li><li>Meadows và cộng sự 2018 — Understanding oxygen as a biosignature in the context of its environment: <a href=\"https://arxiv.org/abs/1705.07560\">https://arxiv.org/abs/1705.07560</a></li><li>Luger và Barnes 2015 — Extreme water loss and abiotic O2 buildup on planets in the habitable zones of M dwarfs: <a href=\"https://arxiv.org/abs/1411.7412\">https://arxiv.org/abs/1411.7412</a></li><li>Hänni và cộng sự 2024 — Evidence for abiotic dimethyl sulfide in cometary matter: <a href=\"https://arxiv.org/abs/2410.08724\">https://arxiv.org/abs/2410.08724</a></li><li>Stevenson và cộng sự 2025 — K2-18b does not meet the standards of evidence for life: <a href=\"https://arxiv.org/abs/2508.05961\">https://arxiv.org/abs/2508.05961</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Catling và cộng sự 2018 — Exoplanet biosignatures: a framework for their assessment",
+      "url": "https://arxiv.org/abs/1705.06381"
+    },
+    {
+      "label": "Meadows và cộng sự 2018 — Understanding oxygen as a biosignature in the context of its environment",
+      "url": "https://arxiv.org/abs/1705.07560"
+    },
+    {
+      "label": "Luger và Barnes 2015 — Extreme water loss and abiotic O2 buildup on planets in the habitable zones of M dwarfs",
+      "url": "https://arxiv.org/abs/1411.7412"
+    },
+    {
+      "label": "Hänni và cộng sự 2024 — Evidence for abiotic dimethyl sulfide in cometary matter",
+      "url": "https://arxiv.org/abs/2410.08724"
+    },
+    {
+      "label": "Stevenson và cộng sự 2025 — K2-18b does not meet the standards of evidence for life",
+      "url": "https://arxiv.org/abs/2508.05961"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1995
+}

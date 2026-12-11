@@ -1,0 +1,178 @@
+{
+  "id": "exoplanets-worlds__famous-exoplanets__researcher__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bao nhiêu ngôi sao có một Trái Đất?",
+      "html": "<p>Đây là con số mà các kế hoạch kính thiên văn đắt nhất của thiên văn học phụ thuộc vào: <strong>η<sub>⊕</sub></strong> (eta-Trái Đất), số <strong>hành tinh dạng Trái Đất</strong> trung bình trên mỗi ngôi sao nằm trong vùng ở được. Câu trả lời tốt nhất hiện nay từ dữ liệu Kepler không phải một con số, mà là một khoảng: từ khoảng 0,37 đến 0,88 hành tinh mỗi sao tuỳ định nghĩa, với khoảng tin cậy 68% rộng thêm nhiều lần so với vậy. Tại sao một đại lượng tưởng như đơn giản lại khó đo đến thế, và vì sao các phép ước lượng khác nhau lại không mâu thuẫn với nhau?</p><p>Bài này mổ xẻ định nghĩa, phương pháp và các nguồn bất định, bằng các ví dụ tính số có thể kiểm lại bằng máy tính.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Ba lựa chọn định nghĩa quyết định giá trị của η⊕: khoảng bán kính, định nghĩa vùng ở được và mẫu sao.",
+        "Vì sao phải ngoại suy độ đầy đủ của Kepler ra chu kỳ dài, và đóng góp của ngoại suy đó vào khoảng 0,37–0,60.",
+        "Cách sai số Poisson từ số ít hành tinh phát hiện được chi phối độ bất định, kèm ví dụ tính số.",
+        "Các ước lượng chính từ 2013 đến 2021 (Petigura, Dressing, Hsu, Bryson) và vì sao chúng khó so sánh trực tiếp."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Định nghĩa η⊕ và vùng ở được",
+      "html": "<p>Bryson và cộng sự (2021) định nghĩa η<sub>⊕</sub> là tần suất xuất hiện, trong <em>vùng ở được</em> (HZ), của các hành tinh có bán kính 0,5–1,5 R<sub>⊕</sub> quanh sao dãy chính có nhiệt độ hiệu dụng 4800–6300 K (các sao loại G và K). Ranh giới HZ được xác định theo thông lượng bức xạ sao, phụ thuộc loại sao, thay vì khoảng cách cố định. Với Mặt Trời, mô hình khí hậu một chiều không mây của Kopparapu và cộng sự (2013) cho HZ bảo thủ từ 0,99 AU (mất nước) đến 1,70 AU (hiệu ứng nhà kính cực đại); mô hình không có mây, nên ranh giới thực có thể rộng hơn. Phiên bản “lạc quan” dùng ranh giới rộng hơn (trong các nghiên cứu cùng loại, thường dựa trên giới hạn kiểu Sao Kim gần đây và Sao Hỏa sớm).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Từ thông lượng đến khoảng cách và chu kỳ; định nghĩa η⊕",
+      "latex": "\\begin{gathered} a_{\\mathrm{HZ}}=\\sqrt{\\dfrac{L_\\star/L_\\odot}{S_{\\mathrm{eff}}}}\\ \\text{AU} \\qquad P=\\sqrt{\\dfrac{a^{3}}{M_\\star/M_\\odot}}\\ \\text{yr} \\\\ \\eta_\\oplus=\\int_{0.5}^{1.5}\\int_{P_{\\mathrm{in}}(\\star)}^{P_{\\mathrm{out}}(\\star)}\\dfrac{\\partial^{2} f}{\\partial\\ln P\\,\\partial R}\\,d\\ln P\\,dR \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: HZ của Mặt Trời nằm ở chu kỳ nào?",
+      "html": "<p>Ở dòng thứ nhất, S<sub>eff</sub> là thông lượng tới hạn (tính theo thông lượng Trái Đất nhận) tại mép HZ; trong tích phân, R tính theo R<sub>⊕</sub> và hàm f là số hành tinh trên mỗi sao. Với Mặt Trời (L = 1, M = 1) và các mép của Kopparapu, a = 0,99 AU cho P = 0,99<sup>3/2</sup> ≈ 0,985 năm ≈ <strong>360 ngày</strong>; a = 1,70 AU cho P = 1,70<sup>3/2</sup> ≈ 2,217 năm ≈ <strong>810 ngày</strong>. Kepler quan sát khoảng bốn năm và cần ít nhất ba sự đi qua, nên phần lớn HZ của một sao giống Mặt Trời nằm ở rìa hoặc ngoài vùng mà phép đo độ đầy đủ DR25 còn đáng tin cậy. Đó là lý do phải <strong>ngoại suy</strong>.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Mảng trời Kepler quan sát trong Thiên Nga và Thiên Cầm",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA11984/PIA11984~medium.jpg",
+      "caption": "Toàn bộ trường nhìn của Kepler, một vùng sao trải rộng khoảng 100 độ vuông trong chòm Thiên Nga và Thiên Cầm. Ảnh: NASA/Ames/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phương pháp: từ ít hành tinh đến một tần suất",
+      "html": "<p>Petigura, Howard và Marcy (2013) phân tích 42.557 sao Kepler có nhiễu quang trắc thấp nhất, phát hiện 603 hành tinh, trong đó 10 hành tinh có bán kính 1–2 R<sub>⊕</sub> nhận thông lượng không quá 4 lần Trái Đất. Bằng cách bơm các sự đi qua giả lập để đo độ đầy đủ, họ ước tính 11 ± 4% sao giống Mặt Trời có một hành tinh cỡ Trái Đất như vậy. Họ cũng thấy tần suất hành tinh cỡ Trái Đất gần như không đổi theo chu kỳ trong các khoảng lnP bằng nhau cho đến khoảng 200 ngày, và ngoại suy ra 5,7 (+1,7/−2,2)% sao có hành tinh cỡ Trái Đất ở chu kỳ 200–400 ngày.</p><p>Cơ chế của phép tính nằm ở “ước lượng nghịch đảo hiệu suất”: mỗi hành tinh phát hiện được đại diện cho 1/(p<sub>tr</sub>·c) hành tinh trong quần thể, với p<sub>tr</sub> là xác suất hình học đi qua và c là độ đầy đủ.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Ước lượng nghịch đảo hiệu suất và sai số Poisson",
+      "latex": "\\begin{gathered} \\eta=\\dfrac{1}{N_\\star}\\sum_{i=1}^{n}\\dfrac{1}{p_{\\mathrm{tr},i}\\,c_i} \\qquad \\dfrac{\\sigma_\\eta}{\\eta}\\approx\\dfrac{1}{\\sqrt{n}} \\\\ f_{[P_2,P_3]}\\approx f_{[P_1,P_2]}\\,\\dfrac{\\ln(P_3/P_2)}{\\ln(P_2/P_1)} \\ \\ (\\text{mật độ phẳng theo }\\ln P) \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính số: kiểm lại con số 11%",
+      "html": "<p>Lấy N<sub>⋆</sub> = 42.557 và n = 10 hành tinh. Giả định (để minh hoạ, không phải giá trị trong bài báo) p<sub>tr</sub> trung bình ≈ 0,007 (tương ứng a ≈ 0,66 AU quanh sao giống Mặt Trời) và độ đầy đủ trung bình c ≈ 0,3. Khi đó η ≈ 10 / (42.557 × 0,007 × 0,3) = 10 / 89,4 ≈ <strong>0,11</strong>, đúng cỡ 11%. Sai số Poisson 1/√10 ≈ 32%, tức ±3,5 điểm phần trăm, sát với ±4% mà tác giả công bố. Bài học: với chỉ vài hành tinh phát hiện, độ bất định thống kê đã lớn, chưa kể độ bất định của c.</p><p>Ví dụ ngoại suy: nếu có 0,11 hành tinh mỗi sao trong khoảng 129–365 ngày (ứng với thông lượng 4–1 lần Trái Đất, ln(365/129) ≈ 1,04) và mật độ phẳng theo lnP, thì khoảng 365–810 ngày (ln ≈ 0,80) cho thêm 0,11 × 0,80/1,04 ≈ 0,085. Giả định “phẳng” này chính là một nguồn bất định lớn.</p><p>Kéo thanh trượt để xem sai số tương đối giảm chậm thế nào theo số hành tinh phát hiện n.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Sai số Poisson tương đối (%) theo số hành tinh phát hiện n",
+      "sliderMin": 1,
+      "sliderMax": 200,
+      "sliderStep": 1,
+      "sliderFormula": "100/Math.sqrt(x)",
+      "sliderLabel": "Số hành tinh phát hiện n",
+      "sliderUnit": "hành tinh"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bryson 2021 và các ước lượng khác",
+      "html": "<p>Bryson và cộng sự (2021) dùng danh mục Kepler DR25 với tính chất sao từ Gaia, phân tích bằng hai cách (hàm hợp lý Poisson theo phương pháp Bayes và tính toán Bayes xấp xỉ) và thu được kết quả tương đồng, đã hiệu chỉnh độ đầy đủ và độ tin cậy. Với HZ bảo thủ, η<sub>⊕</sub> = 0,37 (+0,48/−0,21) đến 0,60 (+0,90/−0,36); với HZ lạc quan, 0,58 (+0,73/−0,33) đến 0,88 (+1,28/−0,51) hành tinh mỗi sao (khoảng tin cậy 68%). Hai đầu mỗi khoảng ứng với hai giả định cực đoan khi ngoại suy độ đầy đủ ra ngoài chu kỳ có dữ liệu. Khoảng tin cậy lớn đến mức giá trị bảo thủ có thể từ 0,16 đến 1,50 hành tinh mỗi sao, vì số hành tinh nhỏ trong HZ được phát hiện rất ít. Từ đó họ ước tính, với độ tin cậy 95%, hành tinh đá trong HZ gần nhất quanh sao G và K nằm trong khoảng 6 pc, và có khoảng 4 hành tinh như vậy trong phạm vi 10 pc quanh Mặt Trời.</p><p>Các nghiên cứu khác dùng định nghĩa khác. Hsu và cộng sự (2019) cho giới hạn trên 0,27 hành tinh mỗi sao FGK cho hành tinh 0,75–1,5 R<sub>⊕</sub> với chu kỳ 237–500 ngày (phân vị 84%), và lưu ý giá trị thật có thể thấp hơn khoảng hai lần vì nhiễm dương tính giả. Với sao lùn M, Dressing và Charbonneau (2015) ước tính 0,16 hành tinh cỡ Trái Đất (1–1,5 R<sub>⊕</sub>) mỗi sao trong HZ bảo thủ, còn Hsu, Ford và Terrien (2020, <a href=\"https://arxiv.org/abs/2002.02573\">arXiv:2002.02573</a>) cho 0,33 (+0,10/−0,12) cho 0,75–1,5 R<sub>⊕</sub>, và kết luận rằng hầu hết, có thể là tất cả, sao lùn M loại sớm có hệ hành tinh.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Ước lượng tần suất hành tinh cỡ Trái Đất/đá trong vùng ở được (hành tinh/sao) — định nghĩa khác nhau",
+      "caption": "Nguồn: Petigura 2013 (PNAS), Dressing và Charbonneau 2015, Hsu và cộng sự 2020, Stark và cộng sự 2024, Bryson và cộng sự 2021. Mỗi cột có bán kính, định nghĩa HZ và loại sao khác nhau; cột Bryson là cận dưới/trên của khoảng giá trị trung tâm, không phải sai số.",
+      "chartData": [
+        {
+          "x": "Petigura 2013",
+          "y": 0.11
+        },
+        {
+          "x": "Dressing 2015 (M)",
+          "y": 0.16
+        },
+        {
+          "x": "Stark 2024 (giả định HWO)",
+          "y": 0.24
+        },
+        {
+          "x": "Hsu 2020 (M)",
+          "y": 0.33
+        },
+        {
+          "x": "Bryson 2021 bảo thủ, thấp",
+          "y": 0.37
+        },
+        {
+          "x": "Bryson 2021 lạc quan, thấp",
+          "y": 0.58
+        },
+        {
+          "x": "Bryson 2021 bảo thủ, cao",
+          "y": 0.6
+        },
+        {
+          "x": "Bryson 2021 lạc quan, cao",
+          "y": 0.88
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao các con số khác nhau, và hệ quả cho các sứ mệnh",
+      "html": "<p>Các con số ở biểu đồ không mâu thuẫn mà trả lời các câu hỏi khác nhau: Petigura chỉ đếm hành tinh 1–2 R<sub>⊕</sub> với thông lượng 1–4 lần Trái Đất (khác mức 0,5–1,5 R<sub>⊕</sub> và định nghĩa HZ của Bryson); các ước lượng sao lùn M dùng HZ theo thông lượng cho sao lạnh; còn Stark và cộng sự (2024, <a href=\"https://arxiv.org/abs/2405.19418\">arXiv:2405.19418</a>) chọn η<sub>⊕</sub> = 0,24 cho phần tích phân trên ranh giới của “ứng viên exo-Earth” trong mô phỏng sứ mệnh HWO (đây là giả định đầu vào của họ, không phải một phép đo mới).</p><p>Hệ quả quan trọng: Stark và cộng sự tính rằng độ bất định của η<sub>⊕</sub> chi phối độ bất định của sản lượng sứ mệnh. Với telescope cỡ 6 m, sản lượng kỳ vọng cho một cuộc khảo sát mù là 22,5 ứng viên exo-Earth nếu chỉ tính sai số lấy mẫu hành tinh; xác suất đạt mục tiêu 25 ứng viên là 6% khi tính thêm albedo và bụi hoàng đạo, nhưng 32% khi cộng độ bất định của η<sub>⊕</sub> (vì η<sub>⊕</sub> thực có thể lớn hơn giá trị giả định). Chi tiết thiết kế sứ mệnh được bàn ở bài về thế hệ kính thiên văn kế tiếp.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“η⊕ = 0,37 nghĩa là cứ 100 ngôi sao thì 37 sao có hành tinh sống được.” Không: η⊕ đếm hành tinh có bán kính 0,5–1,5 R⊕ trong vùng ở được theo một mô hình khí hậu, không nói gì về khí quyển hay nước lỏng. Và nó là số hành tinh trung bình mỗi sao, không phải tỉ lệ sao có hành tinh, nên giá trị trên 1 vẫn hợp lệ về nguyên tắc. Một hiểu nhầm khác: “các ước lượng 0,11, 0,24 và 0,37 mâu thuẫn nhau.” Chúng dùng bán kính, vùng ở được và loại sao khác nhau, nên không thể so sánh trực tiếp."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nguồn bất định còn lại",
+      "html": "<p>Ngoài sai số Poisson, ba điểm chính. <strong>Ngoại suy độ đầy đủ</strong>: số hành tinh nhỏ ở chu kỳ dài quá ít, nên hai giả định cực đoan cho kết quả cách nhau khoảng 1,6 lần (0,37 và 0,60). <strong>Độ tin cậy danh mục</strong>: ở tín hiệu thấp, chu kỳ 200–500 ngày, độ tin cậy DR25 chỉ khoảng 50%, nên Hsu và cộng sự cảnh báo giá trị thật có thể thấp hơn. <strong>Bán kính không đồng nghĩa với thành phần</strong>: giới hạn 1,5 R<sub>⊕</sub> chỉ là ngưỡng thống kê cho hành tinh đá, từng hành tinh vẫn có thể có lớp khí dày. Kepler vẫn là bộ dữ liệu thống kê đủ lớn duy nhất cho HZ quanh sao giống Mặt Trời; các khảo sát sau này (như TESS, thiên về chu kỳ ngắn, hay đo vận tốc dài quanh sao gần) bổ sung từ những hướng khác.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "η⊕ phụ thuộc định nghĩa: Bryson 2021 dùng 0,5–1,5 R⊕, sao 4800–6300 K, HZ bảo thủ hoặc lạc quan; kết quả 0,37–0,60 (bảo thủ) và 0,58–0,88 (lạc quan) hành tinh mỗi sao.",
+        "Khoảng tin cậy 68% rất rộng (ví dụ 0,16–1,50 cho HZ bảo thủ) vì chỉ có rất ít hành tinh nhỏ phát hiện trong HZ; sai số Poisson ≈ 1/√n.",
+        "Hai hướng ngoại suy độ đầy đủ ra chu kỳ dài cho hai đầu của mỗi khoảng; HZ của Mặt Trời tương ứng chu kỳ 360–810 ngày, vượt xa vùng thử nghiệm đầy đủ của Kepler.",
+        "Các ước lượng khác nhau (0,11 đến 0,88) khó so sánh vì khác bán kính, HZ và loại sao; η⊕ chi phối xác suất đạt mục tiêu 25 ứng viên exo-Earth của sứ mệnh tương lai."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Bryson và cộng sự 2021, The Occurrence of Rocky Habitable Zone Planets Around Solar-Like Stars from Kepler Data: <a href=\"https://arxiv.org/abs/2010.14812\">https://arxiv.org/abs/2010.14812</a></li><li>Petigura, Howard và Marcy 2013, Prevalence of Earth-size planets orbiting Sun-like stars: <a href=\"https://arxiv.org/abs/1311.6806\">https://arxiv.org/abs/1311.6806</a></li><li>Hsu, Ford, Ragozzine và Ashby 2019, Occurrence Rates of Planets Orbiting FGK Stars: <a href=\"https://arxiv.org/abs/1902.01417\">https://arxiv.org/abs/1902.01417</a></li><li>Dressing và Charbonneau 2015 (sao lùn M): <a href=\"https://arxiv.org/abs/1501.01623\">https://arxiv.org/abs/1501.01623</a></li><li>Kopparapu và cộng sự 2013, Habitable Zones Around Main-Sequence Stars: <a href=\"https://arxiv.org/abs/1301.6674\">https://arxiv.org/abs/1301.6674</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Bryson et al. 2021 — The Occurrence of Rocky Habitable Zone Planets Around Solar-Like Stars from Kepler Data",
+      "url": "https://arxiv.org/abs/2010.14812"
+    },
+    {
+      "label": "Petigura, Howard & Marcy 2013 — Prevalence of Earth-size planets orbiting Sun-like stars",
+      "url": "https://arxiv.org/abs/1311.6806"
+    },
+    {
+      "label": "Hsu et al. 2019 — Occurrence Rates of Planets Orbiting FGK Stars",
+      "url": "https://arxiv.org/abs/1902.01417"
+    },
+    {
+      "label": "Dressing & Charbonneau 2015 — Habitable planets around M dwarfs",
+      "url": "https://arxiv.org/abs/1501.01623"
+    },
+    {
+      "label": "Kopparapu et al. 2013 — Habitable Zones Around Main-Sequence Stars",
+      "url": "https://arxiv.org/abs/1301.6674"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1692
+}

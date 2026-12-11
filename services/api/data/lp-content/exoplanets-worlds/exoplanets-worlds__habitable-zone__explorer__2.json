@@ -1,0 +1,127 @@
+{
+  "id": "exoplanets-worlds__habitable-zone__explorer__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hành tinh nhận ít nắng hơn mà nóng hơn 450 K",
+      "html": "<p>Sao Kim bị mây phản xạ tới 77% ánh sáng Mặt Trời, nên lượng nhiệt nó thực sự hấp thụ chỉ bằng khoảng 62% so với Trái Đất. Vậy mà nhiệt độ bề mặt trung bình của nó là 737 K (464 °C), cao hơn Trái Đất tới hơn 450 K — đủ nóng để nung chảy chì. Chênh lệch ấy không đến từ ánh sáng, mà đến từ <strong>khí quyển (atmosphere)</strong>.</p><p>Bài trước tính vùng sống được từ năng lượng sao mẹ. Mảnh ghép còn thiếu ở đây: cùng lượng nắng, khí quyển có thể làm bề mặt ấm thêm 4 K (Sao Hỏa), 34 K (Trái Đất) hay hơn 500 K (Sao Kim). Cơ chế này quyết định hai mép của vùng sống được nằm ở đâu.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Hiệu ứng nhà kính hoạt động thế nào: khí quyển trong suốt với ánh sáng nhìn thấy nhưng cản bức xạ hồng ngoại.",
+        "Dùng mô hình khí quyển xám đơn giản để ước lượng nhiệt độ bề mặt từ \"độ dày quang học\", và tính độ dày ấy cho Sao Kim, Trái Đất, Sao Hỏa từ số liệu NASA.",
+        "Vì sao nhà kính vừa mở rộng vùng sống được (CO₂, H₂) vừa tạo ra mép trong nguy hiểm (hơi nước, hiệu ứng nhà kính vượt kiểm soát).",
+        "Vì sao hành tinh \"nằm trong vùng sống được\" vẫn có thể là một tảng đá trơ trụi, như quan sát của JWST ở hệ TRAPPIST-1."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hiệu ứng nhà kính: cửa sổ vào mở, cửa sổ ra hẹp",
+      "html": "<p>Ánh sáng Mặt Trời tới chủ yếu ở dải nhìn thấy, mà khí quyển loãng hầu như để nó đi qua. Bề mặt hấp thụ, nóng lên, rồi tự bức xạ lại ở dải <strong>hồng ngoại</strong> (bước sóng vài đến vài chục micromet). Ở dải này, các phân tử như hơi nước, CO₂, CH₄ hấp thụ rất mạnh. Năng lượng không thoát thẳng ra không gian mà bị khí quyển hấp thụ rồi phát lại theo mọi hướng, một phần quay xuống bề mặt.</p><p>Cách nhìn gọn hơn: hành tinh chỉ cân bằng năng lượng khi <em>tầng khí quyển nơi bức xạ hồng ngoại thoát được ra không gian</em> có nhiệt độ bằng nhiệt độ cân bằng T<sub>e</sub>. Khí quyển càng dày về mặt hồng ngoại thì tầng thoát ấy càng cao, và vì nhiệt độ giảm theo độ cao nên bề mặt phía dưới phải nóng hơn để \"nối\" với nó. Nhiệt độ cân bằng (nhiệt độ vật đen) là nhiệt độ nếu không có khí quyển; NASA liệt kê 254,0 K cho Trái Đất, 226,6 K cho Sao Kim, 209,8 K cho Sao Hỏa.</p><p>Hơi nước và CO₂ khác nhau ở điểm then chốt: hơi nước ngưng tụ nên lượng của nó chạy theo nhiệt độ (nóng hơn thì bay hơi nhiều hơn, tăng nhà kính, nóng thêm — vòng phản hồi dương), còn CO₂ không ngưng tụ ở nhiệt độ Trái Đất nên là \"nút điều chỉnh\". Vòng phản hồi của nước là mầm mống của nhà kính vượt kiểm soát ở mép trong.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Sao Kim: hành tinh bọc kín trong mây",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA23791/PIA23791~small.jpg",
+      "caption": "Sao Kim do tàu Mariner 10 chụp khi bay ra xa hành tinh: lớp mây dày che hoàn toàn bề mặt, phản xạ phần lớn ánh sáng Mặt Trời. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 55
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mô hình khí quyển xám và con số cho ba hành tinh",
+      "html": "<p>Mô hình đơn giản nhất coi khí quyển là một lớp \"xám\": hấp thụ hồng ngoại với độ dày quang học tổng cộng τ (không thứ nguyên; τ = 0 là khí quyển trong suốt). Cân bằng năng lượng cho nhiệt độ bề mặt T<sub>s</sub> theo công thức dưới đây, trong đó T<sub>e</sub> là nhiệt độ cân bằng. Đây là mô hình dạy học, bỏ qua đối lưu, mây và sự phụ thuộc bước sóng, nên chỉ cho bậc độ lớn đúng.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Nhiệt độ bề mặt của khí quyển xám",
+      "latex": "T_s = T_e\\left(1+\\tfrac{3}{4}\\tau\\right)^{1/4} \\quad\\Longleftrightarrow\\quad \\tau = \\tfrac{4}{3}\\left[\\left(\\tfrac{T_s}{T_e}\\right)^{4}-1\\right]"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có số liệu: tính τ cho Trái Đất, Sao Kim, Sao Hỏa",
+      "html": "<p>Dùng số liệu bảng thông số hành tinh của NASA (nhiệt độ bề mặt trung bình và nhiệt độ vật đen):</p><ul><li><strong>Trái Đất:</strong> T<sub>s</sub> = 288 K, T<sub>e</sub> = 254,0 K. Tỉ số = 1,134; lũy thừa bốn ≈ 1,653; τ = (4/3) × 0,653 ≈ <strong>0,87</strong>. Nhà kính làm ấm thêm 288 − 254 = 34 K.</li><li><strong>Sao Hỏa:</strong> T<sub>s</sub> ≈ 214 K, T<sub>e</sub> = 209,8 K. Tỉ số ≈ 1,020; lũy thừa bốn ≈ 1,083; τ ≈ <strong>0,11</strong>. Làm ấm thêm chỉ khoảng 4 K, vì khí quyển CO₂ ở đây chỉ khoảng 6 mbar.</li><li><strong>Sao Kim:</strong> T<sub>s</sub> = 737 K, T<sub>e</sub> = 226,6 K. Tỉ số = 3,252; lũy thừa bốn ≈ 111,9; τ = (4/3) × 110,9 ≈ <strong>148</strong>. Làm ấm thêm khoảng 510 K.</li></ul><p>Kiểm tra nhiệt độ cân bằng của Sao Kim: nó nhận 2.601,3 W/m² ở đỉnh khí quyển, albedo Bond 0,77 nên hấp thụ trung bình trên toàn bề mặt cầu là 2.601,3 × (1 − 0,77) ÷ 4 ≈ 150 W/m² (so với 240 W/m² của Trái Đất: 1.361 × 0,706 ÷ 4). Theo định luật Stefan–Boltzmann, T<sub>e</sub> = (150 ÷ 5,67×10⁻⁸)<sup>1/4</sup> ≈ 227 K, khớp với 226,6 K của NASA. Bề mặt vẫn nóng hơn Trái Đất 450 K vì khí quyển 92 bar gồm 96,5% CO₂: áp suất riêng phần CO₂ lớn gấp khoảng 200.000 lần Trái Đất (420 ppm trong 1,014 bar).</p><p>Kéo thanh trượt để xem T<sub>s</sub> đổi theo τ với T<sub>e</sub> = 254 K của Trái Đất: τ ≈ 0,87 cho gần 288 K.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Nhiệt độ bề mặt T_s (K) theo độ dày quang học τ (x), với T_e = 254 K",
+      "sliderMin": 0,
+      "sliderMax": 5,
+      "sliderStep": 0.05,
+      "sliderFormula": "254*Math.pow(1+0.75*x,0.25)",
+      "sliderLabel": "Nhiệt độ bề mặt T_s",
+      "sliderUnit": "K"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhà kính mở rộng và bóp nghẹt vùng sống được",
+      "html": "<p><strong>Mép trong.</strong> Gần sao hơn, đại dương bốc hơi nhiều, hơi nước dày lên và nhà kính mạnh dần. Cuối cùng hơi nước lên được tầng cao, bị tia cực tím phân hủy, hiđrô thoát vào không gian và hành tinh mất nước vĩnh viễn. Mô hình một chiều của Kopparapu và cộng sự (2013) đặt giới hạn mất nước này ở khoảng 0,99 AU quanh Mặt Trời.</p><p><strong>Mép ngoài.</strong> Xa sao hơn, hành tinh cần nhiều CO₂ để giữ nước lỏng. Trên Trái Đất, chu trình carbonat–silicat là một \"bộ điều nhiệt\" chậm: lạnh đi thì phong hóa đá silicat yếu bớt, núi lửa tiếp tục thải CO₂ nên khí quyển tích lũy thêm CO₂ và ấm lên trở lại (Walker và cộng sự 1981). Nhưng cơ chế này có giới hạn: CO₂ nhiều quá thì ngưng tụ thành băng CO₂ và tán xạ Rayleigh phản xạ bớt ánh sáng sao. Điểm đó là \"nhà kính tối đa\", ở khoảng 1,70 AU với Mặt Trời theo cùng mô hình. Một số nghiên cứu cho thấy chu trình này có thể mất ổn định và thu hẹp vùng sống được (Rushby và cộng sự 2018).</p><p>Cả hai mép là kết quả của mô hình bỏ qua mây, nên 0,99 và 1,70 AU là ước lượng có sai số, không phải ranh giới cứng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ngoại hành tinh: vùng sống được mà không biết khí quyển thì chưa kết luận được",
+      "html": "<p>Mọi tính toán trên đều giả định hành tinh <em>có</em> khí quyển. Với ngoại hành tinh ta thường chưa biết điều đó. Kính JWST đã đo bức xạ hồng ngoại ban ngày của TRAPPIST-1 b, hành tinh đá trong cùng của hệ TRAPPIST-1, được khoảng 500 K, gần như khớp hoàn toàn với một vật đen là tảng đá trần, không thấy dấu hiệu hấp thụ của CO₂ (Greene và cộng sự 2023, theo ESA). Nếu có khí quyển dày, nhiệt sẽ được tải sang phía đêm và ban ngày sẽ mát hơn. Đội nghiên cứu kết luận hành tinh này nhiều khả năng không có khí quyển đáng kể, dù nó nhận lượng năng lượng chỉ cỡ bốn lần Trái Đất.</p><p>Hành tinh TRAPPIST-1 e nằm ở vị trí nước lỏng có thể tồn tại nếu có khí quyển. Theo NASA (9/2025), JWST mới quan sát bốn lần chuyển động qua mặt sao: chưa có dấu hiệu rõ rệt của khí quyển, khí quyển nguyên thủy giàu hiđrô nhiều khả năng đã mất, và một khí quyển nặng hơn vẫn có thể có hoặc không. Khí quyển CO₂ dày kiểu Sao Kim hay Sao Hỏa được xem là kém khả dĩ; sẽ có thêm 15 lần quan sát.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "\"Hiệu ứng nhà kính là điều xấu, hành tinh càng ít càng tốt.\" Không đúng: không có nó, Trái Đất trung bình chỉ khoảng 254 K (−19 °C) thay vì 288 K, và vùng sống được quanh Mặt Trời sẽ hẹp hơn nhiều. Điều nguy hiểm là nhà kính quá mạnh, như ở Sao Kim. \"Sao Kim nóng vì ở gần Mặt Trời hơn.\" Thực ra nó hấp thụ ít nhiệt hơn Trái Đất (khoảng 150 so với 240 W/m²); phần lớn chênh lệch đến từ nhà kính CO₂. Và \"vùng sống được\" không có nghĩa là có sự sống: nó chỉ nêu khả năng có nước lỏng nếu khí quyển phù hợp."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Sao Kim để xem hành tinh nằm gần Mặt Trời hơn Trái Đất, rồi chuyển sang Trái Đất để so sánh kích thước hai hành tinh: gần bằng nhau về cỡ, nhưng khí quyển và nhiệt độ bề mặt khác hẳn nhau. Chú ý quỹ đạo Sao Kim (0,72 AU) nằm bên trong mép 0,99 AU."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Khí quyển trong suốt với ánh sáng nhìn thấy nhưng cản hồng ngoại, nên bề mặt ấm hơn nhiệt độ cân bằng: thêm khoảng 4 K ở Sao Hỏa, 34 K ở Trái Đất, 510 K ở Sao Kim.",
+        "Trong mô hình khí quyển xám, T_s = T_e(1 + 3τ/4)^(1/4); τ xấp xỉ 0,11 (Sao Hỏa), 0,87 (Trái Đất), 148 (Sao Kim).",
+        "Hơi nước tạo vòng phản hồi dương dẫn tới mép trong; ở mép ngoài, CO₂ ngưng tụ và tán xạ Rayleigh đặt giới hạn \"nhà kính tối đa\".",
+        "Vùng sống được giả định có khí quyển; TRAPPIST-1 b gần như là đá trơ trụi và khí quyển của TRAPPIST-1 e còn chưa rõ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Planetary Fact Sheets (Venus, Earth, Mars): <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Kopparapu et al. 2013, Habitable Zones Around Main-Sequence Stars: New Estimates: <a href=\"https://arxiv.org/abs/1301.6674\">https://arxiv.org/abs/1301.6674</a></li><li>Rushby et al. 2018, Long Term Planetary Habitability and the Carbonate-Silicate Cycle: <a href=\"https://arxiv.org/abs/1805.06943\">https://arxiv.org/abs/1805.06943</a></li><li>NASA Science — Webb looks at TRAPPIST-1 e: <a href=\"https://science.nasa.gov/missions/webb/nasa-webb-looks-at-earth-sized-habitable-zone-exoplanet-trappist-1-e/\">https://science.nasa.gov/missions/webb/nasa-webb-looks-at-earth-sized-habitable-zone-exoplanet-trappist-1-e/</a></li><li>ESA — Webb measures the temperature of a rocky exoplanet (TRAPPIST-1 b): <a href=\"https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_measures_the_temperature_of_a_rocky_exoplanet\">https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_measures_the_temperature_of_a_rocky_exoplanet</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Planetary Fact Sheets (Venus, Earth, Mars)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "label": "Kopparapu et al. 2013, Habitable Zones Around Main-Sequence Stars: New Estimates",
+      "url": "https://arxiv.org/abs/1301.6674"
+    },
+    {
+      "label": "Rushby et al. 2018, Long Term Planetary Habitability and the Carbonate-Silicate Cycle",
+      "url": "https://arxiv.org/abs/1805.06943"
+    },
+    {
+      "label": "NASA Science — Webb looks at TRAPPIST-1 e",
+      "url": "https://science.nasa.gov/missions/webb/nasa-webb-looks-at-earth-sized-habitable-zone-exoplanet-trappist-1-e/"
+    },
+    {
+      "label": "ESA — Webb measures the temperature of a rocky exoplanet (TRAPPIST-1 b)",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_measures_the_temperature_of_a_rocky_exoplanet"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1664
+}

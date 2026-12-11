@@ -1,0 +1,148 @@
+{
+  "id": "exoplanets-worlds__exoplanet-formation__researcher__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Làm sao biết một hành tinh đã “di cư”?",
+      "html": "<p>Một hành tinh khối lượng cỡ Sao Mộc quay quanh sao chỉ trong 3 ngày nằm ở nơi mà đĩa tiền hành tinh khi đó còn quá nóng để có đủ chất rắn dựng nên lõi theo mô hình cổ điển. Giả thuyết di cư nói rằng nó sinh ra xa hơn rồi bị kéo vào. Nhưng không ai thấy hành tinh nào đang di chuyển. Cái ta có chỉ là bức ảnh chụp muộn: quỹ đạo, độ nghiêng, hàng xóm và tuổi của hàng nghìn hệ.</p><p>Bài này xem xét di cư như một giả thuyết khoa học cần kiểm chứng: nó dự đoán những dấu vết gì, ta đã tìm thấy dấu vết nào, và phép thử nào còn bỏ ngỏ. Cơ sở lý thuyết của di cư (mô-men xoắn từ đĩa) nằm ở bài kế tiếp; ở đây ta bàn về phía quan sát.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Ba kịch bản cho hot Jupiter (tại chỗ, di cư trong đĩa, di cư lệch tâm do thuỷ triều) và dự đoán quan sát riêng của từng kịch bản.",
+        "Cách đo độ nghiêng quỹ đạo (obliquity) và đổi từ góc chiếu λ sang góc thực ψ.",
+        "Phép thử cộng hưởng chuyển động trung bình, độ lệch Δ khỏi cộng hưởng, và vì sao tuổi sao là chìa khoá.",
+        "Những thiên lệch chọn mẫu và suy biến khiến không phép thử đơn lẻ nào đủ kết luận."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ba kịch bản, ba dấu vân tay",
+      "html": "<p>Dawson và Johnson (2018) tổng kết ba giả thuyết cho nguồn gốc hot Jupiter: hình thành tại chỗ (<em>in situ</em>), di cư trong đĩa khí, và di cư lệch tâm do thuỷ triều (<em>high-eccentricity tidal migration</em>), tức hành tinh bị kích lên quỹ đạo rất lệch tâm bởi tương tác với hành tinh khác hoặc sao đôi, rồi thuỷ triều với sao làm nó co tròn lại gần sao. Kết luận của họ: chưa cơ chế nào giải thích mọi bằng chứng, và rất có thể tổ hợp hai con đường chính là câu trả lời.</p><p>Mỗi kịch bản để lại dấu vân tay khác nhau, và đó là nền cho các phép thử:</p><ul><li><strong>Di cư trong đĩa</strong>: quỹ đạo gần tròn, trục quay của sao gần như thẳng hàng với quỹ đạo (vì đĩa và sao cùng nguồn gốc), có thể còn hành tinh nhỏ hơn kẹt cộng hưởng ở xa hơn.</li><li><strong>Di cư lệch tâm</strong>: độ nghiêng quỹ đạo phân bố rộng, kể cả ngược chiều; hành tinh thường “cô độc” vì quá trình kích động phá huỷ các hàng xóm gần.</li><li><strong>Tại chỗ</strong>: thường kèm theo các hành tinh khác ở gần, quỹ đạo đồng phẳng.</li></ul>"
+    },
+    {
+      "type": "image",
+      "title": "Vùng trời Kepler quanh sao TrES-2 có hot Jupiter",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA11985/PIA11985~medium.jpg",
+      "caption": "Ảnh thử đầu tiên của kính Kepler (phơi sáng 60 giây, 8/4/2009, mã màu theo độ sáng) quanh sao TrES-2, có một hot Jupiter chu kỳ 2,5 ngày. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phép thử 1: độ nghiêng quỹ đạo (hiệu ứng Rossiter–McLaughlin)",
+      "html": "<p>Khi hành tinh chạy qua trước một sao đang tự quay, nó che dần nửa tiến rồi nửa lùi của mặt sao, làm vận tốc xuyên tâm đo được dịch lệch đôi chút. Dạng dịch lệch đó cho ta góc chiếu λ giữa trục quay của sao và pháp tuyến quỹ đạo, ngay trên bầu trời. Muốn có góc thực ψ trong không gian, cần thêm độ nghiêng i<sub>★</sub> của trục quay sao so với đường ngắm.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Góc nghiêng thực ψ từ góc chiếu λ",
+      "latex": "\\begin{gathered} \\cos\\psi = \\cos i_\\star \\cos i_p + \\sin i_\\star \\sin i_p \\cos\\lambda \\\\ i_p \\approx 90^\\circ \\;\\Rightarrow\\; \\cos\\psi = \\sin i_\\star \\cos\\lambda \\;\\Rightarrow\\; \\psi \\ge |\\lambda| \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Kết quả quan sát và ví dụ",
+      "html": "<p>Vì hành tinh đi qua mặt sao nên i<sub>p</sub> ≈ 90°, và công thức trên chứng tỏ ψ không bao giờ nhỏ hơn |λ|. Albrecht và cộng sự (2012) báo cáo 14 phép đo mới và tổng hợp các phép đo trước: hệ nào có thời gian thuỷ triều ngắn thì thẳng hàng, hệ có thời gian thuỷ triều dài thì lệch hoặc ngược chiều. Họ diễn giải rằng quỹ đạo ban đầu có thể gần ngẫu nhiên, và thuỷ triều sau đó kéo các hệ trong điều kiện thuận lợi về thẳng hàng. Cách đọc này ủng hộ các cơ chế làm nghiêng quỹ đạo (tương tác giữa hành tinh hoặc chu kỳ Kozai) hơn là chỉ di cư trong đĩa, nhưng chính tác giả lưu ý cần thêm quan sát cho kết luận chắc chắn hơn.</p><p>Ví dụ tính: HIP 67522 b là một hành tinh cỡ khoảng 10 R⊕, chu kỳ 6,96 ngày quanh sao 17 triệu tuổi. Heitzmann và cộng sự (2021) đo λ = 5,8° (+2,8/−5,7)°. Theo công thức, ψ ≥ 5,8°, nên cả hệ thẳng hàng trong sai số, và với tuổi chỉ 17 triệu năm, thời gian để thuỷ triều làm thẳng lại quỹ đạo là rất ngắn. Vì vậy kết quả này khiến lịch sử di cư lệch tâm khó xảy ra cho riêng hành tinh này, và gợi ý nó đã đến vị trí hiện tại trong khi đĩa khí còn tồn tại, hoặc hình thành gần đó. Nhưng một ngôi sao không thay thế được thống kê: quần thể thì có thể trộn cả hai con đường.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phép thử 2: tần suất, kim loại tính và “sự cô độc”",
+      "html": "<p>Wright và cộng sự (2012, arXiv:1205.2273) dùng vận tốc xuyên tâm và ước tính khoảng 1,2 ± 0,38% sao FGK gần Mặt Trời có hot Jupiter, hơn gấp đôi tỉ lệ từ mẫu Kepler; Wang và cộng sự (2014, arXiv:1412.1731) cho rằng cỡ 12,8% hot Jupiter trong mẫu Kepler bị nhận diện sai do sao nền và sao subgiant lẫn vào. Nghĩa là ngay con số cơ bản nhất cũng phụ thuộc phương pháp, và mô hình di cư phải so với tần suất này bằng cách xử lý thiên lệch phát hiện.</p><p>Điểm đáng chú ý hơn là hàng xóm. Huang, Wu và Triaud (2016) dùng dữ liệu Kepler và thấy hot Jupiter (chu kỳ dưới 10 ngày), ngoại trừ WASP-47b, không có bạn đồng hành nào chu kỳ dưới 50 ngày đến cỡ 2 R⊕; trong khi cỡ một nửa warm Jupiter (10–200 ngày) có hành tinh nhỏ ở gần. Họ lập luận những warm Jupiter có hàng xóm gần thường có quỹ đạo gần tròn, đồng phẳng, gợi ý hình thành tại chỗ. Tương phản đó cho thấy hot Jupiter “cô độc” khớp với hình ảnh một quá trình bạo lực kiểu lệch tâm, còn warm Jupiter có thể đến từ con đường khác. Đây là suy luận thống kê, và WASP-47b là phản ví dụ rõ ràng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phép thử 3: chuỗi cộng hưởng và tuổi",
+      "html": "<p>Hành tinh di cư trong đĩa nên hội tụ vào các cộng hưởng chuyển động trung bình (chu kỳ theo tỉ số số nguyên nhỏ), tạo thành chuỗi như TRAPPIST-1. Nhưng đa số hệ Kepler già không ở trong cộng hưởng. Fabrycky và cộng sự (2014, arXiv:1202.6328) phân tích 899 ứng viên trong 365 hệ nhiều hành tinh và thấy các cặp ít ưu tiên cộng hưởng, nhưng tỉ số chu kỳ gần 2:1 và 3:2 bất đối xứng: nhiều cặp nằm ngay <em>ngoài</em> cộng hưởng hơn là ngay trong. Một giải thích (vẫn là giả thuyết): chuỗi từng tồn tại rồi về sau mất ổn định hoặc bị lệch. Izidoro và cộng sự (xem bài về mô phỏng N-body) tính rằng tới khoảng 95% chuỗi có thể bị phá vỡ sau khi khí tan.</p><p>Giả thuyết này có hệ quả kiểm chứng được: hệ càng trẻ càng nhiều cộng hưởng. Dai và cộng sự (2024) chia các cặp hành tinh kề nhau theo tuổi sao và đo tỉ lệ cặp nằm trong vài phần trăm của một tỉ số cộng hưởng bậc nhất.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Tỉ lệ cặp hành tinh kề nhau gần cộng hưởng bậc nhất (%) theo tuổi hệ — Dai và cộng sự 2024",
+      "caption": "Nguồn: Dai et al. (2024), arXiv:2406.06885; sai số lần lượt ±15, ±8, ±2 điểm phần trăm.",
+      "chartData": [
+        {
+          "x": "Trẻ (dưới 100 triệu năm)",
+          "y": 70
+        },
+        {
+          "x": "Trung niên (0,1–1 tỉ năm)",
+          "y": 24
+        },
+        {
+          "x": "Già (trên 1 tỉ năm)",
+          "y": 15
+        }
+      ]
+    },
+    {
+      "type": "math",
+      "title": "Độ lệch khỏi cộng hưởng bậc nhất j:(j−1)",
+      "latex": "\\Delta = \\dfrac{P_2}{P_1}\\cdot\\dfrac{j-1}{j} - 1,\\qquad j=2 \\Rightarrow 2{:}1,\\; j=3 \\Rightarrow 3{:}2"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Hai ví dụ tính",
+      "html": "<p><strong>Ví dụ 1: tỉ lệ cộng hưởng mất đi theo tuổi.</strong> Nếu xem nhóm trẻ là gần với trạng thái ban đầu, thì tỉ lệ còn lại ở nhóm già là 15/70 ≈ 0,21, tức mất 1 − 0,21 ≈ 79%. Lan truyền sai số cho thương số: 0,21 × √((2/15)² + (15/70)²) ≈ 0,21 × 0,25 ≈ 0,05, nên mất đi khoảng 79 ± 5%. Đây là phép tính thô: nó giả định nhóm trẻ đại diện cho trạng thái ban đầu, mà thực ra mẫu trẻ nhỏ, và “gần cộng hưởng” chưa chắc là “bị khoá cộng hưởng”.</p><p><strong>Ví dụ 2: HIP 67522.</strong> Cặp hành tinh b (6,96 ngày) và c (14,33 ngày, Barber và cộng sự 2024, arXiv:2407.04763) có P<sub>2</sub>/P<sub>1</sub> = 14,33 ÷ 6,96 ≈ 2,059. Với j = 2, Δ = 2,059 ÷ 2 − 1 ≈ +0,029, tức lệch khoảng 2,9% ra ngoài cộng hưởng 2:1 — nằm “gần cộng hưởng” nhưng không chính xác, đúng cùng kiểu lệch cỡ phần trăm mà Dai và cộng sự ghi nhận ở các hệ trẻ. Họ cũng nhận xét rằng độ lệch cỡ 1% ở hệ trẻ lớn hơn mức giải thích được bằng thuỷ triều cân bằng thông thường.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn: thiên lệch, suy biến và điều chưa thấy",
+      "html": "<p>Mỗi phép thử đều bị ba vấn đề. Thiên lệch chọn mẫu: Kepler thấy hành tinh chu kỳ ngắn và quỹ đạo thẳng hàng với đường ngắm; vận tốc xuyên tâm thiên về hành tinh nặng. Tuổi sao khó đo, nhất là sao già. Và suy biến: nhiều cơ chế cho cùng một dấu hiệu, ví dụ quỹ đạo thẳng hàng có thể do di cư trong đĩa hoặc do thuỷ triều làm thẳng lại.</p><p>Quan sát trực tiếp nhất hiện có là các hành tinh nằm giữa đĩa khi khí còn đó. Keppler và cộng sự (2018, arXiv:1806.11568) tìm thấy một vật thể có khối lượng cỡ hành tinh khoảng 22 AU từ PDS 70, bên trong rãnh rộng cỡ 54 AU của đĩa. Phát hiện này cho thấy hành tinh có thể nằm trong rãnh đĩa, song vẫn chưa đo được hành tinh nào đang trôi. Vì vậy di cư mới được ủng hộ gián tiếp bằng kiến trúc hệ chứ chưa bị quan sát trực tiếp.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Quỹ đạo thẳng hàng với trục quay sao chứng tỏ hành tinh di cư trong đĩa.” Không: ψ nhỏ cũng có thể do thuỷ triều làm thẳng lại quỹ đạo ban đầu lệch, hoặc do hình thành tại chỗ. “Hot Jupiter đều có chung nguồn gốc.” Không: tần suất, độ nghiêng và hàng xóm đều gợi ý hỗn hợp nhiều con đường. “Có nhiều chuỗi cộng hưởng ở hệ trẻ nghĩa là mọi siêu Trái Đất đều di cư.” Chưa chắc: gần cộng hưởng không đồng nghĩa khoá cộng hưởng, và mẫu hệ trẻ còn ít."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Di cư là giả thuyết; kiểm chứng bằng dấu vân tay gián tiếp: độ nghiêng ψ, hàng xóm, độ lệch tâm, cộng hưởng theo tuổi.",
+        "Độ nghiêng quỹ đạo của hot Jupiter phân bố rộng ở nhiều hệ, thường ủng hộ cơ chế lệch tâm, nhưng HIP 67522 b (17 triệu năm) lại thẳng hàng.",
+        "Hot Jupiter hiếm khi có hàng xóm gần, còn khoảng một nửa warm Jupiter thì có; điều này gợi ý các con đường hình thành khác nhau.",
+        "Cộng hưởng gần như phổ biến ở hệ trẻ (khoảng 70%) và hiếm ở hệ già (khoảng 15%), phù hợp với chuỗi cộng hưởng bị phá vỡ theo thời gian, nhưng chưa là bằng chứng quyết định."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Dawson & Johnson (2018), Origins of Hot Jupiters: <a href=\"https://arxiv.org/abs/1801.06117\">https://arxiv.org/abs/1801.06117</a></li><li>Albrecht et al. (2012), Obliquities of Hot Jupiter host stars: <a href=\"https://arxiv.org/abs/1206.6105\">https://arxiv.org/abs/1206.6105</a></li><li>Huang, Wu & Triaud (2016), Warm Jupiters are less lonely than hot Jupiters: <a href=\"https://arxiv.org/abs/1601.05095\">https://arxiv.org/abs/1601.05095</a></li><li>Dai et al. (2024), The Prevalence of Resonance Among Young, Close-in Planets: <a href=\"https://arxiv.org/abs/2406.06885\">https://arxiv.org/abs/2406.06885</a></li><li>Heitzmann et al. (2021), The obliquity of HIP 67522 b: <a href=\"https://arxiv.org/abs/2109.04174\">https://arxiv.org/abs/2109.04174</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Dawson & Johnson (2018), Origins of Hot Jupiters",
+      "url": "https://arxiv.org/abs/1801.06117"
+    },
+    {
+      "label": "Albrecht et al. (2012), Obliquities of Hot Jupiter host stars",
+      "url": "https://arxiv.org/abs/1206.6105"
+    },
+    {
+      "label": "Huang, Wu & Triaud (2016), Warm Jupiters are less lonely than hot Jupiters",
+      "url": "https://arxiv.org/abs/1601.05095"
+    },
+    {
+      "label": "Dai et al. (2024), The Prevalence of Resonance Among Young, Close-in Planets",
+      "url": "https://arxiv.org/abs/2406.06885"
+    },
+    {
+      "label": "Heitzmann et al. (2021), The obliquity of HIP 67522 b",
+      "url": "https://arxiv.org/abs/2109.04174"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1857
+}

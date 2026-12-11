@@ -1,0 +1,218 @@
+{
+  "id": "exoplanets-worlds__exoplanet-detection__explorer__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ 55,8 m/s đến 9 cm/s: sáu trăm lần chênh lệch",
+      "html": "<p>Ngôi sao 51 Pegasi lắc với biên độ khoảng 55,8 m/s vì có một hành tinh quay sát bên; Mặt Trời chỉ bị Trái Đất kéo lắc khoảng 9 cm/s — nhỏ hơn hơn sáu trăm lần. Hiệu số đó giải thích vì sao phương pháp <strong>vận tốc xuyên tâm</strong> tìm ra các “Sao Mộc nóng” từ năm 1995, nhưng việc săn “Trái Đất thứ hai” vẫn là cuộc chạy đua công nghệ ba thập kỷ sau.</p><p>Bài trước cho bạn bức tranh: sao và hành tinh cùng quay quanh tâm khối chung, và <strong>hiệu ứng Doppler</strong> làm vạch quang phổ của sao dịch nhẹ. Bài này đi vào định lượng: đọc một đường cong vận tốc, suy ra chu kỳ, và từ biên độ tính ra <strong>khối lượng</strong> hành tinh — với một giới hạn quan trọng gọi là khối lượng tối thiểu.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Đọc đường cong vận tốc xuyên tâm: chu kỳ P và biên độ K cho biết gì.",
+        "Công thức K và cách đảo nó để tìm khối lượng tối thiểu m sin i (tính được bằng máy tính cầm tay).",
+        "Vì sao chỉ có “khối lượng tối thiểu”, và khi kết hợp với transit thì có khối lượng thật cùng mật độ.",
+        "Hình dạng đường cong cho biết độ lệch tâm quỹ đạo, và nhiễu từ chính ngôi sao giới hạn độ chính xác."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đọc đường cong vận tốc xuyên tâm",
+      "html": "<p>Mỗi đêm quan sát cho một điểm dữ liệu: <strong>vận tốc dài</strong> (vận tốc xuyên tâm) của sao so với trọng tâm Hệ Mặt Trời, đo từ độ dịch vạch quang phổ. Công thức Doppler cho chuyển động chậm: Δλ/λ = v/c, trong đó c = 299.792 km/s. Với v = 55,77 m/s và vạch 500 nm, độ dịch chỉ Δλ = 500 nm × 55,77 ÷ 299.792.458 ≈ 9,3 × 10⁻⁵ nm ≈ 0,09 pm. Một máy quang phổ điển hình có một pixel ứng với khoảng 1 km/s (Wright 2017), nên tín hiệu này chỉ bằng chừng 6% bề rộng một pixel; với Trái Đất (9 cm/s) tỉ lệ là một phần mười nghìn pixel. Vì vậy đo vận tốc xuyên tâm là bài toán hiệu chuẩn cực kỳ tinh vi.</p><p>Khi vẽ các điểm đo theo thời gian, nếu quỹ đạo gần tròn ta thu được một sóng hình sin. Hai con số đọc trực tiếp: <strong>chu kỳ P</strong> (khoảng cách giữa hai đỉnh) và <strong>biên độ K</strong> (nửa khoảng từ đỉnh dương tới đỉnh âm). Biểu đồ dưới đây là mô hình lý thuyết dựng từ các tham số của 51 Peg b, không phải dữ liệu thô.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "title": "Mô hình vận tốc xuyên tâm (m/s) của 51 Peg theo pha quỹ đạo — dựng từ K = 55,77 m/s, P = 4,23 ngày (NASA Exoplanet Archive)",
+      "caption": "Nguồn: mô hình hình sin v = K·sin(2π·pha) với K = 55,77 m/s và P = 4,2308 ngày từ NASA Exoplanet Archive (truy cập 11/12/2026); bỏ qua độ lệch tâm nhỏ (e ≈ 0,006). Trục ngang: pha quỹ đạo (0 đến 1 chu kỳ).",
+      "chartData": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0.05,
+          "y": 17.2
+        },
+        {
+          "x": 0.1,
+          "y": 32.8
+        },
+        {
+          "x": 0.15,
+          "y": 45.1
+        },
+        {
+          "x": 0.2,
+          "y": 53
+        },
+        {
+          "x": 0.25,
+          "y": 55.8
+        },
+        {
+          "x": 0.3,
+          "y": 53
+        },
+        {
+          "x": 0.35,
+          "y": 45.1
+        },
+        {
+          "x": 0.4,
+          "y": 32.8
+        },
+        {
+          "x": 0.45,
+          "y": 17.2
+        },
+        {
+          "x": 0.5,
+          "y": 0
+        },
+        {
+          "x": 0.55,
+          "y": -17.2
+        },
+        {
+          "x": 0.6,
+          "y": -32.8
+        },
+        {
+          "x": 0.65,
+          "y": -45.1
+        },
+        {
+          "x": 0.7,
+          "y": -53
+        },
+        {
+          "x": 0.75,
+          "y": -55.8
+        },
+        {
+          "x": 0.8,
+          "y": -53
+        },
+        {
+          "x": 0.85,
+          "y": -45.1
+        },
+        {
+          "x": 0.9,
+          "y": -32.8
+        },
+        {
+          "x": 0.95,
+          "y": -17.2
+        },
+        {
+          "x": 1,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ biên độ K đến khối lượng tối thiểu",
+      "html": "<p>Định luật Kepler thứ ba và bảo toàn động lượng liên hệ K với khối lượng hành tinh. Trong công thức dưới đây, m<sub>p</sub> là khối lượng hành tinh, M<sub>★</sub> là khối lượng sao, e là độ lệch tâm, i là góc nghiêng của quỹ đạo so với bầu trời (i = 90° nghĩa là ta nhìn quỹ đạo từ cạnh), G là hằng số hấp dẫn.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Biên độ vận tốc xuyên tâm và độ dịch Doppler",
+      "latex": "\\begin{gathered} K = \\left(\\frac{2\\pi G}{P}\\right)^{1/3} \\frac{m_p \\sin i}{\\left(M_\\star + m_p\\right)^{2/3}} \\frac{1}{\\sqrt{1-e^2}} \\\\ \\frac{\\Delta\\lambda}{\\lambda} = \\frac{v_r}{c} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Dạng dễ tính cho quỹ đạo tròn",
+      "html": "<p>Với quỹ đạo tròn và hành tinh nhẹ hơn sao rất nhiều, bỏ qua m<sub>p</sub> trong mẫu số, ta được dạng quen thuộc: <strong>K ≈ 28,4 m/s × (m<sub>p</sub> sin i / M<sub>Mộc</sub>) × (P / 1 năm)<sup>−1/3</sup> × (M<sub>★</sub> / M<sub>☉</sub>)<sup>−2/3</sup></strong> (Wright 2017 làm tròn hệ số thành 28 m/s). Kiểm tra với Sao Mộc quanh Mặt Trời (P = 11,86 năm): K = 28,4 × 11,86<sup>−1/3</sup> ≈ 28,4 × 0,4386 ≈ 12,5 m/s, đúng với con số đã biết. Thanh trượt thứ nhất cho K của một hành tinh nặng bằng Sao Mộc quanh một sao 1 M☉ theo chu kỳ tính bằng ngày; thanh trượt thứ hai cho K theo khối lượng cho trường hợp giống Proxima b (P = 11,18 ngày, sao 0,1221 M☉).</p>"
+    },
+    {
+      "type": "slider",
+      "title": "K (m/s) của một hành tinh 1 khối lượng Sao Mộc quanh sao 1 M☉, theo chu kỳ x (ngày)",
+      "sliderMin": 1,
+      "sliderMax": 5000,
+      "sliderStep": 1,
+      "sliderFormula": "203.2 * Math.pow(x, -1/3)",
+      "sliderLabel": "Chu kỳ quỹ đạo",
+      "sliderUnit": "ngày"
+    },
+    {
+      "type": "slider",
+      "title": "K (m/s) khi khối lượng tối thiểu của hành tinh là x khối lượng Trái Đất, P = 11,18 ngày, sao 0,1221 M☉ (giống Proxima b)",
+      "sliderMin": 0.1,
+      "sliderMax": 20,
+      "sliderStep": 0.1,
+      "sliderFormula": "0.6393 * Math.pow(11.18, -1/3) * Math.pow(0.1221, -2/3) * x",
+      "sliderLabel": "Khối lượng tối thiểu",
+      "sliderUnit": "khối lượng Trái Đất"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có số: ngược từ K sang khối lượng",
+      "html": "<p><strong>51 Peg b.</strong> Dữ liệu NASA Exoplanet Archive: K = 55,77 m/s, P = 4,2308 ngày = 0,011584 năm, M<sub>★</sub> = 1,07 M☉. Hệ số ở dạng dễ tính: 28,43 × 0,011584<sup>−1/3</sup> × 1,07<sup>−2/3</sup> = 28,43 × 4,421 × 0,9558 ≈ 120,1 m/s cho mỗi khối lượng Sao Mộc. Suy ra m sin i = 55,77 ÷ 120,1 ≈ <strong>0,46 M<sub>Mộc</sub></strong> — đúng là “cỡ nửa Sao Mộc” mà NASA mô tả.</p><p><strong>Proxima b.</strong> Đặt khối lượng tối thiểu bằng 1,055 khối lượng Trái Đất vào thanh trượt thứ hai (hệ số ≈ 1,16 m/s trên mỗi khối lượng Trái Đất): K ≈ 1,16 × 1,055 ≈ 1,23 m/s — trùng với giá trị 1,226 m/s trong Archive. Biên độ này nhỏ, nhưng quanh sao lùn đỏ nhẹ (0,12 M☉) thì hệ số lớn hơn, nên hành tinh cỡ Trái Đất vẫn lộ ra với các máy quang phổ có độ chính xác dưới 1 m/s.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao chỉ là khối lượng “tối thiểu”",
+      "html": "<p>Vận tốc xuyên tâm chỉ đo thành phần chuyển động dọc theo tầm nhìn, tỉ lệ với sin i. Nếu ta không biết i, ta chỉ biết tích m<sub>p</sub> sin i — luôn ≤ khối lượng thật. Nếu quỹ đạo của 51 Peg b nghiêng i = 30° thì sin i = 0,5 và khối lượng thật là 0,46 ÷ 0,5 ≈ 0,93 khối lượng Sao Mộc. Nếu quỹ đạo nhìn thẳng từ trên xuống (i ≈ 0°) thì sao hầu như không dịch theo hướng nhìn và ta chẳng thấy hành tinh nào.</p><p>Cách thoát khỏi bế tắc: nếu hành tinh còn có transit, quỹ đạo phải gần như nằm cạnh (i ≈ 90°), sin i ≈ 1, và m sin i chính là khối lượng thật. Ghép hai phương pháp cho cả khối lượng lẫn bán kính, từ đó tính mật độ. HD 209458 b, hành tinh transit đầu tiên, có khối lượng khoảng 0,73 M<sub>Mộc</sub> và bán kính khoảng 1,39 R<sub>Mộc</sub> (Archive). Mật độ ≈ 1,33 g/cm³ × 0,73 ÷ 1,39³ ≈ <strong>0,36 g/cm³</strong> — nhẹ hơn nước, chứng tỏ hành tinh khí này bị “phồng” vì quá nóng, một khám phá mà chỉ vận tốc xuyên tâm hay chỉ transit đều không thể đưa ra một mình.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hình dạng đường cong và tiếng ồn của sao",
+      "html": "<p>Quỹ đạo càng lệch tâm, đường cong càng méo khỏi hình sin: sao tăng tốc gấp gáp ở gần điểm cận tinh, rồi trôi chậm. HD 80606 b có độ lệch tâm 0,93 và chu kỳ 111 ngày, biên độ 469 m/s; đường cong của nó có mũi nhọn rất rõ. Nếu có hai hành tinh trở lên, đường cong là tổng của nhiều sóng.</p><p>Giới hạn thực tế đến từ chính ngôi sao: các dao động bề mặt và hoạt động từ trường tạo “tiếng ồn” cỡ 1 m/s, còn các máy quang phổ ổn định nhất hiện nay (HARPS) giữ độ ổn định dưới 1 m/s; ESPRESSO của ESO hướng tới 10 cm/s — vừa đủ cho tín hiệu 9 cm/s của một Trái Đất quanh sao giống Mặt Trời, nhưng nằm sát ranh giới. Vì vậy, phương pháp này thiên về hành tinh nặng, quay gần sao, hoặc quay quanh sao nhẹ.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Vận tốc xuyên tâm cho khối lượng chính xác của hành tinh.” Không: nó cho m sin i, là cận dưới; chỉ khi biết góc nghiêng (ví dụ có transit) mới có khối lượng thật. Hiểu nhầm khác: “K càng lớn thì hành tinh càng to.” Chưa chắc: K còn phụ thuộc chu kỳ và khối lượng sao, nên hành tinh nhỏ gần sao có thể tạo K bằng hành tinh nặng xa sao. Và “đường cong không giống hình sin nghĩa là dữ liệu sai” cũng không đúng: nó thường là dấu hiệu quỹ đạo lệch tâm hoặc có nhiều hành tinh."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Đường cong vận tốc xuyên tâm cho chu kỳ P (khoảng cách hai đỉnh) và biên độ K (nửa chênh đỉnh–đáy).",
+        "Với quỹ đạo tròn: K ≈ 28,4 m/s × (m sin i/M_Mộc) × (P/năm)^(−1/3) × (M★/M☉)^(−2/3); 51 Peg b có K = 55,77 m/s nên m sin i ≈ 0,46 M_Mộc.",
+        "Chỉ đo được khối lượng tối thiểu m sin i; kết hợp với transit thì biết khối lượng thật và mật độ (HD 209458 b ≈ 0,36 g/cm³).",
+        "Độ lệch tâm làm méo đường cong; nhiễu sao cỡ 1 m/s là rào cản chính khi săn hành tinh cỡ Trái Đất (9 cm/s)."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Wright (2017), Radial Velocities as an Exoplanet Discovery Method: <a href=\"https://arxiv.org/abs/1707.07983\">https://arxiv.org/abs/1707.07983</a></li><li>NASA Exoplanet Archive — Planetary Systems Composite Parameters (truy cập 11/12/2026): <a href=\"https://exoplanetarchive.ipac.caltech.edu/\">https://exoplanetarchive.ipac.caltech.edu/</a></li><li>ESO — ESPRESSO: <a href=\"https://www.eso.org/public/teles-instr/paranal-observatory/vlt/vlt-instr/espresso/\">https://www.eso.org/public/teles-instr/paranal-observatory/vlt/vlt-instr/espresso/</a></li><li>NASA Goddard (NSSDCA) — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Wright (2017) — Radial Velocities as an Exoplanet Discovery Method",
+      "url": "https://arxiv.org/abs/1707.07983"
+    },
+    {
+      "label": "NASA Exoplanet Archive — Planetary Systems Composite Parameters (truy cập 11/12/2026)",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/"
+    },
+    {
+      "label": "ESO — ESPRESSO",
+      "url": "https://www.eso.org/public/teles-instr/paranal-observatory/vlt/vlt-instr/espresso/"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1445
+}

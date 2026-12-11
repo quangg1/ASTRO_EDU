@@ -1,0 +1,163 @@
+{
+  "id": "exoplanets-worlds__exoplanet-detection__researcher__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai con số, nhiều thế giới",
+      "html": "<p>Transit cho bán kính, vận tốc xuyên tâm hay thời gian transit cho <strong>khối lượng</strong>. Ghép hai con số lại, ta có khối lượng riêng, thứ gần nhất với “đây là thế giới gì” mà ta đo được từ xa. Một ví dụ: hành tinh 12 khối lượng Trái Đất và 2,5 bán kính Trái Đất có khối lượng riêng trung bình khoảng 4,2 g/cm³, thấp hơn Trái Đất (5,5 g/cm³) dù nặng gấp 12 lần. Đó có thể là một lõi đá bọc vài phần trăm khối lượng hiđrô–heli, hoặc một thế giới nửa đá nửa băng nước. Số đo y hệt, hai bản chất khác nhau.</p><p>Đó là <strong>suy biến khối lượng–bán kính</strong> (mass–radius degeneracy): nhiều cấu trúc bên trong cho cùng một cặp (M, R). Bài này định lượng vì sao nó xảy ra, nó nặng đến mức nào trong dữ liệu thực, và những gì giúp phá vỡ nó.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Tính khối lượng riêng từ M và R, và truyền sai số: vì sao sai số bán kính được nhân gấp ba.",
+        "Đếm bậc tự do của mô hình nội cấu trúc: bốn lớp vật chất nhưng chỉ có hai số đo.",
+        "Đọc phân bố khối lượng riêng theo bán kính của hàng trăm hành tinh có cả M lẫn R trong NASA Exoplanet Archive.",
+        "Những ràng buộc bổ sung phá suy biến: độ phong phú của sao chủ, khối lượng đo cực chính xác, phổ khí quyển."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ (M, R) đến khối lượng riêng",
+      "html": "<p>Khối lượng riêng trung bình của một vật cầu là ρ = 3M/(4πR³). Đặt trong đơn vị Trái Đất thì ρ/ρ<sub>⊕</sub> = (M/M<sub>⊕</sub>)/(R/R<sub>⊕</sub>)³, với ρ<sub>⊕</sub> ≈ 5,51 g/cm³. Hệ quả quan trọng: ρ phụ thuộc <em>bậc ba</em> vào R, nên một sai số tương đối σ<sub>R</sub>/R trở thành 3σ<sub>R</sub>/R trong khối lượng riêng. Hai sai số độc lập cộng theo bình phương, như công thức dưới.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Khối lượng riêng, sai số và bậc tự do thành phần",
+      "latex": "\\begin{gathered} \\frac{\\rho}{\\rho_\\oplus}=\\frac{M/M_\\oplus}{(R/R_\\oplus)^{3}} \\qquad \\rho_\\oplus\\approx 5.51\\ \\frac{\\mathrm{g}}{\\mathrm{cm}^{3}} \\\\ \\frac{\\sigma_\\rho}{\\rho}=\\sqrt{\\left(\\frac{\\sigma_M}{M}\\right)^{2}+\\left(3\\,\\frac{\\sigma_R}{R}\\right)^{2}} \\\\ f_{\\mathrm{Fe}}+f_{\\mathrm{Si}}+f_{\\mathrm{H_2O}}+f_{\\mathrm{H/He}}=1 \\quad \\Rightarrow \\quad N_{\\mathrm{free}}=3 > N_{\\mathrm{obs}}=2 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính số có lời giải",
+      "html": "<p><strong>Bài toán.</strong> Một hành tinh có M = 8 ± 2 M<sub>⊕</sub> (sai số 25%) và R = 2,5 ± 0,1 R<sub>⊕</sub> (sai số 4%). Hãy tính khối lượng riêng và sai số.</p><ol><li>Khối lượng riêng: ρ = 5,51 × 8/2,5³ = 5,51 × 8/15,625 ≈ <strong>2,82 g/cm³</strong>.</li><li>Sai số tương đối: √(0,25² + (3 × 0,04)²) = √(0,0625 + 0,0144) ≈ 0,28.</li><li>Kết quả: ρ ≈ <strong>2,8 ± 0,8 g/cm³</strong>.</li></ol><p>Sai số bán kính chỉ 4% nhưng đóng góp 12% vào ρ; sai số khối lượng 25% mới là phần lớn. Nếu khối lượng được đo chính xác 5% (cỡ sai số khối lượng của TRAPPIST-1 là 3–5%), sai số tổng rơi xuống √(0,05² + 0,12²) = 13%, tức ρ ≈ 2,8 ± 0,4 g/cm³. Với khoảng này, ta phân biệt được “đá nén” (cao hơn nhiều) với hành tinh có khí hoặc nhiều nước, nhưng vẫn chưa phân biệt được hai cách giải thích thứ hai với nhau.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Khối lượng riêng (g/cm³) của hành tinh 5 M⊕ theo bán kính R (đơn vị R⊕)",
+      "sliderMin": 1,
+      "sliderMax": 3,
+      "sliderStep": 0.1,
+      "sliderFormula": "5.514*5/Math.pow(x,3)",
+      "sliderLabel": "R = bán kính hành tinh (R⊕)",
+      "sliderUnit": "g/cm³"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao suy biến là không tránh được",
+      "html": "<p>Rogers và Seager (2010) chính thức hoá vấn đề với mô hình bốn lớp: lõi sắt, lớp phủ silicat, lớp nước/băng và vỏ khí H/He. Tổng các phần khối lượng bằng 1, nên có ba phần độc lập. Với hai quan sát (M, R), tập hợp các nội cấu trúc phù hợp là một đường cong, chứ không phải một điểm, <em>ngay cả khi M và R chính xác tuyệt đối</em>. Hai ví dụ cụ thể trong tài liệu:</p><ul><li><strong>Hành tinh 2–4 R<sub>⊕</sub>.</strong> Zeng và cộng sự (2019) chỉ ra rằng một hành tinh 10–15 M<sub>⊕</sub> nửa băng nửa đá có bán kính ≈ 2,5 R<sub>⊕</sub>, trùng với đỉnh thứ hai của phân bố bán kính Kepler. Ngược lại, với bất kể lõi gồm gì, hành tinh 2–4 R<sub>⊕</sub> cũng chỉ cần một vỏ khí không quá vài phần trăm khối lượng. Vì vậy “thế giới nước” và “gas dwarf” là hai mô tả cạnh tranh cho cùng một dữ liệu.</li><li><strong>Hành tinh đá.</strong> Agol và cộng sự (2021) đo khối lượng bảy hành tinh TRAPPIST-1 với độ chính xác 3–5%. Khối lượng riêng của cả bảy khớp với một quan hệ khối lượng–bán kính đá nghèo sắt hơn Trái Đất (21% so với 32% theo khối lượng), nhưng cũng khớp với thành phần giống Trái Đất có thêm các nguyên tố nhẹ (như nước). Đo chính xác không tự nó xoá được suy biến.</li></ul>"
+    },
+    {
+      "type": "image",
+      "title": "Ba nội cấu trúc có thể có của hành tinh TRAPPIST-1",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA24372/PIA24372~medium.jpg",
+      "caption": "Minh hoạ của NASA về ba nội cấu trúc phù hợp với khối lượng riêng đo được của các hành tinh TRAPPIST-1: không lõi, lõi và lớp phủ, hoặc đại dương cùng lõi lớn (chỉ khả dĩ với bốn hành tinh ngoài lạnh hơn). Đây là hình minh hoạ, không phải ảnh chụp. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 75
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Suy biến trong dữ liệu thực",
+      "html": "<p>Để thấy quy mô, tôi lấy từ NASA Exoplanet Archive (bảng PSCompPars, truy vấn ngày 11/12/2026) các hành tinh có khối lượng thật (không phải m sin i) với sai số khối lượng dưới 25% và sai số bán kính dưới 10%: 1.071 hành tinh. Tính khối lượng riêng ρ = 5,514 × M/R³ rồi chia theo bán kính. Biểu đồ dưới đây vẽ trung vị.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Khối lượng riêng trung vị (g/cm³) theo ô bán kính (R⊕) — tính từ NASA Exoplanet Archive",
+      "caption": "Nguồn: NASA Exoplanet Archive, bảng PSCompPars (truy vấn ngày 11/12/2026); chỉ các hành tinh có khối lượng thật, sai số khối lượng dưới 25% và bán kính dưới 10%; ρ = 5,514 M/R³ tự tính; số hành tinh mỗi ô lần lượt 55, 62, 75, 73, 53, 54, 109.",
+      "chartData": [
+        {
+          "x": "1–1,5",
+          "y": 6.1
+        },
+        {
+          "x": "1,5–2",
+          "y": 6.22
+        },
+        {
+          "x": "2–2,5",
+          "y": 3.41
+        },
+        {
+          "x": "2,5–3",
+          "y": 2.59
+        },
+        {
+          "x": "3–4",
+          "y": 1.84
+        },
+        {
+          "x": "4–6",
+          "y": 1.11
+        },
+        {
+          "x": "6–10",
+          "y": 0.68
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc biểu đồ",
+      "html": "<p>Ngưỡng chuyển rõ rệt nằm quanh 2 R<sub>⊕</sub>: dưới đó trung vị ≈ 6 g/cm³ (đá, gần Trái Đất và nén chặt hơn một chút), sau đó giảm nhanh khi hành tinh càng to và càng chứa nhiều khí hoặc băng. Nhưng trung vị che đi độ phân tán. Trong ô 2–2,5 R<sub>⊕</sub>, khoảng từ phân vị 16% đến 84% của khối lượng riêng là 2,4–4,8 g/cm³, rộng gấp đôi. Cùng bán kính, các hành tinh khác nhau về thành phần: đây chính là suy biến cộng với đa dạng thật của quần thể. Cũng cần nhớ mẫu này thiên lệch: chỉ những hành tinh đủ lớn khối lượng, quanh sao đủ sáng để đo RV hoặc TTV mới có mặt, nên nó không đại diện cho toàn bộ quần thể.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phá suy biến bằng cách nào?",
+      "html": "<ul><li><strong>Độ phong phú của sao chủ.</strong> Dorn và cộng sự (2015) dùng phương pháp Bayes cho thấy M và R có thể ràng buộc kích thước lõi, nhưng tỉ lệ Fe, Si, Mg của <em>ngôi sao chủ</em> thu hẹp đáng kể suy biến của lớp phủ. Mức suy biến còn phụ thuộc vào độ chính xác của phép đo, kích thước và khối lượng riêng của hành tinh.</li><li><strong>Khối lượng đo cực chính xác.</strong> Như ở TRAPPIST-1, nhưng chỉ thu hẹp được phạm vi một họ nghiệm, không chốt được một nghiệm.</li><li><strong>Phổ khí quyển.</strong> Phổ truyền qua cho biết khối lượng phân tử trung bình, tức khí quyển giàu H₂ hay giàu nước và CO₂, một ràng buộc độc lập với (M, R). Hướng này đang được JWST khai thác.</li><li><strong>Bối cảnh hệ.</strong> So sánh nhiều hành tinh cùng sao, hoặc quần thể theo bán kính như trên, giúp nhận ra quy luật thống kê.</li></ul><p>Một nguồn sai số nữa nằm ngay ở bán kính: transit chỉ cho tỉ số R<sub>p</sub>/R<sub>⋆</sub> = √δ, nên R<sub>p</sub> mang theo toàn bộ sai số của bán kính sao chủ. Ví dụ, nếu R<sub>⋆</sub> chỉ biết đến 5%, bán kính hành tinh cũng sai 5% dù đường cong sáng hoàn hảo, và khối lượng riêng bị lệch 15% từ riêng nguồn này. Đó là lý do các nhà thiên văn đo kỹ ngôi sao chủ trước khi nói về nội cấu trúc hành tinh.</p><p>Cần nhớ phương trình trạng thái ở áp suất rất cao, trạng thái nhiệt, và bán kính transit đo ở lớp khí quyển (không phải bề mặt rắn) đều là nguồn bất định mô hình; kết quả nội cấu trúc luôn là khoảng xác suất, không phải một đáp án.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "(1) “Khối lượng riêng thấp” không đồng nghĩa với “hành tinh khí”: nước, băng và vài phần trăm H/He đều có thể cho giá trị tương tự. (2) “Đo chính xác hơn là xong”: ngay cả M và R hoàn hảo cũng chỉ cho một họ nội cấu trúc, vì có ba phần thành phần chưa biết nhưng chỉ có hai số đo. (3) Hành tinh “giống Trái Đất” về kích thước chưa chắc giống Trái Đất về thành phần: cần khối lượng riêng, và với TRAPPIST-1, kể cả khi đó vẫn còn nhiều lời giải."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "ρ/ρ⊕ = (M/M⊕)/(R/R⊕)³; sai số tương đối của ρ là √[(σ<sub>M</sub>/M)² + (3σ<sub>R</sub>/R)²], nên sai số bán kính bị nhân ba.",
+        "Mô hình có ba phần thành phần độc lập nhưng chỉ hai số đo, nên nội cấu trúc suy biến ngay cả khi dữ liệu hoàn hảo.",
+        "Trong dữ liệu thực, trung vị khối lượng riêng giảm từ ≈ 6 g/cm³ (dưới 2 R⊕) xuống ≈ 0,7 g/cm³ (6–10 R⊕), với độ phân tán cỡ gấp đôi ở cùng bán kính.",
+        "Phá suy biến cần thêm ràng buộc: thành phần sao chủ, khối lượng rất chính xác, phổ khí quyển."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Rogers &amp; Seager (2010), A Framework for Quantifying the Degeneracies of Exoplanet Interior Compositions: <a href=\"https://arxiv.org/abs/0912.3288\">https://arxiv.org/abs/0912.3288</a></li><li>Zeng et al. (2019), Growth Model Interpretation of Planet Size Distribution: <a href=\"https://arxiv.org/abs/1906.04253\">https://arxiv.org/abs/1906.04253</a></li><li>Agol et al. (2021), Refining the Transit-timing and Photometric Analysis of TRAPPIST-1: <a href=\"https://arxiv.org/abs/2010.01074\">https://arxiv.org/abs/2010.01074</a></li><li>Dorn et al. (2015), Can we constrain interior structure of rocky exoplanets from mass and radius measurements?: <a href=\"https://arxiv.org/abs/1502.03605\">https://arxiv.org/abs/1502.03605</a></li><li>NASA Exoplanet Archive — bảng Planetary Systems Composite (truy cập 11/12/2026): <a href=\"https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html\">https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Rogers & Seager (2010) — A Framework for Quantifying the Degeneracies of Exoplanet Interior Compositions",
+      "url": "https://arxiv.org/abs/0912.3288"
+    },
+    {
+      "label": "Zeng et al. (2019) — Growth Model Interpretation of Planet Size Distribution",
+      "url": "https://arxiv.org/abs/1906.04253"
+    },
+    {
+      "label": "Agol et al. (2021) — Refining the Transit-timing and Photometric Analysis of TRAPPIST-1",
+      "url": "https://arxiv.org/abs/2010.01074"
+    },
+    {
+      "label": "Dorn et al. (2015) — Can we constrain interior structure of rocky exoplanets from mass and radius measurements?",
+      "url": "https://arxiv.org/abs/1502.03605"
+    },
+    {
+      "label": "NASA Exoplanet Archive — bảng Planetary Systems Composite (truy cập 11/12/2026)",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1471
+}

@@ -1,0 +1,140 @@
+{
+  "id": "exoplanets-worlds__exoplanet-formation__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một năm chỉ dài 4,2 ngày",
+      "html": "<p>Năm 1995, hai nhà thiên văn ở Geneva là Michel Mayor và Didier Queloz công bố hành tinh đầu tiên quanh một ngôi sao giống Mặt Trời: 51 Pegasi b. Điều làm giới thiên văn sững sờ là chỗ nó đứng. Một khối khí khổng lồ cỡ 0,6 lần khối lượng Sao Mộc chạy hết một vòng quanh sao trong <strong>4,23 ngày</strong>, trong khi “năm” của Sao Mộc dài 4.331 ngày, gấp khoảng 1.000 lần. Loại hành tinh ấy sau này được gọi là <strong>hot Jupiter</strong> (Sao Mộc nóng), và nó buộc các nhà khoa học xem lại cách ta tưởng tượng một hệ hành tinh ra đời.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Hot Jupiter là gì, và nó “sát sao” đến mức nào so với Mercury hay Sao Mộc.",
+        "Vì sao mô hình hình thành dựa trên Hệ Mặt Trời khó giải thích một hành tinh khổng lồ ở sát sao như vậy.",
+        "Vì sao hot Jupiter có vẻ rất phổ biến trong danh mục, nhưng thật ra chỉ khoảng 1% sao giống Mặt Trời có một hành tinh như thế.",
+        "Ba giả thuyết đang cạnh tranh để giải thích nguồn gốc của chúng, và điều gì vẫn chưa ngã ngũ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hot Jupiter sát sao đến mức nào?",
+      "html": "<p>Một định nghĩa thường dùng (Dawson &amp; Johnson, 2018): hot Jupiter là hành tinh khí khổng lồ nặng từ khoảng 0,25 lần Sao Mộc trở lên, quay một vòng dưới 10 ngày. Trong Hệ Mặt Trời, hành tinh bên ngoài (hành tinh khổng lồ kiểu Sao Mộc) đều ở xa; Mercury, gần nhất, mất 88 ngày cho một vòng.</p><p>Hãy tính cho 51 Pegasi b. Quỹ đạo của nó có bán trục lớn khoảng <strong>0,052 AU</strong> (1 AU là khoảng cách Trái Đất–Mặt Trời, 149,6 triệu km), tức khoảng 7,8 triệu km; Mercury ở 0,387 AU, xa gấp khoảng 7,4 lần. Vòng quỹ đạo dài 2π × 7,8 triệu km ≈ 49 triệu km, đi hết trong 4,23 ngày (khoảng 365.500 giây), nên tốc độ là khoảng <strong>134 km/s</strong>: gấp 10 lần Sao Mộc (13,1 km/s) và gấp gần 3 lần Mercury (47,4 km/s).</p>"
+    },
+    {
+      "type": "image",
+      "title": "Hot Jupiter: một thế giới khí nóng bỏng",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA20687/PIA20687~medium.jpg",
+      "caption": "Minh hoạ của nghệ sĩ về một hot Jupiter: hành tinh cỡ Sao Mộc quay rất sát sao chủ. Đây là hình vẽ, không phải ảnh chụp thật. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 65
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao đó là một bất ngờ?",
+      "html": "<p>Trước 1995, mẫu duy nhất là Hệ Mặt Trời: hành tinh đá nhỏ ở trong, khổng lồ ở ngoài. Lời giải thích, như bài về hình thành Hệ Mặt Trời đã kể: từ <strong>đĩa</strong> khí và bụi quanh sao non, hạt bụi dính thành các <strong>planetesimal</strong>, rồi <strong>sự tăng trưởng</strong> (accretion) gom chúng thành lõi lớn. Hành tinh khổng lồ cần lõi cỡ 10 lần khối lượng Trái Đất để níu giữ lớp khí dày, và phải xong trước khi khí trong đĩa tan, trong vài triệu năm.</p><p>Giờ thử xây ngay ở 0,05 AU. Dawson và Johnson (2018) tính rằng vùng thu gom nguyên liệu ở đó quá nhỏ: với lượng chất rắn của mô hình chuẩn, lõi chỉ đạt cỡ <strong>nửa khối lượng Mặt Trăng</strong>, và phải có thêm khoảng 160 lần chất rắn mới lên được 10 lần khối lượng Trái Đất. Khí ở đó cũng quá nóng để tự co cụm. Vì vậy nhiều nhà nghiên cứu cho rằng hot Jupiter sinh ra xa hơn rồi “dọn nhà” vào trong, dù hình thành tại chỗ chưa bị loại hẳn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hiếm, nhưng dễ bị bắt gặp",
+      "html": "<p>Trong NASA Exoplanet Archive (chúng tôi truy vấn ngày 11/12/2026) có 6.476 hành tinh được xác nhận. Trong 2.038 hành tinh có bán kính từ 8 lần Trái Đất trở lên, có 769 hành tinh (38%) quay dưới 10 ngày, nhưng đó là hệ quả của cách ta săn hành tinh.</p><p>Xác suất ta thấy hành tinh đi ngang trước sao xấp xỉ bằng bán kính sao chia cho khoảng cách quỹ đạo. Với Mặt Trời (bán kính 695.700 km), hành tinh ở 0,052 AU có xác suất khoảng 9% (1 trên 11 hệ), còn hành tinh ở 5,2 AU như Sao Mộc chỉ khoảng 0,09% (1 trên 1.100). Hot Jupiter dễ lộ diện hơn khoảng 100 lần. Sau khi hiệu chỉnh, chỉ khoảng 1% sao giống Mặt Trời có hot Jupiter: Kepler cho 0,62 ± 0,09%, các khảo sát vận tốc xuyên tâm cho 0,9–1,2% (Zhu &amp; Dong, 2021).</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Số hành tinh khổng lồ (bán kính ≥ 8 R⊕) theo chu kì quỹ đạo, ngày — NASA Exoplanet Archive, 11/12/2026",
+      "caption": "Nguồn: NASA Exoplanet Archive (bảng pscomppars), truy vấn ngày 11/12/2026. Chỉ gồm hành tinh có bán kính ≥ 8 R⊕ và có chu kì; đây là số hành tinh đã phát hiện, chưa hiệu chỉnh thiên lệch quan sát.",
+      "chartData": [
+        {
+          "x": "<1",
+          "y": 14
+        },
+        {
+          "x": "1–3",
+          "y": 239
+        },
+        {
+          "x": "3–10",
+          "y": 516
+        },
+        {
+          "x": "10–30",
+          "y": 107
+        },
+        {
+          "x": "30–100",
+          "y": 103
+        },
+        {
+          "x": "100–300",
+          "y": 141
+        },
+        {
+          "x": "300–1000",
+          "y": 278
+        },
+        {
+          "x": ">1000",
+          "y": 364
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ba giả thuyết về nguồn gốc",
+      "html": "<p>Chưa có đồng thuận về nguồn gốc của hot Jupiter. Dawson và Johnson tổng hợp ba nhóm giả thuyết, cả ba vẫn đang được kiểm chứng:</p><ol><li><strong>Hình thành tại chỗ.</strong> Hành tinh sinh ra ngay gần sao; mô hình chuẩn gặp khó như trên.</li><li><strong>Di cư trong đĩa.</strong> Hành tinh sinh ra xa, rồi lực hấp dẫn qua lại với khí trong đĩa làm quỹ đạo thu nhỏ dần. Bài “Migration” sẽ nói kĩ hơn.</li><li><strong>Di cư do quỹ đạo bị kéo dẹt.</strong> Một hành tinh hoặc sao đồng hành làm xáo trộn quỹ đạo thành elip rất dẹt; mỗi lần lướt sát sao, thuỷ triều làm quỹ đạo tròn dần và nhỏ lại.</li></ol><p>Dawson và Johnson cho rằng không kênh nào giải thích hết bằng chứng, có thể hai kênh cùng hoạt động; đó là tổng hợp của riêng họ, chưa phải đồng thuận. Chỉ khoảng 2% hot Jupiter có hành tinh nhỏ hàng xóm gần (Zhu &amp; Dong, 2021), gợi ý chúng từng trải qua biến động lớn.</p><p>Khoa học cũng tự sửa mình: năm 2020, NASA đưa tin HIP 67522 b (sao 17 triệu năm tuổi) là hot Jupiter trẻ nhất. Năm 2024, JWST cho thấy nó chỉ nặng khoảng 13,8 lần Trái Đất, nên được xếp lại là tiền thân của sub-Neptune.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Hot Jupiter là loại hành tinh phổ biến nhất.” Không đúng: chỉ khoảng 1% sao giống Mặt Trời có một hành tinh như vậy; danh mục nhiều vì chúng dễ phát hiện. “Khoa học đã chứng minh hot Jupiter di cư vào.” Chưa: di cư được ủng hộ nhiều nhưng hình thành tại chỗ chưa bị loại hẳn."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "51 Pegasi b (1995) quay quanh sao giống Mặt Trời mỗi 4,23 ngày, ở khoảng 0,052 AU, sát hơn Mercury khoảng 7 lần.",
+        "Mô hình dựa trên Hệ Mặt Trời khó tạo hành tinh khổng lồ sát sao: lõi quá nhỏ, khí quá nóng.",
+        "Hot Jupiter chỉ khoảng 1% số sao giống Mặt Trời; chúng nổi bật vì dễ phát hiện hơn khoảng 100 lần.",
+        "Ba giả thuyết (tại chỗ, di cư trong đĩa, di cư do quỹ đạo kéo dẹt) chưa giả thuyết nào được xác lập là chủ đạo."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Dawson &amp; Johnson 2018 — Origins of Hot Jupiters: <a href=\"https://arxiv.org/abs/1801.06117\">https://arxiv.org/abs/1801.06117</a></li><li>Zhu &amp; Dong 2021 — Exoplanet Statistics and Theoretical Implications: <a href=\"https://arxiv.org/abs/2103.02127\">https://arxiv.org/abs/2103.02127</a></li><li>NASA Science — Gas Giant: <a href=\"https://science.nasa.gov/exoplanets/gas-giant/\">https://science.nasa.gov/exoplanets/gas-giant/</a></li><li>Thao et al. 2024 — The Featherweight Giant (HIP 67522 b): <a href=\"https://arxiv.org/abs/2409.16355\">https://arxiv.org/abs/2409.16355</a></li><li>NASA Exoplanet Archive: <a href=\"https://exoplanetarchive.ipac.caltech.edu/\">https://exoplanetarchive.ipac.caltech.edu/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Dawson & Johnson 2018 — Origins of Hot Jupiters",
+      "url": "https://arxiv.org/abs/1801.06117"
+    },
+    {
+      "label": "Zhu & Dong 2021 — Exoplanet Statistics and Theoretical Implications",
+      "url": "https://arxiv.org/abs/2103.02127"
+    },
+    {
+      "label": "NASA Science — Gas Giant",
+      "url": "https://science.nasa.gov/exoplanets/gas-giant/"
+    },
+    {
+      "label": "Thao et al. 2024 — The Featherweight Giant (HIP 67522 b)",
+      "url": "https://arxiv.org/abs/2409.16355"
+    },
+    {
+      "label": "NASA Exoplanet Archive",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1085
+}

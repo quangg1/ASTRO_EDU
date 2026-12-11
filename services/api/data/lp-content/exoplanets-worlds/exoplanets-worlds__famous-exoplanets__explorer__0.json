@@ -1,0 +1,145 @@
+{
+  "id": "exoplanets-worlds__famous-exoplanets__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hệ Mặt Trời có phải là “bình thường”?",
+      "html": "<p>Suốt hàng thế kỷ, Hệ Mặt Trời là hệ hành tinh duy nhất ta biết, nên ta dễ coi nó là khuôn mẫu: hành tinh đá nhỏ ở trong, khí khổng lồ ở ngoài, khoảng cách giữa các hành tinh rất rộng. Rồi các kính vũ trụ như Kepler tìm ra những hệ kiểu khác hẳn. Hệ Kepler-90 có tám hành tinh, nhưng tất cả đều nằm trong khoảng 0,074 đến 0,97 AU quanh sao, tức chen gọn trong quỹ đạo Trái Đất. TRAPPIST-1 thì còn nhỏ gọn hơn: bảy hành tinh nằm gọn trong quỹ đạo Sao Thủy.</p><p>Vậy hệ “nén chặt” (compact) khác Hệ Mặt Trời ở những điểm nào, và chúng ta có nên kết luận chúng phổ biến hơn hay không? Câu trả lời nằm ở sự tinh tế của thiên kiến quan sát.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "So sánh kiến trúc: khoảng cách, tỉ số chu kỳ và tỉ lệ khối lượng của TRAPPIST-1 với Hệ Mặt Trời.",
+        "Dùng định luật Kepler thứ ba để tính chu kỳ quỹ đạo quanh một sao có khối lượng khác Mặt Trời.",
+        "Hiểu vì sao phương pháp sự đi qua (transit) ưu tiên phát hiện hệ nén, và chuỗi cộng hưởng nghĩa là gì.",
+        "Tính xác suất một hành tinh đi qua mặt sao theo hướng nhìn từ Trái Đất."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai bản thiết kế khác nhau",
+      "html": "<p>Hệ Mặt Trời trải dài khoảng 30 AU từ Sao Thủy (0,387 AU) đến Sao Hải Vương, chu kỳ quỹ đạo từ 88 ngày đến khoảng 60.000 ngày. Bốn hành tinh dạng Trái Đất (terrestrial planet) nằm trong khoảng 1,5 AU, bốn khí khổng lồ ở xa hơn nhiều, và tỉ số giữa chu kỳ của hai hành tinh kề nhau là: 2,55 (Sao Kim/Sao Thủy), 1,63, 1,88, rồi nhảy vọt lên 6,30 giữa Sao Hỏa và Sao Mộc.</p><p>TRAPPIST-1 trông như phiên bản thu nhỏ của hệ vệ tinh Sao Mộc. Theo NASA Exoplanet Archive, sao chủ chỉ nặng khoảng 0,0898 lần Mặt Trời; bảy hành tinh nằm ở 0,0115–0,0619 AU với chu kỳ 1,51–18,77 ngày, và đều có bán kính 0,75–1,13 lần Trái Đất. Không có “vùng khí khổng lồ” nào cả.</p>"
+    },
+    {
+      "type": "image",
+      "title": "TRAPPIST-1 so với Hệ Mặt Trời và các vệ tinh của Sao Mộc",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA21428/PIA21428~medium.jpg",
+      "caption": "Đồ hoạ minh hoạ của NASA so sánh quy mô: cả bảy hành tinh TRAPPIST-1 nằm gọn trong quỹ đạo Sao Thủy, và tỉ lệ của hệ giống Sao Mộc cùng các vệ tinh hơn. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 85
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chu kỳ quỹ đạo: định luật Kepler thứ ba",
+      "html": "<p>Với một hành tinh khối lượng nhỏ so với sao, chu kỳ P (năm) liên hệ với bán trục lớn a (AU) và khối lượng sao M (khối lượng Mặt Trời) theo P² = a³ ÷ M. Sao càng nhẹ thì lực hấp dẫn càng yếu, nên ở cùng khoảng cách chu kỳ càng dài; vì vậy quanh một sao nhẹ như TRAPPIST-1 (M = 0,0898), hành tinh cần quỹ đạo rất nhỏ mới quay nhanh.</p><p><strong>Ví dụ:</strong> hành tinh e có a = 0,02925 AU. Khi đó a³ = 2,50 × 10⁻⁵, chia cho 0,0898 ta được 2,79 × 10⁻⁴, lấy căn bậc hai được P ≈ 0,0167 năm. Đổi ra ngày: 0,0167 × 365,25 ≈ <strong>6,10 ngày</strong>, khớp với chu kỳ đo được 6,101 ngày. Thử kéo thanh trượt dưới đây để xem chu kỳ (ngày) thay đổi khi bán trục a thay đổi.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Chu kỳ quỹ đạo quanh sao 0,0898 khối lượng Mặt Trời — f(x) là chu kỳ P tính bằng ngày",
+      "sliderMin": 0.01,
+      "sliderMax": 0.07,
+      "sliderStep": 0.0005,
+      "sliderFormula": "365.25*Math.sqrt(Math.pow(x,3)/0.0898)",
+      "sliderLabel": "Bán trục lớn a (AU)",
+      "sliderUnit": "ngày"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhịp điệu của các hành tinh: chuỗi cộng hưởng",
+      "html": "<p>Tỉ số chu kỳ của các cặp hành tinh kề nhau ở TRAPPIST-1 chỉ nằm giữa 1,34 và 1,67, thấp hơn hầu hết các cặp hành tinh kề nhau của Hệ Mặt Trời (từ 1,63 đến 6,30). Quan trọng hơn, chúng gần các tỉ số nguyên đơn giản: khoảng 8:5, 5:3, 3:2, 3:2, 4:3, 3:2. Luger và cộng sự (2017) dùng dữ liệu K2 đo chu kỳ 18,77 ngày của hành tinh h và cho thấy nó khớp với quan hệ Laplace, biến cả bảy hành tinh thành một <strong>chuỗi cộng hưởng</strong> liên kết bởi các cộng hưởng ba vật thể.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Tỉ số chu kỳ của hai hành tinh kề nhau ở TRAPPIST-1 (chu kỳ ngoài ÷ chu kỳ trong) — NASA Exoplanet Archive",
+      "caption": "Nguồn: tính từ chu kỳ quỹ đạo trong NASA Exoplanet Archive (b: 1,5108; c: 2,4219; d: 4,0492; e: 6,1010; f: 9,2075; g: 12,3524; h: 18,7729 ngày), truy vấn 11/12/2026.",
+      "chartData": [
+        {
+          "x": "c/b (≈8:5)",
+          "y": 1.603
+        },
+        {
+          "x": "d/c (≈5:3)",
+          "y": 1.672
+        },
+        {
+          "x": "e/d (≈3:2)",
+          "y": 1.507
+        },
+        {
+          "x": "f/e (≈3:2)",
+          "y": 1.509
+        },
+        {
+          "x": "g/f (≈4:3)",
+          "y": 1.342
+        },
+        {
+          "x": "h/g (≈3:2)",
+          "y": 1.52
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ít khối lượng, nhiều hành tinh",
+      "html": "<p>Cộng khối lượng bảy hành tinh TRAPPIST-1 theo NASA Exoplanet Archive (1,374 + 1,308 + 0,388 + 0,692 + 1,039 + 1,321 + 0,326) ta được khoảng 6,45 lần khối lượng Trái Đất, tương đương 3,85 × 10²⁵ kg. Khối lượng sao là 0,0898 × 1,989 × 10³⁰ ≈ 1,79 × 10²⁹ kg, nên tổng khối lượng hành tinh chiếm khoảng <strong>0,022%</strong> khối lượng sao.</p><p>Tám hành tinh của Hệ Mặt Trời cộng lại khoảng 2,67 × 10²⁷ kg (theo bảng NASA Planetary Fact Sheet), chiếm khoảng <strong>0,13%</strong> khối lượng Mặt Trời, nhiều hơn khoảng 6 lần theo tỉ lệ. Phần lớn khối lượng đó nằm ở Sao Mộc và Sao Thổ, hai khí khổng lồ không có đối thủ ở TRAPPIST-1.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao ta thấy nhiều hệ nén? Thiên kiến quan sát",
+      "html": "<p>Trong NASA Exoplanet Archive (11/12/2026), có 349 hệ với ít nhất ba hành tinh đã xác nhận; trong số đó 245 hệ, khoảng 70%, có mọi hành tinh biết được nằm trong 0,387 AU, tức trong “quỹ đạo Sao Thủy”. Nhưng đừng vội kết luận 70% hệ trong thiên hà đều nén chặt.</p><p>Xác suất hành tinh đi qua mặt sao theo hướng nhìn của ta xấp xỉ R★ ÷ a (bán kính sao chia cho bán trục). Với Trái Đất đi quanh Mặt Trời: 695.700 km ÷ 149,6 triệu km ≈ 0,47%. Với Sao Thủy: ≈ 1,2%. Với TRAPPIST-1 b (a = 0,01154 AU, R★ ≈ 0,119 R☉): ≈ 4,8%, và với hành tinh e: ≈ 1,9%. Quỹ đạo càng sát sao thì càng dễ bắt gặp sự đi qua, và vì chu kỳ ngắn nên ta thấy nhiều lần đi qua hơn trong cùng thời gian quan sát. Các hành tinh ở xa như Sao Mộc (xác suất chỉ ≈ 0,09%, và 12 năm mới đi qua một lần) hầu như vô hình với Kepler. Phương pháp vận tốc dài cũng ưu tiên hành tinh gần sao, vì chúng làm sao lắc mạnh hơn.</p><p>Do vậy, kho dữ liệu hiện nay thiên về các hệ nén, còn tần suất thật của kiểu hệ như Hệ Mặt Trời vẫn là câu hỏi mở. Một phát hiện tương đối vững là mẫu “hạt đậu trong quả đậu” (peas in a pod): Weiss và cộng sự (2018), phân tích 909 hành tinh trong 355 hệ nhiều hành tinh của Kepler, thấy các hành tinh trong cùng một hệ có kích thước giống nhau hơn so với chọn ngẫu nhiên và khoảng cách có quy luật. TRAPPIST-1 là ví dụ cực đoan của mẫu đó.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "1) “Hệ nén chiếm đa số vũ trụ.” Chưa thể kết luận: phương pháp sự đi qua và vận tốc dài thiên về hành tinh gần sao, nên mẫu quan sát không đại diện cho toàn bộ. 2) “Hành tinh gần sao thì nóng như Sao Thủy.” Không nhất thiết: sao chủ như TRAPPIST-1 rất mờ, nên hành tinh e chỉ nhận khoảng 0,65 lần năng lượng Trái Đất nhận từ Mặt Trời (≈ 880 W/m²). 3) “Cộng hưởng nghĩa là sắp va chạm.” Cộng hưởng có thể bảo vệ quỹ đạo khỏi những lần tiến sát (như cặp Sao Diêm Vương – Sao Hải Vương trong Hệ Mặt Trời), dù độ ổn định lâu dài của TRAPPIST-1 vẫn là chủ đề nghiên cứu."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "TRAPPIST-1 gồm 7 hành tinh đá nhỏ, bán trục 0,0115–0,0619 AU quanh sao 0,0898 khối lượng Mặt Trời, trong khi Hệ Mặt Trời trải dài khoảng 30 AU và có khí khổng lồ.",
+        "P² = a³ ÷ M cho chu kỳ: a = 0,02925 AU quanh sao 0,0898 M☉ cho P ≈ 6,10 ngày, khớp với hành tinh e.",
+        "Tỉ số chu kỳ của các hành tinh kề nhau ở TRAPPIST-1 gần các tỉ số nguyên (8:5, 5:3, 3:2, 3:2, 4:3, 3:2): đó là một chuỗi cộng hưởng.",
+        "Tổng khối lượng hành tinh chỉ là khoảng 0,022% khối lượng sao, so với khoảng 0,13% ở Hệ Mặt Trời.",
+        "Thiên kiến quan sát (xác suất đi qua ≈ R★ ÷ a) làm các hệ nén xuất hiện nhiều hơn thực tế; ta chưa biết chúng phổ biến đến đâu."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Exoplanet Archive: <a href=\"https://exoplanetarchive.ipac.caltech.edu/\">https://exoplanetarchive.ipac.caltech.edu/</a></li><li>Luger và cộng sự (2017) — A seven-planet resonant chain in TRAPPIST-1: <a href=\"https://arxiv.org/abs/1703.04166\">https://arxiv.org/abs/1703.04166</a></li><li>Weiss và cộng sự (2018) — The California-Kepler Survey V. Peas in a Pod: <a href=\"https://arxiv.org/abs/1706.06204\">https://arxiv.org/abs/1706.06204</a></li><li>NASA Goddard — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Exoplanet Archive",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/"
+    },
+    {
+      "label": "Luger và cộng sự (2017) — A seven-planet resonant chain in TRAPPIST-1",
+      "url": "https://arxiv.org/abs/1703.04166"
+    },
+    {
+      "label": "Weiss và cộng sự (2018) — The California-Kepler Survey V. Peas in a Pod",
+      "url": "https://arxiv.org/abs/1706.06204"
+    },
+    {
+      "label": "NASA Goddard — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1336
+}

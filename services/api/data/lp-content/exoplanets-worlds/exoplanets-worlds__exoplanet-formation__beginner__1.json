@@ -1,0 +1,154 @@
+{
+  "id": "exoplanets-worlds__exoplanet-formation__beginner__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Loại hành tinh phổ biến nhất mà ta không có",
+      "html": "<p>Hot Jupiter gây sốc, nhưng chúng hiếm. Nếu bạn chọn ngẫu nhiên một hành tinh trong danh mục ngoại hành tinh, khả năng cao nó thuộc về một loại mà Hệ Mặt Trời hoàn toàn thiếu: lớn hơn Trái Đất, nhỏ hơn Neptune. NASA viết thẳng rằng ta “không có gì giống chúng” trong Hệ Mặt Trời.</p><p>Nhóm này gồm <strong>super-Earth</strong> (siêu Trái Đất) và các anh em hơi to hơn, <strong>mini-Neptune</strong>.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Super-Earth và mini-Neptune được định nghĩa thế nào, và vì sao tên gọi dễ gây hiểu lầm.",
+        "Làm sao dùng khối lượng và kích thước để đoán một hành tinh thiên về đá hay thiên về khí.",
+        "Vì sao một lõi vừa phải lại giữ lớp khí mỏng thay vì thành hành tinh khổng lồ.",
+        "“Khoảng trống bán kính” giữa 1,5 và 2 lần Trái Đất cho ta biết điều gì về lớp khí."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Super-Earth và mini-Neptune là gì?",
+      "html": "<p>Theo NASA, super-Earth là hành tinh lớn hơn Trái Đất nhưng nhỏ hơn Neptune; khối lượng lên tới khoảng 10 lần Trái Đất. Tên gọi chỉ nói về <em>kích thước</em>, không hàm ý nó giống Trái Đất. Ở đầu to của dải này, hành tinh được gọi là sub-Neptune hay mini-Neptune, thiên về khí giống Neptune. Để so sánh: Neptune rộng khoảng 3,9 lần Trái Đất.</p><p>Chúng rất nhiều. Trong NASA Exoplanet Archive (truy vấn ngày 11/12/2026), 3.694 trong 6.426 hành tinh có bán kính đo được, tức 57%, nằm giữa 1 và 4 lần bán kính Trái Đất. Số này bị méo vì hành tinh nhỏ khó thấy hơn, nên tỉ lệ thật có thể còn cao hơn. Zhu và Dong (2021) ước tính khoảng 30% sao giống Mặt Trời có những hành tinh như vậy ở vùng trong 1 AU.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Kepler-11: sáu hành tinh nhỏ chen sát một ngôi sao",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA13833/PIA13833~medium.jpg",
+      "caption": "Minh hoạ của nghệ sĩ về hệ Kepler-11, hệ hành tinh chặt chẽ nhất khi được công bố, với các hành tinh nhỏ hơn Neptune. Hình vẽ, không phải ảnh chụp thật. Ảnh: NASA/Ames/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 65
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đá hay khí? Mật độ trả lời",
+      "html": "<p>Nếu biết cả kích thước (từ độ mờ đi khi hành tinh chắn sao) lẫn khối lượng, ta tính được mật độ trung bình. Trái Đất đá có khoảng 5,5 g/cm³. NASA nêu hai hành tinh trong hệ TOI 270 làm ví dụ.</p><p><strong>TOI 270 b:</strong> rộng gấp 1,25 lần Trái Đất, nặng khoảng 1,9 lần. Thể tích tăng theo luỹ thừa ba của bán kính: 1,25³ ≈ 1,95. Mật độ ≈ 5,5 × 1,9 ÷ 1,95 ≈ <strong>5,4 g/cm³</strong>, gần như Trái Đất: nhiều khả năng là đá.</p><p><strong>TOI 270 c:</strong> rộng 2,4 lần, nặng khoảng 7 lần. 2,4³ ≈ 13,8, nên mật độ ≈ 5,5 × 7 ÷ 13,8 ≈ <strong>2,8 g/cm³</strong>, thấp hơn hẳn. Để phồng to mà không nặng thêm bao nhiêu, nó phải mang một lớp khí (hoặc nước, băng) đáng kể: đúng kiểu mini-Neptune.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chúng hình thành thế nào?",
+      "html": "<p>Ta dựng lại từ bài trước. Trong <strong>đĩa</strong> khí và bụi, các hạt kết dính thành <strong>planetesimal</strong>, rồi <strong>sự tăng trưởng</strong> (accretion) gom chúng thành lõi rắn. Muốn thành <strong>hành tinh bên ngoài</strong> kiểu Sao Mộc, lõi phải đạt cỡ 10 lần khối lượng Trái Đất kịp lúc khí trong đĩa còn nhiều. Nếu lõi lớn chậm hơn, hoặc chỉ dừng ở vài lần khối lượng Trái Đất, nó chỉ níu được một lớp khí mỏng. Zhu và Dong (2021) cho rằng nhiều hành tinh nhỏ gần sao có lõi giống Trái Đất, đã gom lớp khí nặng tới vài phần trăm khối lượng tổng khi đĩa còn tồn tại.</p><p>Ở đây còn nhiều chỗ chưa chắc. Thành phần đá gợi ý lõi sinh ra gần sao, trong vùng quá nóng để có băng, và các hệ Kepler ít thấy dấu hiệu di cư mạnh (theo Zhu và Dong, điều này chỉ là gợi ý). Nhưng chúng sinh ra tại chỗ hay từ nơi khác vẫn là câu hỏi mở.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khoảng trống 1,5–2 lần Trái Đất",
+      "html": "<p>Năm 2017, Fulton và cộng sự đo chính xác bán kính 2.025 hành tinh Kepler và thấy một <strong>khoảng trống</strong>: số hành tinh có bán kính từ 1,5 đến 2,0 lần Trái Đất ít hơn ít nhất một nửa so với hai bên (với chu kì dưới 100 ngày). Hành tinh tách thành hai nhóm: nhỏ hơn 1,5 lần (nhiều khả năng đá trần) và từ 2 đến 3 lần (có lớp khí). Biểu đồ dưới đây là số đếm thô (chưa hiệu chỉnh độ nhạy) nên khoảng trống nông hơn bài báo gốc, nhưng vẫn lộ ra quanh 1,8–2,0.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Số hành tinh chu kì < 100 ngày theo bán kính (R⊕), phát hiện bằng chuyển động qua mặt sao — NASA Exoplanet Archive, 11/12/2026",
+      "caption": "Nguồn: NASA Exoplanet Archive (bảng pscomppars), truy vấn ngày 11/12/2026; chỉ gồm hành tinh phát hiện bằng phương pháp chuyển động qua mặt sao, chu kì dưới 100 ngày; số đếm thô, chưa hiệu chỉnh độ nhạy.",
+      "chartData": [
+        {
+          "x": "1,2–1,4",
+          "y": 328
+        },
+        {
+          "x": "1,4–1,6",
+          "y": 337
+        },
+        {
+          "x": "1,6–1,8",
+          "y": 298
+        },
+        {
+          "x": "1,8–2,0",
+          "y": 246
+        },
+        {
+          "x": "2,0–2,2",
+          "y": 272
+        },
+        {
+          "x": "2,2–2,4",
+          "y": 341
+        },
+        {
+          "x": "2,4–2,6",
+          "y": 292
+        },
+        {
+          "x": "2,6–2,8",
+          "y": 280
+        },
+        {
+          "x": "2,8–3,0",
+          "y": 196
+        },
+        {
+          "x": "3,0–3,2",
+          "y": 155
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao lại có khoảng trống?",
+      "html": "<p>Cách hiểu chung: lõi đá cỡ 1,5 lần Trái Đất trở xuống, còn kích thước lớn hơn là nhờ lớp khí. Lớp khí chỉ vài phần trăm khối lượng đã đủ làm bán kính tăng gấp đôi. Có hai giả thuyết cạnh tranh để giải thích sự tách đôi này, và chưa bên nào thắng: <strong>quang bốc hơi</strong>, tức bức xạ mạnh của sao trẻ thổi bay lớp khí của các hành tinh gần sao nhất (Owen &amp; Wu, 2017), và <strong>mất khối lượng do chính nhiệt của lõi</strong> (Ginzburg và cộng sự, 2018).</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Super-Earth là Trái Đất phiên bản lớn, chắc có thể sống được.” Không: chữ “Earth” chỉ nói về kích thước. Nhiều super-Earth rất nóng (ban ngày của 55 Cancri e khoảng 2.700 K) hoặc có lớp khí dày. Hiểu nhầm khác: “Hệ Mặt Trời có super-Earth.” Không có; các hành tinh của ta hoặc nhỏ hơn hẳn (đá) hoặc lớn hơn hẳn (Neptune trở lên)."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Super-Earth là hành tinh lớn hơn Trái Đất nhưng nhỏ hơn Neptune (khối lượng tới khoảng 10 lần Trái Đất); mini-Neptune là phần to hơn, thiên về khí.",
+        "Khối lượng và kích thước cho mật độ: TOI 270 b (≈ 5,4 g/cm³) thiên về đá, TOI 270 c (≈ 2,8 g/cm³) mang lớp khí đáng kể.",
+        "Lõi vài lần khối lượng Trái Đất chỉ níu được lớp khí mỏng, không đủ thành hành tinh khổng lồ.",
+        "Khoảng trống 1,5–2 lần Trái Đất cho thấy hai nhóm, đá trần và có khí; quang bốc hơi hay mất khối lượng do lõi là giả thuyết chưa ngã ngũ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Super-Earth: <a href=\"https://science.nasa.gov/exoplanets/super-earth/\">https://science.nasa.gov/exoplanets/super-earth/</a></li><li>Zhu &amp; Dong 2021 — Exoplanet Statistics and Theoretical Implications: <a href=\"https://arxiv.org/abs/2103.02127\">https://arxiv.org/abs/2103.02127</a></li><li>Fulton et al. 2017 — California-Kepler Survey III, khoảng trống bán kính: <a href=\"https://arxiv.org/abs/1703.10375\">https://arxiv.org/abs/1703.10375</a></li><li>Owen &amp; Wu 2017 — The evaporation valley in the Kepler planets: <a href=\"https://arxiv.org/abs/1705.10810\">https://arxiv.org/abs/1705.10810</a></li><li>Ginzburg et al. 2018 — Core-powered mass loss: <a href=\"https://arxiv.org/abs/1708.01621\">https://arxiv.org/abs/1708.01621</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Super-Earth",
+      "url": "https://science.nasa.gov/exoplanets/super-earth/"
+    },
+    {
+      "label": "Zhu & Dong 2021 — Exoplanet Statistics and Theoretical Implications",
+      "url": "https://arxiv.org/abs/2103.02127"
+    },
+    {
+      "label": "Fulton et al. 2017 — California-Kepler Survey III, khoảng trống bán kính",
+      "url": "https://arxiv.org/abs/1703.10375"
+    },
+    {
+      "label": "Owen & Wu 2017 — The evaporation valley in the Kepler planets",
+      "url": "https://arxiv.org/abs/1705.10810"
+    },
+    {
+      "label": "Ginzburg et al. 2018 — Core-powered mass loss",
+      "url": "https://arxiv.org/abs/1708.01621"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1019
+}

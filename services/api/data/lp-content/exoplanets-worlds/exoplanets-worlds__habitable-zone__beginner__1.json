@@ -1,0 +1,136 @@
+{
+  "id": "exoplanets-worlds__habitable-zone__beginner__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một năm chỉ dài 11 ngày",
+      "html": "<p>Proxima b, hành tinh quanh ngôi sao gần Mặt Trời nhất (khoảng 4,2 năm ánh sáng), chạy một vòng quanh sao mẹ trong chưa đầy 11,2 ngày. Nó ở cách sao chỉ khoảng 0,05 AU, gần hơn Sao Thủy so với Mặt Trời tới khoảng tám lần. Thế mà các nhà thiên văn xếp nó vào <strong>vùng sống được</strong>, nghĩa là nơi nước lỏng có thể tồn tại trên bề mặt, nếu có bầu khí quyển phù hợp.</p><p>Nghịch lý này tan biến khi ta nhớ rằng ngôi sao đó rất mờ. Bài học cho thấy vì sao quanh <strong>sao lùn</strong> đỏ, vùng sống được nằm sát sao mẹ, và cái giá phải trả cho vị trí ấy.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Sao lùn đỏ khác Mặt Trời thế nào về kích thước, nhiệt độ và độ sáng.",
+        "Vì sao sao càng mờ thì vùng sống được càng gần sao (khoảng cách tỉ lệ với căn bậc hai của độ sáng).",
+        "Ví dụ có số liệu thật: Proxima b và hệ TRAPPIST-1.",
+        "Những rủi ro của hành tinh ở gần sao đỏ, và vì sao “trong vùng sống được” vẫn chưa có nghĩa là có sự sống."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao lùn đỏ: nhỏ, mờ và rất đông",
+      "html": "<p>Sao lùn đỏ (red dwarf, loại M) là những ngôi sao nhẹ và nguội. Proxima Centauri có khối lượng khoảng 12% Mặt Trời, bán kính khoảng 14% và nhiệt độ bề mặt chỉ khoảng 3.050 K, so với 5.772 K của Mặt Trời. <strong>Độ sáng</strong> (luminosity, tổng năng lượng phát ra mỗi giây) của nó chỉ bằng khoảng 0,155% Mặt Trời. TRAPPIST-1, ngôi sao cách chúng ta khoảng 40 năm ánh sáng, còn mờ hơn: độ sáng khoảng 0,055% và nhiệt độ cỡ 2.566 K. Theo NASA, sao lùn đỏ chiếm khoảng 75% số sao, nên chúng là mục tiêu săn hành tinh rất tự nhiên.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao vùng sống được dịch lại gần?",
+      "html": "<p>Lượng nhiệt một hành tinh nhận được tỉ lệ thuận với độ sáng sao và tỉ lệ nghịch với bình phương khoảng cách. Muốn nhận cùng lượng nhiệt như Trái Đất, hành tinh phải đứng ở khoảng cách tỉ lệ với <em>căn bậc hai</em> của độ sáng. Sao mờ hơn 100 lần thì vùng sống được gần hơn 10 lần.</p><h4>Ví dụ: Proxima b nhận bao nhiêu nắng?</h4><p>Độ sáng của Proxima là 0,00155 (so với Mặt Trời = 1) và Proxima b ở 0,0485 AU. Bình phương khoảng cách: 0,0485² ≈ 0,00235. Lượng ánh sáng so với Trái Đất: 0,00155 ÷ 0,00235 ≈ 0,66, khớp với con số 65% mà nhóm phát hiện (Anglada-Escudé và cộng sự, 2016) công bố. Với mô hình Kopparapu và cộng sự (2013), vùng sống được bảo thủ quanh Proxima nằm trong khoảng 0,042 đến 0,082 AU, và Proxima b ở gần giữa dải đó.</p><p>Con số 65% chỉ là ước tính từ khoảng cách và độ sáng, chưa phải đo trực tiếp nhiệt độ. Bầu khí quyển (nếu có) và độ phản xạ của hành tinh mới quyết định nhiệt độ thật. Đó là lý do bài sau của lộ trình đi sâu vào cân bằng năng lượng.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Vùng sống được của TRAPPIST-1 (đồ hoạ minh hoạ)",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA21424/PIA21424~medium.jpg",
+      "caption": "Đồ hoạ minh hoạ của nghệ sĩ: vùng sống được quanh TRAPPIST-1 so với Hệ Mặt Trời. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 80
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "TRAPPIST-1: bảy hành tinh trong khoảng 0,06 AU",
+      "html": "<p>Biểu đồ dưới đây vẽ lượng ánh sáng sao mà bảy hành tinh TRAPPIST-1 nhận được, tính theo đơn vị Trái Đất = 1, theo phân tích của Agol và cộng sự (2021). Hành tinh xa nhất (h) chỉ ở 0,062 AU, tức nằm gọn trong một phần sáu quỹ đạo Sao Thủy. NASA xếp ba hành tinh e, f, g vào vùng sống được. Biểu đồ cho thấy chúng nhận khoảng 0,65, 0,37 và 0,25 lần nắng Trái Đất. Hành tinh trong cùng, b, nhận hơn 4 lần.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Ánh sáng sao nhận được của 7 hành tinh TRAPPIST-1 (Trái Đất = 1) — Agol et al. 2021",
+      "caption": "Nguồn: Agol et al. 2021, Planetary Science Journal (arXiv:2010.01074), Bảng 6 — insolation của các hành tinh TRAPPIST-1 so với Trái Đất.",
+      "chartData": [
+        {
+          "x": "b",
+          "y": 4.153
+        },
+        {
+          "x": "c",
+          "y": 2.214
+        },
+        {
+          "x": "d",
+          "y": 1.115
+        },
+        {
+          "x": "e",
+          "y": 0.646
+        },
+        {
+          "x": "f",
+          "y": 0.373
+        },
+        {
+          "x": "g",
+          "y": 0.252
+        },
+        {
+          "x": "h",
+          "y": 0.144
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cái giá của việc ở gần sao đỏ",
+      "html": "<p>Gần sao mẹ có nhiều hệ quả. Sao đỏ thường có hoạt động từ trường mạnh và phát ra các vụ bùng nổ (flare), nhất là khi còn trẻ. NASA lưu ý hành tinh trong vùng sống được quanh sao đỏ có thể nhận tia X và cực tím mạnh gấp hàng trăm nghìn lần mức Trái Đất nhận. Riêng Proxima b chịu bức xạ tia X cao gấp khoảng 400 lần Trái Đất. Hành tinh ở gần như vậy cũng có thể bị lực thủy triều khoá một mặt hướng về sao, chủ đề của một bài sau.</p><p>Ngoài ra, trong hàng trăm triệu năm đầu đời, sao đỏ còn đang co lại và sáng hơn hẳn mức về sau. Một nghiên cứu năm 2015 (Luger và Barnes) cho rằng khi đó các hành tinh nay nằm trong vùng sống được có thể đã mất cả đại dương. Đây là giả thuyết còn tranh luận, và các nghiên cứu sau đó không đồng ý hoàn toàn về mức độ. Về khí quyển, kính JWST đã đo bức xạ nhiệt của TRAPPIST-1 b (không nằm trong vùng sống được) và thấy gần như không có bầu khí quyển dày. Với e, f, g, ta chưa có kết luận.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Hành tinh ở sát sao thì chắc chắn rất nóng.” Không nhất thiết: điều quyết định là lượng ánh sáng nhận được, tức độ sáng của sao chia cho bình phương khoảng cách. Proxima b nhận chỉ khoảng 65% nắng Trái Đất dù quỹ đạo của nó nhỏ hơn quỹ đạo Sao Thủy khoảng tám lần. “Có hành tinh trong vùng sống được quanh sao đỏ nghĩa là có thể sống được.” Cũng không: vùng sống được chỉ nói về ánh sáng, chưa nói tới khí quyển, bức xạ hay nước thật sự có hay không. Khí quyển của các hành tinh này vẫn đang được nghiên cứu."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Sao lùn đỏ rất mờ (Proxima khoảng 0,155% độ sáng Mặt Trời), nên vùng sống được quanh chúng nằm sát sao.",
+        "Khoảng cách của vùng sống được tỉ lệ với căn bậc hai của độ sáng sao; Proxima b nhận khoảng 65% ánh sáng Trái Đất ở 0,0485 AU.",
+        "TRAPPIST-1 có bảy hành tinh trong khoảng 0,062 AU; e, f, g nằm trong vùng sống được.",
+        "Gần sao đỏ đồng nghĩa với bức xạ mạnh và có thể bị khoá thủy triều; khí quyển các hành tinh này chưa được xác nhận."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Kopparapu et al. 2013, Habitable Zones Around Main-Sequence Stars: New Estimates: <a href=\"https://arxiv.org/abs/1301.6674\">https://arxiv.org/abs/1301.6674</a></li><li>Anglada-Escudé et al. 2016, A terrestrial planet candidate in a temperate orbit around Proxima Centauri: <a href=\"https://arxiv.org/abs/1609.03449\">https://arxiv.org/abs/1609.03449</a></li><li>Agol et al. 2021, Refining the transit timing and photometric analysis of TRAPPIST-1: <a href=\"https://arxiv.org/abs/2010.01074\">https://arxiv.org/abs/2010.01074</a></li><li>NASA Science, Habitable Zone: <a href=\"https://science.nasa.gov/exoplanets/habitable-zone/\">https://science.nasa.gov/exoplanets/habitable-zone/</a></li><li>Luger &amp; Barnes 2015, Extreme Water Loss and Abiotic O2 Buildup on Planets Throughout the Habitable Zones of M Dwarfs: <a href=\"https://arxiv.org/abs/1411.7412\">https://arxiv.org/abs/1411.7412</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Kopparapu et al. 2013 — Habitable Zones Around Main-Sequence Stars: New Estimates",
+      "url": "https://arxiv.org/abs/1301.6674"
+    },
+    {
+      "label": "Anglada-Escudé et al. 2016 — A terrestrial planet candidate in a temperate orbit around Proxima Centauri",
+      "url": "https://arxiv.org/abs/1609.03449"
+    },
+    {
+      "label": "Agol et al. 2021 — Refining the transit timing and photometric analysis of TRAPPIST-1",
+      "url": "https://arxiv.org/abs/2010.01074"
+    },
+    {
+      "label": "NASA Science — Habitable Zone",
+      "url": "https://science.nasa.gov/exoplanets/habitable-zone/"
+    },
+    {
+      "label": "Luger & Barnes 2015 — Extreme Water Loss and Abiotic O2 Buildup on Planets Throughout the Habitable Zones of M Dwarfs",
+      "url": "https://arxiv.org/abs/1411.7412"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1050
+}

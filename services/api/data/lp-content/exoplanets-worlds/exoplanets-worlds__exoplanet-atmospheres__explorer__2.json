@@ -1,0 +1,147 @@
+{
+  "id": "exoplanets-worlds__exoplanet-atmospheres__explorer__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khi bầu trời của chính ta che mất tín hiệu",
+      "html": "<p>Khí CO₂ hấp thu rất mạnh ánh sáng hồng ngoại quanh bước sóng 4,3 micrômét — và chính vì thế, đứng dưới đáy bầu khí quyển Trái Đất, ta gần như không thể tìm CO₂ của một thế giới xa xôi ở đúng dải đó: lớp CO₂ và hơi nước trên đầu đã nuốt ánh sáng trước khi nó tới kính thiên văn. Muốn đọc thành phần khí quyển của một hành tinh quanh ngôi sao khác, ta phải rời khỏi bầu trời của mình.</p><p>Kính viễn vọng không gian James Webb (JWST) được xây cho việc đó. Từ khi phóng ngày 25/12/2021, nó đã biến việc “đo khí quyển ngoại hành tinh” từ vài vạch mờ của Hubble và Spitzer thành những phổ chi tiết, nơi nhiều phân tử hiện ra cùng lúc. Bài này nối tiếp phần cơ chế của các bài trước: vì sao Webb làm được, tín hiệu nó phải bắt nhỏ cỡ nào, nó đã tìm thấy gì, và kết quả nào còn đang tranh luận.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao nghiên cứu khí quyển ngoại hành tinh cần kính đặt trong không gian và quan sát bằng tia hồng ngoại.",
+        "Ước tính được biên độ tín hiệu khí quyển (cỡ vài trăm phần triệu) từ bề cao khí quyển, bán kính hành tinh và bán kính sao.",
+        "Những kết quả chính của Webb: CO₂, H₂O, SO₂ ở WASP-39 b, hành tinh trần trụi TRAPPIST-1 b, và vì sao K2-18 b còn tranh cãi.",
+        "Phân biệt kết quả đã được xác lập với tuyên bố mới còn bị các nhóm khác phản biện."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao phải lên không gian và nhìn bằng tia hồng ngoại?",
+      "html": "<p>Ánh sáng khả kiến cho ta ít thông tin về thành phần khí. Các phân tử như H₂O, CO₂, CH₄, SO₂ hấp thu mạnh nhất trong <strong>tia hồng ngoại</strong>: ví dụ dải CO₂ nằm ở khoảng 4,1–4,6 µm, SO₂ có vạch ở 4,05 µm và các dải rộng quanh 7,7 và 8,5 µm. Quang phổ học hồng ngoại vì vậy là công cụ chính để “đọc” khí quyển — nhưng Trái Đất lại hấp thu nhiều dải trong số đó, và bản thân kính thiên văn ấm cũng phát hồng ngoại làm nhiễu phép đo.</p><p>Webb giải cả hai vấn đề. Gương chính rộng khoảng 6,5 m (gồm 18 phân đoạn mạ vàng) thu được nhiều photon hơn hẳn Hubble; đài quan sát bao phủ bước sóng 0,6–28,5 µm; và nó bay quanh điểm Lagrange L2, cách Trái Đất khoảng 1,5 triệu km, sau tấm chắn nắng nên đủ lạnh để “thấy” hồng ngoại. Với việc đo khí quyển, ba máy được dùng nhiều: NIRSpec (phổ hồng ngoại gần, ví dụ chế độ G395H phủ 3–5 µm), NIRISS (phổ không khe ở hồng ngoại gần) và MIRI (hồng ngoại trung, chế độ LRS phủ 5–12 µm).</p>"
+    },
+    {
+      "type": "image",
+      "title": "Gương chính của Webb",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20161102_2016-21507_012/GSFC_20161102_2016-21507_012~medium.jpg",
+      "caption": "Gương chính của Kính viễn vọng James Webb gồm 18 phân đoạn mạ vàng, chụp tại NASA Goddard năm 2016. Ảnh: NASA/GSFC/Bill Hrybyk (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tín hiệu nhỏ đến mức nào?",
+      "html": "<p>Khi một hành tinh làm <strong>sự đi qua</strong> trước sao, độ sụt sáng ở bước sóng λ là (R<sub>p</sub>(λ)/R<sub>★</sub>)². Nếu khí quyển trong suốt, R<sub>p</sub> là bán kính “cứng”; ở bước sóng một phân tử hấp thu mạnh, ánh sao bị chặn ở tầng cao hơn nên hành tinh trông lớn hơn một chút. Mỗi lần ta leo thêm một <strong>bề cao khí quyển</strong> H (khoảng cao mà áp suất giảm e lần), vành chắn sáng dày thêm H. Chênh lệch độ sụt sáng cho N bề cao là:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Biên độ tín hiệu khí quyển trong phổ truyền qua",
+      "latex": "\\begin{gathered} H = \\dfrac{k_B\\,T}{\\mu\\, m_H\\, g} \\\\ \\Delta\\delta \\approx \\dfrac{2\\,N\\,H\\,R_p}{R_\\star^{2}} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: một bề cao khí quyển của WASP-39 b",
+      "html": "<p>Trong công thức, k<sub>B</sub> là hằng số Boltzmann, T nhiệt độ khí, μ khối lượng phân tử trung bình (tính theo khối lượng nguyên tử hiđrô m<sub>H</sub>) và g gia tốc trọng trường. Lấy số liệu của WASP-39 b: khối lượng 0,28 M<sub>J</sub> ≈ 5,31×10²⁶ kg, bán kính 1,27 R<sub>J</sub> ≈ 90.800 km, sao mẹ bán kính 0,895 R<sub>☉</sub> ≈ 622.700 km, nhiệt độ cân bằng khoảng 1.100 K (nguồn: Faedi và cộng sự 2011; Tsai và cộng sự 2023).</p><ol><li>Trọng lực: g = GM/R² = 6,674×10⁻¹¹ × 5,31×10²⁶ ÷ (9,08×10⁷)² ≈ <strong>4,30 m/s²</strong>.</li><li>Bề cao (khí giàu H₂ và He, μ ≈ 2,3): H = 1,381×10⁻²³ × 1100 ÷ (2,3 × 1,674×10⁻²⁷ × 4,30) ≈ <strong>917 km</strong>.</li><li>Độ sụt sáng tổng: (90.800 ÷ 622.700)² ≈ 2,13% (khoảng 21.300 ppm).</li><li>Một bề cao khí quyển: Δδ ≈ 2 × 90.800 × 917 ÷ 622.700² ≈ 4,3×10⁻⁴, tức <strong>khoảng 430 ppm</strong> (phần triệu) — chỉ cỡ 2% độ sụt sáng.</li></ol><p>Đây là ước tính bậc độ lớn (nhiệt độ thực của vùng ranh giới ngày–đêm khác nhiệt độ cân bằng). Các đặc trưng thật trong phổ cao vài bề cao, nên cỡ hàng trăm đến hàng nghìn ppm. Đó là mức mà độ nhạy và độ ổn định của Webb với được, còn với Hubble thì thường chỉ thấy vài vạch rõ nhất. Với một thế giới giàu nước hay CO₂ (μ ≈ 18–44) thì H nhỏ đi hàng chục lần: cùng hành tinh nhưng μ = 18 cho H chỉ ≈ 117 km và tín hiệu ≈ 55 ppm. Đó là lý do hành tinh nhỏ, đá hoặc khí quyển nặng khó đo hơn nhiều.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Biên độ tín hiệu cho một bề cao khí quyển của WASP-39 b theo nhiệt độ — f(x) tính bằng ppm (μ = 2,3)",
+      "sliderMin": 300,
+      "sliderMax": 1500,
+      "sliderStep": 50,
+      "sliderFormula": "0.3905*x",
+      "sliderLabel": "Nhiệt độ khí quyển T",
+      "sliderUnit": "ppm cho mỗi bề cao khí quyển"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Những gì Webb đã đo được",
+      "html": "<p><strong>WASP-39 b (hành tinh khí cỡ Sao Thổ, cách khoảng 700 năm ánh sáng).</strong> Trong chương trình Early Release Science, NIRSpec ghi phổ trong lần đi qua ngày 10/7/2022 và NASA công bố tháng 8/2022 bằng chứng rõ ràng đầu tiên về CO₂ trong khí quyển một hành tinh ngoài Hệ Mặt Trời. Phân tích chi tiết chế độ G395H (3–5 µm) cho CO₂ ở 28,5σ, H₂O ở 21,5σ và một vạch bất ngờ ở 4,05 µm mà các tác giả quy cho SO₂ (4,5–4,8σ tuỳ cách phân tích); độ giàu nguyên tố nặng (metallicity) ước khoảng 3–10 lần Mặt Trời.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Độ tin cậy phát hiện (σ) trong phổ NIRSpec G395H của WASP-39 b — Alderson và cộng sự 2023",
+      "caption": "Nguồn: Alderson và cộng sự 2023, Nature 614, 664 (arXiv:2211.10488). CO₂ 28,5σ, H₂O 21,5σ, SO₂ 4,8σ.",
+      "chartData": [
+        {
+          "x": "CO₂",
+          "y": 28.5
+        },
+        {
+          "x": "H₂O",
+          "y": 21.5
+        },
+        {
+          "x": "SO₂",
+          "y": 4.8
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ hành tinh nóng tới thế giới nhỏ và ôn hoà",
+      "html": "<p><strong>SO₂ là sản phẩm quang hoá học.</strong> Ở nhiệt độ của WASP-39 b, cân bằng nhiệt hoá học chỉ cho SO₂ dưới 10⁻¹² (với 10 lần metallicity Mặt Trời), còn dữ liệu đòi cỡ 10⁻⁶–10⁻⁵; tia cực tím của sao phá H₂S rồi các gốc lưu huỳnh bị ôxi hoá dần thành SO₂ (Tsai và cộng sự 2023). Năm 2024, MIRI thấy thêm SO₂ ở 7,7 và 8,5 µm (Powell và cộng sự). Chi tiết cơ chế để dành cho bài nâng cao hơn.</p><p><strong>TRAPPIST-1 b (kích cỡ Trái Đất).</strong> Thay vì phổ truyền qua, nhóm Greene dùng MIRI đo ánh nhiệt ở 15 µm khi hành tinh chui ra sau sao (nhật thực thứ cấp, 5 lần quan sát, phát hiện ở 8,7σ). Hành tinh nhận khoảng 4 lần bức xạ mà Trái Đất nhận từ Mặt Trời; kết quả phù hợp nhất với một bề mặt gần như không có khí quyển dày tái phân bố nhiệt. Một nghiên cứu sau đó lưu ý rằng khí quyển CO₂ dày kèm sương mù về nguyên tắc vẫn có thể giống tín hiệu này, nên “trần trụi” là diễn giải hợp lý nhất chứ chưa phải kết luận tuyệt đối.</p><p><strong>WASP-107 b (“Neptune ấm” rất phồng).</strong> Methane chỉ bằng khoảng một phần nghìn mức dự đoán ở cân bằng, trong khi có H₂O, CO₂, CO, SO₂ và NH₃. Hai nhóm độc lập (Sing; Welbanks) suy ra phần bên trong nóng hơn dự kiến, nhiều khả năng do ma sát thuỷ triều.</p><p><strong>K2-18 b (sub-Neptune ôn hoà, khoảng 250 K) — còn tranh luận.</strong> Năm 2023, Madhusudhan và cộng sự báo cáo CH₄ (5σ) và CO₂ (3σ) trong phổ NIRISS+NIRSpec. Năm 2025 họ công bố dữ liệu MIRI với dấu hiệu dimethyl sulfide (DMS) và/hoặc DMDS ở mức 3σ. Phân tích lại của Schmidt và cộng sự giữ lại CH₄ (~4σ) nhưng không thấy bằng chứng đáng tin cho CO₂ hay DMS; Luque và cộng sự kết luận “không đủ bằng chứng” cho DMS/DMDS vì các phân tử khác như ethane khớp dữ liệu tương đương; Stevenson và cộng sự cho rằng nhiễu hệ thống trong dữ liệu MIRI làm tín hiệu thiếu độ tin cậy. Một nhóm khác (Hu và cộng sự) dùng thêm bốn lần quan sát NIRSpec và khẳng định CH₄ cùng CO₂. Theo các phân tích đã công bố mà bài này dựa vào, DMS ở K2-18 b chưa được xác nhận.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Webb chụp được ảnh khí quyển hành tinh.” Không: Webb đo phổ, tức lượng ánh sáng theo từng bước sóng; hình hành tinh trong các bản tin là minh hoạ của nghệ sĩ. “Tìm thấy CO₂ hay SO₂ nghĩa là có sự sống.” Không: WASP-39 b là hành tinh khí nóng và các khí này có nguồn vật lý, hoá học thông thường. “Webb đã tìm thấy sự sống ở K2-18 b.” Không: tín hiệu DMS ở mức 3σ bị nhiều nhóm độc lập cho là chưa đủ bằng chứng; đây là vấn đề đang tranh luận."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Kính viễn vọng James Webb để xoay quanh đài quan sát: nhìn tấm chắn nắng nhiều lớp quay về phía Mặt Trời và gương chính 18 phân đoạn ở phía đối diện. Chú ý vị trí của nó ở điểm L2, xa Trái Đất khoảng 1,5 triệu km, và thử hình dung vì sao cần đặt Mặt Trời, Trái Đất và Mặt Trăng cùng một phía của tấm chắn."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Webb cần thiết vì tia hồng ngoại mang dấu vân tay của H₂O, CO₂, SO₂… nhưng bị khí quyển Trái Đất hấp thu; gương 6,5 m và dải 0,6–28,5 µm cho độ nhạy chưa từng có.",
+        "Tín hiệu khí quyển chỉ cỡ Δδ ≈ 2NHR<sub>p</sub>/R<sub>★</sub>²: với WASP-39 b khoảng 430 ppm cho mỗi bề cao khí quyển, và nhỏ hơn nhiều với khí quyển nặng.",
+        "Kết quả vững: CO₂, H₂O, SO₂ ở WASP-39 b; TRAPPIST-1 b không có khí quyển dày (diễn giải thận trọng); methane thiếu hụt ở WASP-107 b.",
+        "K2-18 b: CH₄ được nhiều nhóm xác nhận, còn CO₂ và DMS bị tranh luận; chưa có bằng chứng thuyết phục về dấu hiệu sự sống."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Webb detects carbon dioxide in exoplanet atmosphere: <a href=\"https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/\">https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/</a></li><li>Alderson và cộng sự 2023 — Early Release Science of WASP-39b with NIRSpec G395H (arXiv): <a href=\"https://arxiv.org/abs/2211.10488\">https://arxiv.org/abs/2211.10488</a></li><li>NASA Science — Webb Fact Sheet: <a href=\"https://science.nasa.gov/mission/webb/fact-sheet\">https://science.nasa.gov/mission/webb/fact-sheet</a></li><li>Luque và cộng sự 2025 — Insufficient evidence for DMS and DMDS in K2-18 b: <a href=\"https://arxiv.org/abs/2505.13407\">https://arxiv.org/abs/2505.13407</a></li><li>Greene và cộng sự 2023 — Thermal emission from TRAPPIST-1 b: <a href=\"https://arxiv.org/abs/2303.14849\">https://arxiv.org/abs/2303.14849</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Webb detects carbon dioxide in exoplanet atmosphere",
+      "url": "https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/"
+    },
+    {
+      "label": "Alderson và cộng sự 2023 — WASP-39b NIRSpec G395H (arXiv)",
+      "url": "https://arxiv.org/abs/2211.10488"
+    },
+    {
+      "label": "NASA Science — Webb Fact Sheet",
+      "url": "https://science.nasa.gov/mission/webb/fact-sheet"
+    },
+    {
+      "label": "Luque và cộng sự 2025 — Insufficient evidence for DMS and DMDS in K2-18 b",
+      "url": "https://arxiv.org/abs/2505.13407"
+    },
+    {
+      "label": "Greene và cộng sự 2023 — Thermal emission from TRAPPIST-1 b",
+      "url": "https://arxiv.org/abs/2303.14849"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1699
+}

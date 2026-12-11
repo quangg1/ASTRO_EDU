@@ -1,0 +1,127 @@
+{
+  "id": "exoplanets-worlds__exoplanet-atmospheres__explorer__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai cách để khí quyển “lấy bớt” ánh sao",
+      "html": "<p>Cùng là hành tinh khí nóng quan sát bằng phương pháp <strong>sự đi qua</strong>, nhưng có hành tinh cho phổ gồm những mấu nhô lên rõ rệt (WASP-96 b với hơi nước), có hành tinh lại cho một đường nghiêng mượt từ xanh sang đỏ (HD 189733 b). Hai hình dạng ấy phản ánh hai cơ chế vật lý khác nhau: <em>hấp thụ</em> bởi phân tử, và <em>tán xạ</em> bởi hạt.</p><p>Phân biệt được hai cơ chế là chìa khoá để đọc đúng một phổ truyền qua: mấu hấp thu cho biết khí nào có mặt, còn độ nghiêng của phổ cho biết kích cỡ hạt và đôi khi cả nhiệt độ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao hấp thụ tạo ra vạch và dải ở bước sóng riêng, còn tán xạ Rayleigh tạo ra độ dốc mượt tỉ lệ với λ⁻⁴.",
+        "Dùng quan hệ dR/dlnλ = αH để biến độ dốc của phổ thành độ cao chuẩn hoặc nhiệt độ.",
+        "Tính được độ dốc kỳ vọng của một khí quyển tán xạ Rayleigh và so với biên độ của một dải hấp thụ.",
+        "Hiểu vì sao cần dữ liệu từ nhìn thấy đến hồng ngoại, và vì sao vẫn còn suy biến."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hấp thụ: vạch và dải ở những màu riêng",
+      "html": "<p>Một phân tử hay nguyên tử chỉ hấp thu photon có năng lượng đúng bằng hiệu giữa hai mức năng lượng của nó. Nguyên tử như natri hay kali hấp thu ở những vạch hẹp trong vùng nhìn thấy (natri ở khoảng 589 nanômét); phân tử như H₂O hay CO₂ có nhiều mức dao động và quay, nên tạo thành các <em>dải</em> trong hồng ngoại, chẳng hạn mấu CO₂ quanh 4,3 micrômét. Đây là nguyên lý của <strong>quang phổ hấp thu</strong> (absorption spectrum) trong <strong>quang phổ học</strong>.</p><p>Ví dụ lịch sử: năm 2001, Charbonneau và cộng sự quan sát bốn lần đi qua của HD 209458 b ở dải sáng tập trung quanh vạch đôi natri 589,3 nm, so với các dải kế bên. Hành tinh chắn thêm (2,32 ± 0,57) × 10⁻⁴ ánh sáng sao ở dải natri. Lấy 2,32 / 0,57 ≈ 4, tức tín hiệu cao khoảng bốn lần sai số (con số này do ta tự tính, bài báo không nêu). Các tác giả còn nhận thấy tín hiệu yếu hơn mô hình khí quyển trong suốt dự đoán, một gợi ý về mây hoặc hoá học của natri.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tán xạ: hạt nhỏ làm trời xanh, và làm phổ nghiêng",
+      "html": "<p>Khi một hạt (phân tử hay hạt sương mù) nhỏ hơn nhiều so với bước sóng, nó tán xạ ánh sáng theo kiểu <strong>Rayleigh</strong>: tiết diện tán xạ tỉ lệ nghịch với luỹ thừa bốn của bước sóng (λ⁻⁴). Ánh sáng xanh bị tán xạ mạnh hơn ánh sáng đỏ; đó cũng là lý do bầu trời Trái Đất xanh. Với hạt to hơn (vài phần mười micrômét trở lên), tán xạ theo lý thuyết Mie bớt phụ thuộc vào bước sóng, và hạt rất lớn tạo ra “mây xám” cản mọi màu gần như nhau.</p><p>Điểm khác biệt quan trọng với hấp thụ: tán xạ không có vạch. Nó cho một <em>nền liên tục</em> làm hành tinh trông lớn hơn ở bước sóng ngắn, và nền ấy thấy rõ nhất trong vùng nhìn thấy và tử ngoại gần. Hãy kéo thanh trượt dưới đây: hệ số tán xạ Rayleigh tương đối so với ánh sáng đỏ 0,8 micrômét.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Tiết diện tán xạ Rayleigh tương đối so với bước sóng 0,8 µm (lần) — f(x)",
+      "sliderMin": 0.3,
+      "sliderMax": 1.5,
+      "sliderStep": 0.05,
+      "sliderFormula": "Math.pow(0.8/x,4)",
+      "sliderLabel": "Bước sóng λ",
+      "sliderUnit": "µm"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ độ dốc đến độ cao chuẩn",
+      "html": "<p>Lecavelier des Etangs và cộng sự (2008) rút ra một hệ thức đơn giản. Giả sử tiết diện hấp thu hay tán xạ có dạng σ = σ₀(λ/λ₀)<sup>α</sup>, thì bán kính hiệu dụng R<sub>p</sub> của hành tinh (độ cao nơi khí quyển bắt đầu “đục”) đổi theo bước sóng với độ dốc dR<sub>p</sub>/dlnλ = αH, trong đó H là độ cao chuẩn. Với tán xạ Rayleigh, α = −4.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ dốc của phổ truyền qua do tán xạ",
+      "latex": "\\begin{gathered} \\sigma(\\lambda)=\\sigma_0\\left(\\frac{\\lambda}{\\lambda_0}\\right)^{\\alpha} \\\\ \\frac{dR_p}{d\\ln\\lambda}=\\alpha H \\\\ \\frac{d(\\Delta D)}{d\\ln\\lambda}\\approx\\frac{2R_p\\,\\alpha H}{R_\\star^{2}} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có số: độ dốc kỳ vọng và dải hấp thụ",
+      "html": "<p>Giả sử một hành tinh có H ≈ 930 km, R<sub>p</sub> ≈ 90.800 km quanh sao cỡ Mặt Trời (R<sub>★</sub> = 695.700 km), các giá trị đã tính cho WASP-39 b ở bài trước, và là một ví dụ minh hoạ chứ không phải kết quả đo. Mỗi độ cao chuẩn tương ứng ΔD ≈ 2 × 90.800 × 930 / 695.700² ≈ 350 phần triệu. Với α = −4, bán kính hiệu dụng thay đổi dR<sub>p</sub>/dlnλ = −4 × 930 = −3.720 km cho mỗi hệ số e (≈ 2,72) của bước sóng, tương ứng 4 × 350 ≈ 1.400 phần triệu.</p><p>Đi từ 1,0 micrômét xuống 0,5 micrômét, ln 2 ≈ 0,693, nên độ chắn sáng tăng thêm khoảng 1.400 × 0,693 ≈ 970 phần triệu, nếu khí quyển trong suốt và tán xạ Rayleigh chi phối ở mọi độ cao. So với một mấu hấp thu cao vài độ cao chuẩn (khoảng vài trăm phần triệu), nền tán xạ có thể lớn tương đương, và nó thay đổi chậm theo bước sóng, nên khó nhầm với dải nhọn nếu dữ liệu phủ đủ rộng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hồ sơ HD 189733 b: phẳng, nghiêng và nghi vấn",
+      "html": "<p>Năm 2008, Pont và cộng sự dùng Hubble để thu phổ HD 189733 b trong dải 550–1050 nm qua ba lần đi qua. Phổ gần như phẳng, không thấy vạch natri và kali mà mô hình trong suốt dự đoán, và kết hợp với bán kính ở hồng ngoại thì gợi ý một lớp sương mù hạt dưới micrômét ở cao. Vài tháng sau, Lecavelier des Etangs và cộng sự phân tích lại và thấy độ dốc khớp với dạng λ⁻⁴.</p><p>Điều thú vị là hai cách giải thích đều khả dĩ. Nếu do chính khí hiđrô phân tử tán xạ, nhiệt độ ước tính là 1.340 ± 150 K và áp suất tại bán kính tham chiếu khoảng 410 ± 30 mbar. Nếu do hạt ngưng tụ như MgSiO₃ cỡ 0,01–0,1 micrômét, tán xạ xảy ra ở áp suất thấp hơn rất nhiều (vài microbar đến vài millibar) và nhiệt độ phụ thuộc vào kích cỡ hạt, trong khoảng 1.340–1.540 K. Các tác giả nghiêng về kịch bản hạt ngưng tụ, nhưng ví dụ này cho thấy cùng một độ dốc có thể xuất phát từ những khí quyển khác nhau.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Mây ngoại hành tinh theo nhiệt độ (mô phỏng)",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA21074/PIA21074~medium.jpg",
+      "caption": "Minh hoạ dựa trên mô hình máy tính và dữ liệu Kepler về các Sao Mộc nóng ở 1.000–2.100 K: mỗi hàng là một thành phần mây (CaTiO₃, Al₂O₃, Fe, MgSiO₃, Cr, MnS, Na₂S), mỗi cột là một nhiệt độ. Đây là mô phỏng, không phải ảnh chụp. Ảnh: NASA/JPL-Caltech/Đại học Arizona (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 85
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cần dải bước sóng rộng",
+      "html": "<p>Vì vậy các khảo sát hiện đại thường phủ từ nhìn thấy đến hồng ngoại. Sing và cộng sự (2016) so sánh 10 hành tinh khí nóng trong dải 0,3–5 micrômét: dải này đủ rộng để thấy cả tán xạ ở bước sóng ngắn lẫn hấp thụ phân tử ở hồng ngoại, và cho thấy một dải liên tục từ khí quyển trong suốt đến khí quyển nhiều mây. Phân tích đồng nhất sau đó của Barstow và cộng sự (2017) thấy sáu hành tinh hợp với sương mù tán xạ Rayleigh và ba hợp với mây xám; họ còn nêu một xu hướng: hành tinh có nhiệt độ cân bằng khoảng 1.300–1.700 K ưu tiên mây xám nằm sâu hơn, còn hành tinh nguội hơn hoặc nóng hơn ưu tiên sương mù cao. Đó là xu hướng của một mẫu 10 hành tinh, nên cần xác nhận bằng mẫu lớn hơn.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Phổ có độ nghiêng xanh chắc chắn là tán xạ Rayleigh của khí hiđrô.” Không: như ví dụ HD 189733 b, hạt ngưng tụ cũng cho độ dốc λ⁻⁴ ở áp suất khác, nên độ dốc một mình không xác định được nguồn gốc. “Vạch hấp thu trong phổ ngoại hành tinh sắc nét như phổ phòng thí nghiệm.” Thường không: ở nhiệt độ cao, áp suất lớn và độ phân giải hạn chế, vạch bị nới rộng và hoà thành dải. “Tán xạ làm hỏng phép đo.” Không: nó là thông tin về hạt mây, chỉ là nó che bớt tín hiệu hấp thụ của các phân tử bên dưới."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Hấp thụ cho vạch và dải ở bước sóng riêng của từng nguyên tử hay phân tử; tán xạ Rayleigh cho nền mượt tỉ lệ λ⁻⁴.",
+        "Độ dốc phổ dR_p/dlnλ = αH, với α = −4 cho Rayleigh; mỗi độ cao chuẩn ứng với cỡ 350 phần triệu ở một hành tinh kiểu WASP-39 b (tính xấp xỉ).",
+        "HD 189733 b: phổ phẳng và nghiêng gợi ý sương mù, nhưng hiđrô phân tử hay hạt ngưng tụ vẫn là hai khả năng, kèm các nhiệt độ và áp suất khác nhau.",
+        "Dải bước sóng rộng (0,3–5 micrômét) giúp tách tán xạ khỏi hấp thụ, nhưng suy biến không bao giờ biến mất hoàn toàn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Lecavelier des Etangs và cộng sự (2008) — Rayleigh scattering in the transit spectrum of HD 189733b: <a href=\"https://arxiv.org/abs/0802.3228\">https://arxiv.org/abs/0802.3228</a></li><li>Pont và cộng sự (2008) — Detection of atmospheric haze on an extrasolar planet: <a href=\"https://arxiv.org/abs/0712.1374\">https://arxiv.org/abs/0712.1374</a></li><li>Charbonneau và cộng sự (2002) — Detection of an Extrasolar Planet Atmosphere: <a href=\"https://arxiv.org/abs/astro-ph/0111544\">https://arxiv.org/abs/astro-ph/0111544</a></li><li>Sing và cộng sự (2016) — A continuum from clear to cloudy hot-Jupiter exoplanets: <a href=\"https://arxiv.org/abs/1512.04341\">https://arxiv.org/abs/1512.04341</a></li><li>Barstow và cộng sự (2017) — A consistent retrieval analysis of 10 hot Jupiters observed in transmission: <a href=\"https://arxiv.org/abs/1610.01841\">https://arxiv.org/abs/1610.01841</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Lecavelier des Etangs và cộng sự (2008) — Rayleigh scattering in the transit spectrum of HD 189733b",
+      "url": "https://arxiv.org/abs/0802.3228"
+    },
+    {
+      "label": "Pont và cộng sự (2008) — Detection of atmospheric haze on an extrasolar planet",
+      "url": "https://arxiv.org/abs/0712.1374"
+    },
+    {
+      "label": "Charbonneau và cộng sự (2002) — Detection of an Extrasolar Planet Atmosphere",
+      "url": "https://arxiv.org/abs/astro-ph/0111544"
+    },
+    {
+      "label": "Sing và cộng sự (2016) — A continuum from clear to cloudy hot-Jupiter exoplanets",
+      "url": "https://arxiv.org/abs/1512.04341"
+    },
+    {
+      "label": "Barstow và cộng sự (2017) — A consistent retrieval analysis of 10 hot Jupiters observed in transmission",
+      "url": "https://arxiv.org/abs/1610.01841"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1461
+}

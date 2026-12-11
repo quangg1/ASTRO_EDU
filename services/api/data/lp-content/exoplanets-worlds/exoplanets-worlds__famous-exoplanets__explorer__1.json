@@ -1,0 +1,185 @@
+{
+  "id": "exoplanets-worlds__famous-exoplanets__explorer__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khi ngôi sao nặn bóp hành tinh",
+      "html": "<p>Io, vệ tinh của Sao Mộc, là thiên thể có nhiều núi lửa hoạt động nhất trong Hệ Mặt Trời, dù nó nhỏ và không hề được Mặt Trời sưởi ấm nhiều. Nguồn nhiệt của Io là thủy triều: Sao Mộc và các vệ tinh khác liên tục nặn bóp lõi đá của nó. Các hành tinh TRAPPIST-1 cũng xoay sát một khối lượng lớn hơn rất nhiều so với chúng, nên một câu hỏi tự nhiên nảy ra: chúng có “giống Io” không?</p><p>Bài này dùng vật lý tối thiểu và các con số công bố để ước lượng lực thủy triều và mức nung nóng ở bảy hành tinh này, và chỉ ra chỗ nào ta mới biết trong mô hình, chỗ nào đã được đo.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Lực thủy triều là gì và tính độ lớn của nó bằng một công thức đơn giản.",
+        "Vì sao quanh các sao lùn các hành tinh bị khoá vào chuyển động tự quay đồng bộ.",
+        "Nung nóng thủy triều lớn thế nào ở từng hành tinh TRAPPIST-1 và vì sao nó phụ thuộc mạnh vào độ lệch tâm.",
+        "Phân biệt kết quả mô hình với điều đã quan sát bằng JWST."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Lực thủy triều: chênh lệch hấp dẫn",
+      "html": "<p><strong>Lực thủy triều (tidal forces)</strong> không phải là lực hút tổng cộng, mà là <em>độ chênh</em> của lực hấp dẫn giữa phía gần và phía xa của một vật. Với sao khối lượng M ở cách hành tinh bán kính R một khoảng d, gia tốc thủy triều trên cả đường kính gần đúng là công thức dưới đây (G là hằng số hấp dẫn, 6,674 × 10⁻¹¹ N·m²/kg²). Điều quan trọng là nó giảm theo lập phương khoảng cách, nên tăng cực nhanh khi lại gần.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Gia tốc thủy triều",
+      "latex": "a_{\\mathrm{tide}} \\approx \\frac{2\\,G\\,M\\,R}{d^{3}}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: thủy triều ở TRAPPIST-1 e so với Mặt Trăng trên Trái Đất",
+      "html": "<p><strong>Trái Đất do Mặt Trăng:</strong> M = 7,342 × 10²² kg, d = 3,844 × 10⁸ m, R = 6,371 × 10⁶ m. Tử số 2 × 6,674 × 10⁻¹¹ × 7,342 × 10²² × 6,371 × 10⁶ ≈ 6,24 × 10¹⁹; mẫu số d³ ≈ 5,68 × 10²⁵; kết quả a ≈ 1,1 × 10⁻⁶ m/s².</p><p><strong>TRAPPIST-1 e do sao chủ:</strong> M = 0,0898 × 1,989 × 10³⁰ ≈ 1,79 × 10²⁹ kg, d = 0,02925 AU ≈ 4,38 × 10⁹ m, R = 0,92 × 6,371 × 10⁶ ≈ 5,86 × 10⁶ m (số liệu NASA Exoplanet Archive). Tử số 2GMR ≈ 1,40 × 10²⁶, mẫu số d³ ≈ 8,38 × 10²⁸; a ≈ 1,7 × 10⁻³ m/s². Tỉ số: khoảng <strong>1.500 lần</strong> mạnh hơn thủy triều Mặt Trăng gây ra trên Trái Đất.</p><p>Kéo thanh trượt dưới đây (hằng số 2.432.750 là khối lượng sao chia khối lượng Mặt Trăng, 0,00256952 AU là khoảng cách Trái Đất–Mặt Trăng): nó so sánh “khả năng gây thủy triều” M ÷ d³ của sao TRAPPIST-1 ở khoảng cách x (AU) với Mặt Trăng ở cách Trái Đất, trên cùng một bán kính hành tinh (nên với x = 0,02925 ra gần 1.650, không phải 1.500, vì hành tinh e nhỏ hơn Trái Đất). Hành tinh b ở 0,01154 AU chịu tác động cỡ 27.000 lần, hành tinh h ở 0,0619 AU cỡ 174 lần.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Thủy triều của sao TRAPPIST-1 so với Mặt Trăng–Trái Đất (cùng bán kính hành tinh) — f(x) là số lần",
+      "sliderMin": 0.01,
+      "sliderMax": 0.07,
+      "sliderStep": 0.0005,
+      "sliderFormula": "2432750*Math.pow(0.00256952/x,3)",
+      "sliderLabel": "Khoảng cách hành tinh – sao d (AU)",
+      "sliderUnit": "lần thủy triều Mặt Trăng–Trái Đất"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tự quay đồng bộ",
+      "html": "<p>Lực thủy triều làm phồng hành tinh thành hình hơi bầu dục. Nếu hành tinh quay nhanh hơn chu kỳ quỹ đạo, chỗ phồng bị kéo lệch đi và ma sát bên trong hãm quay dần, cho đến khi hành tinh luôn quay cùng một mặt về phía sao. Trạng thái này gọi là <strong>tự quay đồng bộ (synchronous rotation)</strong>, như Mặt Trăng luôn hướng một mặt về Trái Đất. Ở TRAPPIST-1, hiệu ứng mạnh đến mức nhiều nhà nghiên cứu cho rằng các hành tinh nhiều khả năng đã bị khoá thủy triều: một bán cầu là ban ngày vĩnh viễn, bán cầu kia là ban đêm vĩnh viễn.</p><p>Đó là kết luận của mô hình, chưa phải quan sát trực tiếp cho mọi hành tinh. Makarov và cộng sự (2018) cho rằng hành tinh b, d, e từng có thể bị bắt vào các trạng thái spin-quỹ đạo như 3:2 trước khi trượt về 1:1, và hành tinh trong cùng có thể kết thúc ở một trạng thái quay “gần đồng bộ” tuỳ cấu trúc bên trong.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nung nóng thủy triều: nhiệt từ sự biến dạng",
+      "html": "<p>Nếu quỹ đạo là hình tròn hoàn hảo và hành tinh đã khoá đồng bộ, hình dạng phồng của hành tinh đứng yên và không sinh nhiệt. Nhưng khi quỹ đạo hơi lệch tâm (độ lệch tâm e &gt; 0), khoảng cách tới sao dao động theo chu kỳ, chỗ phồng lên xuống và ma sát bên trong sinh nhiệt. Đó là <strong>nung nóng thủy triều (tidal heating)</strong>. Các hành tinh TRAPPIST-1 liên tục kéo nhau trong chuỗi cộng hưởng nên giữ cho e không về 0, đây là nguồn năng lượng bền vững. Công suất và thông lượng nhiệt trên bề mặt (với ký hiệu: n là tốc độ góc quỹ đạo, R bán kính hành tinh, k₂ là số Love bậc hai đặc trưng độ “mềm” của hành tinh, Im(k₂) phần ảo của nó):</p>"
+    },
+    {
+      "type": "math",
+      "title": "Công suất và thông lượng nhiệt thủy triều (hành tinh đồng bộ, e nhỏ)",
+      "latex": "P_{\\mathrm{tide}} = -\\frac{21}{2}\\,\\frac{\\mathrm{Im}(k_2)\\,(n R)^{5}}{G}\\,e^{2}, \\qquad \\Phi_{\\mathrm{tide}} = \\frac{P_{\\mathrm{tide}}}{4\\pi R^{2}}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Rất nhạy với độ lệch tâm",
+      "html": "<p>Bolmont và cộng sự (A&amp;A, 2026) tính nung nóng cho cả bảy hành tinh bằng công thức này. Với hành tinh b, ở cùng một mô hình lõi lớn nhất, kết quả là khoảng 1,07 W/m² nếu độ lệch tâm nhỏ nhất (2,77 × 10⁻⁴) và khoảng 1.074 W/m² nếu độ lệch tâm tối đa (8,78 × 10⁻³). Tỉ số e tăng 8,78 ÷ 0,277 ≈ 32 lần nên thông lượng tăng 32² ≈ 1.000 lần, đúng quy luật e². Để so sánh, Io có thông lượng nhiệt khoảng 2,54 W/m² và nhiệt từ lòng đất của Trái Đất khoảng 0,087 W/m². Hãy tự kéo thử bằng thanh trượt này.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Thông lượng nhiệt thủy triều của TRAPPIST-1 b (mô hình lõi lớn nhất, Bolmont và cộng sự 2026) — f(x) tính bằng W/m²",
+      "sliderMin": 0.3,
+      "sliderMax": 9,
+      "sliderStep": 0.1,
+      "sliderFormula": "1074*Math.pow(x/8.78,2)",
+      "sliderLabel": "Độ lệch tâm quỹ đạo e (đơn vị 10⁻³)",
+      "sliderUnit": "W/m²"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hành tinh nào bị nung nóng nhiều nhất?",
+      "html": "<p>Biểu đồ dưới đây vẽ lôgarit cơ số 10 của thông lượng ở trường hợp độ lệch tâm tối đa và lõi lớn nhất (giá trị 0 ứng với 1 W/m², giá trị −1 là 0,1 W/m²). Dải bất định thực tế còn rộng hơn: ở hành tinh b thông lượng có thể từ khoảng 0,5 tới hơn 1.000 W/m² tuỳ độ lệch tâm và cấu trúc lõi, nên hãy hiểu đây là đầu trên của dải bất định chứ không phải dự báo chính xác.</p><p>Mức Io (log₁₀ 2,54 ≈ 0,40) nằm gần hành tinh d; Trái Đất (log₁₀ 0,087 ≈ −1,06). Kết luận của nhóm tác giả: ở hành tinh b và c, nhiệt thủy triều có thể vượt Io; ở d và e, nó có thể là nguồn nhiệt chính trong ngân sách nhiệt của hành tinh, có thể kéo theo núi lửa và hoạt động kiến tạo; ở f và g, nó nằm dưới nhiệt từ lòng Trái Đất nên khó là nguồn năng lượng chủ đạo. Các tác giả coi ước tính của mình là thận trọng (có thể là giá trị tối thiểu) vì mô hình giả định nhiệt độ bên trong không tăng thêm do chính nhiệt thủy triều.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "log10 của thông lượng nhiệt thủy triều (W/m²) theo hành tinh — Bolmont và cộng sự (2026)",
+      "caption": "Nguồn: Bolmont, Sastre, Revol, Kervazo, Tobie (2026), A&A 707, A101, Bảng 3 (độ lệch tâm tối đa, lõi lớn nhất): b 1074; c 39,5; d 2,60; e 0,51; f 0,053; g 0,0040; h 0,00014 W/m². Đồ thị vẽ log10 của các giá trị này.",
+      "chartData": [
+        {
+          "x": "b",
+          "y": 3.03
+        },
+        {
+          "x": "c",
+          "y": 1.6
+        },
+        {
+          "x": "d",
+          "y": 0.41
+        },
+        {
+          "x": "e",
+          "y": -0.29
+        },
+        {
+          "x": "f",
+          "y": -1.28
+        },
+        {
+          "x": "g",
+          "y": -2.4
+        },
+        {
+          "x": "h",
+          "y": -3.85
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "title": "Bên trong các hành tinh TRAPPIST-1 có thể ra sao (minh hoạ)",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA24372/PIA24372~medium.jpg",
+      "caption": "Minh hoạ của nghệ sĩ về ba mô hình cấu trúc bên trong khả dĩ của các hành tinh TRAPPIST-1 dựa trên phép đo mật độ; đây là mô hình, không phải ảnh chụp. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 80
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quan sát đã nói gì?",
+      "html": "<p>Thủy triều không sưởi ấm bề mặt hành tinh e đáng kể: ánh sáng sao cho e khoảng 0,65 × 1.361 ≈ 880 W/m², còn nhiệt thủy triều tối đa ≈ 0,5 W/m², chưa tới 0,06%. Vai trò của nó là ở bên trong: làm nóng lớp phủ, gây núi lửa, đẩy khí từ trong ra khí quyển. Barr và cộng sự (2018) cho rằng hành tinh b và c có thể có đại dương magma, và c có thể có phun trào silicat.</p><p>Quan sát bằng JWST năm 2023 cho thấy phía ban ngày của b chỉ nóng khoảng 500 K, gần như một khối đá trần không khí quyển đáng kể (NASA). Với hành tinh e, kết quả tháng 9/2025 mới dựa trên bốn lần đi qua. Bolmont và cộng sự gợi ý một phép thử: nếu phía ban đêm của hành tinh đồng bộ nóng bất thường trong đường cong pha nhiệt, đó có thể là dấu hiệu nung nóng thủy triều. Cho đến nay đó vẫn chỉ là dự đoán chờ kiểm chứng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "1) “Thủy triều chỉ có ở biển.” Không: lực thủy triều tác động lên cả vật rắn; nó làm biến dạng lõi đá của Io và các hành tinh. 2) “Bị khoá thủy triều nghĩa là không quay.” Hành tinh vẫn quay, chỉ là chu kỳ quay bằng chu kỳ quỹ đạo, nên một mặt luôn hướng về sao. 3) “Nung nóng thủy triều làm bề mặt nóng như lò.” Với hầu hết hành tinh TRAPPIST-1 thì không: ở e, thủy triều tối đa chưa tới 0,06% ánh sáng sao; chỉ ở b, với độ lệch tâm cao nhất, nó mới đạt khoảng 19% (1.074 trên khoảng 5.650 W/m²). 4) “Các con số này đã được đo.” Chưa: chúng là kết quả mô hình, với dải bất định rất lớn do độ lệch tâm và cấu trúc bên trong chưa biết chính xác."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Lực thủy triều tỉ lệ M·R ÷ d³: ở TRAPPIST-1 e, thủy triều do sao gây ra mạnh cỡ 1.500 lần thủy triều Mặt Trăng gây trên Trái Đất.",
+        "Các hành tinh gần sao như vậy nhiều khả năng bị khoá thủy triều (tự quay đồng bộ), nhưng điều này chủ yếu dựa trên mô hình.",
+        "Nung nóng thủy triều tỉ lệ e², nên độ bất định rất lớn: thông lượng của hành tinh b có thể từ ~0,5 đến hơn 1.000 W/m².",
+        "Theo mô hình của Bolmont và cộng sự (2026), b và c có thể vượt Io, d và e bị tác động đáng kể, còn f, g thấp hơn nhiệt từ lòng Trái Đất.",
+        "Với e, thủy triều tối đa chưa tới 0,06% ánh sáng sao: ảnh hưởng là ở bên trong, không phải ở nhiệt bề mặt."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Bolmont và cộng sự (2026), A&amp;A 707, A101 — Estimation of the tidal heating in the TRAPPIST-1 planets: <a href=\"https://arxiv.org/abs/2601.03408\">https://arxiv.org/abs/2601.03408</a></li><li>Barr, Dobos, Kiss (2018), A&amp;A 613, A37 — Interior Structures and Tidal Heating in the TRAPPIST-1 Planets: <a href=\"https://arxiv.org/abs/1712.05641\">https://arxiv.org/abs/1712.05641</a></li><li>Makarov, Berghea, Efroimsky (2018), ApJ 857, 142 — Spin-orbital tidal dynamics and tidal heating in the TRAPPIST-1 multi-planet system: <a href=\"https://arxiv.org/abs/1803.07453\">https://arxiv.org/abs/1803.07453</a></li><li>NASA Exoplanet Archive: <a href=\"https://exoplanetarchive.ipac.caltech.edu/\">https://exoplanetarchive.ipac.caltech.edu/</a></li><li>NASA Science — TRAPPIST-1: <a href=\"https://science.nasa.gov/exoplanets/trappist1/\">https://science.nasa.gov/exoplanets/trappist1/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Bolmont và cộng sự (2026), A&A 707, A101 — Estimation of the tidal heating in the TRAPPIST-1 planets",
+      "url": "https://arxiv.org/abs/2601.03408"
+    },
+    {
+      "label": "Barr, Dobos, Kiss (2018), A&A 613, A37 — Interior Structures and Tidal Heating in the TRAPPIST-1 Planets",
+      "url": "https://arxiv.org/abs/1712.05641"
+    },
+    {
+      "label": "Makarov, Berghea, Efroimsky (2018), ApJ 857, 142 — Spin-orbital tidal dynamics and tidal heating in the TRAPPIST-1 multi-planet system",
+      "url": "https://arxiv.org/abs/1803.07453"
+    },
+    {
+      "label": "NASA Exoplanet Archive",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/"
+    },
+    {
+      "label": "NASA Science — TRAPPIST-1",
+      "url": "https://science.nasa.gov/exoplanets/trappist1/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1684
+}

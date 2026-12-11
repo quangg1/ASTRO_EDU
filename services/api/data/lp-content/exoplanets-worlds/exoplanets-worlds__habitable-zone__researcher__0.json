@@ -1,0 +1,159 @@
+{
+  "id": "exoplanets-worlds__habitable-zone__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khi mô hình một chiều và ba chiều không đồng ý",
+      "html": "<p>Cùng một vật lý bức xạ, hai mô hình có thể đặt mép trong của vùng sống được cách nhau rất xa. Mô hình khí hậu một chiều (1D) của Kopparapu và cộng sự (2013) cho mép mất nước quanh Mặt Trời ở khoảng 0,99 AU. Nhưng khi Yang, Cowan và Abbot (2013) chạy mô hình hoàn lưu khí quyển toàn cầu (GCM, general circulation model) ba chiều cho một hành tinh khóa triều, họ thấy nó vẫn có thể giữ nước lỏng ở dòng bức xạ gần gấp đôi ước tính của các mô hình 1D trước đó.</p><p>Chênh lệch này không phải lỗi số học: mô hình 1D đã cố ý lược bỏ mây, gió và sự chênh lệch giữa ngày và đêm. Bài này mổ xẻ những gì GCM thêm vào, những kết quả đã được công bố, và quan trọng hơn, mức độ chúng ta có thể tin các con số ấy. Nhắc lại giới hạn đầu tiên: \"vùng sống được\" chỉ là vùng mà mô hình cho phép nước lỏng tồn tại trên bề mặt, không nói gì về việc có sự sống.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Giới hạn hiệu ứng nhà kính vượt kiểm soát (runaway) trong mô hình 1D và những gì GCM 3D thêm vào: mây, hoàn lưu, độ ẩm tương đối.",
+        "Tiêu chí bán định lượng dựa trên bán kính biến dạng Rossby để dự đoán khi nào hoàn lưu chuyển sang kiểu ngày–đêm ở hành tinh khóa triều.",
+        "Các kết quả GCM chính (Yang 2013, Leconte 2013, Wolf và Toon 2014, Kopparapu 2016–2017) và ý nghĩa của chúng cho mép trong.",
+        "Độ bất định thực sự: các GCM khác nhau cho nhiệt độ lệch nhau hàng chục K trong cùng một kịch bản."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn 1D: cân bằng năng lượng và trần bức xạ hồng ngoại",
+      "html": "<p>Trong mô hình 1D, hành tinh ở trạng thái cân bằng khi dòng bức xạ Mặt Trời hấp thụ (trung bình toàn cầu) bằng dòng bức xạ hồng ngoại đi ra (OLR, outgoing longwave radiation). Với khí quyển bão hòa hơi nước, OLR không tăng mãi theo nhiệt độ bề mặt mà tiệm cận một giá trị tối đa F<sub>max</sub>: lớp khí quyển ẩm trở nên đục với hồng ngoại và chỉ \"nhìn\" thấy tầng cao lạnh. Nếu lượng hấp thụ vượt F<sub>max</sub>, không có nghiệm cân bằng ổn định và đại dương bốc hơi hết (runaway). Goldblatt và cộng sự (2013) tính F<sub>max</sub> ≈ 282 W/m², thấp hơn các ước tính cũ.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Điều kiện runaway trong mô hình 1D",
+      "latex": "\\frac{S}{4}\\,(1-A)=F_{\\mathrm{OLR}}(T_s)\\,,\\qquad F_{\\mathrm{OLR}}\\le F_{\\max}\\approx 282\\ \\mathrm{W\\,m^{-2}}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có số liệu: Trái Đất cần sáng thêm bao nhiêu?",
+      "html": "<p>Trong công thức trên, S là hằng số bức xạ sao (W/m²), A là albedo Bond, T<sub>s</sub> là nhiệt độ bề mặt, hệ số 1/4 là tỉ lệ giữa tiết diện hứng sáng (πR²) và diện tích mặt cầu (4πR²). Với Trái Đất theo bảng số liệu NASA: S = 1.361 W/m², A = 0,294, nên dòng hấp thụ là 1.361 × (1 − 0,294) ÷ 4 ≈ <strong>240 W/m²</strong>.</p><p>Trong cách tính đơn giản giữ nguyên albedo, bội số cần thiết là 282 ÷ 240 ≈ 1,17, tương ứng S ≈ 1.600 W/m². Goldblatt và cộng sự báo cáo dòng Mặt Trời hấp thụ tại giới hạn là 286 W/m² (đã hiệu đính), tức bội số 286 ÷ 240 ≈ 1,19. Hãy coi đây là bậc độ lớn, vì albedo của khí quyển giàu hơi nước thay đổi theo nhiệt độ. Điểm cần nhớ: mô hình 1D đặt ngưỡng chỉ cao hơn mức hiện nay khoảng 17–19%.</p><p>Leconte và cộng sự (2013, Nature) dùng GCM 3D và thu được ngưỡng runaway khoảng <strong>375 W/m²</strong>, trong khi mức bức xạ tới trung bình hiện nay của Trái Đất trong mô hình là khoảng 341 W/m². Tỉ số 375 ÷ 341 ≈ 1,10. Chú ý hai con số này đo <em>bức xạ tới</em>, không phải bức xạ hấp thụ, nên không so trực tiếp với 282 hay 286 W/m². Phát hiện quan trọng là ngưỡng 3D nằm cao hơn 1D ở cùng một thang đo: hoàn lưu Hadley tạo ra các vùng không khí chìm, chưa bão hòa, phát xạ hồng ngoại ra ngoài dễ hơn, và tầng bình lưu lạnh và khô làm chậm quá trình mất nước.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "GCM thêm vào những gì",
+      "html": "<ul><li><strong>Vận chuyển nhiệt theo phương ngang.</strong> Mô hình 1D coi cả hành tinh là một cột khí quyển trung bình. GCM giải phương trình chuyển động và nhiệt động trên lưới 3D, nên cho phép vùng khô, lạnh phát xạ nhiệt hiệu quả hơn vùng ẩm.</li><li><strong>Mây.</strong> Mây hơi nước phản xạ ánh sáng sao (làm mát) và giữ hồng ngoại (làm ấm). Chiều nào thắng phụ thuộc vị trí và độ cao mây.</li><li><strong>Độ ẩm tương đối không đồng đều.</strong> Giả định bão hòa ở khắp nơi, đúng với 1D, là quá mạnh ở vùng chìm.</li><li><strong>Băng và đại dương động.</strong> Phản hồi băng–albedo và vận chuyển nhiệt của đại dương đổi nhiệt độ bề mặt.</li></ul><p>Kết quả chính đã công bố, tất cả có điều kiện mô hình riêng:</p><ul><li><strong>Yang, Cowan, Abbot (2013, ApJL).</strong> Với hành tinh khóa triều, bức xạ mạnh tạo đối lưu dày gần điểm dưới sao, sinh mây nước phản xạ ánh sáng; càng nhiều bức xạ càng nhiều mây, tạo phản hồi ổn định. Hành tinh duy trì khả năng sống ở khoảng gấp đôi dòng bức xạ so với ước tính 1D trước đó.</li><li><strong>Leconte và cộng sự (2013, A&A).</strong> Một GCM cho hành tinh đất liền gần sao ghi nhận tính lưỡng ổn định ẩm: hoặc trạng thái runaway cổ điển bốc hơi toàn bộ nước, hoặc trạng thái sụp đổ khi nước bị giữ trong các bẫy lạnh ở phía đêm hay hai cực. Hai trạng thái cạnh tranh giữa nhà kính hơi nước và sự ngưng tụ của nó.</li><li><strong>Wolf và Toon (2014).</strong> Một GCM có mây, đại dương và băng biển cho thấy Trái Đất có thể duy trì khí hậu sống được ít nhất thêm 1,5 tỉ năm, tới khi Mặt Trời sáng hơn khoảng 15,5%, trong khi mô hình 1D cho rằng ngưỡng runaway chỉ cần tăng khoảng 6%.</li><li><strong>Kopparapu và cộng sự (2016, 2017).</strong> Các GCM cho hành tinh khóa triều quanh sao M và K. Nghiên cứu năm 2016 ghi nhận mép trong cho sao M muộn, kim loại thấp, nằm xa sao hơn các GCM trước, với dòng bức xạ thấp hơn khoảng 25%, vì hành tinh quay nhanh hơn. Nghiên cứu năm 2017 cập nhật hệ số hấp thụ hơi nước từ cơ sở dữ liệu HITRAN 2012 (arXiv:1705.10362) và thấy làm ấm đáng kể hơn các nghiên cứu trước, nên mép trong quanh sao M không gần sao như các nghiên cứu trước gợi ý.</li></ul>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hoàn lưu hành tinh khóa triều: một tiêu chí bán định lượng",
+      "html": "<p>Với hành tinh khóa triều, chu kỳ quay bằng chu kỳ quỹ đạo P, nên tốc độ quay Ω = 2π/P và hành tinh đó có thể quay chậm (vài ngày đến vài chục ngày). Hoàn lưu trên một hành tinh quay chậm khác Trái Đất. Leconte và cộng sự cho thấy kiểu hoàn lưu thay đổi từ siêu quay (gió xích đạo thổi theo chiều quay) sang hoàn lưu dưới sao – đối sao (không khí bốc lên ở điểm dưới sao rồi chảy sang phía đêm) khi bán kính biến dạng Rossby xích đạo vượt đáng kể bán kính hành tinh. Công thức dưới đây cho ước lượng bậc độ lớn của bán kính đó, với c là tốc độ sóng trọng lực khí quyển, β = 2Ω/R là gradient hành tinh của tham số Coriolis, và R là bán kính hành tinh.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Bán kính biến dạng Rossby xích đạo cho hành tinh khóa triều",
+      "latex": "\\begin{gathered} L_{\\mathrm{Ro}}=\\sqrt{\\frac{c}{\\beta}}=\\sqrt{\\frac{cR}{2\\Omega}} \\\\ \\Omega=\\frac{2\\pi}{P}\\ \\Rightarrow\\ \\frac{L_{\\mathrm{Ro}}}{R}=\\sqrt{\\frac{c\\,P}{4\\pi R}} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính: chu kỳ nào thì hoàn lưu đổi kiểu?",
+      "html": "<p>Lấy R = 6,371 × 10⁶ m (bán kính Trái Đất) và giả định c ≈ 50 m/s, một giá trị bậc độ lớn thường dùng cho sóng trọng lực khí quyển (đây là giả định minh họa, không phải số đo). Với Trái Đất quay P = 1 ngày = 86.400 s: L<sub>Ro</sub>/R = √(50 × 86.400 ÷ (4π × 6,371 × 10⁶)) = √0,054 ≈ <strong>0,23</strong>, tức L<sub>Ro</sub> ≈ 1.500 km, nhỏ hơn nhiều so với hành tinh. Với một hành tinh khóa triều chu kỳ P = 10 ngày: tỉ số = √0,54 ≈ <strong>0,73</strong>. Nếu P = 40 ngày: √2,16 ≈ <strong>1,5</strong>, tức bán kính biến dạng vượt bán kính hành tinh.</p><p>Tỉ số bằng 1 khi P ≈ 18,5 ngày. Kéo thanh trượt dưới đây theo chu kỳ P (ngày) để thấy tỉ số L<sub>Ro</sub>/R. Hãy coi đây là gợi ý định tính, vì ngưỡng thật sự phụ thuộc vào c (tức cấu trúc nhiệt của khí quyển) và vào các mô hình chi tiết.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Tỉ số L_Ro/R theo chu kỳ khóa triều P (x, ngày), với c = 50 m/s và R = 6,371×10⁶ m",
+      "sliderMin": 1,
+      "sliderMax": 40,
+      "sliderStep": 0.5,
+      "sliderFormula": "Math.sqrt(50*x*86400/(4*Math.PI*6371000))",
+      "sliderLabel": "L_Ro / R",
+      "sliderUnit": ""
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Độ bất định: các mô hình không đồng thuận",
+      "html": "<p>Đây là phần cần đọc kỹ nhất. Khi so sánh các GCM chạy cùng kịch bản, có những chênh lệch đáng kể. Dự án THAI (TRAPPIST-1 Habitable Atmosphere Intercomparison) so sánh bốn mô hình (ExoCAM, LMD-Generic, ROCKE-3D, UM) trên TRAPPIST-1e. Ở ca khô, nhiệt độ bề mặt trung bình toàn cầu lệch nhau khoảng 7 K (khí quyển N₂) và 6 K (CO₂) (Turbet và cộng sự 2022). Ở ca ẩm (đại dương toàn cầu), độ lệch tăng lên khoảng 14 K và 24 K, chủ yếu do mây và hơi nước (Sergeev và cộng sự 2022). Yang và cộng sự (2019, arXiv:1912.11329) so sánh nhiều GCM tại mép trong: với sao loại G có mây, các mô hình khớp trong khoảng 8 K, nhưng với sao loại M độ lệch lên tới 20–30 K. Biểu đồ dưới đây tóm tắt các độ lệch đó.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Chênh lệch nhiệt độ bề mặt trung bình toàn cầu giữa các GCM (K) — THAI và Yang 2019",
+      "caption": "Nguồn: Turbet et al. 2022 (THAI Phần I), Sergeev et al. 2022 (THAI Phần II), Yang et al. 2019 — độ lệch giữa các mô hình, đơn vị K.",
+      "chartData": [
+        {
+          "x": "THAI khô, N₂",
+          "y": 7
+        },
+        {
+          "x": "THAI khô, CO₂",
+          "y": 6
+        },
+        {
+          "x": "THAI ẩm, N₂",
+          "y": 14
+        },
+        {
+          "x": "THAI ẩm, CO₂",
+          "y": 24
+        },
+        {
+          "x": "Sao G (Yang 2019)",
+          "y": 8
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nguồn gốc của độ bất định và cách giảm nó",
+      "html": "<p>Ba nguồn chính. <strong>Tham số hóa dưới lưới:</strong> đối lưu, mây và vi vật lý mây kích thước nhỏ hơn ô lưới nên mỗi nhóm dùng sơ đồ riêng; Sergeev và cộng sự ghi nhận LMD-Generic có ít mây nhất, ROCKE-3D nhiều nhất, và mô hình UM lạnh hơn vì hiệu ứng bức xạ mây âm mạnh ở phía ban ngày. <strong>Dữ liệu hấp thụ:</strong> các hệ số hấp thụ hơi nước và CO₂ vẫn được cập nhật (như Kopparapu 2017) và dịch chuyển mép tới cỡ hàng chục phần trăm. <strong>Điều kiện biên:</strong> lượng nước trên bề mặt, bố cục lục địa, thành phần khí quyển, chu kỳ quay, và phổ sao đều là giả định, trong khi ta hầu như không biết chúng ở từng hành tinh.</p><p>Kopparapu và cộng sự (2014) cũng nêu thêm một biến số: khối lượng hành tinh. Trong 1D, hành tinh nhỏ có mép trong dịch ra xa hơn (khoảng 10% dưới dòng bức xạ của Trái Đất) và hành tinh lớn dịch vào gần hơn (khoảng 7% trên), nên vùng sống được rộng hơn với hành tinh lớn.</p><p>Để thu hẹp độ bất định cần quan sát. Chương trình Rocky Worlds DDT của JWST (khoảng 500 giờ cùng HST; tài liệu tại archive.stsci.edu/hlsp/rocky-worlds) đo phát xạ hồng ngoại 15 μm của các hành tinh đá quanh sao M để xem chúng có giữ được khí quyển hay không, và chỉ ra ranh giới \"đường bờ vũ trụ\". Mục tiêu đầu tiên là GJ 3929 b, và kết quả công bố cho thấy nhiều khả năng nó là một tảng đá trơ trụi. Như vậy bước đầu tiên không phải kiểm tra khí hậu 3D, mà là xác nhận hành tinh có khí quyển hay không.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "\"Mô hình 3D chính xác hơn nên con số của nó đáng tin hơn.\" Không hẳn: GCM bổ sung nhiều vật lý nhưng cũng thêm nhiều tham số tự do, và THAI cho thấy bốn mô hình có thể lệch nhau 14 đến 24 K trên cùng một hành tinh. Hiểu nhầm khác: \"vùng sống được mở rộng nghĩa là nhiều hành tinh sống được hơn.\" Mép dịch chuyển chỉ nói về khả năng giữ nước lỏng nếu hành tinh có khí quyển, đủ nước, và hóa học phù hợp, còn khả năng có sự sống thì chưa được kết luận. Và \"mô hình giải thích được Trái Đất thì cũng đúng cho ngoại hành tinh\" cũng chưa chắc, vì ta không có dữ liệu để kiểm chứng ở các hành tinh khóa triều."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Mô hình 1D cho trần OLR cỡ 282 W/m² và mép trong quanh Mặt Trời khoảng 0,99 AU; GCM 3D thêm mây, hoàn lưu và độ ẩm không đồng đều.",
+        "Các GCM cho ngưỡng runaway cao hơn 1D (Leconte 2013: khoảng 375 W/m², cao hơn khoảng 10% so với hiện nay) và mép trong gần sao hơn cho hành tinh khóa triều (Yang 2013: gần gấp đôi dòng bức xạ).",
+        "Hoàn lưu của hành tinh khóa triều chuyển kiểu khi L_Ro vượt bán kính hành tinh, với c giả định 50 m/s thì P cỡ 18 ngày.",
+        "Các GCM lệch nhau 6 đến 30 K trong cùng một kịch bản, nên mép vùng sống được là ước lượng có sai số, và vùng sống được vẫn không đồng nghĩa với có sự sống."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Yang, Cowan, Abbot 2013, Stabilizing Cloud Feedback Dramatically Expands the Habitable Zone of Tidally Locked Planets: <a href=\"https://arxiv.org/abs/1307.0515\">https://arxiv.org/abs/1307.0515</a></li><li>Leconte et al. 2013, Increased insolation threshold for runaway greenhouse processes on Earth-like planets: <a href=\"https://arxiv.org/abs/1312.3337\">https://arxiv.org/abs/1312.3337</a></li><li>Goldblatt et al. 2013, Low simulated radiation limit for runaway greenhouse climates: <a href=\"https://www.nature.com/articles/ngeo1892\">https://www.nature.com/articles/ngeo1892</a></li><li>Sergeev et al. 2022, THAI Part II: Moist Cases: <a href=\"https://arxiv.org/abs/2109.11459\">https://arxiv.org/abs/2109.11459</a></li><li>Turbet et al. 2022, THAI Part I: Dry Cases: <a href=\"https://arxiv.org/abs/2109.11457\">https://arxiv.org/abs/2109.11457</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Yang, Cowan, Abbot 2013 — Stabilizing Cloud Feedback Dramatically Expands the Habitable Zone of Tidally Locked Planets",
+      "url": "https://arxiv.org/abs/1307.0515"
+    },
+    {
+      "label": "Leconte et al. 2013 — Increased insolation threshold for runaway greenhouse processes on Earth-like planets",
+      "url": "https://arxiv.org/abs/1312.3337"
+    },
+    {
+      "label": "Goldblatt et al. 2013 — Low simulated radiation limit for runaway greenhouse climates",
+      "url": "https://www.nature.com/articles/ngeo1892"
+    },
+    {
+      "label": "Sergeev et al. 2022 — THAI Part II: Moist Cases",
+      "url": "https://arxiv.org/abs/2109.11459"
+    },
+    {
+      "label": "Turbet et al. 2022 — THAI Part I: Dry Cases",
+      "url": "https://arxiv.org/abs/2109.11457"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1921
+}

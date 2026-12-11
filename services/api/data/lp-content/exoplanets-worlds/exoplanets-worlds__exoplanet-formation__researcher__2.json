@@ -1,0 +1,132 @@
+{
+  "id": "exoplanets-worlds__exoplanet-formation__researcher__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hành tinh “nói chuyện” với đĩa bằng sóng và mô-men xoắn",
+      "html": "<p>Mặt Trăng Pan của Sao Thổ rộng chỉ 28 km, vậy mà hấp dẫn của nó đủ để khoét và giữ khe Encke trong vành A. Cơ chế cơ bản giống với hành tinh trong đĩa, chỉ ở quy mô nhỏ hơn: một vật thể nhúng trong đĩa vật chất quay cộng hưởng với các hạt xung quanh, đẩy chúng ra xa và đồng thời nhận lại phản lực. Với một hành tinh trong <strong>đĩa</strong> khí của sao trẻ, phản lực đó là mô-men xoắn làm quỹ đạo thu nhỏ, mở rộng hoặc tạo rãnh.</p><p>Tương tác này là nền vật lý của mọi lý thuyết di cư. Bài này đi qua các chế độ chính theo thứ tự khối lượng hành tinh tăng dần: di cư loại I, mô-men xoắn đồng quay, mở rãnh và di cư loại II, kèm các phép tính cụ thể và những chỗ lý thuyết còn bất định.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Cộng hưởng Lindblad tạo ra mô-men xoắn thế nào và vì sao tổng thường làm hành tinh nhỏ rơi vào trong.",
+        "Công thức mô-men xoắn loại I, cách tính thời gian di cư, và ví dụ số cho lõi 10 khối lượng Trái Đất ở 1 AU.",
+        "Mô-men xoắn đồng quay, hiện tượng bão hoà, và vì sao đĩa không đẳng nhiệt có thể đổi cả chiều di cư.",
+        "Điều kiện mở rãnh, độ sâu rãnh theo Kanagawa và di cư loại II, kèm các giới hạn của lý thuyết."
+      ]
+    },
+    {
+      "type": "image",
+      "title": "Mặt Trăng Pan khoét khe trong vành Sao Thổ",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA18281/PIA18281~small.jpg",
+      "caption": "Mặt Trăng Pan (rộng 28 km) quay trong khe Encke của vành A Sao Thổ, tự giữ khe bằng hấp dẫn. Đây là hiện tượng cùng loại với hành tinh mở rãnh trong đĩa, ở quy mô nhỏ hơn. Ảnh: NASA/JPL-Caltech/Space Science Institute (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Di cư loại I: cộng hưởng Lindblad và tổng mô-men xoắn",
+      "html": "<p>Gọi q = m<sub>p</sub>/M<sub>★</sub> là tỉ số khối lượng, h = H/r là độ dày tương đối của đĩa, Σ là mật độ mặt. Hành tinh kích thích sóng xoắn ốc tại các cộng hưởng Lindblad, nơi tần số hành tinh “gặp” tần số dao động riêng của đĩa. Vị trí của chúng được cho trong công thức ở dưới: với đĩa Kepler, cộng hưởng ngoài thứ m nằm ở r = (1 + 1/m)<sup>2/3</sup> a<sub>p</sub>, cộng hưởng trong ở r = (1 − 1/m)<sup>2/3</sup> a<sub>p</sub>. Đóng góp lớn nhất đến từ m cỡ 1/h; với h = 0,05 thì m ≈ 20, tức các cộng hưởng nằm cách hành tinh cỡ 3% bán kính, bằng cỡ một nửa độ dày đĩa.</p><p>Các cộng hưởng ngoài tác dụng mô-men xoắn âm lên hành tinh (hành tinh mất mô-men động lượng), các cộng hưởng trong tác dụng mô-men xoắn dương. Mô-men Lindblad ngoài thường lớn hơn một chút, nên tổng vi phân là âm (−(2,34 − 0,1β<sub>Σ</sub>) Γ<sub>0</sub> trong đĩa đẳng nhiệt) và đẩy hành tinh vào trong. Phần còn lại là mô-men xoắn đồng quay từ vật chất trong vùng móng ngựa (horseshoe) của hành tinh; ta bàn ở mục sau.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Mô-men xoắn chuẩn Γ0, hệ số Tanaka và thời gian di cư",
+      "latex": "\\begin{gathered} r_L^{\\pm} = \\left(1 \\pm \\dfrac{1}{m}\\right)^{2/3} a_p, \\qquad \\Gamma_0 = q^{2}\\, h^{-2}\\, \\Sigma_p\\, r_p^{4}\\, \\Omega_p^{2} \\\\ \\Gamma_{\\mathrm{tot}} = -\\left(1.36 + 0.62\\,\\beta_\\Sigma + 0.43\\,\\beta_T\\right)\\Gamma_0, \\qquad \\tau_{\\mathrm{mig}} = \\dfrac{a_p}{\\dot a_p} = \\dfrac{J_p}{2\\,|\\Gamma_{\\mathrm{tot}}|} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc công thức và ví dụ tính",
+      "html": "<p>Ở đây β<sub>Σ</sub> và β<sub>T</sub> là độ dốc của Σ ∝ r<sup>−β<sub>Σ</sub></sup> và T ∝ r<sup>−β<sub>T</sub></sup>; hệ số (1,36 + 0,62 β<sub>Σ</sub> + 0,43 β<sub>T</sub>) là kết quả của D'Angelo và Lubow cho đĩa đẳng nhiệt cục bộ, mở rộng công thức gốc của Tanaka và cộng sự (2002) cho đĩa đẳng nhiệt hoàn toàn (như trình bày trong tổng quan Kley và Nelson 2012). J<sub>p</sub> = m<sub>p</sub>√(GM<sub>★</sub>a<sub>p</sub>) là mô-men động lượng của hành tinh. Công thức tuyến tính chỉ áp dụng cho hành tinh đủ nhỏ để không làm đĩa thay đổi nhiều.</p><h4>Ví dụ tính</h4><p>Lõi 10 M⊕ ở 1 AU quanh sao 1 M☉, trong đĩa kiểu Tinh vân Mặt Trời khối lượng tối thiểu (MMSN: Σ = 1.700 g/cm² tại 1 AU, β<sub>Σ</sub> = 3/2, β<sub>T</sub> = 1/2), h = 0,05. Hệ số là 1,36 + 0,93 + 0,215 = 2,505. Tính từng bước: q = 3,0×10<sup>−5</sup>, Ω = 2π/(1 năm) ≈ 2,0×10<sup>−7</sup> s<sup>−1</sup>, Γ<sub>0</sub> = q² h<sup>−2</sup> Σ r<sup>4</sup> Ω² ≈ 1,2×10<sup>29</sup> N·m, nên |Γ<sub>tot</sub>| ≈ 2,505 × 1,2×10<sup>29</sup> ≈ 3,0×10<sup>29</sup> N·m. Mô-men động lượng J<sub>p</sub> = m<sub>p</sub> r² Ω ≈ 2,7×10<sup>41</sup> kg·m²/s. Vậy τ<sub>mig</sub> = J<sub>p</sub>/(2|Γ<sub>tot</sub>|) ≈ 4,4×10<sup>11</sup> s ≈ <strong>1,4×10<sup>4</sup> năm</strong>. Vì τ ∝ 1/m<sub>p</sub>, hành tinh 1 M⊕ mất khoảng 1,4×10<sup>5</sup> năm, khớp với bậc độ lớn 10<sup>5</sup> năm mà Kley và Nelson nêu. Tất cả ngắn hơn nhiều so với vài triệu năm sống của đĩa. Đây là nghịch lý nền tảng: nếu lý thuyết tuyến tính đúng nguyên xi, lõi hành tinh đáng lẽ đã rơi vào sao; vì vậy người ta xét thêm mô-men đồng quay, đĩa không đẳng nhiệt và gió đĩa để tìm cơ chế làm chậm di cư.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mô-men xoắn đồng quay và đĩa không đẳng nhiệt",
+      "html": "<p>Vật chất đồng quay với hành tinh, chuyển động theo quỹ đạo móng ngựa, trao đổi mô-men động lượng với hành tinh mỗi lần gặp. Nếu vùng móng ngựa không được “làm mới” thì mô-men xoắn này bão hoà và triệt tiêu. Bề rộng vùng móng ngựa x<sub>s</sub> ∝ a<sub>p</sub>√(q/h), chu kỳ dao động τ<sub>lib</sub> = 8π a<sub>p</sub>/(3 Ω<sub>p</sub> x<sub>s</sub>); mô-men xoắn chỉ còn khi độ nhớt hoặc khuếch tán nhiệt tạo thời gian trao đổi ngắn hơn hoặc cỡ τ<sub>lib</sub> (tổng quan Kley và Nelson 2012).</p><p>Trong đĩa không đẳng nhiệt, Paardekooper, Baruteau, Crida và Kley (bài I, arXiv:0909.4552) đề xuất một công thức duy nhất kết hợp mô-men Lindblad tuyến tính với mô-men đồng quay phi tuyến, và kiểm tra nó với ba phương pháp số thuỷ động lực. Bài II (Paardekooper, Baruteau và Kley) xét vai trò khuếch tán và mô hình hoá khớp trong khoảng 20% so với mô phỏng. Theo lý thuyết, hệ quả là mô-men xoắn tổng có thể thành dương trong một số vùng của đĩa, nên một số lõi di cư ra ngoài thay vì vào trong, và các “bẫy hành tinh” (planet traps) có thể giữ lõi lại. Nhưng đĩa thực có nhiệt động lực, bức xạ và từ trường phức tạp hơn mô hình, nên tốc độ di cư thật vẫn là câu hỏi mở và đang được nghiên cứu.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mở rãnh và độ sâu rãnh",
+      "html": "<p>Khi m<sub>p</sub> đủ lớn, mô-men xoắn của hành tinh thắng lực nhớt kéo vật chất trở lại, và một rãnh hình thành. Kley và Nelson nêu hai điều kiện: bán kính Hill phải ≳ độ dày đĩa (R<sub>H</sub> ≳ H) và hành tinh đủ nặng để thắng độ nhớt, gộp trong tiêu chí của Crida, Morbidelli và Masset (2006). Với đĩa điển hình, rãnh quan trọng cho m<sub>p</sub> ≳ 30 M⊕. Kanagawa và cộng sự (2015) rút ra từ cân bằng giữa mô-men xoắn của hành tinh và mô-men nhớt một công thức đo độ sâu rãnh, dùng được cho K ≲ 10<sup>4</sup> và khớp mô phỏng thuỷ động lực.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Tiêu chí mở rãnh (Crida) và độ sâu rãnh (Kanagawa)",
+      "latex": "\\begin{gathered} \\dfrac{3}{4}\\dfrac{H}{R_H} + \\dfrac{50\\,\\nu}{q\\,a_p^{2}\\,\\Omega_p} \\lesssim 1,\\qquad R_H = \\left(\\dfrac{q}{3}\\right)^{1/3} a_p,\\qquad \\nu = \\alpha\\, h^{2} a_p^{2}\\,\\Omega_p \\\\ \\dfrac{\\Sigma_{\\mathrm{gap}}}{\\Sigma_0} = \\dfrac{1}{1 + 0.04\\,K},\\qquad K = q^{2}\\, h^{-5}\\, \\alpha^{-1} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính: ngưỡng mở rãnh",
+      "html": "<p>Lấy h = 0,05 và α = 10<sup>−3</sup> (giá trị tham khảo cho đĩa ít rối). Số hạng độ nhớt trong tiêu chí Crida là 50 α h² / q = 1,25×10<sup>−4</sup>/q. Với một hành tinh cỡ Sao Mộc, q = 10<sup>−3</sup> (≈ 333 M⊕): (3/4) h/(q/3)<sup>1/3</sup> = 0,0375/0,0693 ≈ 0,54 và số hạng nhớt 0,125, tổng ≈ 0,67, nhỏ hơn 1, nên rãnh mở. Với q = 3×10<sup>−4</sup> (≈ 100 M⊕), tổng = 0,81 + 0,42 ≈ 1,22, lớn hơn 1, nên chưa mở. Giải P = 1 ra q ≈ 4,4×10<sup>−4</sup>, tức khoảng 145 M⊕.</p><p>Theo công thức Kanagawa: với q = 10<sup>−3</sup>, K = q² / (h⁵ α) = 10<sup>−6</sup> / (3,1×10<sup>−7</sup> × 10<sup>−3</sup>) ≈ 3.200, Σ<sub>gap</sub>/Σ<sub>0</sub> ≈ 1/(1 + 0,04 × 3.200) ≈ 0,008, tức mật độ trong rãnh chỉ còn khoảng 1%. Nếu lấy “rãnh” là mất 90% mật độ (Σ<sub>gap</sub>/Σ<sub>0</sub> = 0,1) thì K = 225, ứng với khoảng 88 M⊕. Hai tiêu chí lệch nhau cỡ 1,6 lần về ngưỡng khối lượng: nhắc rằng đây là ước lượng xấp xỉ, nhạy với định nghĩa độ sâu, α và h (khối lượng hành tinh ước từ rãnh tỉ lệ h<sup>5/2</sup>, mạnh hơn nhiều so với α<sup>1/2</sup>).</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Σ_gap/Σ_0 (không đơn vị) theo khối lượng hành tinh x (M⊕), với h = 0,05 và α = 10^-3, công thức Kanagawa 2015",
+      "sliderMin": 5,
+      "sliderMax": 330,
+      "sliderStep": 5,
+      "sliderFormula": "1/(1+0.0011544*x*x)",
+      "sliderLabel": "Khối lượng hành tinh",
+      "sliderUnit": "M⊕"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Di cư loại II và điều còn tranh luận",
+      "html": "<p>Với hành tinh mở rãnh, kịch bản cổ điển cho rằng nó bị “gắn” vào khí, di cư theo thời gian nhớt của đĩa: τ ~ r²/ν = 1/(α h² Ω). Ở 5,2 AU (Ω = 2π/11,86 năm ≈ 0,53 năm<sup>−1</sup>), với h = 0,05 và α = 10<sup>−3</sup>, τ ≈ 1/(10<sup>−3</sup> × 2,5×10<sup>−3</sup> × 0,53) ≈ 7,5×10<sup>5</sup> năm, nghĩa là hành tinh khổng lồ có thể kéo vào gần sao trong thời gian của đĩa. Đây là một trong những con đường được đề xuất cho hot Jupiter (xem bài kiểm chứng quan sát, nơi ta thấy chưa rõ nó giải thích bao nhiêu phần quần thể).</p><p>Hình ảnh cổ điển này đã đơn giản hoá nhiều: khí có thể chảy qua rãnh, và khi hành tinh nặng hơn lượng khí tại chỗ thì nó di cư chậm hơn tốc độ trôi nhớt; các nghiên cứu hiện nay còn xem xét lại điểm này. Ngoài ra, lý thuyết còn bất định ở nhiều điểm: tự hấp dẫn của đĩa, rối từ trường, gió đĩa làm α thay đổi, và tương tác nhiều hành tinh. Hai điều đã khá chắc: mô-men xoắn tuyến tính cho hành tinh nhỏ; ảnh hưởng của khối lượng hành tinh lên rãnh. Hai điều còn là giả thuyết cần thử: đĩa thật có gradient nhiệt như mô hình nào, và di cư loại I mạnh đến mức nào.</p><p>Về quan sát, rãnh trong đĩa là dấu hiệu gián tiếp. Keppler và cộng sự (2018) phát hiện một vật thể cỡ hành tinh ở khoảng 22 AU, trong rãnh rộng khoảng 54 AU của đĩa quanh sao PDS 70. Đây là bằng chứng đẹp về tương tác hành tinh với đĩa, nhưng không phải mọi rãnh đều do hành tinh, nên mỗi rãnh cần kiểm tra riêng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Hành tinh luôn di cư vào trong.” Không: mô-men xoắn đồng quay trong đĩa không đẳng nhiệt có thể đẩy hành tinh ra ngoài hoặc giữ nó ở bẫy hành tinh. “Mọi rãnh trong đĩa là do hành tinh.” Chưa chắc: rãnh có thể có nguyên nhân khác, và chuyện này cần kiểm tra từng đĩa. “Di cư loại I nhanh 10^4–10^5 năm là tốc độ thật.” Đó là kết quả của lý thuyết tuyến tính trong đĩa đơn giản; đĩa thật có thể khác và đây là một trong các bài toán mở trung tâm."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Hành tinh kích thích sóng tại các cộng hưởng Lindblad; tổng mô-men xoắn loại I tỉ lệ khối lượng và thường làm hành tinh nhỏ di cư vào trong.",
+        "Với lõi 10 M⊕ ở 1 AU trong MMSN, τ_mig ≈ 1,4×10^4 năm, ngắn hơn nhiều tuổi thọ đĩa; mô-men đồng quay và đĩa không đẳng nhiệt làm thay đổi cả tốc độ và chiều.",
+        "Rãnh mở khi hành tinh đủ nặng (cỡ 90 đến 145 M⊕ cho h = 0,05, α = 10^−3 tuỳ tiêu chí); độ sâu rãnh Σ_gap/Σ_0 = 1/(1 + 0,04 K).",
+        "Di cư loại II (khoảng thời gian nhớt, 7,5×10^5 năm ở 5,2 AU) là mô hình cổ điển nhưng đang được tinh chỉnh; nhiều thông số của đĩa thật vẫn là giả thuyết."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Kley & Nelson (2012), Planet-disk interaction and orbital evolution: <a href=\"https://arxiv.org/abs/1203.1184\">https://arxiv.org/abs/1203.1184</a></li><li>Baruteau et al. (2014), Planet-Disc Interactions and Early Evolution of Planetary Systems: <a href=\"https://arxiv.org/abs/1312.4293\">https://arxiv.org/abs/1312.4293</a></li><li>Paardekooper, Baruteau & Kley (2010), A torque formula for non-isothermal Type I migration II: <a href=\"https://arxiv.org/abs/1007.4964\">https://arxiv.org/abs/1007.4964</a></li><li>Kanagawa et al. (2015), Mass Estimates of a Giant Planet in a Protoplanetary Disk from the Gap Structures: <a href=\"https://arxiv.org/abs/1505.04482\">https://arxiv.org/abs/1505.04482</a></li><li>Keppler et al. (2018), Discovery of a planetary-mass companion within the gap of the transition disk around PDS 70: <a href=\"https://arxiv.org/abs/1806.11568\">https://arxiv.org/abs/1806.11568</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Kley & Nelson (2012), Planet-disk interaction and orbital evolution",
+      "url": "https://arxiv.org/abs/1203.1184"
+    },
+    {
+      "label": "Baruteau et al. (2014), Planet-Disc Interactions and Early Evolution of Planetary Systems",
+      "url": "https://arxiv.org/abs/1312.4293"
+    },
+    {
+      "label": "Paardekooper, Baruteau & Kley (2010), A torque formula for non-isothermal Type I migration II",
+      "url": "https://arxiv.org/abs/1007.4964"
+    },
+    {
+      "label": "Kanagawa et al. (2015), Mass Estimates of a Giant Planet in a Protoplanetary Disk from the Gap Structures",
+      "url": "https://arxiv.org/abs/1505.04482"
+    },
+    {
+      "label": "Keppler et al. (2018), Discovery of a planetary-mass companion within the gap of the transition disk around PDS 70",
+      "url": "https://arxiv.org/abs/1806.11568"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1967
+}

@@ -1,0 +1,139 @@
+{
+  "id": "exoplanets-worlds__exoplanet-atmospheres__beginner__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một năm chỉ dài 30 giờ",
+      "html": "<p>Trên WASP-121 b, một “năm” chỉ kéo dài khoảng 1,3 ngày Trái Đất. Hành tinh này quay quanh ngôi sao của nó nhanh đến mức nếu đặt vào Hệ Mặt Trời, quỹ đạo của nó nằm sát hơn nhiều so với quỹ đạo Sao Thuỷ. Phần trên khí quyển của nó đạt khoảng 2.500 °C, đủ nóng để hơi sắt tồn tại.</p><p>Những “Sao Mộc nóng” (hot Jupiter) như vậy là những thế giới kỳ lạ nhất mà ta biết, và cũng là những hành tinh có khí quyển được nghiên cứu nhiều nhất. Bài này cho thấy vì sao, và khí quyển của chúng ra sao.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Sao Mộc nóng là gì và vì sao đó là loại hành tinh dễ nghiên cứu khí quyển nhất.",
+        "Những hành tinh này nóng đến mức nào, và vì sao hai nửa của chúng khác nhau rõ rệt.",
+        "Hai ví dụ đáng nhớ: WASP-121 b có “tầng bình lưu” và WASP-76 b có dấu hiệu “mưa sắt”.",
+        "Phân biệt điều đã đo được với điều mới là mô hình hoặc giả thuyết."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao Mộc nóng là gì?",
+      "html": "<p>Sao Mộc và Sao Thổ là những <strong>hành tinh bên ngoài</strong> của Hệ Mặt Trời: khổng lồ, chủ yếu là hiđrô và heli, nằm xa Mặt Trời. Năm 1995, Michel Mayor và Didier Queloz tìm thấy 51 Pegasi b, hành tinh đầu tiên quanh một ngôi sao giống Mặt Trời: khối lượng khoảng một nửa Sao Mộc nhưng chu kỳ quỹ đạo chỉ khoảng 4,2 ngày, ở cách sao khoảng 0,05 AU, gần hơn nhiều so với Sao Thuỷ (0,387 AU) với Mặt Trời. Nó mở đầu cho một nhóm gọi là <strong>Sao Mộc nóng</strong>: những hành tinh khí cỡ Sao Mộc quay sát sao mẹ.</p><p>Có một điều cần nhớ: Sao Mộc nóng không phải kiểu hành tinh phổ biến nhất, chúng chỉ nổi bật vì dễ thấy. Hành tinh to, quay nhanh thì đi qua sao mẹ thường xuyên và chắn nhiều ánh sáng, nên dễ phát hiện. Còn chúng đã “di chuyển” vào gần sao bằng cách nào vẫn là câu hỏi nghiên cứu mở.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao chúng là “chuột bạch” của khí quyển",
+      "html": "<p>Có ba lý do. Thứ nhất, hành tinh to nên che nhiều ánh sao. Thứ hai, càng nóng thì khí quyển càng nở ra và “phồng” lên, nên vành khí mà ánh sao xuyên qua dày hơn và để lại dấu vết lớn hơn trong <strong>atmosphere</strong> (khí quyển). Thứ ba, chu kỳ ngắn, nên có thể quan sát hàng chục lần đi qua trong thời gian ngắn để cộng dồn tín hiệu.</p><h4>Ví dụ: gần sao đến mức nào?</h4><p>WASP-39 b quay quanh sao ở khoảng cách 0,0486 AU, trong khi Sao Thuỷ cách Mặt Trời khoảng 0,387 AU. Lấy 0,387 ÷ 0,0486 ≈ 8, tức là WASP-39 b gần sao mẹ gấp khoảng tám lần so với Sao Thuỷ. Chu kỳ của nó chỉ hơn bốn ngày, trong khi Sao Thuỷ mất 88 ngày. </p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Nhiệt độ ước tính của một số thế giới (°C) — NASA Fact Sheet, NASA, ESA/Webb, ESO",
+      "caption": "Nguồn: NASA Venus Fact Sheet (nhiệt độ trung bình 464 °C); NASA/ESA/ESO cho các hành tinh còn lại; số làm tròn và có nghĩa khác nhau (xem đoạn văn).",
+      "chartData": [
+        {
+          "x": "Sao Kim (bề mặt)",
+          "y": 464
+        },
+        {
+          "x": "WASP-96 b (hơn 500)",
+          "y": 500
+        },
+        {
+          "x": "WASP-39 b",
+          "y": 900
+        },
+        {
+          "x": "HD 189733 b (ban ngày)",
+          "y": 1100
+        },
+        {
+          "x": "WASP-76 b (ban ngày, hơn 2.400)",
+          "y": 2400
+        },
+        {
+          "x": "WASP-121 b (đỉnh khí quyển)",
+          "y": 2500
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một nửa nóng như lò, một nửa tối",
+      "html": "<p>Ở số liệu trên, giá trị cho mỗi hành tinh đo theo cách khác nhau: bề mặt Sao Kim, trung bình khí quyển, nửa ban ngày, hay đỉnh khí quyển. Chúng không so sánh tuyệt đối được, nhưng cho thấy thang nhiệt: nóng hơn Sao Kim rất nhiều.</p><p>Vì gần sao, các Sao Mộc nóng thường bị khoá thuỷ triều: một mặt luôn hướng về sao, mặt kia luôn tối. HD 189733 b, cách ta khoảng 63 năm ánh sáng, có ban ngày gần 2.000 °F (khoảng 1.100 °C); năm 2007 kính Spitzer đã lập bản đồ nhiệt độ đầu tiên của một ngoại hành tinh và thấy chênh lệch ngày – đêm khoảng 500 °F (khoảng 280 °C). Chênh lệch ấy có thể thúc gió thổi từ mặt nóng sang mặt lạnh; NASA nêu tốc độ gió tới khoảng 4.500 dặm/giờ (cỡ 7.000 km/h).</p>"
+    },
+    {
+      "type": "image",
+      "title": "Bản đồ nhiệt độ của HD 189733 b",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA09376/PIA09376~orig.jpg",
+      "caption": "Bản đồ nhiệt độ của HD 189733 b dựng từ dữ liệu hồng ngoại của kính Spitzer (hoạt hình dựng hình). Ảnh: NASA/JPL-Caltech/Harvard-Smithsonian CfA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 55
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai khí quyển kỳ lạ",
+      "html": "<p><strong>WASP-121 b</strong> (cách ta khoảng 900 năm ánh sáng, khối lượng khoảng 1,2 lần và bán kính khoảng 1,9 lần Sao Mộc) là hành tinh Hubble khảo sát năm 2017. Hubble thấy hơi nước “phát sáng” ở tầng trên khí quyển, bằng chứng mạnh nhất vào lúc đó cho một tầng bình lưu ngoài Hệ Mặt Trời: nhiệt độ tăng theo độ cao thay vì giảm, thêm khoảng 560 °C. Nguyên nhân làm nóng thì khi ấy chưa ai biết. Quan sát nhiều năm sau đó cho thấy khí quyển nó thay đổi theo thời gian, có thể là do thời tiết dữ dội.</p><p><strong>WASP-76 b</strong> cách ta khoảng 640 năm ánh sáng. Dùng thiết bị ESPRESSO của ESO, các nhà thiên văn thấy hơi sắt ở ranh giới buổi chiều giữa mặt ngày và mặt đêm nhưng không thấy ở ranh giới buổi sáng. Cách giải thích của họ: ban ngày trên hành tinh này nóng hơn 2.400 °C làm sắt bay hơi; gió mang hơi sắt sang mặt đêm (khoảng 1.500 °C) nơi nó ngưng tụ thành giọt rồi “mưa” xuống. Đây là cách diễn giải khớp với dữ liệu, được công bố trên tạp chí <em>Nature</em> ngày 11/3/2020.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Mô phỏng WASP-121 b nhìn từ nhiều hướng",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA22565/PIA22565~medium.jpg",
+      "caption": "Các góc nhìn mô phỏng bằng máy tính của “Sao Mộc cực nóng” WASP-121 b: màu cam là ánh phát xạ do nhiệt của chính hành tinh, không phải hình chụp thật. Ảnh: NASA/JPL-Caltech/Đại học Aix-Marseille (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Sao Mộc nóng là kiểu hành tinh phổ biến.” Không: chúng được biết nhiều vì dễ phát hiện, không phải vì nhiều nhất. “Hành tinh ‘mưa sắt’ có mưa như mưa Trái Đất.” Không: đây là kết luận từ việc đo hơi sắt ở hai rìa hành tinh, chứ chưa ai thấy giọt sắt; mô hình mô tả sắt ngưng tụ ở mặt đêm, còn cơ chế chi tiết vẫn đang được nghiên cứu. “Màu xanh của HD 189733 b là biển.” Không: màu xanh là kết quả đo của Hubble, và lời giải thích bằng hạt silicat (thuỷ tinh) chỉ là giả thuyết."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Sao Mộc nóng là hành tinh khí cỡ Sao Mộc quay sát sao mẹ với chu kỳ vài ngày; 51 Pegasi b (1995, 4,2 ngày) là ví dụ đầu tiên.",
+        "Chúng to, nóng, phồng và đi qua sao thường xuyên nên là mục tiêu dễ nhất cho nghiên cứu khí quyển, nhưng không phải loại phổ biến nhất.",
+        "Ban ngày có thể nóng 1.100 °C đến hơn 2.400 °C; chênh lệch ngày – đêm thúc các luồng gió mạnh.",
+        "WASP-121 b có dấu hiệu tầng bình lưu; WASP-76 b có dấu hiệu “mưa sắt”. Cả hai đều là diễn giải của dữ liệu, không phải ảnh chụp."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Exoplanet Catalog — 51 Pegasi b: <a href=\"https://science.nasa.gov/exoplanet-catalog/51-pegasi-b/\">https://science.nasa.gov/exoplanet-catalog/51-pegasi-b/</a></li><li>NASA — Hubble detects exoplanet with glowing water atmosphere (WASP-121 b): <a href=\"https://science.nasa.gov/missions/hubble/hubble-detects-exoplanet-with-glowing-water-atmosphere/\">https://science.nasa.gov/missions/hubble/hubble-detects-exoplanet-with-glowing-water-atmosphere/</a></li><li>ESO — Iron rain on WASP-76 b (eso2005): <a href=\"https://www.eso.org/public/news/eso2005/\">https://www.eso.org/public/news/eso2005/</a></li><li>NASA — NASA Hubble finds a true blue planet (HD 189733 b): <a href=\"https://science.nasa.gov/missions/hubble/nasa-hubble-finds-a-true-blue-planet/\">https://science.nasa.gov/missions/hubble/nasa-hubble-finds-a-true-blue-planet/</a></li><li>NASA — Webb detects carbon dioxide in exoplanet atmosphere (WASP-39 b): <a href=\"https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/\">https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Exoplanet Catalog — 51 Pegasi b",
+      "url": "https://science.nasa.gov/exoplanet-catalog/51-pegasi-b/"
+    },
+    {
+      "label": "NASA — Hubble detects exoplanet with glowing water atmosphere (WASP-121 b)",
+      "url": "https://science.nasa.gov/missions/hubble/hubble-detects-exoplanet-with-glowing-water-atmosphere/"
+    },
+    {
+      "label": "ESO — Iron rain on WASP-76 b (eso2005)",
+      "url": "https://www.eso.org/public/news/eso2005/"
+    },
+    {
+      "label": "NASA — NASA Hubble finds a true blue planet (HD 189733 b)",
+      "url": "https://science.nasa.gov/missions/hubble/nasa-hubble-finds-a-true-blue-planet/"
+    },
+    {
+      "label": "NASA — Webb detects carbon dioxide in exoplanet atmosphere (WASP-39 b)",
+      "url": "https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1083
+}

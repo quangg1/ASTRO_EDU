@@ -1,0 +1,156 @@
+{
+  "id": "exoplanets-worlds__exoplanet-detection__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "84 phần triệu: tín hiệu của một Trái Đất",
+      "html": "<p>Nếu có người ngoài hành tinh đo độ sáng Mặt Trời, mỗi năm một lần họ sẽ thấy nó tối đi khoảng <strong>84 phần triệu</strong> trong chừng 13 giờ — dấu vết duy nhất báo hiệu Trái Đất đi ngang. Bắt được tín hiệu mong manh ấy, và còn suy ra từ đó Trái Đất rộng bao nhiêu, là việc các kính viễn vọng như Kepler và TESS làm hằng ngày cho hàng nghìn hệ sao.</p><p>Bài trước đã cho bạn trực giác về <strong>sự đi qua</strong> (transit). Bài này đi vào cơ chế: bằng phép tính nào, từ đường cong ánh sáng ta đọc ra bán kính của một <strong>hành tinh</strong>, và vì sao phép tính ấy chỉ là một phép gần đúng tốt chứ không phải chân lý tuyệt đối.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Công thức độ giảm sáng δ ≈ (Rp/R★)² và cách đảo ngược nó để tìm bán kính hành tinh.",
+        "Vì sao cùng một hành tinh, quanh sao nhỏ lại tạo tín hiệu mạnh hơn nhiều so với quanh sao lớn.",
+        "Thời gian transit và xác suất canh thẳng hàng: ước tính nhanh bằng bán kính sao và khoảng cách quỹ đạo.",
+        "Những giới hạn: độ tối ở rìa sao, kích thước không phải khối lượng, và khi nào kết hợp với phép đo khác."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ độ giảm sáng đến bán kính",
+      "html": "<p>Khi hành tinh nằm giữa ta và sao, nó chặn một phần đĩa sao bằng diện tích tiết diện của nó. Nếu coi đĩa sao sáng đều, tỉ lệ ánh sáng bị chặn bằng tỉ lệ diện tích, và các số π giản ước: <strong>độ giảm sáng δ ≈ (Rp/R★)²</strong>, với Rp là bán kính hành tinh và R★ là bán kính sao. Hãy chú ý hệ quả: phép đo chỉ cho <em>tỉ số</em> hai bán kính. Muốn biết Rp tính theo km, ta phải biết R★ từ chỗ khác (từ quang phổ, độ sáng và khoảng cách của sao).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Ba ước lượng cơ bản của transit",
+      "latex": "\\begin{gathered} \\delta \\approx \\left(\\frac{R_p}{R_\\star}\\right)^2 \\qquad p \\approx \\frac{R_\\star}{a} \\qquad T \\approx \\frac{P}{\\pi}\\,\\frac{R_\\star}{a} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có số: TRAPPIST-1 b",
+      "html": "<p>Ở đây δ là độ giảm sáng (tỉ lệ), p là xác suất để quỹ đạo canh thẳng hàng với tầm nhìn, T là thời gian một lần transit (khi hành tinh đi qua gần tâm đĩa sao), P là chu kỳ quỹ đạo và a là bán kính quỹ đạo (tròn). Hãy kiểm tra công thức đầu bằng số liệu từ NASA Exoplanet Archive cho TRAPPIST-1 b: bán kính hành tinh 1,116 R⊕ = 1,116 × 6.371 km ≈ 7.110 km; bán kính sao 0,1192 R☉ = 0,1192 × 695.700 km ≈ 82.930 km.</p><p>Tỉ số bán kính: 7.110 ÷ 82.930 ≈ 0,0857. Bình phương lên: 0,0857² ≈ 0,00735, tức <strong>0,735%</strong>. Giá trị đo trong Archive là 0,738%. Hai con số khớp tới 0,4% — chứng tỏ phép gần đúng rất tốt. Chiều ngược lại cũng đúng: nếu một sao giống Mặt Trời tối đi 0,01% (δ = 10⁻⁴), thì Rp/R★ = √10⁻⁴ = 0,01, nên Rp = 0,01 × 695.700 km ≈ 6.960 km, tức khoảng 1,09 lần Trái Đất.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Độ giảm sáng (phần triệu, ppm) khi một hành tinh bán kính x lần Trái Đất đi qua sao có bán kính bằng Mặt Trời",
+      "sliderMin": 0.5,
+      "sliderMax": 12,
+      "sliderStep": 0.1,
+      "sliderFormula": "Math.pow(x * 6371 / 695700, 2) * 1000000",
+      "sliderLabel": "Bán kính hành tinh",
+      "sliderUnit": "bán kính Trái Đất"
+    },
+    {
+      "type": "slider",
+      "title": "Độ giảm sáng (ppm) khi một hành tinh cỡ Trái Đất đi qua sao có bán kính x lần Mặt Trời",
+      "sliderMin": 0.1,
+      "sliderMax": 2,
+      "sliderStep": 0.05,
+      "sliderFormula": "Math.pow(6371 / (x * 695700), 2) * 1000000",
+      "sliderLabel": "Bán kính sao",
+      "sliderUnit": "bán kính Mặt Trời"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao nhỏ khuếch đại tín hiệu",
+      "html": "<p>Thanh trượt thứ nhất cho thấy δ tăng theo bình phương bán kính hành tinh: đặt giá trị 1 để thấy khoảng 84 ppm của Trái Đất, và đặt 11,2 để thấy khoảng 10.500 ppm (1,05%) — cỡ Sao Mộc. Thanh trượt thứ hai cho thấy chiều còn lại: đặt bán kính sao bằng 0,12 (như TRAPPIST-1) thì cùng một hành tinh cỡ Trái Đất làm sao tối khoảng 5.800 ppm — gấp ~70 lần so với quanh sao cỡ Mặt Trời. Biểu đồ dưới đây là độ sâu đo được của vài hệ có thật; chú ý hành tinh cỡ Trái Đất quanh sao lùn đỏ (TRAPPIST-1 b) cho tín hiệu mạnh gần bằng một hành tinh khí khổng lồ.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Độ giảm sáng transit đo được (%) của một số ngoại hành tinh — NASA Exoplanet Archive",
+      "caption": "Nguồn: NASA Exoplanet Archive (bảng Planetary Systems Composite Parameters), truy cập 11/12/2026; cột độ sâu transit (pl_trandep) tính bằng phần trăm. Độ sâu đo được có thể khác nhẹ công thức gần đúng do độ tối ở rìa sao.",
+      "chartData": [
+        {
+          "x": "HD 209458 b",
+          "y": 1.5
+        },
+        {
+          "x": "WASP-18 b",
+          "y": 1.041
+        },
+        {
+          "x": "TRAPPIST-1 b",
+          "y": 0.738
+        },
+        {
+          "x": "Kepler-186 f",
+          "y": 0.0467
+        },
+        {
+          "x": "Kepler-10 b",
+          "y": 0.0192
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thời gian transit và cơ hội canh thẳng hàng",
+      "html": "<p>Hai ước lượng còn lại trong công thức đều chỉ phụ thuộc vào tỉ số R★/a. Với Trái Đất quanh Mặt Trời, a = 149,6 triệu km, nên R★/a = 695.700 ÷ 149.600.000 ≈ 0,00465. Xác suất canh thẳng hàng vì thế chỉ khoảng <strong>0,47%</strong> (cỡ 1 trong 215 hệ sao có hành tinh giống Trái Đất sẽ cho ta thấy transit). Thời gian transit: T ≈ (365,25 ngày ÷ π) × 0,00465 ≈ 0,54 ngày ≈ <strong>13 giờ</strong>.</p><p>Một “Sao Mộc nóng” thì khác hẳn. Với HD 209458 b: chu kỳ 3,5247 ngày, a = 0,04707 AU ≈ 7,04 triệu km, R★ = 1,19 R☉ ≈ 827.900 km. Xác suất p ≈ 827.900 ÷ 7.040.000 ≈ <strong>11,8%</strong>; thời gian T ≈ (3,5247 ÷ π) × 0,1176 ≈ 0,132 ngày ≈ <strong>3,2 giờ</strong> — sát với giá trị đo được 3,07 giờ (quỹ đạo hơi lệch khỏi tâm đĩa nên ngắn hơn một chút). Vì thế các hành tinh quay sát sao vừa dễ bị thấy (xác suất cao) vừa lặp lại thường xuyên (chu kỳ ngắn), đó là lý do những “Sao Mộc nóng” nằm nhiều trong số các hành tinh được phát hiện sớm.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Đo kích thước một thế giới xa",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA18463/PIA18463~medium.jpg",
+      "caption": "Minh hoạ của nghệ sĩ: dùng dữ liệu của Kepler và Spitzer, các nhà khoa học đo được kích thước của một ngoại hành tinh với độ chính xác cao nhất từng có vào thời điểm công bố (2014); thước cặp ví von cho phép đo bán kính theo đơn vị Trái Đất. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 55
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Điều transit không nói được",
+      "html": "<p>Thứ nhất, công thức coi đĩa sao sáng đều, nhưng thật ra sao tối dần về phía rìa (hiện tượng tối ở rìa). Nếu hành tinh đi qua gần tâm, nơi sao sáng hơn, độ giảm sáng lớn hơn so với công thức: ví dụ Kepler-10 b có Rp/R★ = 0,01268 nên công thức cho 0,01268² ≈ 161 ppm, trong khi độ sâu trong Archive là 192 ppm. Phân tích chi tiết dùng mô hình tối ở rìa để tránh sai lệch cỡ 20% này.</p><p>Thứ hai, kích thước không cho biết khối lượng. Muốn biết hành tinh là đá hay khí, cần tính <strong>mật độ</strong>, tức cần cả khối lượng (thường lấy từ vận tốc xuyên tâm, sẽ học ở bài sau). Kepler-10 b: bán kính 1,47 R⊕, khối lượng 3,24 M⊕, nên mật độ ≈ 5,51 g/cm³ × 3,24 ÷ 1,47³ ≈ <strong>5,6 g/cm³</strong> — gần mật độ Trái Đất, tức một hành tinh đá. Thứ ba, mọi chấm lõm trong dữ liệu chưa chắc là hành tinh: hai sao che nhau hoặc sao đôi nền cũng tạo tín hiệu tương tự — chủ đề của bài nghiên cứu về dương tính giả.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Độ giảm sáng 1% nghĩa là hành tinh to bằng 1% ngôi sao.” Không đúng: 1% là diện tích, còn đường kính là căn bậc hai của nó, tức khoảng 10% đường kính sao. Hiểu nhầm khác: “Transit cho biết hành tinh nặng bao nhiêu.” Không, chỉ cho bán kính; hai vật cùng kích thước có thể nặng nhẹ rất khác nhau. Và “Kepler thấy được đĩa của hành tinh”: thực ra chỉ thấy ánh sáng sao yếu đi."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Độ giảm sáng δ ≈ (Rp/R★)²; đo δ và biết R★ thì tính được Rp (TRAPPIST-1 b: 0,735% tính được, 0,738% đo được).",
+        "Sao càng nhỏ, cùng một hành tinh càng tạo tín hiệu mạnh; Trái Đất quanh Mặt Trời chỉ khoảng 84 ppm.",
+        "Xác suất canh thẳng hàng p ≈ R★/a (Trái Đất quanh Mặt Trời ≈ 0,47%) và thời gian transit T ≈ (P/π)(R★/a) (≈ 13 giờ).",
+        "Tối ở rìa sao làm độ sâu thật lệch cỡ vài chục phần trăm so với công thức đơn giản.",
+        "Transit cho bán kính, không cho khối lượng; cần vận tốc xuyên tâm để tính mật độ và biết hành tinh đá hay khí."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Exoplanet Archive — Planetary Systems Composite Parameters (truy cập 11/12/2026): <a href=\"https://exoplanetarchive.ipac.caltech.edu/\">https://exoplanetarchive.ipac.caltech.edu/</a></li><li>Winn (2010), Transits and Occultations: <a href=\"https://arxiv.org/abs/1001.2010\">https://arxiv.org/abs/1001.2010</a></li><li>Charbonneau et al. (2000), Detection of Planetary Transits Across a Sun-like Star: <a href=\"https://arxiv.org/abs/astro-ph/9911436\">https://arxiv.org/abs/astro-ph/9911436</a></li><li>NASA Goddard (NSSDCA) — Planetary Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Exoplanet Archive — Planetary Systems Composite Parameters (truy cập 11/12/2026)",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/"
+    },
+    {
+      "label": "Winn (2010) — Transits and Occultations",
+      "url": "https://arxiv.org/abs/1001.2010"
+    },
+    {
+      "label": "Charbonneau et al. (2000) — Detection of Planetary Transits Across a Sun-like Star",
+      "url": "https://arxiv.org/abs/astro-ph/9911436"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1250
+}

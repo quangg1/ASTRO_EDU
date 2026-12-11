@@ -1,0 +1,147 @@
+{
+  "id": "exoplanets-worlds__exoplanet-atmospheres__researcher__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một chất khí “không được phép” tồn tại",
+      "html": "<p>Ở nhiệt độ của WASP-39 b, nhiệt hóa học cân bằng chỉ cho sulfur dioxide (SO₂) dưới 10⁻¹² về tỉ lệ trộn thể tích trong phần khí quyển (atmosphere) mà Webb quan sát, ngay cả khi giàu nguyên tố nặng gấp 10 lần Mặt Trời. Thế nhưng phổ truyền qua cần khoảng 10⁻⁶ đến 10⁻⁵ để giải thích một vạch hấp thu ở 4,05 µm. Chênh nhau sáu đến bảy bậc độ lớn: lượng SO₂ này không thể do nhiệt độ quyết định. Nó là sản phẩm của <strong>quang hóa học</strong> (photochemistry) — hóa học do ánh sáng sao điều khiển.</p><p>Đây là sản phẩm quang hóa đầu tiên được phát hiện rõ ràng trong khí quyển một ngoại hành tinh. Bài này xem cơ chế đó trong khuôn khổ định lượng: các phương trình, thang thời gian, chuỗi phản ứng lưu huỳnh, và những chỗ mô hình còn yếu.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Viết được phương trình liên tục cho một chất khí chịu quang hóa và xáo trộn thẳng đứng, và định nghĩa tốc độ quang phân J.",
+        "Dùng năng lượng photon E = hc/λ để phân biệt tia cực tím gây phân ly với bức xạ gây ion hóa, và so sánh thang thời gian hóa học với thang xáo trộn.",
+        "Giải thích chuỗi H₂S → SH → S → SO → SO₂ và vì sao SO₂ là chỉ thị của độ giàu nguyên tố nặng (metallicity).",
+        "Nêu giới hạn của mô hình 1D không mây và các dự đoán kiểm chứng được."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khung phương trình: sinh, huỷ và vận chuyển",
+      "html": "<p>Với hành tinh nóng, thành phần khí tại mỗi độ cao do ba quá trình quyết định: phản ứng nhiệt, vận chuyển (đối lưu và khuếch tán, thường mô tả bằng một hệ số khuếch tán xoáy K<sub>zz</sub>), và <strong>quang phân</strong> do photon <strong>tia cực tím</strong> của sao. Mô hình quang hóa 1D giải phương trình liên tục sau cho từng chất i:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Phương trình liên tục có vận chuyển và quang phân",
+      "latex": "\\begin{gathered} \\dfrac{\\partial n_i}{\\partial t} + \\dfrac{\\partial \\phi_i}{\\partial z} = P_i - L_i, \\qquad \\phi_i = -K_{zz}\\, n\\, \\dfrac{\\partial x_i}{\\partial z} \\\\ J_i(z)=\\int \\sigma_i(\\lambda)\\, q_i(\\lambda)\\, F(\\lambda,z)\\, d\\lambda, \\qquad F(\\lambda,z)=F_\\infty(\\lambda)\\, e^{-\\tau(\\lambda,z)} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ý nghĩa của các đại lượng",
+      "html": "<p>n<sub>i</sub> là mật độ số hạt (cm⁻³), φ<sub>i</sub> thông lượng thẳng đứng, x<sub>i</sub> = n<sub>i</sub>/n tỉ lệ trộn, P<sub>i</sub> và L<sub>i</sub> tốc độ sinh và mất (hóa học và quang phân). Trong J<sub>i</sub> (đơn vị s⁻¹): σ<sub>i</sub> là tiết diện hấp thu photon, q<sub>i</sub> hiệu suất lượng tử (xác suất photon hấp thu gây phân ly), F thông lượng photon tại độ cao z, F<sub>∞</sub> thông lượng ở đỉnh khí quyển và τ độ sâu quang học tới độ cao đó (bỏ qua hệ số góc cho gọn). Hệ số e<sup>−τ</sup> là lý do photon cực tím chỉ xuyên vào tới một độ sâu giới hạn: dưới đó khí chuyển sang hóa học nhiệt, trên đó quang hóa thắng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tia cực tím, phân ly và ion hóa: thang năng lượng",
+      "html": "<p>Một photon mang năng lượng E = hc/λ ≈ 1239,8 eV·nm ÷ λ. Photon 121,6 nm (vạch Lyman-α, rất sáng ở nhiều sao) có E ≈ 10,2 eV, đủ để cắt nhiều liên kết phân tử nhưng chưa đủ để ion hóa hiđrô từ trạng thái cơ bản, vốn cần 13,6 eV, tức bước sóng ngắn hơn 91,2 nm. Ngược lại photon ở 4,05 µm — bước sóng của vạch SO₂ trong phổ Webb — chỉ có E ≈ 0,31 eV: nó dùng để <em>đọc</em> khí quyển chứ không làm hóa học xảy ra. Photon cực tím ngắn bước sóng tới hạn mới là “chất xúc tác” của quang hóa; ở tầng thượng quyển còn gây ion hóa và liên quan tới sự thoát khí. Năm 2003, Vidal-Madjar và cộng sự thấy vạch Lyman-α của HD 209458 trũng 15 ± 4% khi hành tinh đi qua, và diễn giải là hiđrô thoát ra từ tầng khí quyển cao.</p><h4>Ví dụ: sao Sun-like gần cỡ nào?</h4><p>WASP-39 b quay ở khoảng 0,0486 AU quanh một ngôi sao cỡ Mặt Trời. Do luật nghịch đảo bình phương, thông lượng tới đơn vị diện tích lớn hơn của Trái Đất (1 AU) (1 ÷ 0,0486)² ≈ <strong>423 lần</strong>, nếu sao phát tia cực tím như Mặt Trời. Đây là ước tính thô: số thật phụ thuộc phổ UV của chính ngôi sao, vốn ít được đo.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Mặt Trời trong cực tím cực ngắn",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA22360/PIA22360~medium.jpg",
+      "caption": "Mặt Trời quan sát ở các bước sóng cực tím cực ngắn khác nhau bởi Solar Dynamics Observatory. Đây là ảnh Mặt Trời, không phải WASP-39; photon cực tím từ sao mẹ là nguồn năng lượng quang hóa. Ảnh: NASA/GSFC/Solar Dynamics Observatory (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 65
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chuỗi phản ứng lưu huỳnh trong khí quyển giàu hiđrô",
+      "html": "<p>Trong cân bằng nhiệt hóa học, lưu huỳnh chủ yếu nằm trong H₂S. Tsai và cộng sự (2023) dùng bốn mô hình độc lập (ATMO, ARGO, KINETICS, VULCAN), cùng profile nhiệt độ lấy từ mô hình toàn cầu của WASP-39 b. Họ thấy các gốc H và OH do quang phân sinh ra (chủ yếu từ nước) kích hoạt chuỗi sau, với H₂O + hν → OH + H làm nguồn:</p><ol><li>H₂S + H → SH + H₂</li><li>SH + H → S + H₂</li><li>S + OH → SO + H</li><li>SO + OH → SO₂ + H</li></ol><p>Tổng cộng H₂S + 2H₂O → SO₂ + 3H₂. Bước cuối (ôxi hóa SO thành SO₂) thường là bước chậm nhất; nguồn và nguồn huỷ chính của SO₂ là sự ôxi hóa SO và quang phân SO₂, cho profile có đỉnh quanh 0,1 mbar. Mô hình dự đoán SO₂ cực đại ở 0,01–1 mbar với 10–100 ppm: khoảng 50–90 ppm ở ranh giới buổi sáng (mát hơn) và 15–30 ppm ở ranh giới buổi chiều.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Tỉ lệ trộn thể tích của SO₂ (lg) — WASP-39 b, theo Tsai và cộng sự 2023",
+      "caption": "Nguồn: Tsai và cộng sự 2023, Nature 617, 483 (arXiv:2211.10490). Hai cột đầu là giới hạn trên ở cân bằng nhiệt hóa; cột 3 và 4 lấy điểm giữa (theo lg) của khoảng dữ liệu G395H (2,5–4,6 ppm) và đỉnh mô hình quang hóa (10–100 ppm).",
+      "chartData": [
+        {
+          "x": "Cân bằng, 10× Mặt Trời (giới hạn trên)",
+          "y": -12
+        },
+        {
+          "x": "Cân bằng, 100× Mặt Trời (giới hạn trên)",
+          "y": -9
+        },
+        {
+          "x": "Dữ liệu G395H (điểm giữa)",
+          "y": -5.45
+        },
+        {
+          "x": "Quang hóa, đỉnh mô hình (điểm giữa)",
+          "y": -4.5
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc biểu đồ và ví dụ bằng số",
+      "html": "<p>Biểu đồ trên có trục là lg(tỉ lệ trộn) nên cột “càng thấp càng nhỏ”: cân bằng nhiệt hóa ở 100 lần metallicity vẫn thấp hơn dữ liệu khoảng 3,5 bậc, và ở 10 lần thấp hơn khoảng 6,5 bậc. Nghĩa là tăng metallicity một mình không cứu được giải thích nhiệt hóa học. Mô hình quang hóa cho đỉnh cao hơn dữ liệu vì dữ liệu được khớp bằng tỉ lệ trộn <em>không đổi</em> theo độ cao (1–10 ppm với PRISM, 2,5–4,6 ppm với G395H), nhưng số hạt tích phân trong cột phía trên 10 mbar của mô hình và dữ liệu khớp nhau.</p><ol><li>Cột khí trên 1 mbar: N = P/(μ m<sub>H</sub> g) = 100 Pa ÷ (2,3 × 1,674×10⁻²⁷ kg × 4,30 m/s²) ≈ 6,0×10²⁷ m⁻² (6,0×10²³ cm⁻²) hạt. Nếu tỉ lệ trộn trung bình của SO₂ là 10 ppm, cột SO₂ ≈ 6×10¹⁸ cm⁻².</li><li>Mật độ tại 0,1 mbar (10 Pa), giả sử T ≈ 1000 K: n = P/(k<sub>B</sub>T) ≈ 7,2×10¹⁴ cm⁻³; với 50 ppm, n(SO₂) ≈ 3,6×10¹⁰ cm⁻³.</li><li>Thang xáo trộn: với H ≈ 917 km (WASP-39 b) và giả sử K<sub>zz</sub> = 10⁹ cm²/s (giá trị giả định thường dùng, không đo được trực tiếp), τ<sub>mix</sub> ≈ H²/K<sub>zz</sub> = (9,17×10⁷)² ÷ 10⁹ ≈ 8,4×10⁶ s ≈ <strong>97 ngày</strong>. Chất nào có tốc độ quang phân J lớn hơn 1/τ<sub>mix</sub> ≈ 1,2×10⁻⁷ s⁻¹ thì quang hóa chi phối thành phần ở độ cao đó.</li></ol>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "SO₂ như một chỉ thị của metallicity",
+      "html": "<p>Phản ứng tổng cần một phân tử H₂S và hai phân tử H₂O cho mỗi SO₂, nên SO₂ phụ thuộc vào metallicity còn mạnh hơn H₂O hoặc CO₂. Tsai và cộng sự thấy rằng khi đã đạt cỡ ppm, SO₂ không nhạy với nhiệt độ hay mức xáo trộn, chỉ nhạy vừa phải với tỉ số C/O; biên độ vạch SO₂ tăng giữa 5 và 20 lần metallicity lớn hơn nhiều so với CO₂ và H₂O. Họ suy ra metallicity khoảng 10 lần Mặt Trời. Phân tích dữ liệu NIRSpec G395H của Alderson và cộng sự cho 3–10 lần, và phổ MIRI 5–12 µm (Powell và cộng sự 2024) thấy SO₂ ở 7,7 và 8,5 µm với tỉ lệ 0,5–25 ppm (khoảng 1σ), metallicity khoảng 7,1–8,0 lần Mặt Trời — thống nhất với nhau về bậc độ lớn.</p><p>Vì H₂S là bể chứa lưu huỳnh, quang hóa mở một “cửa sổ” nhìn vào lưu huỳnh trong hành tinh khổng lồ nóng; ở các hành tinh khí lạnh như Sao Mộc, lưu huỳnh ngưng tụ thành mây nên rất khó quan sát. Lưu huỳnh trong đĩa tiền hành tinh nằm chủ yếu ở dạng chịu nhiệt, nên tỉ số S/H có thể phản ánh phần vật chất rắn mà hành tinh nuốt vào khi hình thành.</p><p>Ở nơi khác, <strong>WASP-107 b</strong> (Neptune ấm phồng) cũng có SO₂, và phần methane thấp hơn cân bằng khoảng ba bậc; Sing và cộng sự (2024) suy ra nhiệt độ nội tại T<sub>int</sub> ≈ 460 ± 40 K, cao hơn nhiều so với Sao Mộc (~100 K), và họ kết luận rằng xáo trộn mạnh từ phần sâu nóng đủ để giải thích methane cạn kiệt, còn SO₂ thì cần đến quang hóa.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn của mô hình và dự đoán kiểm chứng được",
+      "html": "<p>Các mô hình trên là 1D, không mây, nên mọi kết luận có độ bất định hệ thống. Cụ thể: (1) phần lớn tiết diện UV dùng ở nhiệt độ phòng (trừ SH ở 800 K), trong khi khí thật nóng hơn; (2) hằng số tốc độ phản ứng ở nhiệt độ cao chưa chính xác; (3) phổ UV của sao rất ít được đo; (4) chuyển động ngang ngày–đêm bị bỏ qua; (5) mô hình dự đoán hấp thu UV 0,2–0,38 µm mạnh từ H₂S, S₂, SO₂, SH nhưng chưa khớp các dữ liệu HST/VLT trong khoảng 0,38–0,5 µm, có thể vì độ mờ UV cao hơn ở nhiệt độ cao hoặc do hạt aerosol. Ngoài ra Powell và cộng sự ghi nhận độ sụt sáng giảm chưa giải thích được ở bước sóng dài hơn 10 µm. Những chỗ này là phần việc đang mở, và các phép đo UV/hồng ngoại mới sẽ kiểm tra trực tiếp.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“SO₂ trên WASP-39 b là dấu hiệu núi lửa như Io hay Sao Kim.” Không: nó sinh từ H₂S bị tia cực tím phá và ôxi hóa trong khí quyển, và không cần núi lửa. “Quang hóa chỉ là chi tiết phụ.” Không: nó làm tỉ lệ SO₂ vượt cân bằng nhiệt hóa học nhiều bậc độ lớn; bỏ qua nó sẽ đọc sai thành phần. “Mô hình đã giải quyết xong.” Chưa: dự đoán UV chưa khớp hoàn toàn dữ liệu và các hằng số hóa học còn bất định."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "SO₂ ở WASP-39 b cao hơn dự đoán cân bằng nhiệt hóa học sáu đến bảy bậc độ lớn: nó là sản phẩm quang hóa của H₂S, theo chuỗi H₂S → SH → S → SO → SO₂ với nguồn H và OH từ quang phân nước.",
+        "Phương trình liên tục với vận chuyển K<sub>zz</sub> và tốc độ quang phân J<sub>i</sub> = ∫ σqF dλ là khung của mô hình 1D; so τ<sub>mix</sub> ≈ H²/K<sub>zz</sub> với 1/J cho biết quá trình nào thắng.",
+        "Photon cực tím ngắn có đủ năng lượng cho phân ly và ion hóa, còn photon hồng ngoại (4,05 µm, 0,31 eV) chỉ dùng để đọc phổ.",
+        "SO₂ là chỉ thị metallicity nhạy (khoảng 7–10 lần Mặt Trời cho WASP-39 b), nhưng mô hình còn giới hạn: 1D, tiết diện nhiệt độ phòng, phổ UV sao ít biết."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Tsai và cộng sự 2023 — Photochemically-produced SO2 in the atmosphere of WASP-39b (arXiv): <a href=\"https://arxiv.org/abs/2211.10490\">https://arxiv.org/abs/2211.10490</a></li><li>Powell và cộng sự 2024 — Sulfur dioxide in the mid-infrared transmission spectrum of WASP-39b (Nature): <a href=\"https://www.nature.com/articles/s41586-024-07040-9\">https://www.nature.com/articles/s41586-024-07040-9</a></li><li>Sing và cộng sự 2024 — A warm Neptune's methane reveals core mass and vigorous atmospheric mixing (arXiv): <a href=\"https://arxiv.org/abs/2405.11027\">https://arxiv.org/abs/2405.11027</a></li><li>Vidal-Madjar và cộng sự 2003 — An extended upper atmosphere around HD 209458b (Nature): <a href=\"https://doi.org/10.1038/nature01448\">https://doi.org/10.1038/nature01448</a></li><li>NASA Science — Webb detects carbon dioxide in exoplanet atmosphere: <a href=\"https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/\">https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Tsai và cộng sự 2023 — Photochemically-produced SO2 in the atmosphere of WASP-39b",
+      "url": "https://arxiv.org/abs/2211.10490"
+    },
+    {
+      "label": "Powell và cộng sự 2024 — Sulfur dioxide in the mid-infrared transmission spectrum of WASP-39b",
+      "url": "https://www.nature.com/articles/s41586-024-07040-9"
+    },
+    {
+      "label": "Sing và cộng sự 2024 — A warm Neptune's methane reveals core mass and vigorous atmospheric mixing",
+      "url": "https://arxiv.org/abs/2405.11027"
+    },
+    {
+      "label": "Vidal-Madjar và cộng sự 2003 — An extended upper atmosphere around HD 209458b",
+      "url": "https://doi.org/10.1038/nature01448"
+    },
+    {
+      "label": "NASA Science — Webb detects carbon dioxide in exoplanet atmosphere",
+      "url": "https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1863
+}

@@ -1,0 +1,314 @@
+{
+  "id": "exoplanets-worlds__famous-exoplanets__explorer__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ngôi sao lắc nhẹ hơn một bước chân em bé",
+      "html": "<p>Proxima Centauri, ngôi sao gần Mặt Trời nhất, bị hành tinh Proxima b kéo qua kéo lại với tốc độ chỉ khoảng <strong>1,2 m/s</strong> — chậm hơn nhịp đi bộ thong thả của một người lớn. Barnard, hệ sao gần Mặt Trời thứ hai, còn bị các hành tinh nhỏ hơn Trái Đất lắc với tốc độ chỉ <strong>0,2–0,5 m/s</strong>. Vậy mà từ khoảng cách hàng chục nghìn tỉ km, người ta vẫn đo được.</p><p>Công cụ làm nên điều đó là phương pháp <strong>vận tốc dài</strong> (radial velocity, RV): theo dõi quang phổ của một ngôi sao qua nhiều năm và tìm chu kỳ lặp lại trong chuyển động tiến lùi của nó. Hơn ba thập kỷ kể từ hành tinh đầu tiên quanh một sao giống Mặt Trời (51 Pegasi b, 1995), RV đã trở thành công cụ chủ lực để lập “danh sách hàng xóm” của Mặt Trời, và là bước theo dõi không thể thiếu sau mỗi phát hiện bằng phương pháp khác.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao một hành tinh làm sao chủ “lắc”, và hiệu ứng Doppler biến chuyển động ấy thành dịch chuyển vạch quang phổ.",
+        "Công thức biên độ K để ước lượng tín hiệu của một hành tinh quanh sao bất kỳ, kể cả ví dụ Proxima b.",
+        "Vì sao RV chỉ cho khối lượng tối thiểu m sin i, và vì sao hoạt động của sao là kẻ thù lớn nhất của phép đo.",
+        "Các phát hiện gần đây quanh sao Barnard, Proxima và các sao lùn đỏ khác, và ý nghĩa của mốc 10 cm/s."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ Hiệu Ứng Doppler đến vận tốc dài",
+      "html": "<p>Ngôi sao và hành tinh không phải là “vật đứng yên – vật quay quanh”. Cả hai cùng quay quanh <em>khối tâm chung</em>; vì sao nặng hơn hành tinh rất nhiều nên khối tâm nằm gần tâm sao, và sao chỉ vẽ ra một quỹ đạo nhỏ xíu. Thành phần của chuyển động đó dọc theo đường ngắm — hướng lại gần hoặc ra xa người quan sát — gọi là <strong>vận tốc dài</strong>. Khi sao tiến về phía ta, ánh sáng của nó bị nén lại (dịch về xanh); khi sao lùi xa, ánh sáng bị kéo giãn (dịch về đỏ). Đó là <strong>Hiệu Ứng Doppler</strong>, và nó áp dụng cho từng vạch hấp thụ trong quang phổ sao.</p><p>Với vận tốc nhỏ so với tốc độ ánh sáng, độ dịch bước sóng tỉ lệ thẳng với vận tốc: Δλ/λ = v/c. Theo dõi hàng trăm vạch cùng lúc rồi lấy trung bình giúp đo được độ dịch tinh vi hơn nhiều so với độ rộng của từng vạch.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Doppler và biên độ vận tốc dài K",
+      "latex": "\\begin{gathered} \\dfrac{\\Delta\\lambda}{\\lambda_0}=\\dfrac{v_r}{c} \\\\ K=\\left(\\dfrac{2\\pi G}{P}\\right)^{1/3}\\dfrac{m\\sin i}{(M_\\star+m)^{2/3}}\\dfrac{1}{\\sqrt{1-e^{2}}} \\\\ K\\approx 28{,}43\\ \\text{m s}^{-1}\\,\\dfrac{m\\sin i}{M_{J}}\\left(\\dfrac{P}{1\\ \\text{yr}}\\right)^{-1/3}\\left(\\dfrac{M_\\star}{M_\\odot}\\right)^{-2/3} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc công thức K",
+      "html": "<p>Ở dòng thứ nhất, λ₀ là bước sóng đứng yên của một vạch và v<sub>r</sub> là vận tốc dài. Dòng thứ hai cho biên độ K (m/s) của đường cong vận tốc: P là chu kỳ, m là khối lượng hành tinh, M<sub>⋆</sub> là khối lượng sao, e là độ lệch tâm quỹ đạo, i là góc nghiêng của mặt phẳng quỹ đạo so với bầu trời (i = 90° là ta nhìn ngang cạnh quỹ đạo). Dòng thứ ba là dạng thực hành với m tính theo khối lượng Sao Mộc (M<sub>J</sub>), P theo năm, M<sub>⋆</sub> theo khối lượng Mặt Trời, giả sử quỹ đạo gần tròn và m rất nhỏ so với M<sub>⋆</sub>. Hệ quả: K tăng khi quỹ đạo ngắn hơn (K ∝ P<sup>−1/3</sup>) và khi sao nhẹ hơn (K ∝ M<sub>⋆</sub><sup>−2/3</sup>), nên sao lùn đỏ là mục tiêu ưa thích để săn hành tinh nhỏ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính số: Sao Mộc, Trái Đất và Proxima b",
+      "html": "<p><strong>Sao Mộc quanh Mặt Trời:</strong> m = 1 M<sub>J</sub>, P = 11,86 năm, M<sub>⋆</sub> = 1 M<sub>☉</sub>. Vì 11,86<sup>−1/3</sup> ≈ 0,438 nên K ≈ 28,43 × 0,438 ≈ <strong>12,5 m/s</strong>. Đây là tín hiệu mà một nhà thiên văn ở sao khác sẽ thấy khi nhìn Mặt Trời.</p><p><strong>Trái Đất quanh Mặt Trời:</strong> m = 1/317,8 M<sub>J</sub>, P = 1 năm nên K ≈ 28,43 / 317,8 ≈ <strong>0,089 m/s ≈ 9 cm/s</strong> — nhỏ hơn Sao Mộc khoảng 140 lần.</p><p><strong>Proxima b:</strong> theo NASA Exoplanet Archive, m sin i ≈ 1,055 M<sub>⊕</sub> = 0,00332 M<sub>J</sub>, P = 11,185 ngày = 0,03062 năm, M<sub>⋆</sub> ≈ 0,122 M<sub>☉</sub>. Khi đó P<sup>−1/3</sup> ≈ 3,20 và M<sub>⋆</sub><sup>−2/3</sup> ≈ 4,07, nên K ≈ 28,43 × 0,00332 × 3,20 × 4,07 ≈ <strong>1,23 m/s</strong>, khớp với giá trị 1,226 m/s trong kho dữ liệu. Tín hiệu gấp 14 lần Trái Đất quanh Mặt Trời, chỉ vì hành tinh ở rất gần một ngôi sao nhẹ.</p><p>Kéo thanh trượt dưới đây để xem K của hành tinh đúng 1 M<sub>⊕</sub> quanh sao 0,122 M<sub>☉</sub> đổi theo chu kỳ.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "K (m/s) của hành tinh 1 M⊕ quanh sao 0,122 M☉ theo chu kỳ quỹ đạo",
+      "sliderMin": 1,
+      "sliderMax": 400,
+      "sliderStep": 1,
+      "sliderFormula": "0.3637*Math.pow(x/365.25,-1/3)",
+      "sliderLabel": "Chu kỳ quỹ đạo P",
+      "sliderUnit": "ngày"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đo một dịch chuyển cỡ hạt nhân nguyên tử",
+      "html": "<p>Với v = 1 m/s và ánh sáng xanh lục λ = 550 nm, độ dịch bước sóng là Δλ = 550 nm × (1 / 299.792.458) ≈ 1,8 × 10⁻¹⁵ m, tức cỡ 2 femtômét — gần bằng kích thước một hạt nhân nguyên tử. Để làm được, máy quang phổ phải đặt trong buồng chân không giữ nhiệt độ cực ổn định và được hiệu chuẩn mỗi đêm bằng một “thước bước sóng” chuẩn (đèn phổ, gần đây là lược tần số laser).</p><p>Mục tiêu của cộng đồng đo RV chính xác cao là <strong>10 cm/s</strong>, ngang tín hiệu của Trái Đất quanh Mặt Trời. Hội thảo tổng kết “State of the Field” năm 2016 xác định hai thách thức chính: tách chuyển động Kepler của khối tâm khỏi các chuyển động trên quang quyển sao, và xử lý nhiễm quang phổ từ khí quyển Trái Đất.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Số hành tinh phát hiện bằng vận tốc dài mỗi năm — NASA Exoplanet Archive (2026 chưa đủ năm)",
+      "caption": "Nguồn: NASA Exoplanet Archive, bảng Planetary Systems Composite Parameters, truy vấn ngày 11/12/2026 (phương pháp phát hiện = Radial Velocity, 1.206 hành tinh); năm 2026 chưa kết thúc.",
+      "chartData": [
+        {
+          "x": 1995,
+          "y": 1
+        },
+        {
+          "x": 1996,
+          "y": 6
+        },
+        {
+          "x": 1997,
+          "y": 1
+        },
+        {
+          "x": 1998,
+          "y": 6
+        },
+        {
+          "x": 1999,
+          "y": 13
+        },
+        {
+          "x": 2000,
+          "y": 16
+        },
+        {
+          "x": 2001,
+          "y": 12
+        },
+        {
+          "x": 2002,
+          "y": 28
+        },
+        {
+          "x": 2003,
+          "y": 21
+        },
+        {
+          "x": 2004,
+          "y": 18
+        },
+        {
+          "x": 2005,
+          "y": 33
+        },
+        {
+          "x": 2006,
+          "y": 21
+        },
+        {
+          "x": 2007,
+          "y": 34
+        },
+        {
+          "x": 2008,
+          "y": 36
+        },
+        {
+          "x": 2009,
+          "y": 66
+        },
+        {
+          "x": 2010,
+          "y": 37
+        },
+        {
+          "x": 2011,
+          "y": 49
+        },
+        {
+          "x": 2012,
+          "y": 39
+        },
+        {
+          "x": 2013,
+          "y": 34
+        },
+        {
+          "x": 2014,
+          "y": 48
+        },
+        {
+          "x": 2015,
+          "y": 46
+        },
+        {
+          "x": 2016,
+          "y": 58
+        },
+        {
+          "x": 2017,
+          "y": 48
+        },
+        {
+          "x": 2018,
+          "y": 38
+        },
+        {
+          "x": 2019,
+          "y": 65
+        },
+        {
+          "x": 2020,
+          "y": 46
+        },
+        {
+          "x": 2021,
+          "y": 77
+        },
+        {
+          "x": 2022,
+          "y": 115
+        },
+        {
+          "x": 2023,
+          "y": 56
+        },
+        {
+          "x": 2024,
+          "y": 29
+        },
+        {
+          "x": 2025,
+          "y": 62
+        },
+        {
+          "x": 2026,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Kẻ thù lớn nhất: chính ngôi sao",
+      "html": "<p>Biểu đồ trên cho thấy RV đã cho 1.206 trong tổng số 6.476 hành tinh xác nhận (cập nhật ngày 3/12/2026), chủ yếu quanh các sao sáng, gần. Nhưng mỗi phát hiện đều phải vượt qua một câu hỏi: tín hiệu tuần hoàn ấy là hành tinh hay là sao? Bề mặt sao có vết đen, vùng sáng và bùng nổ; khi sao quay, các đặc điểm này đi vào rồi đi ra khỏi tầm nhìn và làm méo các vạch phổ, giả lập một vận tốc dài cỡ m/s — đúng cỡ tín hiệu mà ta đang tìm.</p><p>Vì thế các nhóm quan sát thu dữ liệu dày đặc qua nhiều năm, đo đồng thời các chỉ số hoạt động của sao (như độ sâu vạch Hα) để kiểm tra tín hiệu hành tinh có <em>không</em> tương quan với chúng, mô hình hoá nhiễu sao có cấu trúc theo thời gian, và đòi hỏi tín hiệu bền qua nhiều mùa và nhiều máy đo độc lập. Phát hiện Proxima b năm 2016 dùng dữ liệu HARPS và UVES của ESO, trong đó các đêm sao bùng nổ bị loại ra khỏi phân tích cuối.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hàng xóm gần: Barnard, Proxima và các sao lùn đỏ",
+      "html": "<p>Năm 2024, González Hernández và cộng sự dùng ESPRESSO ở Paranal xác nhận tín hiệu 3,15 ngày quanh sao Barnard là một hành tinh có khối lượng tối thiểu 0,37 ± 0,05 M<sub>⊕</sub> (biên độ 55 ± 7 cm/s). Năm 2025, Basant và cộng sự thêm 112 phép đo MAROON-X của Gemini, độ chính xác điển hình khoảng 30 cm/s, xác nhận hành tinh b cùng thêm ba hành tinh nữa trên các chu kỳ 4,12; 2,34 và 6,74 ngày, với khối lượng tối thiểu trong khoảng 0,19–0,34 M<sub>⊕</sub> — một hệ gồm toàn các hành tinh dưới cỡ Trái Đất, rất sát sao chủ. Quanh Proxima còn có thêm Proxima d (≈ 0,26 M<sub>⊕</sub>, chu kỳ 5,12 ngày).</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Biên độ K (m/s) của một số hành tinh quanh sao gần — NASA Exoplanet Archive",
+      "caption": "Nguồn: NASA Exoplanet Archive (Planetary Systems Composite Parameters, truy vấn ngày 11/12/2026), cột pl_rvamp; cột “Trái Đất–Mặt Trời” là giá trị tính ở trên (khoảng 0,09 m/s) để so sánh.",
+      "chartData": [
+        {
+          "x": "Trái Đất–Mặt Trời",
+          "y": 0.09
+        },
+        {
+          "x": "Barnard e",
+          "y": 0.22
+        },
+        {
+          "x": "Proxima d",
+          "y": 0.39
+        },
+        {
+          "x": "Barnard d",
+          "y": 0.43
+        },
+        {
+          "x": "Barnard b",
+          "y": 0.44
+        },
+        {
+          "x": "Barnard c",
+          "y": 0.45
+        },
+        {
+          "x": "Proxima b",
+          "y": 1.23
+        },
+        {
+          "x": "GJ 1002 b",
+          "y": 1.31
+        },
+        {
+          "x": "Ross 128 b",
+          "y": 1.39
+        },
+        {
+          "x": "GJ 887 b",
+          "y": 2
+        },
+        {
+          "x": "Teegarden b",
+          "y": 2.09
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn: m sin i và góc nghiêng",
+      "html": "<p>RV chỉ đo thành phần vận tốc dọc theo đường ngắm, nên khối lượng thu được là <strong>m sin i</strong> — khối lượng tối thiểu. Nếu quỹ đạo nằm ngang cạnh (i = 90°), m sin i bằng khối lượng thật; nếu ta nhìn gần “từ trên xuống”, hành tinh thật có thể nặng hơn nhiều. Với các quỹ đạo định hướng ngẫu nhiên trong không gian, giá trị trung vị của sin i là 0,866 (khi cos i = 0,5, tức i = 60°), nên khối lượng thật trung vị chỉ cỡ 1,15 lần m sin i. Muốn biết khối lượng thật và bán kính, cần thêm phép đo sự đi qua (nếu hành tinh có đi qua sao), thiên văn đo vị trí hoặc chụp ảnh trực tiếp.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“RV đo được khối lượng thật của hành tinh.” Không: nó chỉ cho m sin i, giá trị tối thiểu, vì ta không biết góc nghiêng quỹ đạo. “RV đo tốc độ của hành tinh.” Cũng không: nó đo tốc độ lắc của ngôi sao. “Thấy tín hiệu tuần hoàn là có hành tinh.” Chưa chắc: vết đen và bùng nổ sao có thể giả lập tín hiệu cùng cỡ, nên phải kiểm tra với các chỉ số hoạt động sao và dữ liệu từ nhiều máy đo."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Hành tinh làm sao lắc quanh khối tâm chung; hiệu ứng Doppler biến chuyển động đó thành dịch vạch phổ, với Δλ/λ = v/c.",
+        "K ≈ 28,43 m/s × (m sin i / M_J) × (P / 1 năm)^(−1/3) × (M⋆ / M☉)^(−2/3): sao nhẹ và quỹ đạo ngắn cho tín hiệu lớn nhất. Sao Mộc gây 12,5 m/s, Trái Đất 0,09 m/s, Proxima b khoảng 1,2 m/s.",
+        "RV chỉ cho khối lượng tối thiểu m sin i; hoạt động của sao là nguồn nhiễu chính, nên phải đo thêm các chỉ số hoạt động và dùng nhiều máy.",
+        "Quanh sao Barnard hiện có bốn hành tinh nhỏ hơn Trái Đất (0,19–0,34 M⊕, theo Basant 2025), cho thấy RV đã chạm đến mức khoảng 30 cm/s."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Exoplanet Archive (truy vấn bảng pscomppars, 11/12/2026): <a href=\"https://exoplanetarchive.ipac.caltech.edu/\">https://exoplanetarchive.ipac.caltech.edu/</a></li><li>Fischer và cộng sự 2016, State of the Field: Extreme Precision Radial Velocities: <a href=\"https://arxiv.org/abs/1602.07939\">https://arxiv.org/abs/1602.07939</a></li><li>González Hernández và cộng sự 2024, A sub-Earth-mass planet orbiting Barnard's star: <a href=\"https://arxiv.org/abs/2410.00569\">https://arxiv.org/abs/2410.00569</a></li><li>Basant và cộng sự 2025, Four Sub-Earth Planets Orbiting Barnard's Star from MAROON-X and ESPRESSO: <a href=\"https://arxiv.org/abs/2503.08095\">https://arxiv.org/abs/2503.08095</a></li><li>Anglada-Escudé và cộng sự 2016, A terrestrial planet candidate in a temperate orbit around Proxima Centauri: <a href=\"https://arxiv.org/abs/1609.03449\">https://arxiv.org/abs/1609.03449</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Exoplanet Archive",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/"
+    },
+    {
+      "label": "Fischer et al. 2016 — State of the Field: Extreme Precision Radial Velocities",
+      "url": "https://arxiv.org/abs/1602.07939"
+    },
+    {
+      "label": "González Hernández et al. 2024 — A sub-Earth-mass planet orbiting Barnard's star",
+      "url": "https://arxiv.org/abs/2410.00569"
+    },
+    {
+      "label": "Basant et al. 2025 — Four Sub-Earth Planets Orbiting Barnard's Star",
+      "url": "https://arxiv.org/abs/2503.08095"
+    },
+    {
+      "label": "Anglada-Escudé et al. 2016 — Proxima Centauri b",
+      "url": "https://arxiv.org/abs/1609.03449"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1690
+}

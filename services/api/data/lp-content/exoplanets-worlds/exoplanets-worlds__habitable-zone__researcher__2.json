@@ -1,0 +1,155 @@
+{
+  "id": "exoplanets-worlds__habitable-zone__researcher__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai khí không thể sống chung nếu không có ai tiếp tế",
+      "html": "<p>Khí quyển Trái Đất chứa 20,95% ôxi và 1,94 phần triệu (ppm) mêtan (theo bảng số liệu của NASA). Hai chất này phản ứng với nhau và mêtan trong không khí chỉ tồn tại khoảng 9 năm. Nếu mọi nguồn mêtan đột ngột biến mất, sau vài thế kỷ không còn gì. Việc chúng cùng tồn tại bền vững là một dấu hiệu rằng có thứ gì đó liên tục sản xuất ra chúng: sự sống. Ý tưởng mất cân bằng hóa học này của James Lovelock là nền tảng của việc tìm dấu hiệu sinh học (biosignature) ngoài Trái Đất.</p><p>Nhưng ngay cả ý tưởng đẹp ấy cũng có bẫy. Bài này xem xét cẩn thận O₂ và CH₄ như những chất chỉ thị sự sống, các cơ chế phi sinh học có thể tạo ra chúng (<strong>dương tính giả</strong>), những lúc sự sống tồn tại mà không để lại chúng (<strong>âm tính giả</strong>), và vì sao các tuyên bố gần đây về ngoại hành tinh cần được đọc với rất nhiều thận trọng. Nhắc lại giới hạn gốc: một hành tinh nằm trong vùng sống được chưa phải là hành tinh có sự sống, và phát hiện một khí cũng chưa phải là phát hiện sự sống.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao cặp O₂–CH₄ được coi là mất cân bằng hóa học, và định lượng điều đó bằng thời gian sống của mêtan.",
+        "Cách một hành tinh có thể tích tụ hàng trăm bar O₂ mà không có sự sống (Luger và Barnes 2015), và cách sự sống có thể không để lại O₂ (Meadows và cộng sự 2018).",
+        "Quang phổ học truyền qua: tín hiệu nhỏ cỡ chục ppm, và vì sao cần hàng chục đến hàng trăm lần quan sát.",
+        "Hai trường hợp thời sự: K2-18 b (tuyên bố DMS khoảng 3σ bị tranh luận) và TRAPPIST-1 e (chưa kết luận được khí quyển)."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dấu hiệu sinh học là gì, và vì sao phải xét bối cảnh",
+      "html": "<p>Dấu hiệu sinh học là chất, hiện tượng hay mẫu hình mà ta có thể đo từ xa và có thể do sự sống tạo ra. Tổng quan của Schwieterman và cộng sự (2018, <em>Astrobiology</em> 18, 663; arXiv:1705.05791) chia chúng thành khí, bề mặt và biến thiên theo thời gian, và nhấn mạnh rằng một tín hiệu chỉ có ý nghĩa khi cân nhắc cùng môi trường của hành tinh. Meadows và cộng sự (2018, arXiv:1705.07560) áp dụng nguyên tắc ấy cho O₂: nguồn và bể chứa O₂ của Trái Đất đã kìm không cho nó tích tụ trong khí quyển hàng tỉ năm, tức là sự sống có thể tồn tại mà O₂ không xuất hiện (âm tính giả); ngược lại, các quá trình phi sinh học trong môi trường ngoại hành tinh có thể tạo ra O₂ rất cao mà không cần hệ sinh thái (dương tính giả).</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Mất cân bằng O₂–CH₄: thời gian sống và dòng nguồn",
+      "html": "<p>Phản ứng tổng quát: CH₄ + 2 O₂ → CO₂ + 2 H₂O. Gọi M là khối lượng mêtan trong khí quyển, S là tổng nguồn thải (khối lượng mỗi năm) và τ là thời gian sống (khoảng thời gian để lượng mêtan giảm còn 1/e). Ở trạng thái dừng M = Sτ; nếu nguồn tắt (S = 0) lượng mêtan giảm theo hàm mũ.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Cân bằng nguồn và bể của một khí hoạt tính",
+      "latex": "\\begin{gathered} \\mathrm{CH_4}+2\\,\\mathrm{O_2}\\rightarrow \\mathrm{CO_2}+2\\,\\mathrm{H_2O} \\\\ \\frac{dM}{dt}=S-\\frac{M}{\\tau}\\ \\Rightarrow\\ M_{\\mathrm{eq}}=S\\,\\tau\\,,\\qquad M(t)=M_0\\,e^{-t/\\tau}\\ \\ (S=0) \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính 1: Trái Đất cần bao nhiêu mêtan mỗi năm?",
+      "html": "<p>Năm 2018, tỉ lệ mol mêtan bề mặt là 1.857 ppb (phần tỉ), và thời gian sống khoảng 9 năm (Saunois và cộng sự 2020, ngân sách mêtan toàn cầu). Khối lượng khí quyển khoảng 5,15 × 10¹⁸ kg và tỉ số khối lượng phân tử CH₄ ÷ không khí = 16,04 ÷ 28,97 ≈ 0,554. Khối lượng mêtan: M ≈ 1,857 × 10⁻⁶ × 5,15 × 10¹⁸ × 0,554 ≈ 5,3 × 10¹² kg ≈ 5.300 triệu tấn (Tg). Nguồn cần thiết: S = M ÷ τ ≈ 5.300 ÷ 9 ≈ <strong>590 Tg/năm</strong>, khớp với ước tính nghịch đảo khí quyển 576 Tg/năm (khoảng 550–594) của Saunois và cộng sự.</p><p>Nếu nguồn tắt hoàn toàn: sau 100 năm, lượng còn lại là e<sup>−100/9</sup> ≈ 1,5 × 10⁻⁵, tức 1.857 ppb × 1,5 × 10⁻⁵ ≈ <strong>0,03 ppb</strong>, nhỏ hơn hiện tại khoảng 70.000 lần. Kéo thanh trượt để xem mêtan suy giảm ra sao theo năm.</p><p>Nguồn thực tế: trong 576 Tg/năm đó, nông nghiệp và chất thải chiếm khoảng 206 Tg/năm (phần lớn do vi sinh vật phân hủy), nhiên liệu hóa thạch khoảng 128 Tg/năm, phần còn lại là đầm lầy, cháy sinh khối và các nguồn tự nhiên khác. Phần lớn nguồn mêtan của Trái Đất là vi sinh vật (nông nghiệp, chất thải, đầm lầy); mêtan hóa thạch có gốc từ sinh vật cổ đại nhưng thoát ra bằng khai thác, và nguồn địa chất tự nhiên chỉ là phần nhỏ. Trên một hành tinh khác, ta không thể phân biệt các nguồn ấy chỉ bằng nồng độ.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Mêtan còn lại (ppb) sau x năm nếu tắt mọi nguồn, với τ = 9 năm và 1.857 ppb ban đầu",
+      "sliderMin": 0,
+      "sliderMax": 90,
+      "sliderStep": 1,
+      "sliderFormula": "1857*Math.pow(2.718281828,-x/9)",
+      "sliderLabel": "Nồng độ CH₄",
+      "sliderUnit": "ppb"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dương tính giả: O₂ không do sự sống",
+      "html": "<p>Luger và Barnes (2015) đề xuất một kịch bản cho hành tinh trong vùng sống được của sao lùn M. Do sao M mất rất lâu mới co về dãy chính, các hành tinh ở đó có thể trải qua vài trăm triệu năm trong trạng thái nhà kính vượt kiểm soát sau khi hình thành. Hơi nước bị tia cực tím phân hủy, hiđrô nhẹ thoát vào không gian, còn ôxi bị bỏ lại. Tốc độ tích tụ O₂ khoảng 5 bar mỗi triệu năm trên hành tinh khối lượng Trái Đất, và tới 25 bar/triệu năm trên siêu Trái Đất. Với các hành tinh thiếu bể hấp thụ ôxi ở bề mặt, kết quả có thể lên tới hàng trăm đến hàng nghìn bar O₂; ví dụ họ ước tính cho GJ 667C c là tối đa khoảng 2.000 bar kèm mất tới 10 đại dương Trái Đất.</p><p>Ví dụ tính 2. Áp suất riêng phần O₂ của Trái Đất là 0,2095 × 1,014 bar ≈ 0,21 bar. Ở tốc độ 5 bar/triệu năm, lượng O₂ bằng Trái Đất tích lũy trong 0,21 ÷ 5 ≈ 0,042 triệu năm, tức khoảng 42.000 năm, nếu không bị hấp thụ. Nếu pha nhà kính vượt kiểm soát kéo dài 300 triệu năm (cùng bậc với \"vài trăm triệu năm\" trong bài báo) thì tối đa lý thuyết là 5 × 300 = 1.500 bar, gấp khoảng 7.000 lần O₂ của Trái Đất. Số lượng thực tế phụ thuộc mạnh vào lượng nước ban đầu, bức xạ cực tím của sao và tốc độ bề mặt hấp thụ ôxi, và đó chính là phần ta khó biết.</p><p>Vì vậy, O₂ đơn lẻ trong một hành tinh giàu nước quanh sao M là dấu hiệu yếu. Các nhà nghiên cứu đề xuất kiểm tra thêm bối cảnh: có hơi nước và CO₂ hay không, có O₂ cùng CH₄ (mất cân bằng), phổ sao ra sao, và hành tinh thuộc loại nào.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Phổ truyền qua của một ngoại hành tinh bằng JWST",
+      "imageUrl": "https://images-assets.nasa.gov/image/wasp-96_b_transmission_spectrum/wasp-96_b_transmission_spectrum~medium.jpg",
+      "caption": "Phổ truyền qua của hành tinh khí nóng WASP-96 b, đo bằng thiết bị NIRISS của JWST trong một lần quan sát: so sánh ánh sáng sao khi hành tinh đi trước sao với khi không, ta thấy các đặc trưng hấp thụ của khí quyển. Đây là ví dụ về phương pháp, không phải hành tinh sống được. Ảnh: NASA, ESA, CSA, STScI (ảnh NASA).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tín hiệu nhỏ đến mức nào?",
+      "html": "<p>Với quang phổ học truyền qua, độ sâu tín hiệu của một khí quyển có độ cao tiêu chuẩn H (scale height) cỡ ΔD ≈ 2R<sub>p</sub>H ÷ R<sub>*</sub>², trong đó R<sub>p</sub> bán kính hành tinh, R<sub>*</sub> bán kính sao, k<sub>B</sub> hằng số Boltzmann, T nhiệt độ, μ khối lượng phân tử trung bình, m<sub>H</sub> khối lượng nguyên tử hiđrô, g gia tốc trọng trường. Số lần quan sát N cần để đạt độ tin cậy n<sub>σ</sub> bằng độ lệch chuẩn, cho nhiễu mỗi lần quan sát σ<sub>1</sub> và độ sâu tín hiệu s, theo công thức dưới đây (giả định nhiễu ngẫu nhiên, trung bình tỉ lệ 1/√N).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ sâu tín hiệu và số lần quan sát cần thiết",
+      "latex": "\\begin{gathered} \\Delta D\\approx\\frac{2R_pH}{R_*^{2}}\\,,\\qquad H=\\frac{k_BT}{\\mu\\, m_{\\mathrm H}\\, g} \\\\ N=\\left(\\frac{n_\\sigma\\,\\sigma_1}{s}\\right)^{2} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính 3: hành tinh cỡ Trái Đất quanh sao lùn M",
+      "html": "<p>Với khí quyển giống Trái Đất: T = 288 K, μ = 28,97, g = 9,81 m/s², nên H = (1,381 × 10⁻²³ × 288) ÷ (28,97 × 1,66 × 10⁻²⁷ × 9,81) ≈ <strong>8,4 km</strong>. Giả định minh họa một sao M có R<sub>*</sub> = 0,12 bán kính Mặt Trời = 8,35 × 10⁷ m và R<sub>p</sub> = 6,371 × 10⁶ m: ΔD ≈ 2 × 6,371 × 10⁶ × 8,4 × 10³ ÷ (8,35 × 10⁷)² ≈ 1,1 × 10¹¹ ÷ 6,97 × 10¹⁵ ≈ <strong>15 ppm</strong> cho mỗi độ cao tiêu chuẩn. Các đặc trưng phổ thực tế chỉ cỡ vài ppm đến vài chục ppm.</p><p>Nếu nhiễu mỗi lần quan sát là σ<sub>1</sub> = 60 ppm (con số giả định để minh họa) và tín hiệu s = 15 ppm, thì để đạt 5σ cần N = (5 × 60 ÷ 15)² = <strong>400 lần quan sát</strong>. Vì N ∝ 1/s², tín hiệu giảm một nửa thì cần gấp bốn lần thời gian. Đây là lý do một phát hiện đáng tin cậy thường cần nhiều năm quan sát. Kéo thanh trượt để xem N thay đổi theo s.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Số lần quan sát N để đạt 5σ theo độ sâu tín hiệu s (x, ppm), với nhiễu giả định σ₁ = 60 ppm mỗi lần",
+      "sliderMin": 5,
+      "sliderMax": 60,
+      "sliderStep": 1,
+      "sliderFormula": "Math.pow(300/x,2)",
+      "sliderLabel": "Số lần quan sát N",
+      "sliderUnit": "lần"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai trường hợp thời sự và bài học thận trọng",
+      "html": "<p><strong>K2-18 b</strong> là một hành tinh cỡ giữa Trái Đất và Hải Vương Tinh, bị gọi là ứng viên \"thế giới hycean\" (đại dương dưới khí quyển giàu hiđrô). Madhusudhan và cộng sự (2025, ApJL 983 L40) báo cáo phổ hồng ngoại giữa (JWST/MIRI, 6–12 μm) lệch khỏi đường phẳng khoảng 3,4σ và gợi ý DMS và/hoặc DMDS ở mức khoảng 3σ, nhưng chính họ nói dữ liệu chưa phân biệt được hai chất, kêu gọi thêm quan sát và nghiên cứu về nguồn phi sinh học. Luque và cộng sự (2025, A&amp;A) phân tích lại cả dữ liệu hồng ngoại gần và giữa bằng ba quy trình xử lý và hai mã suy luận, kết luận <em>không đủ bằng chứng</em> cho DMS/DMDS: các phân tử như êtan khớp dữ liệu tương đương, và họ ước lượng cần thêm khoảng 25 lần chuyển động MIRI để loại bỏ phổ phẳng ở 3σ. Một phân tích lại khác (Schmidt và cộng sự 2025, arXiv:2501.18477) cũng xác nhận mêtan ở khoảng 4σ nhưng không có bằng chứng thống kê đáng tin cho CO₂ hay DMS. Bài học: 3σ chưa phải 5σ, kết quả phụ thuộc cách xử lý dữ liệu, và DMS cũng chưa được loại trừ về nguồn gốc phi sinh học.</p><p><strong>TRAPPIST-1 e</strong> nằm trong vùng sống được nếu có khí quyển. Theo NASA (9/2025), JWST mới quan sát bốn lần chuyển động qua mặt sao, chưa có dấu hiệu rõ rệt của khí quyển và kết quả nhiễu bởi hoạt động của sao. Phân tích của Glidden và cộng sự cho thấy trường hợp khả dĩ nhất là một ít mêtan trong khí quyển giàu nitơ, nhưng dữ liệu chưa bác bỏ được giả thuyết không có khí quyển. Nghĩa là ngay cả mêtan cũng chưa thể khẳng định, nói gì đến sự sống.</p><p>Để thống nhất cách trình bày độ tin cậy, Green và cộng sự (2021, <em>Nature</em> 598, 575) đề xuất thang Confidence of Life Detection (CoLD) gồm bảy mức, trong đó, theo bản tóm tắt báo chí, mức 4 đòi hỏi chứng minh rằng các giải thích phi sinh học đã biết là không hợp lý trong môi trường đó. Thang này chưa được áp dụng rộng rãi và còn tranh luận, nhưng tinh thần của nó đúng: tuyên bố phi thường cần bằng chứng phi thường, và \"bằng chứng\" gồm cả việc loại trừ các cách giải thích đơn giản hơn.</p>"
+    },
+    {
+      "type": "image",
+      "title": "TRAPPIST-1 so với Hệ Mặt Trời",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA22095/PIA22095~medium.jpg",
+      "caption": "Biểu đồ NASA so sánh bảy hành tinh TRAPPIST-1 (b đến h) với các hành tinh đá của Hệ Mặt Trời theo mức chiếu sáng và kích thước. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "\"Thấy O₂ trên một hành tinh nghĩa là có sự sống.\" Không: O₂ có thể tích tụ phi sinh học (hàng trăm bar trong kịch bản của Luger và Barnes), và sự sống có thể tồn tại mà không có O₂. \"Cặp O₂ và CH₄ là bằng chứng chắc chắn.\" Mạnh hơn từng chất riêng lẻ, nhưng vẫn là suy luận: cần loại trừ nguồn phi sinh học và đánh giá bối cảnh hành tinh. \"Một khí phát hiện ở 3σ là đã phát hiện.\" Không: K2-18 b cho thấy kết quả 3σ có thể bị phân tích độc lập bác bỏ. Và \"hành tinh trong vùng sống được thì có sự sống\": vùng sống được chỉ nói về khả năng có nước lỏng, không nói gì về sinh học."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "O₂ và CH₄ cùng tồn tại là mất cân bằng hóa học: mêtan sống khoảng 9 năm, nên Trái Đất cần khoảng 590 Tg/năm nguồn bổ sung (ngân sách khí quyển: 576 Tg/năm), phần lớn từ sinh học.",
+        "O₂ có thể là dương tính giả (hàng trăm bar do mất nước ở hành tinh quanh sao M, Luger và Barnes 2015) hoặc âm tính giả (Trái Đất thiếu O₂ hàng tỉ năm); phải xét bối cảnh.",
+        "Tín hiệu khí quyển của hành tinh đá cỡ Trái Đất chỉ cỡ chục ppm; số lần quan sát N tỉ lệ 1/s², nên cần nhiều năm.",
+        "K2-18 b (DMS khoảng 3σ, bị phân tích độc lập bác bỏ) và TRAPPIST-1 e (chưa kết luận về khí quyển) cho thấy vì sao các tuyên bố phát hiện sự sống cần được kiểm tra nhiều lần."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Meadows et al. 2018, Exoplanet Biosignatures: Understanding Oxygen as a Biosignature in the Context of Its Environment: <a href=\"https://arxiv.org/abs/1705.07560\">https://arxiv.org/abs/1705.07560</a></li><li>Luger và Barnes 2015, Extreme Water Loss and Abiotic O2 Buildup On Planets Throughout the Habitable Zones of M Dwarfs: <a href=\"https://arxiv.org/abs/1411.7412\">https://arxiv.org/abs/1411.7412</a></li><li>Madhusudhan et al. 2025, New Constraints on DMS and DMDS in the Atmosphere of K2-18 b from JWST MIRI: <a href=\"https://iopscience.iop.org/article/10.3847/2041-8213/adc1c8\">https://iopscience.iop.org/article/10.3847/2041-8213/adc1c8</a></li><li>Luque et al. 2025, Insufficient evidence for DMS and DMDS in the atmosphere of K2-18 b: <a href=\"https://arxiv.org/abs/2505.13407\">https://arxiv.org/abs/2505.13407</a></li><li>Saunois et al. 2020, The Global Methane Budget 2000-2017: <a href=\"https://essd.copernicus.org/articles/12/1561/2020/\">https://essd.copernicus.org/articles/12/1561/2020/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meadows et al. 2018 — Exoplanet Biosignatures: Understanding Oxygen as a Biosignature in the Context of Its Environment",
+      "url": "https://arxiv.org/abs/1705.07560"
+    },
+    {
+      "label": "Luger & Barnes 2015 — Extreme Water Loss and Abiotic O2 Buildup On Planets Throughout the Habitable Zones of M Dwarfs",
+      "url": "https://arxiv.org/abs/1411.7412"
+    },
+    {
+      "label": "Madhusudhan et al. 2025 — New Constraints on DMS and DMDS in the Atmosphere of K2-18 b from JWST MIRI",
+      "url": "https://iopscience.iop.org/article/10.3847/2041-8213/adc1c8"
+    },
+    {
+      "label": "Luque et al. 2025 — Insufficient evidence for DMS and DMDS in the atmosphere of K2-18 b",
+      "url": "https://arxiv.org/abs/2505.13407"
+    },
+    {
+      "label": "Saunois et al. 2020 — The Global Methane Budget 2000-2017",
+      "url": "https://essd.copernicus.org/articles/12/1561/2020/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 2217
+}

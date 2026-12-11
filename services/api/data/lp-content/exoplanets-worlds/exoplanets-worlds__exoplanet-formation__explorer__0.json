@@ -1,0 +1,138 @@
+{
+  "id": "exoplanets-worlds__exoplanet-formation__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai cách xây một hành tinh khổng lồ",
+      "html": "<p>Để làm một Sao Mộc, bạn có hai công thức hoàn toàn khác nhau. Công thức thứ nhất là xây từ dưới lên: gom đá và băng thành một lõi lớn, rồi lõi ấy hút khí. Công thức thứ hai là chia từ trên xuống: một đĩa khí đủ nặng và đủ lạnh tự vỡ thành những cụm khí, mỗi cụm co lại thành một hành tinh. Một công thức mất hàng triệu năm, công thức kia chỉ cần vài nghìn năm.</p><p>Hai công thức gọi là <strong>tăng trưởng lõi</strong> (core accretion) và <strong>bất ổn định hấp dẫn của đĩa</strong> (disk instability). Cả hai đều là mô hình, chưa phải sự thật được xác lập; phần lớn nhà nghiên cứu coi tăng trưởng lõi là cách chủ đạo, nhưng quan sát vẫn để ngỏ nhiều câu hỏi.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Ba giai đoạn của mô hình tăng trưởng lõi và vì sao thời gian là chướng ngại lớn nhất.",
+        "Điều kiện để một đĩa tự vỡ: tham số Toomre Q và thời gian làm nguội; tự tính ngưỡng ở 100 AU.",
+        "Mỗi mô hình dự đoán điều gì về khối lượng, vị trí và thành phần của hành tinh khổng lồ.",
+        "Những quan sát hiện nay ủng hộ hay thách thức từng mô hình."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tăng trưởng lõi: chậm mà chắc",
+      "html": "<p>Theo mô hình cổ điển (Pollack và cộng sự, 1996), tóm lược trong Zhu và Dong (2021), hành tinh khổng lồ hình thành qua ba pha. <strong>Pha 1:</strong> các <strong>planetesimal</strong> va chạm và gộp thành lõi rắn; sự tăng trưởng này tự gia tốc rồi chậm dần khi lõi vét hết nguyên liệu trong vùng của nó. <strong>Pha 2:</strong> khi lõi đạt cỡ <strong>10 lần khối lượng Trái Đất</strong>, nó bắt đầu giữ một lớp khí ở trạng thái cân bằng; pha này kéo dài tới khoảng 10 triệu năm và là bước tốn thời gian nhất. <strong>Pha 3:</strong> khi khối lượng lớp khí ngang lõi, khí đổ vào theo kiểu thoát ly, đẩy tổng khối lượng lên cỡ 100 lần Trái Đất, ngưỡng của <strong>hành tinh bên ngoài</strong> (hành tinh khổng lồ kiểu Sao Mộc).</p><p>Vấn đề là đồng hồ. Khí trong <strong>đĩa</strong> thường chỉ tồn tại vài triệu năm (Dawson &amp; Johnson, 2018), nên lõi phải xong trước đó. Ở xa sao, nơi một vòng quay mất hàng trăm năm, việc gom planetesimal cỡ km quá chậm. Lambrechts và Johansen (2012) cho thấy việc gom các hạt cỡ cm (“sỏi”) rút ngắn thời gian tạo lõi khoảng 30 lần ở 5 AU và khoảng 100 lần ở 50 AU; bài tiếp theo sẽ nói kĩ hơn. Một bằng chứng gián tiếp cho lõi: dữ liệu trọng trường của tàu Juno cho thấy lõi Sao Mộc nặng khoảng 6–25 lần Trái Đất, dù con số này phụ thuộc mô hình nội cấu trúc.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bất ổn định hấp dẫn: hành tinh thành hình trong vài vòng quay",
+      "html": "<p>Ý tưởng được Alan Boss đề xuất năm 1997: nếu một vùng đĩa quá nặng so với sức chống đỡ của nó, hấp dẫn tự thân sẽ thắng. Điều kiện này gọi là tiêu chuẩn <strong>Toomre</strong>: tham số Q (viết ở mục tiếp theo) phải xuống dưới khoảng 1. Q nhỏ khi mật độ mặt Σ lớn, hoặc khi khí lạnh (áp suất thấp) và quay chậm. Cả hai cùng chống lại sự sụp đổ: nhiệt độ cao thì áp suất đỡ khí, quay nhanh thì lực li tâm đỡ khí.</p><p>Vậy Q&lt;1 đã đủ chưa? Chưa. Khi đĩa bắt đầu bất ổn, các nhánh xoắn ốc nóng lên đĩa và kìm lại sự tự vỡ. Chỉ khi đĩa <strong>nguội nhanh hơn nó nóng lên</strong>, các cụm mới tách ra. Gammie (2001) tìm thấy ngưỡng: thời gian làm nguội t<sub>cool</sub> phải ngắn hơn khoảng 3 lần 1/Ω (Ω là tần số quay), tức chưa đầy nửa vòng quay. Các mô phỏng sau đó cho ngưỡng cao hơn, khoảng 10–20 (Kratter &amp; Lodato, 2016), nên con số vẫn chưa chắc.</p><p>Hệ quả: tiêu chuẩn này chỉ đạt ở xa, khoảng 50–100 AU trở ra (Matzner &amp; Levin; Clarke, được tóm tắt trong Kratter &amp; Lodato). Hơn nữa, một đĩa đủ nặng để vỡ thường tạo ra cụm rất nặng, nên cụm thường thành sao nâu hoặc sao đôi thay vì hành tinh. Boss lập luận các cụm vẫn có thể co thành hành tinh khổng lồ, còn đa số nghiên cứu sau đó nghiêng về vật thể nặng hơn. Gần sao thì không thể: Rafikov (2005) chỉ ra khí quá nóng để có Q&lt;1 và các cụm sẽ bị lực xé trước khi kịp nguội, nên bất ổn định hấp dẫn không giải thích được hot Jupiter tại chỗ.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Tham số Toomre Q và ngưỡng mật độ mặt",
+      "latex": "\\begin{gathered} Q=\\frac{c_s\\,\\Omega}{\\pi G\\,\\Sigma}\\lesssim 1 \\quad\\Longrightarrow\\quad \\Sigma_{\\rm crit}=\\frac{c_s\\,\\Omega}{\\pi G} \\\\ c_s=\\sqrt{\\frac{kT}{\\mu m_{\\rm H}}},\\qquad \\Omega=\\sqrt{\\frac{GM_\\odot}{r^3}},\\qquad t_{\\rm cool}\\,\\Omega\\lesssim 3 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có tính toán: đĩa ở 100 AU cần nặng đến mức nào?",
+      "html": "<p>Trong công thức trên, c<sub>s</sub> là tốc độ âm trong khí (đại diện cho áp suất nhiệt), Ω là tốc độ góc quỹ đạo, Σ là mật độ mặt của khí, G là hằng số hấp dẫn, k là hằng số Boltzmann, μ ≈ 2,3 là khối lượng phân tử trung bình, m<sub>H</sub> là khối lượng nguyên tử hiđrô. Giả sử (để minh hoạ) khí ở 100 AU lạnh 20 K.</p><p><strong>Bước 1.</strong> c<sub>s</sub> = √(1,38×10⁻²³ × 20 ÷ (2,3 × 1,67×10⁻²⁷)) ≈ 268 m/s.</p><p><strong>Bước 2.</strong> r = 100 AU = 1,496×10¹³ m, nên Ω = √(1,327×10²⁰ ÷ r³) ≈ 1,99×10⁻¹⁰ s⁻¹. Chu kì quỹ đạo 2π/Ω ≈ 1.000 năm.</p><p><strong>Bước 3.</strong> Σ<sub>crit</sub> = 268 × 1,99×10⁻¹⁰ ÷ (π × 6,67×10⁻¹¹) ≈ 254 kg/m², tức khoảng <strong>25 g/cm²</strong>.</p><p><strong>So sánh.</strong> Tinh vân Mặt Trời khối lượng tối thiểu (mô hình dựng lại từ các hành tinh hiện nay, bài trước) có mật độ khoảng 1.700 g/cm² × r<sup>−3/2</sup>, tức khoảng 1,7 g/cm² ở 100 AU. Ngưỡng vỡ gấp khoảng <strong>15 lần</strong> mật độ ấy. Ngoài ra t<sub>cool</sub> phải nhỏ hơn 3/Ω ≈ 480 năm, tức chỉ nửa vòng quay (vì một vòng dài 1.000 năm). Vì vậy bất ổn định hấp dẫn cần một đĩa đặc biệt nặng và nguội nhanh, dễ gặp nhất khi sao còn đang nhận vật chất từ đám mây mẹ (Kratter &amp; Lodato, 2016). Kéo thanh trượt bên dưới để thấy Q thay đổi theo Σ.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Q = c_s Ω / (π G Σ) của khí 20 K ở 100 AU quanh sao như Mặt Trời, theo Σ (g/cm²); Q < 1 nghĩa là đĩa có thể bất ổn",
+      "sliderMin": 1,
+      "sliderMax": 100,
+      "sliderStep": 1,
+      "sliderFormula": "Math.sqrt(1.380649*Math.pow(10,-23)*20/(2.3*1.6735*Math.pow(10,-27)))*1.991*Math.pow(10,-10)/(Math.PI*6.674*Math.pow(10,-11)*10*x)",
+      "sliderLabel": "Mật độ mặt Σ",
+      "sliderUnit": "g/cm²"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quan sát nói gì?",
+      "html": "<p>Khối lượng và vị trí là hai đầu mối. Biểu đồ dưới đây đếm các hành tinh nặng từ 0,3 lần Sao Mộc trở lên trong NASA Exoplanet Archive (truy vấn ngày 11/12/2026) theo khoảng cách quỹ đạo. Số liệu bị thiên lệch rất mạnh bởi độ nhạy của từng phương pháp, nên chỉ nên đọc như “có bao nhiêu hành tinh đã được tìm thấy ở đó”, không phải mật độ thật. Vùng xa từ 10 AU trở ra có 142 hành tinh, trong đó 88 được chụp ảnh trực tiếp.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Số hành tinh nặng ≥ 0,3 khối lượng Sao Mộc theo bán trục lớn (AU) — NASA Exoplanet Archive, 11/12/2026",
+      "caption": "Nguồn: NASA Exoplanet Archive (bảng pscomppars), truy vấn ngày 11/12/2026; hành tinh có khối lượng ≥ 0,3 M_J và có bán trục lớn; số đếm thô, chưa hiệu chỉnh độ nhạy.",
+      "chartData": [
+        {
+          "x": "<0,1",
+          "y": 710
+        },
+        {
+          "x": "0,1–1",
+          "y": 315
+        },
+        {
+          "x": "1–10",
+          "y": 687
+        },
+        {
+          "x": "≥10",
+          "y": 142
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Các phép thử giữa hai mô hình",
+      "html": "<ul><li><strong>Hành tinh xa và nặng.</strong> HR 8799 có bốn hành tinh nặng khoảng 7–10 lần Sao Mộc ở 16–68 AU quanh một sao chỉ 30–60 triệu năm tuổi (NASA Exoplanet Archive; khối lượng phụ thuộc mô hình tiến hoá). PDS 70 b nằm trong khe của đĩa ở khoảng 22 AU (Keppler và cộng sự, 2018). Tăng trưởng lõi bằng planetesimal khó đạt tới xa vậy, còn bất ổn định hấp dẫn đúng vùng này; nhưng tăng trưởng sỏi cũng có thể làm được. Chưa thể kết luận.</li><li><strong>Có lõi hay không.</strong> Lõi 6–25 lần Trái Đất của Sao Mộc và lõi khoảng 11 lần Trái Đất của HAT-P-13 b (Buhler và cộng sự, 2016) hợp với tăng trưởng lõi. Cụm sinh ra từ bất ổn định có thể không cần lõi, dù mô hình bổ sung vẫn cho chúng làm giàu nguyên tố nặng.</li><li><strong>Sao chủ giàu kim loại.</strong> Tăng trưởng lõi cần nhiều chất rắn, nên dự đoán nhiều hành tinh khổng lồ hơn quanh sao giàu nguyên tố nặng; quan sát đúng như vậy với hot Jupiter (Zhu &amp; Dong, 2021). Bài Metallicity sẽ xem xét kĩ.</li></ul><p>Cả hai có thể cùng tồn tại: tăng trưởng lõi ở gần và trung bình, bất ổn định hấp dẫn ở rất xa. Hiện chưa có bằng chứng quyết định cho trường hợp riêng nào.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Bất ổn định hấp dẫn nhanh hơn nên là cách chính tạo hành tinh khổng lồ.” Nhanh thì có, nhưng điều kiện (đĩa nặng, nguội nhanh, ở trên 50–100 AU) hiếm, và cụm sinh ra thường nặng hơn hành tinh. “Tăng trưởng lõi đã được chứng minh.” Chưa: nó là mô hình được ủng hộ nhiều nhất, còn câu hỏi về thời gian chưa khép lại. “Chỉ một trong hai đúng.” Có thể cả hai cùng hoạt động ở các vùng khác nhau."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Tăng trưởng lõi: lõi rắn khoảng 10 lần Trái Đất, rồi giữ khí, rồi khí đổ vào thoát ly; điểm yếu là thời gian so với đĩa chỉ sống vài triệu năm.",
+        "Bất ổn định hấp dẫn: cần Q ≲ 1 và t_cool ≲ 3/Ω; ở 100 AU, đĩa phải đặc gấp khoảng 15 lần tinh vân khối lượng tối thiểu.",
+        "Chỉ bất ổn định hấp dẫn không giải thích được hot Jupiter tại chỗ; cụm sinh ra thường nặng hơn hành tinh.",
+        "Quan sát (lõi Sao Mộc, quan hệ với kim loại, hành tinh xa như HR 8799) nghiêng về tăng trưởng lõi nhưng chưa loại bỏ hoàn toàn mô hình kia."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Zhu &amp; Dong 2021 — Exoplanet Statistics and Theoretical Implications: <a href=\"https://arxiv.org/abs/2103.02127\">https://arxiv.org/abs/2103.02127</a></li><li>Kratter &amp; Lodato 2016 — Gravitational Instabilities in Circumstellar Disks: <a href=\"https://arxiv.org/abs/1603.01280\">https://arxiv.org/abs/1603.01280</a></li><li>Gammie 2001 — Nonlinear Outcome of Gravitational Instability in Cooling, Gaseous Disks: <a href=\"https://arxiv.org/abs/astro-ph/0101501\">https://arxiv.org/abs/astro-ph/0101501</a></li><li>Dawson &amp; Johnson 2018 — Origins of Hot Jupiters: <a href=\"https://arxiv.org/abs/1801.06117\">https://arxiv.org/abs/1801.06117</a></li><li>NASA Exoplanet Archive: <a href=\"https://exoplanetarchive.ipac.caltech.edu/\">https://exoplanetarchive.ipac.caltech.edu/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Zhu & Dong 2021 — Exoplanet Statistics and Theoretical Implications",
+      "url": "https://arxiv.org/abs/2103.02127"
+    },
+    {
+      "label": "Kratter & Lodato 2016 — Gravitational Instabilities in Circumstellar Disks",
+      "url": "https://arxiv.org/abs/1603.01280"
+    },
+    {
+      "label": "Gammie 2001 — Nonlinear Outcome of Gravitational Instability in Cooling, Gaseous Disks",
+      "url": "https://arxiv.org/abs/astro-ph/0101501"
+    },
+    {
+      "label": "Dawson & Johnson 2018 — Origins of Hot Jupiters",
+      "url": "https://arxiv.org/abs/1801.06117"
+    },
+    {
+      "label": "NASA Exoplanet Archive",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1592
+}

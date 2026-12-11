@@ -1,0 +1,135 @@
+{
+  "id": "exoplanets-worlds__famous-exoplanets__beginner__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hành tinh ở ngay “nhà bên cạnh”",
+      "html": "<p>Ngôi sao gần Mặt Trời nhất là <strong>Proxima Centauri</strong>, cách chúng ta chỉ khoảng 4,24 năm ánh sáng. Năm 2016, các nhà thiên văn công bố rằng nó có một hành tinh, đặt tên <strong>Proxima b</strong>, với khối lượng cỡ Trái Đất và quỹ đạo nằm trong vùng có thể có nước lỏng. Tin này gây chú ý toàn cầu: lần đầu tiên, một “ứng viên Trái Đất” nằm ngay trong hàng xóm gần nhất của ta.</p><p>Nhưng “gần” trong thiên văn vẫn là rất xa, và “ứng viên” khác xa “Trái Đất thứ hai”. Bài này giải thích người ta tìm ra Proxima b bằng cách nào và điều gì thật sự đã biết.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Proxima Centauri nằm đâu trong hệ Nhân Mã Alpha (Alpha Centauri) và là loại sao nào.",
+        "Cách đo vận tốc dài (radial velocity) giúp phát hiện hành tinh qua sự “lắc lư” của sao.",
+        "Proxima b gần sao đến mức nào và vì sao điều đó vừa hứa hẹn vừa rắc rối.",
+        "Những gì còn chưa biết: kích thước thật, khí quyển và nước."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ba ngôi sao láng giềng",
+      "html": "<p>Nhân Mã Alpha (Alpha Centauri) là hệ ba sao ở bầu trời phương nam. Hai sao sáng là Alpha Centauri A và B, còn Proxima Centauri nhỏ và mờ hơn nhiều: mắt thường không thấy được. Theo NASA Exoplanet Archive, Proxima là một <strong>sao lùn (dwarf star)</strong> đỏ với khối lượng chỉ khoảng 12% Mặt Trời, bán kính khoảng 14% và nhiệt độ bề mặt khoảng 2.900 K.</p><p>Khoảng cách ≈ 4,24 năm ánh sáng nghe có vẻ gần, nhưng thử đổi ra thời gian: tàu Voyager 1 bay với tốc độ khoảng 17 km/s. Quãng đường 4,24 năm ánh sáng ≈ 4,0 × 10¹³ km, chia cho 17 km/s được khoảng 2,4 × 10¹² giây, tức xấp xỉ <strong>75.000 năm</strong>.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Hệ Nhân Mã Alpha qua kính Hubble",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000214/GSFC_20171208_Archive_e000214~small.jpg",
+      "caption": "Ảnh Hubble của cặp sao sáng Alpha Centauri A và B, thành viên của cùng hệ với Proxima Centauri (Proxima không nằm trong khung hình này). Ảnh: Kính thiên văn vũ trụ Hubble của NASA/ESA, camera WFPC2 (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bắt hành tinh bằng sự “lắc lư” của sao",
+      "html": "<p>Proxima b không được chụp trực tiếp; cho đến nay không có bằng chứng nó đi ngang mặt sao nhìn từ Trái Đất. Thay vào đó, người ta dùng phương pháp <strong>vận tốc dài (radial velocity)</strong>. Hành tinh kéo sao bằng lực hấp dẫn, nên sao lắc nhẹ quanh trọng tâm chung. Khi sao tiến lại gần ta, ánh sáng của nó dịch sang xanh một chút; khi lùi xa, ánh sáng dịch sang đỏ (hiệu ứng Doppler). Máy quang phổ có thể đo những dịch chuyển rất nhỏ này.</p><p>Năm 2016, nhóm của Guillem Anglada-Escudé tiến hành chiến dịch <em>Pale Red Dot</em> (“Chấm đỏ nhạt”) với máy HARPS trên kính 3,6 m của ESO ở Chile. Họ thấy Proxima lúc tiến lại gần với tốc độ khoảng 5 km/giờ (nhịp đi bộ) rồi lùi xa với tốc độ tương tự, lặp lại mỗi <strong>11,2 ngày</strong>. Chu kỳ đó chính là “năm” của hành tinh. Vì sao đỏ hay có vụ bùng sáng gây tín hiệu giả, nhóm theo dõi cả độ sáng sao và loại bỏ số liệu trong lúc sao bùng phát.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: sát sao đến đâu mà vẫn không quá nóng?",
+      "html": "<p>Proxima b quay quanh sao ở khoảng cách chỉ ≈ 0,0485 AU, khoảng 7 triệu km. Sao Thủy cách Mặt Trời 57,9 triệu km, tức xa gấp khoảng 8 lần. Vậy mà nhiệt độ không quá cao: Proxima mờ đến mức hành tinh chỉ nhận khoảng 0,64 lần năng lượng mà Trái Đất nhận từ Mặt Trời. Nhân với hằng số Mặt Trời 1.361 W/m² ta được khoảng 870 W/m².</p><p>Với một sao yếu, quỹ đạo “vừa ấm” phải rất gần. Biểu đồ dưới đây so khoảng cách từ hành tinh đến sao.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Khoảng cách tới sao chủ (AU) — NASA Exoplanet Archive và NASA Planetary Fact Sheet",
+      "caption": "Nguồn: NASA Exoplanet Archive (Proxima b, truy vấn 11/12/2026); NASA Goddard Planetary Fact Sheet (Sao Thủy, Sao Kim, Trái Đất). Đơn vị: AU.",
+      "chartData": [
+        {
+          "x": "Proxima b",
+          "y": 0.0485
+        },
+        {
+          "x": "Sao Thủy",
+          "y": 0.387
+        },
+        {
+          "x": "Sao Kim",
+          "y": 0.723
+        },
+        {
+          "x": "Trái Đất",
+          "y": 1
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "title": "Proxima b qua minh hoạ của nghệ sĩ",
+      "imageUrl": "https://cdn.eso.org/images/screen/eso1629a.jpg",
+      "caption": "Minh hoạ của nghệ sĩ về bề mặt Proxima b, với Proxima Centauri (lớn) và cặp Alpha Centauri AB (phía trên bên phải). Đây không phải ảnh chụp thật; ngoại hình hành tinh chưa được biết. Ảnh: ESO/M. Kornmesser (CC BY 4.0).",
+      "imageWidthPct": 75
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đã biết gì, chưa biết gì?",
+      "html": "<p>Theo NASA Exoplanet Archive, khối lượng của Proxima b vào khoảng 1,05 lần Trái Đất với sai số cỡ ±0,06, nhưng đây là <em>khối lượng tối thiểu</em>: phương pháp vận tốc dài chỉ cho biết giá trị nhỏ nhất, vì ta không biết quỹ đạo nghiêng bao nhiêu. Bán kính, tức hành tinh to cỡ nào và có đá hay không, chưa đo được. Nhiệt độ cân bằng ước tính khoảng 218 K, dựa trên giả định về độ phản xạ, nên không nói được gì về khí quyển.</p><p>Có ít nhất ba điều làm ta phải thận trọng. Thứ nhất, sao thường bùng phát tia cực tím và tia X mạnh hơn nhiều so với Mặt Trời đối với Trái Đất, có thể bào mòn khí quyển. Thứ hai, hành tinh có thể bị khoá thuỷ triều (một mặt luôn hướng về sao) khiến phía ban ngày và đêm cực chênh lệch. Thứ ba, chưa ai chứng minh được hành tinh có khí quyển hay nước. Năm 2022, một hành tinh thứ hai nhỏ hơn nhiều (Proxima d, khối lượng tối thiểu khoảng 0,26 lần Trái Đất, chu kỳ ≈ 5,1 ngày) cũng được báo cáo ở sát sao hơn, cho thấy Proxima còn là một hệ nhiều hành tinh.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "1) “Proxima b là Trái Đất thứ hai.” Chưa đúng: ta mới biết khối lượng tối thiểu và chu kỳ, chưa biết kích thước, thành phần hay khí quyển. 2) “Vùng ở được nghĩa là có người ở.” Nhiệt độ hợp lý chỉ là điều kiện cần, không phải bằng chứng cho nước hay sự sống. 3) “Ảnh bề mặt là ảnh thật.” Đó là tranh minh hoạ của nghệ sĩ. 4) “Gần thì đi được.” Với công nghệ hiện nay, tới Proxima b mất hàng chục nghìn năm."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Proxima Centauri là sao lùn đỏ, ngôi sao gần Mặt Trời nhất (≈ 4,24 năm ánh sáng), thuộc hệ Nhân Mã Alpha.",
+        "Proxima b được phát hiện năm 2016 nhờ vận tốc dài: sao lắc nhẹ (khoảng 5 km/giờ) theo chu kỳ 11,2 ngày.",
+        "Hành tinh quay ở khoảng 0,0485 AU, gần sao hơn Sao Thủy cỡ 8 lần, nhưng chỉ nhận khoảng 64% năng lượng Trái Đất nhận từ Mặt Trời.",
+        "Ta chỉ biết khối lượng tối thiểu (≈ 1,05 lần Trái Đất); bán kính và khí quyển chưa biết, và sao bùng phát mạnh làm khả năng ở được còn bỏ ngỏ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>ESO — Planet Found in Habitable Zone Around Nearest Star (eso1629): <a href=\"https://www.eso.org/public/news/eso1629/\">https://www.eso.org/public/news/eso1629/</a></li><li>ESO — Proxima d (eso2202): <a href=\"https://www.eso.org/public/news/eso2202/\">https://www.eso.org/public/news/eso2202/</a></li><li>NASA Exoplanet Archive: <a href=\"https://exoplanetarchive.ipac.caltech.edu/\">https://exoplanetarchive.ipac.caltech.edu/</a></li><li>NASA Science — Voyager 1: <a href=\"https://science.nasa.gov/mission/voyager/voyager-1/\">https://science.nasa.gov/mission/voyager/voyager-1/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "ESO — Planet Found in Habitable Zone Around Nearest Star (eso1629)",
+      "url": "https://www.eso.org/public/news/eso1629/"
+    },
+    {
+      "label": "ESO — Proxima d (eso2202)",
+      "url": "https://www.eso.org/public/news/eso2202/"
+    },
+    {
+      "label": "NASA Exoplanet Archive",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/"
+    },
+    {
+      "label": "NASA Science — Voyager 1",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-1/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1035,
+  "images": [
+    {
+      "url": "https://cdn.eso.org/images/screen/eso1629a.jpg",
+      "credit": "ESO/M. Kornmesser",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://www.eso.org/public/images/eso1629a/"
+    }
+  ]
+}

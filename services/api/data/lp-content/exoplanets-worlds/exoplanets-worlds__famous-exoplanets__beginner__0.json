@@ -1,0 +1,138 @@
+{
+  "id": "exoplanets-worlds__famous-exoplanets__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bảy thế giới quanh một ngôi sao nhỏ xíu",
+      "html": "<p>Hãy tưởng tượng bạn đứng trên một hành tinh mà ngôi sao của nó chỉ lớn hơn Sao Mộc một chút, và trên trời có sáu hành tinh láng giềng sáng rõ như Mặt Trăng của chúng ta. Đó là hình dung của các nhà thiên văn về hệ <strong>TRAPPIST-1</strong>, cách chúng ta khoảng 40 năm ánh sáng, trong chòm sao Bảo Bình.</p><p>Năm 2017, người ta công bố rằng ngôi sao mờ nhạt này có tới <strong>bảy hành tinh</strong> cỡ Trái Đất. Đến nay nó vẫn là một trong những hệ hành tinh được nghiên cứu kỹ nhất ngoài Hệ Mặt Trời.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "TRAPPIST-1 là loại sao nào, và nó khác Mặt Trời ra sao.",
+        "Hiện tượng sự đi qua (transit) giúp “nhìn thấy” những hành tinh quá nhỏ để chụp trực tiếp.",
+        "Hệ bảy hành tinh này nhỏ gọn đến mức nào so với Hệ Mặt Trời.",
+        "Hành tinh nào có thể có nước lỏng, và điều gì đã biết so với chỉ là phỏng đoán."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một sao lùn đỏ siêu mát",
+      "html": "<p>TRAPPIST-1 là một <strong>sao lùn (dwarf star)</strong> kiểu “lùn đỏ siêu mát”. Theo NASA Exoplanet Archive, khối lượng của nó chỉ bằng khoảng 9% Mặt Trời, bán kính khoảng 12% bán kính Mặt Trời (cỡ Sao Mộc), nhiệt độ bề mặt khoảng 2.566 K, so với 5.772 K của Mặt Trời. Nó phát ra rất ít ánh sáng, chủ yếu là đỏ và hồng ngoại, nên mắt thường không thấy được.</p><p>Chính vì ngôi sao nhỏ, các hành tinh của nó mới dễ lộ diện. Khi một hành tinh đi ngang mặt sao theo hướng nhìn từ Trái Đất, nó che bớt ánh sáng. Hiện tượng này gọi là <strong>sự đi qua (transit)</strong>. Sao càng nhỏ thì phần bị che càng lớn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: một chấm đen làm sao tối đi bao nhiêu?",
+      "html": "<p>Bán kính Mặt Trời ≈ 109,2 lần bán kính Trái Đất. Nếu có người ở xa nhìn Trái Đất đi qua Mặt Trời, phần diện tích bị che là (1 ÷ 109,2)² ≈ 0,0084%, một dấu hiệu cực nhỏ.</p><p>Với TRAPPIST-1, bán kính sao ≈ 0,119 × 109,2 ≈ 13,0 lần bán kính Trái Đất. Hành tinh b rộng khoảng 1,12 lần Trái Đất, nên phần ánh sáng bị che là (1,12 ÷ 13,0)² ≈ 0,73%, tức sâu gần 90 lần. Chuỗi “giảm sáng rồi sáng lại” cho biết chu kỳ quỹ đạo, còn độ sâu cho biết kích cỡ hành tinh.</p><p>Ngày 11/12/2015, kính TRAPPIST ở Chile ghi được ba hành tinh cùng đi qua trong một lần quan sát, và đầu năm 2016 ba hành tinh đầu tiên được công bố. Đến tháng 2/2017, sau 21 ngày Kính vũ trụ Spitzer quan sát gần như liên tục, kết hợp với các kính mặt đất, con số tăng lên bảy.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Bảy hành tinh TRAPPIST-1 theo đúng tỉ lệ (minh hoạ)",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA21429/PIA21429~medium.jpg",
+      "caption": "Minh hoạ của nghệ sĩ: bảy hành tinh TRAPPIST-1 nhìn qua một “kính thiên văn giả tưởng” cực mạnh. Kích thước và vị trí đúng tỉ lệ, còn bề mặt là tưởng tượng (không phải ảnh chụp). Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 80
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bảy hành tinh dạng Trái Đất, nhưng không phải bản sao Trái Đất",
+      "html": "<p>Bảy hành tinh (đặt tên b, c, d, e, f, g, h từ trong ra) đều là <strong>hành tinh dạng Trái Đất (terrestrial planet)</strong>: hành tinh đá, nhỏ, có bề mặt rắn, không phải khí khổng lồ như Sao Mộc. Bán kính nằm trong khoảng 0,76 đến 1,13 lần Trái Đất (biểu đồ dưới đây, theo NASA Exoplanet Archive).</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Bán kính các hành tinh TRAPPIST-1 (Trái Đất = 1) — NASA Exoplanet Archive",
+      "caption": "Nguồn: NASA Exoplanet Archive, bảng Planetary Systems Composite Parameters (truy vấn ngày 11/12/2026), dựa trên phân tích của Agol và cộng sự (2021). Sai số khoảng ±0,01 bán kính Trái Đất.",
+      "chartData": [
+        {
+          "x": "b",
+          "y": 1.116
+        },
+        {
+          "x": "c",
+          "y": 1.097
+        },
+        {
+          "x": "d",
+          "y": 0.788
+        },
+        {
+          "x": "e",
+          "y": 0.92
+        },
+        {
+          "x": "f",
+          "y": 1.045
+        },
+        {
+          "x": "g",
+          "y": 1.129
+        },
+        {
+          "x": "h",
+          "y": 0.755
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhỏ gọn đến mức nào?",
+      "html": "<p>Các hành tinh cách sao chỉ khoảng 0,0115 đến 0,0619 AU (1 AU là khoảng cách Trái Đất – Mặt Trời). Hành tinh ngoài cùng gần sao hơn Sao Thủy gần Mặt Trời (0,387 AU) cỡ 6 lần. NASA nhận xét cả hệ có thể nằm gọn trong quỹ đạo Sao Thủy, giống Sao Mộc và các vệ tinh hơn là Hệ Mặt Trời.</p><p>Một “năm” ở đây ngắn đến lạ: hành tinh b quay một vòng trong 1,51 ngày (khoảng 36 giờ), hành tinh h mất 18,8 ngày. Theo minh hoạ của NASA, đứng trên một hành tinh ở đây bạn sẽ thấy các hành tinh láng giềng sáng như Mặt Trăng của ta, nhưng đó là hình dung dựa trên số liệu chứ chưa ai quan sát.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Có nước lỏng và sự sống không?",
+      "html": "<p>Vì sao mờ, vùng “vừa đủ ấm để có nước lỏng” (vùng ở được) nằm rất sát sao. Theo ESO, ba hành tinh e, f, g nằm trong vùng này, còn b, c, d có thể quá nóng và h có thể quá lạnh. Nhưng nằm trong vùng ở được chỉ nghĩa là nhiệt độ <em>có thể</em> hợp lý nếu có khí quyển phù hợp, chứ không bảo đảm có nước hay sự sống.</p><p>Quan sát bằng Kính thiên văn James Webb cho thấy sự thận trọng là cần thiết. Năm 2023, phía ban ngày của hành tinh b đo được khoảng 500 K, gần như một khối đá trần không có khí quyển đáng kể. Với hành tinh e, kết quả tháng 9/2025 mới dựa trên bốn lần đi qua: khí quyển hiđrô nguyên thuỷ nhiều khả năng đã mất, nhưng khí quyển thứ cấp nặng hơn thì chưa loại trừ được.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "1) “Bảy Trái Đất thứ hai.” Không đúng: cỡ gần Trái Đất không có nghĩa giống Trái Đất; số liệu năm 2021 cho thấy các hành tinh này kém đặc khoảng 8% so với một hành tinh có thành phần như Trái Đất. 2) “Trong vùng ở được thì ở được.” Chưa chắc: ta chưa biết chúng có khí quyển hay nước hay không. 3) “Những ảnh bề mặt rực rỡ là ảnh chụp thật.” Không phải, đó là minh hoạ của nghệ sĩ dựa trên số liệu. 4) “Ở gần nên đến được.” 40 năm ánh sáng vẫn rất xa: với tốc độ 17 km/s của tàu Voyager 1, hành trình mất khoảng 700.000 năm."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "TRAPPIST-1 là sao lùn đỏ siêu mát (≈ 9% khối lượng Mặt Trời), cách ta ≈ 40 năm ánh sáng, có bảy hành tinh dạng Trái Đất.",
+        "Các hành tinh được tìm ra nhờ sự đi qua: hành tinh b che khoảng 0,7% ánh sáng sao, đủ lớn để đo vì sao rất nhỏ.",
+        "Cả hệ nằm gọn trong quỹ đạo Sao Thủy; chu kỳ quỹ đạo chỉ từ 1,5 đến 18,8 ngày.",
+        "Ba hành tinh e, f, g nằm trong vùng ở được, nhưng đến nay (2026) chưa có bằng chứng chắc chắn về khí quyển hay nước lỏng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — TRAPPIST-1: <a href=\"https://science.nasa.gov/exoplanets/trappist1/\">https://science.nasa.gov/exoplanets/trappist1/</a></li><li>ESO — Ultracool dwarf and the seven planets (eso1706): <a href=\"https://www.eso.org/public/news/eso1706/\">https://www.eso.org/public/news/eso1706/</a></li><li>NASA Science — Webb nhìn TRAPPIST-1 e: <a href=\"https://science.nasa.gov/missions/webb/nasa-webb-looks-at-earth-sized-habitable-zone-exoplanet-trappist-1-e/\">https://science.nasa.gov/missions/webb/nasa-webb-looks-at-earth-sized-habitable-zone-exoplanet-trappist-1-e/</a></li><li>NASA Exoplanet Archive: <a href=\"https://exoplanetarchive.ipac.caltech.edu/\">https://exoplanetarchive.ipac.caltech.edu/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — TRAPPIST-1",
+      "url": "https://science.nasa.gov/exoplanets/trappist1/"
+    },
+    {
+      "label": "ESO — Ultracool dwarf and the seven planets (eso1706)",
+      "url": "https://www.eso.org/public/news/eso1706/"
+    },
+    {
+      "label": "NASA Science — Webb nhìn TRAPPIST-1 e",
+      "url": "https://science.nasa.gov/missions/webb/nasa-webb-looks-at-earth-sized-habitable-zone-exoplanet-trappist-1-e/"
+    },
+    {
+      "label": "NASA Exoplanet Archive",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1071
+}
