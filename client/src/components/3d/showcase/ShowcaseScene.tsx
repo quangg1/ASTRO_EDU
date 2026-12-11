@@ -21,6 +21,7 @@ import { ExploreEntityFx } from '@/components/3d/ExploreEntityFx'
 import { ShowcasePerfHud, isPerfHudEnabled } from '@/components/3d/showcase/ShowcasePerfHud'
 import { ShowcaseLighting } from '@/components/3d/showcase/ShowcaseLighting'
 import { ShowcaseEntityLayer } from '@/components/3d/showcase/ShowcaseEntityLayer'
+import { SmallBodyLayer } from '@/components/3d/showcase/SmallBodyLayer'
 import {
   ShowcaseCameraManager,
   type ShowcaseCameraSpherical,
@@ -477,6 +478,8 @@ function ShowcaseSceneContent({
         onSelectEntity={(id) => onShowcaseItemSelect?.(id)}
         orbitEntities={layerOrbitEntities}
       />
+
+      <SmallBodyLayer planets={runtimePlanetsData} dimmed={systemFocusMode} />
 
       <ShowcaseCameraManager
         controlsRef={controlsRef}

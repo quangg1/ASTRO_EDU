@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "count": 113075,
+  "stride": 8,
+  "fields": [
+    "aAu",
+    "e",
+    "iRad",
+    "nodeRad",
+    "periRad",
+    "m0Rad",
+    "nRadPerDay",
+    "classCode"
+  ],
+  "epochJd": 2461200.5,
+  "classes": [
+    "MBA",
+    "IMB",
+    "OMB",
+    "MCA",
+    "APO",
+    "ATE",
+    "AMO",
+    "IEO",
+    "TJN",
+    "CEN",
+    "TNO",
+    "PAA",
+    "HYA",
+    "AST",
+    "JFc",
+    "JFC",
+    "HTC",
+    "ETc",
+    "CTc",
+    "COM",
+    "PAR",
+    "HYP"
+  ],
+  "groups": [
+    {
+      "id": "main-belt",
+      "labelVi": "Vành đai chính",
+      "classes": [
+        "MBA",
+        "IMB",
+        "OMB",
+        "MCA"
+      ],
+      "color": "#9aa4b2"
+    },
+    {
+      "id": "neo",
+      "labelVi": "Gần Trái Đất",
+      "classes": [
+        "APO",
+        "ATE",
+        "AMO",
+        "IEO"
+      ],
+      "color": "#f59e0b"
+    },
+    {
+      "id": "trojan",
+      "labelVi": "Trojan Sao Mộc",
+      "classes": [
+        "TJN"
+      ],
+      "color": "#34d399"
+    },
+    {
+      "id": "outer",
+      "labelVi": "Centaur & ngoài Sao Hải Vương",
+      "classes": [
+        "CEN",
+        "TNO",
+        "PAA",
+        "HYA"
+      ],
+      "color": "#60a5fa"
+    },
+    {
+      "id": "comet",
+      "labelVi": "Sao chổi",
+      "classes": [
+        "JFc",
+        "JFC",
+        "HTC",
+        "ETc",
+        "CTc",
+        "COM",
+        "PAR",
+        "HYP"
+      ],
+      "color": "#e879f9"
+    },
+    {
+      "id": "other",
+      "labelVi": "Khác",
+      "classes": [
+        "AST"
+      ],
+      "color": "#a3a3a3"
+    }
+  ],
+  "groupCounts": {
+    "main-belt": 80202,
+    "neo": 4812,
+    "trojan": 16814,
+    "outer": 9618,
+    "comet": 1610,
+    "other": 19
+  },
+  "source": "NASA/JPL Small-Body Database Query API (ssd-api.jpl.nasa.gov/sbdb_query.api)",
+  "queries": [
+    "Tiểu hành tinh sáng (H < 15.2)",
+    "Gần Trái Đất (H < 20)",
+    "Trojan Sao Mộc",
+    "Centaur + ngoài Sao Hải Vương",
+    "Sao chổi tuần hoàn"
+  ],
+  "builtAt": "2026-12-11T03:26:21.314Z"
+}

@@ -3,7 +3,7 @@
 import { AssetBoundary } from '@/components/3d/AssetBoundary'
 import { useFrame, useLoader, useThree } from '@react-three/fiber'
 import { Billboard, Html } from '@react-three/drei'
-import { useRef, useMemo, useLayoutEffect, useState, type RefObject } from 'react'
+import { Suspense, useEffect, useRef, useMemo, useLayoutEffect, useState, type RefObject } from 'react'
 import * as THREE from 'three'
 import { applyGlobeTextureQuality, useDistanceGlobeTexture } from '@/features/content3d/earth/lib/planetTextureQuality'
 import { getStaticAssetUrl } from '@/lib/apiConfig'
@@ -625,6 +625,18 @@ export function Planet({
   const { camera } = useThree()
   const hasCmsPlanetTextures = planetUsesShowcaseCmsTextures(showcaseOrbitEntity)
   const [iconMode, setIconMode] = useState(false)
+  /**
+   * Tải texture theo nhu cầu (kiểu NASA Eyes): hành tinh đang là biểu tượng xa thì chưa mount
+   * thân có texture → không tải ảnh 8k từ CDN. Lần đầu cần hiện thân thì bật và giữ luôn.
+   */
+  const [bodyRequested, setBodyRequested] = useState(() => !exploreStyleLod || forceFullBody || isSelected)
+  const bodyRequestedRef = useRef(bodyRequested)
+  useEffect(() => {
+    if ((forceFullBody || isSelected) && !bodyRequestedRef.current) {
+      bodyRequestedRef.current = true
+      setBodyRequested(true)
+    }
+  }, [forceFullBody, isSelected])
   const [labelOpacity, setLabelOpacity] = useState(1)
   const iconModeSyncRef = useRef(false)
   const lastLabelOpRef = useRef(1)
@@ -688,6 +700,10 @@ export function Planet({
           )
       iconScaleRef.current.scale.setScalar(s)
     }
+    if (!useIcon && !bodyRequestedRef.current) {
+      bodyRequestedRef.current = true
+      setBodyRequested(true)
+    }
     if (fullGroupRef.current) fullGroupRef.current.visible = !useIcon
     if (iconGroupRef.current) iconGroupRef.current.visible = useIcon
     if (iconModeSyncRef.current !== useIcon) {
@@ -706,6 +722,8 @@ export function Planet({
     <group ref={groupRef} visible={visible}>
       <group ref={fullGroupRef} visible>
         <group ref={spinRef}>
+          {!bodyRequested ? null : (
+          <Suspense fallback={null}>
           {hasCmsPlanetTextures && showcaseOrbitEntity ? (
             <>
               <ShowcaseDiffuseGlobe
@@ -760,6 +778,8 @@ export function Planet({
               handlePlanetPick={handlePlanetPick}
               onHoverChange={onHoverChange}
             />
+          )}
+          </Suspense>
           )}
         </group>
       </group>

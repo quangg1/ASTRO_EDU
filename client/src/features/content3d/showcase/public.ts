@@ -133,3 +133,15 @@ export {
   PLANET_SEMI_MAJOR_AXIS_AU,
   type EphemerisPlanetName,
 } from './lib/planetEphemeris'
+export {
+  useSmallBodyStore,
+  isSmallBodyGroupVisible,
+} from './stores/smallBodyStore'
+export {
+  loadSmallBodies,
+  loadSmallBodyNames,
+  smallBodyPeriodYears,
+  type SmallBodyData,
+  type SmallBodyGroup,
+  type SmallBodyMeta,
+} from './lib/smallBodies'

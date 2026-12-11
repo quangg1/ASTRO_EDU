@@ -14,6 +14,7 @@ import { ExploreEarthOverlay } from './components/ExploreEarthOverlay'
 import { ExplorePlanetHistoryOverlay } from './components/ExplorePlanetHistoryOverlay'
 import { ExploreShowcaseOverlay } from './components/ExploreShowcaseOverlay'
 import { ExploreSimTimeBar } from './components/ExploreSimTimeBar'
+import { ExploreSmallBodyPanel } from './components/ExploreSmallBodyPanel'
 import { ExploreSkyOverlay } from './components/ExploreSkyOverlay'
 import { ExploreOnboardingTour } from './components/ExploreOnboardingTour'
 import { shouldAutoOpenExploreTour } from './lib/exploreTourPrefs'
@@ -175,6 +176,7 @@ function ExplorePageInner() {
               onOpenTour={() => setTourOpen(true)}
             />
             <ExploreSimTimeBar />
+            <ExploreSmallBodyPanel />
           </>
         )}
       </div>

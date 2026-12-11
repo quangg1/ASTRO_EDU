@@ -162,6 +162,39 @@ Lộ trình học (Learning Path module 4 `solar-system`) dùng lại 4 thành p
 8. **Tài nguyên.** KTX2 lo → hi (đã có). Thêm streaming theo khoảng cách. Texture rất lớn (Trái Đất, Mặt Trăng, Sao Hỏa) chuyển dần sang tile (giai đoạn sau).
 9. **Ngân sách và đo.** Mục tiêu: 60 fps trên laptop iGPU với 50k điểm, 120 nhãn, 6 model; < 2 ms JS mỗi frame. Thêm `?stress=` vào CI với Playwright + `ShowcasePerfHud` để chặn hồi quy.
 
+### C.3 Tải texture / model 3D từ CDN (đo trên bucket prod, 2026-12-11)
+
+**Hiện trạng đo được** (`astro-edu-media.s3.ap-southeast-1.amazonaws.com`):
+
+| Vấn đề | Số đo / bằng chứng | Hậu quả |
+|---|---|---|
+| Đọc thẳng S3, không qua CloudFront | host `s3.ap-southeast-1` | không có edge cache; người dùng xa Singapore chậm |
+| Không có `Cache-Control` | header trả về không có | trình duyệt chỉ cache theo heuristic, hay tải lại |
+| `textures/ktx2-manifest.json` → **403** | `AccessDenied` | đường KTX2 (đã code sẵn) **không bao giờ chạy** → luôn dùng JPG |
+| Texture mặc định là **8k JPG** | Trái Đất 4,5 MB, Mặt Trời 3,7 MB; Sao Thuỷ 8k mất 3,5 s | mỗi texture 8k giải nén ≈ 128 MB VRAM (+mipmap ≈ 170 MB), decode trên main thread → giật |
+| Tải ngay khi mount, kể cả hành tinh đang là chấm xa | Sao Thuỷ 8k tải lúc đang focus Trái Đất | tốn băng thông + VRAM vô ích |
+| Không có `Timing-Allow-Origin` | Resource Timing trả size 0 | không đo được tải thật từ client |
+
+**NASA Eyes (engine Pioneer) giải quyết thế nào:**
+1. **Không bao giờ tải ảnh to ngay.** Mỗi thiên thể có placeholder (màu/ảnh rất nhỏ), rồi tải dần theo kích thước trên màn hình.
+2. **Texture chia ô (tiled) theo cây quadtree trên khối cầu**, giống bản đồ web: xa thì vài ô độ phân giải thấp, lại gần thì chỉ tải các ô đang nhìn thấy ở mức chi tiết cao. Không có ô nào vượt ~512 px, nên không có texture 8k nguyên khối.
+3. **Hàng đợi tải có ưu tiên**: vật đang focus > vật lớn trên màn hình > vật xa; giới hạn số request song song; huỷ request khi vật ra khỏi tầm nhìn.
+4. **Ngân sách bộ nhớ + LRU**: giải phóng texture/model không dùng.
+5. **Tài nguyên tĩnh có version + cache lâu trên CDN.**
+
+**Áp dụng cho ASTRO_EDU (theo thứ tự lợi ích / công sức):**
+
+| # | Việc | Ai làm | Tác động |
+|---|---|---|---|
+| 1 | Đặt CloudFront trước bucket; `Cache-Control: public, max-age=31536000, immutable` cho `textures/`, `models/`; thêm `Timing-Allow-Origin: *` | hạ tầng (AWS) | tải lần 2 ≈ 0, nhanh ở mọi vùng |
+| 2 | Sửa 403 của `ktx2-manifest.json` (upload lại / public-read) | hạ tầng | bật ngay đường KTX2 đã code: VRAM giảm 4–8×, transcode trong worker |
+| 3 | Sinh **bậc texture**: 256 → 1k → 2k (KTX2 UASTC/ETC1S có mipmap); 8k chỉ cho Trái Đất/Mặt Trăng/Sao Hoả và chỉ dạng ô | script `optimize:textures` (gltf-transform/ktx) | tải đầu < 1 MB cho cả hệ |
+| 4 | **Tải theo nhu cầu**: hành tinh ở tier `point/icon` không tải texture; tier `globe` tải 1k; khi chiếm > ~600 px thì tải 2k | client (`planetTextureQuality.ts`, LOD sẵn có) | bỏ ~10 MB tải thừa lúc vào trang |
+| 5 | Hàng đợi tải ưu tiên + giới hạn 4 request + huỷ khi rời tầm nhìn; ngân sách VRAM + LRU cho texture (GLTF đã có ref-count) | client | không giật khi bay nhanh |
+| 6 | Model `.glb`: meshopt + texture KTX2 + 2–3 mức LOD (gltf-transform `simplify`); tải model chỉ ở tier `model` (đã có) | script + client | model nhẹ 5–10× |
+| 7 | Texture ô (quadtree) cho Trái Đất/Mặt Trăng/Sao Hoả khi bay sát | client (giai đoạn sau, P6) | chi tiết 8k+ mà chỉ tải phần đang nhìn |
+| 8 | Test với CDN thật: `NEXT_PUBLIC_MEDIA_CDN` trong `.env.local`, đo bằng Network throttling "Fast 4G" | dev | đo đúng như prod |
+
 ---
 
 ## D. Lộ trình triển khai

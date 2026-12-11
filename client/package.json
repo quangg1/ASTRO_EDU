@@ -35,7 +35,8 @@
     "copy:basis": "node scripts/copy-basis.mjs",
     "predev": "npm run copy:basis",
     "optimize:glb": "node scripts/optimize-glb.mjs",
-    "test:sim": "npx --yes esbuild src/features/content3d/showcase/lib/planetEphemeris.ts --bundle --platform=node --format=esm --external:three --external:astronomy-engine --outfile=.tmp/planetEphemeris.mjs --log-level=warning && npx --yes esbuild src/features/content3d/showcase/lib/simClock.ts --bundle --platform=node --format=esm --external:zustand --outfile=.tmp/simClock.mjs --log-level=warning && node --test tests/simEphemeris.test.mjs",
+    "test:sim": "npx --yes esbuild src/features/content3d/showcase/lib/planetEphemeris.ts --bundle --platform=node --format=esm --external:three --external:astronomy-engine --outfile=.tmp/planetEphemeris.mjs --log-level=warning && npx --yes esbuild src/features/content3d/showcase/lib/simClock.ts --bundle --platform=node --format=esm --external:zustand --outfile=.tmp/simClock.mjs --log-level=warning && npx --yes esbuild src/features/content3d/showcase/lib/smallBodies.ts --bundle --platform=node --format=esm --external:three --outfile=.tmp/smallBodies.mjs --log-level=warning && node --test tests/simEphemeris.test.mjs tests/smallBodies.test.mjs",
+    "build:small-bodies": "node scripts/build-small-bodies.mjs",
     "test:lod":"npx --yes esbuild src/features/content3d/showcase/lib/entityLod.ts --format=esm --outfile=.tmp/entityLod.mjs --log-level=warning && node --test tests/entityLod.test.mjs"
   },
   "dependencies": {
