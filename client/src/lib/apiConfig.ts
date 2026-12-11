@@ -217,9 +217,23 @@ export function getStaticAssetUrl(path: string): string {
   return base ? base.replace(/\/$/, '') + path : path
 }
 
+/** `https://<bucket>.s3.<region>.amazonaws.com` hoặc `https://<bucket>.s3-<region>.amazonaws.com` */
+const S3_ORIGIN_RE = /^https:\/\/[a-z0-9.-]+\.s3[.-](?:[a-z0-9-]+\.)?amazonaws\.com(?=\/)/i
+
+/**
+ * Khi đã có CDN (CloudFront) trước bucket media: URL S3 tuyệt đối (lưu trong DB/CMS) được đổi gốc sang CDN,
+ * để không phải sửa dữ liệu khi bật CDN. Không làm gì nếu chưa cấu hình CDN hoặc CDN chính là S3.
+ * Xem docs/ops/cdn-cloudfront.md.
+ */
+export function rewriteS3ToCdn(url: string): string {
+  const cdn = getMediaCdnBase()
+  if (!cdn || S3_ORIGIN_RE.test(cdn)) return url
+  return url.replace(S3_ORIGIN_RE, cdn.replace(/\/$/, ''))
+}
+
 export function resolveMediaUrl(url: string | null | undefined): string {
   if (!url) return ''
-  if (/^https?:\/\//i.test(url)) return url
+  if (/^https?:\/\//i.test(url)) return rewriteS3ToCdn(url)
   if (url.startsWith('/files/')) return getMediaBase() + url
   return getStaticAssetUrl(url)
 }
