@@ -190,7 +190,8 @@ function ExplorePageInner() {
           </>
         )}
       </div>
-      {explore.sceneMode !== 'showcase' && !tourOpen ? (
+      {/* Lịch sử sâu có nút "?" riêng trong header (tour này chỉ dành cho Showcase, nút cũ còn đè lên header). */}
+      {explore.sceneMode !== 'showcase' && explore.sceneMode !== 'planet-history' && !tourOpen ? (
         <button
           type="button"
           onClick={() => setTourOpen(true)}

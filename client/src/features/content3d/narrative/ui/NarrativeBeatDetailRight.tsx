@@ -19,10 +19,22 @@ const PRESSURE_BASIS_VI = {
   hypothesis_range: 'Kịch bản sớm — khoảng rộng, còn tranh luận.',
 } as const
 
-export function NarrativeBeatDetailRight({ entityLabel }: { entityLabel: string }) {
+export function NarrativeBeatDetailRight({
+  entityLabel,
+  onClose,
+}: {
+  entityLabel: string
+  /**
+   * Có thì panel nằm trong ngăn kéo của overlay: ✕ chỉ đóng ngăn này (không tắt panel giai đoạn bên trái)
+   * và luôn hiện bất kể `showInfoPanel`.
+   */
+  onClose?: () => void
+}) {
   const beat = usePlanetNarrativeStore((s) => s.currentBeat)
-  const showInfoPanel = usePlanetNarrativeStore((s) => s.showInfoPanel)
+  const storeShowInfoPanel = usePlanetNarrativeStore((s) => s.showInfoPanel)
   const toggleInfoPanel = usePlanetNarrativeStore((s) => s.toggleInfoPanel)
+  const showInfoPanel = onClose ? true : storeShowInfoPanel
+  const close = onClose ?? toggleInfoPanel
   const selectedSiteId = usePlanetNarrativeStore((s) => s.selectedSiteId)
   const setSelectedSiteId = usePlanetNarrativeStore((s) => s.setSelectedSiteId)
   const sites = usePlanetNarrativeStore((s) => s.sites)
@@ -80,7 +92,7 @@ export function NarrativeBeatDetailRight({ entityLabel }: { entityLabel: string 
         <SectionTitle accent={accent}>Khí quyển & biến cố</SectionTitle>
         <button
           type="button"
-          onClick={toggleInfoPanel}
+          onClick={close}
           aria-label="Ẩn panel"
           className="rounded border border-white/25 px-2 py-1 text-[11px] text-slate-200 hover:bg-white/10"
         >
@@ -89,7 +101,7 @@ export function NarrativeBeatDetailRight({ entityLabel }: { entityLabel: string 
       </div>
 
       <div className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-y-contain px-4 py-3 [scrollbar-gutter:stable]">
-        <p className="mb-3 text-[11px] leading-snug text-ds-muted">{PRESSURE_BASIS_VI[beat.environment.surfacePressureBasis]}</p>
+        <p className="mb-3 text-[12.5px] leading-snug text-ds-muted">{PRESSURE_BASIS_VI[beat.environment.surfacePressureBasis]}</p>
         <StatRow label="Áp suất đại diện" value={formatPaVkPa(rep)} accent={accent} />
         {typeof lo === 'number' && typeof hi === 'number' && hi > lo ? (
           <StatRow

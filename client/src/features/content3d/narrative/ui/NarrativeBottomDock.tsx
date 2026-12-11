@@ -210,7 +210,7 @@ export function NarrativeBottomDock() {
         </label>
 
         <div
-          className="flex min-w-0 flex-1 items-center justify-end gap-2 rounded-lg border px-3 py-1.5 text-[11px] text-slate-100 sm:text-xs"
+          className="flex min-w-0 flex-1 items-center justify-end gap-2 rounded-lg border px-3 py-1.5 text-[12.5px] text-slate-100 sm:text-[13.5px]"
           style={{ borderColor: `${accent}55`, boxShadow: `inset 0 0 0 1px ${accent}22` }}
           title={cur?.name}
           aria-live="polite"
@@ -269,7 +269,7 @@ export function NarrativeBottomDock() {
                 aria-label={`${beats[index].name} — ${label}`}
                 title={beats[index].name}
                 className={clsx(
-                  'min-w-0 flex-1 truncate text-center text-[9px] tabular-nums transition-colors xl:text-[10px]',
+                  'min-w-0 flex-1 truncate text-center text-[10.5px] tabular-nums transition-colors xl:text-[11.5px]',
                   active ? 'font-medium text-white' : 'text-slate-500 hover:text-ds-muted',
                   !active && index % 2 === 1 && 'invisible xl:visible',
                 )}
@@ -384,7 +384,7 @@ export function NarrativeBottomDock() {
         </div>
 
         {isEarth ? (
-          <p className="mt-0.5 min-h-[1.1rem] truncate text-[10.5px] leading-snug text-ds-muted" aria-live="polite">
+          <p className="mt-1 min-h-[1.25rem] truncate text-[12.5px] leading-snug text-ds-muted" aria-live="polite">
             {captionEvent ? (
               <>
                 <span style={{ color: EVENT_KIND_META[captionEvent.kind].color }}>

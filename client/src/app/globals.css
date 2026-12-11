@@ -240,6 +240,23 @@ body.explore-cockpit-fullscreen [data-mobile-bottom-nav] {
   .explore-deep-history-shell--earth {
     grid-template-columns: min(21rem, 29vw) minmax(0, 1fr) min(23rem, 31vw);
   }
+  /*
+   * Bố cục "mở dần": cột phải = thanh tab dọc (+ một ngăn khi mở) nên co theo nội dung;
+   * cột trái thu gọn thành nút nhỏ. Quả cầu lấy hết phần còn lại.
+   */
+  .explore-deep-history-shell--focus {
+    grid-template-columns: min(22rem, 28vw) minmax(0, 1fr) auto;
+  }
+  .explore-deep-history-shell--focus.explore-deep-history-shell--stage-collapsed {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
+
+/* Trợ lý Cosmo (Live2D ~148 px, góc phải dưới) — dòng thời gian chừa chỗ để không bị che. */
+@media (min-width: 768px) {
+  .explore-deep-history-dock {
+    padding-right: 9.5rem;
+  }
 }
 
 /* Màn hẹp: globe ở trên, bottom sheet có tab (ExplorePlanetHistoryOverlay), timeline dưới cùng. */
@@ -725,6 +742,12 @@ select.studio-field:-webkit-autofill:focus {
 /* Explore: cửa sổ quan sát địa danh dạng tấm dưới (màn hẹp) — tạm ẩn trợ lý Cosmo để không che chữ. */
 @media (max-width: 1023.98px) {
   body[data-anchor-sheet] [data-cosmo-assistant-fab] {
+    display: none;
+  }
+}
+/* Lịch sử sâu màn hẹp: dòng thời gian chiếm đáy màn — Cosmo sẽ che mất (ExplorePlanetHistoryOverlay đặt cờ). */
+@media (max-width: 900px) {
+  body[data-hide-cosmo-narrow] [data-cosmo-assistant-fab] {
     display: none;
   }
 }

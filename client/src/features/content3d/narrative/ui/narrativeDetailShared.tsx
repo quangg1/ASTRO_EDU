@@ -66,8 +66,8 @@ export function StatRow({ label, value, accent }: { label: string; value: string
       className="flex items-center justify-between gap-3 border-b border-white/[0.06] py-2.5 last:border-0"
       style={{ borderColor: `${accent}18` }}
     >
-      <span className="text-[11px] text-ds-muted">{label}</span>
-      <span className="text-right text-[12px] font-medium tabular-nums text-slate-100">{value}</span>
+      <span className="text-[13px] text-ds-muted">{label}</span>
+      <span className="text-right text-[13.5px] font-medium tabular-nums text-slate-100">{value}</span>
     </div>
   )
 }
@@ -75,7 +75,7 @@ export function StatRow({ label, value, accent }: { label: string; value: string
 export function SectionTitle({ children, accent }: { children: ReactNode; accent: string }) {
   return (
     <h3
-      className="mb-3 mt-4 text-[10px] font-semibold uppercase tracking-[0.18em] first:mt-0"
+      className="mb-3 mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] first:mt-0"
       style={{ color: accent }}
     >
       {children}
