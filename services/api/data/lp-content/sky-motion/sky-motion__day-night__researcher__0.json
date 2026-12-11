@@ -60,7 +60,7 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Ngày sao và ngày Mặt Trời",
-      "html": "<p>Theo IERS, <strong>ngày sao</strong> (sidereal day) là chu kỳ quay của Trái Đất so với điểm phân xuân trung bình đang tiến động, dài 86.164,090531 giây UT1 (23 giờ 56 phút 4,0905 giây). Chu kỳ quay so với ICRF — stellar day — là 86.164,098904 giây UT1. Hai giá trị lệch nhau 8,4 mili giây vì điểm phân xuân trôi dọc xích đạo do tiến động, nên một vòng quay so với điểm phân ngắn hơn một chút. Cả hai ngắn hơn ngày Mặt Trời trung bình (86.400 giây UT1) khoảng 3 phút 56 giây.</p><p>Nguyên nhân là chuyển động quỹ đạo: sau một vòng quay so với sao, Trái Đất đã đi thêm khoảng 1° quanh Mặt Trời nên phải quay thêm gần 1° nữa để Mặt Trời trở lại cùng vị trí. Nói cách khác, trong một năm có đúng nhiều hơn một ngày sao so với ngày Mặt Trời, vì Mặt Trời dường như đi hết một vòng ngược chiều quay. Đó là cách ta suy ra độ dài ngày sao mà không cần đo trực tiếp.</p>"
+      "html": "<p>Theo IERS, <strong>ngày sao</strong> (sidereal day) là chu kỳ quay của Trái Đất so với điểm phân xuân trung bình đang tiến động, dài 86.164,090531 giây UT1 (23 giờ 56 phút 4,0905 giây; bảng hằng số của Trung tâm Sản phẩm Định hướng Trái Đất của IERS). Chu kỳ quay so với ICRF — stellar day — là 86.164,098904 giây UT1. Hai giá trị lệch nhau 8,4 mili giây vì điểm phân xuân trôi dọc xích đạo do tiến động, nên một vòng quay so với điểm phân ngắn hơn một chút. Cả hai ngắn hơn ngày Mặt Trời trung bình (86.400 giây UT1) khoảng 3 phút 56 giây.</p><p>Nguyên nhân là chuyển động quỹ đạo: sau một vòng quay so với sao, Trái Đất đã đi thêm khoảng 1° quanh Mặt Trời nên phải quay thêm gần 1° nữa để Mặt Trời trở lại cùng vị trí. Nói cách khác, trong một năm có đúng nhiều hơn một ngày sao so với ngày Mặt Trời, vì Mặt Trời dường như đi hết một vòng ngược chiều quay. Đó là cách ta suy ra độ dài ngày sao mà không cần đo trực tiếp.</p>"
     },
     {
       "type": "math",
@@ -71,7 +71,7 @@
       "type": "richtext",
       "sectionLevel": "sub",
       "title": "Ví dụ: tự kiểm tra con số 86.164,09 giây",
-      "html": "<p>Ở đây N<sub>sao</sub> và N<sub>MT</sub> là số vòng quay so với điểm phân xuân và số ngày Mặt Trời trong một chu kỳ; P là độ dài năm hồi quy tính bằng ngày Mặt Trời (365,24219 ngày, năm của các mùa); T<sub>MT</sub> = 86.400 giây. Mặt Trời trở về điểm phân xuân sau một năm hồi quy, trong thời gian đó có P ngày Mặt Trời nhưng P + 1 vòng quay so với điểm phân.</p><p>Thay số: T<sub>sao</sub> = 86.400 × 365,24219 ÷ 366,24219 ≈ <strong>86.164,0905 giây</strong>, khớp với giá trị IERS tới 0,1 mili giây. Hiệu T<sub>MT</sub> − T<sub>sao</sub> = 86.400 ÷ 366,24219 ≈ 235,909 giây ≈ 3,932 phút mỗi ngày. Kiểm tra ngược: sau 365,24219 ngày sao lệch tích luỹ 365,24219 × 235,909 ≈ 86.164 giây — đúng bằng một ngày sao, tức một vòng quay “dư”. Dùng năm hằng tinh 365,256363 ngày thì cũng ra ≈ 86.164,10 giây, gần với stellar day 86.164,0989 giây (lệch cỡ mili giây vì tỉ lệ ERA là quy ước, không chỉ do chu kỳ quỹ đạo trung bình). Cũng nhờ đó, một ngôi sao mọc sớm hơn khoảng 3,93 phút mỗi đêm so với đêm hôm trước, tức khoảng 2 giờ sau một tháng.</p>"
+      "html": "<p>Ở đây N<sub>sao</sub> và N<sub>MT</sub> là số vòng quay so với điểm phân xuân và số ngày Mặt Trời trong một chu kỳ; P là độ dài năm hồi quy tính bằng ngày Mặt Trời (năm của các mùa); T<sub>MT</sub> = 86.400 giây. Mặt Trời trở về điểm phân xuân sau một năm hồi quy, trong thời gian đó có P ngày Mặt Trời nhưng P + 1 vòng quay so với điểm phân.</p><p>Thay số: T<sub>sao</sub> = 86.400 × 365,24219 ÷ 366,24219 ≈ <strong>86.164,0905 giây</strong>, khớp với giá trị IERS tới 0,1 mili giây. Hiệu T<sub>MT</sub> − T<sub>sao</sub> = 86.400 ÷ 366,24219 ≈ 235,909 giây ≈ 3,932 phút mỗi ngày. Kiểm tra ngược: sau 365,24219 ngày sao lệch tích luỹ 365,24219 × 235,909 ≈ 86.164 giây — đúng bằng một ngày sao, tức một vòng quay “dư”. Thực ra P cũng có thể suy ngược từ tỉ số ngày Mặt Trời trên ngày sao k = 1,002737909350795 mà IERS công bố: vì có P + 1 vòng quay trong P ngày Mặt Trời nên k = (P + 1)/P, tức P = 1/(k − 1) ≈ 365,24219 ngày, đúng bằng độ dài năm hồi quy, nên phép suy dẫn ở trên khép kín. Cũng nhờ đó, một ngôi sao mọc sớm hơn khoảng 3,93 phút mỗi đêm so với đêm hôm trước, tức khoảng 2 giờ sau một tháng.</p>"
     },
     {
       "type": "slider",
@@ -87,7 +87,7 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Giới hạn của mô hình: tốc độ quay không cố định",
-      "html": "<p>Công thức ERA là một <em>định nghĩa</em> UT1, không phải dự báo vật lý. Tốc độ quay thực của Trái Đất thay đổi vì ma sát thuỷ triều, trao đổi mômen với lõi lỏng và khí quyển, đại dương, băng. Theo tổng hợp trên Wikipedia dựa trên dữ liệu IERS, từ năm 1972 ngày Mặt Trời trung bình dài hơn 86.400 giây SI khoảng 0–2 mili giây; các dao động ngẫu nhiên do liên kết lõi – lớp phủ có biên độ cỡ 5 mili giây. Ngày 29/6/2022 Trái Đất hoàn thành một vòng quay sớm hơn 24 giờ khoảng 1,59 mili giây, kỷ lục ngắn nhất được ghi nhận khi đó, sau khi tốc độ quay tăng trong khoảng năm 2020. Vì vậy UT1 − UTC phải được đo liên tục — chủ yếu bằng giao thoa vô tuyến đường cơ sở dài (VLBI) và các kỹ thuật vệ tinh — và IERS công bố định kỳ.</p><p>Giây nhuận là hệ quả của khoảng lệch này. UTC dùng giây SI nhưng được giữ trong vòng 0,9 giây so với UT1; từ 1972 đã chèn 27 giây nhuận, lần cuối vào 31/12/2016. Việc chèn giây nhuận gây rắc rối cho hệ thống số, nên CGPM (Nghị quyết 4, 11/2022) yêu cầu nới giới hạn UT1 − UTC “vào hoặc trước năm 2035”. Theo ghi nhận mới nhất trong nguồn tham khảo, CGPM họp tháng 10/2026 đã thông qua mức giới hạn mới (một giờ, hiệu lực từ 20/5/2027); đây là thông tin cần đối chiếu thêm với thông báo chính thức của BIPM. Điều đó không đổi bản chất vật lý: UT1 vẫn là thước đo góc quay thực, còn UTC chỉ là thang thời gian dân sự.</p>"
+      "html": "<p>Công thức ERA là một <em>định nghĩa</em> UT1, không phải dự báo vật lý. Tốc độ quay thực của Trái Đất thay đổi vì ma sát thuỷ triều, trao đổi mômen với lõi lỏng và khí quyển, đại dương, băng. IERS ghi nhận hiện nay ngày Mặt Trời trung bình (đã loại biến thiên theo mùa) dài hơn 86.400 giây SI khoảng 0,2 mili giây. Chuỗi EOP C04 của IERS (số liệu hằng ngày, tải về có dữ liệu đến tháng 5/2025) cho thấy độ dài ngày UT1 so với 86.400 giây dao động giữa −1,65 và +4,36 mili giây kể từ 1972; trung bình năm giảm từ khoảng +3,1 mili giây (1972) xuống ≈ 0,3 mili giây (2003), lên lại ≈ 1,3 mili giây (2016), rồi tụt xuống −0,25 mili giây (2022) khi Trái Đất quay nhanh hơn. Ngày 29/6/2022 độ dài ngày theo C04 là −1,60 mili giây (ngắn hơn 86.400 giây), và ngày 5/7/2024 còn ngắn hơn, −1,65 mili giây. Vì vậy UT1 − UTC phải được đo liên tục — chủ yếu bằng giao thoa vô tuyến đường cơ sở dài (VLBI) và các kỹ thuật vệ tinh — và IERS công bố định kỳ.</p><p>Giây nhuận là hệ quả của khoảng lệch này. UTC dùng giây SI nhưng được giữ trong vòng 0,9 giây so với UT1; từ 1972 đã chèn 27 giây nhuận, lần cuối vào 31/12/2016. Việc chèn giây nhuận gây rắc rối cho hệ thống số, nên CGPM (Nghị quyết 4, 2022) đặt lộ trình nới giới hạn UT1 − UTC “vào hoặc trước năm 2035”. Tháng 10/2026, CGPM lần thứ 28 thông qua Nghị quyết 5: |UT1 − UTC| tối đa sẽ là 3.600 giây (một giờ) và UTC liên tục có hiệu lực từ 20/5/2027 (BIPM). Vì ngày hiệu lực chưa tới, đây vẫn là kế hoạch. Điều đó không đổi bản chất vật lý: UT1 vẫn là thước đo góc quay thực, còn UTC chỉ là thang thời gian dân sự.</p>"
     },
     {
       "type": "callout",
@@ -116,7 +116,7 @@
       "type": "richtext",
       "sectionLevel": "sub",
       "title": "Nguồn",
-      "html": "<ul><li>IERS Conventions (2010), chương 5 — Transformation between the ITRS and the GCRS: <a href=\"https://iers-conventions.obspm.fr/content/chapter5/icc5.pdf\">https://iers-conventions.obspm.fr/content/chapter5/icc5.pdf</a></li><li>Wikipedia — Earth's rotation (tổng hợp số liệu IERS): <a href=\"https://en.wikipedia.org/wiki/Earth%27s_rotation\">https://en.wikipedia.org/wiki/Earth%27s_rotation</a></li><li>Wikipedia — Sidereal time: <a href=\"https://en.wikipedia.org/wiki/Sidereal_time\">https://en.wikipedia.org/wiki/Sidereal_time</a></li><li>Wikipedia — Leap second: <a href=\"https://en.wikipedia.org/wiki/Leap_second\">https://en.wikipedia.org/wiki/Leap_second</a></li><li>NASA Goddard (NSSDCA) — Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li></ul>"
+      "html": "<ul><li>IERS Conventions (2010), chương 5 — Transformation between the ITRS and the GCRS: <a href=\"https://iers-conventions.obspm.fr/content/chapter5/icc5.pdf\">https://iers-conventions.obspm.fr/content/chapter5/icc5.pdf</a></li><li>IERS EOP Product Center — Earth's rotation constants (ngày sao, stellar day, 86.400 s): <a href=\"https://hpiers.obspm.fr/eop-pc/index.php?index=constants\">https://hpiers.obspm.fr/eop-pc/index.php?index=constants</a></li><li>IERS — EOP 20 C04 (UT1−UTC, LOD hằng ngày từ 1962): <a href=\"https://datacenter.iers.org/data/latestVersion/EOP_20_C04_one_file_1962-now.txt\">https://datacenter.iers.org/data/latestVersion/EOP_20_C04_one_file_1962-now.txt</a></li><li>BIPM — Nghị quyết 5 (2026) của CGPM lần thứ 28: <a href=\"https://www.bipm.org/committees/cg/cgpm/28-2026/resolution-5\">https://www.bipm.org/committees/cg/cgpm/28-2026/resolution-5</a></li><li>IERS — Lịch sử UTC–TAI (giây nhuận): <a href=\"https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history\">https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history</a></li></ul>"
     }
   ],
   "sources": [
@@ -125,22 +125,22 @@
       "url": "https://iers-conventions.obspm.fr/content/chapter5/icc5.pdf"
     },
     {
-      "label": "Wikipedia — Earth's rotation",
-      "url": "https://en.wikipedia.org/wiki/Earth%27s_rotation"
+      "label": "IERS EOP Product Center — Earth's rotation constants (ngày sao, stellar day, 86.400 s)",
+      "url": "https://hpiers.obspm.fr/eop-pc/index.php?index=constants"
     },
     {
-      "label": "Wikipedia — Sidereal time",
-      "url": "https://en.wikipedia.org/wiki/Sidereal_time"
+      "label": "IERS — EOP 20 C04 (UT1−UTC, LOD hằng ngày từ 1962)",
+      "url": "https://datacenter.iers.org/data/latestVersion/EOP_20_C04_one_file_1962-now.txt"
     },
     {
-      "label": "Wikipedia — Leap second",
-      "url": "https://en.wikipedia.org/wiki/Leap_second"
+      "label": "BIPM — Nghị quyết 5 (2026) của CGPM lần thứ 28",
+      "url": "https://www.bipm.org/committees/cg/cgpm/28-2026/resolution-5"
     },
     {
-      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
-      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+      "label": "IERS — Lịch sử UTC–TAI (giây nhuận)",
+      "url": "https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history"
     }
   ],
   "reviewedAt": "2026-12-11",
-  "wordCount": 1757
+  "wordCount": 1841
 }

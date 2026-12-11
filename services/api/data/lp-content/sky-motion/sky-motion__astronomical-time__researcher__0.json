@@ -22,7 +22,7 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Các thang thời gian",
-      "html": "<p><strong>Giờ vũ trụ (Universal Time, UT1)</strong> là thang thời gian bám theo góc quay thật của Trái Đất so với hệ quy chiếu thiên văn quốc tế ICRF. UT1 được xác định bằng giao thoa kế nền rất dài (VLBI) quan sát các quasar xa, với độ chính xác cỡ 15 µs hoặc tốt hơn, và được định nghĩa thông qua góc quay Trái Đất (ERA). Vì tốc độ tự quay dao động nên UT1 không “đều”.</p><p><strong>Thời gian nguyên tử quốc tế (TAI)</strong> là thang đều, cộng dồn số giây SI từ mạng đồng hồ nguyên tử trên thế giới. <strong>UTC</strong> là thang dân sự: UTC có cùng nhịp với TAI nhưng bị “gắn” một số nguyên giây để không lệch UT1 quá xa. Từ 1/1/2017, TAI − UTC = 37 s (theo Bản tin C của IERS). <strong>Thời gian Trái Đất (TT)</strong> là thang dùng cho lịch thiên văn, được định nghĩa TT = TAI + 32,184 s; con số lẻ này là di sản của thời gian lịch thiên văn (ET) được giữ lại để liên tục.</p>"
+      "html": "<p><strong>Giờ vũ trụ (Universal Time, UT1)</strong> là thang thời gian bám theo góc quay thật của Trái Đất so với hệ quy chiếu thiên văn quốc tế ICRF. UT1 được xác định bằng giao thoa kế nền rất dài (VLBI) quan sát các quasar xa, và được định nghĩa thông qua góc quay Trái Đất (ERA). Vì tốc độ tự quay dao động nên UT1 không “đều”.</p><p><strong>Thời gian nguyên tử quốc tế (TAI)</strong> là thang đều, cộng dồn số giây SI từ mạng đồng hồ nguyên tử trên thế giới. <strong>UTC</strong> là thang dân sự: UTC có cùng nhịp với TAI nhưng bị “gắn” một số nguyên giây để không lệch UT1 quá xa. Từ 1/1/2017, TAI − UTC = 37 s (theo Bản tin C của IERS). <strong>Thời gian Trái Đất (TT)</strong> là thang dùng cho lịch thiên văn, được định nghĩa TT = TAI + 32,184 s; con số lẻ này là di sản của thời gian lịch thiên văn (ET) được giữ lại để liên tục.</p>"
     },
     {
       "type": "math",
@@ -176,26 +176,26 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Phương trình thời gian",
-      "html": "<p><strong>Phương trình thời gian</strong> (equation of time, EoT) bằng giờ Mặt Trời biểu kiến (đọc trên đồng hồ mặt trời) trừ giờ Mặt Trời trung bình (giờ đồng hồ). Quy ước này không thống nhất giữa các tài liệu, nên khi dùng bảng hãy kiểm tra dấu. Hai nguyên nhân chính cộng lại. Thứ nhất, quỹ đạo Trái Đất hình elip nên tốc độ góc của Mặt Trời trên hoàng đạo thay đổi: thành phần này có biên độ khoảng 7,66 phút, chu kỳ một năm. Thứ hai, Mặt Trời chuyển động trên hoàng đạo (nghiêng 23,44° so với xích đạo) nhưng giờ đo bằng góc giờ trên xích đạo, nên thành phần thứ hai có biên độ khoảng 9,87 phút và chu kỳ nửa năm.</p><p>Theo bảng cùng một nguồn (kỷ nguyên 2000), cực tiểu là −14 phút 15 giây vào 11/2 (đồng hồ mặt trời chậm) và cực đại là +16 phút 25 giây vào 3/11 (đồng hồ mặt trời nhanh); bốn lần EoT bằng 0 vào khoảng 15/4, 13/6, 1/9 và 25/12. Giá trị có thể lệch một ngày giữa các năm và giữa các nguồn.</p>"
+      "html": "<p><strong>Phương trình thời gian</strong> (equation of time, EoT) bằng giờ Mặt Trời biểu kiến (đọc trên đồng hồ mặt trời) trừ giờ Mặt Trời trung bình (giờ đồng hồ). Quy ước dấu này không thống nhất giữa các tài liệu, nên khi dùng bảng hãy kiểm tra dấu. Hai nguyên nhân chính cộng lại. Thứ nhất, quỹ đạo Trái Đất hình elip nên tốc độ góc của Mặt Trời trên hoàng đạo thay đổi: thành phần này có biên độ khoảng 7,67 phút, chu kỳ một năm. Thứ hai, Mặt Trời chuyển động trên hoàng đạo (nghiêng 23,44° so với xích đạo) nhưng giờ đo bằng góc giờ trên xích đạo, nên thành phần thứ hai có biên độ khoảng 9,87 phút và chu kỳ nửa năm.</p><p>Biên độ 7,67 và 9,87 phút lấy từ công thức xấp xỉ của Cục Khí tượng Úc (BoM) dưới đây. Công thức cho cực tiểu khoảng −14,6 phút quanh giữa tháng 2 (đồng hồ mặt trời chậm) và cực đại khoảng +16,4 phút quanh đầu tháng 11 (đồng hồ mặt trời nhanh); EoT bằng 0 bốn lần mỗi năm, vào khoảng giữa tháng 4, giữa tháng 6, cuối tháng 8 và 24/12. BoM lưu ý giá trị thay đổi nhẹ theo năm, nên ngày chính xác có thể lệch một hai ngày.</p>"
     },
     {
       "type": "math",
       "title": "Xấp xỉ hai số hạng của EoT (phút)",
-      "latex": "\\begin{gathered} D = 6{,}24004077 + 0{,}01720197\\,\\bigl[\\,365{,}25\\,(y-2000) + d\\,\\bigr] \\\\ \\Delta t_{\\text{EoT}} \\approx -7{,}659\\,\\sin D + 9{,}863\\,\\sin(2D + 3{,}5932) \\end{gathered}"
+      "latex": "\\begin{gathered} B = \\frac{360^\\circ\\,(N - 81)}{365} \\\\ \\Delta t_{\\text{EoT}} \\approx 9{,}87\\,\\sin 2B - 7{,}67\\,\\sin\\left(B + 78{,}7^\\circ\\right) \\end{gathered}"
     },
     {
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Tính EoT bằng công thức hai số hạng",
-      "html": "<p>Trong công thức trên y là năm, d là số ngày kể từ 1/1 (d = 0 ứng với 1/1), kết quả tính bằng phút. Thanh trượt dưới đây cố định y = 2026; f(d) là EoT theo phút. Kiểm tra: d = 41 (11/2) cho −14,36 phút, d = 306 (3/11) cho +16,51 phút, lệch khoảng 0,1 phút so với bảng.</p>"
+      "html": "<p>Trong công thức trên N là số thứ tự ngày trong năm (1/1 ứng với N = 1), kết quả tính bằng phút; BoM cho biết công thức chính xác tới khoảng một phần trăm trong vòng một thế kỷ quanh năm 2000. Thanh trượt dưới đây dùng d = N − 1 (d = 0 ứng với 1/1); f(d) là EoT theo phút. Kiểm tra: d = 41 (11/2) cho −14,57 phút, d = 306 (3/11) cho +16,38 phút.</p>"
     },
     {
       "type": "slider",
-      "title": "Phương trình thời gian năm 2026 (phút) theo ngày trong năm d",
+      "title": "Phương trình thời gian (phút) theo ngày trong năm d, công thức BoM",
       "sliderMin": 0,
       "sliderMax": 364,
       "sliderStep": 1,
-      "sliderFormula": "-7.659*Math.sin(6.24004077+0.01720197*(9496.5+x))+9.863*Math.sin(2*(6.24004077+0.01720197*(9496.5+x))+3.5932)",
+      "sliderFormula": "9.87*Math.sin(4*Math.PI*(x-80)/365)-7.67*Math.sin(2*Math.PI*(x-80)/365+1.3736)",
       "sliderLabel": "Ngày trong năm d (0 = 1/1)",
       "sliderUnit": "ngày"
     },
@@ -203,13 +203,13 @@
       "type": "richtext",
       "sectionLevel": "sub",
       "title": "Ví dụ tính số: trưa theo đồng hồ mặt trời ở Hà Nội",
-      "html": "<p>Hà Nội ở khoảng 105,85° Đông, dùng múi giờ UTC+7 (kinh tuyến chuẩn 105° Đông). Mặt Trời trung bình đi qua kinh tuyến địa phương sớm hơn 12:00 một lượng (105,85 − 105) × 4 phút/độ = 3,4 phút, tức lúc 11:56,6. Trưa biểu kiến bằng trưa trung bình trừ EoT. Ngày 3/11: EoT ≈ +16,5 phút nên trưa biểu kiến khoảng 11:40; ngày 11/2: EoT ≈ −14,4 phút nên trưa biểu kiến khoảng 12:11. Như vậy bóng ngắn nhất xuất hiện sớm tới 20 phút trước 12:00 vào đầu tháng 11 và muộn hơn 11 phút sau 12:00 vào giữa tháng 2. Các phép tính này bỏ qua đổi giờ mùa hè và sai số 0,1 phút của công thức.</p>"
+      "html": "<p>Hà Nội ở khoảng 105,85° Đông, dùng múi giờ UTC+7 (kinh tuyến chuẩn 105° Đông). Mặt Trời trung bình đi qua kinh tuyến địa phương sớm hơn 12:00 một lượng (105,85 − 105) × 4 phút/độ = 3,4 phút, tức lúc 11:56,6. Trưa biểu kiến bằng trưa trung bình trừ EoT. Ngày 3/11: EoT ≈ +16,4 phút nên trưa biểu kiến khoảng 11:40; ngày 11/2: EoT ≈ −14,6 phút nên trưa biểu kiến khoảng 12:11. Như vậy bóng ngắn nhất xuất hiện sớm tới 20 phút trước 12:00 vào đầu tháng 11 và muộn hơn 11 phút sau 12:00 vào giữa tháng 2. Các phép tính này bỏ qua đổi giờ mùa hè và sai số của công thức xấp xỉ.</p>"
     },
     {
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Giây nhuận: hiện trạng và điều chưa chắc",
-      "html": "<p>IERS quyết định giây nhuận cho UTC, có thể thêm vào cuối tháng 12 hoặc tháng 6, dựa trên diễn biến UT1 − TAI. Bản tin C số 72 (6/7/2026) ghi rõ không có giây nhuận nào vào cuối tháng 12/2026, và UTC − TAI = −37 s kể từ 1/1/2017. Tháng 10/2026, CGPM lần thứ 28 thông qua Nghị quyết 5: giá trị tối đa của |UT1 − UTC| sẽ là 3.600 s (1 giờ), và UTC liên tục có hiệu lực từ 20/5/2027, nghĩa là các giây nhuận sẽ không còn được chèn thêm. Nghị quyết 4 của CGPM 2022 trước đó đã yêu cầu nâng giá trị này vào hoặc trước 2035. Vì ngày hiệu lực chưa tới nên đây vẫn là kế hoạch, và phiên bản chính thức là bản tiếng Pháp.</p><p>Có ba điều đáng cân nhắc. Một là giây nhuận âm (bỏ một giây) chưa từng được áp dụng và được coi là rủi ro cao cho hạ tầng quan trọng; theo trang BIPM, một hội thảo CCTF/IERS tháng 3/2025 ước tính khoảng 30% khả năng phải dùng nó trước 2035. Hai là tốc độ tự quay thay đổi theo nhiều thang thời gian (số liệu trích từ bài tổng quan về biến thiên độ dài ngày trên Wikipedia): dao động cỡ 10 ngày vào khoảng 0,1 ms, chu kỳ năm với biên độ 0,34 ms (đỉnh khoảng 3/2) và nửa năm 0,29 ms (đỉnh khoảng 8/5), phần lớn do mô-men động lượng của khí quyển; nhịp thập kỷ liên quan đến lõi Trái Đất và mantle. Chúng khiến UT1 khó dự báo xa. Ba là hệ quả thực tế: khi giây nhuận ngừng, UT1 − UTC có thể tích lũy tới giới hạn mới, nên những ứng dụng cần góc quay Trái Đất, như dẫn đường thiên văn, vẫn phải lấy UT1 từ IERS thay vì suy từ UTC. Nghị quyết nói giới hạn mới đủ cho nhiều thế kỷ, nhưng chưa quy định cách đưa UTC trở lại gần UT1.</p>"
+      "html": "<p>IERS quyết định giây nhuận cho UTC, có thể thêm vào cuối tháng 12 hoặc tháng 6, dựa trên diễn biến UT1 − TAI. Bản tin C số 72 (6/7/2026) ghi rõ không có giây nhuận nào vào cuối tháng 12/2026, và UTC − TAI = −37 s kể từ 1/1/2017. Tháng 10/2026, CGPM lần thứ 28 thông qua Nghị quyết 5: giá trị tối đa của |UT1 − UTC| sẽ là 3.600 s (1 giờ), và UTC liên tục có hiệu lực từ 20/5/2027, nghĩa là các giây nhuận sẽ không còn được chèn thêm. Nghị quyết 4 của CGPM 2022 trước đó đã yêu cầu nâng giá trị này vào hoặc trước 2035. Vì ngày hiệu lực chưa tới nên đây vẫn là kế hoạch, và phiên bản chính thức là bản tiếng Pháp.</p><p>Có ba điều đáng cân nhắc. Một là giây nhuận âm (bỏ một giây) chưa từng được áp dụng và được coi là rủi ro cao cho hạ tầng quan trọng; theo trang BIPM, một hội thảo CCTF/IERS tháng 3/2025 ước tính khoảng 30% khả năng phải dùng nó trước 2035. Hai là tốc độ tự quay thay đổi theo nhiều thang thời gian. Ở thang vài năm, độ dài ngày dao động cỡ mili giây, chủ yếu do mô-men động lượng của khí quyển: El Niño 1982–1983 làm ngày dài thêm khoảng 0,9 ms, còn El Niño 2015–2016 đẩy độ lệch độ dài ngày lên 0,81 ms vào tháng 1/2016 (Lambert, Marcus và de Viron 2017). Các nhịp thập kỷ thường được gán cho tương tác giữa lõi và lớp phủ Trái Đất. Chúng khiến UT1 khó dự báo xa. Ba là hệ quả thực tế: khi giây nhuận ngừng, UT1 − UTC có thể tích lũy tới giới hạn mới, nên những ứng dụng cần góc quay Trái Đất, như dẫn đường thiên văn, vẫn phải lấy UT1 từ IERS thay vì suy từ UTC. Nghị quyết nói giới hạn mới đủ cho nhiều thế kỷ, nhưng chưa quy định cách đưa UTC trở lại gần UT1.</p>"
     },
     {
       "type": "callout",
@@ -222,9 +222,9 @@
       "sectionLevel": "sub",
       "title": "Tóm tắt",
       "bullets": [
-        "UT1 theo Trái Đất quay (đo bằng VLBI, ~15 µs); TAI là thang nguyên tử đều; UTC = TAI − 37 s từ 2017; TT = TAI + 32,184 s.",
+        "UT1 theo Trái Đất quay (đo bằng VLBI); TAI là thang nguyên tử đều; UTC = TAI − 37 s từ 2017; TT = TAI + 32,184 s.",
         "Ngày Julian đếm ngày liên tục; J2000.0 là JD 2451545,0 (TT); ví dụ: 12:00 UT 11/12/2026 ứng với JD 2461386,0 và ERA ≈ 259,87°.",
-        "Phương trình thời gian có cực tiểu ≈ −14 phút (11/2) và cực đại ≈ +16 phút (3/11), do độ lệch tâm quỹ đạo và độ nghiêng trục.",
+        "Phương trình thời gian có cực tiểu ≈ −14,6 phút (quanh giữa tháng 2) và cực đại ≈ +16,4 phút (quanh đầu tháng 11), do độ lệch tâm quỹ đạo và độ nghiêng trục.",
         "CGPM 2026 (Nghị quyết 5): |UT1 − UTC| tối đa 3.600 s, UTC liên tục từ 20/5/2027; giây nhuận âm vẫn là rủi ro được thảo luận."
       ]
     },
@@ -232,7 +232,7 @@
       "type": "richtext",
       "sectionLevel": "sub",
       "title": "Nguồn",
-      "html": "<ul><li>IERS — Bulletin C 72 (6/7/2026): <a href=\"https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.dat\">https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.dat</a></li><li>IERS — Lịch sử UTC–TAI: <a href=\"https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history\">https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history</a></li><li>BIPM — Nghị quyết 5 (2026) của CGPM lần thứ 28: <a href=\"https://www.bipm.org/committees/cg/cgpm/28-2026/resolution-5\">https://www.bipm.org/committees/cg/cgpm/28-2026/resolution-5</a></li><li>Wikipedia — Equation of time: <a href=\"https://en.wikipedia.org/wiki/Equation_of_time\">https://en.wikipedia.org/wiki/Equation_of_time</a></li><li>Wikipedia — UT1: <a href=\"https://en.wikipedia.org/wiki/UT1\">https://en.wikipedia.org/wiki/UT1</a></li></ul>"
+      "html": "<ul><li>IERS — Bulletin C 72 (6/7/2026): <a href=\"https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.dat\">https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.dat</a></li><li>IERS — Lịch sử UTC–TAI: <a href=\"https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history\">https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history</a></li><li>BIPM — Nghị quyết 5 (2026) của CGPM lần thứ 28: <a href=\"https://www.bipm.org/committees/cg/cgpm/28-2026/resolution-5\">https://www.bipm.org/committees/cg/cgpm/28-2026/resolution-5</a></li><li>BoM Space Weather Services — The Equation of Time: <a href=\"https://www.sws.bom.gov.au/Educational/2/1/14\">https://www.sws.bom.gov.au/Educational/2/1/14</a></li><li>Lambert, Marcus & de Viron 2017 — Atmospheric torques and Earth’s rotation (Earth Syst. Dynam. 8, 1009): <a href=\"https://esd.copernicus.org/articles/8/1009/2017/\">https://esd.copernicus.org/articles/8/1009/2017/</a></li></ul>"
     }
   ],
   "sources": [
@@ -249,14 +249,14 @@
       "url": "https://www.bipm.org/committees/cg/cgpm/28-2026/resolution-5"
     },
     {
-      "label": "Wikipedia — Equation of time",
-      "url": "https://en.wikipedia.org/wiki/Equation_of_time"
+      "label": "BoM Space Weather Services — The Equation of Time",
+      "url": "https://www.sws.bom.gov.au/Educational/2/1/14"
     },
     {
-      "label": "Wikipedia — UT1",
-      "url": "https://en.wikipedia.org/wiki/UT1"
+      "label": "Lambert, Marcus & de Viron 2017 — Atmospheric torques and Earth’s rotation (Earth Syst. Dynam. 8, 1009)",
+      "url": "https://esd.copernicus.org/articles/8/1009/2017/"
     }
   ],
   "reviewedAt": "2026-12-11",
-  "wordCount": 1800
+  "wordCount": 1849
 }

@@ -34,13 +34,13 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Xích kinh α: kinh độ tính bằng giờ",
-      "html": "<p><strong>Xích kinh</strong> (right ascension, α) là kinh độ của bầu trời, đo dọc xích đạo bầu trời về phía đông. Vì bầu trời có vẻ quay 360° trong 24 giờ (NASA: 15° mỗi giờ), người ta ghi α theo giờ, phút, giây: 24 giờ = 360°, nên <strong>1 giờ = 15°</strong>; 1 phút thời gian = 15′ (phút cung) và 1 giây thời gian = 15″ (giây cung).</p><p>Điểm gốc α = 0 là <strong>điểm xuân phân</strong>, nơi hoàng đạo cắt xích đạo bầu trời và Mặt Trời đi từ nam sang bắc vào đầu mùa xuân, còn gọi là “điểm đầu Bạch Dương”.</p><h4>Ví dụ: tọa độ của Sirius</h4><p>Sirius, ngôi sao sáng nhất bầu trời đêm, có (J2000) α = 6h 45m 08,917s và δ = −16° 42′ 58,02″. Đổi sang độ: α = (6 + 45/60 + 8,917/3600) giờ = 6,7525 giờ, nhân 15 được <strong>α ≈ 101,29°</strong>. Phần xích vĩ: −(16 + 42/60 + 58,02/3600) = <strong>δ ≈ −16,72°</strong>. Tức Sirius nằm ở phía nam xích đạo bầu trời, cỡ 17° — khớp với con số 6h 45m và −16°43′ mà NASA nêu trong tài liệu Basics of Space Flight.</p>"
+      "html": "<p><strong>Xích kinh</strong> (right ascension, α) là kinh độ của bầu trời, đo dọc xích đạo bầu trời về phía đông. Vì bầu trời có vẻ quay 360° trong 24 giờ (NASA: 15° mỗi giờ), người ta ghi α theo giờ, phút, giây: 24 giờ = 360°, nên <strong>1 giờ = 15°</strong>; 1 phút thời gian = 15′ (phút cung) và 1 giây thời gian = 15″ (giây cung).</p><p>Điểm gốc α = 0 là <strong>điểm xuân phân</strong>, nơi hoàng đạo cắt xích đạo bầu trời và Mặt Trời đi từ nam sang bắc vào đầu mùa xuân, còn gọi là “điểm đầu Bạch Dương”.</p><h4>Ví dụ: tọa độ của Sirius</h4><p>Sirius, ngôi sao sáng nhất bầu trời đêm, có (J2000, theo SIMBAD) α = 6h 45m 08,917s và δ = −16° 42′ 58,02″. Đổi sang độ: α = (6 + 45/60 + 8,917/3600) giờ = 6,7525 giờ, nhân 15 được <strong>α ≈ 101,29°</strong>. Phần xích vĩ: −(16 + 42/60 + 58,02/3600) = <strong>δ ≈ −16,72°</strong>. Tức Sirius nằm ở phía nam xích đạo bầu trời, cỡ 17° — khớp với con số 6h 45m và −16°43′ mà NASA nêu trong tài liệu Basics of Space Flight.</p>"
     },
     {
       "type": "chart",
       "chartType": "bar",
-      "title": "Xích vĩ δ (độ, J2000) của ba ngôi sao sáng — Wikipedia (infobox)",
-      "caption": "Nguồn: Wikipedia, mục từ Sirius, Betelgeuse và Vega (toạ độ ICRS J2000), đổi từ độ–phút–giây sang độ thập phân.",
+      "title": "Xích vĩ δ (độ, J2000) của ba ngôi sao sáng — CDS SIMBAD",
+      "caption": "Nguồn: CDS SIMBAD (toạ độ ICRS J2000 của Sirius, Betelgeuse và Vega), đổi từ độ–phút–giây sang độ thập phân.",
       "chartData": [
         {
           "x": "Sirius",
@@ -82,7 +82,7 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Ngày thiên văn và “kỷ nguyên” J2000",
-      "html": "<p>Một ngày sao (Trái Đất quay một vòng so với các sao) dài 23 giờ 56 phút 4,09 giây, ngắn hơn ngày Mặt Trời gần 3 phút 56 giây. Vì thế mỗi đêm cùng một ngôi sao mọc sớm hơn đêm trước cỡ 4 phút và trên một năm, các chòm sao thay đổi theo mùa. Nhưng α, δ của sao thì không đổi theo ngày đêm hay mùa.</p><p>Chúng chỉ đổi <em>rất chậm</em>, vì trục quay Trái Đất tiến động: cực bầu trời vẽ một vòng tròn trong khoảng 26.000 năm (NASA), nửa góc 23,5°. Mọi bảng tọa độ vì thế phải kèm kỷ nguyên; chuẩn hiện nay là J2000.0, tức vị trí vào đầu năm 2000; hệ quy chiếu ICRS mà IAU chọn làm chuẩn tương thích với hệ J2000.0 này (NASA). Ví dụ Sao Bắc Cực có α khoảng 2,5 giờ vào năm 2000 nhưng sẽ khoảng 6 giờ vào năm 2100, vì cực bầu trời đang trôi sát qua nó (khoảng 0,66° năm 2018, gần nhất khoảng 0,45° sau năm 2100).</p>"
+      "html": "<p>Một ngày sao (Trái Đất quay một vòng so với các sao) dài 23 giờ 56 phút 4,09 giây (NASA ghi chu kỳ tự quay 23,9345 giờ), ngắn hơn ngày Mặt Trời gần 3 phút 56 giây. Vì thế mỗi đêm cùng một ngôi sao mọc sớm hơn đêm trước cỡ 4 phút và trên một năm, các chòm sao thay đổi theo mùa. Nhưng α, δ của sao thì không đổi theo ngày đêm hay mùa.</p><p>Chúng chỉ đổi <em>rất chậm</em>, vì trục quay Trái Đất tiến động: cực bầu trời vẽ một vòng tròn trong khoảng 26.000 năm (NASA), nửa góc 23,5°. Mọi bảng tọa độ vì thế phải kèm kỷ nguyên; chuẩn hiện nay là J2000.0, tức vị trí vào đầu năm 2000; hệ quy chiếu ICRS mà IAU chọn làm chuẩn tương thích với hệ J2000.0 này (NASA). Ví dụ Sao Bắc Cực (Polaris) có α = 2h 31m và δ = +89°16′ vào năm 2000 (SIMBAD). Nếu tính tiến động từ tọa độ đó (ước tính, bỏ qua chuyển động riêng), α tăng tới khoảng 5,9 giờ vào năm 2100, vì cực bầu trời đang trôi sát qua ngôi sao này: khoảng cách giữa Polaris và cực giảm từ 0,74° (năm 2000) xuống khoảng 0,46° (năm 2100).</p>"
     },
     {
       "type": "callout",
@@ -105,7 +105,7 @@
       "type": "richtext",
       "sectionLevel": "sub",
       "title": "Nguồn",
-      "html": "<ul><li>NASA Science — Basics of Space Flight, Chapter 2: Reference Systems: <a href=\"https://science.nasa.gov/learn/basics-of-space-flight/chapter2-2/\">https://science.nasa.gov/learn/basics-of-space-flight/chapter2-2/</a></li><li>NASA GSFC — Precession (lesson plan): <a href=\"https://pwg.gsfc.nasa.gov/stargaze/Lprecess.htm\">https://pwg.gsfc.nasa.gov/stargaze/Lprecess.htm</a></li><li>Wikipedia — Sirius: <a href=\"https://en.wikipedia.org/wiki/Sirius\">https://en.wikipedia.org/wiki/Sirius</a></li><li>Wikipedia — Polaris: <a href=\"https://en.wikipedia.org/wiki/Polaris\">https://en.wikipedia.org/wiki/Polaris</a></li><li>Wikipedia — Sidereal time: <a href=\"https://en.wikipedia.org/wiki/Sidereal_time\">https://en.wikipedia.org/wiki/Sidereal_time</a></li></ul>"
+      "html": "<ul><li>NASA Science — Basics of Space Flight, Chapter 2: Reference Systems: <a href=\"https://science.nasa.gov/learn/basics-of-space-flight/chapter2-2/\">https://science.nasa.gov/learn/basics-of-space-flight/chapter2-2/</a></li><li>NASA GSFC — Precession (lesson plan): <a href=\"https://pwg.gsfc.nasa.gov/stargaze/Lprecess.htm\">https://pwg.gsfc.nasa.gov/stargaze/Lprecess.htm</a></li><li>CDS SIMBAD — tọa độ ICRS J2000 của Sirius, Betelgeuse, Vega, Polaris (truy vấn TAP, kết quả dạng bảng văn bản): <a href=\"https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?request=doQuery&lang=adql&format=text&query=SELECT%20main_id,ra,dec%20FROM%20basic%20JOIN%20ident%20ON%20oidref=oid%20WHERE%20id%20IN%20(%27Sirius%27,%27Betelgeuse%27,%27Vega%27,%27Polaris%27)\">https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?request=doQuery&lang=adql&format=text&query=SELECT%20main_id,ra,dec%20FROM%20basic%20JOIN%20ident%20ON%20oidref=oid%20WHERE%20id%20IN%20(%27Sirius%27,%27Betelgeuse%27,%27Vega%27,%27Polaris%27)</a></li><li>NASA Goddard (NSSDCA) — Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li></ul>"
     }
   ],
   "sources": [
@@ -118,18 +118,14 @@
       "url": "https://pwg.gsfc.nasa.gov/stargaze/Lprecess.htm"
     },
     {
-      "label": "Wikipedia — Sirius",
-      "url": "https://en.wikipedia.org/wiki/Sirius"
+      "label": "CDS SIMBAD — tọa độ ICRS J2000 của Sirius, Betelgeuse, Vega, Polaris (truy vấn TAP, kết quả dạng bảng văn bản)",
+      "url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?request=doQuery&lang=adql&format=text&query=SELECT%20main_id,ra,dec%20FROM%20basic%20JOIN%20ident%20ON%20oidref=oid%20WHERE%20id%20IN%20(%27Sirius%27,%27Betelgeuse%27,%27Vega%27,%27Polaris%27)"
     },
     {
-      "label": "Wikipedia — Polaris",
-      "url": "https://en.wikipedia.org/wiki/Polaris"
-    },
-    {
-      "label": "Wikipedia — Sidereal time",
-      "url": "https://en.wikipedia.org/wiki/Sidereal_time"
+      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
     }
   ],
   "reviewedAt": "2026-12-11",
-  "wordCount": 1243
+  "wordCount": 1282
 }
