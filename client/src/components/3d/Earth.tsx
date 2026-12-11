@@ -211,14 +211,30 @@ const ColoredEarth = React.forwardRef<THREE.Mesh, { stage: EarthStage }>(functio
 ) {
   const { stage } = props
   const color = useMemo(() => new THREE.Color(stage.earthColor), [stage.earthColor])
+  const targetDiffuse = useMemo(() => color.clone().multiplyScalar(1.12), [color])
+  const targetEmissiveIntensity = stage.time > 4000 ? 0.36 : 0.08
+  const matRef = useRef<THREE.MeshStandardMaterial>(null)
+  /** Giá trị ban đầu chỉ dùng lúc mount; sau đó màu được nội suy mượt khi đổi giai đoạn. */
+  const initial = useRef({ diffuse: targetDiffuse.clone(), emissive: color.clone(), ei: targetEmissiveIntensity })
+
+  useFrame((_, delta) => {
+    const m = matRef.current
+    if (!m) return
+    const k = Math.min(1, delta * 2.2)
+    m.color.lerp(targetDiffuse, k)
+    m.emissive.lerp(color, k)
+    m.emissiveIntensity += (targetEmissiveIntensity - m.emissiveIntensity) * k
+  })
+
   return (
     <Sphere ref={ref} args={[5, 128, 128]} raycast={globeSurfaceRaycast}>
       <meshStandardMaterial
-        color={color.clone().multiplyScalar(1.12)}
+        ref={matRef}
+        color={initial.current.diffuse}
         metalness={0.1}
         roughness={0.72}
-        emissive={color}
-        emissiveIntensity={stage.time > 4000 ? 0.36 : 0.08}
+        emissive={initial.current.emissive}
+        emissiveIntensity={initial.current.ei}
       />
     </Sphere>
   )

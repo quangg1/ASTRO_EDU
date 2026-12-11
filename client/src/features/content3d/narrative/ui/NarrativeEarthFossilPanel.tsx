@@ -3,8 +3,7 @@
 import { clsx } from 'clsx'
 import { Search, Sparkles } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { useSceneCommandStore } from '@/features/content3d/earth/public'
-import { getPhylumColor, getPhylumInfo } from '@/features/content3d/earth/lib/fossilPhyla'
+import { getPhylumColor, getPhylumInfo, useSceneCommandStore } from '@/features/content3d/earth/public'
 import type { Fossil } from '@/features/content3d/earth/lib/earthHistoryTypes'
 import { DetailShell, SectionTitle } from '@/features/content3d/narrative/ui/narrativeDetailShared'
 import { usePlanetNarrativeStore } from '@/features/content3d/narrative/stores/planetNarrativeStore'
@@ -32,6 +31,7 @@ export function NarrativeEarthFossilPanel() {
     setEarthRotationPaused,
     setFocusedFossil,
     setFossilDetailOpen,
+    phylumMetadata,
   } = useSceneCommandStore()
 
   const phyla = useMemo(() => {
@@ -134,9 +134,7 @@ export function NarrativeEarthFossilPanel() {
         {fossilsLoading ? (
           <p className="text-[11px] text-ds-subtle">Đang tải hóa thạch thời kỳ…</p>
         ) : !fossilStats || fossilStats.total <= 0 ? (
-          <p className="text-[11px] leading-relaxed text-ds-subtle">
-            Chưa có mẫu hóa thạch rõ trong khoảng thời gian này. Thử kéo timeline sang đại Hiển Sinh.
-          </p>
+          <FossilEmptyState timeMa={beat.timeMa} />
         ) : (
           <>
             <div className="mb-3 flex items-center gap-2 text-[11px] text-ds-muted">
@@ -153,7 +151,8 @@ export function NarrativeEarthFossilPanel() {
                 <div className="mb-3 flex flex-wrap gap-1.5">
                   {phyla.slice(0, 8).map(([phylum, count]) => {
                     const active = activePhylum === phylum
-                    const color = getPhylumColor(phylum)
+                    const color = getPhylumColor(phylum, phylumMetadata)
+                    const info = getPhylumInfo(phylum, phylumMetadata)
                     return (
                       <button
                         key={phylum}
@@ -164,9 +163,10 @@ export function NarrativeEarthFossilPanel() {
                           active ? 'bg-white/10 text-white' : 'border-ds-border text-ds-muted hover:bg-white/5',
                         )}
                         style={active ? { borderColor: color, boxShadow: `inset 0 0 0 1px ${color}55` } : undefined}
-                        title={getPhylumInfo(phylum)?.description}
+                        title={`${phylum} — ${info.description}`}
                       >
-                        {phylum} · {count}
+                        <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full align-middle" style={{ backgroundColor: color }} aria-hidden />
+                        {info.nameVi && info.nameVi !== 'Khác' ? info.nameVi : phylum} · {count}
                       </button>
                     )
                   })}
@@ -190,7 +190,7 @@ export function NarrativeEarthFossilPanel() {
                       )}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-[12px] font-medium text-slate-100">{f.name}</span>
+                        <span className="text-[12px] font-medium italic text-slate-100">{f.name}</span>
                         {f.maxMa != null ? (
                           <span className="shrink-0 text-[10px] tabular-nums text-ds-subtle">
                             {f.maxMa.toFixed(1)} Ma
@@ -198,7 +198,7 @@ export function NarrativeEarthFossilPanel() {
                         ) : null}
                       </div>
                       <p className="mt-0.5 text-[10px] text-ds-subtle">
-                        {f.phylum || 'Khác'}
+                        {f.phylum ? getPhylumInfo(f.phylum, phylumMetadata).nameVi || f.phylum : 'Khác'}
                         {f.paleoRegionName && f.paleoRegionName !== 'Không xác định'
                           ? ` · ${f.paleoRegionName}`
                           : ''}
@@ -218,4 +218,15 @@ export function NarrativeEarthFossilPanel() {
       </div>
     </DetailShell>
   )
+}
+
+/** Vì sao không có chấm hóa thạch — giải thích theo thời kỳ thay vì chỉ báo “trống”. */
+function FossilEmptyState({ timeMa }: { timeMa: number }) {
+  const text =
+    timeMa > 3600
+      ? 'Giai đoạn này chưa có sự sống được biết đến — và gần như không còn đá nguyên vẹn: vỏ Trái Đất cổ đã bị nóng chảy, va chạm và kiến tạo xóa gần hết.'
+      : timeMa > 600
+        ? 'Sự sống thời kỳ này chủ yếu là vi sinh vật thân mềm, hiếm khi hóa thạch. Dấu vết còn lại là stromatolite (đá nhiều lớp do thảm vi khuẩn tạo nên) và tín hiệu hóa học trong đá — cơ sở dữ liệu PBDB ở đây chủ yếu lưu động vật và thực vật từ kỷ Cambri trở đi.'
+        : 'Chưa tải được mẫu hóa thạch cho khoảng thời gian này (dữ liệu PBDB cần kết nối máy chủ). Thử lại sau hoặc chọn giai đoạn khác.'
+  return <p className="text-[11px] leading-relaxed text-ds-subtle">{text}</p>
 }

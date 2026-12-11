@@ -222,8 +222,43 @@ body.explore-cockpit-fullscreen [data-mobile-bottom-nav] {
   }
 }
 
-.explore-deep-history-shell--earth {
-  grid-template-columns: min(18rem, 28vw) minmax(0, 1fr) min(24rem, 34vw);
+/* Chỉ desktop — trước đây rule này nằm ngoài media query nên ghi đè bố cục 1 cột trên mobile. */
+@media (min-width: 901px) {
+  .explore-deep-history-shell--earth {
+    grid-template-columns: min(21rem, 29vw) minmax(0, 1fr) min(23rem, 31vw);
+  }
+}
+
+/* Màn hẹp: globe ở trên, bottom sheet có tab (ExplorePlanetHistoryOverlay), timeline dưới cùng. */
+.explore-deep-history-sheet {
+  grid-area: sheet;
+  pointer-events: auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .explore-deep-history-shell.explore-deep-history-shell--sheet {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'header'
+      'stage'
+      'sheet'
+      'dock';
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+}
+
+/* Dưới md có MobileBottomNav (fixed, ~4.25rem) — chừa chỗ để dock timeline không bị che. */
+@media (max-width: 767px) {
+  .explore-deep-history-shell {
+    bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+  }
+  body.explore-cockpit-fullscreen .explore-deep-history-shell {
+    bottom: 0;
+  }
 }
 
 /* Glass effect */

@@ -4,6 +4,9 @@ import { useEffect, useRef } from 'react'
 import { useAuthStore } from '@/features/auth/public'
 import { trackLearningPathBehavior } from '@/features/learning-path/public'
 import { usePlanetNarrativeStore } from '@/features/content3d/narrative/public'
+import { fossilSiteIdForReward, useSceneCommandStore } from '@/features/content3d/earth/public'
+
+const EARTH_ENTITY_ID = 'planet-earth'
 
 /** Khớp `DH_BEAT_DWELL_SEC_MIN` trên server — thời gian xem một beat trước khi thưởng. */
 const DH_BEAT_DWELL_SEC = 30
@@ -19,6 +22,8 @@ export function useDeepHistoryGemRewards(enabled: boolean) {
   const entityId = usePlanetNarrativeStore((s) => s.entityId)
   const currentBeat = usePlanetNarrativeStore((s) => s.currentBeat)
   const selectedSiteId = usePlanetNarrativeStore((s) => s.selectedSiteId)
+  const focusedFossil = useSceneCommandStore((s) => s.focusedFossil)
+  const fossilDetailOpen = useSceneCommandStore((s) => s.fossilDetailOpen)
 
   const beatTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const rewardedBeatsRef = useRef<Set<string>>(new Set())
@@ -80,4 +85,27 @@ export function useDeepHistoryGemRewards(enabled: boolean) {
       },
     })
   }, [enabled, userId, entityId, selectedSiteId])
+
+  /**
+   * Trái Đất: mở chi tiết một hóa thạch (bấm chấm trên globe hoặc chọn trong danh sách) = mở một
+   * “điểm” Lịch sử sâu. Site id theo ngành (fossil-phylum:<ngành>) — thưởng khám phá nhóm sinh vật
+   * mới, không theo từng mẫu PBDB. Server chặn trùng theo (entityId, siteId) + trần gem tuần.
+   */
+  const fossilSiteId =
+    entityId === EARTH_ENTITY_ID && fossilDetailOpen ? fossilSiteIdForReward(focusedFossil?.phylum) : null
+  useEffect(() => {
+    if (!enabled || !userId || !fossilSiteId) return
+    const siteKey = `${EARTH_ENTITY_ID}::${fossilSiteId}`
+    if (rewardedSitesRef.current.has(siteKey)) return
+    rewardedSitesRef.current.add(siteKey)
+    trackLearningPathBehavior({
+      eventName: 'deep_history_site_opened',
+      metadata: {
+        schemaVersion: 'deep_history_v1',
+        entityId: EARTH_ENTITY_ID,
+        siteId: fossilSiteId,
+        siteKind: 'fossil_phylum',
+      },
+    })
+  }, [enabled, userId, fossilSiteId])
 }

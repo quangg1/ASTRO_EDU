@@ -108,7 +108,7 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     waterCoverage: 0.05,
     dustOpacity: 0.45,
     volcanicGlow: 0.35,
-    environmentNoteVi: 'Bắn phá thiên thạch cuối (~3,9 Ga): va chạm dày, có thể mang nước băng.',
+    environmentNoteVi: 'Bắn phá thiên thạch muộn (~4,1–3,8 Ga, theo mẫu đá Apollo): va chạm dày, có thể mang thêm nước và chất hữu cơ.',
     compareNoteVi: 'Nhiệt bề mặt vẫn cao hơn hiện đại; O₂ vẫn ~0%.',
   },
   5: {
@@ -124,8 +124,8 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     waterCoverage: 0.25,
     dustOpacity: 0.25,
     volcanicGlow: 0.2,
-    environmentNoteVi: 'Đại dương lỏng đầu (~3,8 Ga, đại Cổ Sinh sớm); khí quyển giàu CO₂.',
-    compareNoteVi: 'Bắt đầu có nước lỏng khu trú — tiền đề cho sự sống sơ khai.',
+    environmentNoteVi: 'Đại dương phủ gần toàn cầu (~3,8 Ga, đầu Liên đại Thái Cổ); khí quyển giàu CO₂, không có O₂ tự do.',
+    compareNoteVi: 'Nước lỏng ổn định — tiền đề cho sự sống vi sinh sơ khai.',
   },
   6: {
     confidence: 'consensus',
@@ -140,8 +140,8 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     waterCoverage: 0.45,
     dustOpacity: 0.15,
     volcanicGlow: 0.15,
-    environmentNoteVi: 'Cyanobacteria (~3,5 Ga): quang hợp bắt đầu, O₂ vẫn rất thấp.',
-    compareNoteVi: 'O₂ ~0,1% — chưa có sự kiện oxy hóa lớn.',
+    environmentNoteVi: 'Stromatolite Pilbara (~3,48 Ga): thảm vi sinh vật; O₂ khí quyển vẫn gần như bằng 0.',
+    compareNoteVi: 'O₂ thấp hơn hiện nay hàng trăm nghìn lần — chưa có Sự kiện Oxy hóa Lớn.',
   },
   7: {
     confidence: 'consensus',
@@ -156,8 +156,8 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     waterCoverage: 0.55,
     dustOpacity: 0.1,
     volcanicGlow: 0.1,
-    environmentNoteVi: 'Sự kiện oxy hóa lớn (~2,4 Ga): O₂ tích tụ, đại tuyệt chủng kỵ khí.',
-    compareNoteVi: 'CO₂ giảm mạnh so với đại Cổ Sinh; khí quyển tiến gần hơn tới hiện đại.',
+    environmentNoteVi: 'Sự kiện Oxy hóa Lớn (~2,4 Ga): O₂ bắt đầu tích tụ lâu dài; khủng hoảng với nhiều vi sinh vật kỵ khí.',
+    compareNoteVi: 'O₂ mới đạt vài phần trăm so với ngày nay; metan giảm góp phần gây băng hà Huronian.',
   },
   8: {
     confidence: 'consensus',
@@ -166,13 +166,13 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     dayLengthHours: 21,
     surfaceTempMinC: -35,
     surfaceTempMaxC: 5,
-    surfacePressureRepresentativePa: 12_000,
+    surfacePressureRepresentativePa: 100_000,
     surfacePressureBasis: 'model_range',
     atmosphereThickness: 0.12,
     waterCoverage: 0.15,
     dustOpacity: 0.05,
     volcanicGlow: 0,
-    environmentNoteVi: 'Trái Đất quả cầu tuyết (~700 Ma, kỳ Băng hà): băng toàn cầu, O₂ ~5%.',
+    environmentNoteVi: 'Trái Đất quả cầu tuyết (~717–635 Ma, kỷ Cryogen): băng lan tới gần xích đạo.',
     compareNoteVi: 'Nhiệt trung bình thấp; đại dương bị đóng băng phần lớn.',
   },
   9: {
@@ -188,7 +188,7 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     waterCoverage: 0.72,
     dustOpacity: 0.02,
     volcanicGlow: 0,
-    environmentNoteVi: 'Kỳ Cambri (~540 Ma): O₂ ~12%, đa dạng sinh học bùng nổ.',
+    environmentNoteVi: 'Kỷ Cambri (~539 Ma): O₂ ~12% (ước), đa dạng động vật bùng nổ trong biển.',
     compareNoteVi: 'Áp suất ~1 bar (MNBC); khí quyển có thể nhận biết với hiện đại.',
   },
   10: {
@@ -204,7 +204,7 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     waterCoverage: 0.75,
     dustOpacity: 0.02,
     volcanicGlow: 0,
-    environmentNoteVi: 'Kỳ Ordovi (~450 Ma): O₂ ~14%, sinh vật biển đa dạng.',
+    environmentNoteVi: 'Kỷ Ordovic (~450 Ma): O₂ ~14% (ước), sinh vật biển đa dạng.',
     compareNoteVi: 'Gần điều kiện khí quyển hiện đại về áp suất.',
   },
   11: {
@@ -220,7 +220,7 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     waterCoverage: 0.7,
     dustOpacity: 0.02,
     volcanicGlow: 0,
-    environmentNoteVi: 'Kỳ Devon (~380 Ma): O₂ ~21%, cá và thực vật trên cạn.',
+    environmentNoteVi: 'Kỷ Devon (~380 Ma): cá đa dạng, rừng cây đầu tiên trên cạn.',
     compareNoteVi: 'Rừng sơ khai; CO₂ ~2200 ppm (cao hơn hiện đại).',
   },
   12: {
@@ -236,7 +236,7 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     waterCoverage: 0.68,
     dustOpacity: 0.02,
     volcanicGlow: 0,
-    environmentNoteVi: 'Kỳ Than Đá (~320 Ma): O₂ ~35%, rừng than đá.',
+    environmentNoteVi: 'Kỷ Than Đá (~320 Ma): O₂ có thể ~30–35% (ước), rừng đầm lầy than đá.',
     compareNoteVi: 'O₂ cao kỷ lục đại Hiển Sinh; CO₂ thấp ~800 ppm.',
   },
   13: {
@@ -268,7 +268,7 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     waterCoverage: 0.7,
     dustOpacity: 0.03,
     volcanicGlow: 0.05,
-    environmentNoteVi: 'Kỳ Tam Điệp (~230 Ma): khủng long sơ khai, siêu lục địa Pangea.',
+    environmentNoteVi: 'Kỷ Tam Điệp (~230 Ma): khủng long sơ khai, siêu lục địa Pangaea.',
     compareNoteVi: 'CO₂ ~1750 ppm — ấm hơn hiện đại.',
   },
   15: {
@@ -284,7 +284,7 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     waterCoverage: 0.72,
     dustOpacity: 0.02,
     volcanicGlow: 0,
-    environmentNoteVi: 'Kỳ Jura (~150 Ma): O₂ ~26%, khí hậu ấm đồng nhất.',
+    environmentNoteVi: 'Kỷ Jura (~150 Ma): khí hậu ấm, ẩm; Pangaea tách dần.',
     compareNoteVi: 'Thời hoàng kim khủng long; ngày ~23 giờ.',
   },
   16: {
@@ -300,7 +300,7 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     waterCoverage: 0.74,
     dustOpacity: 0.02,
     volcanicGlow: 0,
-    environmentNoteVi: 'Kỳ Phấn trắng (~100 Ma): O₂ ~30%, khí hậu nhiệt đới rộng.',
+    environmentNoteVi: 'Kỷ Phấn Trắng (~100 Ma): khí hậu nóng, mực nước biển rất cao.',
     compareNoteVi: 'CO₂ ~1700 ppm trước sự kiện Chicxulub.',
   },
   17: {
@@ -316,7 +316,7 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     waterCoverage: 0.6,
     dustOpacity: 0.35,
     volcanicGlow: 0.25,
-    environmentNoteVi: 'Thiên thạch Chicxulub (~66 Ma): bụi/vụn che phủ, mùa đông va chạm.',
+    environmentNoteVi: 'Va chạm Chicxulub (~66 Ma): bụi và sol khí lưu huỳnh che nắng — mùa đông va chạm.',
     compareNoteVi: 'Tuyệt chủng khủng long phi chim; khí quyển tạm thời giàu aerosol.',
   },
   18: {
@@ -332,8 +332,8 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     waterCoverage: 0.76,
     dustOpacity: 0.02,
     volcanicGlow: 0,
-    environmentNoteVi: 'Kỳ Cổ Tân (~50 Ma): thú có vú đa dạng hóa sau K–Pg.',
-    compareNoteVi: 'CO₂ ~1000 ppm — ấm hơn kỳ Holocene.',
+    environmentNoteVi: 'Kỷ Paleogen (~50 Ma, thế Eocen): thú có vú đa dạng hóa sau K–Pg.',
+    compareNoteVi: 'CO₂ ~1000 ppm — ấm hơn nhiều so với thế Holocen.',
   },
   19: {
     confidence: 'consensus',
@@ -348,7 +348,7 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     waterCoverage: 0.78,
     dustOpacity: 0.02,
     volcanicGlow: 0,
-    environmentNoteVi: 'Kỳ Tân Tân (~10 Ma): đồng cỏ, tiền nhân ở châu Phi.',
+    environmentNoteVi: 'Kỷ Neogen (~10 Ma, thế Miocen): đồng cỏ lan rộng, khí hậu nguội dần.',
     compareNoteVi: 'CO₂ ~350 ppm — gần mức tiền công nghiệp.',
   },
   20: {
@@ -364,8 +364,8 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     waterCoverage: 0.55,
     dustOpacity: 0.04,
     volcanicGlow: 0,
-    environmentNoteVi: 'Kỳ Pleistocene (~20 ka): băng hà, Homo sapiens.',
-    compareNoteVi: 'CO₂ ~200 ppm — thấp hơn tiền công nghiệp.',
+    environmentNoteVi: 'Thế Pleistocen (~20 nghìn năm): cực đại băng hà cuối, Homo sapiens.',
+    compareNoteVi: 'CO₂ ~190 ppm — thấp hơn mức tiền công nghiệp (~280 ppm).',
   },
   21: {
     confidence: 'consensus',
@@ -380,7 +380,7 @@ export const EARTH_STAGE_TELEMETRY: Record<number, EarthStageTelemetry> = {
     waterCoverage: 0.71,
     dustOpacity: 0.02,
     volcanicGlow: 0,
-    environmentNoteVi: 'Kỳ Holocene / hiện đại: O₂ ~21%, CO₂ ~420 ppm (2020s).',
+    environmentNoteVi: 'Thế Holocen / hiện đại: O₂ ~21%, CO₂ ~420 ppm (thập niên 2020).',
     compareNoteVi: 'Áp suất bề mặt ~101 325 Pa (MNBC) — chuẩn so sánh trong app.',
   },
 }

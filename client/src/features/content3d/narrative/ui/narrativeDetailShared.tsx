@@ -75,7 +75,7 @@ export function StatRow({ label, value, accent }: { label: string; value: string
 export function SectionTitle({ children, accent }: { children: ReactNode; accent: string }) {
   return (
     <h3
-      className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em]"
+      className="mb-3 mt-4 text-[10px] font-semibold uppercase tracking-[0.18em] first:mt-0"
       style={{ color: accent }}
     >
       {children}

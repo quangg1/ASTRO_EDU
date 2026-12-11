@@ -8,6 +8,7 @@ import { DEFAULT_WESTERN_SKY_TARGET_ID } from '@/features/explore/public'
 import type { ExploreSceneMode } from './types'
 
 const DEFAULT_SKY_TARGET = DEFAULT_WESTERN_SKY_TARGET_ID
+const EARTH_HISTORY_ENTITY_ID = 'planet-earth'
 
 export function useExploreModeState() {
   const router = useRouter()
@@ -45,7 +46,12 @@ export function useExploreModeState() {
 
   const entityFromUrl = useMemo(() => searchParams.get('entity')?.trim() || null, [searchParams])
 
-  const [earthHistoryOpen, setEarthHistoryOpen] = useState(!!stageTime)
+  /**
+   * Chế độ Earth cũ (`?stage=` → ExploreEarthOverlay) đã gộp vào Lịch sử sâu Trái Đất:
+   * `?stage=<Ma>` được chuyển thành `?history=1&entity=planet-earth&stage=<Ma>` (effect bên dưới) và
+   * useExplorePlanetHistoryMode chọn beat gần nhất theo tuổi. State giữ lại để không đổi API của trang.
+   */
+  const [earthHistoryOpen, setEarthHistoryOpen] = useState(false)
   const [showcaseMenuOpen, setShowcaseMenuOpen] = useState(false)
   const [showcaseActiveItemId, setShowcaseActiveItemId] = useState('planet-earth')
   const [skyActiveTargetId, setSkyActiveTargetId] = useState(DEFAULT_SKY_TARGET)
@@ -53,12 +59,26 @@ export function useExploreModeState() {
   const [skySceneHighlightId, setSkySceneHighlightId] = useState<string | null>(null)
   const [selectedSolarPlanetIndex, setSelectedSolarPlanetIndex] = useState<number | null>(2)
 
+  /** `?stage=` (link cũ, agent tool, bài học) → mở Lịch sử sâu Trái Đất tại mốc gần nhất. */
+  const legacyStageRedirect =
+    stageParam != null && stageParam !== '' && Number.isFinite(stageTime) && !historyEntityFromUrl
+
+  useEffect(() => {
+    if (!legacyStageRedirect) return
+    setPlanetHistoryPendingId(EARTH_HISTORY_ENTITY_ID)
+    setShowcaseActiveItemId(EARTH_HISTORY_ENTITY_ID)
+    const next = new URLSearchParams(searchParams.toString())
+    next.set('view', 'solar')
+    next.set('entity', EARTH_HISTORY_ENTITY_ID)
+    next.set('history', '1')
+    next.delete('target')
+    next.delete('beat')
+    router.replace(`${pathname}?${next.toString()}`, { scroll: false })
+  }, [legacyStageRedirect, pathname, router, searchParams])
+
   useEffect(() => {
     if (historyEntityFromUrl) {
       setPlanetHistoryPendingId(null)
-    }
-    if (stageParam != null && stageParam !== '') {
-      setEarthHistoryOpen(true)
     }
     if (historyEntityFromUrl) {
       setShowcaseActiveItemId(historyEntityFromUrl)
@@ -135,6 +155,7 @@ export function useExploreModeState() {
     next.delete('history')
     next.delete('beat')
     next.delete('pin')
+    next.delete('stage')
     router.replace(`${pathname}?${next.toString()}`, { scroll: false })
   }, [pathname, router, searchParams])
 

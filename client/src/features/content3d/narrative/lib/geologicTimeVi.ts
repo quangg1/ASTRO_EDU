@@ -3,46 +3,75 @@
  * Hỗ trợ cả khóa ICS tiếng Anh (DB/legacy) và chuỗi đã Việt hóa.
  */
 
+/**
+ * Quy ước tiếng Việt: Liên đại (eon) › Đại (era) › Kỷ (period) › Thế (epoch).
+ * Bản cũ dùng nhầm “Đại” cho liên đại, “Kỷ” cho đại và “Kỳ” cho kỷ — các chuỗi cũ đó (có thể
+ * còn trong DB do Studio lưu) được ánh xạ sang tên đúng ở đây.
+ */
 const EON_VI: Record<string, string> = {
-  Hadean: 'Đại Hadean',
-  Archean: 'Đại Cổ Sinh',
-  Proterozoic: 'Đại Tiền Sinh',
-  Phanerozoic: 'Đại Hiển Sinh',
-  'Đại Hadean': 'Đại Hadean',
-  'Đại Cổ Sinh': 'Đại Cổ Sinh',
-  'Đại Tiền Sinh': 'Đại Tiền Sinh',
-  'Đại Hiển Sinh': 'Đại Hiển Sinh',
+  Hadean: 'Liên đại Hỏa Thành',
+  Archean: 'Liên đại Thái Cổ',
+  Archaean: 'Liên đại Thái Cổ',
+  Proterozoic: 'Liên đại Nguyên Sinh',
+  Phanerozoic: 'Liên đại Hiển Sinh',
+  // Nhãn legacy (sai cấp / sai tên) → nhãn đúng
+  'Đại Hadean': 'Liên đại Hỏa Thành',
+  'Đại Cổ Sinh': 'Liên đại Thái Cổ',
+  'Đại Tiền Sinh': 'Liên đại Nguyên Sinh',
+  'Đại Hiển Sinh': 'Liên đại Hiển Sinh',
   'Sao Hỏa': 'Sao Hỏa',
 }
 
 const ERA_VI: Record<string, string> = {
-  Neoproterozoic: 'Kỷ Tân Tiền Sinh',
-  Paleozoic: 'Kỷ Cổ Sinh',
-  Mesozoic: 'Kỷ Trung Sinh',
-  Cenozoic: 'Kỷ Tân Sinh',
-  'Kỷ Tân Tiền Sinh': 'Kỷ Tân Tiền Sinh',
-  'Kỷ Cổ Sinh': 'Kỷ Cổ Sinh',
-  'Kỷ Trung Sinh': 'Kỷ Trung Sinh',
-  'Kỷ Tân Sinh': 'Kỷ Tân Sinh',
+  Eoarchean: 'Đại Thái Cổ sớm',
+  Paleoarchean: 'Đại Cổ Thái Cổ',
+  Mesoarchean: 'Đại Trung Thái Cổ',
+  Neoarchean: 'Đại Tân Thái Cổ',
+  Paleoproterozoic: 'Đại Cổ Nguyên Sinh',
+  Mesoproterozoic: 'Đại Trung Nguyên Sinh',
+  Neoproterozoic: 'Đại Tân Nguyên Sinh',
+  Paleozoic: 'Đại Cổ Sinh',
+  Mesozoic: 'Đại Trung Sinh',
+  Cenozoic: 'Đại Tân Sinh',
+  'Kỷ Tân Tiền Sinh': 'Đại Tân Nguyên Sinh',
+  'Kỷ Cổ Sinh': 'Đại Cổ Sinh',
+  'Kỷ Trung Sinh': 'Đại Trung Sinh',
+  'Kỷ Tân Sinh': 'Đại Tân Sinh',
   'Thời đại thám hiểm': 'Thời đại thám hiểm',
   'Thời đại rover': 'Thời đại rover',
 }
 
+const EPOCH_VI: Record<string, string> = {
+  Paleocene: 'Thế Paleocen',
+  Eocene: 'Thế Eocen',
+  Oligocene: 'Thế Oligocen',
+  Miocene: 'Thế Miocen',
+  Pliocene: 'Thế Pliocen',
+  Pleistocene: 'Thế Pleistocen',
+  Holocene: 'Thế Holocen',
+}
+
 const PERIOD_VI: Record<string, string> = {
-  Cryogenian: 'Kỳ Băng hà',
-  Cambrian: 'Kỳ Cambri',
-  Ordovician: 'Kỳ Ordovi',
-  Devonian: 'Kỳ Devon',
-  Carboniferous: 'Kỳ Than Đá',
-  Permian: 'Kỳ Permi',
-  Triassic: 'Kỳ Tam Điệp',
-  Jurassic: 'Kỳ Jura',
-  Cretaceous: 'Kỳ Phấn trắng',
-  Paleogene: 'Kỳ Cổ Tân',
-  Neogene: 'Kỳ Tân Tân',
-  Quaternary: 'Kỳ Đệ Tứ',
-  Pleistocene: 'Kỳ Pleistocene',
-  Holocene: 'Kỳ Holocene',
+  Tonian: 'Kỷ Tony',
+  Cryogenian: 'Kỷ Cryogen',
+  Ediacaran: 'Kỷ Ediacara',
+  Cambrian: 'Kỷ Cambri',
+  Ordovician: 'Kỷ Ordovic',
+  Silurian: 'Kỷ Silur',
+  Devonian: 'Kỷ Devon',
+  Carboniferous: 'Kỷ Than Đá',
+  Mississippian: 'Kỷ Than Đá (Mississippi)',
+  Pennsylvanian: 'Kỷ Than Đá (Pennsylvania)',
+  Permian: 'Kỷ Permi',
+  Triassic: 'Kỷ Tam Điệp',
+  Jurassic: 'Kỷ Jura',
+  Cretaceous: 'Kỷ Phấn Trắng',
+  Paleogene: 'Kỷ Paleogen',
+  Tertiary: 'Kỷ Đệ Tam (cũ)',
+  Neogene: 'Kỷ Neogen',
+  Quaternary: 'Kỷ Đệ Tứ',
+  Pleistocene: 'Thế Pleistocen',
+  Holocene: 'Thế Holocen',
   'Hình thành sớm': 'Hình thành sớm',
   'Kỷ Noachian': 'Kỷ Noachian',
   'Kỷ Noachian muộn': 'Kỷ Noachian muộn',
@@ -51,18 +80,19 @@ const PERIOD_VI: Record<string, string> = {
   'Quỹ đạo & quan sát': 'Quỹ đạo & quan sát',
   'Curiosity tại Gale': 'Curiosity tại Gale',
   'Perseverance tại Jezero': 'Perseverance tại Jezero',
-  'Kỳ Băng hà': 'Kỳ Băng hà',
-  'Kỳ Cambri': 'Kỳ Cambri',
-  'Kỳ Ordovi': 'Kỳ Ordovi',
-  'Kỳ Devon': 'Kỳ Devon',
-  'Kỳ Than Đá': 'Kỳ Than Đá',
-  'Kỳ Permi': 'Kỳ Permi',
-  'Kỳ Tam Điệp': 'Kỳ Tam Điệp',
-  'Kỳ Jura': 'Kỳ Jura',
-  'Kỳ Phấn trắng': 'Kỳ Phấn trắng',
-  'Kỳ Cổ Tân': 'Kỳ Cổ Tân',
-  'Kỳ Tân Tân': 'Kỳ Tân Tân',
-  'Kỳ Đệ Tứ': 'Kỳ Đệ Tứ',
+  // Nhãn legacy “Kỳ …” → “Kỷ …”
+  'Kỳ Băng hà': 'Kỷ Cryogen',
+  'Kỳ Cambri': 'Kỷ Cambri',
+  'Kỳ Ordovi': 'Kỷ Ordovic',
+  'Kỳ Devon': 'Kỷ Devon',
+  'Kỳ Than Đá': 'Kỷ Than Đá',
+  'Kỳ Permi': 'Kỷ Permi',
+  'Kỳ Tam Điệp': 'Kỷ Tam Điệp',
+  'Kỳ Jura': 'Kỷ Jura',
+  'Kỳ Phấn trắng': 'Kỷ Phấn Trắng',
+  'Kỳ Cổ Tân': 'Kỷ Paleogen',
+  'Kỳ Tân Tân': 'Kỷ Neogen',
+  'Kỳ Đệ Tứ': 'Kỷ Đệ Tứ',
 }
 
 export function geologicEonVi(eon: string | null | undefined): string | null {
@@ -83,7 +113,13 @@ export function geologicPeriodVi(period: string | null | undefined): string | nu
   return PERIOD_VI[key] ?? key
 }
 
-/** Chuỗi phân vị cho panel — Đại · Kỷ · Kỳ. */
+export function geologicEpochVi(epoch: string | null | undefined): string | null {
+  if (!epoch?.trim()) return null
+  const key = epoch.trim()
+  return EPOCH_VI[key] ?? key
+}
+
+/** Chuỗi phân vị cho panel — Liên đại · Đại · Kỷ · Thế. */
 export function formatGeologicLabelVi(parts: {
   eon?: string | null
   era?: string | null
@@ -94,7 +130,7 @@ export function formatGeologicLabelVi(parts: {
     geologicEonVi(parts.eon),
     geologicEraVi(parts.era),
     geologicPeriodVi(parts.period),
-    parts.epoch?.trim() || null,
+    geologicEpochVi(parts.epoch),
   ]
     .filter(Boolean)
     .join(' · ')

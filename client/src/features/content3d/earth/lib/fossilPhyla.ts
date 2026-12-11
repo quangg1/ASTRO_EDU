@@ -13,7 +13,7 @@ export interface PhylumInfo {
 export const PHYLUM_INFO: Record<string, PhylumInfo> = {
   Arthropoda: {
     nameVi: 'Động vật Chân khớp',
-    description: 'Bao gồm côn trùng, giáp xác, nhện, trilobite. Có bộ xương ngoài và chân đốt.',
+    description: 'Côn trùng, giáp xác, nhện và bọ ba thùy (trilobite). Có bộ xương ngoài và chân phân đốt.',
     color: '#ff6b6b',
   },
   Mollusca: {
@@ -37,33 +37,33 @@ export const PHYLUM_INFO: Record<string, PhylumInfo> = {
     color: '#a55eea',
   },
   Cnidaria: {
-    nameVi: 'Động vật Thích ty',
-    description: 'San hô, sứa, hải quỳ. Cơ thể đơn giản, có tế bào gai.',
+    nameVi: 'Ruột khoang (Thích ty bào)',
+    description: 'San hô, sứa, hải quỳ. Cơ thể đơn giản, có tế bào gai để bắt mồi.',
     color: '#ff9ff3',
   },
   Bryozoa: {
-    nameVi: 'Động vật Rêu',
-    description: 'Colony nhỏ bám đáy biển, dạng rêu. Phổ biến từ Ordovician.',
+    nameVi: 'Động vật Hình rêu',
+    description: 'Sống thành tập đoàn nhỏ bám đáy biển, trông như rêu. Phổ biến từ kỷ Ordovic.',
     color: '#26de81',
   },
   Porifera: {
     nameVi: 'Động vật Thân lỗ',
-    description: 'Bọt biển. Cơ thể đơn bào đơn giản, lọc nước.',
+    description: 'Bọt biển — động vật đa bào đơn giản nhất, không có mô thật sự, sống bằng cách lọc nước.',
     color: '#00b894',
   },
   Foraminifera: {
     nameVi: 'Trùng lỗ',
-    description: 'Động vật đơn bào có vỏ, thường vỏ đá vôi. Chỉ thị môi trường cổ.',
+    description: 'Sinh vật đơn bào (nguyên sinh) có vỏ, thường bằng đá vôi. Dùng để suy ra nhiệt độ và môi trường biển cổ.',
     color: '#fd79a8',
   },
   Radiolaria: {
     nameVi: 'Trùng phóng xạ',
-    description: 'Động vật đơn bào với bộ xương silica. Sống trôi nổi ở biển.',
+    description: 'Sinh vật đơn bào (nguyên sinh) có bộ xương silica, trôi nổi ở biển.',
     color: '#e17055',
   },
   Angiospermae: {
     nameVi: 'Thực vật Hạt kín',
-    description: 'Thực vật có hoa, hạt nằm trong quả. Xuất hiện từ kỷ Creta.',
+    description: 'Thực vật có hoa, hạt nằm trong quả. Lan rộng từ kỷ Phấn Trắng.',
     color: '#55efc4',
   },
   Pteridophyta: {
@@ -73,13 +73,48 @@ export const PHYLUM_INFO: Record<string, PhylumInfo> = {
   },
   Hemichordata: {
     nameVi: 'Động vật Nửa dây sống',
-    description: 'Nhóm gần Chordata, sống biển. Ví dụ: acorn worm.',
+    description: 'Họ hàng gần của động vật có dây sống, sống ở biển (giun đầu mũi tên, bút đá — graptolite).',
     color: '#fab1a0',
   },
   Nematoda: {
     nameVi: 'Giun tròn',
     description: 'Giun tròn, ký sinh hoặc tự do. Ít hóa thạch do cơ thể mềm.',
     color: '#dfe6e9',
+  },
+  Tracheophyta: {
+    nameVi: 'Thực vật có mạch',
+    description: 'Thực vật có mạch dẫn nước: dương xỉ, cây hạt trần, cây có hoa. Lên cạn từ kỷ Silur–Devon.',
+    color: '#34d399',
+  },
+  Bryophyta: {
+    nameVi: 'Rêu',
+    description: 'Thực vật nhỏ không có mạch dẫn, thuộc nhóm lên cạn sớm nhất.',
+    color: '#86efac',
+  },
+  Annelida: {
+    nameVi: 'Giun đốt',
+    description: 'Giun nhiều đốt như giun đất, rươi. Ít hóa thạch vì thân mềm, chủ yếu để lại ống và dấu vết.',
+    color: '#fca5a5',
+  },
+  Cyanobacteria: {
+    nameVi: 'Vi khuẩn lam',
+    description: 'Vi khuẩn quang hợp tạo oxy; xây nên stromatolite. Thủ phạm của Sự kiện Oxy hóa Lớn.',
+    color: '#22d3ee',
+  },
+  Chlorophyta: {
+    nameVi: 'Tảo lục',
+    description: 'Tảo xanh — họ hàng của tổ tiên thực vật trên cạn.',
+    color: '#4ade80',
+  },
+  Rhodophyta: {
+    nameVi: 'Tảo đỏ',
+    description: 'Tảo đỏ, nhiều loài tiết đá vôi góp phần xây rạn.',
+    color: '#f472b6',
+  },
+  Retaria: {
+    nameVi: 'Trùng lỗ & trùng phóng xạ',
+    description: 'Nhóm sinh vật đơn bào có vỏ (trùng lỗ, trùng phóng xạ) — vi hóa thạch phổ biến trong trầm tích biển.',
+    color: '#fd79a8',
   },
   default: {
     nameVi: 'Khác',
@@ -108,4 +143,13 @@ export function getPhylumInfo(phylum: string, metadata?: PhylumMetadataMap): Phy
     }
   }
   return PHYLUM_INFO[phylum] ?? { ...PHYLUM_INFO.default, nameVi: phylum || 'Chưa xác định' }
+}
+
+/** Tên tiếng Việt ngắn của ngành, kèm tên khoa học nếu khác: "Chân khớp (Arthropoda)". */
+export function phylumNameVi(phylum: string | null | undefined, metadata?: PhylumMetadataMap): string {
+  const key = String(phylum ?? '').trim()
+  if (!key) return 'Chưa xác định'
+  const info = getPhylumInfo(key, metadata)
+  if (!info.nameVi || info.nameVi === key) return key
+  return `${info.nameVi} (${key})`
 }

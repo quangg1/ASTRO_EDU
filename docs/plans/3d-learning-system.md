@@ -11,7 +11,7 @@ Tài liệu gói toàn bộ stack Explore 3D hiện tại, cách nó nối với
 | Chế độ | URL / trigger | Scene 3D | Panel UI | Gem |
 |--------|---------------|----------|----------|-----|
 | **Showcase** | Mặc định | `ShowcaseScene` — hệ Mặt Trời, quỹ đạo JPL | `ShowcaseEntityPanel` + menu danh mục | Earn discovery (+5), spend story/orbit (chưa gate 3D) |
-| **Earth fossil** | `?stage=` | `EarthScene` — timeline địa chất | `earth/ui/*` | Không earn DH (mode cũ) |
+| **Earth fossil** (đã gộp) | `?stage=<Ma>` | → chuyển sang Lịch sử sâu Trái Đất, beat gần nhất (`useExploreModeState` + `useExplorePlanetHistoryMode`) | — | như Lịch sử sâu |
 | **Lịch sử sâu** | `?history=1&entity=` | Earth: `EarthScene` + beat; khác: `PlanetHistoryScene` | `ExplorePlanetHistoryOverlay` + narrative dock | Earn beat (+4) / site (+2) — xem §5 |
 
 Orchestration: `useExplorePage` → `ExplorePageContent` → `ExploreSceneCanvas` + overlay theo `sceneMode`.
@@ -88,7 +88,7 @@ Nút story/orbit trên panel đã **khôi phục** (`ShowcaseEntityPanel` + `sho
 
 Client: `useDeepHistoryGemRewards` → `trackLearningPathBehavior` → `POST /learning-path/events/batch` → `rewardEngine`.
 
-**Gap Earth:** click hóa thạch chưa emit `deep_history_site_opened` — cần map fossil → siteId (Phase C).
+**Earth:** mở chi tiết hóa thạch trong Lịch sử sâu Trái Đất emit `deep_history_site_opened` với `siteId = fossil-phylum:<ngành>` (một lần mỗi ngành — không theo từng mẫu PBDB, tránh cày gem). Xem `fossilSiteIdForReward` + `useDeepHistoryGemRewards`.
 
 ---
 
@@ -110,8 +110,8 @@ Client: `useDeepHistoryGemRewards` → `trackLearningPathBehavior` → `POST /le
 ### Phase A — Ổn định nền (1–2 tuần)
 
 - [ ] Việt hóa nhãn 3D trên canvas (planet `nameVi` nếu có)
-- [ ] Hint earn trên header Lịch sử sâu: *“Ở lại giai đoạn 30s → +4 Gem”*
-- [ ] Wire Earth fossil click → `deep_history_site_opened`
+- [x] Hint earn trên header Lịch sử sâu: *“Ở lại giai đoạn 30s → +4 Gem”* (chỉ khi đăng nhập)
+- [x] Wire Earth fossil click → `deep_history_site_opened` (theo ngành)
 - [ ] Test E2E: DH dwell → toast + balance `/gem`
 - [ ] Gom import `@/lib/showcaseEntities` → `@/features/content3d/showcase` (bỏ shim deprecated)
 
@@ -148,7 +148,8 @@ Quy trình authoring:
 
 ### Phase E — Deduplicate Earth paths (tùy chọn)
 
-Hai entry Earth (`?stage=` fossil vs `?history=1` Lịch sử sâu) — cân nhắc redirect fossil cũ → Lịch sử sâu Earth hoặc gộp store.
+- [x] `?stage=<Ma>` redirect → `?history=1&entity=planet-earth&beat=<id>` (beat gần nhất theo tuổi). Link agent/LP cũ vẫn chạy.
+- [ ] Xoá nhánh `sceneMode === 'earth'` + `ExploreEarthOverlay` trong `ExplorePageContent.tsx` (giờ không còn đường vào), rồi xoá `earth/ui/{Timeline,InfoPanel,Controls}` + scene `earth` trong `exploreSceneRegistry` nếu không còn consumer.
 
 ---
 
@@ -176,3 +177,4 @@ Hai entry Earth (`?stage=` fossil vs `?history=1` Lịch sử sâu) — cân nh�
 | Ngày | Nội dung |
 |------|----------|
 | 2026-05-29 | Tạo doc; dead code pass; Việt hóa panel mặc định; ẩn unlock story/orbit |
+| 2026-12-11 | Earth: gộp `?stage=` vào Lịch sử sâu; timeline thang thật + 5 đại tuyệt chủng + mốc then chốt; panel “Điều gì đã thay đổi?”; nhãn hóa thạch tiếng Việt + emit DH site; sửa phân vị (Liên đại/Đại/Kỷ); bố cục mobile dạng bottom sheet |

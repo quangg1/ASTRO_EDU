@@ -32,7 +32,35 @@ export {
   getIconicOrganismsForStage,
 } from './lib/iconicOrganisms'
 export type { IconicOrganism } from './lib/iconicOrganisms'
-export { PHYLUM_INFO, getPhylumColor, getPhylumInfo } from './lib/fossilPhyla'
+export { PHYLUM_INFO, getPhylumColor, getPhylumInfo, phylumNameVi } from './lib/fossilPhyla'
+export {
+  EARTH_AGE_MA,
+  GEO_EONS,
+  GEO_ERAS,
+  GEO_PERIODS,
+  KEY_EARTH_EVENTS,
+  EVENT_KIND_META,
+  eonAtMa,
+  eonForStage,
+  eraAtMa,
+  periodAtMa,
+  trueScaleFraction,
+  earthDayClockLabel,
+  formatAgeVi,
+  beatAxisPosition,
+  nearestBeatIndexByMa,
+  eventsForBeatSpan,
+  moonDistanceKmEstimate,
+  geoUnitNameViFromEn,
+} from './lib/geologicTimeScale'
+export type { GeoUnit, EarthKeyEvent, EarthEventKind } from './lib/geologicTimeScale'
+export {
+  EARTH_STAGE_EXPLAINERS,
+  EARTH_CHANGE_ASPECT_META,
+  getEarthStageExplainer,
+} from './lib/earthStageChanges'
+export type { EarthStageExplainer, EarthChangeAspect } from './lib/earthStageChanges'
+export { fossilEnvironmentVi, fossilSiteIdForReward } from './lib/fossilLabelsVi'
 export type { PhylumInfo, PhylumMetadataMap } from './lib/fossilPhyla'
 export { Timeline } from './ui/Timeline'
 export { InfoPanel } from './ui/InfoPanel'

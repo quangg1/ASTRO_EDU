@@ -1,7 +1,9 @@
 'use client'
 
 import { useEffect, useMemo, useRef } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
 import { usePlanetNarrativeStore } from '@/features/content3d/narrative/public'
+import { nearestBeatIndexByMa } from '@/features/content3d/earth/public'
 import { resolveLessonsForNarrativeEntity } from '@/features/content3d/showcase/public'
 import { useLearningPath } from '@/features/learning-path/public'
 import type { ReadonlyURLSearchParams } from 'next/navigation'
@@ -22,6 +24,8 @@ export function useExplorePlanetHistoryMode(
   const appliedHistoryFocusRef = useRef<string | null>(null)
   const historyLoadStartedRef = useRef(false)
   const { modules, concepts } = useLearningPath()
+  const router = useRouter()
+  const pathname = usePathname()
 
   useEffect(() => {
     if (!planetHistoryOpen || !planetHistoryEntityId) {
@@ -53,10 +57,30 @@ export function useExplorePlanetHistoryMode(
     if (!planetHistoryOpen || narrativeLoading || narrativeBeats.length === 0) return
     const beatRaw = searchParams.get('beat')
     const pinRaw = searchParams.get('pin')?.trim() || null
-    const key = `${planetHistoryEntityId}:${beatRaw ?? ''}:${pinRaw ?? ''}`
+    const stageRaw = searchParams.get('stage')
+    const key = `${planetHistoryEntityId}:${beatRaw ?? ''}:${pinRaw ?? ''}:${stageRaw ?? ''}`
     if (appliedHistoryFocusRef.current === key) return
     if (beatRaw == null) {
+      // Deep-link cũ `?stage=<Ma>` (Earth): chọn mốc gần nhất theo tuổi rồi đổi URL sang `beat=`.
+      const stageMa = stageRaw != null ? parseFloat(stageRaw) : NaN
+      if (planetHistoryEntityId !== 'planet-earth' || !Number.isFinite(stageMa)) {
+        appliedHistoryFocusRef.current = key
+        return
+      }
+      const store = usePlanetNarrativeStore.getState()
+      if (store.entityId !== planetHistoryEntityId) return
       appliedHistoryFocusRef.current = key
+      const idx = nearestBeatIndexByMa(
+        store.beats.map((b) => b.timeMa),
+        stageMa,
+      )
+      const target = store.beats[idx]
+      if (!target) return
+      store.setBeatIndex(idx)
+      const next = new URLSearchParams(searchParams.toString())
+      next.delete('stage')
+      next.set('beat', String(target.id))
+      router.replace(`${pathname}?${next.toString()}`, { scroll: false })
       return
     }
     const beatId = parseInt(beatRaw, 10)
@@ -70,6 +94,8 @@ export function useExplorePlanetHistoryMode(
     narrativeBeats.length,
     searchParams,
     focusBeatAndSite,
+    router,
+    pathname,
   ])
 
   const planetHistoryLessonLinks = useMemo(() => {

@@ -4,6 +4,7 @@ import { clsx } from 'clsx'
 import { FeaturedOrganisms } from '@/features/content3d/earth/ui/FeaturedOrganisms'
 import { usePlanetNarrativeStore } from '@/features/content3d/narrative/stores/planetNarrativeStore'
 import { formatGeologicLabelVi } from '@/features/content3d/narrative/lib/geologicTimeVi'
+import { EarthBeatChangesSection } from '@/features/content3d/narrative/ui/EarthBeatChangesSection'
 import {
   CONFIDENCE_VI,
   DetailShell,
@@ -20,6 +21,8 @@ export function NarrativeBeatDetailLeft({ entityLabel }: { entityLabel: string }
   const beat = usePlanetNarrativeStore((s) => s.currentBeat)
   const entityId = usePlanetNarrativeStore((s) => s.entityId)
   const showInfoPanel = usePlanetNarrativeStore((s) => s.showInfoPanel)
+  const prevBeat = usePlanetNarrativeStore((s) => (s.currentBeatIndex > 0 ? s.beats[s.currentBeatIndex - 1] ?? null : null))
+  const isEarth = entityId === EARTH_ENTITY_ID
   const accent = beat.accentColor || '#ea580c'
 
   if (!showInfoPanel) return null
@@ -36,7 +39,7 @@ export function NarrativeBeatDetailLeft({ entityLabel }: { entityLabel: string }
           <span className="text-3xl leading-none">{beat.icon}</span>
           <div className="min-w-0">
             <p className="text-[10px] uppercase tracking-wider text-ds-subtle">{entityLabel}</p>
-            <h2 className="truncate text-lg font-semibold text-white">{beat.name}</h2>
+            <h2 className="text-lg font-semibold leading-snug text-white">{beat.name}</h2>
             <p className="text-[11px] text-ds-muted">{beat.ageLabelVi}</p>
           </div>
         </div>
@@ -55,6 +58,15 @@ export function NarrativeBeatDetailLeft({ entityLabel }: { entityLabel: string }
       </div>
 
       <div className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-y-contain px-4 py-3 [scrollbar-gutter:stable]">
+        {isEarth ? (
+          <>
+            <p className="text-[12.5px] leading-relaxed text-slate-200">{beat.panel.descriptionVi}</p>
+            <div className="mt-4">
+              <EarthBeatChangesSection beat={beat} prevBeat={prevBeat} accent={accent} />
+            </div>
+          </>
+        ) : null}
+
         <SectionTitle accent={accent}>Điều kiện bề mặt</SectionTitle>
         <StatRow label="Nhiệt độ bề mặt" value={tempRange(beat)} accent={accent} />
         <StatRow label="Nước lỏng" value={WATER_VI[beat.environment.liquidWater]} accent={accent} />
@@ -77,13 +89,17 @@ export function NarrativeBeatDetailLeft({ entityLabel }: { entityLabel: string }
           </>
         ) : null}
 
-        <SectionTitle accent={accent}>Tóm tắt giai đoạn</SectionTitle>
-        <p className="text-[12px] leading-relaxed text-ds-muted">{beat.panel.descriptionVi}</p>
+        {!isEarth ? (
+          <>
+            <SectionTitle accent={accent}>Tóm tắt giai đoạn</SectionTitle>
+            <p className="text-[12px] leading-relaxed text-ds-muted">{beat.panel.descriptionVi}</p>
+          </>
+        ) : null}
         {beat.panel.compareNoteVi ? (
           <p className="mt-2 text-[11px] italic leading-snug text-ds-subtle">{beat.panel.compareNoteVi}</p>
         ) : null}
 
-        {entityId === EARTH_ENTITY_ID ? (
+        {isEarth ? (
           <div className="mt-4 border-t border-ds-border pt-3">
             <FeaturedOrganisms stageId={beat.id} variant="compact" />
           </div>

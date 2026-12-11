@@ -1,6 +1,8 @@
 import type { EarthStage, MajorEvent } from '@/features/content3d/earth/lib/earthHistoryTypes'
 import { telemetryForEarthStage } from '@/features/content3d/earth/lib/earthStageTelemetry'
+import { GEO_PERIODS } from '@/features/content3d/earth/lib/geologicTimeScale'
 import { narrativeVisualForBeatId } from '@/features/content3d/narrative/lib/defaultVisual'
+import { geologicPeriodVi } from '@/features/content3d/narrative/lib/geologicTimeVi'
 import type {
   NarrativeBeat,
   NarrativeBeatEnvironment,
@@ -76,6 +78,20 @@ export function earthStageToBeat(stage: EarthStage, order: number): NarrativeBea
   }
 }
 
+/**
+ * Cửa sổ truy vấn hóa thạch: beat chỉ lưu tuổi đại diện (timeMa) + tuổi kết thúc (timeMaEnd).
+ * Nếu beat kết thúc đúng ranh giới một kỷ ICS, mở rộng phía già về đầu kỷ — ví dụ beat Ordovic
+ * (450 → 443,8 Ma) truy vấn cả kỷ 485,4 → 443,8 Ma như timeline tĩnh trước đây.
+ */
+function fossilWindowMaxMa(beat: NarrativeBeat): number {
+  const end = beat.timeMaEnd
+  const periodVi = geologicPeriodVi(beat.environment.period)
+  if (end == null || !periodVi) return beat.timeMa
+  const unit = GEO_PERIODS.find((u) => u.nameVi === periodVi)
+  if (unit && Math.abs(unit.endMa - end) < 0.5 && unit.startMa > beat.timeMa) return unit.startMa
+  return beat.timeMa
+}
+
 export function beatToEarthStage(beat: NarrativeBeat): EarthStage {
   const e = beat.environment
   return {
@@ -83,9 +99,9 @@ export function beatToEarthStage(beat: NarrativeBeat): EarthStage {
     name: beat.name,
     time: beat.timeMa,
     timeDisplay: beat.ageLabelVi,
-    maxMa: beat.timeMa,
+    maxMa: fossilWindowMaxMa(beat),
     minMa: beat.timeMaEnd,
-    eon: e.eon ?? 'Đại Hiển Sinh',
+    eon: e.eon ?? 'Liên đại Hiển Sinh',
     era: e.era ?? null,
     period: e.period ?? null,
     epoch: e.epoch ?? null,

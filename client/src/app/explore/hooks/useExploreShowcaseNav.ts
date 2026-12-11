@@ -180,6 +180,8 @@ export function useExploreShowcaseNav({
   useEffect(() => {
     if (exploreView !== 'solar') return
     if (earthHistoryOpen || planetHistoryOpen || searchParams.get('history') === '1') return
+    /** `?stage=` đang được useExploreModeState chuyển sang Lịch sử sâu Trái Đất — đừng ghi đè URL. */
+    if (searchParams.get('stage')) return
     if (useShowcaseStore.getState().storyTourActive) return
 
     const entityParam = searchParams.get('entity')?.trim()

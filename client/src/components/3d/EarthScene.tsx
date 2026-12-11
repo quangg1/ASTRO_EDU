@@ -307,6 +307,82 @@ function FlyToController({
   return null
 }
 
+/** Khoảng cách camera ↔ tâm globe dễ nhìn toàn cầu khi chuyển giai đoạn. */
+const STAGE_VIEW_MIN_DIST = 12
+const STAGE_VIEW_MAX_DIST = 34
+const STAGE_TRANSITION_SEC = 1.2
+/** Biên độ “lùi ra rồi trở lại” — cảm giác du hành thời gian, không gây chóng mặt. */
+const STAGE_TRANSITION_PULL = 0.16
+
+/**
+ * Chuyển giai đoạn: camera lùi nhẹ rồi trở lại, đồng thời đưa orbit target về tâm Trái Đất và
+ * khoảng cách về vùng nhìn toàn cầu (sau khi zoom sát một hóa thạch). Người dùng kéo/zoom → dừng ngay.
+ */
+function StageTransitionCamera({
+  stageKey,
+  controlsRef,
+  suspended,
+}: {
+  stageKey: string
+  controlsRef: React.RefObject<OrbitControlsImpl | null>
+  suspended: boolean
+}) {
+  const { camera } = useThree()
+  const anim = useRef<{ t: number; fromDist: number; toDist: number; fromTarget: THREE.Vector3 } | null>(null)
+  const prevKey = useRef<string | null>(null)
+  const dir = useRef(new THREE.Vector3())
+  const origin = useRef(new THREE.Vector3(0, 0, 0))
+  const reduceMotion = useRef(false)
+
+  useEffect(() => {
+    reduceMotion.current =
+      typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
+  }, [])
+
+  useEffect(() => {
+    if (prevKey.current === null) {
+      prevKey.current = stageKey
+      return
+    }
+    if (prevKey.current === stageKey) return
+    prevKey.current = stageKey
+    const controls = controlsRef.current
+    if (!controls) return
+    const fromDist = camera.position.distanceTo(controls.target)
+    const toDist = Math.min(STAGE_VIEW_MAX_DIST, Math.max(STAGE_VIEW_MIN_DIST, camera.position.length()))
+    anim.current = { t: 0, fromDist, toDist, fromTarget: controls.target.clone() }
+  }, [stageKey, camera, controlsRef])
+
+  useEffect(() => {
+    const controls = controlsRef.current
+    if (!controls) return
+    const cancel = () => {
+      anim.current = null
+    }
+    controls.addEventListener('start', cancel)
+    return () => controls.removeEventListener('start', cancel)
+  }, [controlsRef])
+
+  useFrame((_, delta) => {
+    const a = anim.current
+    const controls = controlsRef.current
+    if (!a || !controls || suspended) return
+    a.t = Math.min(1, a.t + delta / STAGE_TRANSITION_SEC)
+    const ease = a.t < 0.5 ? 2 * a.t * a.t : 1 - Math.pow(-2 * a.t + 2, 2) / 2
+    controls.target.lerpVectors(a.fromTarget, origin.current, ease)
+    dir.current.copy(camera.position).sub(controls.target)
+    if (dir.current.lengthSq() < 1e-6) dir.current.set(0, 0.2, 1)
+    dir.current.normalize()
+    const pull = reduceMotion.current ? 0 : STAGE_TRANSITION_PULL * Math.sin(Math.PI * a.t)
+    const dist = (a.fromDist + (a.toDist - a.fromDist) * ease) * (1 + pull)
+    camera.position.copy(controls.target).addScaledVector(dir.current, dist)
+    controls.update()
+    if (a.t >= 1) anim.current = null
+  })
+
+  return null
+}
+
 function Scene({
   overrideStage,
   overrideFossils,
@@ -398,6 +474,11 @@ function Scene({
         minDistance={0.38}
         maxDistance={100}
         autoRotate={false}
+      />
+      <StageTransitionCamera
+        stageKey={`${stage.id}:${stage.time}`}
+        controlsRef={controlsRef}
+        suspended={renderFlyToTarget != null}
       />
     </>
   )
