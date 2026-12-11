@@ -1,0 +1,114 @@
+{
+  "id": "stars-evolution__stellar-lifecycle__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bạn được làm từ tro của các vì sao",
+      "html": "<p>Canxi trong xương, sắt trong máu bạn không có sẵn từ lúc vũ trụ mới ra đời. Chúng được rèn bên trong những ngôi sao khổng lồ: lõi sao nặng hợp nhất dần các nguyên tố nhẹ thành canxi, silic, lưu huỳnh và cuối cùng là sắt, rồi cái chết của sao rải chúng ra không gian để về sau làm nên hành tinh và con người.</p><p>Mỗi ngôi sao có một “tiểu sử”: sinh ra từ đám mây khí lạnh, sống nhiều triệu đến nhiều nghìn tỉ năm, rồi chết theo một cách tùy vào khối lượng của nó. Bài này kể câu chuyện ấy ở dạng dễ hình dung nhất.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Sao ra đời thế nào: từ đám mây khí lạnh đến tiền sao rồi đến ngôi sao thực thụ.",
+        "Vì sao khối lượng quyết định gần như toàn bộ cuộc đời của sao.",
+        "Hai con đường kết thúc: sao nhẹ thành sao lùn trắng, sao rất nặng nổ thành siêu tân tinh.",
+        "Số phận tương lai của Mặt Trời."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sinh: từ đám mây đến tiền sao",
+      "html": "<p>Sao ra đời trong các đám mây phân tử: những đám khí và bụi khổng lồ, lạnh chỉ khoảng 10–20 K, với khối lượng từ khoảng 1.000 đến vài triệu lần Mặt Trời. Trong đám mây, những cụm đậm đặc hơn bắt đầu co lại dưới sức hút của chính chúng. Để thành sao, một lõi khí phải đặc lại đến cỡ 10²⁰ lần so với ban đầu — và khi co, nó nóng lên.</p><p>Giai đoạn đầu ấy gọi là <strong>tiền sao</strong> (protostar): một quả cầu khí đang co và nóng dần, chưa “đốt” được nhiên liệu nên chủ yếu tỏa sáng nhờ nhiệt sinh ra từ việc co lại. Bụi quanh nó hấp thụ ánh sáng rồi phát lại thành tia hồng ngoại, vì vậy ta phải dùng kính viễn vọng hồng ngoại mới thấy rõ những “cái nôi” sao.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Vườn ươm sao ở kiếm của Orion",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA14101/PIA14101~medium.jpg",
+      "caption": "Vùng gần “thanh kiếm” của chòm Orion trong ảnh hồng ngoại của Kính viễn vọng Không gian Spitzer: nơi có hàng nghìn sao non và các tiền sao đang hình thành. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sống: ngôi sao đúng nghĩa",
+      "html": "<p>Khi lõi đủ nóng và đặc, các hạt nhân hiđrô bắt đầu hợp nhất thành heli — phản ứng nhiệt hạch. Lúc đó tiền sao trở thành một <strong>sao</strong> (star) thực thụ, và nó sẽ sống ổn định trong thời gian dài nhất của đời mình. Khoảng 90% sao hiện nay đang ở giai đoạn này, trong đó có Mặt Trời: nó khoảng 4,6 tỉ tuổi và còn sống như vậy thêm khoảng 5 tỉ năm nữa.</p><p>Khối lượng quyết định tuổi thọ, theo kiểu nghịch với trực giác: sao càng nặng càng “đốt” nhanh, nên sống càng ngắn. Theo số liệu của giáo trình OpenStax Astronomy:</p><ul><li>sao nặng 40 lần Mặt Trời sống khoảng <strong>1 triệu năm</strong>;</li><li>sao nặng bằng Mặt Trời sống khoảng <strong>10 tỉ năm</strong>;</li><li>sao nặng 0,4 lần Mặt Trời sống khoảng <strong>200 tỉ năm</strong>.</li></ul><p>Tức là sao nặng gấp 100 lần sao nhẹ nhất trong ví dụ này chỉ sống bằng một phần hai trăm nghìn tuổi thọ (200 tỉ năm ÷ 1 triệu năm = 200.000). NASA ước tính các sao lùn đỏ nhẹ nhất có thể sống tới khoảng 14 nghìn tỉ năm — lâu hơn tuổi vũ trụ hiện nay rất nhiều.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Già: sao nhẹ phồng lên rồi hóa sao lùn trắng",
+      "html": "<p>Với sao nhỏ hơn khoảng 8 lần Mặt Trời, khi hiđrô trong lõi cạn, lớp vỏ phồng to và nguội đi, thành <strong>khổng lồ đỏ</strong>. NASA dự đoán Mặt Trời sẽ làm vậy sau khoảng 5 tỉ năm nữa. Sau đó sao thổi bay các lớp ngoài, tạo thành một đám khí phát sáng gọi là tinh vân hành tinh (tên gọi này gây hiểu lầm, vì nó chẳng liên quan gì đến hành tinh). Một sao như Mặt Trời mất khoảng 45% khối lượng ban đầu trong quá trình này.</p><p>Phần lõi còn lại trơ ra là <strong>sao lùn trắng</strong>: cỡ Trái Đất nhưng nặng bằng cả một ngôi sao, một thìa vật chất của nó nặng hơn một chiếc xe bán tải theo NASA. Nó không còn tạo ra nhiệt mới, chỉ nguội dần suốt nhiều tỉ năm.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Tinh vân Xoắn ốc (Helix): tro tàn của một sao giống Mặt Trời",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA07902/PIA07902~medium.jpg",
+      "caption": "Tinh vân Helix (NGC 7293) trong ánh sáng cực tím do Galaxy Evolution Explorer chụp, ví dụ gần nhất cho thấy điều xảy ra với một sao như Mặt Trời cuối đời; NASA ghi nó cách chúng ta khoảng 650 năm ánh sáng. Ảnh: NASA/JPL-Caltech/SSC (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chết dữ dội: siêu tân tinh",
+      "html": "<p>Sao khoảng từ 8–10 lần Mặt Trời trở lên có cái kết khác hẳn. Lõi của chúng hợp nhất liên tiếp các nguyên tố nặng hơn, và các giai đoạn cuối diễn ra rất nhanh: có khi chỉ vài tháng, thậm chí vài ngày. Đến sắt thì mọi thứ dừng lại, vì hợp nhất sắt không còn tỏa năng lượng mà ngược lại <em>tiêu</em> năng lượng. Lõi sắt mất chỗ dựa và sụp đổ: một lõi nặng cỡ Mặt Trời, ban đầu to cỡ Trái Đất, co lại dưới 20 km chỉ trong chưa đầy một giây.</p><p>Cú sụp đổ ấy bật ngược thành vụ nổ gọi là <strong>siêu tân tinh</strong> (supernova), hất tung phần lớn khối lượng của sao, ít nhất vài lần khối lượng Mặt Trời. Vụ nổ còn tạo ra những nguyên tố nặng hơn sắt như vàng, bạc, urani. Phần lõi còn lại trở thành sao nơtron (nếu sao ban đầu nặng khoảng 10–40 lần Mặt Trời) hoặc hố đen (nếu nặng hơn nữa).</p>"
+    },
+    {
+      "type": "image",
+      "title": "Cassiopeia A: tàn tích của một siêu tân tinh",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA03519/PIA03519~medium.jpg",
+      "caption": "Cassiopeia A, tàn dư giả màu của một sao đã nổ thành siêu tân tinh, ghép từ dữ liệu của ba Đài quan sát Lớn của NASA. Ảnh: NASA/JPL-Caltech/STScI/CXC/SAO (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Mặt Trời rồi sẽ phát nổ thành siêu tân tinh.” Không: Mặt Trời quá nhẹ. Nó sẽ phồng thành khổng lồ đỏ, thổi bay lớp vỏ và để lại một sao lùn trắng. “Sao chết nào cũng thành hố đen.” Không: hố đen chỉ là kết cục của những sao rất nặng; phần lớn sao kết thúc là sao lùn trắng. “Sao nặng sống lâu hơn vì có nhiều nhiên liệu hơn.” Ngược lại: chúng tiêu nhiên liệu quá nhanh nên sống ngắn hơn."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Sao sinh ra từ các đám mây phân tử lạnh (10–20 K); co lại thành tiền sao rồi bắt đầu hợp nhất hiđrô để thành sao.",
+        "Khối lượng quyết định tuổi thọ: 40 lần Mặt Trời ≈ 1 triệu năm, 1 lần ≈ 10 tỉ năm, 0,4 lần ≈ 200 tỉ năm.",
+        "Sao dưới khoảng 8 lần Mặt Trời: khổng lồ đỏ → tinh vân hành tinh → sao lùn trắng. Mặt Trời đi theo con đường này.",
+        "Sao nặng hơn: lõi sắt sụp đổ trong chưa đầy một giây → siêu tân tinh, để lại sao nơtron hoặc hố đen, đồng thời tạo và rải các nguyên tố nặng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Stars: <a href=\"https://science.nasa.gov/universe/stars/\">https://science.nasa.gov/universe/stars/</a></li><li>NASA Science — Star Types: <a href=\"https://science.nasa.gov/universe/stars/types/\">https://science.nasa.gov/universe/stars/types/</a></li><li>OpenStax Astronomy — Star Formation: <a href=\"https://openstax.org/books/astronomy-2e/pages/21-1-star-formation\">https://openstax.org/books/astronomy-2e/pages/21-1-star-formation</a></li><li>OpenStax Astronomy — The Death of Low-Mass Stars: <a href=\"https://openstax.org/books/astronomy/pages/23-1-the-death-of-low-mass-stars\">https://openstax.org/books/astronomy/pages/23-1-the-death-of-low-mass-stars</a></li><li>OpenStax Astronomy — Evolution of Massive Stars: <a href=\"https://openstax.org/books/astronomy/pages/23-2-evolution-of-massive-stars-an-explosive-finish\">https://openstax.org/books/astronomy/pages/23-2-evolution-of-massive-stars-an-explosive-finish</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Stars",
+      "url": "https://science.nasa.gov/universe/stars/"
+    },
+    {
+      "label": "NASA Science — Star Types",
+      "url": "https://science.nasa.gov/universe/stars/types/"
+    },
+    {
+      "label": "OpenStax Astronomy — Star Formation",
+      "url": "https://openstax.org/books/astronomy-2e/pages/21-1-star-formation"
+    },
+    {
+      "label": "OpenStax Astronomy — The Death of Low-Mass Stars",
+      "url": "https://openstax.org/books/astronomy/pages/23-1-the-death-of-low-mass-stars"
+    },
+    {
+      "label": "OpenStax Astronomy — Evolution of Massive Stars",
+      "url": "https://openstax.org/books/astronomy/pages/23-2-evolution-of-massive-stars-an-explosive-finish"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1067
+}

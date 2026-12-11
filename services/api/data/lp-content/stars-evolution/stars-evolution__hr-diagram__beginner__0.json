@@ -1,0 +1,86 @@
+{
+  "id": "stars-evolution__hr-diagram__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hàng trăm tỉ ngôi sao, và chỉ vài “họ”",
+      "html": "<p>Ngước nhìn bầu trời đêm, bạn thấy những chấm sáng đủ cỡ: chấm chói, chấm lờ mờ, chấm hơi đỏ, chấm xanh trắng. Nhưng một chấm mờ có thể là sao yếu ở gần, cũng có thể là sao cực mạnh ở rất xa.</p><p>Năm 1911 và 1913, hai nhà thiên văn Ejnar Hertzsprung và Henry Norris Russell, làm việc độc lập, thử một cách khác: với mỗi ngôi sao, hãy ghi lại <em>nó nóng cỡ nào</em> và <em>nó thực sự phát ra bao nhiêu ánh sáng</em>, rồi chấm mỗi sao thành một điểm trên giấy. Kết quả bất ngờ: các điểm không rải đều như hạt vừng, mà tụ lại thành vài vùng rõ rệt. Tấm bản đồ đó mang tên <strong>Biểu đồ H-R</strong>, và nó trở thành một trong những công cụ quan trọng nhất của ngành thiên văn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Hai đại lượng đặt lên Biểu đồ H-R: màu (nhiệt độ bề mặt) và độ sáng thực sự của sao.",
+        "Khác biệt giữa độ sáng thực sự, độ sáng biểu kiến và độ sáng tuyệt đối.",
+        "Ba “vùng” lớn trên biểu đồ: dãy chính, sao khổng lồ/siêu khổng lồ và sao lùn trắng.",
+        "Vì sao vị trí một ngôi sao trên biểu đồ cho ta biết nó to hay nhỏ, nặng hay nhẹ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai thông tin: màu và độ sáng",
+      "html": "<p><strong>Màu</strong> của sao cho biết nhiệt độ bề mặt. Giống thanh sắt nung: nguội thì đỏ sẫm, nóng hơn thì cam rồi vàng, nóng nữa thì trắng xanh. Mặt Trời có nhiệt độ hiệu dụng khoảng 5.772 K nên màu vàng-trắng; những sao đỏ lạnh nhất chỉ cỡ 3.000 K; còn sao xanh trắng nóng có thể trên 25.000 K.</p><p><strong>Độ sáng</strong> (luminosity) là tổng năng lượng ánh sáng sao phát ra mỗi giây, trong mọi hướng. Thiên văn học dùng chính Mặt Trời làm thước đo: độ sáng của Mặt Trời là 1 L☉, tương đương khoảng 3,828 × 10²⁶ W. Đừng nhầm với <em>độ sáng biểu kiến</em> (apparent brightness) — mức sáng ta thấy từ Trái Đất, phụ thuộc cả khoảng cách. Đèn pha ô tô ở xa trông mờ hơn ngọn nến ở sát mắt, dù công suất lớn hơn rất nhiều.</p><p>Để so sánh công bằng, các nhà thiên văn tưởng tượng đặt mọi sao ở cùng một khoảng cách chuẩn là 10 parsec (khoảng 32,6 năm ánh sáng). Mức sáng khi đó gọi là <strong>độ sáng tuyệt đối</strong> (absolute magnitude). Thang này đếm ngược: số càng nhỏ, sao càng sáng, và chênh nhau 5 cấp tương ứng sáng gấp 100 lần. Mặt Trời có độ sáng tuyệt đối +4,83: một ngôi sao khá bình thường.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Một cụm sao: cùng khoảng cách, khác độ sáng",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA09262/PIA09262~medium.jpg",
+      "caption": "Cụm sao Pleiades (Thất tỷ muội) trong ảnh hồng ngoại của Kính viễn vọng Không gian Spitzer. Các sao trong cùng một cụm ở gần như cùng khoảng cách, nên so sánh độ sáng của chúng là công bằng. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đọc bản đồ: ba vùng lớn",
+      "html": "<p>Trên Biểu đồ H-R, trục dọc là độ sáng (tính theo L☉, chia theo thang logarit: mỗi vạch lên là gấp 10 lần). Trục ngang là nhiệt độ, nhưng có một thông lệ lạ do lịch sử để lại: <strong>nóng nằm bên trái, lạnh nằm bên phải</strong>. Khi đó các sao rơi vào ba vùng chính:</p><ul><li><strong>Dãy chính</strong> — dải chéo từ góc trên bên trái (nóng, rất sáng) xuống góc dưới bên phải (lạnh, mờ). Khoảng 90% sao nằm ở đây, trong đó có Mặt Trời.</li><li><strong>Khổng lồ và siêu khổng lồ</strong> — góc trên bên phải: lạnh nhưng cực sáng. Chúng ít hơn 1% tổng số sao.</li><li><strong>Sao lùn trắng</strong> — góc dưới bên trái: nóng nhưng mờ.</li></ul><p>Lý do nằm ở kích thước. Cùng nhiệt độ bề mặt, vật càng có nhiều diện tích phát sáng thì tổng ánh sáng càng lớn: một đống lửa trại sáng hơn một cục than, dù than cũng đỏ rực. Vì vậy sao <em>lạnh mà vẫn rất sáng</em> phải có diện tích khổng lồ, còn sao <em>nóng mà mờ</em> phải rất bé.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bốn ngôi sao, bốn vị trí",
+      "html": "<p>Hãy đặt vài ngôi sao thật lên bản đồ (số liệu từ giáo trình OpenStax Astronomy và NASA):</p><ul><li><strong>Mặt Trời</strong>: khoảng 5.772 K, độ sáng 1 L☉ — nằm giữa dãy chính.</li><li><strong>Ross 614B</strong> (sao lùn đỏ): 2.700 K, chỉ 1/2000 L☉ và đường kính bằng 1/10 Mặt Trời — cuối thấp bên phải của dãy chính.</li><li><strong>40 Eridani B</strong> (sao lùn trắng): 12.000 K, độ sáng 1/275 L☉, bán kính chỉ khoảng 1,4% bán kính Mặt Trời — nóng gấp hơn hai lần Mặt Trời (12.000 ÷ 5.772 ≈ 2,1) nhưng mờ hơn 275 lần.</li><li><strong>Betelgeuse</strong> (siêu khổng lồ đỏ): khoảng 3.600 K, độ sáng khoảng 46.000 L☉, bán kính khoảng 500 triệu km — gấp xấp xỉ 700 lần bán kính Mặt Trời (500.000.000 ÷ 700.000 ≈ 714).</li></ul><p>Betelgeuse chỉ lạnh hơn Mặt Trời cỡ 2.200 K, vậy mà sáng gấp hàng chục nghìn lần nhờ diện tích bề mặt khổng lồ.</p><h4>Ví dụ: sao nặng và sao nhẹ trên dãy chính</h4><p>Cũng trên dãy chính, vị trí cho biết khối lượng. Sao loại O5 nặng khoảng 40 lần Mặt Trời, nóng 40.000 K và sáng 700.000 L☉. Sao loại M0 nặng khoảng 0,4 lần Mặt Trời, nóng 3.500 K và sáng 0,05 L☉. Tỉ số khối lượng: 40 ÷ 0,4 = 100 lần. Tỉ số độ sáng: 700.000 ÷ 0,05 = 14.000.000 lần. Nặng gấp 100 lần mà sáng gấp 14 triệu lần — sao càng nặng thì càng “tiêu” nhiên liệu dữ dội.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Sao nào trông sáng nhất trên trời thì mạnh nhất.” Không đúng: độ sáng ta thấy còn phụ thuộc khoảng cách, nên mới cần độ sáng tuyệt đối. “Sao đỏ thì lạnh nên yếu.” Không phải: siêu khổng lồ đỏ như Betelgeuse lạnh nhưng sáng hơn Mặt Trời hàng chục nghìn lần vì quá to. “Biểu đồ H-R là bản đồ vị trí các sao trên trời.” Không: nó vẽ tính chất của sao (nhiệt độ, độ sáng), không phải tọa độ; hai sao ở cạnh nhau trên biểu đồ có thể cách nhau rất xa ngoài không gian."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Biểu đồ H-R chấm mỗi sao theo nhiệt độ (trục ngang, nóng ở bên trái) và độ sáng (trục dọc, thang logarit).",
+        "Độ sáng tuyệt đối là mức sáng nếu mọi sao cùng đặt ở 10 parsec (≈ 32,6 năm ánh sáng); Mặt Trời có +4,83.",
+        "Ba vùng chính: dãy chính (≈ 90% sao), khổng lồ/siêu khổng lồ (< 1%) và sao lùn trắng.",
+        "Vị trí trên biểu đồ phản ánh kích thước và khối lượng: lạnh mà sáng thì rất to, nóng mà mờ thì rất nhỏ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>OpenStax Astronomy — The H–R Diagram: <a href=\"https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram\">https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram</a></li><li>OpenStax Astronomy — Evolution from the Main Sequence to Red Giants: <a href=\"https://openstax.org/books/astronomy/pages/22-1-evolution-from-the-main-sequence-to-red-giants\">https://openstax.org/books/astronomy/pages/22-1-evolution-from-the-main-sequence-to-red-giants</a></li><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "OpenStax Astronomy — The H–R Diagram",
+      "url": "https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram"
+    },
+    {
+      "label": "OpenStax Astronomy — Evolution from the Main Sequence to Red Giants",
+      "url": "https://openstax.org/books/astronomy/pages/22-1-evolution-from-the-main-sequence-to-red-giants"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Sun Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1091
+}

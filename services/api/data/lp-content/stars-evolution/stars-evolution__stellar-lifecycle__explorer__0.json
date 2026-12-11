@@ -1,0 +1,140 @@
+{
+  "id": "stars-evolution__stellar-lifecycle__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một nghịch lý trong lòng ngôi sao già",
+      "html": "<p>Khi một ngôi sao như Mặt Trời cạn nhiên liệu ở lõi, một điều có vẻ vô lý xảy ra: <em>lõi co lại</em> nhưng <em>phần ngoài phồng lên</em>, và nhờ vậy sao sáng hơn tới hàng nghìn lần. Theo mô hình trong giáo trình OpenStax, Mặt Trời ở giai đoạn khổng lồ đỏ sẽ có bán kính gấp khoảng 165 lần hiện nay, tức cỡ 0,77 AU — vượt quá quỹ đạo của Sao Kim.</p><p>Bài này mở hộp “khổng lồ đỏ” ra để xem bên trong: lõi heli, lớp vỏ hydro đang cháy, vì sao nhiên liệu cạn lại làm sao sáng hơn, và khi nào heli bắt đầu được hợp nhất.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Cấu trúc phân lớp của khổng lồ đỏ: lõi heli trơ, vỏ hydro đang hợp nhất, lớp ngoài phồng to.",
+        "Vì sao lõi co lại làm vỏ nở ra, và vì sao sao đỏ lên mà vẫn sáng hơn.",
+        "Tính bán kính khổng lồ đỏ từ độ sáng và nhiệt độ; ước lượng mật độ loãng của nó.",
+        "Các giai đoạn sau: đốt heli ở lõi, khổng lồ lần hai, và hậu quả với Trái Đất."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Lõi heli, vỏ hydro",
+      "html": "<p>Trên dãy chính, sao hợp nhất <strong>hydro</strong> thành <strong>heli</strong> ngay ở lõi. Khi hydro ở lõi hết, phản ứng nhiệt hạch ở đó tắt, chỉ còn lõi heli. Lõi không còn nguồn nhiệt nên bị trọng lực nén lại; năng lượng hấp dẫn của việc co chuyển thành nhiệt, làm lõi nóng lên. Nhiệt đó châm lớp hydro nằm ngay sát bên ngoài lõi: phản ứng hợp nhất tiếp tục trong một <em>lớp vỏ</em> (shell) bao quanh lõi heli.</p><p>Tốc độ hợp nhất phụ thuộc rất mạnh vào nhiệt độ — xấp xỉ theo lũy thừa bậc bốn: nhiệt độ tăng gấp đôi thì tốc độ tăng 16 lần (OpenStax). Vì vậy lớp vỏ nóng dần có thể sinh nhiều năng lượng hơn cả lõi từng sinh, và độ sáng tổng cộng của sao tăng. Năng lượng dư đẩy các lớp ngoài giãn ra; khi bề mặt rộng ra, mỗi mét vuông của nó nguội đi, nên sao <strong>đỏ</strong> hơn. NASA lưu ý màu thực của khổng lồ đỏ thiên về cam hơn là đỏ.</p><p>Tóm lại, cấu trúc từ trong ra ngoài là: lõi heli (trơ, ngày càng đặc và nóng) → vỏ hydro đang hợp nhất → lớp vỏ ngoài phồng to và loãng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Kích thước từ độ sáng và nhiệt độ",
+      "html": "<p>Ta có thể kiểm chứng sự phồng to bằng định luật Stefan–Boltzmann, theo đơn vị Mặt Trời (T☉ = 5.772 K theo NASA). Dữ liệu từ giáo trình OpenStax về một sao 1 M☉ ở nhánh khổng lồ đỏ: nhiệt độ bề mặt tối thiểu khoảng 3.100 K và độ sáng cực đại khoảng 2.300 L☉.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Bán kính từ độ sáng và nhiệt độ",
+      "latex": "\\frac{R}{R_\\odot} = \\sqrt{\\frac{L}{L_\\odot}}\\left(\\frac{T_\\odot}{T}\\right)^2 = \\sqrt{2300}\\left(\\frac{5772}{3100}\\right)^2 \\approx 48{,}0 \\times 3{,}47 \\approx 166"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ý nghĩa của kết quả",
+      "html": "<p>Kết quả ≈ 166 R☉, khớp giá trị 165 trong giáo trình. Đổi ra khoảng cách: 1 AU ≈ 215 R☉ (149,6 triệu km ÷ 695.700 km), nên R ≈ 166 ÷ 215 ≈ <strong>0,77 AU</strong>. Sao Kim ở khoảng 0,72 AU, vì thế mặt ngoài của sao sẽ nuốt cả Sao Thủy lẫn Sao Kim. Trong khi đó khối lượng gần như không đổi, nên mật độ trung bình phải tụt rất mạnh, như thanh trượt dưới đây cho thấy.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "log₁₀ của mật độ trung bình (g/cm³) của sao 1 M☉ theo bán kính R (đơn vị R☉)",
+      "sliderMin": 1,
+      "sliderMax": 200,
+      "sliderStep": 1,
+      "sliderFormula": "Math.log10(1.4/Math.pow(x,3))",
+      "sliderLabel": "Bán kính R/R☉ → log₁₀ mật độ",
+      "sliderUnit": "R☉"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Cách đọc thanh trượt",
+      "html": "<p>Ở R = 1 R☉, mật độ trung bình 1,4 g/cm³ (giá trị của Mặt Trời trong OpenStax) cho log ≈ 0,15. Kéo tới R = 165 R☉ ta được log ≈ −6,5, tức mật độ khoảng 3 × 10⁻⁷ g/cm³ — nhỏ hơn mật độ không khí ở mặt đất (khoảng 1,2 × 10⁻³ g/cm³) cỡ bốn nghìn lần. Mỗi khi bán kính tăng gấp 10 lần, mật độ giảm 1.000 lần vì thể tích tỉ lệ với R³. Đây là phép tính giữ khối lượng không đổi; thực tế sao còn mất khối lượng nên mật độ còn thấp hơn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sau khổng lồ đỏ: đốt heli ở lõi",
+      "html": "<p>Lõi heli tiếp tục co và nóng lên. Khi nhiệt độ lõi đạt khoảng <strong>100 triệu K</strong>, ba hạt nhân heli có thể hợp nhất thành một hạt nhân cacbon (quá trình ba alpha). Ở sao khoảng 0,8–2 M☉, phản ứng này bùng lên trong toàn lõi như một cú nổ nhanh gọi là <em>chớp heli</em> (helium flash). Sau đó sao lấy lại cân bằng và đốt heli thành cacbon (một phần thành ôxi) ở lõi.</p><p>Theo bảng tiến hóa của một sao 1 M☉ trong OpenStax, các giai đoạn lần lượt như sau:</p><ul><li><strong>Dãy chính</strong>: khoảng 11 tỉ năm, bề mặt 6.000 K, 1 L☉.</li><li><strong>Khổng lồ đỏ (lõi heli, vỏ hydro)</strong>: khoảng 1,3 tỉ năm, tối đa 2.300 L☉, bán kính ≈ 165 lần Mặt Trời.</li><li><strong>Đốt heli ở lõi</strong>: khoảng 100 triệu năm, 4.800 K, 50 L☉, rộng ≈ 10 lần Mặt Trời.</li><li><strong>Khổng lồ lần hai</strong> (lõi cacbon–ôxi, hai vỏ đang hợp nhất): khoảng 20 triệu năm, 3.100 K, 5.200 L☉, rộng ≈ 180 lần Mặt Trời.</li></ul><p>Biểu đồ dưới đây vẽ độ sáng của bốn giai đoạn đó theo logarit cơ số 10. Chú ý sao <em>sáng nhất</em> không phải lúc đốt heli ở lõi mà là lúc có hai lớp vỏ hợp nhất quanh lõi cacbon–ôxi.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "log₁₀(L/L☉) qua các giai đoạn của sao 1 M☉ — OpenStax Astronomy, Bảng 22.4",
+      "caption": "Nguồn: OpenStax Astronomy, mục 22.4 (Further Evolution of Stars), Bảng 22.4. Giá trị logarit từ độ sáng 1; 2.300; 50 và 5.200 L☉.",
+      "chartData": [
+        {
+          "x": "Dãy chính",
+          "y": 0
+        },
+        {
+          "x": "Khổng lồ đỏ",
+          "y": 3.36
+        },
+        {
+          "x": "Đốt heli ở lõi",
+          "y": 1.7
+        },
+        {
+          "x": "Khổng lồ lần hai",
+          "y": 3.72
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Mất khối lượng và số phận Trái Đất",
+      "html": "<p>Giai đoạn này sao mất khối lượng đáng kể: OpenStax ước tính một sao giống Mặt Trời có thể mất đến khoảng 25% khối lượng tính đến chớp heli. Nghiên cứu chi tiết của Schröder và Smith (2008) dùng mô hình tiến hóa với công thức mất khối lượng cho sao nguội, cho kết quả Mặt Trời mất 0,332 M☉ trên nhánh khổng lồ đỏ, bắt đầu khoảng 7,59 tỉ năm nữa. Quỹ đạo Trái Đất sẽ nở ra vì sao nhẹ đi, nhưng các tác giả kết luận Trái Đất vẫn không thoát khỏi bị nuốt, và một hành tinh giả định cần quỹ đạo nhỏ nhất hiện nay khoảng 1,15 AU mới sống sót. Số liệu giữa các nguồn khác nhau vì mô hình và công thức mất khối lượng khác nhau; đây là lĩnh vực vẫn đang được hoàn thiện.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Khổng lồ đỏ phồng to vì lõi cũng nở ra.” Ngược lại: lõi heli co lại và nóng lên, còn lớp vỏ ngoài mới nở. “Sao đỏ nghĩa là lạnh nên sáng yếu.” Khổng lồ đỏ nguội hơn (cỡ 3.100 K) nhưng sáng gấp hàng nghìn lần Mặt Trời nhờ diện tích khổng lồ. “Trái Đất sẽ thoát nhờ quỹ đạo nở ra.” Nghiên cứu của Schröder và Smith cho rằng không thoát, dù có tính mất khối lượng. Và khổng lồ đỏ không đỏ rực: NASA mô tả màu của chúng thiên về cam."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Hết hydro ở lõi: lõi heli co lại, nóng lên; lớp hydro sát lõi hợp nhất thành vỏ, sinh nhiều năng lượng hơn cả trước.",
+        "Vỏ ngoài phồng to và nguội: ví dụ 2.300 L☉ ở 3.100 K cho R ≈ 166 R☉ ≈ 0,77 AU, mật độ trung bình cỡ 10⁻⁷ g/cm³.",
+        "Khi lõi đạt khoảng 100 triệu K, heli hợp nhất thành cacbon (chớp heli ở sao 0,8–2 M☉); sau đó sao trở lại làm khổng lồ lần hai.",
+        "Sao mất khối lượng mạnh trên nhánh này (ước tính 25% đến 0,33 M☉ tùy mô hình); Trái Đất nhiều khả năng vẫn bị nuốt."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>OpenStax Astronomy — Evolution from the Main Sequence to Red Giants: <a href=\"https://openstax.org/books/astronomy/pages/22-1-evolution-from-the-main-sequence-to-red-giants\">https://openstax.org/books/astronomy/pages/22-1-evolution-from-the-main-sequence-to-red-giants</a></li><li>OpenStax Astronomy — Further Evolution of Stars: <a href=\"https://openstax.org/books/astronomy/pages/22-4-further-evolution-of-stars\">https://openstax.org/books/astronomy/pages/22-4-further-evolution-of-stars</a></li><li>Schröder &amp; Smith — Distant future of the Sun and Earth revisited (MNRAS, 2008): <a href=\"https://arxiv.org/abs/0801.4031\">https://arxiv.org/abs/0801.4031</a></li><li>NASA Science — Star Types: <a href=\"https://science.nasa.gov/universe/stars/types/\">https://science.nasa.gov/universe/stars/types/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "OpenStax Astronomy — Evolution from the Main Sequence to Red Giants",
+      "url": "https://openstax.org/books/astronomy/pages/22-1-evolution-from-the-main-sequence-to-red-giants"
+    },
+    {
+      "label": "OpenStax Astronomy — Further Evolution of Stars",
+      "url": "https://openstax.org/books/astronomy/pages/22-4-further-evolution-of-stars"
+    },
+    {
+      "label": "Schröder & Smith — Distant future of the Sun and Earth revisited",
+      "url": "https://arxiv.org/abs/0801.4031"
+    },
+    {
+      "label": "NASA Science — Star Types",
+      "url": "https://science.nasa.gov/universe/stars/types/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1251
+}

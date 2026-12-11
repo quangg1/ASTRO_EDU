@@ -1,0 +1,192 @@
+{
+  "id": "stars-evolution__stellar-remnants__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chụp ảnh một thứ không phát sáng",
+      "html": "<p>Ngày 10/4/2019, Event Horizon Telescope công bố bức ảnh đầu tiên về bóng của một <strong>lỗ đen</strong>: một vòng sáng không đều, đường kính góc khoảng 42 micro giây cung, trong thiên hà M87. Năm 2015, LIGO nghe thấy tiếng “chirp” của hai lỗ đen cỡ 30 khối lượng Mặt Trời hợp nhất. Hai loại bằng chứng rất khác nhau — một bằng ảnh vô tuyến, một bằng sóng hấp dẫn — cùng khớp với một mô hình toán học ra đời từ năm 1916.</p><p>Bài này xem lỗ đen như một nghiệm của thuyết tương đối rộng: định nghĩa chính xác của <strong>chân trời sự kiện</strong> và <strong>kỳ dị</strong>, vài phép tính có thể kiểm chứng bằng máy tính, và những gì ta thực sự đã quan sát được so với những gì vẫn là giả thuyết.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Định nghĩa chính xác của lỗ đen, chân trời sự kiện và kỳ dị trong hình học Schwarzschild; vì sao r = r_s và r = 0 khác nhau về bản chất.",
+        "Tính bán kính Schwarzschild, mật độ trung bình và lực thủy triều cho các lỗ đen từ vài chục đến hàng tỉ khối lượng Mặt Trời.",
+        "Kiểm chứng số liệu quan sát: bóng của M87* do EHT đo, khối lượng GW150914 và lỗ đen Gaia BH3.",
+        "Phân biệt cái đã xác lập (chân trời, khối lượng) với cái còn mở (bản chất kỳ dị, cơ học lượng tử của lỗ đen)."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Định nghĩa: lỗ đen, chân trời sự kiện, kỳ dị",
+      "html": "<p>Về trực giác, lỗ đen là vùng không-thời gian mà từ đó không tín hiệu nào, kể cả ánh sáng, thoát được ra xa. Theo mô tả của NASA, đó là nơi vật chất bị dồn vào thể tích cực nhỏ, và chân trời sự kiện không phải một bề mặt vật chất mà là ranh giới của điểm không thể quay lại. Trong thuyết tương đối rộng, cách phát biểu chặt chẽ là: <strong>chân trời sự kiện</strong> (event horizon) là biên của tập các điểm không thể gửi tín hiệu tới người quan sát ở xa vô hạn. Định nghĩa này mang tính toàn cục: muốn biết một điểm có nằm trong chân trời hay không, ta phải biết toàn bộ tương lai của không-thời gian.</p><p>Với khối cầu không quay, không điện tích, nghiệm Schwarzschild cho hình học bên ngoài. Dùng ký hiệu r_s = 2GM/c² (bán kính Schwarzschild), phần tử đường được viết bên dưới, với dΩ² là phần góc. Ở r = r_s hệ số của dt² triệt tiêu, hệ số của dr² phân kỳ: đây chỉ là hạn chế của hệ tọa độ, vì các đại lượng bất biến vẫn hữu hạn và một vật rơi tự do đi qua nó mà không thấy gì bất thường cục bộ. Trùng hợp thú vị là r_s cũng chính là bán kính mà vận tốc thoát kiểu Newton bằng c — nhưng nguyên nhân thật nằm ở cấu trúc nón ánh sáng, không phải ở “vận tốc thoát”.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Hình học Schwarzschild",
+      "latex": "ds^{2} = -\\left(1-\\dfrac{r_s}{r}\\right)c^{2}\\,dt^{2} + \\left(1-\\dfrac{r_s}{r}\\right)^{-1}dr^{2} + r^{2}\\,d\\Omega^{2}, \\qquad r_s = \\dfrac{2GM}{c^{2}}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Kỳ dị: nơi lý thuyết gãy",
+      "html": "<p>Khác với r = r_s, tại r = 0 có <strong>kỳ dị</strong> (singularity) thật sự: độ cong không-thời gian tăng vô hạn. Đại lượng bất biến Kretschmann của hình học Schwarzschild có dạng dưới đây, phân kỳ khi r tiến tới 0. Lực thủy triều tại đó cũng lớn vô hạn, nên mọi vật rơi vào đều bị xé nát trước khi chạm tâm.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ cong bất biến (Kretschmann)",
+      "latex": "K = R_{\\mu\\nu\\rho\\sigma}R^{\\mu\\nu\\rho\\sigma} = \\dfrac{12\\,r_s^{2}}{r^{6}}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Kỳ dị có tránh được không?",
+      "html": "<p>Năm 1965, Roger Penrose chứng minh rằng nếu một vùng đã hình thành “mặt bẫy” (trapped surface) — một mặt đóng mà mọi tia sáng, cả hướng ra ngoài lẫn vào trong, đều quy tụ lại — thì dưới một số giả thiết về năng lượng, không-thời gian phải không đầy đủ theo nghĩa các đường trắc địa: có kỳ dị. Kết quả này không đòi hỏi sự đối xứng cầu, nên kỳ dị không phải sản phẩm của việc lý tưởng hóa. Điều định lý <em>không</em> nói là kỳ dị trông ra sao, và cũng không loại trừ khả năng hiệu ứng lượng tử thay thế nó bằng một cấu trúc khác. Phát biểu kỳ dị là “điểm có mật độ vô hạn” chỉ là cách nói phổ thông; đúng hơn đó là dấu hiệu thuyết tương đối rộng không còn đủ để mô tả. Giả thuyết “kiểm duyệt vũ trụ” — mọi kỳ dị hình thành từ sụp đổ thực tế đều ẩn sau chân trời — vẫn chưa được chứng minh tổng quát.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Bóng của lỗ đen siêu khối lượng M87*",
+      "imageUrl": "https://cdn.eso.org/images/screen/eso1907a.jpg",
+      "caption": "Ảnh đầu tiên về bóng của lỗ đen siêu khối lượng ở tâm thiên hà M87, quan sát ở bước sóng 1,3 mm trong chiến dịch năm 2017. Ảnh: EHT Collaboration (ESO, CC BY 4.0).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ 1: bán kính Schwarzschild theo khối lượng",
+      "html": "<p>Từ r_s = 2GM/c², với G = 6,674 × 10⁻¹¹ N·m²/kg², c = 2,998 × 10⁸ m/s và khối lượng Mặt Trời M☉ ≈ 1,989 × 10³⁰ kg, ta được r_s ≈ 2,953 km × (M/M☉); NASA nêu con số tròn “khoảng 3 km” cho một Mặt Trời. Kết quả cho một số lỗ đen đã đo:</p><ul><li>Lỗ đen Gaia BH3 (32,7 M☉): r_s ≈ 96,6 km.</li><li>Lỗ đen hợp nhất sau GW150914 (62 M☉): r_s ≈ 183 km.</li><li>M87* (6,5 × 10⁹ M☉): r_s ≈ 1,92 × 10¹⁰ km, khoảng 128 AU, hơn ba lần khoảng cách trung bình từ Mặt Trời tới Sao Diêm Vương (cỡ 40 AU).</li></ul><p>Bán kính tỉ lệ thuận với khối lượng. Thanh trượt dưới đây tính r_s theo khối lượng (đơn vị khối lượng Mặt Trời); kết quả f(x) là bán kính Schwarzschild tính bằng km.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Bán kính Schwarzschild r_s (km) theo khối lượng M (đơn vị M☉)",
+      "sliderMin": 1,
+      "sliderMax": 100,
+      "sliderStep": 1,
+      "sliderFormula": "2.953 * x",
+      "sliderLabel": "Khối lượng M",
+      "sliderUnit": "M☉"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ 2: lỗ đen càng lớn càng loãng",
+      "html": "<p>Nếu coi khối lượng M phân bố đều trong khối cầu bán kính r_s (một phép lấy trung bình mang tính hình thức, vì nội thất không phải không gian Euclid), mật độ trung bình tỉ lệ nghịch với M². Công thức rút gọn như sau.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Mật độ trung bình trong chân trời",
+      "latex": "\\bar{\\rho} = \\dfrac{M}{\\tfrac{4}{3}\\pi r_s^{3}} = \\dfrac{3c^{6}}{32\\pi G^{3}M^{2}}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Thay số",
+      "html": "<p>Với M = M☉: r_s = 2.953 m, thể tích (4/3)π(2.953)³ ≈ 1,08 × 10¹¹ m³, nên ρ̄ ≈ 1,989 × 10³⁰ ÷ 1,08 × 10¹¹ ≈ <strong>1,8 × 10¹⁹ kg/m³</strong> — cao hơn mật độ sao neutron điển hình (cỡ 10¹⁷ kg/m³). Với M87* (6,5 × 10⁹ M☉) ta nhân với (1/6,5 × 10⁹)² ≈ 2,4 × 10⁻²⁰, được ρ̄ ≈ <strong>0,44 kg/m³</strong>, thấp hơn cả không khí ở mặt đất (cỡ 1,2 kg/m³). Nghĩa là không cần “vật chất cực đặc” để tạo chân trời; điều quyết định là khối lượng nằm trong một bán kính đủ nhỏ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ 3: kiểm tra bóng M87* với số liệu EHT",
+      "html": "<p>Với người quan sát ở xa, bóng của lỗ đen Schwarzschild có đường kính góc 2√27 · GM/(c²D) ≈ 10,39 · GM/(c²D), trong đó D là khoảng cách. EHT (Event Horizon Telescope Collaboration 2019, bài VI) dùng M = 6,5 × 10⁹ M☉ và D = 16,8 Mpc, đưa ra “bán kính hấp dẫn góc” 3,8 ± 0,4 micro giây cung và vòng sáng đường kính 42 ± 3 micro giây cung. Ta tự tính lại.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Đường kính góc của bóng",
+      "latex": "\\theta_{\\text{bóng}} = 2\\sqrt{27}\\,\\dfrac{GM}{c^{2}D}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Thay số",
+      "html": "<p>GM/c² = 6,5 × 10⁹ × 1,477 km ≈ 9,6 × 10⁹ km. Khoảng cách D = 16,8 Mpc = 16,8 × 3,086 × 10¹⁹ km ≈ 5,18 × 10²⁰ km. Tỉ số: 9,6 × 10⁹ ÷ 5,18 × 10²⁰ ≈ 1,85 × 10⁻¹¹ rad. Đổi sang micro giây cung (1 rad ≈ 2,06 × 10¹¹ μas): <strong>3,8 μas</strong>, khớp với giá trị EHT nêu. Nhân với 10,39 ta được bóng khoảng <strong>40 μas</strong>, gần với vòng sáng đo được 42 ± 3 μas. Lưu ý đây là phép kiểm tra nhất quán chứ không phải suy ra độc lập: EHT dùng chính kích thước vòng, đối chiếu với mô phỏng, để ước tính khối lượng, cộng thêm sai số hệ thống ±0,7 × 10⁹ M☉. Các tác giả kết luận kết quả phù hợp với một lỗ đen Kerr ở trung tâm — tức là tương thích, chứ chưa loại trừ mọi mô hình thay thế.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ 4: lực thủy triều tại chân trời",
+      "html": "<p>Một vật dài L rơi hướng tâm chịu chênh lệch gia tốc xấp xỉ Δa ≈ 2GM·L/r³ giữa đầu và chân. Thay r = r_s = 2GM/c² cho ra kết quả dưới đây: tỉ lệ nghịch với M², nên lỗ đen càng lớn thì chân trời càng “hiền”.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Lực thủy triều tại chân trời",
+      "latex": "\\Delta a\\big|_{r=r_s} = \\dfrac{2GM}{r_s^{3}}\\,L = \\dfrac{c^{6}\\,L}{4G^{2}M^{2}}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Thay số",
+      "html": "<p>Lấy L = 2 m. Với lỗ đen 10 M☉ (r_s ≈ 29,5 km): Δa ≈ 2 × 1,33 × 10²¹ × 2 ÷ (2,95 × 10⁴)³ ≈ <strong>2 × 10⁸ m/s²</strong>, tức cỡ hai chục triệu lần g — cơ thể sẽ bị kéo giãn (người ta gọi là “mì ống hóa”, spaghettification) ngay trước chân trời. Với M87* ta nhân với (10 ÷ 6,5 × 10⁹)² ≈ 2,4 × 10⁻¹⁸ được Δa ≈ 5 × 10⁻¹⁰ m/s²: vượt qua chân trời mà không cảm thấy gì đặc biệt. Sự chênh lệch hàng chục bậc độ lớn này là lý do ta nói chân trời là khái niệm toàn cục chứ không phải hiện tượng cục bộ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Lỗ đen khối lượng sao: những gì đã đo",
+      "html": "<p>Khi lõi sao nặng sụp đổ vượt giới hạn mà áp suất của vật chất neutron chịu nổi — cỡ 2,0 đến 2,2 lần khối lượng Mặt Trời theo các ước tính hiện nay, như bài về sao neutron đã nêu — chưa có cơ chế nào đã biết ngăn được sụp đổ, và kết cục là lỗ đen. Quan sát cho thấy các cặp lỗ đen có thể hợp nhất: GW150914 (Abbott và cs. 2016, độ tin cậy 90%) là hai lỗ đen khoảng 36 (+5/−4) và 29 (+4/−4) M☉ ở khoảng cách 410 (+160/−180) Mpc, nhập thành lỗ đen 62 ± 4 M☉. Cộng sổ khối lượng: 36 + 29 = 65 M☉, còn lại 62 M☉, phần hụt 3,0 ± 0,5 M☉ biến thành sóng hấp dẫn, tức năng lượng E = 3,0 × M☉c² ≈ 3,0 × 1,989 × 10³⁰ × (2,998 × 10⁸)² ≈ <strong>5,4 × 10⁴⁷ J</strong>.</p><p>Một lỗ đen khác được tìm thấy theo cách hoàn toàn khác: Gaia BH3 (Gaia Collaboration 2024) là lỗ đen 32,70 ± 0,82 M☉ cách chúng ta khoảng 590 pc, đo từ quỹ đạo 11,6 năm của sao khổng lồ đồng hành, và là lỗ đen có nguồn gốc từ sao nặng nhất trong Ngân Hà từng được biết đến vào thời điểm công bố. Ngôi sao đồng hành nghèo kim loại, gợi ý rằng những sao nặng nghèo kim loại là nơi sinh ra các lỗ đen khối lượng lớn như loại LIGO ghi nhận.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn của mô hình và vấn đề mở",
+      "html": "<ul><li><strong>Chân trời đã được “thấy”, kỳ dị thì chưa.</strong> Bóng M87* và dạng sóng hấp dẫn phù hợp với chân trời kiểu Kerr, nhưng độ chính xác hiện tại chưa loại trừ hoàn toàn các vật thể siêu đặc không có chân trời.</li><li><strong>Lỗ đen thực quay.</strong> Mô hình Schwarzschild bỏ qua spin; lỗ đen thiên văn mô tả tốt hơn bằng nghiệm Kerr, hình dạng bóng và tương tác với đĩa bồi tụ phụ thuộc spin.</li><li><strong>Kỳ dị.</strong> Giả thuyết kiểm duyệt vũ trụ chưa được chứng minh, và nhiều nhà vật lý kỳ vọng hấp dẫn lượng tử thay thế kỳ dị; chưa có lý thuyết nào được kiểm chứng.</li><li><strong>Nghịch lý thông tin.</strong> Lý thuyết bán cổ điển dự đoán lỗ đen bức xạ nhiệt (bức xạ Hawking) rất yếu với lỗ đen thiên văn; chưa từng quan sát và nghịch lý liên quan vẫn còn tranh luận.</li></ul>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Lỗ đen hút mọi thứ như máy hút bụi.” Ở xa, lực hấp dẫn của lỗ đen giống mọi vật cùng khối lượng; chỉ ở gần chân trời mới khác biệt lớn. “Chân trời sự kiện là một bề mặt cứng.” Không: đó là ranh giới trong không-thời gian, và người rơi qua M87* không cảm thấy gì đặc biệt tại đó. “Kỳ dị là vật thể có mật độ vô hạn.” Đúng hơn, đó là điểm mà thuyết tương đối rộng báo hiệu giới hạn của chính nó."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Chân trời sự kiện là biên toàn cục của vùng không thể gửi tín hiệu ra xa; với lỗ đen Schwarzschild nằm ở r_s = 2GM/c² ≈ 2,953 km × (M/M☉).",
+        "r = r_s chỉ là kỳ dị tọa độ; r = 0 là kỳ dị độ cong thật (K = 12 r_s²/r⁶). Định lý Penrose 1965 cho thấy kỳ dị là hệ quả chung của mặt bẫy.",
+        "Mật độ trung bình trong chân trời tỉ lệ M⁻²: ~10¹⁹ kg/m³ cho 1 M☉ nhưng ~0,44 kg/m³ cho M87*.",
+        "Số liệu thực: GW150914 (36 + 29 → 62 M☉), Gaia BH3 (32,7 M☉), M87* (6,5 × 10⁹ M☉, vòng 42 μas) đều nhất quán với lỗ đen Kerr.",
+        "Chưa quan sát được kỳ dị, bức xạ Hawking hay hấp dẫn lượng tử của lỗ đen."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Abbott và cs. 2016 — Properties of the Binary Black Hole Merger GW150914: <a href=\"https://arxiv.org/abs/1602.03837\">https://arxiv.org/abs/1602.03837</a></li><li>EHT Collaboration 2019 — First M87 Event Horizon Telescope Results. VI: <a href=\"https://arxiv.org/abs/1906.11243\">https://arxiv.org/abs/1906.11243</a></li><li>Gaia Collaboration 2024 — Discovery of a dormant 33 solar-mass black hole (Gaia BH3): <a href=\"https://arxiv.org/abs/2404.10486\">https://arxiv.org/abs/2404.10486</a></li><li>NASA Goddard — Imagine the Universe, Black Holes: <a href=\"https://imagine.gsfc.nasa.gov/science/objects/black_holes1.html\">https://imagine.gsfc.nasa.gov/science/objects/black_holes1.html</a></li><li>Senovilla và Garfinkle 2015 — The 1965 Penrose singularity theorem: <a href=\"https://arxiv.org/abs/1410.5226\">https://arxiv.org/abs/1410.5226</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Abbott và cs. 2016 — Properties of the Binary Black Hole Merger GW150914",
+      "url": "https://arxiv.org/abs/1602.03837"
+    },
+    {
+      "label": "EHT Collaboration 2019 — First M87 Event Horizon Telescope Results. VI",
+      "url": "https://arxiv.org/abs/1906.11243"
+    },
+    {
+      "label": "Gaia Collaboration 2024 — Discovery of a dormant 33 solar-mass black hole (Gaia BH3)",
+      "url": "https://arxiv.org/abs/2404.10486"
+    },
+    {
+      "label": "NASA Goddard — Imagine the Universe, Black Holes",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/black_holes1.html"
+    },
+    {
+      "label": "Senovilla và Garfinkle 2015 — The 1965 Penrose singularity theorem",
+      "url": "https://arxiv.org/abs/1410.5226"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 2151,
+  "images": [
+    {
+      "url": "https://cdn.eso.org/images/screen/eso1907a.jpg",
+      "credit": "EHT Collaboration (ESO)",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://www.eso.org/public/images/eso1907a/"
+    }
+  ]
+}

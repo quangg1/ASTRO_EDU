@@ -1,0 +1,106 @@
+{
+  "id": "stars-evolution__what-is-a-star__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chấm sáng nào cũng là một mặt trời",
+      "html": "<p>Đêm quang đãng, bạn có thể đếm được vài nghìn chấm sáng bằng mắt thường. Mỗi chấm ấy đều là một vật thể giống Mặt Trời của chúng ta, chỉ ở xa đến mức ánh sáng phải đi nhiều năm, có khi hàng nghìn năm, mới tới mắt ta. Theo NASA, riêng Ngân Hà đã chứa hơn 100 tỉ ngôi sao, và toàn vũ trụ có thể có tới khoảng 10²⁴ ngôi sao (một triệu tỉ tỉ).</p><p>Vậy một <strong>sao</strong> thật sự là gì, và nó khác hành tinh hay ngọn lửa ở đâu?</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Sao là gì: quả cầu plasma khổng lồ, tự tỏa sáng và được lực hấp dẫn của chính nó giữ lại.",
+        "Vì sao sao khác hành tinh, dù cả hai đều là những quả cầu trên bầu trời.",
+        "Độ sáng của sao là gì, và vì sao ngôi sao ở gần chưa chắc là ngôi sao sáng nhất.",
+        "Các sao khác nhau ra sao: từ sao lùn đỏ lờ mờ tới sao siêu khổng lồ chói lòa."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quả cầu plasma tự tỏa sáng",
+      "html": "<p>NASA mô tả sao là những “quả cầu khí nóng khổng lồ”, chủ yếu là hydro, cộng thêm heli và một lượng nhỏ các nguyên tố khác. Bên trong sao nóng đến mức nguyên tử bị xé mất electron. Thứ khí gồm các hạt mang điện chạy tự do như vậy gọi là <strong>plasma</strong>, trạng thái thứ tư của vật chất bên cạnh rắn, lỏng và khí. Bạn đã thấy plasma ở quy mô nhỏ trong tia sét hay đèn neon; trong sao, toàn bộ vật chất đều ở trạng thái đó.</p><p>Điều giữ cho quả cầu này không bay tản ra là <strong>lực hấp dẫn</strong> của chính nó: mọi phần của sao đều bị kéo về tâm, còn khí nóng thì luôn muốn nở ra. Hai xu hướng ấy cân bằng nhau nên sao có hình cầu và bền vững trong hàng triệu đến hàng nghìn tỉ năm.</p><p>Đặc điểm quyết định nhất là sao <strong>tự phát ra năng lượng</strong>. Sau hàng triệu năm co lại từ một đám mây khí và bụi, lõi đủ nóng để các hạt nhân hydro hợp lại thành heli. Đó là phản ứng nhiệt hạch (bài kế tiếp sẽ nói kỹ): nó làm sao nóng và sáng, đồng thời giữ cho sao khỏi co sập thêm. Các sao ở giai đoạn ổn định này gọi là sao dãy chính; Mặt Trời hiện ở khoảng giữa giai đoạn đó.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Cụm sao Pleiades (Bảy Chị Em)",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA09263/PIA09263~medium.jpg",
+      "caption": "Cụm sao Pleiades trong ảnh hồng ngoại của Kính viễn vọng Không gian Spitzer: các sao trẻ nằm giữa những đám bụi mịn. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao khác hành tinh ở đâu?",
+      "html": "<p>Hành tinh như Trái Đất hay Sao Mộc không tự sinh năng lượng ở lõi; chúng sáng lên vì phản chiếu ánh sáng của sao mẹ. Ranh giới nằm ở khối lượng: một quả cầu khí phải nặng hơn khoảng 0,08 lần Mặt Trời (cỡ 80 lần Sao Mộc) thì lõi mới đủ nóng để duy trì phản ứng nhiệt hạch hydro. Nhẹ hơn, ta có sao lùn nâu hoặc hành tinh. Ở phía ngược lại, theo NASA các sao dãy chính nặng từ chừng một phần mười đến khoảng 200 lần Mặt Trời.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Độ sáng: sao tỏa ra bao nhiêu năng lượng mỗi giây?",
+      "html": "<p><strong>Độ sáng</strong> (luminosity) là tổng năng lượng một ngôi sao phát ra mỗi giây theo mọi hướng, đo bằng oát (W) như công suất bóng đèn. Đừng nhầm với độ sáng ta thấy trên trời: ngọn đèn pha ở xa trông mờ hơn que diêm sát mắt dù mạnh hơn rất nhiều. Sao cũng vậy.</p><p>Mặt Trời có độ sáng khoảng 3,83 × 10²⁶ W (số liệu NASA), tương đương 3,8 triệu tỉ tỉ bóng đèn 100 W. Để so sánh các sao, người ta lấy Mặt Trời làm đơn vị, ký hiệu L☉.</p><h4>Ví dụ: hai thái cực</h4><p>Proxima Centauri là sao gần Mặt Trời nhất, cách khoảng 4,25 năm ánh sáng, nhưng độ sáng chỉ khoảng 0,0016 L☉. Lấy 1 chia 0,0016 ta được cỡ 640: Mặt Trời tỏa ra nhiều năng lượng gấp chừng 640 lần. Proxima quá yếu nên mắt thường không thấy được.</p><p>Ở đầu kia là Rigel, sao siêu khổng lồ trong chòm Lạp Hộ (Orion), cách khoảng 850 năm ánh sáng, độ sáng cỡ 120.000 L☉ (sai số khá lớn). Nó nặng chừng 21 lần Mặt Trời, rộng chừng 74 lần, và nhiệt độ bề mặt khoảng 12.100 K, gấp đôi Mặt Trời (5.772 K). Kelvin (K) là thang nhiệt độ bắt đầu từ độ không tuyệt đối; tăng 1 K cũng như tăng 1 °C.</p><p>Độ sáng của hai sao chênh nhau cỡ bảy mươi triệu lần, còn khối lượng chỉ chênh khoảng 170 lần.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sáng nhiều, sống ngắn",
+      "html": "<p>Sao nặng có nhiều “nhiên liệu” hơn nhưng đốt nhanh hơn hẳn. NASA cho biết sao nhẹ cỡ một phần ba Mặt Trời có thể sống tới khoảng 14 nghìn tỉ năm, còn sao nặng chỉ tồn tại vài triệu năm. Rigel mới khoảng 8 triệu tuổi mà đã tiến xa trong đời sao của nó; Mặt Trời 4,6 tỉ tuổi còn khoảng 5 tỉ năm nữa trước khi rời dãy chính.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Sao sáng nhất trên trời là sao gần nhất hoặc to nhất.” Không hẳn: độ sáng nhìn thấy phụ thuộc cả công suất thật lẫn khoảng cách. Proxima gần nhất nhưng mờ đến mức không thấy bằng mắt thường. “Sao là một quả cầu lửa.” Cũng không đúng: lửa là phản ứng hóa học cần ôxi, còn sao tỏa sáng nhờ phản ứng nhiệt hạch ở lõi."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trời. Đây là ngôi sao duy nhất đủ gần để thấy rõ như một quả cầu. Hãy xoay quanh nó, so sánh cỡ của nó với Trái Đất, rồi tưởng tượng Rigel đặt vào chỗ ấy: nó sẽ rộng gần gấp 75 lần."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Sao là quả cầu plasma khổng lồ, được lực hấp dẫn giữ lại và tự phát năng lượng nhờ phản ứng nhiệt hạch ở lõi.",
+        "Quả cầu khí cần nặng hơn khoảng 0,08 lần Mặt Trời mới thành sao; nhẹ hơn thì là sao lùn nâu hoặc hành tinh.",
+        "Độ sáng là năng lượng sao phát ra mỗi giây; Mặt Trời khoảng 3,83 × 10²⁶ W, Proxima chỉ 0,0016 L☉, Rigel cỡ 120.000 L☉.",
+        "Sao càng nặng càng sáng và càng sống ngắn; sao nhẹ mờ nhưng có thể sống hàng nghìn tỉ năm."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Stars: <a href=\"https://science.nasa.gov/universe/stars/\">https://science.nasa.gov/universe/stars/</a></li><li>NASA Science — Types of Stars: <a href=\"https://science.nasa.gov/universe/stars/types/\">https://science.nasa.gov/universe/stars/types/</a></li><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li><li>Proxima Centauri (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Proxima_Centauri\">https://en.wikipedia.org/wiki/Proxima_Centauri</a></li><li>Rigel (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Rigel\">https://en.wikipedia.org/wiki/Rigel</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Stars",
+      "url": "https://science.nasa.gov/universe/stars/"
+    },
+    {
+      "label": "NASA Science — Types of Stars",
+      "url": "https://science.nasa.gov/universe/stars/types/"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Sun Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+    },
+    {
+      "label": "Proxima Centauri (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Proxima_Centauri"
+    },
+    {
+      "label": "Rigel (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Rigel"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1073
+}

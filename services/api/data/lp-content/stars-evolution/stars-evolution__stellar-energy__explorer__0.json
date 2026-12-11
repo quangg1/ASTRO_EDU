@@ -1,0 +1,145 @@
+{
+  "id": "stars-evolution__stellar-energy__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "99% năng lượng từ chưa đầy 2% thể tích",
+      "html": "<p>Nhìn Mặt Trời, ta thấy cả một quả cầu rực sáng. Nhưng gần như toàn bộ năng lượng ấy được sinh ra trong một vùng nhỏ xíu ở giữa: khoảng 99% công suất phát ra từ phần chưa đầy 2% thể tích của ngôi sao. Phần còn lại, hơn 98% thể tích, chỉ là “lớp vỏ” mang năng lượng ra ngoài.</p><p>Bài trước cho thấy vì sao nhiên liệu hạt nhân là lời giải duy nhất cho độ bền của sao. Bài này đi vào cơ chế: <strong>phản ứng nhiệt hạch</strong> cần điều kiện gì, vì sao chỉ <strong>lõi</strong> thỏa mãn, nó tự điều chỉnh ra sao, và nó quyết định đời sao dài hay ngắn thế nào.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao hai proton muốn hợp nhất phải vượt rào cản điện, và vì sao hiệu ứng đường hầm lượng tử làm điều đó khả thi ở nhiệt độ “chỉ” hàng chục triệu K.",
+        "Tốc độ phản ứng nhạy với nhiệt độ ra sao, và đó là “bộ ổn nhiệt” của sao.",
+        "Năng lượng sinh ra tập trung thế nào theo bán kính, tính được từng bước.",
+        "Vì sao sao nặng sống ngắn: thời gian sống ≈ nhiên liệu chia tốc độ tiêu thụ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Rào cản điện và đường hầm lượng tử",
+      "html": "<p>Mỗi hạt nhân <strong>hydro</strong> là một <strong>proton</strong> mang điện dương, nên hai hạt đẩy nhau bằng lực Coulomb. Muốn hợp nhất, chúng phải tới sát nhau cỡ 1 fm (10⁻¹⁵ m), nơi lực hạt nhân mạnh mới thắng. Ước tính từ định luật Coulomb, độ cao rào cản ở khoảng cách đó cỡ 1 MeV, trong khi động năng nhiệt điển hình ở lõi Mặt Trời (T = 1,57 × 10⁷ K) chỉ cỡ kT ≈ 1,35 keV, nhỏ hơn rào cản khoảng một nghìn lần. Nếu chỉ dựa vào va chạm “thuần cổ điển”, cần nhiệt độ cỡ 10¹⁰ K, cao hơn lõi Mặt Trời hàng trăm lần.</p><p>Thực tế, sao hợp nhất được nhờ <strong>hiệu ứng đường hầm</strong>: theo cơ học lượng tử, hạt có xác suất nhỏ nhưng khác không “xuyên” qua rào cản dù không đủ năng lượng. Xác suất đó rất bé cho mỗi va chạm, nhưng lõi sao chứa số hạt khổng lồ và va chạm liên tục, nên cuối cùng phản ứng vẫn đủ nhiều.</p><p>Bước đầu của chuỗi p–p (hai proton thành một đơteri) còn chậm hơn nữa vì cần tương tác yếu để một proton biến thành neutron khi đang xuyên rào cản. Theo các mô hình, một proton trong lõi Mặt Trời chờ trung bình cỡ 9 tỉ năm mới hợp nhất. Chính “nút thắt” này làm Mặt Trời cháy chậm và thọ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Độ nhạy với nhiệt độ: bộ ổn nhiệt của sao",
+      "html": "<p>Tốc độ sinh năng lượng của chuỗi p–p ở quanh nhiệt độ lõi Mặt Trời tăng xấp xỉ theo <strong>T⁴</strong> (các giáo trình thường lấy dạng này khi T ≈ 1,5 × 10⁷ K). Nghĩa là nóng hơn 1% thì năng lượng sinh ra nhiều hơn khoảng 4%. Độ nhạy này nghe có vẻ gây bất ổn, nhưng thực ra nó giữ sao ổn định: nếu lõi nóng lên, phản ứng nhanh hơn, áp suất tăng, lõi <em>nở ra</em> và nguội đi nên phản ứng chậm lại; nếu lõi nguội, nó co lại, nóng lên và phản ứng nhanh trở lại. Sao là một hệ tự điều chỉnh, luôn ở gần cân bằng giữa hấp dẫn và áp suất.</p><p>Thử kéo thanh trượt dưới đây. Nếu nhiệt độ lõi giảm 10% (còn khoảng 14,1 triệu K), tốc độ phản ứng chỉ còn khoảng 66% so với bình thường: 0,9⁴ ≈ 0,66.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Tốc độ phản ứng p–p tương đối so với lõi Mặt Trời (≈ T⁴), theo nhiệt độ lõi T (triệu K)",
+      "sliderMin": 12,
+      "sliderMax": 20,
+      "sliderStep": 0.1,
+      "sliderFormula": "Math.pow(x/15.7,4)",
+      "sliderLabel": "Nhiệt độ lõi T (triệu K) → tốc độ so với 15,7 triệu K",
+      "sliderUnit": "lần"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Năng lượng tập trung ở đâu? Tính từng bước",
+      "html": "<p>Vì phản ứng nhạy với nhiệt độ và mật độ, năng lượng sinh ra giảm rất nhanh khi ra xa tâm. Theo mô hình Mặt Trời, công suất sinh ra ở tâm khoảng 276,5 W trên mỗi mét khối, nhưng ở 19% bán kính đã chỉ còn 6,9 W/m³ (khoảng 2,5% mức ở tâm), và ngoài 30% bán kính phản ứng gần như bằng không. Khoảng 91% công suất sinh ra trong 19% bán kính đầu và khoảng 99% trong 24% bán kính.</p><p>Thể tích tỉ lệ với bán kính mũ ba. Vùng 19% bán kính chiếm 0,19³ ≈ 0,0069, tức <strong>0,7% thể tích</strong>, vậy mà cho 91% năng lượng. Vùng 24% bán kính chiếm 0,24³ ≈ 0,0138, tức <strong>1,4% thể tích</strong>, cho 99% năng lượng.</p><p>Một con số nữa cho thấy nghịch lý: thể tích Mặt Trời là 1,412 × 10²⁷ m³ và công suất 3,828 × 10²⁶ W, vậy trung bình mỗi mét khối chỉ sinh ra 3,828 × 10²⁶ ÷ 1,412 × 10²⁷ ≈ <strong>0,27 W</strong>. Ở tâm, con số này là 276,5 W/m³, lớn hơn trung bình khoảng 1.000 lần. Vì thế lõi nóng, nhưng không hề “bùng cháy”: vật chất ở đó sinh nhiệt chậm hơn cả cơ thể người trên mỗi đơn vị thể tích.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Phần trăm công suất Mặt Trời sinh ra bên trong bán kính r — mô hình mặt trời, Wikipedia (Solar core)",
+      "caption": "Nguồn: Wikipedia — Solar core (mô hình Mặt Trời): khoảng 91% công suất trong 0,19 bán kính, khoảng 99% trong 0,24 bán kính; 100% ở toàn bộ ngôi sao.",
+      "chartData": [
+        {
+          "x": "r < 0,19 R☉ (0,7% thể tích)",
+          "y": 91
+        },
+        {
+          "x": "r < 0,24 R☉ (1,4% thể tích)",
+          "y": 99
+        },
+        {
+          "x": "r < 1,00 R☉ (100% thể tích)",
+          "y": 100
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Lõi thay đổi theo thời gian",
+      "html": "<p>Lõi không đứng yên. Mỗi phản ứng biến bốn hạt nhân hydro thành một hạt nhân <strong>heli</strong> nên số hạt giảm dần, và <strong>heli</strong> tích tụ như tro. Mô hình cho thấy phần khối lượng hydro ở lõi Mặt Trời giảm từ khoảng 70% ở rìa lõi xuống chỉ còn 33–34% ở tâm. Hạt giảm đi thì áp suất yếu hơn, lõi co lại, nóng hơn và phản ứng nhanh lên. Kết quả: độ sáng Mặt Trời tăng chậm theo thời gian; thuở mới hình thành nó chỉ sáng khoảng 70% hiện nay.</p><p>Mỗi chuỗi phản ứng giải phóng 26,73 MeV cho mỗi hạt nhân heli tạo ra, trong đó khoảng 2% do neutrino mang đi. Neutrino gần như không tương tác nên bay thẳng ra khỏi sao, mang theo thông tin trực tiếp từ lõi, trong khi ánh sáng phải mất rất lâu mới thấm ra bề mặt.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhiên liệu chia cho tốc độ đốt: vì sao sao nặng sống ngắn",
+      "html": "<p>Thời gian sống trên dãy chính ước lượng bằng lượng nhiên liệu chia cho tốc độ tiêu thụ: t ∝ M/L. Với Mặt Trời, t ≈ 10 tỉ năm. Sao nặng gấp 10 lần có nhiều nhiên liệu gấp 10 lần, nhưng nếu độ sáng tăng theo L ∝ M<sup>3,5</sup> thì nó đốt nhanh hơn 3.162 lần, nên t ∝ M<sup>−2,5</sup> và chỉ sống cỡ 10¹⁰ × 10<sup>−2,5</sup> ≈ 3 × 10⁷ năm, tức khoảng 32 triệu năm. Sao 2 M☉ sống cỡ 1,8 tỉ năm. Công thức này chỉ gần đúng và lệch nhiều với sao rất nhẹ: sao lùn đỏ nhẹ có thể sống hàng nghìn tỉ năm, nhiều hơn rất nhiều so với công thức cho.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Thời gian sống trên dãy chính ≈ 10 tỉ năm × M^(−2,5), theo khối lượng M (M☉) — gần đúng cho sao cỡ Mặt Trời trở lên",
+      "sliderMin": 0.5,
+      "sliderMax": 20,
+      "sliderStep": 0.1,
+      "sliderFormula": "10000*Math.pow(x,-2.5)",
+      "sliderLabel": "Khối lượng M (M☉) → thời gian sống",
+      "sliderUnit": "triệu năm"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Nhiệt độ lõi sao phải đủ để các proton đụng nhau trực diện.” Không: nhiệt độ lõi Mặt Trời thấp hơn rất nhiều so với mức cần cho va chạm cổ điển; phản ứng xảy ra nhờ hiệu ứng đường hầm lượng tử. “Sao nặng có nhiều nhiên liệu nên sống lâu hơn.” Ngược lại: nó đốt nhanh hơn nhiều so với lượng nhiên liệu tăng thêm. “Mật độ năng lượng ở lõi Mặt Trời phải cực lớn.” Chỉ cỡ 276,5 W/m³ ở tâm; tổng công suất lớn vì lõi rất lớn."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trời. Hãy so cỡ phần lõi (chỉ khoảng 0,2 bán kính, tức khoảng 1% thể tích) với toàn bộ quả cầu, rồi tự hỏi: nếu 99% năng lượng sinh ra ở đó, phần còn lại của ngôi sao đang làm gì? Câu trả lời: chở năng lượng ra ngoài."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Rào cản Coulomb cỡ 1 MeV cao hơn động năng nhiệt ở lõi (cỡ 1,35 keV) khoảng một nghìn lần; hiệu ứng đường hầm lượng tử giúp phản ứng nhiệt hạch xảy ra.",
+        "Tốc độ p–p tăng cỡ T⁴ nên lõi tự điều chỉnh: nóng thì nở và nguội đi, nguội thì co và nóng lên.",
+        "Khoảng 91% năng lượng sinh ra trong 0,7% thể tích và 99% trong 1,4% thể tích; trung bình mỗi mét khối chỉ sinh khoảng 0,27 W.",
+        "Heli tích tụ ở lõi làm sao sáng dần lên; thời gian sống t ∝ M/L ∝ M^(−2,5), nên sao nặng sống ngắn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li><li>Solar core (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Solar_core\">https://en.wikipedia.org/wiki/Solar_core</a></li><li>Proton–proton chain (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain\">https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain</a></li><li>Main sequence (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Main_sequence\">https://en.wikipedia.org/wiki/Main_sequence</a></li><li>Case Western Reserve University — Astr 221, Nuclear Reactions in Stars (lecture notes): <a href=\"https://burro.case.edu/Academics/Astr221/StarPhys/nuclear2.html\">https://burro.case.edu/Academics/Astr221/StarPhys/nuclear2.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Sun Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+    },
+    {
+      "label": "Solar core (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Solar_core"
+    },
+    {
+      "label": "Proton–proton chain (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain"
+    },
+    {
+      "label": "Main sequence (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Main_sequence"
+    },
+    {
+      "label": "Case Western Reserve University — Astr 221, Nuclear Reactions in Stars (lecture notes)",
+      "url": "https://burro.case.edu/Academics/Astr221/StarPhys/nuclear2.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1390
+}

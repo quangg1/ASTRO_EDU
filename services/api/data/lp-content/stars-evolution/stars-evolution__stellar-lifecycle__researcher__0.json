@@ -1,0 +1,200 @@
+{
+  "id": "stars-evolution__stellar-lifecycle__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ một quả cầu khí đến một chương trình máy tính",
+      "html": "<p>Cả vòng đời của sao — từ lúc co lại trước dãy chính tới lúc thành sao lùn trắng hay sụp đổ lõi — có thể được tái tạo bằng một chương trình máy tính chạy liên tục. Ví dụ, bài giới thiệu mã nguồn mở MESA (Paxton và cs. 2011, ApJS 192, 3) trình bày một sao 1 M☉ được tiến hóa từ trước dãy chính cho đến sao lùn trắng, và các sao nặng đến lúc lõi sụp đổ. Cốt lõi của mọi chương trình như vậy chỉ là một bộ nhỏ phương trình vật lý.</p><p>Bài này trình bày bộ phương trình ấy ở mức ý niệm — nó nói gì, cần giả thiết gì, cho các ước tính bậc độ lớn nào — rồi đặt nó cạnh dữ liệu và nêu rõ phần nào là kết quả đã xác lập, phần nào còn phụ thuộc mô hình.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Bốn phương trình cấu trúc sao và phương trình tiến hóa thành phần hóa học.",
+        "Ước tính bậc độ lớn nhiệt độ lõi Mặt Trời và thời gian sống nhờ phản ứng nhiệt hạch.",
+        "Cách khối lượng xác định đường đi trên Biểu đồ H-R và kết cục của sao tiến hóa.",
+        "Các giới hạn: tham số hóa đối lưu, mất khối lượng, ngưỡng khối lượng cuối đời và tính bất định của chúng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bốn phương trình cấu trúc",
+      "html": "<p>Với sao đối xứng cầu ở trạng thái cân bằng, ta dùng khối lượng chứa bên trong bán kính r, m(r), làm biến độc lập. Bốn phương trình là: <strong>bảo toàn khối lượng</strong> (ρ là mật độ), <strong>cân bằng thủy tĩnh</strong> (trọng lực cân bằng gradient áp suất P), <strong>bảo toàn năng lượng</strong> (ε là công suất nhiệt hạch trên một đơn vị khối lượng, L(r) là công suất đi qua mặt cầu bán kính r) và <strong>vận chuyển năng lượng</strong> (ở đây dạng bức xạ; κ là độ đục, a là hằng số mật độ bức xạ, c là tốc độ ánh sáng). Ở vùng đối lưu, gradient nhiệt độ được thay bằng gradient đoạn nhiệt hiệu chỉnh theo lý thuyết chiều dài trộn.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Bốn phương trình cấu trúc",
+      "latex": "\\begin{gathered} \\frac{dm}{dr} = 4\\pi r^2 \\rho \\qquad \\frac{dP}{dr} = -\\frac{G\\,m\\,\\rho}{r^2} \\\\ \\frac{dL}{dr} = 4\\pi r^2 \\rho\\,\\varepsilon \\qquad \\frac{dT}{dr} = -\\frac{3\\kappa\\rho}{16\\pi a c\\,T^3}\\,\\frac{L}{r^2} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đóng hệ và tiến hóa theo thời gian",
+      "html": "<p>Bốn phương trình cần thêm phương trình trạng thái P(ρ, T, X<sub>i</sub>), độ đục κ và tốc độ phản ứng ε, tất cả phụ thuộc thành phần hóa học X<sub>i</sub>. Điều làm sao <em>tiến hóa</em> là thành phần thay đổi theo thời gian do phản ứng nhiệt hạch và trộn. MESA giải đồng thời các phương trình cấu trúc và phương trình thành phần, dùng lưới thích nghi theo bán kính. Phương trình thành phần có dạng ý niệm sau, với A<sub>i</sub> là số khối, m<sub>u</sub> khối lượng đơn vị nguyên tử, r<sub>ji</sub> tốc độ tạo ra hạt nhân i từ j, r<sub>ik</sub> tốc độ tiêu thụ i, và số hạng cuối là trộn do đối lưu:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Tiến hóa thành phần hóa học",
+      "latex": "\\frac{\\partial X_i}{\\partial t} = \\frac{A_i m_u}{\\rho}\\left(\\sum_j r_{ji} - \\sum_k r_{ik}\\right) + \\left(\\frac{\\partial X_i}{\\partial t}\\right)_{\\mathrm{mix}}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai ước tính bậc độ lớn cho Mặt Trời",
+      "html": "<p><strong>Nhiệt độ lõi.</strong> Thay P ~ GM²/R⁴ và ρ ~ M/R³ vào P = ρkT/(μm<sub>H</sub>) với phương trình khí lý tưởng (μ ≈ 0,6, khối lượng phân tử trung bình của khí hầu như ion hóa hoàn toàn có thành phần Mặt Trời, là giả thiết ta đưa vào) cho T<sub>c</sub> ~ GMμm<sub>H</sub>/(kR). Đây chỉ là ước tính tới hệ số cỡ đơn vị.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Ước tính nhiệt độ lõi Mặt Trời",
+      "latex": "T_c \\sim \\frac{G M_\\odot \\mu m_H}{k_B R_\\odot} = \\frac{(6{,}674\\times10^{-11})(1{,}988\\times10^{30})(0{,}6)(1{,}674\\times10^{-27})}{(1{,}381\\times10^{-23})(6{,}957\\times10^{8})} \\approx 1{,}4\\times10^{7}\\ \\mathrm{K}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đối chiếu và thời gian sống",
+      "html": "<p>Giá trị ≈ 1,4 × 10⁷ K cùng bậc độ lớn với nhiệt độ lõi Mặt Trời khoảng 15 triệu K (OpenStax) — kết quả tốt đến mức cần cẩn thận, vì ước tính bỏ qua mọi hệ số cỡ đơn vị và gradient thực của ρ và T. <strong>Thời gian sống.</strong> OpenStax cho biết chỉ khoảng 0,7% khối lượng hiđrô tham gia hợp nhất được biến thành năng lượng. Giả thiết phần khối lượng sao nằm trong lõi có thể bị đốt khoảng f ≈ 0,1 (đây là giả thiết, không phải số đo trực tiếp), thời gian sống nhiệt hạch là:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Thời gian sống nhiệt hạch của Mặt Trời",
+      "latex": "\\tau \\approx \\frac{0{,}007\\, f\\, M_\\odot c^2}{L_\\odot} = \\frac{0{,}007\\times0{,}1\\times(1{,}988\\times10^{30})(2{,}998\\times10^{8})^2}{3{,}828\\times10^{26}} \\approx 3{,}3\\times10^{17}\\ \\mathrm{s} \\approx 1{,}0\\times10^{10}\\ \\text{năm}"
+    },
+    {
+      "type": "slider",
+      "title": "Thời gian sống nhiệt hạch của Mặt Trời (tỉ năm) theo phần khối lượng f được đốt",
+      "sliderMin": 0.05,
+      "sliderMax": 0.2,
+      "sliderStep": 0.01,
+      "sliderFormula": "103.5*x",
+      "sliderLabel": "Phần khối lượng f → τ (tỉ năm)",
+      "sliderUnit": "f"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Kết quả và khối lượng",
+      "html": "<p>Thanh trượt cho thấy τ tỉ lệ tuyến tính với f (hệ số 103,5 tỉ năm cho mỗi đơn vị f): f = 0,05 cho khoảng 5 tỉ năm, f = 0,2 cho khoảng 21 tỉ năm. Kết quả khoảng 10 tỉ năm khớp với tuổi thọ dãy chính của sao 1 M☉ mà OpenStax nêu. Quan sát rằng độ sáng tăng theo khối lượng nhanh hơn khối lượng (xem bài Biểu đồ H-R), thời gian sống τ ∝ M/L giảm khi M tăng. Biểu đồ sau vẽ chính các tuổi thọ trong Bảng 22.1 của OpenStax theo thang logarit.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "title": "Tuổi thọ dãy chính: x = log₁₀(M/M☉), y = log₁₀(tuổi thọ/năm) — OpenStax Astronomy, Bảng 22.1",
+      "caption": "Nguồn: OpenStax Astronomy, mục 22.1, Bảng 22.1 (kiểu phổ M0, K0, G0, F0, A0, B0, O5: khối lượng 0,4; 0,8; 1,1; 1,7; 3,3; 16; 40 M☉; tuổi thọ 200 tỉ; 14 tỉ; 9 tỉ; 2,7 tỉ; 500 triệu; 10 triệu; 1 triệu năm).",
+      "chartData": [
+        {
+          "x": -0.398,
+          "y": 11.301
+        },
+        {
+          "x": -0.097,
+          "y": 10.146
+        },
+        {
+          "x": 0.041,
+          "y": 9.954
+        },
+        {
+          "x": 0.23,
+          "y": 9.431
+        },
+        {
+          "x": 0.519,
+          "y": 8.699
+        },
+        {
+          "x": 1.204,
+          "y": 7
+        },
+        {
+          "x": 1.602,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc biểu đồ",
+      "html": "<p>Từ sao G0 (1,1 M☉) tới O5 (40 M☉) độ dốc là (6 − 9,954) ÷ (1,602 − 0,041) ≈ <strong>−2,5</strong>, tức τ ∝ M<sup>−2,5</sup>; từ M0 tới K0 độ dốc ≈ (10,146 − 11,301) ÷ (−0,097 + 0,398) ≈ −3,8, dốc hơn. Độ dốc không phải hằng số, phù hợp nhận xét của Eker và cs. (2018) rằng quan hệ khối lượng – độ sáng của dãy chính (khoảng từ 0,179 đến 31 M☉, từ 509 sao trong sao đôi giao thực nghiệm) mô tả tốt hơn bởi hàm lũy thừa nhiều đoạn thay vì một số mũ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đường đi của sao tiến hóa và kết cục theo khối lượng",
+      "html": "<p>Sau khi hydro ở lõi cạn, sao thành <strong>sao tiến hóa</strong> và rời dãy chính trên Biểu đồ H-R. Sao dưới khoảng 8 M☉ qua nhánh khổng lồ đỏ, đốt heli ở lõi (quá trình ba alpha, cần khoảng 100 triệu K), nhánh tiệm cận khổng lồ, rồi thổi bay lớp vỏ để lộ lõi cacbon–ôxi: sao lùn trắng. Sao nặng hơn đi qua các giai đoạn hợp nhất ngày càng nhanh — ở sao nặng nhất giai đoạn cuối chỉ còn vài tháng đến vài ngày — tới lõi sắt.</p><p>Bảng 23.1 của OpenStax tóm tắt kết cục theo khối lượng ban đầu: 0,08–0,25 M☉ cho sao lùn trắng heli; 0,25–8 M☉ cho sao lùn trắng cacbon–ôxi; 8–10 M☉ cho sao lùn trắng ôxi–nê-on–magiê; 10–40 M☉ cho siêu tân tinh để lại sao nơtron; trên 40 M☉ cho siêu tân tinh để lại hố đen. Các ngưỡng này chỉ là giá trị gần đúng: chúng dịch chuyển theo độ kim loại, quay, mất khối lượng và việc có bạn đồng hành hay không — nên đừng đọc chúng như ranh giới tuyệt đối. Giới hạn Chandrasekhar khoảng 1,4 M☉ là khối lượng lớn nhất mà một sao lùn trắng có thể có.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ: năng lượng của vụ sụp đổ lõi",
+      "html": "<p>Số liệu OpenStax: một lõi cỡ 1 M☉ co từ cỡ Trái Đất xuống dưới 20 km đường kính trong chưa đầy một giây, và công suất neutrino trong giây đầu khoảng 10⁴⁶ W. Ta kiểm tra bậc độ lớn bằng năng lượng liên kết hấp dẫn của một vật đồng nhất, E ≈ (3/5)GM²/R, lấy M = 1,4 M☉ ≈ 2,78 × 10³⁰ kg và R = 10 km:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Năng lượng liên kết của sao nơtron",
+      "latex": "E \\approx \\frac{3}{5}\\frac{G M^2}{R} = \\frac{3}{5}\\,\\frac{(6{,}674\\times10^{-11})(2{,}78\\times10^{30})^2}{10^{4}} \\approx 3\\times10^{46}\\ \\mathrm{J}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "So sánh",
+      "html": "<p>Năng lượng này vào cỡ 3 × 10⁴⁶ J: nếu công suất neutrino 10⁴⁶ W được duy trì thì chỉ cần khoảng 3 giây để phát hết, và nó gấp khoảng 250 lần tổng năng lượng Mặt Trời bức xạ trong 10 tỉ năm (3,828 × 10²⁶ W × 3,16 × 10¹⁷ s ≈ 1,2 × 10⁴⁴ J). Phần lớn năng lượng ấy đi ra dưới dạng neutrino, chỉ một phần nhỏ thành động năng hất tung lớp vỏ. Ước tính này dùng mật độ đồng nhất, nên chỉ đúng tới hệ số cỡ đơn vị.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn mô hình và điều còn tranh luận",
+      "html": "<p>Các mô hình 1 chiều như MESA phải tham số hóa những quá trình không tính được từ nguyên lý đầu tiên: đối lưu (chiều dài trộn), mức thấm của vùng đối lưu, quay, và đặc biệt là <strong>mất khối lượng</strong> trên nhánh khổng lồ đỏ và tiệm cận khổng lồ. Bộ lưới MIST (Choi và cs. 2016) phủ khối lượng 0,1–300 M☉, log tuổi 5–10,3 và [Z/H] từ −2,0 đến 0,5, tiến hóa mỗi sao đến hết giai đoạn đốt hiđrô, đến dãy nguội sao lùn trắng hoặc đến hết đốt cacbon tùy khối lượng — nghĩa là với sao nặng, lưới dừng ở đốt cacbon chứ không theo tiếp đến sụp đổ lõi.</p><p>Tương lai của chính Mặt Trời minh họa độ nhạy này. Schröder và Smith (2008) tính rằng Mặt Trời mất 0,332 M☉ trên nhánh khổng lồ đỏ và Trái Đất không thoát khỏi bị nuốt; đồng thời họ cho rằng ở nhánh tiệm cận khổng lồ độ sáng sẽ quá thấp để tạo ra siêu gió bụi, nên có thể không có một tinh vân hành tinh điển hình mà chỉ một lớp vỏ nhỏ khối lượng vài phần trăm M☉. Điều này khác với bức tranh phổ thông (khổng lồ đỏ → tinh vân hành tinh → sao lùn trắng) và cho thấy kết luận phụ thuộc vào công thức mất khối lượng; nó vẫn là kết quả mô hình, chưa phải quan sát.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Mô hình tiến hóa sao là chân lý vì chỉ dựa trên vật lý.” Không: bốn phương trình cấu trúc là chắc chắn, nhưng đối lưu, mất khối lượng, quay và sao đôi phải được tham số hóa. “Các ngưỡng 8, 10, 40 M☉ là ranh giới cứng.” Không: chúng thay đổi theo thành phần hóa học và tương tác sao đôi. “Ước tính T_c ≈ 1,4 × 10⁷ K chứng minh phương pháp chính xác.” Không: nó chỉ đúng bậc độ lớn; sự trùng hợp gần là may mắn khi bỏ qua mọi hệ số cỡ đơn vị."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Cấu trúc sao: bảo toàn khối lượng, cân bằng thủy tĩnh, bảo toàn năng lượng, vận chuyển năng lượng, cộng với phương trình tiến hóa thành phần do phản ứng nhiệt hạch và trộn.",
+        "Ước tính bậc độ lớn: T_c ~ GMμm_H/(kR) ≈ 1,4 × 10⁷ K; τ ≈ 0,007·f·Mc²/L ≈ 10¹⁰ năm với f ≈ 0,1.",
+        "Tuổi thọ dãy chính giảm theo khối lượng, với số mũ −2,5 ở dải 1–40 M☉ nhưng dốc hơn ở sao nhẹ.",
+        "Kết cục theo khối lượng (sao lùn trắng, sao nơtron, hố đen) là ngưỡng gần đúng; mất khối lượng và sao đôi làm chúng bất định."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Paxton et al. — Modules for Experiments in Stellar Astrophysics, MESA (ApJS 192, 3, 2011): <a href=\"https://arxiv.org/abs/1009.1622\">https://arxiv.org/abs/1009.1622</a></li><li>Choi et al. — MESA Isochrones and Stellar Tracks (MIST) I (ApJ 823, 102, 2016): <a href=\"https://arxiv.org/abs/1604.08592\">https://arxiv.org/abs/1604.08592</a></li><li>Schröder &amp; Smith — Distant future of the Sun and Earth revisited (MNRAS, 2008): <a href=\"https://arxiv.org/abs/0801.4031\">https://arxiv.org/abs/0801.4031</a></li><li>Eker et al. — Main-Sequence Mass-Luminosity, Mass-Radius and Mass-Effective Temperature Relations (MNRAS, 2018): <a href=\"https://arxiv.org/abs/1807.02568\">https://arxiv.org/abs/1807.02568</a></li><li>OpenStax Astronomy — Evolution of Massive Stars: <a href=\"https://openstax.org/books/astronomy/pages/23-2-evolution-of-massive-stars-an-explosive-finish\">https://openstax.org/books/astronomy/pages/23-2-evolution-of-massive-stars-an-explosive-finish</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Paxton et al. — Modules for Experiments in Stellar Astrophysics (MESA)",
+      "url": "https://arxiv.org/abs/1009.1622"
+    },
+    {
+      "label": "Choi et al. — MESA Isochrones and Stellar Tracks (MIST) I",
+      "url": "https://arxiv.org/abs/1604.08592"
+    },
+    {
+      "label": "Schröder & Smith — Distant future of the Sun and Earth revisited",
+      "url": "https://arxiv.org/abs/0801.4031"
+    },
+    {
+      "label": "Eker et al. — Main-Sequence Mass-Luminosity, Mass-Radius and Mass-Effective Temperature Relations",
+      "url": "https://arxiv.org/abs/1807.02568"
+    },
+    {
+      "label": "OpenStax Astronomy — Evolution of Massive Stars",
+      "url": "https://openstax.org/books/astronomy/pages/23-2-evolution-of-massive-stars-an-explosive-finish"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1751
+}

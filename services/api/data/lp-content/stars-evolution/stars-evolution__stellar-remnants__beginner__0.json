@@ -1,0 +1,113 @@
+{
+  "id": "stars-evolution__stellar-remnants__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một Mặt Trời nén vào cỡ Trái Đất",
+      "html": "<p>Hãy tưởng tượng bạn lấy toàn bộ khối lượng của một ngôi sao như Mặt Trời rồi ép nó vào một quả cầu chỉ to cỡ hành tinh của chúng ta. Nghe như chuyện viễn tưởng, nhưng vật thể như vậy có thật, và có cả một cái tên: <strong>sao lùn trắng</strong>. Một trong những ngôi sao nổi tiếng nhất thuộc loại này là bạn đồng hành mờ nhạt của Sirius, ngôi sao sáng nhất bầu trời đêm.</p><p>Lùn trắng là “phần còn lại” của những ngôi sao cỡ Mặt Trời sau khi chúng hết nhiên liệu. Chính Mặt Trời của chúng ta cũng sẽ kết thúc theo cách này.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Một ngôi sao cỡ Mặt Trời kết thúc cuộc đời thế nào: từ sao khổng lồ đỏ, đến tinh vân hành tinh, rồi sao lùn trắng.",
+        "Vì sao lùn trắng chỉ to cỡ Trái Đất nhưng nặng cỡ cả một ngôi sao.",
+        "Điều gì giữ cho lùn trắng không bị nén xẹp thêm, và vì sao có “giới hạn 1,4 lần khối lượng Mặt Trời”.",
+        "Lùn trắng nguội dần ra sao và vì sao nó không “nổ” như nhiều người tưởng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ sao khổng lồ đỏ đến tinh vân hành tinh",
+      "html": "<p>Cả đời mình, một ngôi sao cỡ Mặt Trời sống bằng cách đốt hiđrô thành heli ở lõi. Khi hiđrô ở lõi cạn, lõi co lại và nóng lên, còn lớp ngoài phình to ra thành một <strong>sao khổng lồ đỏ</strong>, đường kính có thể lớn hơn ngôi sao ban đầu khoảng 100 lần.</p><p>Giai đoạn tiếp theo giống một màn trút áo. Theo NASA, gần cuối thời kỳ đốt nhiên liệu, ngôi sao thổi bung phần lớn lớp vật chất ngoài, tạo nên một đám mây khí phát sáng gọi là <strong>tinh vân hành tinh</strong> (planetary nebula). Cái tên gây hiểu lầm: nó không liên quan gì tới hành tinh. Bên trong đám mây, lõi nóng của ngôi sao lộ ra, với nhiệt độ vượt 100.000 K.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Tinh vân Vòng (M57) — một tinh vân hành tinh",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA14443/PIA14443~small.jpg",
+      "caption": "Tinh vân Vòng (Ring Nebula, M57) do Kính viễn vọng Hubble chụp: lớp khí mà một ngôi sao sắp tàn thổi ra, còn lõi nóng của nó nằm ở tâm vòng. Ảnh: NASA/JPL-Caltech/ESA, Hubble Heritage Team (STScI/AURA) (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sao lùn trắng: nhỏ, đặc và nóng",
+      "html": "<p>Lõi bị bỏ lại sau tinh vân hành tinh chính là <strong>sao lùn trắng</strong>. Khối lượng của nó thường khoảng một nửa Mặt Trời, nhưng kích thước chỉ nhỉnh hơn Trái Đất một chút. Toàn bộ vật chất còn lại của ngôi sao bị gói vào một thể tích nhỏ hơn thể tích ngôi sao ban đầu cỡ một triệu lần. Hệ quả là mật độ rất cao: một lùn trắng cỡ Trái Đất có mật độ khoảng 10⁹ kg/m³, gấp khoảng 200.000 lần mật độ trung bình của Trái Đất. Chandra, kính thiên văn tia X của NASA, đưa ra một so sánh dễ nhớ: một khối vật chất lùn trắng to bằng quả ôliu nặng cỡ một chiếc ô tô.</p><p>Vì sao lại nhỏ như thế mà không bị lực hấp dẫn nén xẹp tiếp? Câu trả lời đến từ cơ học lượng tử. Các êlectron không được phép chen chúc cùng một trạng thái năng lượng, nên khi bị nén chặt, chúng buộc phải chiếm những trạng thái năng lượng cao hơn và đẩy ngược ra ngoài. Lực đẩy này gọi là <strong>áp suất suy biến êlectron</strong>. Nó không đến từ nhiệt độ, mà từ luật lượng tử, và đủ mạnh để chống đỡ cả một ngôi sao.</p><p>Sức đỡ ấy có giới hạn. Nếu khối lượng lùn trắng vượt khoảng <strong>1,4 lần khối lượng Mặt Trời</strong> (giới hạn Chandrasekhar), áp suất suy biến êlectron không còn gánh nổi và ngôi sao tiếp tục sụp đổ. Chính vì vậy lùn trắng không bao giờ “béo” hơn mức đó.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: Sirius B nặng bằng Mặt Trời, to gần bằng Trái Đất",
+      "html": "<p>Sirius B, bạn đồng hành của Sirius A, là lùn trắng được nghiên cứu kỹ nhất. Phép đo quỹ đạo cho khối lượng khoảng 1,018 lần khối lượng Mặt Trời (sai số ±0,011). Bán kính chỉ khoảng 0,0081 lần bán kính Mặt Trời, tức khoảng 5.630 km (695.700 km × 0,0081; số xấp xỉ), còn bán kính Trái Đất là 6.371 km. Đài Chandra của NASA tóm gọn: khối lượng cả một Mặt Trời nằm trong quả cầu có đường kính bằng khoảng 90% đường kính Trái Đất.</p><p>Thử tính mật độ trung bình. Khối lượng là 1,018 × 1,99 × 10³⁰ kg ≈ 2,03 × 10³⁰ kg. Thể tích quả cầu bán kính 5.630 km là (4/3) × π × (5,63 × 10⁶ m)³ ≈ 7,5 × 10²⁰ m³. Chia ra: 2,03 × 10³⁰ ÷ 7,5 × 10²⁰ ≈ <strong>2,7 × 10⁹ kg/m³</strong>. Tức mỗi centimét khối nặng khoảng 2,7 tấn, gấp khoảng 500.000 lần mật độ trung bình của Trái Đất (5.513 kg/m³).</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Bán kính (km): Trái Đất so với Sirius B — NASA Earth Fact Sheet; Sirius B ước tính từ ~0,0081 R☉ (Bond và cs. 2017)",
+      "caption": "Nguồn: NASA Goddard (NSSDCA) Earth Fact Sheet cho Trái Đất; Sirius B là ước tính (~0,0081 bán kính Mặt Trời) theo phép đo HST của Bond và cs. (2017).",
+      "chartData": [
+        {
+          "x": "Trái Đất",
+          "y": 6371
+        },
+        {
+          "x": "Sirius B (lùn trắng)",
+          "y": 5630
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nguội dần trong hàng tỉ năm",
+      "html": "<p>Lùn trắng không còn đốt nhiên liệu nên không có nguồn năng lượng mới. Nó chỉ tỏa nhiệt “còn dư” từ lúc mới sinh và nguội dần trong hàng tỉ năm. Sirius B nay có “tuổi nguội” khoảng 126 triệu năm; cộng cả thời kỳ ngôi sao tiền thân còn sống, tổng tuổi hệ khoảng 228 triệu năm.</p><p>Nếu lùn trắng có bạn đồng hành là một ngôi sao khác, nó có thể hút vật chất từ ngôi sao ấy. Trong trường hợp đẩy khối lượng vượt giới hạn 1,4 lần Mặt Trời, người ta cho rằng lùn trắng nổ thành siêu sao mới loại Ia. Nhưng với một lùn trắng đơn độc, câu chuyện kết thúc êm đềm hơn nhiều: nó chỉ nguội dần.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Lùn trắng là ngôi sao nhỏ nên nhẹ.” Không đúng: nó nhỏ nhưng rất nặng, thường cỡ nửa khối lượng Mặt Trời. “Tinh vân hành tinh sinh ra hành tinh.” Cũng không: đó chỉ là lớp khí do ngôi sao sắp tàn thổi ra. “Lùn trắng đang cháy.” Không: nó không còn phản ứng nhiệt hạch, chỉ nguội dần nhờ nhiệt dư."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Sao cỡ Mặt Trời cuối đời phình thành sao khổng lồ đỏ, thổi lớp ngoài thành tinh vân hành tinh, để lại lõi là sao lùn trắng.",
+        "Lùn trắng cỡ Trái Đất nhưng nặng cỡ nửa đến một Mặt Trời; mật độ ~10⁹ kg/m³ trở lên.",
+        "Áp suất suy biến êlectron đỡ lùn trắng; giới hạn Chandrasekhar là ~1,4 lần khối lượng Mặt Trời.",
+        "Sirius B: ~1,02 khối lượng Mặt Trời, bán kính ~5.600 km, mật độ trung bình ~2,7 × 10⁹ kg/m³.",
+        "Lùn trắng đơn độc chỉ nguội dần trong hàng tỉ năm."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard — Imagine the Universe, White Dwarfs: <a href=\"https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html\">https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html</a></li><li>Chandra X-ray Observatory — White Dwarfs: <a href=\"https://chandra.harvard.edu/xray_sources/white_dwarfs.html\">https://chandra.harvard.edu/xray_sources/white_dwarfs.html</a></li><li>Bond và cs. 2017 — The Sirius System and its Astrophysical Puzzles: <a href=\"https://arxiv.org/abs/1703.10625\">https://arxiv.org/abs/1703.10625</a></li><li>NASA Goddard (NSSDCA) — Earth Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard — Imagine the Universe, White Dwarfs",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html"
+    },
+    {
+      "label": "Chandra X-ray Observatory — White Dwarfs",
+      "url": "https://chandra.harvard.edu/xray_sources/white_dwarfs.html"
+    },
+    {
+      "label": "Bond và cs. 2017 — The Sirius System and its Astrophysical Puzzles",
+      "url": "https://arxiv.org/abs/1703.10625"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1085
+}

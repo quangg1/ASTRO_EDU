@@ -1,0 +1,184 @@
+{
+  "id": "stars-evolution__hr-diagram__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai mặt phẳng: quan sát và lý thuyết",
+      "html": "<p>Cùng một Biểu đồ H-R nhưng nhà quan sát và nhà mô hình hóa vẽ nó trên hai bộ trục khác nhau. Nhà quan sát có độ sáng biểu kiến, thị sai và màu, nên vẽ độ sáng tuyệt đối theo chỉ số màu. Nhà lý thuyết chạy các chương trình tiến hóa sao và nhận về độ sáng L và nhiệt độ hiệu dụng T<sub>eff</sub>, nên vẽ log L theo log T<sub>eff</sub>. Hai mặt phẳng nối với nhau bằng các phép hiệu chỉnh bolometric và hiệu chuẩn màu – nhiệt độ, và phần lớn độ bất định của phép so sánh nằm ở đó.</p><p>Bài này đi từ định nghĩa chính xác, qua các <em>đường đẳng bán kính</em> (lines of constant radius) và <em>đường đẳng tuổi</em> (isochrones) — những “đường đồng mức” theo nghĩa của mặt phẳng H-R — tới cách mô hình tiến hóa được so với dữ liệu hiện nay, với Gaia là ví dụ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Chuyển từ độ sáng biểu kiến và thị sai sang độ sáng tuyệt đối, kèm lan truyền sai số.",
+        "Chứng minh các đường đẳng bán kính là đường thẳng độ dốc 4 trên mặt phẳng log L – log T và dùng chúng để đọc bán kính.",
+        "Phân biệt đường tiến hóa (evolutionary track) và đường đẳng tuổi (isochrone); dùng điểm rẽ khỏi dãy chính để ước tính tuổi cụm.",
+        "Biết các giả thiết và giới hạn của mô hình sao 1 chiều khi so với dữ liệu thật."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Độ sáng tuyệt đối từ thị sai",
+      "html": "<p>Độ sáng tuyệt đối M là cấp sao sẽ có nếu sao đặt ở 10 pc. Với thị sai ϖ (mili giây cung) và độ sáng biểu kiến m, ta có công thức dưới đây; A là độ tắt dần do bụi (extinction) trong cùng dải sóng. Trong Gaia, m là cấp sao G, nên M<sub>G</sub> = G + 5 log<sub>10</sub> ϖ − 10 − A<sub>G</sub>.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ sáng tuyệt đối và sai số",
+      "latex": "\\begin{gathered} M = m + 5\\log_{10}\\varpi_{\\mathrm{mas}} - 10 - A \\\\ \\sigma_M \\simeq \\frac{5}{\\ln 10}\\,\\frac{\\sigma_\\varpi}{\\varpi} \\approx 2{,}17\\,\\frac{\\sigma_\\varpi}{\\varpi} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính số (sao giả định)",
+      "html": "<p>Giả sử một sao có G = 12,0, thị sai ϖ = 2,0 ± 0,1 mas (khoảng cách ≈ 500 pc), bỏ qua A<sub>G</sub>. Khi đó M<sub>G</sub> = 12,0 + 5 log<sub>10</sub>(2,0) − 10 = 12,0 + 1,505 − 10 ≈ <strong>3,50</strong>. Sai số: σ<sub>ϖ</sub>/ϖ = 0,05, nên σ<sub>M</sub> ≈ 2,17 × 0,05 ≈ <strong>0,11 mag</strong>. Đây là sao có độ sáng tuyệt đối gần Mặt Trời (+4,83 theo NASA Sun Fact Sheet) nhưng sáng hơn cỡ 1,3 cấp, tức khoảng 3,4 lần. Khi sai số thị sai lớn hơn khoảng vài chục phần trăm, phép nghịch đảo ϖ không còn cho ước lượng khoảng cách không thiên lệch, và phải dùng suy luận thống kê thay vì công thức trực tiếp.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đường đẳng bán kính trên mặt phẳng H-R",
+      "html": "<p>Từ L = 4πR²σT⁴ và chia cho giá trị của Mặt Trời (T☉ = 5.772 K, R☉ = 695.700 km, L☉ = 3,828 × 10²⁶ W), lấy logarit cơ số 10 ta được quan hệ tuyến tính. Với R cố định, log L là hàm bậc nhất của log T với <strong>độ dốc +4</strong>; vì trục nhiệt độ của Biểu đồ H-R thường đảo chiều, các đường này trông như dốc xuống từ trái sang phải. Mỗi lần R tăng gấp 10 lần, cả đường dịch lên 2 đơn vị log L.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Đường đẳng bán kính",
+      "latex": "\\begin{gathered} \\log_{10}\\frac{L}{L_\\odot} = 2\\log_{10}\\frac{R}{R_\\odot} + 4\\log_{10}\\frac{T}{T_\\odot} \\\\ \\left.\\frac{d\\log L}{d\\log T}\\right|_R = 4 \\\\ \\left(\\frac{\\delta R}{R}\\right)^2 = \\left(\\frac{1}{2}\\frac{\\delta L}{L}\\right)^2 + \\left(2\\frac{\\delta T}{T}\\right)^2 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ tính số: sao O5 và độ bất định của bán kính",
+      "html": "<p>Lấy số liệu sao dãy chính O5 trong OpenStax Astronomy (Bảng 18.3): T = 40.000 K, L = 7 × 10⁵ L☉. Ta có log L/L☉ = 5,845 và log(T/T☉) = log(6,930) = 0,8407. Suy ra 2 log R/R☉ = 5,845 − 4 × 0,8407 = 2,482, vậy log R/R☉ = 1,241 và <strong>R ≈ 17 R☉</strong>, khớp giá trị 18 R☉ trong giáo trình (sai lệch do làm tròn số liệu).</p><p>Về sai số: nếu độ sáng chỉ biết trong 10% (δL/L = 0,10) và nhiệt độ trong 3% (δT/T = 0,03) thì δR/R = √(0,05² + 0,06²) ≈ <strong>0,078 (khoảng 8%)</strong>. Dù sai số nhiệt độ nhỏ hơn, nó đóng góp nhiều hơn vì nhân với 2 trong khi sai số độ sáng chỉ nhân với ½: nhiệt độ là đại lượng quyết định chất lượng ước tính bán kính.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "title": "Dãy chính trên mặt phẳng log L – log T: trục x = log₁₀(T/K), y = log₁₀(L/L☉) — OpenStax Astronomy, Bảng 18.3",
+      "caption": "Nguồn: OpenStax Astronomy (2e), mục 18.4, Bảng 18.3 (kiểu phổ M0, K0, G0, F0, A0, B0, O5); logarit tính từ T = 3.500, 5.000, 6.000, 7.500, 10.000, 28.000, 40.000 K và L = 0,05, 0,35, 1,4, 5, 55, 2,7×10⁴, 7×10⁵ L☉.",
+      "chartData": [
+        {
+          "x": 3.544,
+          "y": -1.301
+        },
+        {
+          "x": 3.699,
+          "y": -0.456
+        },
+        {
+          "x": 3.778,
+          "y": 0.146
+        },
+        {
+          "x": 3.875,
+          "y": 0.699
+        },
+        {
+          "x": 4,
+          "y": 1.74
+        },
+        {
+          "x": 4.447,
+          "y": 4.431
+        },
+        {
+          "x": 4.602,
+          "y": 5.845
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc biểu đồ trên",
+      "html": "<p>Từ M0 đến O5, log T tăng 4,602 − 3,544 = 1,058 và log L tăng 5,845 − (−1,301) = 7,146. Độ dốc trung bình khoảng <strong>6,8</strong>, lớn hơn đáng kể độ dốc 4 của một đường đẳng bán kính. Nghĩa là dọc theo dãy chính bán kính <em>tăng</em> theo nhiệt độ — từ 0,6 R☉ lên 18 R☉, đúng như bảng — nên dãy chính cắt ngang nhiều đường đẳng bán kính thay vì chạy song song với một đường.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đường tiến hóa, đường đẳng tuổi và sao tiến hóa",
+      "html": "<p>Một <strong>đường tiến hóa</strong> (track) theo dõi <em>một</em> sao có khối lượng và thành phần hóa học ban đầu cho trước khi nó tiến hóa theo thời gian trên mặt phẳng H-R. Một <strong>đường đẳng tuổi</strong> (isochrone) là tập hợp vị trí của các sao có <em>cùng tuổi</em> nhưng khối lượng khác nhau, tức là “ảnh chụp” một cụm sao tại một thời điểm. Cụm sao hình thành cùng lúc từ cùng một đám mây (cùng tuổi, gần như cùng thành phần, cùng khoảng cách), nên dữ liệu của cụm phải nằm trên một đường đẳng tuổi — và đây là cách đáng tin cậy nhất để đo tuổi sao.</p><p>Một sao rời dãy chính vì thành phần lõi thay đổi được gọi là <strong>sao tiến hóa</strong> (evolved star): điểm rẽ (turnoff), nhánh sao dưới khổng lồ, nhánh khổng lồ đỏ, nhánh ngang, nhánh tiệm cận khổng lồ (AGB), giai đoạn sau AGB, rồi dãy nguội của sao lùn trắng. Bộ mô hình MIST (Choi và cs. 2016, ApJ 823, 102), tính bằng mã nguồn mở MESA, bao phủ khối lượng 0,1–300 M☉, log tuổi từ 5 đến 10,3 và [Z/H] từ −2,0 đến 0,5; mô hình đi từ trước dãy chính tới hết giai đoạn đốt hiđrô, tới dãy nguội sao lùn trắng, hoặc tới hết giai đoạn đốt cacbon tùy khối lượng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tuổi từ điểm rẽ",
+      "html": "<p>Điểm rẽ của một cụm là chỗ các sao nặng nhất còn trên dãy chính; sao nặng hơn đã tiến hóa đi. Nếu mô hình cho khối lượng điểm rẽ là M<sub>to</sub>, tuổi cụm xấp xỉ tuổi thọ dãy chính của sao khối lượng đó. Lấy tỉ lệ độ sáng L ∝ M<sup>3,5</sup> (dùng trung bình; độ dốc thực tế biến thiên, xem dưới) và thời gian đốt hiđrô t ∝ M/L ∝ M<sup>−2,5</sup>, chuẩn hóa theo Mặt Trời (khoảng 10 tỉ năm theo OpenStax):</p>"
+    },
+    {
+      "type": "math",
+      "title": "Tuổi thọ dãy chính theo khối lượng",
+      "latex": "t_{\\mathrm{MS}} \\approx 10\\,\\mathrm{Gyr}\\left(\\frac{M}{M_\\odot}\\right)^{-2{,}5}"
+    },
+    {
+      "type": "slider",
+      "title": "Tuổi cụm (tỉ năm) theo khối lượng điểm rẽ M_to (đơn vị M☉)",
+      "sliderMin": 1,
+      "sliderMax": 5,
+      "sliderStep": 0.1,
+      "sliderFormula": "10*Math.pow(x,-2.5)",
+      "sliderLabel": "Khối lượng điểm rẽ → tuổi cụm (Gyr)",
+      "sliderUnit": "M☉"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ và kiểm tra bằng số liệu",
+      "html": "<p>Cụm có điểm rẽ ở M<sub>to</sub> = 1,7 M☉: t ≈ 10 × 1,7<sup>−2,5</sup> = 10 × 0,265 ≈ <strong>2,7 tỉ năm</strong>, đúng bằng tuổi thọ 2,7 tỉ năm của sao F0 (1,7 M☉) trong bảng của OpenStax. Với 3,3 M☉ công thức cho 0,51 tỉ năm, bảng ghi 500 triệu năm; với 40 M☉ cho khoảng 1 triệu năm, bảng ghi 1 triệu năm. Ở khối lượng thấp công thức lệch rõ: 0,4 M☉ cho khoảng 99 tỉ năm trong khi bảng ghi 200 tỉ năm, vì độ dốc khối lượng – độ sáng thay đổi theo khối lượng.</p><p>Điều này khớp với nghiên cứu của Eker và cs. (2018, MNRAS), dùng 509 sao dãy chính trong các sao đôi giao thực nghiệm (detached eclipsing binaries): quan hệ khối lượng – độ sáng được mô tả tốt hơn bằng hàm lũy thừa sáu đoạn trên khoảng từ 0,179 đến 31 M☉ so với một đa thức; tức không có một số mũ duy nhất.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn của mô hình và nghiên cứu hiện nay",
+      "html": "<p>Mô hình 1 chiều như MESA (Paxton và cs. 2011, ApJS 192, 3) giải đồng thời các phương trình cấu trúc và thành phần hóa học, với lưới thích nghi. Những đại lượng không tính được từ nguyên lý đầu tiên phải được tham số hóa, và chúng quyết định sai số của đường đẳng tuổi:</p><ul><li><strong>Đối lưu</strong>: mô hình chiều dài trộn (mixing length) và phạm vi thấm (overshoot) của vùng đối lưu quanh lõi làm dịch điểm rẽ và độ rộng của dãy chính.</li><li><strong>Mất khối lượng</strong>: ở khổng lồ đỏ và siêu khổng lồ phụ thuộc công thức thực nghiệm, ảnh hưởng đến khối lượng cuối và nhiệt độ nhánh.</li><li><strong>Độ kim loại, quay, sao đôi</strong>: làm đường đẳng tuổi lệch; sao đôi tương tác còn có thể thay đổi hẳn đường tiến hóa của từng thành viên.</li><li><strong>Hiệu chuẩn</strong>: chuyển L, T<sub>eff</sub> sang cấp sao và màu cần mô hình khí quyển và hiệu chỉnh bolometric.</li></ul><p>Dữ liệu Gaia DR2 cho phép kiểm tra những giả thiết này ở quy mô chưa từng có: Gaia Collaboration (2018, A&A 616, A10) dựng Biểu đồ H-R quan sát cho sao trường, cụm mở và cụm cầu, đưa ra cấp thành viên và thông số của một số cụm mở để lập đường đẳng tuổi thực nghiệm, và lần đầu cho thấy dãy sao lùn trắng tách thành hai nhánh ứng với khí quyển hiđrô và heli. Đây là những phát hiện đã xác lập từ dữ liệu; còn việc gán chính xác một nhánh với một kênh tiến hóa cụ thể vẫn là chủ đề nghiên cứu.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Đường đẳng tuổi là đường mà một sao đi theo.” Không: sao đi theo đường tiến hóa (một khối lượng); đường đẳng tuổi nối nhiều sao khác khối lượng ở cùng một thời điểm. “Dãy chính là một đường đẳng bán kính.” Không: bán kính tăng dọc dãy chính, độ dốc ≈ 6,8 chứ không phải 4. “Biểu đồ H-R quan sát và lý thuyết là một.” Không: chúng khác trục, và phép chuyển giữa hai mặt phẳng mang theo độ bất định riêng."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Độ sáng tuyệt đối từ thị sai: M = m + 5 log ϖ(mas) − 10 − A, với sai số σM ≈ 2,17 σϖ/ϖ khi sai số thị sai nhỏ.",
+        "Đường đẳng bán kính trên mặt phẳng log L – log T là đường thẳng độ dốc 4; sai số bán kính bị chi phối bởi sai số nhiệt độ (nhân với 2).",
+        "Đường tiến hóa theo một sao; đường đẳng tuổi là ảnh chụp cụm tại một tuổi; điểm rẽ cho tuổi cụm qua t ∝ M^(−2,5) (gần đúng).",
+        "Mô hình 1D phụ thuộc đối lưu, mất khối lượng, quay, sao đôi; Gaia cung cấp biểu đồ quan sát để kiểm tra chúng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Gaia Collaboration — Gaia Data Release 2: Observational Hertzsprung-Russell diagrams (A&A 616, A10, 2018): <a href=\"https://arxiv.org/abs/1804.09378\">https://arxiv.org/abs/1804.09378</a></li><li>Choi et al. — MESA Isochrones and Stellar Tracks (MIST) I: Solar-Scaled Models (ApJ 823, 102, 2016): <a href=\"https://arxiv.org/abs/1604.08592\">https://arxiv.org/abs/1604.08592</a></li><li>Eker et al. — Interrelated Main-Sequence Mass-Luminosity, Mass-Radius and Mass-Effective Temperature Relations (MNRAS, 2018): <a href=\"https://arxiv.org/abs/1807.02568\">https://arxiv.org/abs/1807.02568</a></li><li>Paxton et al. — Modules for Experiments in Stellar Astrophysics, MESA (ApJS 192, 3, 2011): <a href=\"https://arxiv.org/abs/1009.1622\">https://arxiv.org/abs/1009.1622</a></li><li>OpenStax Astronomy — The H–R Diagram: <a href=\"https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram\">https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Gaia Collaboration — Gaia DR2: Observational Hertzsprung-Russell diagrams",
+      "url": "https://arxiv.org/abs/1804.09378"
+    },
+    {
+      "label": "Choi et al. — MESA Isochrones and Stellar Tracks (MIST) I",
+      "url": "https://arxiv.org/abs/1604.08592"
+    },
+    {
+      "label": "Eker et al. — Main-Sequence Mass-Luminosity, Mass-Radius and Mass-Effective Temperature Relations",
+      "url": "https://arxiv.org/abs/1807.02568"
+    },
+    {
+      "label": "Paxton et al. — Modules for Experiments in Stellar Astrophysics (MESA)",
+      "url": "https://arxiv.org/abs/1009.1622"
+    },
+    {
+      "label": "OpenStax Astronomy — The H–R Diagram",
+      "url": "https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1816
+}

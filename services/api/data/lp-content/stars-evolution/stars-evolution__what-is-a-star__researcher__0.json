@@ -1,0 +1,172 @@
+{
+  "id": "stars-evolution__what-is-a-star__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quả cầu khí không sụp, không nổ",
+      "html": "<p>Nếu áp suất bên trong Mặt Trời đột ngột biến mất, nó sẽ co sập trong khoảng nửa giờ. Nếu <strong>hấp dẫn</strong> biến mất, nó cũng nở tung trong cỡ ấy thời gian. Vậy mà ngôi sao này đã giữ nguyên kích thước gần như không đổi suốt 4,6 tỉ năm. Điều đó nghĩa là ở mọi độ sâu, hai lực đang triệt tiêu nhau với độ chính xác đáng kinh ngạc.</p><p>Bài này biến trực giác “sao là quả cầu khí cân bằng” thành phương trình. Từ một phương trình duy nhất của cân bằng thủy tĩnh, ta sẽ ước lượng được áp suất và nhiệt độ ở tâm Mặt Trời bằng số, so với mô hình đầy đủ, và rút ra ba thang thời gian chi phối đời sao.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phát biểu cân bằng thủy tĩnh và bốn phương trình cấu trúc sao, cùng điều kiện biên.",
+        "Ước lượng áp suất và nhiệt độ ở tâm Mặt Trời bằng cân bằng thủy tĩnh và khí lý tưởng, rồi so với giá trị mô hình.",
+        "Dùng định lý virial và tính ba thang thời gian: động lực, nhiệt (Kelvin–Helmholtz) và hạt nhân.",
+        "Nhận ra giới hạn của mô hình “cầu cân bằng một chiều” và các bài toán còn mở."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cân bằng thủy tĩnh và các phương trình cấu trúc",
+      "html": "<p>Xét vỏ cầu mỏng bán kính r, độ dày dr. Phần khối lượng trong bán kính r là m(r); lực hấp dẫn kéo vỏ vào tâm, chênh lệch áp suất giữa mặt trong và mặt ngoài đẩy vỏ ra. Cân bằng lực trên mỗi đơn vị diện tích cho hai phương trình đầu tiên của cấu trúc sao: bảo toàn khối lượng và cân bằng thủy tĩnh (với ρ là khối lượng riêng, P là áp suất, G là hằng số hấp dẫn).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Bảo toàn khối lượng và cân bằng thủy tĩnh",
+      "latex": "\\begin{gathered} \\frac{dm}{dr}=4\\pi r^{2}\\rho \\\\ \\frac{dP}{dr}=-\\frac{G\\,m(r)\\,\\rho}{r^{2}} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khép kín hệ: năng lượng và truyền nhiệt",
+      "html": "<p>Hai phương trình trên chưa đủ: chúng chứa m, P, ρ nhưng chưa nói gì về nhiệt độ T. Cần thêm hai phương trình nữa. Một là bảo toàn năng lượng: độ sáng l(r) (công suất đi qua mặt cầu bán kính r) tăng dần nhờ phản ứng nhiệt hạch với tốc độ ε trên mỗi đơn vị khối lượng, trừ phần ε<sub>ν</sub> do neutrino mang đi (chúng thoát ra mà gần như không tương tác). Hai là phương trình truyền nhiệt, với vùng truyền bằng bức xạ, κ là độ đục (opacity) và σ là hằng số Stefan–Boltzmann; ở vùng đối lưu, gradient nhiệt độ lấy theo quá trình đoạn nhiệt.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Bảo toàn năng lượng và truyền nhiệt bằng bức xạ",
+      "latex": "\\begin{gathered} \\frac{dl}{dr}=4\\pi r^{2}\\rho\\,(\\varepsilon-\\varepsilon_\\nu) \\\\ \\frac{dT}{dr}=-\\frac{3\\kappa\\rho\\,l}{64\\pi r^{2}\\sigma T^{3}} \\\\ m(0)=0,\\quad m(R)=M,\\quad P(R)=0,\\quad T(R)=T_{\\text{eff}} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có số: áp suất tâm Mặt Trời",
+      "html": "<p>Ta không cần giải cả hệ để biết bậc độ lớn. Dùng M = 1,9884 × 10³⁰ kg, R = 6,957 × 10⁸ m (NASA), khối lượng riêng trung bình là ρ̄ = M/(4πR³/3) ≈ 1,41 × 10³ kg/m³. Thử giả thiết dễ nhất: khối lượng riêng đều. Khi đó m = 4πρ̄r³/3, nên dP/dr = −(4π/3)Gρ̄²r; tích phân từ tâm tới mặt với P(R) = 0 cho P(r) = (2π/3)Gρ̄²(R² − r²), tức áp suất tâm P<sub>c</sub> = (2π/3)Gρ̄²R² ≈ <strong>1,3 × 10¹⁴ Pa</strong>.</p><p>Mô hình Mặt Trời cho giá trị lớn hơn rất nhiều: khoảng 2,65 × 10¹⁶ Pa (26,5 triệu GPa), gấp khoảng 200 lần. Lý do là Mặt Trời tập trung vật chất về tâm: khối lượng riêng ở tâm là 1,622 × 10⁵ kg/m³, gấp 115 lần mức trung bình, nên cột vật chất đè lên tâm nặng hơn nhiều so với giả thiết đều. Bài học: bậc độ lớn đúng không đồng nghĩa với hệ số đúng, và “khối lượng riêng đều” là giả thiết xấu cho sao.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ áp suất sang nhiệt độ: khí lý tưởng",
+      "html": "<p>Dù đặc hơn chì nhiều lần, plasma ở tâm Mặt Trời vẫn nóng đến mức có thể coi là khí lý tưởng: P = ρkT/(μm<sub>H</sub>), với k là hằng số Boltzmann, m<sub>H</sub> là khối lượng nguyên tử hydro và μ là khối lượng hạt trung bình (tính theo m<sub>H</sub>) của các hạt tự do kể cả electron. Với phần khối lượng hydro X, heli Y và nguyên tố nặng Z, plasma ion hóa hoàn toàn có 1/μ = 2X + 3Y/4 + Z/2.</p><p>Ở tâm, hydro đã bị đốt bớt (theo Wikipedia — Solar core, X giảm từ khoảng 70% ở rìa lõi xuống 33–34% ở tâm). Lấy X = 0,34, Z = 0,02 (giả thiết), Y = 0,64 thì μ ≈ 0,855. Thế ρ<sub>c</sub> = 1,622 × 10⁵ kg/m³ và T<sub>c</sub> = 1,571 × 10⁷ K (NASA) vào khí lý tưởng: P<sub>c</sub> ≈ 2,46 × 10¹⁶ Pa, chỉ thấp hơn mô hình khoảng 7%. Phần chênh nằm trong sai số của X, Z và các giá trị đã làm tròn. Áp suất bức xạ aT⁴/3 ở tâm chỉ cỡ 1,5 × 10¹³ Pa, tức khoảng 0,06%, nên ở Mặt Trời gần như toàn bộ do khí.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "log₁₀ của áp suất tâm Mặt Trời (Pa) theo từng cách ước lượng",
+      "caption": "Nguồn: tính từ NASA Sun Fact Sheet (M, R, ρ_c, T_c); áp suất mô hình 2,65×10¹⁶ Pa theo Wikipedia — Solar core; áp suất bức xạ = aT⁴/3 với a = 7,566×10⁻¹⁶ J m⁻³ K⁻⁴.",
+      "chartData": [
+        {
+          "x": "Mật độ đều",
+          "y": 14.13
+        },
+        {
+          "x": "Bức xạ ở tâm",
+          "y": 13.19
+        },
+        {
+          "x": "Khí lý tưởng (ρc, Tc)",
+          "y": 16.39
+        },
+        {
+          "x": "Mô hình Mặt Trời",
+          "y": 16.42
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhiệt độ virial và ba thang thời gian",
+      "html": "<p>Kết hợp P<sub>c</sub> ∼ GM²/R⁴ với ρ ∼ M/R³ và khí lý tưởng cho kT<sub>c</sub> ∼ GMμm<sub>H</sub>/R. Với μ = 0,6 (X = 0,70, Y = 0,28, Z = 0,02) ta được T ≈ 1,39 × 10⁷ K, thấp hơn giá trị 1,571 × 10⁷ K khoảng 12%. Cho một ước lượng một dòng như vậy, đó là kết quả rất tốt, và nó giải thích vì sao <em>mọi</em> sao dãy chính đều có nhiệt độ lõi từ cỡ 10⁷ K đến vài lần 10⁷ K: tỉ số M/R chỉ thay đổi vài lần giữa các sao đó.</p><p>Định lý virial cho cùng thông điệp ở dạng năng lượng. Với khí lý tưởng đơn nguyên tử và hấp dẫn Newton, trạng thái cân bằng thỏa mãn 2K + Ω = 0, trong đó K là động năng nhiệt toàn phần và Ω là thế năng hấp dẫn (âm). Năng lượng toàn phần E = K + Ω = −K = Ω/2 là số âm: sao bị trói buộc. Hệ quả kỳ lạ: khi sao tỏa năng lượng, E giảm, K <em>tăng</em>. Sao có nhiệt dung âm: mất năng lượng thì co lại và nóng lên.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Định lý virial và thang thời gian nhiệt (Kelvin–Helmholtz)",
+      "latex": "\\begin{gathered} 2K+\\Omega=0 \\;\\Rightarrow\\; E=K+\\Omega=-K \\\\ t_{\\text{KH}}\\sim\\frac{|\\Omega|}{L_\\odot}\\approx\\frac{GM_\\odot^{2}/R_\\odot}{L_\\odot}=\\frac{3{,}79\\times10^{41}\\ \\text{J}}{3{,}83\\times10^{26}\\ \\text{W}}\\approx1{,}0\\times10^{15}\\ \\text{s}\\approx3\\times10^{7}\\ \\text{năm} \\end{gathered}"
+    },
+    {
+      "type": "math",
+      "title": "Thời gian rơi tự do (thang thời gian động lực)",
+      "latex": "t_{\\text{ff}}=\\sqrt{\\frac{3\\pi}{32\\,G\\bar\\rho}}=\\sqrt{\\frac{3\\pi}{32\\,(6{,}674\\times10^{-11})(1{,}41\\times10^{3})}}\\ \\text{s}\\approx1{,}8\\times10^{3}\\ \\text{s}\\approx30\\ \\text{phút}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ba thang thời gian: ý nghĩa vật lý",
+      "html": "<p>Thang động lực (khoảng 30 phút) là thời gian sao phản ứng khi cân bằng bị lệch: nếu áp suất yếu đi, sao co sập cỡ ấy; nếu mạnh lên, nó nở ra nhanh cỡ ấy. Vì quá ngắn so với đời sao, ta luôn thấy sao ở rất gần cân bằng thủy tĩnh. Thang nhiệt (khoảng 3 × 10⁷ năm, tính bằng GM²/R chia cho độ sáng; hệ số thực phụ thuộc cấu trúc) là thời gian sao có thể tỏa sáng nếu chỉ nhờ tự co, không có nguồn nào khác. Nó ngắn hơn nhiều so với tuổi Mặt Trời 4,6 tỉ năm, nên sao phải có nguồn năng lượng hạt nhân. Thang hạt nhân (cỡ 10¹⁰ năm) là thời gian đốt hydro ở lõi.</p><p>Sự phân tách 30 phút ≪ 3 × 10⁷ năm ≪ 10¹⁰ năm giải thích vì sao sao tiến hóa <em>gần tĩnh</em>: nó đi qua một chuỗi trạng thái cân bằng, chậm đến mức mô hình tĩnh đủ dùng. Và đó cũng là cơ chế tự điều chỉnh của sao dãy chính: nếu năng lượng hạt nhân sinh ra giảm, lõi co lại, nóng lên và phản ứng nhanh trở lại; nếu tăng, sao nở ra, lõi nguội đi và phản ứng chậm lại. Phản ứng nhiệt hạch không trực tiếp tạo áp suất chống hấp dẫn; nó bù lại năng lượng mà sao bức xạ để áp suất nhiệt được duy trì.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Thời gian rơi tự do t (phút) của khối cầu khí theo khối lượng riêng trung bình ρ̄ (kg/m³)",
+      "sliderMin": 100,
+      "sliderMax": 6000,
+      "sliderStep": 50,
+      "sliderFormula": "Math.sqrt(3*Math.PI/(32*6.674*Math.pow(10,-11)*x))/60",
+      "sliderLabel": "Khối lượng riêng trung bình ρ̄ (kg/m³) → t_ff",
+      "sliderUnit": "phút"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn của mô hình và nghiên cứu hiện nay",
+      "html": "<p>Mô hình cầu một chiều bỏ qua quay, từ trường và dòng chảy ba chiều trong vùng đối lưu, nên các giá trị trên chỉ là mô hình trung bình. Với Mặt Trời, thử nghiệm khắt khe nhất là dao động địa chấn: Vinyoles và cộng sự (2017) cho thấy các mô hình mặt trời chuẩn dùng thành phần kim loại cao khớp tốt với dữ liệu, trừ một sai lệch hệ thống ngay dưới đáy vùng đối lưu, còn các mô hình dùng thành phần kim loại thấp lệch nhiều hơn và cả hai nhóm vẫn chưa hòa hợp trọn vẹn với dữ liệu. Chênh lệch đó vẫn là bài toán mở.</p><p>Giới hạn khối lượng cũng đến từ cân bằng này. Sao phải đủ nặng để lõi nóng đủ cho phản ứng nhiệt hạch p–p bền vững: giới hạn dưới khoảng 0,08 M☉ (cỡ 80 khối lượng Sao Mộc); nhẹ hơn là sao lùn nâu. NASA đưa ra khoảng một phần mười đến khoảng 200 M☉ cho sao dãy chính. Cuối đời, khi lõi hết nhiên liệu, cân bằng bị phá vỡ ở thang thời gian động lực: sao nặng sụp lõi.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Phản ứng nhiệt hạch tạo ra áp suất chống lại hấp dẫn.” Chính xác hơn: áp suất do chuyển động nhiệt của khí nóng; phản ứng nhiệt hạch chỉ bù phần năng lượng sao bức xạ ra. Nếu nguồn đó tắt, sao không sụp ngay mà co chậm trên thang Kelvin–Helmholtz (cỡ hàng chục triệu năm với Mặt Trời). “Cân bằng nghĩa là đứng yên.” Không: các lớp liên tục đối lưu và rung; cân bằng chỉ là trạng thái trung bình. “Áp suất tâm bằng áp suất trung bình.” Sai tới hai bậc độ lớn: ví dụ khối lượng riêng đều ở trên thấp hơn mô hình khoảng 200 lần."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trời. Hãy dùng kích thước nhìn thấy làm điểm xuất phát: bán kính 695.700 km, nhưng 99% năng lượng sinh ra ở khoảng 24% bán kính. Cân bằng thủy tĩnh là lý do một quả cầu khổng lồ như vậy giữ được hình dạng suốt 4,6 tỉ năm."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Cân bằng thủy tĩnh dP/dr = −Gmρ/r² cùng bảo toàn khối lượng, năng lượng và truyền nhiệt tạo thành bốn phương trình cấu trúc sao.",
+        "Ước lượng bậc độ lớn cho tâm Mặt Trời: T_c ≈ 1,4 × 10⁷ K từ virial, P_c ≈ 2,5 × 10¹⁶ Pa từ khí lý tưởng, khớp mô hình trong vài chục phần trăm; giả thiết khối lượng riêng đều sai khoảng 200 lần.",
+        "Định lý virial 2K + Ω = 0 cho E = −K: sao mất năng lượng thì co và nóng lên (nhiệt dung âm).",
+        "Ba thang thời gian: động lực khoảng 30 phút, nhiệt khoảng 3 × 10⁷ năm, hạt nhân khoảng 10¹⁰ năm, nên sao tiến hóa gần tĩnh.",
+        "Mô hình còn giới hạn: bài toán thành phần kim loại của Mặt Trời chưa giải xong."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li><li>Stellar structure (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Stellar_structure\">https://en.wikipedia.org/wiki/Stellar_structure</a></li><li>Solar core (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Solar_core\">https://en.wikipedia.org/wiki/Solar_core</a></li><li>Main sequence (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Main_sequence\">https://en.wikipedia.org/wiki/Main_sequence</a></li><li>Vinyoles et al. (2017), A New Generation of Standard Solar Models: <a href=\"https://arxiv.org/abs/1611.09867\">https://arxiv.org/abs/1611.09867</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Sun Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+    },
+    {
+      "label": "Stellar structure (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Stellar_structure"
+    },
+    {
+      "label": "Solar core (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Solar_core"
+    },
+    {
+      "label": "Main sequence (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Main_sequence"
+    },
+    {
+      "label": "Vinyoles et al. (2017), A New Generation of Standard Solar Models — arXiv:1611.09867",
+      "url": "https://arxiv.org/abs/1611.09867"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1804
+}

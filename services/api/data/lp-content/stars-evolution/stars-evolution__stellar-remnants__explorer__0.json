@@ -1,0 +1,161 @@
+{
+  "id": "stars-evolution__stellar-remnants__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhịp tim của một ngôi sao đã chết",
+      "html": "<p>Năm 1054, các nhà thiên văn Trung Hoa ghi lại một “ngôi sao khách” bùng sáng ở chòm Kim Ngưu. Gần chín thế kỷ sau, năm 1968, người ta phát hiện ở đúng nơi ấy một thứ chưa ai từng thấy: tín hiệu vô tuyến lặp lại đều đặn như tiếng tích tắc, khoảng 30 lần mỗi giây. Nguồn của nó là một quả cầu to chỉ cỡ một thành phố nhưng nặng cỡ một ngôi sao: <strong>sao neutron</strong>.</p><p>Trong bài trước, lõi của sao cỡ Mặt Trời dừng sụp đổ ở trạng thái lùn trắng nhờ áp suất êlectron. Lần này ta xét những ngôi sao nặng hơn nhiều, nơi lõi bị ép xa hơn và vật chất bị nén tới mức nguyên tử không còn tồn tại theo nghĩa thông thường.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Sao neutron hình thành thế nào khi lõi của một ngôi sao khối lượng lớn sụp đổ, và vì sao “neutron” lại là chủ nhân của cuộc chơi.",
+        "Tự tính được mật độ, trọng lực bề mặt và vận tốc thoát của sao neutron từ khối lượng và bán kính.",
+        "Pulsar hoạt động như một ngọn hải đăng vũ trụ ra sao, và vì sao tốc độ quay của chúng gây kinh ngạc.",
+        "Mối liên hệ giữa sao neutron và tàn dư siêu sao mới như Tinh vân Con Cua, cùng giới hạn khối lượng của sao neutron."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ lõi sụp đổ đến sao neutron",
+      "html": "<p>Một ngôi sao khối lượng lớn đốt hết nhiên liệu ở lõi. Không còn năng lượng để chống lại sức nặng của chính nó, lõi sụp đổ. Theo NASA, trong lúc lõi bị nén, các proton và êlectron hợp lại thành neutron. Nếu lõi đang sụp đổ có khối lượng khoảng 1 đến 3 lần khối lượng Mặt Trời, các neutron vừa sinh ra sẽ chặn đà sụp đổ và để lại một sao neutron. Lõi nặng hơn nữa sẽ tiếp tục co lại thành lỗ đen khối lượng sao — chủ đề của bài sau.</p><p>Neutron cũng là loại hạt tuân theo nguyên lý loại trừ lượng tử, giống êlectron trong lùn trắng. Khi bị nén quá chặt, chúng buộc phải chiếm trạng thái năng lượng cao và tạo ra <em>áp suất suy biến neutron</em> (cùng với lực mạnh giữa các hạt nhân) để chống lại hấp dẫn. Phần vỏ ngoài bị hất tung ra ngoài trong vụ nổ siêu sao mới, để lại một đám mây khí giãn nở gọi là <strong>tàn dư siêu sao mới</strong> (supernova remnant), còn lõi trở thành sao neutron nằm giữa đám mây.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Trái tim đang đập của Tinh vân Con Cua",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000273/GSFC_20171208_Archive_e000273~small.jpg",
+      "caption": "Vùng lõi Tinh vân Con Cua, tàn dư của vụ nổ siêu sao mới được ghi nhận năm 1054, nằm cách chúng ta khoảng 6.500 năm ánh sáng. Sao neutron nằm ở sao sáng bên phải trong cặp sao gần tâm ảnh. Ảnh: NASA và ESA; J. Hester (ASU) và M. Weisskopf (NASA/MSFC) (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vật chất siêu đặc: những con số",
+      "html": "<p>Sao neutron có đường kính khoảng 20 km (so với Manhattan) nhưng chứa khối lượng cỡ một Mặt Trời. Phép đo bằng thiết bị NICER trên trạm ISS kết hợp với các dữ kiện khác cho kết quả bán kính của sao neutron 1,4 lần khối lượng Mặt Trời vào khoảng <strong>12,45 ± 0,65 km</strong> (Miller và cs. 2021). Hãy dùng con số này để tính các đại lượng, với khối lượng M = 1,4 × 1,99 × 10³⁰ kg ≈ 2,79 × 10³⁰ kg.</p><h4>Ví dụ 1: mật độ trung bình</h4><p>Thể tích: (4/3) × π × (1,245 × 10⁴ m)³ ≈ 8,1 × 10¹² m³. Mật độ trung bình: 2,79 × 10³⁰ ÷ 8,1 × 10¹² ≈ <strong>3,4 × 10¹⁷ kg/m³</strong>. Một centimét khối (to cỡ viên đường) khi đó nặng khoảng 3,4 × 10¹¹ kg, tức vài trăm triệu tấn. NASA nêu con số tròn là cỡ một nghìn tỉ kg (một tỉ tấn) cho một viên đường — cùng bậc độ lớn, tức cỡ một ngọn núi.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "log₁₀ của mật độ trung bình (kg/m³): Trái Đất, lùn trắng Sirius B, sao neutron — số liệu NASA, tính từ khối lượng và bán kính",
+      "caption": "Nguồn: Trái Đất 5.513 kg/m³ (NASA NSSDCA Earth Fact Sheet); Sirius B ≈ 2,7 × 10⁹ kg/m³ và sao neutron 1,4 M☉ với R = 12,45 km ≈ 3,4 × 10¹⁷ kg/m³ (tính trong bài). Trục y là logarit cơ số 10.",
+      "chartData": [
+        {
+          "x": "Trái Đất",
+          "y": 3.74
+        },
+        {
+          "x": "Lùn trắng (Sirius B)",
+          "y": 9.43
+        },
+        {
+          "x": "Sao neutron",
+          "y": 17.54
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hấp dẫn cực đại: trọng lực bề mặt và vận tốc thoát",
+      "html": "<p>Mật độ đã thế, trọng lực ở bề mặt còn kinh khủng hơn. Gia tốc trọng trường bề mặt là g = GM/R², còn vận tốc thoát — tốc độ tối thiểu để một vật rời khỏi sao — là v = √(2GM/R). Ở đây G ≈ 6,674 × 10⁻¹¹ N·m²/kg², c ≈ 2,998 × 10⁸ m/s. Với M = 1,4 lần khối lượng Mặt Trời, đại lượng 2GM/c² xấp xỉ 4,13 km, nên v/c = √(4,13 km ÷ R) khi R tính bằng km.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Trọng lực bề mặt và vận tốc thoát",
+      "latex": "g = \\dfrac{GM}{R^{2}}, \\qquad v_{\\text{thoát}} = \\sqrt{\\dfrac{2GM}{R}} = c\\sqrt{\\dfrac{4{,}13\\ \\text{km}}{R}}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ 2: tính từng bước",
+      "html": "<p>Với M = 2,79 × 10³⁰ kg và R = 12.450 m: GM ≈ 6,674 × 10⁻¹¹ × 2,79 × 10³⁰ ≈ 1,86 × 10²⁰ m³/s². Gia tốc bề mặt g = 1,86 × 10²⁰ ÷ (1,245 × 10⁴)² ≈ <strong>1,2 × 10¹² m/s²</strong>, tức khoảng 1,2 × 10¹¹ lần gia tốc rơi tự do trên Trái Đất (9,8 m/s²). Vận tốc thoát v = √(2 × 1,86 × 10²⁰ ÷ 1,245 × 10⁴) ≈ 1,7 × 10⁸ m/s, tức khoảng <strong>0,58 lần tốc độ ánh sáng</strong>. Vì kết quả đã gần tốc độ ánh sáng, công thức Newton chỉ là xấp xỉ; mô hình đầy đủ cần thuyết tương đối rộng. Hãy kéo thanh trượt để xem bán kính ảnh hưởng thế nào: sao càng nhỏ, vận tốc thoát càng lớn (kết quả f(x) là v/c, không có đơn vị).</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Vận tốc thoát / tốc độ ánh sáng của sao neutron 1,4 khối lượng Mặt Trời theo bán kính",
+      "sliderMin": 10,
+      "sliderMax": 16,
+      "sliderStep": 0.1,
+      "sliderFormula": "Math.sqrt(4.134 / x)",
+      "sliderLabel": "Bán kính R",
+      "sliderUnit": "km"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Pulsar: ngọn hải đăng quay chóng mặt",
+      "html": "<p>Phần lớn sao neutron đã biết được quan sát dưới dạng <strong>pulsar</strong>: sao neutron quay nhanh, phát chùm bức xạ đều đặn. Từ trường cực mạnh dẫn các hạt mang điện thoát ra dọc hai cực từ, tạo thành hai chùm sáng. Vì trục từ thường lệch với trục quay, chùm sáng quét quanh như chùm đèn hải đăng; mỗi lần chùm quét qua hướng Trái Đất, ta nhận một xung. Chu kỳ xung từ vài mili giây đến vài giây. Pulsar trong Tinh vân Con Cua quay khoảng 30 vòng mỗi giây.</p><p>Một trường hợp cực đoan là pulsar quay 716 Hz (716 vòng mỗi giây) trong cụm sao cầu Terzan 5, do kính thiên văn Green Bank phát hiện và công bố năm 2006. Từ tốc độ quay, nhóm tác giả suy ra bán kính nhỏ hơn 16 km nếu khối lượng dưới 2 lần khối lượng Mặt Trời. <strong>Ví dụ 3:</strong> tốc độ quay góc ω = 2π × 716 ≈ 4.500 rad/s; ở xích đạo với R = 16 km, tốc độ dài là v = ωR ≈ 4.500 × 1,6 × 10⁴ ≈ 7,2 × 10⁷ m/s, bằng khoảng <strong>24% tốc độ ánh sáng</strong>. Nếu R nhỏ hơn thì tốc độ cũng nhỏ hơn: bán kính 12,45 km cho khoảng 19%. Một vật quay đến thế mà vẫn không văng ra nhờ hấp dẫn khổng lồ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tàn dư siêu sao mới và Tinh vân Con Cua",
+      "html": "<p>Pulsar Con Cua là ví dụ hoàn hảo về mối liên hệ giữa sao neutron và tàn dư siêu sao mới. Ảnh Hubble cho thấy các “dải sáng” chuyển động ra ngoài từ sao neutron với tốc độ bằng một nửa tốc độ ánh sáng, tạo thành vòng giãn nở; các nhà thiên văn cho rằng chúng bắt nguồn từ một sóng xung kích biến gió tốc độ cao của sao neutron thành các hạt năng lượng rất lớn. Ánh sáng xanh mờ bên trong là bức xạ của êlectron xoắn ốc với tốc độ gần bằng tốc độ ánh sáng trong từ trường quanh lõi sao. Nhờ vậy, sao neutron không chỉ là một “xác chết” im lặng; nó nuôi cả đám mây xung quanh bằng năng lượng quay của chính mình.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Vòng và tia hạt quanh sao neutron Con Cua nhìn bằng tia X",
+      "imageUrl": "https://images-assets.nasa.gov/image/9905980/9905980~medium.jpg",
+      "caption": "Ảnh Tinh vân Con Cua của Đài quan sát tia X Chandra: các vòng nghiêng gồm hạt năng lượng cao bắn ra từ pulsar và các tia vuông góc với vòng. Ảnh: NASA, Chandra X-ray Observatory (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn: sao neutron có thể nặng đến đâu?",
+      "html": "<p>Cũng như lùn trắng có giới hạn 1,4 lần khối lượng Mặt Trời, sao neutron có khối lượng tối đa, nhưng giới hạn này chưa được biết chính xác vì chưa ai biết rõ phương trình trạng thái của vật chất ở mật độ ấy. Các quan sát ước tính khối lượng tối đa của sao neutron không quay nằm khoảng <strong>2,01 đến 2,16 lần khối lượng Mặt Trời</strong> (Rezzolla và cs. 2018): cận dưới do các pulsar nặng nhất đã đo, cận trên suy ra từ vụ va chạm hai sao neutron GW170817. Pulsar PSR J0740+6620 có khối lượng khoảng 2,08 ± 0,07 lần Mặt Trời, thuộc nhóm nặng nhất đã được đo đáng tin cậy. Lõi nặng hơn mức này sẽ sụp đổ thành lỗ đen.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Sao neutron là một khối neutron thuần túy.” Chưa chắc: ta chỉ biết phần lớn vật chất gồm neutron; thành phần lõi vẫn là ẩn số. “Sao neutron là ngôi sao ‘đang cháy’.” Không: nó không có phản ứng nhiệt hạch, chỉ nóng nhờ nhiệt dư. “Pulsar nhấp nháy như đèn LED.” Thực ra nó phát sáng liên tục; ta chỉ thấy xung khi chùm bức xạ quét qua hướng Trái Đất, như ngọn hải đăng."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Sao neutron là lõi còn lại của sao khối lượng lớn sau siêu sao mới: lõi khoảng 1–3 lần Mặt Trời sụp đổ, proton và êlectron hợp thành neutron.",
+        "Cỡ ~12 km bán kính, mật độ trung bình ~3,4 × 10¹⁷ kg/m³, vận tốc thoát ~0,58c.",
+        "Pulsar là sao neutron quay nhanh có từ trường mạnh, chùm bức xạ quét như hải đăng; pulsar Con Cua quay khoảng 30 vòng mỗi giây.",
+        "Tàn dư siêu sao mới như Tinh vân Con Cua là phần vỏ bị thổi ra; sao neutron nằm ở tâm.",
+        "Khối lượng tối đa của sao neutron nằm khoảng 2,0–2,2 lần Mặt Trời; vượt quá thì thành lỗ đen."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard — Imagine the Universe, Neutron Stars: <a href=\"https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html\">https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html</a></li><li>Hessels và cs. 2006 — A Radio Pulsar Spinning at 716 Hz: <a href=\"https://arxiv.org/abs/astro-ph/0601337\">https://arxiv.org/abs/astro-ph/0601337</a></li><li>Miller và cs. 2021 — NICER và XMM-Newton, PSR J0740+6620: <a href=\"https://arxiv.org/abs/2105.06979\">https://arxiv.org/abs/2105.06979</a></li><li>Rezzolla và cs. 2018 — Using GW170817 to constrain the maximum mass of neutron stars: <a href=\"https://arxiv.org/abs/1711.00314\">https://arxiv.org/abs/1711.00314</a></li><li>NASA/ESA — ảnh Hubble lõi Tinh vân Con Cua: <a href=\"https://images.nasa.gov/details/GSFC_20171208_Archive_e000273\">https://images.nasa.gov/details/GSFC_20171208_Archive_e000273</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard — Imagine the Universe, Neutron Stars",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html"
+    },
+    {
+      "label": "Hessels và cs. 2006 — A Radio Pulsar Spinning at 716 Hz",
+      "url": "https://arxiv.org/abs/astro-ph/0601337"
+    },
+    {
+      "label": "Miller và cs. 2021 — NICER và XMM-Newton, PSR J0740+6620",
+      "url": "https://arxiv.org/abs/2105.06979"
+    },
+    {
+      "label": "Rezzolla và cs. 2018 — Using GW170817 to constrain the maximum mass of neutron stars",
+      "url": "https://arxiv.org/abs/1711.00314"
+    },
+    {
+      "label": "NASA/ESA — ảnh Hubble lõi Tinh vân Con Cua",
+      "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000273"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1580
+}

@@ -1,0 +1,152 @@
+{
+  "id": "stars-evolution__hr-diagram__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cùng một nhiệt độ, kích thước chênh nhau cả nghìn lần",
+      "html": "<p>Một sao lùn đỏ loại M0 trên dãy chính có nhiệt độ bề mặt khoảng 3.500 K và bán kính chỉ khoảng 0,6 bán kính Mặt Trời. Betelgeuse, siêu khổng lồ đỏ ở vai chòm Orion, có nhiệt độ bề mặt gần như vậy — khoảng 3.600 K — nhưng bán kính cỡ 500 triệu km, tức gấp khoảng 700 lần Mặt Trời. Hai ngôi sao “đỏ như nhau” nhưng sáng hơn kém nhau gần một triệu lần.</p><p>Bài trước bạn đã biết Biểu đồ H-R chia sao thành các nhóm. Bài này đi sâu hơn: vì sao các nhóm hình thành đúng chỗ đó, và làm sao từ hai con số đo được (nhiệt độ, độ sáng) tính ra kích thước của một ngôi sao mà không cần thước đo nào.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Dùng định luật Stefan–Boltzmann để tính bán kính sao từ nhiệt độ và độ sáng.",
+        "Đặc điểm của dãy chính (sao lùn), khổng lồ đỏ và siêu khổng lồ, kèm số liệu thật.",
+        "Vì sao sao nặng sáng vượt trội nhưng sống ngắn ngủi: quan hệ khối lượng – độ sáng.",
+        "Đọc một vị trí trên Biểu đồ H-R để suy ra nhóm sao và kích cỡ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ nhiệt độ và độ sáng đến kích thước",
+      "html": "<p>Mỗi mét vuông bề mặt của một vật nóng phát ra công suất tỉ lệ với lũy thừa bậc bốn của nhiệt độ — đó là định luật Stefan–Boltzmann. Nhân với diện tích mặt cầu 4πR², ta có <strong>độ sáng</strong> của sao. Nếu đo mọi thứ theo Mặt Trời (bán kính R☉ = 695.700 km, nhiệt độ hiệu dụng T☉ = 5.772 K, độ sáng L☉ = 3,828 × 10²⁶ W theo NASA Sun Fact Sheet), công thức gọn lại như bên dưới.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Định luật Stefan–Boltzmann theo đơn vị Mặt Trời",
+      "latex": "L = 4\\pi R^2 \\sigma T^4 \\quad\\Rightarrow\\quad \\frac{L}{L_\\odot} = \\left(\\frac{R}{R_\\odot}\\right)^2 \\left(\\frac{T}{T_\\odot}\\right)^4 \\quad\\Rightarrow\\quad \\frac{R}{R_\\odot} = \\sqrt{\\frac{L}{L_\\odot}}\\,\\left(\\frac{T_\\odot}{T}\\right)^2"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ có lời giải: hai ngôi sao “bé” trong giáo trình",
+      "html": "<p>Dữ liệu từ giáo trình OpenStax Astronomy: sao lùn trắng <strong>40 Eridani B</strong> có T = 12.000 K và L = 1/275 L☉. Thay vào công thức: √(1/275) ≈ 0,0603 và (5.772 ÷ 12.000)² ≈ 0,2314, nên R ≈ 0,0603 × 0,2314 ≈ <strong>0,014 R☉</strong> — khoảng 1,4% bán kính Mặt Trời, khớp với giá trị giáo trình nêu. Sao lùn đỏ <strong>Ross 614B</strong> có T = 2.700 K, L = 1/2000 L☉: √(1/2000) ≈ 0,0224 và (5.772 ÷ 2.700)² ≈ 4,57, vậy R ≈ <strong>0,10 R☉</strong>, đúng bằng “1/10 đường kính Mặt Trời”. Bạn thấy rõ: nhiệt độ nằm dưới dấu mũ 2 và ở dạng nghịch đảo, nên chỉ cần lạnh đi gấp đôi mà vẫn giữ nguyên độ sáng thì sao phải to gấp 4 lần.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Bán kính (R☉) của một sao có độ sáng 1.000 L☉ theo nhiệt độ bề mặt T (K)",
+      "sliderMin": 3000,
+      "sliderMax": 12000,
+      "sliderStep": 100,
+      "sliderFormula": "Math.sqrt(1000)*Math.pow(5772/x,2)",
+      "sliderLabel": "Nhiệt độ bề mặt T → bán kính R/R☉",
+      "sliderUnit": "K"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Cách dùng thanh trượt",
+      "html": "<p>Kéo nhiệt độ từ 12.000 K xuống 3.000 K trong khi giữ độ sáng cố định 1.000 L☉. Kết quả f(x) là bán kính tính theo R☉. Ở 4.000 K, R ≈ 31,6 × 2,08 ≈ 66 R☉; ở 3.000 K, R ≈ 117 R☉. Chính vì vậy, các sao nằm ngang nhau trên Biểu đồ H-R (cùng độ sáng) mà càng ở bên phải (càng lạnh) thì càng phải to.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dãy chính: sao lùn đang đốt hiđrô",
+      "html": "<p>Khoảng 90% sao nằm trên dãy chính — đó là những sao đang hợp nhất hiđrô thành heli ở lõi. Chúng được gọi chung là <strong>sao lùn</strong> (dwarf), kể cả Mặt Trời (lùn vàng, kiểu G2 V), vì nhỏ hơn nhiều so với khổng lồ và siêu khổng lồ. Trong dãy chính, khối lượng quyết định mọi thứ: sao càng nặng càng nóng, càng sáng, càng to. Các kiểu phổ xếp từ nóng đến lạnh theo thứ tự O, B, A, F, G, K, M.</p><p>Số liệu thật (OpenStax Astronomy, Bảng 18.3): sao O5 có khối lượng 40 M☉, 40.000 K, 7 × 10⁵ L☉, bán kính 18 R☉. Sao G0 gần giống Mặt Trời: 1,1 M☉, 6.000 K, 1,4 L☉, 1,1 R☉. Sao M0: 0,4 M☉, 3.500 K, 0,05 L☉, 0,6 R☉. Biểu đồ dưới vẽ logarit cơ số 10 của độ sáng (nghĩa là 1 đơn vị = 10 lần) cho bảy kiểu phổ này; giá trị âm nghĩa là mờ hơn Mặt Trời.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "log₁₀(L/L☉) của sao dãy chính theo kiểu phổ — OpenStax Astronomy, Bảng 18.3",
+      "caption": "Nguồn: OpenStax Astronomy (2e), mục 18.4, Bảng 18.3. Giá trị là logarit cơ số 10 của độ sáng so với Mặt Trời, tính từ các độ sáng 7×10⁵, 2,7×10⁴, 55, 5, 1,4, 0,35 và 0,05 L☉.",
+      "chartData": [
+        {
+          "x": "O5",
+          "y": 5.85
+        },
+        {
+          "x": "B0",
+          "y": 4.43
+        },
+        {
+          "x": "A0",
+          "y": 1.74
+        },
+        {
+          "x": "F0",
+          "y": 0.7
+        },
+        {
+          "x": "G0",
+          "y": 0.15
+        },
+        {
+          "x": "K0",
+          "y": -0.46
+        },
+        {
+          "x": "M0",
+          "y": -1.3
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Khối lượng – độ sáng: sáng nhiều, sống ngắn",
+      "html": "<p>Từ bảng trên, sao A0 (3,3 M☉) sáng 55 L☉ còn sao G0 (1,1 M☉) sáng 1,4 L☉: khối lượng gấp 3 lần nhưng độ sáng gấp khoảng 39 lần, tương ứng độ sáng tăng cỡ <strong>khối lượng mũ 3 đến mũ 4</strong>. Ngược lại, “nhiên liệu” chỉ tăng tỉ lệ thuận với khối lượng, nên tuổi thọ trên dãy chính giảm nhanh: sao 1 M☉ sống khoảng 10 tỉ năm, sao O5 (40 M☉) chỉ cỡ 1 triệu năm, còn sao M0 (0,4 M☉) lên tới khoảng 200 tỉ năm theo bảng tuổi thọ của OpenStax. Vì thế mọi ngôi sao xanh nóng ta thấy đều còn rất trẻ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khổng lồ đỏ và siêu khổng lồ: sao đã rời dãy chính",
+      "html": "<p>Khi cạn hiđrô trong lõi, sao rời dãy chính. Sao dưới khoảng 8 khối lượng Mặt Trời trở thành <strong>khổng lồ đỏ</strong> (red giant); NASA lưu ý màu của chúng thực ra thiên về cam hơn đỏ. Sao nặng hơn tiến hóa thành <strong>siêu khổng lồ</strong> (supergiant), nằm ở nửa trên của biểu đồ. Cả hai đều có lớp vỏ phồng to và nguội: bề mặt đỏ, nhưng diện tích khổng lồ nên độ sáng cực lớn.</p><p>So sánh Betelgeuse với Mặt Trời (OpenStax, Bảng 22.2): khối lượng 16 so với 1 M☉; bán kính khoảng 500 triệu km so với 700.000 km (gấp khoảng 714 lần); nhiệt độ bề mặt 3.600 K so với 5.800 K; độ sáng 46.000 so với 1 L☉; mật độ trung bình khoảng 1,3 × 10⁻⁷ g/cm³ so với 1,4 g/cm³ của Mặt Trời. Mật độ trung bình ấy loãng hơn không khí ở mặt đất (khoảng 1,2 × 10⁻³ g/cm³) cỡ chín nghìn lần. Nhìn trên Biểu đồ H-R, các nhóm này hiếm — khổng lồ và siêu khổng lồ cộng lại dưới 1% số sao — vì giai đoạn này ngắn so với cả đời sao.</p><p>Cuối cùng, ở góc dưới bên trái là sao lùn trắng: lõi còn lại của sao nhẹ, cỡ Trái Đất nhưng nặng cỡ sao. Như 40 Eridani B ở trên, với bán kính ~1,4% Mặt Trời và mật độ khoảng 210.000 lần Mặt Trời.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Sao lùn là sao nhỏ, yếu hoặc sắp chết.” Không đúng: “lùn” chỉ nghĩa là thuộc dãy chính; Mặt Trời cũng là sao lùn và còn sống thêm hàng tỉ năm. “Sao đỏ nào cũng nguội nên yếu.” Không đúng: siêu khổng lồ đỏ sáng gấp hàng chục nghìn lần Mặt Trời vì quá lớn. “Một ngôi sao sẽ trượt dọc dãy chính khi già đi.” Không đúng: trong suốt giai đoạn hợp nhất hiđrô, vị trí của nó thay đổi rất ít; chỉ khi rời dãy chính nó mới đi sang vùng khổng lồ."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Định luật Stefan–Boltzmann: L/L☉ = (R/R☉)² (T/T☉)⁴, nên R/R☉ = √(L/L☉) × (T☉/T)²; từ nhiệt độ và độ sáng ta tính được bán kính.",
+        "Dãy chính (sao lùn, ≈ 90% sao) là chuỗi theo khối lượng: càng nặng càng nóng, sáng và sống ngắn; độ sáng tăng cỡ M³–M⁴.",
+        "Khổng lồ đỏ (sao dưới ≈ 8 M☉) và siêu khổng lồ (sao nặng hơn) lạnh nhưng rất to nên rất sáng, và chiếm dưới 1% số sao.",
+        "Sao lùn trắng nóng nhưng nhỏ cỡ Trái Đất nên mờ: 40 Eridani B chỉ ≈ 1,4% bán kính Mặt Trời."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>OpenStax Astronomy — The H–R Diagram: <a href=\"https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram\">https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram</a></li><li>OpenStax Astronomy — Evolution from the Main Sequence to Red Giants: <a href=\"https://openstax.org/books/astronomy/pages/22-1-evolution-from-the-main-sequence-to-red-giants\">https://openstax.org/books/astronomy/pages/22-1-evolution-from-the-main-sequence-to-red-giants</a></li><li>NASA Science — Star Types: <a href=\"https://science.nasa.gov/universe/stars/types/\">https://science.nasa.gov/universe/stars/types/</a></li><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "OpenStax Astronomy — The H–R Diagram",
+      "url": "https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram"
+    },
+    {
+      "label": "OpenStax Astronomy — Evolution from the Main Sequence to Red Giants",
+      "url": "https://openstax.org/books/astronomy/pages/22-1-evolution-from-the-main-sequence-to-red-giants"
+    },
+    {
+      "label": "NASA Science — Star Types",
+      "url": "https://science.nasa.gov/universe/stars/types/"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Sun Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1265
+}

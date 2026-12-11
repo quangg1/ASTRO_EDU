@@ -1,0 +1,158 @@
+{
+  "id": "stars-evolution__what-is-a-star__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sirius nặng gấp đôi Mặt Trời, nhưng sáng gấp 25 lần",
+      "html": "<p>Sirius A, ngôi sao sáng nhất trên bầu trời đêm, chỉ nặng khoảng 2,06 lần Mặt Trời. Vậy mà nó phát ra khoảng 25 lần năng lượng mỗi giây. Chênh lệch “gấp đôi” về khối lượng biến thành “gấp 25” về độ sáng: một phép nhân thưởng cho ngôi sao nặng hơn.</p><p>Bài trước nói sao là quả cầu plasma tự phát sáng. Bài này đặt ba con số lên bàn: <strong>khối lượng</strong>, nhiệt độ bề mặt và <strong>độ sáng</strong>, rồi xem chúng ràng buộc nhau thế nào. Chính các ràng buộc ấy là nền của <strong>biểu đồ H-R</strong>, công cụ quan trọng nhất của vật lý sao.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Dùng định luật Stefan–Boltzmann để nối độ sáng, bán kính và nhiệt độ bề mặt của một sao.",
+        "Tính bán kính sao từ số đo độ sáng và nhiệt độ (có kiểm chứng với Sirius A và Proxima Centauri).",
+        "Quan hệ khối lượng – độ sáng của sao dãy chính và giới hạn của nó.",
+        "Đọc biểu đồ H-R: sao dãy chính, sao khổng lồ và sao lùn trắng nằm ở đâu."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhiệt độ, bán kính và độ sáng",
+      "html": "<p>Bề mặt sao phát sáng gần như một vật đen lý tưởng. Mỗi mét vuông tỏa công suất tỉ lệ với lũy thừa bốn của nhiệt độ, nên độ sáng toàn phần bằng diện tích mặt cầu nhân với công suất trên mỗi mét vuông. Nhiệt độ đo bằng <strong>Kelvin</strong> (K): 0 K là độ không tuyệt đối, K = °C + 273,15. Nhiệt độ “hiệu dụng” của Mặt Trời là 5.772 K, và độ sáng của nó là 3,828 × 10²⁶ W (NASA).</p><p>Viết tỉ số so với Mặt Trời, mọi hằng số triệt tiêu và chỉ còn bán kính R (tính theo R☉ = 695.700 km) cùng nhiệt độ T (tính theo 5.772 K):</p>"
+    },
+    {
+      "type": "math",
+      "title": "Định luật Stefan–Boltzmann viết theo đơn vị Mặt Trời",
+      "latex": "\\begin{gathered} L = 4\\pi R^{2}\\,\\sigma T^{4} \\\\ \\frac{L}{L_\\odot}=\\left(\\frac{R}{R_\\odot}\\right)^{2}\\left(\\frac{T}{5772\\ \\text{K}}\\right)^{4} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: tính bán kính sao mà không cần “nhìn” nó",
+      "html": "<p>Đảo công thức: R/R☉ = √(L/L☉) ÷ (T/5.772)². Với <strong>Sirius A</strong> (L = 24,74 L☉, T = 9.845 K, theo số liệu đã công bố): √24,74 ≈ 4,974; (9.845/5.772)² ≈ 2,909; vậy R ≈ 4,974/2,909 ≈ <strong>1,71 R☉</strong>. Giá trị đo trực tiếp là 1,7144 R☉, khớp đến vài phần nghìn.</p><p>Với <strong>Proxima Centauri</strong> (L = 0,001567 L☉, T ≈ 2.833 K): √0,001567 ≈ 0,0396; (2.833/5.772)² ≈ 0,241; vậy R ≈ 0,164 R☉, gần giá trị công bố 0,162 R☉. Một sao lạnh nhưng sáng thì phải rất to; một sao lạnh và mờ như Proxima thì nhỏ, chỉ cỡ 1/6 Mặt Trời, vào khoảng 1,6 lần Sao Mộc.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Độ sáng L/L☉ của một sao có bán kính bằng Mặt Trời, theo nhiệt độ bề mặt T (K)",
+      "sliderMin": 3000,
+      "sliderMax": 12000,
+      "sliderStep": 100,
+      "sliderFormula": "Math.pow(x/5772,4)",
+      "sliderLabel": "Nhiệt độ bề mặt T (K) → L/L☉ khi R = R☉",
+      "sliderUnit": "L☉"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khối lượng quyết định gần như tất cả",
+      "html": "<p>Với sao dãy chính (sao đang đốt hydro ở lõi), khối lượng gần như quyết định mọi thứ còn lại. Sao nặng hơn thì lõi bị nén mạnh hơn, nóng hơn, nên phản ứng nhiệt hạch nhanh hơn rất nhiều và sao sáng hơn. Quan hệ thực nghiệm có dạng lũy thừa L ∝ M<sup>a</sup>, với a thường được lấy khoảng 3,5. Dạng chi tiết hơn, theo từng khoảng khối lượng (M, L tính theo M☉ và L☉):</p><ul><li>M &lt; 0,43: L ≈ 0,23 M<sup>2,3</sup></li><li>0,43 &lt; M &lt; 2: L ≈ M<sup>4</sup></li><li>2 &lt; M &lt; 55: L ≈ 1,4 M<sup>3,5</sup></li><li>M &gt; 55: L ≈ 32.000 M (độ sáng tăng chậm lại)</li></ul><p>Đây là công thức gần đúng, sai số cỡ vài chục phần trăm. Kiểm tra: Proxima (M = 0,1221) cho L ≈ 0,23 × 0,1221<sup>2,3</sup> ≈ 0,0018, đo được 0,00157. Sirius A (M = 2,063) cho L ≈ 1,4 × 2,063<sup>3,5</sup> ≈ 17,7, đo được 24,7: thấp hơn khoảng 30%.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "log₁₀(L/L☉) của một số sao dãy chính, sắp theo khối lượng tăng dần — số liệu công bố",
+      "caption": "Nguồn: Wikipedia — Proxima Centauri, Alpha Centauri, Sirius (giá trị khối lượng và độ sáng đã công bố), NASA Sun Fact Sheet. Độ sáng theo L☉: Proxima 0,001567; Alpha Cen B 0,4981; Mặt Trời 1; Alpha Cen A 1,5059; Sirius A 24,74.",
+      "chartData": [
+        {
+          "x": "Proxima Cen (0,12 M☉)",
+          "y": -2.805
+        },
+        {
+          "x": "Alpha Cen B (0,91 M☉)",
+          "y": -0.303
+        },
+        {
+          "x": "Mặt Trời (1,00 M☉)",
+          "y": 0
+        },
+        {
+          "x": "Alpha Cen A (1,08 M☉)",
+          "y": 0.178
+        },
+        {
+          "x": "Sirius A (2,06 M☉)",
+          "y": 1.393
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thử với khối lượng bất kỳ",
+      "html": "<p>Biểu đồ trên dùng logarit cơ số 10 vì độ sáng trải trên bốn bậc độ lớn: cột cao 1 nghĩa là sáng gấp 10 lần Mặt Trời, cột âm là mờ hơn Mặt Trời (−2,8 nghĩa là còn khoảng 1/640). Thanh trượt dưới đây tính L = M<sup>3,5</sup>, dạng đơn giản nhất của quan hệ. Hãy kéo tới M = 2 để thấy kết quả khoảng 11 (thực tế cỡ 18–25), và tới M = 10: khoảng 3.162 L☉.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Độ sáng L/L☉ ≈ M^3,5 theo khối lượng M (M☉) — xấp xỉ thô cho sao dãy chính",
+      "sliderMin": 0.5,
+      "sliderMax": 20,
+      "sliderStep": 0.1,
+      "sliderFormula": "Math.pow(x,3.5)",
+      "sliderLabel": "Khối lượng M (M☉) → L/L☉",
+      "sliderUnit": "L☉"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Biểu đồ H-R: bản đồ của các loại sao",
+      "html": "<p><strong>Biểu đồ H-R</strong> (Hertzsprung–Russell) đặt mỗi sao thành một điểm: trục ngang là nhiệt độ bề mặt (theo truyền thống giảm dần từ trái sang phải, sao nóng ở bên trái), trục đứng là độ sáng. Các sao không rải đều mà tụ lại ở vài vùng.</p><p>Phần lớn sao nằm dọc một dải chéo từ góc trên trái (nóng, sáng) xuống góc dưới phải (lạnh, mờ): đó là <em>dãy chính</em>, nơi sao đốt hydro ở lõi và nơi quan hệ khối lượng – độ sáng ở trên có hiệu lực. Mặt Trời, Sirius A và Proxima đều nằm trong dải này, từ trên xuống: Sirius A, Mặt Trời, Proxima.</p><p>Phía trên bên phải là sao khổng lồ và siêu khổng lồ: lạnh nhưng rất to nên rất sáng, theo đúng công thức Stefan–Boltzmann với R lớn. Phía dưới bên trái là sao lùn trắng: nóng nhưng bé xíu. Ví dụ Sirius B, bạn đồng hành của Sirius A, có T ≈ 25.369 K và L ≈ 0,0245 L☉, suy ra R ≈ √0,0245 ÷ (25.369/5.772)² ≈ 0,0081 R☉ ≈ 5.600 km, cỡ Trái Đất, trong khi nặng khoảng 1,02 lần Mặt Trời. Sao lùn trắng chính là tàn tích của sao nhẹ đã hết nhiên liệu, và chúng <em>không</em> theo quan hệ L ∝ M<sup>3,5</sup>.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Sao nặng hơn chỉ sáng hơn một chút, tỉ lệ thuận với khối lượng.” Thực tế sao dãy chính sáng theo lũy thừa khoảng 3,5 của khối lượng: nặng gấp 10 lần thì sáng cỡ hàng nghìn lần. “Sao nóng hơn thì luôn sáng hơn.” Không: độ sáng còn phụ thuộc diện tích; sao lùn trắng nóng gấp bốn lần Mặt Trời nhưng chỉ sáng cỡ 0,02 L☉ vì nhỏ cỡ Trái Đất. “Màu của sao chỉ là vấn đề thẩm mỹ.” Màu là nhiệt kế: sao đỏ khoảng vài nghìn K, sao xanh trắng hàng chục nghìn K."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Mặt Trời. Coi nó là mốc 1 M☉, 1 R☉, 1 L☉, 5.772 K của biểu đồ H-R, rồi thử hình dung Sirius A: nặng gấp đôi, rộng 1,7 lần và sáng gấp 25 lần."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "L/L☉ = (R/R☉)² × (T/5.772 K)⁴: biết hai đại lượng là suy ra đại lượng còn lại; kiểm chứng với Sirius A cho R ≈ 1,71 R☉.",
+        "Với sao dãy chính, độ sáng tăng theo lũy thừa khối lượng (khoảng M^3,5), chính xác cỡ vài chục phần trăm.",
+        "Biểu đồ H-R nhóm sao thành dãy chính, khổng lồ/siêu khổng lồ và sao lùn trắng.",
+        "Sao lùn trắng như Sirius B nóng nhưng nhỏ cỡ Trái Đất nên mờ, và không theo quan hệ khối lượng – độ sáng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li><li>Mass–luminosity relation (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Mass%E2%80%93luminosity_relation\">https://en.wikipedia.org/wiki/Mass%E2%80%93luminosity_relation</a></li><li>Sirius (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Sirius\">https://en.wikipedia.org/wiki/Sirius</a></li><li>Proxima Centauri (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Proxima_Centauri\">https://en.wikipedia.org/wiki/Proxima_Centauri</a></li><li>Alpha Centauri (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Alpha_Centauri\">https://en.wikipedia.org/wiki/Alpha_Centauri</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Goddard (NSSDCA) — Sun Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+    },
+    {
+      "label": "Mass–luminosity relation (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Mass%E2%80%93luminosity_relation"
+    },
+    {
+      "label": "Sirius (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Sirius"
+    },
+    {
+      "label": "Proxima Centauri (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Proxima_Centauri"
+    },
+    {
+      "label": "Alpha Centauri (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Alpha_Centauri"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1171
+}
