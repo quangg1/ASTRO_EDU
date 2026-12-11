@@ -117,3 +117,19 @@ export type {
   LearningLinkCoverage,
   LessonEntityIndex,
 } from './api/entityLearningLinksApi'
+export {
+  useSimClockStore,
+  getSimTimeMs,
+  isSimLive,
+  SIM_RATE_PRESETS,
+  SIM_MIN_MS,
+  SIM_MAX_MS,
+  type SimRatePreset,
+} from './lib/simClock'
+export {
+  isEphemerisPlanet,
+  planetScenePosition,
+  PLANET_SIDEREAL_PERIOD_DAYS,
+  PLANET_SEMI_MAJOR_AXIS_AU,
+  type EphemerisPlanetName,
+} from './lib/planetEphemeris'

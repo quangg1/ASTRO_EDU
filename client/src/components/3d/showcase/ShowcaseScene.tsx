@@ -36,6 +36,8 @@ import {
 } from '@/features/content3d/showcase/public'
 import { useShowcaseCatalogGen } from '@/features/content3d/showcase/public'
 import { buildPlanetShowcaseEntity } from '@/features/content3d/showcase/lib/mergeShowcaseCatalog'
+import { getSimTimeMs, simClockNeedsContinuousRender, useSimClockStore } from '@/features/content3d/showcase/lib/simClock'
+import { isEphemerisPlanet, samplePlanetOrbitScene } from '@/features/content3d/showcase/lib/planetEphemeris'
 
 /** Đứng yên (không kéo/cuộn/chạm, camera không đổi) thì render ~30 Hz; có tương tác thì render mỗi khung. */
 const IDLE_RENDER_INTERVAL_MS = 1000 / 30
@@ -80,9 +82,11 @@ function IdleFrameDriver() {
     evs.forEach((e) => el.addEventListener(e, wake, { passive: true }))
     window.addEventListener('keydown', wake)
     const unsub = useShowcaseStore.subscribe(wake)
+    const unsubClock = useSimClockStore.subscribe(wake)
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop)
-      const idle = now - lastActiveRef.current > IDLE_AFTER_MS
+      // Đồng hồ mô phỏng chạy nhanh → vật thể đang dịch chuyển, coi như đang tương tác (render mỗi khung).
+      const idle = now - lastActiveRef.current > IDLE_AFTER_MS && !simClockNeedsContinuousRender()
       if (idle) frameActivity.idleAt = now
       if (!idle || now - lastRender >= IDLE_RENDER_INTERVAL_MS - 2) {
         lastRender = now
@@ -96,6 +100,7 @@ function IdleFrameDriver() {
       evs.forEach((e) => el.removeEventListener(e, wake))
       window.removeEventListener('keydown', wake)
       unsub()
+      unsubClock()
     }
   }, [invalidate, camera, gl])
   return null
@@ -197,6 +202,17 @@ function ShowcaseSceneContent({
       }
     })
   }, [orbitEntities])
+  /** Đường quỹ đạo hành tinh lấy mẫu từ cùng ephemeris với vị trí hành tinh → hành tinh luôn nằm trên đường. */
+  const planetOrbitPositions = useMemo(() => {
+    const centerMs = getSimTimeMs()
+    const m = new Map<string, Float32Array>()
+    for (const p of runtimePlanetsData) {
+      if (isEphemerisPlanet(p.name) && p.distance > 0) {
+        m.set(p.name, samplePlanetOrbitScene(p.name, centerMs, p.distance, 256))
+      }
+    }
+    return m
+  }, [runtimePlanetsData])
   const orbitById = useMemo(
     () => new Map((orbitEntities || []).map((e) => [String(e.id || '').trim(), e] as const)),
     [orbitEntities],
@@ -246,7 +262,9 @@ function ShowcaseSceneContent({
         ? 'moon'
         : 'planet'
   const setFocusedEntity = useShowcaseStore((s) => s.setFocusedEntity)
-  const cameraDistanceToSun = useShowcaseStore((s) => s.cameraDistanceToSun)
+  // Không đăng ký thẳng `cameraDistanceToSun` (đổi liên tục khi zoom → re-render cả cảnh):
+  // useFrame / callback đọc qua getState(), render chỉ đăng ký kết quả boolean bên dưới.
+  const readCameraDistanceToSun = () => useShowcaseStore.getState().cameraDistanceToSun
 
   useEffect(() => {
     setFocusedEntity(showcaseActiveItemId ?? null)
@@ -268,14 +286,13 @@ function ShowcaseSceneContent({
   const sunCompactIcon = systemFocusMode && isMoonSelection
   const selectedSemiMajorAxis =
     effectiveSelectedIndex !== null ? Math.max(1, runtimePlanetsData[effectiveSelectedIndex]?.distance ?? 1) : 1
-  const focusBlend =
-    effectiveSelectedIndex !== null
-      ? THREE.MathUtils.clamp(
-          1 - cameraDistanceToSun / Math.max(6, selectedSemiMajorAxis * 3),
-          0,
-          1,
-        )
-      : 0
+  const hasSelectedPlanet = effectiveSelectedIndex !== null
+  /** Hiệu ứng entity chỉ cần biết đã đủ gần hay chưa (focusBlend > 0.3) → selector trả boolean. */
+  const focusFxNear = useShowcaseStore(
+    (s) =>
+      hasSelectedPlanet &&
+      THREE.MathUtils.clamp(1 - s.cameraDistanceToSun / Math.max(6, selectedSemiMajorAxis * 3), 0, 1) > 0.3,
+  )
   const motionScale = 1
   const maxOrbitDistance = useMemo(
     () => runtimePlanetsData.reduce((m, p) => Math.max(m, Number.isFinite(p.distance) ? p.distance : 0), 0),
@@ -286,7 +303,7 @@ function ShowcaseSceneContent({
   const dynamicMaxDistance = THREE.MathUtils.clamp(sceneRadius * 4, SHOWCASE_MAX_DISTANCE_FLOOR, SHOWCASE_MAX_DISTANCE_CEIL)
 
   useFrame(() => {
-    const solarRatio = cameraDistanceToSun / Math.max(1, sceneRadius)
+    const solarRatio = readCameraDistanceToSun() / Math.max(1, sceneRadius)
     let next: ShowcaseContextLevel = 'solar'
     if (solarRatio <= 0.6 && showcaseActiveItemId) {
       if (!isMoonSelection) {
@@ -369,7 +386,7 @@ function ShowcaseSceneContent({
                 },
                 near: Math.max(2.4, a * PLANET_HELIO_ORBIT_FADE_NEAR_SCALE),
                 far: Math.max(6.2, a * PLANET_HELIO_ORBIT_FADE_FAR_SCALE),
-                getCameraDistance: () => cameraDistanceToSun,
+                getCameraDistance: readCameraDistanceToSun,
               }
             : undefined
           : {
@@ -379,12 +396,13 @@ function ShowcaseSceneContent({
               },
               near: Math.max(2.4, a * PLANET_HELIO_ORBIT_FADE_NEAR_SCALE),
               far: Math.max(6.2, a * PLANET_HELIO_ORBIT_FADE_FAR_SCALE),
-              getCameraDistance: () => cameraDistanceToSun,
+              getCameraDistance: readCameraDistanceToSun,
             }
         return (
           <OrbitPath
             key={data.name}
             data={data}
+            positions={planetOrbitPositions.get(data.name)}
             highlighted={(isSelected || isHovered) && orbitVisible}
             visible={orbitVisible}
             interactive={false}
@@ -441,7 +459,7 @@ function ShowcaseSceneContent({
         planetPositionsRef={planetPositionsRef}
         selectedIndex={effectiveSelectedIndex}
         selectedRadius={effectiveSelectedIndex !== null ? runtimePlanetsData[effectiveSelectedIndex]?.radius ?? 1 : 1}
-        visible={Boolean(observerExploreEntityId && effectiveSelectedIndex !== null && focusBlend > 0.3)}
+        visible={Boolean(observerExploreEntityId && focusFxNear)}
       />
 
       <ShowcaseEntityLayer

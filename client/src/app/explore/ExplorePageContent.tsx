@@ -13,6 +13,7 @@ import { ExploreSceneCanvas } from './components/ExploreSceneCanvas'
 import { ExploreEarthOverlay } from './components/ExploreEarthOverlay'
 import { ExplorePlanetHistoryOverlay } from './components/ExplorePlanetHistoryOverlay'
 import { ExploreShowcaseOverlay } from './components/ExploreShowcaseOverlay'
+import { ExploreSimTimeBar } from './components/ExploreSimTimeBar'
 import { ExploreSkyOverlay } from './components/ExploreSkyOverlay'
 import { ExploreOnboardingTour } from './components/ExploreOnboardingTour'
 import { shouldAutoOpenExploreTour } from './lib/exploreTourPrefs'
@@ -167,11 +168,14 @@ function ExplorePageInner() {
             onClose={explore.closePlanetHistory}
           />
         ) : (
-          <ExploreShowcaseOverlay
-            {...explore}
-            tourOpen={tourOpen}
-            onOpenTour={() => setTourOpen(true)}
-          />
+          <>
+            <ExploreShowcaseOverlay
+              {...explore}
+              tourOpen={tourOpen}
+              onOpenTour={() => setTourOpen(true)}
+            />
+            <ExploreSimTimeBar />
+          </>
         )}
       </div>
       {explore.sceneMode !== 'showcase' && !tourOpen ? (

@@ -9,6 +9,12 @@ import { applyGlobeTextureQuality, useDistanceGlobeTexture } from '@/features/co
 import { getStaticAssetUrl } from '@/lib/apiConfig'
 import { sunData, type PlanetData } from '@/features/content3d/showcase/lib/solarSystemData'
 import { computeOrbitalPosition } from '@/features/content3d/showcase/lib/solarOrbitMath'
+import {
+  isEphemerisPlanet,
+  planetScenePosition,
+  planetSpinAngleRad,
+} from '@/features/content3d/showcase/lib/planetEphemeris'
+import { getSimTimeMs } from '@/features/content3d/showcase/lib/simClock'
 import { useShowcaseStore } from '@/features/content3d/showcase/public'
 import { ShowcaseDiffuseGlobe } from '@/components/3d/showcase/ShowcaseDiffuseGlobe'
 import type { ShowcaseOrbitEntity } from '@/features/content3d/showcase/lib/showcaseEntities'
@@ -641,19 +647,26 @@ export function Planet({
     return forceIconMode ? [0.5, 0.78, 40] : [0.4, 0.58, 64]
   }, [forceIconMode])
 
+  const ephemerisName = isEphemerisPlanet(data.name) ? data.name : null
+
   useFrame((_, delta) => {
     if (!groupRef.current) return
-    if (!isSelected) {
-      const orbitSpeed = (orbitTimeScale * (2 * Math.PI)) / data.period
-      angleRef.current += delta * orbitSpeed
-      if (spinRef.current) {
-        const spinSpeed = (spinTimeScale * (2 * Math.PI)) / data.spinPeriod
-        spinRef.current.rotation.y += delta * spinSpeed
+    if (ephemerisName) {
+      // Vị trí + tự quay là hàm thuần của đồng hồ mô phỏng (ngày thật, astronomy-engine).
+      const ms = getSimTimeMs()
+      planetScenePosition(ephemerisName, ms, data.distance * orbitScale, groupRef.current.position)
+      if (spinRef.current) spinRef.current.rotation.y = planetSpinAngleRad(ephemerisName, ms)
+    } else {
+      if (!isSelected) {
+        const orbitSpeed = (orbitTimeScale * (2 * Math.PI)) / data.period
+        angleRef.current += delta * orbitSpeed
+        if (spinRef.current) {
+          const spinSpeed = (spinTimeScale * (2 * Math.PI)) / data.spinPeriod
+          spinRef.current.rotation.y += delta * spinSpeed
+        }
       }
+      computeOrbitalPosition(data, angleRef.current, orbitScale, groupRef.current.position)
     }
-    const a = angleRef.current
-    const pos = computeOrbitalPosition(data, a, orbitScale)
-    groupRef.current.position.copy(pos)
     if (positionRef.current[index]) positionRef.current[index].copy(groupRef.current.position)
     if (!exploreStyleLod) return
 

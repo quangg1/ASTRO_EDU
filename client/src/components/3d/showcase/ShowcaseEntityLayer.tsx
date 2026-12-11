@@ -7,9 +7,10 @@ import * as THREE from 'three'
 import type { PlanetData } from '@/features/content3d/showcase/lib/solarSystemData'
 import { planetsData } from '@/features/content3d/showcase/lib/solarSystemData'
 import { computeOrbitalPosition } from '@/features/content3d/showcase/lib/solarOrbitMath'
+import { getSimTimeMs } from '@/features/content3d/showcase/lib/simClock'
 import {
   getNasaCatalogItemById,
-  NASA_SHOWCASE_ITEMS,
+  getShowcasePlanetIdByName,
   resolveShowcaseOrbitParentPlanetName,
   resolveShowcaseOrbitPeriodSeconds,
   SHOWCASE_ORBIT_ENTITIES,
@@ -67,14 +68,7 @@ const ORBIT_DISTANCE_SCALE_AU = BASE_AU
 const SIZE_DISTANCE_RATIO_KM = 180
 const ENTITY_SIZE_SCALE_KM = (BASE_AU * SIZE_DISTANCE_RATIO_KM) / AU_IN_KM
 /** Map tên hành tinh trong `planetsData` → catalog id (planet-*) để khớp `parentId` từ API. */
-function showcaseIdForSolarPlanetName(name: string | null | undefined): string | null {
-  if (!name) return null
-  const n = String(name).trim()
-  const row = NASA_SHOWCASE_ITEMS.find(
-    (i) => i.group === 'planets_moons' && (i.linkedPlanetName === n || i.name === n),
-  )
-  return row?.id ?? null
-}
+const showcaseIdForSolarPlanetName = getShowcasePlanetIdByName
 
 /** Có diffuse CDN / texture tĩnh hoặc model — tránh vẽ “chấm rỗng” không có media. */
 function hasRenderableShowcaseMedia(e: ShowcaseOrbitEntity): boolean {
@@ -163,6 +157,23 @@ function normalizedParentId(entity: ShowcaseOrbitEntity): string {
   return pid
 }
 
+/**
+ * Mốc pha: phần tử JPL được lấy "bây giờ" khi tải trang, nên mean anomaly `m` ứng với lúc này.
+ * Mọi góc quỹ đạo tính từ mốc này theo thời gian mô phỏng.
+ */
+const ORBIT_PHASE_EPOCH_MS = Date.now()
+
+/**
+ * Chu kỳ quỹ đạo (ngày mô phỏng). Ưu tiên chu kỳ thật (JPL / Studio); vật không có dữ liệu
+ * (tàu vũ trụ tĩnh, thực thể stress) dùng chu kỳ hiển thị cũ, hiểu là ngày.
+ */
+function entityOrbitPeriodDays(entity: ShowcaseOrbitEntity): number {
+  const real = Number(entity.orbitalElements?.periodDays ?? entity.periodDays ?? 0)
+  if (Number.isFinite(real) && real > 0) return real
+  const fallback = resolveShowcaseOrbitPeriodSeconds(entity)
+  return Number.isFinite(fallback) && fallback > 0 ? fallback : 30
+}
+
 function solveKeplerLocalOrbitPosition(
   entity: ShowcaseOrbitEntity,
   orbitDistanceScaleAu: number,
@@ -177,7 +188,8 @@ function solveKeplerLocalOrbitPosition(
   if (!oe) {
     if (parentPlanetNameEarly) {
       const a = satelliteOrbitDisplayRadius(entity, satelliteLayout)
-      out.set(Math.cos(angle) * a, 0, Math.sin(angle) * a)
+      // −sin: thuận chiều (ngược kim đồng hồ nhìn từ cực Bắc hoàng đạo), khớp hệ toạ độ planetEphemeris.
+      out.set(Math.cos(angle) * a, 0, -Math.sin(angle) * a)
       return out
     }
     const pseudo = {
@@ -206,8 +218,11 @@ function solveKeplerLocalOrbitPosition(
   const M = THREE.MathUtils.degToRad(Number(oe.m || entity.phaseDeg || 0)) + angle
   let E = M
   for (let k = 0; k < 5; k++) E = E - (E - e * Math.sin(E) - M) / Math.max(1e-6, 1 - e * Math.cos(E))
+  // Mặt phẳng quỹ đạo (x_p, y_p) → cảnh (x, 0, −y_p): cùng quy ước với planetEphemeris
+  // (scene = X_ecl, Z_ecl, −Y_ecl), nên phép quay Ω/ω quanh +Y và i quanh +X bên dưới
+  // đúng là Rz(Ω)·Rx(i)·Rz(ω) của hoàng đạo. Trước đây thiếu dấu trừ → quỹ đạo bị lật gương.
   const x = a * (Math.cos(E) - e)
-  const z = a * Math.sqrt(Math.max(0, 1 - e * e)) * Math.sin(E)
+  const z = -a * Math.sqrt(Math.max(0, 1 - e * e)) * Math.sin(E)
   const i = THREE.MathUtils.degToRad(Number(oe.i || entity.inclinationDeg || 0))
   const om = THREE.MathUtils.degToRad(Number(oe.om || entity.ascendingNodeDeg || 0))
   const w = THREE.MathUtils.degToRad(Number(oe.w || 0))
@@ -248,7 +263,11 @@ export function ShowcaseEntityLayer({
   const sortedEntitiesRef = useRef<ShowcaseOrbitEntity[]>([])
 
   const preloadGroup = useShowcaseStore((s) => s.preloadGroup)
-  const cameraDistanceToSun = useShowcaseStore((s) => s.cameraDistanceToSun)
+  // Chỉ đăng ký giá trị đã lượng tử (bước 0.05): khoảng cách camera đổi liên tục khi zoom,
+  // đăng ký trực tiếp sẽ re-render cả lớp entity mỗi lần camera nhích.
+  const satelliteRevealStep = useShowcaseStore(
+    (s) => Math.round(satelliteRevealAlpha(s.cameraDistanceToSun) * 20) / 20,
+  )
   const labelCollisionRef = useRef<{ points: Array<{ x: number; y: number }> }>({ points: [] })
   const cycleLoggedRef = useRef<Set<string>>(new Set())
   const labelRegistryRef = useRef<LabelRegistry>(new Map())
@@ -287,14 +306,15 @@ export function ShowcaseEntityLayer({
     [orbitEntities, orbitDistanceScaleAu],
   )
 
+  // Góc quỹ đạo là hàm thuần của đồng hồ mô phỏng: angle = angle0 + 2π·(t − t0)/P.
+  // - Có phần tử JPL: angle0 = 0 (mean anomaly `m` đã là pha thật tại epoch ≈ lúc tải catalog).
+  // - Không có: angle0 = pha bố cục cũ, chỉ để các vật không chồng lên nhau.
   useEffect(() => {
     const next = new Map<string, number>()
     for (const e of orbitEntities) {
       const preserved = anglesRef.current.get(e.id)
-      next.set(
-        e.id,
-        preserved ?? initialOrbitAngleForEntity(e, satelliteLayout),
-      )
+      const jpl = e.orbitSource === 'jpl-horizons' && hasUsableOrbitalElements(e.orbitalElements)
+      next.set(e.id, preserved ?? (jpl ? 0 : initialOrbitAngleForEntity(e, satelliteLayout)))
     }
     anglesRef.current = next
   }, [orbitEntities, satelliteLayout])
@@ -333,15 +353,13 @@ export function ShowcaseEntityLayer({
 
   useFrame((_, dt) => {
     if (!visible) return
+    const elapsedDays = (getSimTimeMs() - ORBIT_PHASE_EPOCH_MS) / 86_400_000
     for (const entity of sortedEntitiesRef.current) {
       if (!computeIdsRef.current.has(entity.id)) continue
       validPosRef.current.delete(entity.id)
       const g = getPos(entity.id)
-      const prevA = anglesRef.current.get(entity.id) ?? 0
-      const period = resolveShowcaseOrbitPeriodSeconds(entity)
-      const pauseOrbit = activeItemId === entity.id
-      const nextA = pauseOrbit ? prevA : prevA + dt * ((Math.PI * 2) / period)
-      anglesRef.current.set(entity.id, nextA)
+      const angle0 = anglesRef.current.get(entity.id) ?? 0
+      const nextA = angle0 + (elapsedDays / entityOrbitPeriodDays(entity)) * Math.PI * 2
 
       const parentId = normalizedParentId(entity)
       const parentPlanetResolved = resolveShowcaseOrbitParentPlanetName(entity)
@@ -433,7 +451,7 @@ export function ShowcaseEntityLayer({
         const p = parentG
         const orbitRadius = satelliteOrbitDisplayRadius(entity, satelliteLayout)
         const x = Math.cos(nextA) * orbitRadius
-        const z = Math.sin(nextA) * orbitRadius
+        const z = -Math.sin(nextA) * orbitRadius
         const y = Math.sin(nextA * 0.5) * orbitRadius * 0.06
         g.set(p.x + x, p.y + y, p.z + z)
       } else {
@@ -565,7 +583,7 @@ export function ShowcaseEntityLayer({
     [visibleEntities, lod, activeItemId],
   )
   // Vệ tinh ở góc nhìn toàn hệ đang mờ dần (satelliteRevealAlpha) → không vẽ chấm cho chúng để đỡ rối.
-  const hideSatellitePoints = !selectedPlanetName && satelliteRevealAlpha(cameraDistanceToSun) < 0.05
+  const hideSatellitePoints = !selectedPlanetName && satelliteRevealStep < 0.05
   const pointEntities = useMemo(
     () =>
       visibleEntities.filter(
@@ -578,8 +596,7 @@ export function ShowcaseEntityLayer({
   )
 
   if (!visible) return null
-  const revealAlpha =
-    !selectedPlanetName ? satelliteRevealAlpha(cameraDistanceToSun) : 1
+  const revealAlpha = !selectedPlanetName ? satelliteRevealStep : 1
 
   return (
     <group>
@@ -779,27 +796,38 @@ function FadedLocalEllipticOrbit({
 }) {
   const { camera } = useThree()
   const matRef = useRef<THREE.LineBasicMaterial>(null)
-  const geomRef = useRef<THREE.BufferGeometry>(null)
-  const prevAnchorRef = useRef(new THREE.Vector3())
-  const anchorScratch = useRef(new THREE.Vector3())
-  const localScratch = useRef(new THREE.Vector3())
-  const axisYScratch = useRef(new THREE.Vector3(0, 1, 0))
-  const axisXScratch = useRef(new THREE.Vector3(1, 0, 0))
+  const lineRef = useRef<THREE.LineLoop>(null)
   const approxRadius = satelliteOrbitDisplayRadius(entity, satelliteLayout)
   const segs = Math.max(96, Math.min(260, Math.round(approxRadius * 60)))
-  const pointsBuffer = useMemo(
-    () => Array.from({ length: segs + 1 }, () => new THREE.Vector3()),
-    [segs],
-  )
+  // Hình quỹ đạo trong hệ toạ độ của thiên thể mẹ chỉ phụ thuộc phần tử quỹ đạo → dựng một lần;
+  // mỗi khung chỉ dời cả đường theo vị trí mẹ (trước đây giải lại Kepler + cấp phát buffer mỗi khung).
+  const geometry = useMemo(() => {
+    const positions = new Float32Array((segs + 1) * 3)
+    const lp = new THREE.Vector3()
+    const ay = new THREE.Vector3(0, 1, 0)
+    const ax = new THREE.Vector3(1, 0, 0)
+    for (let i = 0; i <= segs; i++) {
+      const t = (i / segs) * Math.PI * 2
+      solveKeplerLocalOrbitPosition(entity, orbitDistanceScaleAu, t, lp, ay, ax, satelliteLayout)
+      positions[i * 3] = lp.x
+      positions[i * 3 + 1] = lp.y
+      positions[i * 3 + 2] = lp.z
+    }
+    const g = new THREE.BufferGeometry()
+    g.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+    g.computeBoundingSphere()
+    return g
+  }, [entity, orbitDistanceScaleAu, satelliteLayout, segs])
+  useEffect(() => () => geometry.dispose(), [geometry])
   const parentR = Math.max(0.2, parentSceneRadius)
   useFrame(() => {
     const mat = matRef.current
-    const geom = geomRef.current
+    const line = lineRef.current
     const c = getAnchor()
-    if (!geom || !c) return
+    if (!line || !c) return
+    line.position.copy(c)
     if (mat) {
-      anchorScratch.current.copy(c)
-      const d = camera.position.distanceTo(anchorScratch.current)
+      const d = camera.position.distanceTo(c)
       // Local orbit around parent (moon system):
       // - fade IN when zooming toward parent
       // - keep visible around focus range
@@ -814,27 +842,9 @@ function FadedLocalEllipticOrbit({
       else if (d > fadeInEnd) k = 1 - THREE.MathUtils.smoothstep(d, fadeInEnd, fadeInStart)
       mat.opacity = baseOpacity * THREE.MathUtils.clamp(k, 0, 1)
     }
-    if (prevAnchorRef.current.distanceToSquared(c) < 1e-6) return
-    prevAnchorRef.current.copy(c)
-    for (let i = 0; i <= segs; i++) {
-      const t = (i / segs) * Math.PI * 2
-      const lp = solveKeplerLocalOrbitPosition(
-        entity,
-        orbitDistanceScaleAu,
-        t,
-        localScratch.current,
-        axisYScratch.current,
-        axisXScratch.current,
-        satelliteLayout,
-      )
-      pointsBuffer[i].set(c.x + lp.x, c.y + lp.y, c.z + lp.z)
-    }
-    geom.setFromPoints(pointsBuffer)
-    if (geom.attributes.position) geom.attributes.position.needsUpdate = true
   })
   return (
-    <lineLoop raycast={() => null}>
-      <bufferGeometry ref={geomRef} attach="geometry" />
+    <lineLoop ref={lineRef} geometry={geometry} raycast={() => null}>
       <lineBasicMaterial ref={matRef} color={entity.orbitColor} transparent opacity={baseOpacity} depthWrite={false} />
     </lineLoop>
   )
@@ -977,6 +987,31 @@ function ShowcaseEntityRow({
     entity.orbitalElements?.periodDays || entity.periodDays || entity.period
   const isHeliocentricBody =
     !resolveShowcaseOrbitParentPlanetName(entity) && !entity.parentShowcaseEntityId
+  /**
+   * Vật nhật tâm có phần tử JPL: vẽ đúng elip Kepler mà vị trí đang dùng (trước đây vẽ conic
+   * xấp xỉ từ distance/e/i/Ω → vật không nằm trên đường quỹ đạo của chính nó).
+   */
+  const helioKeplerPositions = useMemo(() => {
+    if (!isHeliocentricBody || entity.parentId) return undefined
+    if (!(entity.orbitSource === 'jpl-horizons' && hasUsableOrbitalElements(entity.orbitalElements))) return undefined
+    const e = Math.max(0, Math.min(0.98, Number(entity.orbitalElements?.e || 0)))
+    const segs = e > 0.5 ? 512 : 256
+    const out = new Float32Array((segs + 1) * 3)
+    const p = new THREE.Vector3()
+    const ay = new THREE.Vector3(0, 1, 0)
+    const ax = new THREE.Vector3(1, 0, 0)
+    const m0 = Number(entity.orbitalElements?.m || entity.phaseDeg || 0)
+    for (let i = 0; i <= segs; i++) {
+      // Lấy mẫu đều theo dị thường tâm sai E (mịn ở cận điểm của sao chổi) rồi đổi sang M.
+      const E = (i / segs) * Math.PI * 2
+      const M = E - e * Math.sin(E)
+      solveKeplerLocalOrbitPosition(entity, orbitDistanceScaleAu, M - THREE.MathUtils.degToRad(m0), p, ay, ax)
+      out[i * 3] = p.x
+      out[i * 3 + 1] = p.y
+      out[i * 3 + 2] = p.z
+    }
+    return out
+  }, [isHeliocentricBody, entity, orbitDistanceScaleAu])
   const heliocentricProximityFade: OrbitProximityFade | undefined =
     isHeliocentricBody && activeItemId === entity.id
       ? {
@@ -1031,6 +1066,7 @@ function ShowcaseEntityRow({
                 orbitInclinationDeg: entity.inclinationDeg ?? 0,
                 orbitAscendingNodeDeg: entity.ascendingNodeDeg ?? 0,
               }}
+              positions={helioKeplerPositions}
               highlighted={active}
               visible={!activeItemId || activeItemId === entity.id}
               interactive={false}

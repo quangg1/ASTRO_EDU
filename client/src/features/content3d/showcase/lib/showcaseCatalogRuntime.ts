@@ -93,14 +93,54 @@ export function hydrateShowcaseCatalogBundle(data: Partial<ShowcaseCatalogBundle
     SHOWCASE_ORBIT_ENTITIES.length = 0
     SHOWCASE_ORBIT_ENTITIES.push(...data.orbits)
   }
+  catalogVersion++
+}
+
+/**
+ * Chỉ mục tra cứu O(1) — các hàm dưới được gọi trong vòng lọc / mỗi khung, `Array.find` là O(n).
+ * Mảng bị sửa tại chỗ khi hydrate nên dựng lại chỉ mục theo `catalogVersion` + độ dài.
+ */
+let catalogVersion = 0
+type CatalogIndex = {
+  key: string
+  orbitById: Map<string, ShowcaseOrbitEntity>
+  itemById: Map<string, NasaCatalogItem>
+  planetIdByName: Map<string, string>
+}
+let catalogIndex: CatalogIndex | null = null
+
+function getCatalogIndex(): CatalogIndex {
+  const key = `${catalogVersion}:${SHOWCASE_ORBIT_ENTITIES.length}:${NASA_SHOWCASE_ITEMS.length}`
+  if (catalogIndex?.key === key) return catalogIndex
+  const orbitById = new Map<string, ShowcaseOrbitEntity>()
+  for (const e of SHOWCASE_ORBIT_ENTITIES) if (!orbitById.has(e.id)) orbitById.set(e.id, e)
+  const itemById = new Map<string, NasaCatalogItem>()
+  const planetIdByName = new Map<string, string>()
+  for (const i of NASA_SHOWCASE_ITEMS) {
+    if (!itemById.has(i.id)) itemById.set(i.id, i)
+    if (i.group === 'planets_moons') {
+      for (const n of [i.linkedPlanetName, i.name]) {
+        const k = String(n || '').trim()
+        if (k && !planetIdByName.has(k)) planetIdByName.set(k, i.id)
+      }
+    }
+  }
+  catalogIndex = { key, orbitById, itemById, planetIdByName }
+  return catalogIndex
 }
 
 export function getShowcaseOrbitEntityById(id: string): ShowcaseOrbitEntity | undefined {
-  return SHOWCASE_ORBIT_ENTITIES.find((e) => e.id === id)
+  return getCatalogIndex().orbitById.get(id)
 }
 
 export function getNasaCatalogItemById(id: string): NasaCatalogItem | undefined {
-  return NASA_SHOWCASE_ITEMS.find((i) => i.id === id)
+  return getCatalogIndex().itemById.get(id)
+}
+
+/** Tên hành tinh trong `planetsData` (vd. "Saturn") → id catalog (`planet-saturn`). */
+export function getShowcasePlanetIdByName(name: string | null | undefined): string | null {
+  const k = String(name || '').trim()
+  return k ? getCatalogIndex().planetIdByName.get(k) ?? null : null
 }
 
 export function listShowcaseStoriesForPlanet(planetName: string): NasaStory[] {

@@ -86,7 +86,9 @@ export function ShowcaseEntityPoints({
     }
     pos.needsUpdate = true
     geometry.setDrawRange(0, n)
-    if (n > 0) geometry.computeBoundingSphere()
+    // frustumCulled=false nên chỉ raycaster cần bounding sphere: để null thì Points.raycast
+    // tự tính lại khi có sự kiện chuột, thay vì quét toàn bộ điểm ở mỗi khung.
+    geometry.boundingSphere = null
   })
 
   return (
