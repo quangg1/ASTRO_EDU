@@ -1,7 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { DamitShapeViewer, DAMIT_VIEW_SECONDS_PER_TURN } from '@/components/3d/showcase/DamitShapeViewer'
 import {
+  asteroidNumberFromName,
+  damitCredit,
+  getDamitEntry,
+  type DamitEntry,
   isSmallBodyGroupVisible,
   loadSmallBodies,
   loadSmallBodyNames,
@@ -74,20 +79,50 @@ export function ExploreSmallBodyPanel() {
     loadSmallBodyNames().then(setNames).catch(() => {})
   }, [selectedIndex, names])
 
+  // Link trực tiếp tới một vật: `?sb=4179` (số hiệu) hoặc `?sb=Toutatis` (tên) — dùng cho bài học.
+  useEffect(() => {
+    if (!data || typeof window === 'undefined') return
+    const q = new URLSearchParams(window.location.search).get('sb')?.trim()
+    if (!q) return
+    let alive = true
+    void loadSmallBodyNames().then((list) => {
+      if (!alive) return
+      setNames(list)
+      const byNumber = /^\d+$/.test(q)
+      const needle = q.toLowerCase()
+      const idx = list.findIndex((n) => {
+        const t = n.trim()
+        return byNumber ? t.startsWith(`${q} `) : t.toLowerCase().includes(needle)
+      })
+      if (idx >= 0) {
+        const s = useSmallBodyStore.getState()
+        if (!s.layerOn) s.setLayerOn(true)
+        s.select(idx)
+      }
+    })
+    return () => {
+      alive = false
+    }
+  }, [data])
+
   if (storyTourActive) return null
   const store = useSmallBodyStore.getState()
   const total = data?.count ?? 0
 
   return (
-    <div className="pointer-events-auto fixed bottom-4 left-4 z-[24] flex w-[min(20rem,calc(100vw-2rem))] flex-col gap-2">
-      {selectedIndex != null && data && selectedIndex < data.count ? (
+    <>
+    {selectedIndex != null && data && selectedIndex < data.count ? (
+      // Thẻ thông tin ở cột phải (cột trái là panel "Thiên thể"); cuộn khi màn hình thấp.
+      <div className="pointer-events-auto fixed right-4 top-24 z-[24] max-h-[calc(100vh-17rem)] w-[min(20rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl">
         <SelectedCard
           data={data}
           index={selectedIndex}
           name={names?.[selectedIndex] ?? '…'}
           onClose={() => store.select(null)}
         />
-      ) : null}
+      </div>
+    ) : null}
+    <div className="pointer-events-auto fixed bottom-4 left-4 z-[24] flex w-[min(20rem,calc(100vw-2rem))] flex-col gap-2">
 
       {open ? (
         <div className="rounded-2xl border border-white/[0.1] bg-[rgba(8,10,16,0.9)] p-3 text-slate-100 shadow-[0_12px_32px_rgba(0,0,0,0.5)] backdrop-blur-xl">
@@ -153,6 +188,56 @@ export function ExploreSmallBodyPanel() {
         {total ? <span className="ml-1.5 tabular-nums text-slate-500">{fmt(total, 0)}</span> : null}
       </button>
     </div>
+    </>
+  )
+}
+
+/**
+ * Hình dạng + trục quay thật (DAMIT) nếu tiểu hành tinh này có mô hình (~12.000 vật).
+ * Dòng ghi nguồn là bắt buộc theo giấy phép CC BY 4.0 của DAMIT.
+ */
+function RealShapeSection({ name }: { name: string }) {
+  const [entry, setEntry] = useState<DamitEntry | null>(null)
+  const number = asteroidNumberFromName(name)
+  useEffect(() => {
+    let alive = true
+    setEntry(null)
+    void getDamitEntry(number).then((e) => alive && setEntry(e))
+    return () => {
+      alive = false
+    }
+  }, [number])
+  if (!entry) return null
+  const credit = damitCredit(entry)
+  const speedup = Math.round((entry.periodHours * 3600) / DAMIT_VIEW_SECONDS_PER_TURN)
+  return (
+    <div className="mt-2 rounded-xl border border-white/[0.08] bg-black/30 p-2">
+      <p className="flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-400">
+        <span>Hình dạng thật</span>
+        <span className="normal-case tracking-normal text-slate-500">tua nhanh ×{fmt(speedup, 0)}</span>
+      </p>
+      <DamitShapeViewer entry={entry} className="mt-1 h-36 w-full" />
+      <dl className="mt-1 grid grid-cols-2 gap-x-3 gap-y-0.5 text-[11px]">
+        <dt className="text-slate-500">Tự quay một vòng</dt>
+        <dd className="tabular-nums">{fmt(entry.periodHours, 2)} giờ</dd>
+        <dt className="text-slate-500">Trục quay (λ, β)</dt>
+        <dd className="tabular-nums">
+          {fmt(entry.poleLambdaDeg, 0)}°, {fmt(entry.poleBetaDeg, 0)}°
+          {entry.poleBetaDeg < 0 ? ' · quay nghịch' : ''}
+        </dd>
+      </dl>
+      <p className="mt-1 text-[10px] leading-snug text-slate-500">
+        Vạch xanh là trục quay. Hình dạng được suy ra từ độ sáng thay đổi khi vật quay — chưa tàu nào chụp vật này.
+      </p>
+      <a
+        href={credit.modelUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-1 block text-[10px] leading-snug text-slate-500 underline decoration-slate-600 hover:text-slate-300"
+      >
+        {credit.text}
+      </a>
+    </div>
   )
 }
 
@@ -203,6 +288,7 @@ function SelectedCard({
         <dt className="text-slate-500">Một vòng quanh Mặt Trời</dt>
         <dd className="tabular-nums">{period < 2 ? `${fmt(period * 365.25, 0)} ngày` : `${fmt(period, 1)} năm`}</dd>
       </dl>
+      <RealShapeSection name={name} />
       {group ? <p className="mt-2 text-[11px] leading-snug text-slate-400">{GROUP_BLURB_VI[group.id]}</p> : null}
       {e > 0.6 ? (
         <p className="mt-1 text-[11px] leading-snug text-amber-200/80">

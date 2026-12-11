@@ -145,3 +145,10 @@ export {
   type SmallBodyGroup,
   type SmallBodyMeta,
 } from './lib/smallBodies'
+export {
+  asteroidNumberFromName,
+  getDamitEntry,
+  damitCredit,
+  DAMIT_URL,
+  type DamitEntry,
+} from './lib/damitShapes'

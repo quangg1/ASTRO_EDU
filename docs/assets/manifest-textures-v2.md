@@ -51,4 +51,16 @@ aws s3 cp "$d\models\small-bodies" "s3://astro-edu-media/models/small-bodies/" -
 aws s3 ls s3://astro-edu-media/textures/nasa/ --region ap-southeast-1
 ```
 
+## Hình dạng thật tiểu hành tinh (DAMIT)
+
+- Nguồn: DAMIT bản xuất `damit-20261211T010302Z` (3,83 GB, chứa 22.777 mô hình của 14.469 tiểu hành tinh; Ceres/Vesta/Eros… không có trong bản xuất — đã có model NASA) + bảng `exports/table/{asteroids,references,asteroid_models_references}`.
+- Giấy phép **CC BY 4.0**, bắt buộc ghi: bài báo gốc của mô hình (hoặc link trang mô hình), *Ďurech, Sidorin & Kaasalainen (2010), A&A 513, A46*, và link DAMIT. App hiện dòng này dưới khung "Hình dạng thật" (`damitCredit()`).
+- Xuất bằng `client/scripts/build-damit-models.mjs`: **11.962 vật** trùng với tập 113k vật thể nhỏ đang hiển thị, mỗi vật một file `models/damit/v1/<số hiệu>.bin` (TB 10 KB, tổng 117 MB) + `index.json` (622 KB: trục quay λ/β, chu kỳ, JD0/φ0, tài liệu).
+- Tải theo nhu cầu: chỉ khi người dùng chọn vật đó (`?sb=<số hiệu>` cũng mở thẳng). Khi chưa upload, client thử `/models/damit/v1/` trên chính app (dev).
+
+```powershell
+aws s3 cp "$d\models\damit\v1" "s3://astro-edu-media/models/damit/v1/" --recursive --region ap-southeast-1 --exclude "*" --include "*.bin" --content-type application/octet-stream --cache-control "public, max-age=31536000, immutable"
+aws s3 cp "$d\models\damit\v1\index.json" "s3://astro-edu-media/models/damit/v1/index.json" --region ap-southeast-1 --content-type application/json --cache-control "public, max-age=86400"
+```
+
 Ba key sẽ bị **ghi đè có chủ đích**: `titan_nasa.jpg`, `moon_nasa.jpg`, `earth_night_nasa.jpg` (xem lý do ở bảng trên).

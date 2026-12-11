@@ -227,13 +227,16 @@ export function ShowcaseDiffuseGlobe({
       {useProcedural && procedural ? (
         // Không có ảnh thật (hoặc đang tải): thiên thể sinh bằng thuật toán, có ánh sáng + hố.
         <mesh
+          // key khác nhánh dưới: nếu React dùng lại cùng một mesh, R3F đặt lại `geometry` thành
+          // BufferGeometry rỗng khi bỏ prop → quả cầu biến mất sau khi texture tải xong.
+          key="procedural"
           {...meshProps}
           geometry={procedural.geometry}
           material={procedural.material}
           scale={[radius, radius, radius]}
         />
       ) : (
-      <mesh {...meshProps}>
+      <mesh key="textured" {...meshProps}>
         <sphereGeometry args={[radius, 96, 88]} />
         {bundle.map || bundle.normalMap || bundle.specularMap ? (
           <meshPhongMaterial
