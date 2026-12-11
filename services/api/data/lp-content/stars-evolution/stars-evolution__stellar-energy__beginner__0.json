@@ -5,7 +5,7 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Nhà máy điện không bao giờ hết nhiên liệu?",
-      "html": "<p>Mặt Trời tỏa ra công suất khoảng 3,83 × 10²⁶ W, không nghỉ một giây nào, suốt 4,6 tỉ năm qua. Nếu bạn phải thắp sáng nó bằng bất cứ thứ gì quen thuộc, từ than đá tới xăng, thì nó sẽ cạn nhiên liệu từ rất lâu trước khi có loài người. Vậy ngôi sao lấy năng lượng ở đâu?</p><p>Câu trả lời là một loại “nhiên liệu” hoàn toàn khác: chính <strong>khối lượng</strong> của vật chất, được giải phóng qua <strong>phản ứng nhiệt hạch</strong>. Bài này cho bạn trực giác về cơ chế đó và vì sao nó đủ sức nuôi một ngôi sao hàng chục tỉ năm.</p>"
+      "html": "<p>Mặt Trời tỏa ra công suất khoảng 3,83 × 10²⁶ W, không nghỉ một giây nào, suốt khoảng 4,5 tỉ năm qua. Nếu bạn phải thắp sáng nó bằng bất cứ thứ gì quen thuộc, từ than đá tới xăng, thì nó sẽ cạn nhiên liệu từ rất lâu trước khi có loài người. Vậy ngôi sao lấy năng lượng ở đâu?</p><p>Câu trả lời là một loại “nhiên liệu” hoàn toàn khác: chính <strong>khối lượng</strong> của vật chất, được giải phóng qua <strong>phản ứng nhiệt hạch</strong>. Bài này cho bạn trực giác về cơ chế đó.</p>"
     },
     {
       "type": "richtext",
@@ -22,13 +22,13 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Thử “đốt” Mặt Trời bằng những thứ ta biết",
-      "html": "<p>Hãy tưởng tượng toàn bộ Mặt Trời là một khối than đá. Than cho khoảng 30 triệu jun năng lượng mỗi kilôgam khi đốt. Nhân với khối lượng Mặt Trời, 1,99 × 10³⁰ kg, rồi chia cho công suất 3,83 × 10²⁶ W, ta được khoảng 1,6 × 10¹¹ giây, chỉ cỡ <strong>5.000 năm</strong>.</p><p>Còn nếu Mặt Trời tự co lại dưới sức hấp dẫn của chính nó thì sao? Giải thích này từng được xem xét nghiêm túc ở thế kỷ 19 (cơ chế Kelvin–Helmholtz). Nó cho một khoảng thời gian cỡ chục triệu năm, vẫn quá ngắn so với bằng chứng địa chất rằng Trái Đất đã hàng tỉ năm tuổi. Phải có một nguồn năng lượng mạnh hơn nhiều.</p>"
+      "html": "<p>Hãy tưởng tượng toàn bộ Mặt Trời là một khối than đá. Loại than tốt cho khoảng 30 triệu jun năng lượng mỗi kilôgam khi đốt (EIA nêu cỡ 25–29 triệu jun/kg cho than tốt). Nhân với khối lượng Mặt Trời, 1,99 × 10³⁰ kg, rồi chia cho công suất 3,83 × 10²⁶ W, ta được khoảng 1,6 × 10¹¹ giây, chỉ cỡ <strong>5.000 năm</strong>, khớp với giáo trình OpenStax: chất cháy hóa học chỉ nuôi Mặt Trời vài nghìn năm.</p><p>Còn nếu Mặt Trời tự co lại dưới sức hấp dẫn của chính nó thì sao? Giải thích này từng được xem xét nghiêm túc ở thế kỷ 19 (cơ chế Kelvin–Helmholtz). Theo OpenStax, sự co chỉ 40 mét mỗi năm đã giữ độ sáng hiện nay cỡ 100 triệu năm, vẫn quá ngắn so với bằng chứng địa chất rằng Trái Đất đã hàng tỉ năm tuổi. Phải có một nguồn năng lượng mạnh hơn nhiều.</p>"
     },
     {
       "type": "chart",
       "chartType": "bar",
       "title": "Mặt Trời sáng được bao lâu nếu dùng từng nguồn năng lượng, dạng log₁₀(năm)",
-      "caption": "Nguồn: tính từ NASA Sun Fact Sheet (khối lượng, độ sáng), Wikipedia — Energy density (than ≈ 30 MJ/kg; nhiệt hạch ≈ 6,4×10¹⁴ J/kg), Wikipedia — Kelvin–Helmholtz mechanism (≈ 8,9 triệu năm, ước lượng thô). Nhiệt hạch giả sử 10% khối lượng Mặt Trời tham gia.",
+      "caption": "Nguồn: tính từ NASA Sun Fact Sheet (khối lượng, độ sáng), EIA (than ≈ 30 MJ/kg, làm tròn lên), OpenStax Astronomy 2e (tự co lại ≈ 100 triệu năm; nhiệt hạch ≈ 6,4×10¹⁴ J/kg). Nhiệt hạch giả sử 10% khối lượng Mặt Trời tham gia.",
       "chartData": [
         {
           "x": "Đốt than",
@@ -36,7 +36,7 @@
         },
         {
           "x": "Tự co lại",
-          "y": 6.95
+          "y": 8
         },
         {
           "x": "Nhiệt hạch",
@@ -54,7 +54,7 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Phản ứng nhiệt hạch: bốn hydro hợp thành một heli",
-      "html": "<p>Ở lõi sao, các hạt nhân <strong>hydro</strong> (mỗi hạt nhân chỉ là một proton) va vào nhau và hợp lại, qua một chuỗi bước, thành hạt nhân <strong>heli</strong>. Tổng cộng bốn hạt nhân hydro tạo ra một hạt nhân heli. Chữ “nhiệt hạch” chỉ việc hạt nhân <em>hợp</em> lại (fusion) nhờ nhiệt độ cực cao (thermonuclear).</p><p>Điều thú vị: một hạt nhân heli nhẹ hơn tổng bốn hạt nhân hydro ban đầu khoảng 0,7%. Phần khối lượng “biến mất” ấy không mất đi mà hóa thành năng lượng theo hệ thức nổi tiếng của Einstein E = mc², phần lớn thành ánh sáng và nhiệt. Vì c là một con số khổng lồ (khoảng 3 × 10⁸ m/s), một chút khối lượng cho rất nhiều năng lượng: mỗi kilôgam hydro hợp thành heli giải phóng cỡ 6,4 × 10¹⁴ jun, gấp khoảng <strong>hai mươi triệu lần</strong> so với một kilôgam than.</p>"
+      "html": "<p>Ở lõi sao, các hạt nhân <strong>hydro</strong> (mỗi hạt nhân chỉ là một proton) va vào nhau và hợp lại, qua một chuỗi bước, thành hạt nhân <strong>heli</strong>. Tổng cộng bốn hạt nhân hydro tạo ra một hạt nhân heli.</p><p>Điều thú vị: một hạt nhân heli nhẹ hơn tổng bốn hạt nhân hydro ban đầu khoảng 0,7%. Phần khối lượng “biến mất” ấy không mất đi mà hóa thành năng lượng theo hệ thức nổi tiếng của Einstein E = mc², phần lớn thành ánh sáng và nhiệt. Vì c rất lớn (khoảng 3 × 10⁸ m/s), một chút khối lượng cho rất nhiều năng lượng: mỗi kilôgam hydro hợp thành heli giải phóng cỡ 6,4 × 10¹⁴ jun, gấp khoảng <strong>hai mươi triệu lần</strong> so với một kilôgam than.</p>"
     },
     {
       "type": "image",
@@ -67,28 +67,28 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Vì sao chỉ ở lõi, và vì sao cần nóng đến thế?",
-      "html": "<p>Hạt nhân hydro đều mang điện dương nên đẩy nhau, giống hai nam châm cùng cực bị ép lại gần. Muốn chúng chạm vào nhau và hợp lại, phải cho chúng chạy thật nhanh, tức là thật nóng. Với phản ứng hydro thành heli, quá trình bắt đầu ở cỡ 4 triệu K, và lõi Mặt Trời có khoảng 15,7 triệu K cùng khối lượng riêng cỡ 160 g/cm³. Ra xa lõi thì nhiệt độ và mật độ tụt nhanh nên phản ứng gần như dừng. Lõi Mặt Trời chỉ rộng khoảng 0,2 bán kính của nó, nhưng sinh ra khoảng 99% năng lượng.</p><p>Một chi tiết bất ngờ: mỗi mét khối vật chất ở tâm chỉ sinh ra cỡ 276 W (công suất vài bóng đèn), còn nhỏ hơn cả công suất trao đổi chất tính trên cùng thể tích của cơ thể người. Mặt Trời mạnh không phải vì mỗi chỗ nóng rực, mà vì nó quá khổng lồ, và phản ứng diễn ra đủ chậm để kéo dài hàng tỉ năm.</p><h4>Ví dụ: Mặt Trời sáng được bao lâu?</h4><p>Ước tính thô: giả sử khoảng 10% khối lượng Mặt Trời (phần hydro ở lõi) tham gia, và 0,7% trong số đó hóa thành năng lượng. Khối lượng chuyển thành năng lượng: 0,10 × 0,007 × 1,99 × 10³⁰ ≈ 1,4 × 10²⁷ kg. Nhân với c² ≈ 9 × 10¹⁶ ta được cỡ 1,25 × 10⁴⁴ J. Chia cho công suất 3,83 × 10²⁶ W, ta được khoảng 3,3 × 10¹⁷ giây, tức xấp xỉ <strong>10 tỉ năm</strong>. NASA cũng cho rằng Mặt Trời sẽ ở dãy chính khoảng 10 tỉ năm tổng cộng, tức còn cỡ 5 tỉ năm nữa.</p>"
+      "html": "<p>Hạt nhân hydro đều mang điện dương nên đẩy nhau, giống hai nam châm cùng cực bị ép lại gần. Muốn chúng chạm vào nhau và hợp lại, phải cho chúng chạy thật nhanh, tức là thật nóng. Theo OpenStax, proton chỉ hợp nhất được ở tâm Mặt Trời khi nhiệt độ vượt khoảng 12 triệu K; lõi Mặt Trời có khoảng 15,7 triệu K (NASA) cùng khối lượng riêng cỡ 160 g/cm³. Ra xa lõi thì nhiệt độ và mật độ tụt nhanh nên phản ứng gần như dừng. Lõi chỉ vươn tới khoảng một phần tư đường từ tâm ra mặt (cỡ 0,25 bán kính), chứa khoảng một phần ba khối lượng Mặt Trời, nhưng là nơi sinh ra gần như toàn bộ năng lượng.</p><p>Một chi tiết bất ngờ: NASA cho biết trung bình mỗi kilôgam vật chất Mặt Trời chỉ sinh ra 0,1925 mW (khoảng 0,0002 W). Cơ thể người (cỡ 100 W trên 70 kg) sinh nhiều hơn hàng nghìn lần. Mặt Trời mạnh không phải vì mỗi chỗ nóng rực, mà vì nó quá khổng lồ, và phản ứng diễn ra đủ chậm để kéo dài hàng tỉ năm.</p><h4>Ví dụ: Mặt Trời sáng được bao lâu?</h4><p>Ước tính thô: giả sử khoảng 10% khối lượng Mặt Trời (phần hydro ở lõi) tham gia, và 0,7% trong số đó hóa thành năng lượng. Khối lượng chuyển thành năng lượng: 0,10 × 0,007 × 1,99 × 10³⁰ ≈ 1,4 × 10²⁷ kg. Nhân với c² ≈ 9 × 10¹⁶ ta được cỡ 1,25 × 10⁴⁴ J. Chia cho công suất 3,83 × 10²⁶ W, ta được khoảng 3,3 × 10¹⁷ giây, tức xấp xỉ <strong>10 tỉ năm</strong>.</p>"
     },
     {
       "type": "callout",
       "calloutVariant": "warning",
       "title": "Hiểu nhầm thường gặp",
-      "content": "“Mặt Trời cháy như lửa.” Không: lửa là phản ứng hóa học cần ôxi và chỉ đủ cho vài nghìn năm; Mặt Trời dùng phản ứng nhiệt hạch. “Phản ứng nhiệt hạch trong sao là một quả bom khổng lồ.” Không: nó diễn ra chậm và ổn định, mỗi kilôgam vật chất ở Mặt Trời chỉ sinh ra cỡ 0,0002 W trung bình, thua xa cơ thể người. “Mặt Trời sắp hết nhiên liệu.” Không: nó mới dùng khoảng nửa đời trên dãy chính."
+      "content": "“Mặt Trời cháy như lửa.” Không: lửa là phản ứng hóa học cần ôxi và chỉ đủ cho vài nghìn năm; Mặt Trời dùng phản ứng nhiệt hạch. “Phản ứng nhiệt hạch trong sao là một quả bom khổng lồ.” Không: nó diễn ra chậm và ổn định, mỗi kilôgam vật chất ở Mặt Trời chỉ sinh ra cỡ 0,0002 W trung bình, thua xa cơ thể người. “Mặt Trời sắp hết nhiên liệu.” Không: ước tính thô ở trên cho cỡ 10 tỉ năm, trong khi nó mới sáng khoảng 4,5 tỉ năm."
     },
     {
       "type": "callout",
       "calloutVariant": "tip",
       "title": "Khám phá",
-      "content": "Mở Khám phá → Mặt Trời. Hãy hình dung vùng sâu ở tâm, chỉ rộng cỡ một phần năm bán kính nhìn thấy: đó là nơi hydro đang hóa thành heli, còn phần bạn thấy xoay trên màn hình chỉ là lớp ngoài nơi năng lượng cuối cùng thoát ra."
+      "content": "Mở Khám phá → Mặt Trời. Hãy hình dung vùng sâu ở tâm, chỉ rộng cỡ một phần tư bán kính nhìn thấy: đó là nơi hydro đang hóa thành heli, còn phần bạn thấy xoay trên màn hình chỉ là lớp ngoài nơi năng lượng cuối cùng thoát ra."
     },
     {
       "type": "richtext",
       "sectionLevel": "sub",
       "title": "Tóm tắt",
       "bullets": [
-        "Than đá chỉ nuôi Mặt Trời cỡ 5.000 năm, tự co lại cỡ chục triệu năm; chỉ phản ứng nhiệt hạch đủ cho hàng tỉ năm.",
+        "Than đá chỉ nuôi Mặt Trời cỡ 5.000 năm, tự co lại cỡ vài chục đến một trăm triệu năm; chỉ phản ứng nhiệt hạch đủ cho hàng tỉ năm.",
         "Bốn hạt nhân hydro hợp thành một hạt nhân heli, nhẹ hơn khoảng 0,7%; phần khối lượng thiếu hóa thành năng lượng (E = mc²).",
-        "Phản ứng cần nhiệt độ hàng triệu K nên chỉ xảy ra ở lõi (khoảng 15,7 triệu K ở Mặt Trời), nơi sinh ra khoảng 99% năng lượng.",
+        "Phản ứng cần nhiệt độ hàng chục triệu K nên chỉ xảy ra ở lõi (khoảng 15,7 triệu K ở Mặt Trời), nơi sinh ra gần như toàn bộ năng lượng.",
         "Ước tính thô cho thấy Mặt Trời có thể tỏa sáng cỡ 10 tỉ năm trên dãy chính."
       ]
     },
@@ -96,7 +96,7 @@
       "type": "richtext",
       "sectionLevel": "sub",
       "title": "Nguồn",
-      "html": "<ul><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li><li>NASA Science — Types of Stars: <a href=\"https://science.nasa.gov/universe/stars/types/\">https://science.nasa.gov/universe/stars/types/</a></li><li>Solar core (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Solar_core\">https://en.wikipedia.org/wiki/Solar_core</a></li><li>Energy density (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Energy_density\">https://en.wikipedia.org/wiki/Energy_density</a></li><li>Kelvin–Helmholtz mechanism (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Kelvin%E2%80%93Helmholtz_mechanism\">https://en.wikipedia.org/wiki/Kelvin%E2%80%93Helmholtz_mechanism</a></li></ul>"
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li><li>OpenStax Astronomy 2e — Sources of Sunshine: Thermal and Gravitational Energy: <a href=\"https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/16%3A_The_Sun-_A_Nuclear_Powerhouse/16.02%3A_Sources_of_Sunshine-_Thermal_and_Gravitational_Energy\">https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/16%3A_The_Sun-_A_Nuclear_Powerhouse/16.02%3A_Sources_of_Sunshine-_Thermal_and_Gravitational_Energy</a></li><li>OpenStax Astronomy 2e — Mass, Energy, and the Theory of Relativity: <a href=\"https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/16%3A_The_Sun-_A_Nuclear_Powerhouse/16.03%3A_Mass_Energy_and_the_Theory_of_Relativity\">https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/16%3A_The_Sun-_A_Nuclear_Powerhouse/16.03%3A_Mass_Energy_and_the_Theory_of_Relativity</a></li><li>OpenStax Astronomy 2e — The Solar Interior: Theory: <a href=\"https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/16%3A_The_Sun-_A_Nuclear_Powerhouse/16.04%3A_The_Solar_Interior_-_Theory\">https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/16%3A_The_Sun-_A_Nuclear_Powerhouse/16.04%3A_The_Solar_Interior_-_Theory</a></li><li>U.S. EIA — What is the heat content of U.S. coal?: <a href=\"https://www.eia.gov/tools/faqs/faq.php?id=72\">https://www.eia.gov/tools/faqs/faq.php?id=72</a></li></ul>"
     }
   ],
   "sources": [
@@ -105,22 +105,22 @@
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
     },
     {
-      "label": "NASA Science — Types of Stars",
-      "url": "https://science.nasa.gov/universe/stars/types/"
+      "label": "OpenStax Astronomy 2e — Sources of Sunshine: Thermal and Gravitational Energy",
+      "url": "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/16%3A_The_Sun-_A_Nuclear_Powerhouse/16.02%3A_Sources_of_Sunshine-_Thermal_and_Gravitational_Energy"
     },
     {
-      "label": "Solar core (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Solar_core"
+      "label": "OpenStax Astronomy 2e — Mass, Energy, and the Theory of Relativity",
+      "url": "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/16%3A_The_Sun-_A_Nuclear_Powerhouse/16.03%3A_Mass_Energy_and_the_Theory_of_Relativity"
     },
     {
-      "label": "Energy density (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Energy_density"
+      "label": "OpenStax Astronomy 2e — The Solar Interior: Theory",
+      "url": "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/16%3A_The_Sun-_A_Nuclear_Powerhouse/16.04%3A_The_Solar_Interior_-_Theory"
     },
     {
-      "label": "Kelvin–Helmholtz mechanism (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Kelvin%E2%80%93Helmholtz_mechanism"
+      "label": "U.S. EIA — What is the heat content of U.S. coal?",
+      "url": "https://www.eia.gov/tools/faqs/faq.php?id=72"
     }
   ],
   "reviewedAt": "2026-12-11",
-  "wordCount": 1081
+  "wordCount": 1099
 }

@@ -5,7 +5,7 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Một kết quả, hai con đường",
-      "html": "<p>Mọi sao dãy chính đều làm cùng một việc: biến bốn <strong>proton</strong> thành một hạt nhân <strong>heli</strong>. Nhưng có hai “dây chuyền” khác nhau để làm việc đó: chuỗi proton–proton (p–p) và chu trình carbon–nitơ–ôxi (CNO). Chúng cho cùng một năng lượng cuối cùng, song độ nhạy với nhiệt độ lại cách nhau vài lần về số mũ: ε<sub>pp</sub> ∝ T⁴ còn ε<sub>CNO</sub> ∝ T²⁰ ở quanh 15 triệu K. Chính chênh lệch ấy đặt nhiệt độ ngưỡng của từng con đường và quyết định cấu trúc bên trong sao nặng khác sao nhẹ.</p><p>Năm 2020, thí nghiệm Borexino công bố bằng chứng trực tiếp đầu tiên về <strong>neutrino</strong> từ chu trình CNO trong Mặt Trời, khép lại một dự đoán đã hơn tám mươi năm tuổi. Bài này dùng cơ học lượng tử cơ bản để giải thích số mũ 4 và 20 đến từ đâu.</p>"
+      "html": "<p>Mọi sao dãy chính đều làm cùng một việc: biến bốn <strong>proton</strong> thành một hạt nhân <strong>heli</strong>. Nhưng có hai “dây chuyền” khác nhau để làm việc đó: chuỗi proton–proton (p–p) và chu trình carbon–nitơ–ôxi (CNO). Chúng cho cùng một năng lượng cuối cùng, song độ nhạy với nhiệt độ lại khác nhau hơn bốn lần về số mũ: theo Adelberger và cộng sự (2011), ε<sub>pp</sub> ∝ T⁴ còn ε<sub>CNO</sub> ∝ T¹⁸ ở nhiệt độ lõi Mặt Trời. Chính chênh lệch ấy đặt nhiệt độ ngưỡng của từng con đường và quyết định cấu trúc bên trong sao nặng khác sao nhẹ.</p><p>Năm 2020, thí nghiệm Borexino công bố bằng chứng trực tiếp đầu tiên về <strong>neutrino</strong> từ chu trình CNO trong Mặt Trời, khép lại một dự đoán đã hơn tám mươi năm tuổi. Bài này dùng cơ học lượng tử cơ bản để giải thích số mũ cỡ 4 và cỡ 18–20 đến từ đâu.</p>"
     },
     {
       "type": "richtext",
@@ -33,21 +33,21 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Hai chuỗi phản ứng và phần neutrino",
-      "html": "<p><strong>Chuỗi p–p.</strong> Bước đầu p + p → ²H + e⁺ + ν<sub>e</sub> cần tương tác yếu nên cực chậm: theo các mô hình mặt trời, một proton ở lõi Mặt Trời chờ trung bình khoảng 9 tỉ năm, còn đơteri sống chừng một giây và ³He sống chừng 400 năm trước khi tiến lên bước sau. Chuỗi tách thành ba nhánh: pp-I (³He + ³He), pp-II (qua ⁷Be) và pp-III (qua ⁸B). Trong Mặt Trời, theo một mô hình, chúng tạo khoảng 83,3%, 16,68% và 0,02% số hạt nhân heli. pp-I trội ở 10–18 triệu K, pp-II ở 18–25 triệu K, pp-III trên 25 triệu K.</p><p><strong>Chu trình CNO-I.</strong> Carbon, nitơ và ôxi chỉ là chất xúc tác: ¹²C + p → ¹³N → ¹³C; + p → ¹⁴N; + p → ¹⁵O → ¹⁵N; + p → ¹²C + ⁴He. Bước chậm nhất là ¹⁴N + p → ¹⁵O + γ (7,35 MeV), nên ¹⁴N tích tụ thành đồng vị CNO phổ biến nhất khi chu trình cân bằng. Hai phân rã β⁺ có nửa đời 9,965 phút (¹³N) và 122,24 giây (¹⁵O).</p><p><strong>Neutrino lấy đi bao nhiêu?</strong> Phần năng lượng neutrino mang theo là 2,0% ở pp-I, 4,0% ở pp-II và 28,3% ở pp-III. Lấy trung bình theo tỉ lệ nhánh: 0,833 × 2,0 + 0,1668 × 4,0 + 0,0002 × 28,3 ≈ 2,3%, nên còn khoảng 26,73 × (1 − 0,023) ≈ 26,1 MeV làm nóng sao. Ở CNO, neutrino mang trung bình cỡ 1,7 MeV, khoảng 6% của 26,73 MeV.</p>"
+      "html": "<p><strong>Chuỗi p–p.</strong> Bước đầu p + p → ²H + e⁺ + ν<sub>e</sub> cần tương tác yếu nên cực chậm. Chuỗi tách thành ba nhánh: pp-I (³He + ³He), pp-II (qua ⁷Be) và pp-III (qua ⁸B). Trong Mặt Trời, ³He bị tiêu thụ theo nhánh pp-I khoảng 83–85% số lần (Adelberger và cộng sự cho 83,2%; Ray cho 85% theo một mô hình), nhánh pp-II chiếm khoảng 16,7%, còn pp-III chỉ cỡ 0,02%, nhưng neutrino ⁸B của nó có năng lượng trung bình 7,3 MeV.</p><p><strong>Chu trình CNO-I.</strong> Carbon, nitơ và ôxi chỉ là chất xúc tác: ¹²C + p → ¹³N → ¹³C; + p → ¹⁴N; + p → ¹⁵O → ¹⁵N; + p → ¹²C + ⁴He. Bước chậm nhất là ¹⁴N + p → ¹⁵O + γ (ngưỡng 7,30 MeV), nên theo Adelberger và cộng sự, ở phần lớn lõi Mặt Trời ¹²C đã bị đổi thành ¹⁴N nhưng bị kẹt ở nút thắt này; cân bằng đầy đủ chỉ đạt ở r &lt; 0,1 R☉. Hai phân rã β⁺ có nửa đời 9,97 phút (¹³N) và 122,24 giây (¹⁵O).</p><p><strong>Neutrino lấy đi bao nhiêu?</strong> Neutrino thoát khỏi sao nên không làm nóng nó. Ray (2004) lưu ý Q hiệu dụng của mỗi nhánh nhỏ hơn 26,73 MeV vì phần neutrino. Neutrino CNO có phổ liên tục đến 1,74 MeV (Borexino), năng lượng thấp nên hầu hết 26,73 MeV vẫn thành nhiệt. Ta giả sử xấp xỉ 2–3% (ước tính thô, tuỳ nhánh), tức còn khoảng 26,73 × (1 − 0,023) ≈ 26,1 MeV làm nóng sao.</p>"
     },
     {
       "type": "chart",
       "chartType": "pie",
-      "title": "Phần hạt nhân heli tạo ra ở mỗi nhánh p–p trong Mặt Trời (%) — một mô hình mặt trời",
-      "caption": "Nguồn: Wikipedia — Proton–proton chain (theo một mô hình mặt trời): pp-I 83,3%, pp-II 16,68%, pp-III 0,02%.",
+      "title": "Phần hạt nhân heli tạo ra ở mỗi nhánh p–p trong Mặt Trời (%) — Adelberger 2011, Ray 2004",
+      "caption": "Nguồn: Adelberger và cộng sự (2011), Hình 1 (pp-I 83,2%, pp-II 16,7%); Ray (2004) (pp-III 0,02%). Số đã làm tròn.",
       "chartData": [
         {
           "name": "pp-I",
-          "value": 83.3
+          "value": 83.2
         },
         {
           "name": "pp-II",
-          "value": 16.68
+          "value": 16.7
         },
         {
           "name": "pp-III",
@@ -59,7 +59,7 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Ví dụ: Mặt Trời hợp nhất bao nhiêu hạt nhân mỗi giây?",
-      "html": "<p>Dùng độ sáng L = 3,828 × 10²⁶ W và năng lượng nhiệt mỗi chuỗi cỡ 26,1 MeV = 26,1 × 1,602 × 10⁻¹³ J ≈ 4,18 × 10⁻¹² J. Số hạt nhân heli tạo ra mỗi giây: N = L/E ≈ 3,828 × 10²⁶ ÷ 4,18 × 10⁻¹² ≈ <strong>9,2 × 10³⁷ giây⁻¹</strong>. Mỗi heli cần 4 proton, nên khoảng 3,7 × 10³⁸ proton mỗi giây; nhân với khối lượng proton 1,67 × 10⁻²⁷ kg ta được 6,1 × 10¹¹ kg/s, tức khoảng 610 triệu tấn hydro/s, khớp ước tính cỡ 600 triệu tấn hydro/s của các mô hình. Khối lượng chuyển thành năng lượng bức xạ là L/c² ≈ 4,26 × 10⁹ kg/s, đúng giá trị 4.260 × 10⁶ kg/s trong bảng số liệu NASA.</p><p>Con số 3,7 × 10³⁸ proton/s nghe khổng lồ, nhưng mỗi proton chỉ hợp nhất một lần trong khoảng 9 tỉ năm ≈ 2,8 × 10¹⁷ s. Nhân hai số lại cho cỡ 10⁵⁶ proton, đúng bậc độ lớn số proton trong lõi Mặt Trời: các con số nhất quán với nhau.</p>"
+      "html": "<p>Dùng độ sáng L = 3,828 × 10²⁶ W và năng lượng nhiệt mỗi chuỗi cỡ 26,1 MeV = 26,1 × 1,602 × 10⁻¹³ J ≈ 4,18 × 10⁻¹² J. Số hạt nhân heli tạo ra mỗi giây: N = L/E ≈ 3,828 × 10²⁶ ÷ 4,18 × 10⁻¹² ≈ <strong>9,2 × 10³⁷ giây⁻¹</strong>. Mỗi heli cần 4 proton, nên khoảng 3,7 × 10³⁸ proton mỗi giây; nhân với khối lượng proton 1,67 × 10⁻²⁷ kg ta được 6,1 × 10¹¹ kg/s, tức khoảng 610 triệu tấn hydro/s. Khối lượng chuyển thành năng lượng bức xạ là L/c² ≈ 4,26 × 10⁹ kg/s, đúng giá trị 4.260 × 10⁶ kg/s trong bảng số liệu NASA, và bằng khoảng 0,7% của 6,1 × 10¹¹ kg/s, như độ hụt khối 0,71% ở trên.</p><p>Con số 3,7 × 10³⁸ proton/s nghe khổng lồ, nhưng so với tổng số proton của Mặt Trời, M/m<sub>p</sub> ≈ 1,99 × 10³⁰ ÷ 1,67 × 10⁻²⁷ ≈ 1,2 × 10⁵⁷, thì rất nhỏ: chia hai số cho nhau được 3 × 10¹⁸ giây ≈ 10¹¹ năm, gấp hơn hai chục lần tuổi Mặt Trời. Đó là cận trên cho thời gian chờ trung bình của một proton, và cho thấy phản ứng p + p cực hiếm với từng proton riêng lẻ; Mặt Trời sáng nhờ có số proton khổng lồ, chứ không phải vì phản ứng nhanh.</p>"
     },
     {
       "type": "richtext",
@@ -76,21 +76,21 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Ví dụ có số: p + p so với ¹⁴N + p ở lõi Mặt Trời",
-      "html": "<p>Lõi Mặt Trời có T = 1,571 × 10⁷ K nên kT = 8,617 × 10⁻⁸ keV/K × 1,571 × 10⁷ K ≈ 1,354 keV.</p><p><strong>p + p</strong> (Z₁Z₂ = 1, μ = m<sub>p</sub>/2): E<sub>G</sub> ≈ 490–493 keV. E<sub>0</sub> = (490 × 1,354² ÷ 4)<sup>1/3</sup> ≈ 6,1 keV (gấp khoảng 4,5 lần kT, và nhỏ hơn rất nhiều rào cản cỡ MeV). τ = 3 × 6,1 ÷ 1,354 ≈ 13,5; ν = (13,5 − 2)/3 ≈ <strong>3,8</strong>.</p><p><strong>¹⁴N + p</strong> (Z₁Z₂ = 7, μ ≈ 14/15 m<sub>p</sub>): E<sub>G</sub> ≈ 44,8 MeV. E<sub>0</sub> ≈ 27,4 keV, τ ≈ 60,7 và ν ≈ <strong>19,6</strong>. Hai số mũ ≈ 4 và ≈ 20 trùng với giá trị trong giáo trình.</p><p>Hệ quả cụ thể: nếu lõi nóng thêm 10%, tốc độ p–p tăng 1,1<sup>3,8</sup> ≈ 1,44 lần, còn CNO tăng 1,1<sup>19,6</sup> ≈ 6,5 lần. Hiệu quả xuyên rào cản của ¹⁴N + p ở đỉnh Gamow tương ứng e<sup>−τ</sup> cỡ 10⁻²⁷, so với 10⁻⁶ của p + p: CNO “khó” hơn rất nhiều ở 15,7 triệu K, nhưng bù lại không cần bước yếu chậm ban đầu nên vẫn đóng góp.</p>"
+      "html": "<p>Lõi Mặt Trời có T = 1,571 × 10⁷ K nên kT = 8,617 × 10⁻⁸ keV/K × 1,571 × 10⁷ K ≈ 1,354 keV.</p><p><strong>p + p</strong> (Z₁Z₂ = 1, μ = m<sub>p</sub>/2): E<sub>G</sub> ≈ 490–493 keV. E<sub>0</sub> = (490 × 1,354² ÷ 4)<sup>1/3</sup> ≈ 6,1 keV (gấp khoảng 4,5 lần kT và nhỏ hơn rất nhiều rào cản cỡ 0,55 MeV; Ray 2004 cho 5,9 keV ở 15 triệu K). τ = 3 × 6,1 ÷ 1,354 ≈ 13,5; ν = (13,5 − 2)/3 ≈ <strong>3,8</strong>.</p><p><strong>¹⁴N + p</strong> (Z₁Z₂ = 7, μ ≈ 14/15 m<sub>p</sub>): E<sub>G</sub> ≈ 44,8 MeV. E<sub>0</sub> ≈ 27,4 keV, τ ≈ 60,7 và ν ≈ <strong>19,6</strong> (Ray 2004: E<sub>0</sub> ≈ 26,5 keV ở 15 triệu K). Hai số mũ ước lượng 3,8 và 19,6 gần với T⁴ và T¹⁸ của Adelberger và cộng sự; phần lệch của ¹⁴N + p đến từ xấp xỉ đơn giản.</p><p>Hệ quả cụ thể: nếu lõi nóng thêm 10%, tốc độ p–p tăng 1,1<sup>3,8</sup> ≈ 1,44 lần, còn CNO tăng 1,1<sup>19,6</sup> ≈ 6,5 lần. Hiệu quả xuyên rào cản ở đỉnh Gamow, e<sup>−τ</sup>, cỡ 10⁻²⁷ cho ¹⁴N + p so với 10⁻⁶ cho p + p (Ray 2004): CNO “khó” hơn rất nhiều ở 15,7 triệu K, nhưng bù lại không cần bước yếu chậm ban đầu nên vẫn đóng góp.</p>"
     },
     {
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Điều kiện nhiệt độ: khi nào CNO vượt p–p?",
-      "html": "<p>Vì ν<sub>CNO</sub> lớn hơn ν<sub>pp</sub> cỡ 16 đơn vị, tỉ số tốc độ CNO/p–p tăng xấp xỉ theo (T/15,7 triệu K)<sup>15,8</sup>. Ở Mặt Trời, CNO đóng góp khoảng 1% năng lượng (theo Borexino), tức tỉ số cỡ 0,01. Tỉ số bằng 1 khi (T/15,7)<sup>15,8</sup> = 99, suy ra T ≈ 15,7 × 99<sup>1/15,8</sup> ≈ 15,7 × 1,34 ≈ <strong>21 triệu K</strong>.</p><p>Con số này cùng bậc độ lớn với các nguồn (khoảng 17–20 triệu K, tương ứng sao cỡ 1,3–1,5 M☉), nhưng hơi cao hơn: ước lượng của ta dùng số mũ cố định tính tại 15,7 triệu K trong khi thực tế số mũ giảm khi T tăng, và mật độ cùng thành phần thay đổi giữa các sao. Các nguồn cũng không thống nhất về chính xác ngưỡng. Kéo thanh trượt dưới đây để xem tỉ số tăng nhanh thế nào.</p>"
+      "html": "<p>Vì ν<sub>CNO</sub> − ν<sub>pp</sub> ≈ 18 − 4 = 14 (Adelberger và cộng sự), tỉ số tốc độ CNO/p–p tăng xấp xỉ theo (T/15,7 triệu K)<sup>14</sup>. Ở Mặt Trời, CNO đóng góp cỡ 1% năng lượng (Borexino), tức tỉ số cỡ 0,01. Tỉ số bằng 1 khi (T/15,7)<sup>14</sup> = 99, suy ra T ≈ 15,7 × 99<sup>1/14</sup> ≈ 15,7 × 1,39 ≈ <strong>22 triệu K</strong>.</p><p>Ray (2004) nêu CNO vượt p–p quanh 20 triệu K với thành phần CNO như Mặt Trời, và Borexino nêu CNO chi phối ở các sao nặng hơn Mặt Trời khoảng 1,3 lần. Ước lượng của ta hơi cao hơn 20 triệu K vì dùng số mũ cố định tính tại 15,7 triệu K trong khi thực tế số mũ đổi theo T, và vì tỉ lệ 1% của Mặt Trời còn bất định theo độ kim loại. Kéo thanh trượt dưới đây để xem tỉ số tăng nhanh thế nào.</p>"
     },
     {
       "type": "slider",
-      "title": "Tỉ số CNO/p–p so với giá trị ở lõi Mặt Trời, ≈ (T/15,7 triệu K)^15,8",
+      "title": "Tỉ số CNO/p–p so với giá trị ở lõi Mặt Trời, ≈ (T/15,7 triệu K)^14",
       "sliderMin": 12,
       "sliderMax": 25,
       "sliderStep": 0.5,
-      "sliderFormula": "Math.pow(x/15.7,15.8)",
+      "sliderFormula": "Math.pow(x/15.7,14)",
       "sliderLabel": "Nhiệt độ lõi T (triệu K) → CNO/p–p so với Mặt Trời",
       "sliderUnit": "lần"
     },
@@ -98,7 +98,7 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Vì sao độ nhạy lại quan trọng cho cấu trúc sao",
-      "html": "<p>Độ nhạy T²⁰ nghĩa là năng lượng CNO sinh ra gần như chỉ ở vùng trung tâm nóng nhất, hẹp hơn nhiều so với vùng sinh năng lượng của p–p. Dòng năng lượng dồn vào vùng hẹp khiến gradient nhiệt độ ở đó rất dốc; theo các giáo trình, đây là lý do sao nặng hơn Mặt Trời nhiều có lõi đối lưu, trong khi sao cỡ Mặt Trời có lõi bức xạ.</p><p>CNO còn mang thông tin mà p–p không có: tốc độ của nó tỉ lệ với lượng carbon và nitơ trong lõi, nên dòng neutrino CNO về nguyên tắc cho phép đo trực tiếp độ kim loại lõi Mặt Trời. Phép đo của Borexino là tín hiệu chỉ cỡ vài sự kiện mỗi ngày trên mỗi 100 tấn chất nhấp nháy, nên việc dùng nó để phân xử bài toán thành phần kim loại của Mặt Trời còn đòi hỏi các phép đo chính xác hơn.</p>"
+      "html": "<p>Độ nhạy T²⁰ nghĩa là năng lượng CNO sinh ra gần như chỉ ở vùng trung tâm nóng nhất, hẹp hơn nhiều so với vùng sinh năng lượng của p–p. Dòng năng lượng dồn vào vùng hẹp khiến gradient nhiệt độ ở đó rất dốc; theo lý thuyết cấu trúc sao, đây là lý do sao nặng hơn Mặt Trời nhiều có lõi đối lưu, trong khi sao cỡ Mặt Trời có lõi bức xạ.</p><p>CNO còn mang thông tin mà p–p không có: tốc độ của nó tỉ lệ với lượng carbon và nitơ trong lõi, nên dòng neutrino CNO về nguyên tắc cho phép đo trực tiếp độ kim loại lõi Mặt Trời. Phép đo của Borexino là tín hiệu chỉ cỡ vài sự kiện mỗi ngày trên mỗi 100 tấn chất nhấp nháy, nên việc dùng nó để phân xử bài toán thành phần kim loại của Mặt Trời còn đòi hỏi các phép đo chính xác hơn.</p>"
     },
     {
       "type": "richtext",
@@ -110,23 +110,23 @@
       "type": "callout",
       "calloutVariant": "warning",
       "title": "Hiểu nhầm thường gặp",
-      "content": "“CNO chỉ xảy ra ở sao nặng.” Mặt Trời cũng có CNO, chiếm cỡ 1% năng lượng; sao nặng chỉ là nơi nó chiếm ưu thế. “Carbon, nitơ, ôxi bị đốt hết trong chu trình CNO.” Chúng là chất xúc tác, được tái tạo sau mỗi vòng; chỉ có tỉ lệ giữa các đồng vị thay đổi (¹⁴N tích tụ vì là khâu chậm nhất). “Neutrino chỉ là hạt phụ.” Chúng mang đi cỡ 2% năng lượng ở chuỗi p–p và cỡ 6% ở CNO, và mang thông tin trực tiếp từ lõi, vì chúng thoát ra gần như tức thì còn ánh sáng phải mất rất lâu."
+      "content": "“CNO chỉ xảy ra ở sao nặng.” Mặt Trời cũng có CNO, chiếm cỡ 1% năng lượng; sao nặng chỉ là nơi nó chiếm ưu thế. “Carbon, nitơ, ôxi bị đốt hết trong chu trình CNO.” Chúng là chất xúc tác, được tái tạo sau mỗi vòng; chỉ có tỉ lệ giữa các đồng vị thay đổi (¹⁴N tích tụ vì là khâu chậm nhất). “Neutrino chỉ là hạt phụ.” Chúng mang đi vài phần trăm năng lượng và mang thông tin trực tiếp từ lõi, vì chúng thoát ra gần như tức thì còn ánh sáng phải mất rất lâu."
     },
     {
       "type": "callout",
       "calloutVariant": "tip",
       "title": "Khám phá",
-      "content": "Mở Khám phá → Mặt Trời. Mặt Trời là ví dụ sao mà chuỗi p–p chiếm ưu thế (lõi 15,7 triệu K). Hãy hình dung một ngôi sao nặng hơn Mặt Trời cỡ 1,5 lần: lõi nóng hơn đủ để CNO ngang p–p, và đối lưu khuấy trộn ngay chính lõi."
+      "content": "Mở Khám phá → Mặt Trời. Mặt Trời là ví dụ sao mà chuỗi p–p chiếm ưu thế (lõi 15,7 triệu K). Hãy hình dung một ngôi sao nặng hơn Mặt Trời khoảng 1,3 lần trở lên (ngưỡng Borexino nêu): lõi nóng hơn nên CNO chi phối."
     },
     {
       "type": "richtext",
       "sectionLevel": "sub",
       "title": "Tóm tắt",
       "bullets": [
-        "4 ¹H → ⁴He có Δm ≈ 0,0287 u, tức Q ≈ 26,73 MeV (0,71% khối lượng); neutrino lấy khoảng 2% (p–p) hoặc khoảng 6% (CNO).",
+        "4 ¹H → ⁴He có Δm ≈ 0,0287 u, tức Q ≈ 26,73 MeV (0,71% khối lượng); neutrino chỉ lấy vài phần trăm.",
         "Mặt Trời hợp nhất cỡ 9 × 10³⁷ hạt nhân heli mỗi giây, tương đương khoảng 600 triệu tấn hydro mỗi giây.",
-        "Đỉnh Gamow E₀ = [E_G(kT)²/4]^(1/3) và số mũ ν = (τ − 2)/3 cho T^3,8 (p–p) và T^19,6 (¹⁴N + p) ở lõi Mặt Trời.",
-        "Tỉ số CNO/p–p tăng rất nhanh theo nhiệt độ; CNO vượt p–p ở cỡ 17–21 triệu K, tức sao cỡ 1,3–1,5 M☉ trở lên.",
+        "Đỉnh Gamow E₀ = [E_G(kT)²/4]^(1/3) và số mũ ν = (τ − 2)/3 cho T^3,8 (p–p) và T^19,6 (¹⁴N + p), gần với T⁴ và T¹⁸ của Adelberger.",
+        "Tỉ số CNO/p–p tăng rất nhanh theo nhiệt độ; CNO vượt p–p quanh 20 triệu K (Ray 2004), tức sao nặng hơn cỡ 1,3 M☉ (Borexino).",
         "Neutrino CNO (Borexino, 2020) xác nhận chu trình này tạo cỡ 1% năng lượng Mặt Trời."
       ]
     },
@@ -134,17 +134,13 @@
       "type": "richtext",
       "sectionLevel": "sub",
       "title": "Nguồn",
-      "html": "<ul><li>Proton–proton chain (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain\">https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain</a></li><li>CNO cycle (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/CNO_cycle\">https://en.wikipedia.org/wiki/CNO_cycle</a></li><li>Borexino Collaboration (2020), Experimental evidence of neutrinos produced in the CNO fusion cycle in the Sun, Nature 587, 577 — arXiv:2006.15115: <a href=\"https://arxiv.org/abs/2006.15115\">https://arxiv.org/abs/2006.15115</a></li><li>Adelberger et al. (2011), Solar fusion cross sections II, Rev. Mod. Phys. 83, 195 — arXiv:1004.2318: <a href=\"https://arxiv.org/abs/1004.2318\">https://arxiv.org/abs/1004.2318</a></li><li>NIST — Atomic Weights and Isotopic Compositions: <a href=\"https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=He&ascii=html&isotype=some\">https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=He&amp;ascii=html&amp;isotype=some</a></li></ul>"
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li><li>Borexino Collaboration (2020), Experimental evidence of neutrinos produced in the CNO fusion cycle in the Sun, Nature 587, 577 — arXiv:2006.15115: <a href=\"https://arxiv.org/abs/2006.15115\">https://arxiv.org/abs/2006.15115</a></li><li>Adelberger et al. (2011), Solar fusion cross sections II, Rev. Mod. Phys. 83, 195 — arXiv:1004.2318: <a href=\"https://arxiv.org/abs/1004.2318\">https://arxiv.org/abs/1004.2318</a></li><li>Ray (2004), Stars as thermonuclear reactors: their fuels and ashes — arXiv:astro-ph/0405568: <a href=\"https://arxiv.org/abs/astro-ph/0405568\">https://arxiv.org/abs/astro-ph/0405568</a></li><li>NIST — Atomic Weights and Isotopic Compositions: <a href=\"https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=He&ascii=html&isotype=some\">https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=He&ascii=html&isotype=some</a></li></ul>"
     }
   ],
   "sources": [
     {
-      "label": "Proton–proton chain (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain"
-    },
-    {
-      "label": "CNO cycle (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/CNO_cycle"
+      "label": "NASA Goddard (NSSDCA) — Sun Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
     },
     {
       "label": "Borexino Collaboration (2020), Experimental evidence of neutrinos produced in the CNO fusion cycle in the Sun, Nature 587, 577 — arXiv:2006.15115",
@@ -155,10 +151,14 @@
       "url": "https://arxiv.org/abs/1004.2318"
     },
     {
+      "label": "Ray (2004), Stars as thermonuclear reactors: their fuels and ashes — arXiv:astro-ph/0405568",
+      "url": "https://arxiv.org/abs/astro-ph/0405568"
+    },
+    {
       "label": "NIST — Atomic Weights and Isotopic Compositions",
       "url": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=He&ascii=html&isotype=some"
     }
   ],
   "reviewedAt": "2026-12-11",
-  "wordCount": 1924
+  "wordCount": 2034
 }

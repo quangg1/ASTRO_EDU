@@ -33,7 +33,7 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Ví dụ: tính bán kính sao mà không cần “nhìn” nó",
-      "html": "<p>Đảo công thức: R/R☉ = √(L/L☉) ÷ (T/5.772)². Với <strong>Sirius A</strong> (L = 24,74 L☉, T = 9.845 K, theo số liệu đã công bố): √24,74 ≈ 4,974; (9.845/5.772)² ≈ 2,909; vậy R ≈ 4,974/2,909 ≈ <strong>1,71 R☉</strong>. Giá trị đo trực tiếp là 1,7144 R☉, khớp đến vài phần nghìn.</p><p>Với <strong>Proxima Centauri</strong> (L = 0,001567 L☉, T ≈ 2.833 K): √0,001567 ≈ 0,0396; (2.833/5.772)² ≈ 0,241; vậy R ≈ 0,164 R☉, gần giá trị công bố 0,162 R☉. Một sao lạnh nhưng sáng thì phải rất to; một sao lạnh và mờ như Proxima thì nhỏ, chỉ cỡ 1/6 Mặt Trời, vào khoảng 1,6 lần Sao Mộc.</p>"
+      "html": "<p>Đảo công thức: R/R☉ = √(L/L☉) ÷ (T/5.772)². Với <strong>Sirius A</strong> (L = 24,74 L☉, T = 9.845 K, theo Bond và cộng sự, 2017): √24,74 ≈ 4,974; (9.845/5.772)² ≈ 2,909; vậy R ≈ 4,974/2,909 ≈ <strong>1,71 R☉</strong>. Giá trị đo bằng giao thoa kế mà bài báo ấy dùng là 1,7144 R☉, khớp đến vài phần nghìn.</p><p>Với <strong>Proxima Centauri</strong> (L = 0,00155 L☉, T ≈ 3.050 K, theo Anglada-Escudé và cộng sự, 2016): √0,00155 ≈ 0,0394; (3.050/5.772)² ≈ 0,279; vậy R ≈ 0,141 R☉, đúng bằng bán kính đo được 0,141 R☉ trong bài báo ấy. Một sao lạnh nhưng sáng thì phải rất to; một sao lạnh và mờ như Proxima thì nhỏ, chỉ cỡ 1/7 Mặt Trời, khoảng 1,4 lần Sao Mộc.</p>"
     },
     {
       "type": "slider",
@@ -49,29 +49,29 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Khối lượng quyết định gần như tất cả",
-      "html": "<p>Với sao dãy chính (sao đang đốt hydro ở lõi), khối lượng gần như quyết định mọi thứ còn lại. Sao nặng hơn thì lõi bị nén mạnh hơn, nóng hơn, nên phản ứng nhiệt hạch nhanh hơn rất nhiều và sao sáng hơn. Quan hệ thực nghiệm có dạng lũy thừa L ∝ M<sup>a</sup>, với a thường được lấy khoảng 3,5. Dạng chi tiết hơn, theo từng khoảng khối lượng (M, L tính theo M☉ và L☉):</p><ul><li>M &lt; 0,43: L ≈ 0,23 M<sup>2,3</sup></li><li>0,43 &lt; M &lt; 2: L ≈ M<sup>4</sup></li><li>2 &lt; M &lt; 55: L ≈ 1,4 M<sup>3,5</sup></li><li>M &gt; 55: L ≈ 32.000 M (độ sáng tăng chậm lại)</li></ul><p>Đây là công thức gần đúng, sai số cỡ vài chục phần trăm. Kiểm tra: Proxima (M = 0,1221) cho L ≈ 0,23 × 0,1221<sup>2,3</sup> ≈ 0,0018, đo được 0,00157. Sirius A (M = 2,063) cho L ≈ 1,4 × 2,063<sup>3,5</sup> ≈ 17,7, đo được 24,7: thấp hơn khoảng 30%.</p>"
+      "html": "<p>Với sao dãy chính (sao đang đốt hydro ở lõi), khối lượng gần như quyết định mọi thứ còn lại. Sao nặng hơn thì lõi bị nén mạnh hơn, nóng hơn, nên phản ứng nhiệt hạch nhanh hơn rất nhiều và sao sáng hơn. Quan hệ thực nghiệm có dạng lũy thừa L ∝ M<sup>a</sup>, với a thường được lấy khoảng 3,5. Dạng chi tiết hơn, theo từng khoảng khối lượng (M, L tính theo M☉ và L☉):</p><ul><li>M &lt; 0,43: L ≈ 0,23 M<sup>2,3</sup></li><li>0,43 &lt; M &lt; 2: L ≈ M<sup>4</sup></li><li>2 &lt; M &lt; 55: L ≈ 1,4 M<sup>3,5</sup></li><li>M &gt; 55: L ≈ 32.000 M (độ sáng tăng chậm lại)</li></ul><p>Đây là công thức gần đúng, sai số cỡ vài chục phần trăm. Kiểm tra: Proxima (M ≈ 0,12) cho L ≈ 0,23 × 0,12<sup>2,3</sup> ≈ 0,0018, đo được 0,00155. Alpha Centauri A (M = 1,1055) cho L ≈ 1,1055<sup>4</sup> ≈ 1,49, đo được 1,52. Sirius A (M = 2,063) cho L ≈ 1,4 × 2,063<sup>3,5</sup> ≈ 17,7, đo được 24,7: thấp hơn khoảng 30%.</p>"
     },
     {
       "type": "chart",
       "chartType": "bar",
-      "title": "log₁₀(L/L☉) của một số sao dãy chính, sắp theo khối lượng tăng dần — số liệu công bố",
-      "caption": "Nguồn: Wikipedia — Proxima Centauri, Alpha Centauri, Sirius (giá trị khối lượng và độ sáng đã công bố), NASA Sun Fact Sheet. Độ sáng theo L☉: Proxima 0,001567; Alpha Cen B 0,4981; Mặt Trời 1; Alpha Cen A 1,5059; Sirius A 24,74.",
+      "title": "log₁₀(L/L☉) của một số sao dãy chính, sắp theo khối lượng tăng dần — số liệu đo từ bài báo khoa học",
+      "caption": "Nguồn: Anglada-Escudé và cộng sự 2016 (Proxima: 0,12 M☉, 0,00155 L☉), Kervella và cộng sự 2016 (Alpha Cen A: 1,1055 M☉, 1,521 L☉; B: 0,9373 M☉, 0,503 L☉), Bond và cộng sự 2017 (Sirius A: 2,063 M☉, 24,74 L☉), NASA Sun Fact Sheet.",
       "chartData": [
         {
           "x": "Proxima Cen (0,12 M☉)",
-          "y": -2.805
+          "y": -2.81
         },
         {
-          "x": "Alpha Cen B (0,91 M☉)",
-          "y": -0.303
+          "x": "Alpha Cen B (0,94 M☉)",
+          "y": -0.298
         },
         {
           "x": "Mặt Trời (1,00 M☉)",
           "y": 0
         },
         {
-          "x": "Alpha Cen A (1,08 M☉)",
-          "y": 0.178
+          "x": "Alpha Cen A (1,11 M☉)",
+          "y": 0.182
         },
         {
           "x": "Sirius A (2,06 M☉)",
@@ -83,7 +83,7 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Thử với khối lượng bất kỳ",
-      "html": "<p>Biểu đồ trên dùng logarit cơ số 10 vì độ sáng trải trên bốn bậc độ lớn: cột cao 1 nghĩa là sáng gấp 10 lần Mặt Trời, cột âm là mờ hơn Mặt Trời (−2,8 nghĩa là còn khoảng 1/640). Thanh trượt dưới đây tính L = M<sup>3,5</sup>, dạng đơn giản nhất của quan hệ. Hãy kéo tới M = 2 để thấy kết quả khoảng 11 (thực tế cỡ 18–25), và tới M = 10: khoảng 3.162 L☉.</p>"
+      "html": "<p>Biểu đồ trên dùng logarit cơ số 10 vì độ sáng trải trên bốn bậc độ lớn: cột cao 1 nghĩa là sáng gấp 10 lần Mặt Trời, cột âm là mờ hơn Mặt Trời (−2,8 nghĩa là còn khoảng 1/650). Thanh trượt dưới đây tính L = M<sup>3,5</sup>, dạng đơn giản nhất của quan hệ. Hãy kéo tới M = 2 để thấy kết quả khoảng 11 (thực tế cỡ 18–25), và tới M = 10: khoảng 3.162 L☉.</p>"
     },
     {
       "type": "slider",
@@ -128,7 +128,7 @@
       "type": "richtext",
       "sectionLevel": "sub",
       "title": "Nguồn",
-      "html": "<ul><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li><li>Mass–luminosity relation (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Mass%E2%80%93luminosity_relation\">https://en.wikipedia.org/wiki/Mass%E2%80%93luminosity_relation</a></li><li>Sirius (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Sirius\">https://en.wikipedia.org/wiki/Sirius</a></li><li>Proxima Centauri (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Proxima_Centauri\">https://en.wikipedia.org/wiki/Proxima_Centauri</a></li><li>Alpha Centauri (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Alpha_Centauri\">https://en.wikipedia.org/wiki/Alpha_Centauri</a></li></ul>"
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li><li>Bond et al. (2017), The Sirius System and its Astrophysical Puzzles, ApJ 840, 70 — arXiv:1703.10625: <a href=\"https://arxiv.org/abs/1703.10625\">https://arxiv.org/abs/1703.10625</a></li><li>Kervella et al. (2016), The radii and limb darkenings of Alpha Centauri A and B, A&amp;A 597, A137 — arXiv:1610.06185: <a href=\"https://arxiv.org/abs/1610.06185\">https://arxiv.org/abs/1610.06185</a></li><li>Anglada-Escudé et al. (2016), A terrestrial planet candidate in a temperate orbit around Proxima Centauri, Nature 536, 437 — arXiv:1609.03449: <a href=\"https://arxiv.org/abs/1609.03449\">https://arxiv.org/abs/1609.03449</a></li><li>Mass–luminosity relation (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Mass%E2%80%93luminosity_relation\">https://en.wikipedia.org/wiki/Mass%E2%80%93luminosity_relation</a></li></ul>"
     }
   ],
   "sources": [
@@ -137,22 +137,22 @@
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
     },
     {
+      "label": "Bond et al. (2017), The Sirius System and its Astrophysical Puzzles, ApJ 840, 70 — arXiv:1703.10625",
+      "url": "https://arxiv.org/abs/1703.10625"
+    },
+    {
+      "label": "Kervella et al. (2016), The radii and limb darkenings of Alpha Centauri A and B, A&A 597, A137 — arXiv:1610.06185",
+      "url": "https://arxiv.org/abs/1610.06185"
+    },
+    {
+      "label": "Anglada-Escudé et al. (2016), A terrestrial planet candidate in a temperate orbit around Proxima Centauri, Nature 536, 437 — arXiv:1609.03449",
+      "url": "https://arxiv.org/abs/1609.03449"
+    },
+    {
       "label": "Mass–luminosity relation (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Mass%E2%80%93luminosity_relation"
-    },
-    {
-      "label": "Sirius (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Sirius"
-    },
-    {
-      "label": "Proxima Centauri (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Proxima_Centauri"
-    },
-    {
-      "label": "Alpha Centauri (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Alpha_Centauri"
     }
   ],
   "reviewedAt": "2026-12-11",
-  "wordCount": 1171
+  "wordCount": 1204
 }

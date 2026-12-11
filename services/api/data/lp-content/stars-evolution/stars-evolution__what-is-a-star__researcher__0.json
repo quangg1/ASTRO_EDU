@@ -22,7 +22,7 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Cân bằng thủy tĩnh và các phương trình cấu trúc",
-      "html": "<p>Xét vỏ cầu mỏng bán kính r, độ dày dr. Phần khối lượng trong bán kính r là m(r); lực hấp dẫn kéo vỏ vào tâm, chênh lệch áp suất giữa mặt trong và mặt ngoài đẩy vỏ ra. Cân bằng lực trên mỗi đơn vị diện tích cho hai phương trình đầu tiên của cấu trúc sao: bảo toàn khối lượng và cân bằng thủy tĩnh (với ρ là khối lượng riêng, P là áp suất, G là hằng số hấp dẫn).</p>"
+      "html": "<p>Xét vỏ cầu mỏng bán kính r, độ dày dr. Phần khối lượng trong bán kính r là m(r); lực hấp dẫn kéo vỏ vào tâm, chênh lệch áp suất giữa mặt trong và mặt ngoài đẩy vỏ ra. Cân bằng lực trên mỗi đơn vị diện tích cho hai phương trình đầu tiên của cấu trúc sao (xem Raffelt, 2012): bảo toàn khối lượng và cân bằng thủy tĩnh (với ρ là khối lượng riêng, P là áp suất, G là hằng số hấp dẫn).</p>"
     },
     {
       "type": "math",
@@ -44,19 +44,19 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Ví dụ có số: áp suất tâm Mặt Trời",
-      "html": "<p>Ta không cần giải cả hệ để biết bậc độ lớn. Dùng M = 1,9884 × 10³⁰ kg, R = 6,957 × 10⁸ m (NASA), khối lượng riêng trung bình là ρ̄ = M/(4πR³/3) ≈ 1,41 × 10³ kg/m³. Thử giả thiết dễ nhất: khối lượng riêng đều. Khi đó m = 4πρ̄r³/3, nên dP/dr = −(4π/3)Gρ̄²r; tích phân từ tâm tới mặt với P(R) = 0 cho P(r) = (2π/3)Gρ̄²(R² − r²), tức áp suất tâm P<sub>c</sub> = (2π/3)Gρ̄²R² ≈ <strong>1,3 × 10¹⁴ Pa</strong>.</p><p>Mô hình Mặt Trời cho giá trị lớn hơn rất nhiều: khoảng 2,65 × 10¹⁶ Pa (26,5 triệu GPa), gấp khoảng 200 lần. Lý do là Mặt Trời tập trung vật chất về tâm: khối lượng riêng ở tâm là 1,622 × 10⁵ kg/m³, gấp 115 lần mức trung bình, nên cột vật chất đè lên tâm nặng hơn nhiều so với giả thiết đều. Bài học: bậc độ lớn đúng không đồng nghĩa với hệ số đúng, và “khối lượng riêng đều” là giả thiết xấu cho sao.</p>"
+      "html": "<p>Ta không cần giải cả hệ để biết bậc độ lớn. Dùng M = 1,9884 × 10³⁰ kg, R = 6,957 × 10⁸ m (NASA), khối lượng riêng trung bình là ρ̄ = M/(4πR³/3) ≈ 1,41 × 10³ kg/m³. Thử giả thiết dễ nhất: khối lượng riêng đều. Khi đó m = 4πρ̄r³/3, nên dP/dr = −(4π/3)Gρ̄²r; tích phân từ tâm tới mặt với P(R) = 0 cho P(r) = (2π/3)Gρ̄²(R² − r²), tức áp suất tâm P<sub>c</sub> = (2π/3)Gρ̄²R² ≈ <strong>1,3 × 10¹⁴ Pa</strong>.</p><p>Mô hình Mặt Trời của NASA cho giá trị lớn hơn rất nhiều: 2,477 × 10¹¹ bar ≈ 2,48 × 10¹⁶ Pa (khoảng 25 triệu GPa), gấp khoảng 190 lần. Lý do là Mặt Trời tập trung vật chất về tâm: khối lượng riêng ở tâm là 1,622 × 10⁵ kg/m³, gấp 115 lần mức trung bình, nên cột vật chất đè lên tâm nặng hơn nhiều so với giả thiết đều. Bài học: bậc độ lớn đúng không đồng nghĩa với hệ số đúng, và “khối lượng riêng đều” là giả thiết xấu cho sao.</p>"
     },
     {
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Từ áp suất sang nhiệt độ: khí lý tưởng",
-      "html": "<p>Dù đặc hơn chì nhiều lần, plasma ở tâm Mặt Trời vẫn nóng đến mức có thể coi là khí lý tưởng: P = ρkT/(μm<sub>H</sub>), với k là hằng số Boltzmann, m<sub>H</sub> là khối lượng nguyên tử hydro và μ là khối lượng hạt trung bình (tính theo m<sub>H</sub>) của các hạt tự do kể cả electron. Với phần khối lượng hydro X, heli Y và nguyên tố nặng Z, plasma ion hóa hoàn toàn có 1/μ = 2X + 3Y/4 + Z/2.</p><p>Ở tâm, hydro đã bị đốt bớt (theo Wikipedia — Solar core, X giảm từ khoảng 70% ở rìa lõi xuống 33–34% ở tâm). Lấy X = 0,34, Z = 0,02 (giả thiết), Y = 0,64 thì μ ≈ 0,855. Thế ρ<sub>c</sub> = 1,622 × 10⁵ kg/m³ và T<sub>c</sub> = 1,571 × 10⁷ K (NASA) vào khí lý tưởng: P<sub>c</sub> ≈ 2,46 × 10¹⁶ Pa, chỉ thấp hơn mô hình khoảng 7%. Phần chênh nằm trong sai số của X, Z và các giá trị đã làm tròn. Áp suất bức xạ aT⁴/3 ở tâm chỉ cỡ 1,5 × 10¹³ Pa, tức khoảng 0,06%, nên ở Mặt Trời gần như toàn bộ do khí.</p>"
+      "html": "<p>Dù đặc hơn chì nhiều lần, plasma ở tâm Mặt Trời vẫn nóng đến mức có thể coi là khí lý tưởng: P = ρkT/(μm<sub>H</sub>), với k là hằng số Boltzmann, m<sub>H</sub> là khối lượng nguyên tử hydro và μ là khối lượng hạt trung bình (tính theo m<sub>H</sub>) của các hạt tự do kể cả electron. Với phần khối lượng hydro X, heli Y và nguyên tố nặng Z, plasma ion hóa hoàn toàn có 1/μ = 2X + 3Y/4 + Z/2.</p><p>Ở tâm, hydro đã bị đốt bớt: theo đồ thị mô hình của OpenStax, X ≈ 0,3 ở tâm và tăng lên cỡ 0,75 từ khoảng 0,2 bán kính trở ra. Lấy X = 0,30, Z = 0,02 (giả thiết), Y = 0,68 thì μ ≈ 0,893. Thế ρ<sub>c</sub> = 1,622 × 10⁵ kg/m³ và T<sub>c</sub> = 1,571 × 10⁷ K (NASA) vào khí lý tưởng: P<sub>c</sub> ≈ 2,35 × 10¹⁶ Pa, chỉ thấp hơn giá trị mô hình khoảng 5%. Phần chênh nằm trong sai số của X, Z (giả thiết) và các giá trị đã làm tròn. Áp suất bức xạ aT⁴/3 ở tâm chỉ cỡ 1,5 × 10¹³ Pa, tức khoảng 0,06%, nên ở Mặt Trời gần như toàn bộ do khí.</p>"
     },
     {
       "type": "chart",
       "chartType": "bar",
       "title": "log₁₀ của áp suất tâm Mặt Trời (Pa) theo từng cách ước lượng",
-      "caption": "Nguồn: tính từ NASA Sun Fact Sheet (M, R, ρ_c, T_c); áp suất mô hình 2,65×10¹⁶ Pa theo Wikipedia — Solar core; áp suất bức xạ = aT⁴/3 với a = 7,566×10⁻¹⁶ J m⁻³ K⁻⁴.",
+      "caption": "Nguồn: tính từ NASA Sun Fact Sheet (M, R, ρ_c, T_c); áp suất mô hình 2,477×10¹¹ bar = 2,477×10¹⁶ Pa theo NASA Sun Fact Sheet; áp suất bức xạ = aT⁴/3 với a = 7,566×10⁻¹⁶ J m⁻³ K⁻⁴.",
       "chartData": [
         {
           "x": "Mật độ đều",
@@ -68,11 +68,11 @@
         },
         {
           "x": "Khí lý tưởng (ρc, Tc)",
-          "y": 16.39
+          "y": 16.37
         },
         {
           "x": "Mô hình Mặt Trời",
-          "y": 16.42
+          "y": 16.39
         }
       ]
     },
@@ -80,7 +80,7 @@
       "type": "richtext",
       "sectionLevel": "main",
       "title": "Nhiệt độ virial và ba thang thời gian",
-      "html": "<p>Kết hợp P<sub>c</sub> ∼ GM²/R⁴ với ρ ∼ M/R³ và khí lý tưởng cho kT<sub>c</sub> ∼ GMμm<sub>H</sub>/R. Với μ = 0,6 (X = 0,70, Y = 0,28, Z = 0,02) ta được T ≈ 1,39 × 10⁷ K, thấp hơn giá trị 1,571 × 10⁷ K khoảng 12%. Cho một ước lượng một dòng như vậy, đó là kết quả rất tốt, và nó giải thích vì sao <em>mọi</em> sao dãy chính đều có nhiệt độ lõi từ cỡ 10⁷ K đến vài lần 10⁷ K: tỉ số M/R chỉ thay đổi vài lần giữa các sao đó.</p><p>Định lý virial cho cùng thông điệp ở dạng năng lượng. Với khí lý tưởng đơn nguyên tử và hấp dẫn Newton, trạng thái cân bằng thỏa mãn 2K + Ω = 0, trong đó K là động năng nhiệt toàn phần và Ω là thế năng hấp dẫn (âm). Năng lượng toàn phần E = K + Ω = −K = Ω/2 là số âm: sao bị trói buộc. Hệ quả kỳ lạ: khi sao tỏa năng lượng, E giảm, K <em>tăng</em>. Sao có nhiệt dung âm: mất năng lượng thì co lại và nóng lên.</p>"
+      "html": "<p>Kết hợp P<sub>c</sub> ∼ GM²/R⁴ với ρ ∼ M/R³ và khí lý tưởng cho kT<sub>c</sub> ∼ GMμm<sub>H</sub>/R. Với μ = 0,6 (X = 0,70, Y = 0,28, Z = 0,02) ta được T ≈ 1,39 × 10⁷ K, thấp hơn giá trị 1,571 × 10⁷ K khoảng 12%. Cho một ước lượng một dòng như vậy, đó là kết quả rất tốt, và nó giải thích vì sao <em>mọi</em> sao dãy chính đều có nhiệt độ lõi từ cỡ 10⁷ K đến vài lần 10⁷ K: tỉ số M/R chỉ thay đổi vài lần giữa các sao đó.</p><p>Định lý virial (Raffelt, 2012) cho cùng thông điệp ở dạng năng lượng. Với khí lý tưởng đơn nguyên tử và hấp dẫn Newton, trạng thái cân bằng thỏa mãn 2K + Ω = 0, trong đó K là động năng nhiệt toàn phần và Ω là thế năng hấp dẫn (âm). Năng lượng toàn phần E = K + Ω = −K = Ω/2 là số âm: sao bị trói buộc. Hệ quả kỳ lạ: khi sao tỏa năng lượng, E giảm, K <em>tăng</em>. Sao có nhiệt dung âm: mất năng lượng thì co lại và nóng lên.</p>"
     },
     {
       "type": "math",
@@ -124,7 +124,7 @@
       "type": "callout",
       "calloutVariant": "tip",
       "title": "Khám phá",
-      "content": "Mở Khám phá → Mặt Trời. Hãy dùng kích thước nhìn thấy làm điểm xuất phát: bán kính 695.700 km, nhưng 99% năng lượng sinh ra ở khoảng 24% bán kính. Cân bằng thủy tĩnh là lý do một quả cầu khổng lồ như vậy giữ được hình dạng suốt 4,6 tỉ năm."
+      "content": "Mở Khám phá → Mặt Trời. Hãy dùng kích thước nhìn thấy làm điểm xuất phát: bán kính 695.700 km, nhưng gần như toàn bộ năng lượng sinh ra trong khoảng 0,25 bán kính (OpenStax). Cân bằng thủy tĩnh là lý do một quả cầu khổng lồ như vậy giữ được hình dạng suốt 4,6 tỉ năm."
     },
     {
       "type": "richtext",
@@ -132,7 +132,7 @@
       "title": "Tóm tắt",
       "bullets": [
         "Cân bằng thủy tĩnh dP/dr = −Gmρ/r² cùng bảo toàn khối lượng, năng lượng và truyền nhiệt tạo thành bốn phương trình cấu trúc sao.",
-        "Ước lượng bậc độ lớn cho tâm Mặt Trời: T_c ≈ 1,4 × 10⁷ K từ virial, P_c ≈ 2,5 × 10¹⁶ Pa từ khí lý tưởng, khớp mô hình trong vài chục phần trăm; giả thiết khối lượng riêng đều sai khoảng 200 lần.",
+        "Ước lượng bậc độ lớn cho tâm Mặt Trời: T_c ≈ 1,4 × 10⁷ K từ virial, P_c ≈ 2,4 × 10¹⁶ Pa từ khí lý tưởng, khớp giá trị NASA (2,48 × 10¹⁶ Pa) trong cỡ 5%; giả thiết khối lượng riêng đều sai khoảng 200 lần.",
         "Định lý virial 2K + Ω = 0 cho E = −K: sao mất năng lượng thì co và nóng lên (nhiệt dung âm).",
         "Ba thang thời gian: động lực khoảng 30 phút, nhiệt khoảng 3 × 10⁷ năm, hạt nhân khoảng 10¹⁰ năm, nên sao tiến hóa gần tĩnh.",
         "Mô hình còn giới hạn: bài toán thành phần kim loại của Mặt Trời chưa giải xong."
@@ -142,7 +142,7 @@
       "type": "richtext",
       "sectionLevel": "sub",
       "title": "Nguồn",
-      "html": "<ul><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li><li>Stellar structure (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Stellar_structure\">https://en.wikipedia.org/wiki/Stellar_structure</a></li><li>Solar core (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Solar_core\">https://en.wikipedia.org/wiki/Solar_core</a></li><li>Main sequence (Wikipedia): <a href=\"https://en.wikipedia.org/wiki/Main_sequence\">https://en.wikipedia.org/wiki/Main_sequence</a></li><li>Vinyoles et al. (2017), A New Generation of Standard Solar Models: <a href=\"https://arxiv.org/abs/1611.09867\">https://arxiv.org/abs/1611.09867</a></li></ul>"
+      "html": "<ul><li>NASA Goddard (NSSDCA) — Sun Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html</a></li><li>NASA Science — Types of Stars: <a href=\"https://science.nasa.gov/universe/stars/types/\">https://science.nasa.gov/universe/stars/types/</a></li><li>OpenStax Astronomy 2e — The Solar Interior: Theory: <a href=\"https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/16%3A_The_Sun-_A_Nuclear_Powerhouse/16.04%3A_The_Solar_Interior_-_Theory\">https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/16%3A_The_Sun-_A_Nuclear_Powerhouse/16.04%3A_The_Solar_Interior_-_Theory</a></li><li>Raffelt (2012), Neutrinos and the stars — arXiv:1201.1637: <a href=\"https://arxiv.org/abs/1201.1637\">https://arxiv.org/abs/1201.1637</a></li><li>Vinyoles et al. (2017), A New Generation of Standard Solar Models, ApJ 835, 202 — arXiv:1611.09867: <a href=\"https://arxiv.org/abs/1611.09867\">https://arxiv.org/abs/1611.09867</a></li></ul>"
     }
   ],
   "sources": [
@@ -151,22 +151,22 @@
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
     },
     {
-      "label": "Stellar structure (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Stellar_structure"
+      "label": "NASA Science — Types of Stars",
+      "url": "https://science.nasa.gov/universe/stars/types/"
     },
     {
-      "label": "Solar core (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Solar_core"
+      "label": "OpenStax Astronomy 2e — The Solar Interior: Theory",
+      "url": "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/16%3A_The_Sun-_A_Nuclear_Powerhouse/16.04%3A_The_Solar_Interior_-_Theory"
     },
     {
-      "label": "Main sequence (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Main_sequence"
+      "label": "Raffelt (2012), Neutrinos and the stars — arXiv:1201.1637",
+      "url": "https://arxiv.org/abs/1201.1637"
     },
     {
-      "label": "Vinyoles et al. (2017), A New Generation of Standard Solar Models — arXiv:1611.09867",
+      "label": "Vinyoles et al. (2017), A New Generation of Standard Solar Models, ApJ 835, 202 — arXiv:1611.09867",
       "url": "https://arxiv.org/abs/1611.09867"
     }
   ],
   "reviewedAt": "2026-12-11",
-  "wordCount": 1804
+  "wordCount": 1834
 }
