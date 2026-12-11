@@ -19,8 +19,9 @@ export type JourneyGuardrailRecommendation = {
   blockerLessonTitle?: string
 }
 
-function buildLessonHref(module: LearningModule, nodeId: string, lesson: LessonItem) {
-  return `/tutorial/${module.id}/${nodeId}/${lesson.id}`
+/** Mọi chỗ gọi có sẵn moduleId (chuỗi) từ flattenLessons — trước đây nhận cả module rồi đọc `.id` của chuỗi → /tutorial/undefined/… */
+function buildLessonHref(moduleId: string, nodeId: string, lesson: LessonItem) {
+  return `/tutorial/${encodeURIComponent(moduleId)}/${encodeURIComponent(nodeId)}/${encodeURIComponent(lesson.id)}`
 }
 
 export function buildLearningJourneyGuardrail(
@@ -58,7 +59,7 @@ export function buildLearningJourneyGuardrail(
       lessonId: lastCompleted?.lesson.id,
       lessonTitle: lastCompleted?.lesson.titleVi || lastCompleted?.lesson.title,
       href: lastCompleted
-        ? buildLessonHref(lastCompleted.moduleId as never, lastCompleted.nodeId, lastCompleted.lesson)
+        ? buildLessonHref(lastCompleted.moduleId, lastCompleted.nodeId, lastCompleted.lesson)
         : '/tutorial',
     }
   }
@@ -74,7 +75,7 @@ export function buildLearningJourneyGuardrail(
       reason: 'Bạn đã có điểm dừng trước đó. Hãy tiếp tục ngay để giữ nối tiếp học tập.',
       lessonId: targetEntry.lesson.id,
       lessonTitle: targetEntry.lesson.titleVi || targetEntry.lesson.title,
-      href: buildLessonHref(targetEntry.moduleId as never, targetEntry.nodeId, targetEntry.lesson),
+      href: buildLessonHref(targetEntry.moduleId, targetEntry.nodeId, targetEntry.lesson),
     }
   }
 
@@ -87,7 +88,7 @@ export function buildLearningJourneyGuardrail(
       reason: `Bạn cần hoàn thành “${blockerLesson.titleVi || blockerLesson.title}” trước khi mở bài này.`,
       lessonId: prevEntry.lesson.id,
       lessonTitle: prevEntry.lesson.titleVi || prevEntry.lesson.title,
-      href: buildLessonHref(prevEntry.moduleId as never, prevEntry.nodeId, prevEntry.lesson),
+      href: buildLessonHref(prevEntry.moduleId, prevEntry.nodeId, prevEntry.lesson),
       blockerLessonId: targetEntry.lesson.id,
       blockerLessonTitle: targetEntry.lesson.titleVi || targetEntry.lesson.title,
     }
@@ -100,7 +101,7 @@ export function buildLearningJourneyGuardrail(
       reason: 'Đây là bước đầu tiên trong lộ trình. Hoàn thành nó để mở khóa các bước tiếp theo.',
       lessonId: targetEntry.lesson.id,
       lessonTitle: targetEntry.lesson.titleVi || targetEntry.lesson.title,
-      href: buildLessonHref(targetEntry.moduleId as never, targetEntry.nodeId, targetEntry.lesson),
+      href: buildLessonHref(targetEntry.moduleId, targetEntry.nodeId, targetEntry.lesson),
     }
   }
 
@@ -110,6 +111,6 @@ export function buildLearningJourneyGuardrail(
     reason: 'Bạn đã có tiến độ. Hãy tiếp tục bài học tiếp theo để giữ hành trình liên tục.',
     lessonId: targetEntry.lesson.id,
     lessonTitle: targetEntry.lesson.titleVi || targetEntry.lesson.title,
-    href: buildLessonHref(targetEntry.moduleId as never, targetEntry.nodeId, targetEntry.lesson),
+    href: buildLessonHref(targetEntry.moduleId, targetEntry.nodeId, targetEntry.lesson),
   }
 }
