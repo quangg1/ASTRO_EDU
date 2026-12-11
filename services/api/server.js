@@ -43,6 +43,10 @@ const { agentRouter } = require('./features/agent');
 const { learningStateRouter } = require('./features/learning-state');
 const { onboardingRouter } = require('./features/onboarding');
 const { astronomyCalendarRouter } = require('./features/astronomy-calendar');
+const { encyclopediaRouter } = require('./features/encyclopedia');
+const encyclopediaService = require('./features/encyclopedia/services/encyclopediaService');
+const { anchorsRouter } = require('./features/anchors');
+const anchorService = require('./features/anchors/services/anchorService');
 const { startAstronomyReminderScheduler } = require('./features/astronomy-calendar/jobs/reminderScheduler');
 const { ensurePublishedSeed } = require('./features/astronomy-calendar/services/astronomyCalendarService');
 const { attachNotificationWebSocket, WS_PATH } = require('./features/notifications/ws/attachNotificationWs');
@@ -67,6 +71,8 @@ app.use('/api/tutorials', tutorialsRouter);
 app.use('/api/learning-path', learningPathRouter);
 app.use('/api/concepts', conceptsRouter);
 app.use('/api/graph', graphRouter);
+app.use('/api/encyclopedia', encyclopediaRouter);
+app.use('/api/anchors', anchorsRouter);
 app.use('/api/showcase-entities', showcaseEntitiesRouter);
 app.use('/api/showcase-catalog', showcaseCatalogRouter);
 app.use('/api/showcase-orbits', showcaseOrbitsJplRouter);
@@ -135,6 +141,20 @@ async function start() {
     }
   } catch (err) {
     console.error('[astronomy-calendar] seed error:', err);
+  }
+  try {
+    const plan = await encyclopediaService.syncSeed();
+    const changed = plan.filter((p) => p.action === 'insert' || p.action === 'update');
+    if (changed.length) console.log(`[encyclopedia] Nạp seed: ${changed.map((p) => `${p.id}(${p.action})`).join(', ')}`);
+  } catch (err) {
+    console.error('[encyclopedia] seed error:', err);
+  }
+  try {
+    const plan = await anchorService.syncSeed();
+    const changed = plan.filter((p) => p.action === 'insert' || p.action === 'update');
+    if (changed.length) console.log(`[anchors] Nạp seed: ${changed.length} địa danh`);
+  } catch (err) {
+    console.error('[anchors] seed error:', err);
   }
   const forumBootstrap = await bootstrapCommunityForums();
   if (forumBootstrap.removedForums > 0) {

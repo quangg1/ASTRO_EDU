@@ -21,6 +21,11 @@ import { ExploreEntityFx } from '@/components/3d/ExploreEntityFx'
 import { ShowcasePerfHud, isPerfHudEnabled } from '@/components/3d/showcase/ShowcasePerfHud'
 import { ShowcaseLighting } from '@/components/3d/showcase/ShowcaseLighting'
 import { ShowcaseEntityLayer } from '@/components/3d/showcase/ShowcaseEntityLayer'
+import {
+  ShowcaseAnchorFlyTo,
+  SurfaceAnchorMarkers,
+  type SurfaceMarker,
+} from '@/components/3d/showcase/SurfaceAnchors'
 import { SmallBodyLayer } from '@/components/3d/showcase/SmallBodyLayer'
 import {
   ShowcaseCameraManager,
@@ -140,20 +145,29 @@ function ShowcaseSceneContent({
   onCameraSettled,
   orbitEntities,
   showcaseContent,
-}: {
-  showcaseActiveItemId: string | null
-  onShowcaseItemSelect?: (id: string) => void
-  flightTargetIndex?: number | null
-  onPlanetSelect?: (index: number | null) => void
-  observerDisableAutoTarget?: boolean
-  observerExploreEntityId?: string | null
-  observerTargetLock?: boolean
-  initialSpherical?: ShowcaseCameraSpherical | null
-  onCameraSettled?: (spherical: ShowcaseCameraSpherical) => void
-  orbitEntities?: ShowcaseOrbitEntity[]
-  /** Studio entity content — diffuse/normal cho planet-* (catalog id, không có trong `orbits`). */
-  showcaseContent?: ShowcaseEntityContentDTO[]
-}) {
+  surfaceAnchors,
+  selectedSurfaceAnchorId = null,
+  onSelectSurfaceAnchor,
+}: ShowcaseSceneProps) {
+  const surfaceRegistry = useRef<Map<string, THREE.Object3D>>(new Map())
+  /** Marker địa danh chỉ gắn lên đúng thiên thể đang focus. */
+  const surfaceSlot = useMemo(() => {
+    if (!surfaceAnchors?.anchors.length || surfaceAnchors.bodyId !== showcaseActiveItemId || !onSelectSurfaceAnchor) {
+      return undefined
+    }
+    const list = surfaceAnchors.anchors
+    return (radius: number) => (
+      <SurfaceAnchorMarkers
+        anchors={list}
+        radius={radius}
+        selectedId={selectedSurfaceAnchorId}
+        onSelect={onSelectSurfaceAnchor}
+        registry={surfaceRegistry}
+      />
+    )
+  }, [surfaceAnchors, showcaseActiveItemId, selectedSurfaceAnchorId, onSelectSurfaceAnchor])
+  const selectedSurfaceViewDistance =
+    surfaceAnchors?.anchors.find((a) => a.id === selectedSurfaceAnchorId)?.viewDistance ?? 1.8
   const showcaseCatalogGen = useShowcaseCatalogGen()
   const storyTourActive = useShowcaseStore((s) => s.storyTourActive)
   // `?stress=N` thêm N thực thể giả để đo hiệu năng LOD (chỉ phía client).
@@ -444,6 +458,7 @@ function ShowcaseSceneContent({
           isSelected={isFocusPlanet}
           interactive
           showcaseOrbitEntity={planetShowcaseByName.get(data.name) ?? orbitById.get(planetEntityId(data.name)) ?? null}
+          surfaceSlot={isFocusPlanet && planetEntityId(data.name) === showcaseActiveItemId ? surfaceSlot : undefined}
           onHoverChange={(hovered) => setHoveredOrbitIndex(hovered ? i : (prev) => (prev === i ? null : prev))}
           onSelect={() => {
             setSelection(i)
@@ -477,6 +492,7 @@ function ShowcaseSceneContent({
         }}
         onSelectEntity={(id) => onShowcaseItemSelect?.(id)}
         orbitEntities={layerOrbitEntities}
+        activeSurfaceSlot={surfaceSlot}
       />
 
       <SmallBodyLayer planets={runtimePlanetsData} dimmed={systemFocusMode} />
@@ -495,6 +511,14 @@ function ShowcaseSceneContent({
         onProgrammaticMoveChange={(v) => {
           programmaticMoveRef.current = v
         }}
+      />
+      {/* Sau camera manager: khung nào đang bay tới địa danh thì ghi đè camera của manager. */}
+      <ShowcaseAnchorFlyTo
+        selectedId={surfaceSlot ? selectedSurfaceAnchorId : null}
+        viewDistance={selectedSurfaceViewDistance}
+        registry={surfaceRegistry}
+        controlsRef={controlsRef}
+        programmaticMoveRef={programmaticMoveRef}
       />
 
       <Stars radius={260} depth={120} count={9000} factor={3.6} saturation={0.85} fade speed={0.45} />
@@ -533,7 +557,12 @@ export type ShowcaseSceneProps = {
   initialSpherical?: ShowcaseCameraSpherical | null
   onCameraSettled?: (spherical: ShowcaseCameraSpherical) => void
   orbitEntities?: ShowcaseOrbitEntity[]
+  /** Studio entity content — diffuse/normal cho planet-* (catalog id, không có trong `orbits`). */
   showcaseContent?: ShowcaseEntityContentDTO[]
+  /** Điểm neo bề mặt của thiên thể đang focus (Explore nạp; cảnh chỉ vẽ + bay camera). */
+  surfaceAnchors?: { bodyId: string; anchors: Array<SurfaceMarker & { viewDistance?: number }> } | null
+  selectedSurfaceAnchorId?: string | null
+  onSelectSurfaceAnchor?: (anchorId: string) => void
 }
 
 /**

@@ -587,6 +587,7 @@ export function Planet({
   distantIconScale = 0.42,
   onHoverChange,
   showcaseOrbitEntity = null,
+  surfaceSlot,
 }: {
   data: PlanetData
   index: number
@@ -610,6 +611,8 @@ export function Planet({
   onHoverChange?: (hovered: boolean) => void
   /** Merge orbit entity (planet-*) — khi có diffuse/normal/spec/cloud từ Studio thì thay texture `planetsData`. */
   showcaseOrbitEntity?: ShowcaseOrbitEntity | null
+  /** Vật gắn lên bề mặt (marker địa danh) — nằm trong nhóm tự quay, nhận bán kính thật của quả cầu. */
+  surfaceSlot?: (radius: number) => React.ReactNode
 }) {
   const groupRef = useRef<THREE.Group>(null)
   const fullGroupRef = useRef<THREE.Group>(null)
@@ -731,6 +734,7 @@ export function Planet({
                 sphereRadius={Math.max(0.06, data.radius * bodyScale)}
                 active={isSelected}
                 skipDistanceBasedScale
+                surfaceSlot={surfaceSlot}
                 meshProps={{
                   ref: bodyMeshRef,
                   onClick: interactive
@@ -781,6 +785,8 @@ export function Planet({
           )}
           </Suspense>
           )}
+          {/* Quả cầu CMS tự có nhóm quay riêng (đã nhận surfaceSlot ở trên); quả cầu mặc định quay theo spinRef. */}
+          {bodyRequested && !(hasCmsPlanetTextures && showcaseOrbitEntity) ? surfaceSlot?.(data.radius * bodyScale) : null}
         </group>
       </group>
 

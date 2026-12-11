@@ -1,182 +1,182 @@
 ﻿lessonId,node,title,conceptIds_before,conceptIds_after,entities_before,entities_after
-intro-scale__astronomy-what-is__beginner__0,intro-scale/astronomy-what-is,Thiên văn học vs chiêm tinh,astronomy_fundamentals,astronomy zodiac constellation,,
-intro-scale__astronomy-what-is__beginner__1,intro-scale/astronomy-what-is,Các nhánh cơ bản của thiên văn học,astronomy_fundamentals,astronomy astrochemistry cosmology,,
-intro-scale__astronomy-what-is__explorer__0,intro-scale/astronomy-what-is,Observation vs Theory,astronomy_fundamentals,astronomy telescope ephemeris,,
-intro-scale__astronomy-what-is__explorer__1,intro-scale/astronomy-what-is,Data-driven science,astronomy_fundamentals,astronomy spectroscopy telescope,,
-intro-scale__astronomy-what-is__researcher__0,intro-scale/astronomy-what-is,Model uncertainty,astronomy_fundamentals,astronomy parallax,,
-intro-scale__astronomy-what-is__researcher__1,intro-scale/astronomy-what-is,Bias trong quan sát,astronomy_fundamentals,astronomy apparent_magnitude absolute_magnitude,,
-intro-scale__universe-scale__beginner__0,intro-scale/universe-scale,Earth → Sun → Galaxy — trực giác thứ bậc khoảng cách,astronomy_fundamentals,astronomical_unit light_year galaxy,,planet-earth sun
-intro-scale__universe-scale__explorer__0,intro-scale/universe-scale,"AU, light-year, parsec — khi nào dùng đơn vị nào",astronomy_fundamentals,astronomical_unit light_year parsec kiloparsec,,
-intro-scale__universe-scale__researcher__0,intro-scale/universe-scale,Log scale,astronomy_fundamentals,magnitude light_year parsec,,
-intro-scale__universe-scale__researcher__1,intro-scale/universe-scale,Fermi estimation — ước lượng đúng thứ tự độ lớn,astronomy_fundamentals,astronomical_unit light_year,,
-intro-scale__hierarchical-structure__beginner__0,intro-scale/hierarchical-structure,Hành tinh → sao → thiên hà,astronomy_fundamentals,planet star galaxy local_group,,
-intro-scale__hierarchical-structure__explorer__0,intro-scale/hierarchical-structure,Galaxy cluster — thiên hà không đứng một mình,astronomy_fundamentals,galaxy local_group virgo_cluster,,
-intro-scale__hierarchical-structure__researcher__0,intro-scale/hierarchical-structure,Cosmic web — cấu trúc xốp của vũ trụ quy mô lớn,astronomy_fundamentals,galaxy virgo_cluster cosmology dark_matter,,
-sky-motion__day-night__beginner__0,sky-motion/day-night,Trái Đất quay → ngày và đêm,astronomy_fundamentals,rotation axis terminator,,planet-earth
-sky-motion__day-night__explorer__0,sky-motion/day-night,Trục nghiêng và mùa (liên hệ ngắn),astronomy_fundamentals,axial_inclination obliquity equinox vernal_equinox,,planet-earth
-sky-motion__day-night__researcher__0,sky-motion/day-night,"Reference frame — ITRS / GCRS, sidereal vs solar day",astronomy_fundamentals,sidereal_day celestial_sphere universal_time,,planet-earth
-sky-motion__moon-phases__beginner__0,sky-motion/moon-phases,Trăng non / trăng tròn — nhận diện pha,astronomy_fundamentals,phase new_moon lunar_month,,moon-luna planet-earth
-sky-motion__moon-phases__explorer__0,sky-motion/moon-phases,Vị trí Sun–Earth–Moon quyết định pha,astronomy_fundamentals,phase lunation elongation terminator,,moon-luna planet-earth
-sky-motion__moon-phases__researcher__0,sky-motion/moon-phases,Mô hình hình học — góc pha và khoảng cách,astronomy_fundamentals,phase elongation quadrature,,moon-luna planet-earth
-sky-motion__eclipses__beginner__0,sky-motion/eclipses,Hiện tượng — khi nào thấy gì,astronomy_fundamentals,eclipse solar_eclipse lunar_eclipse umbra penumbra,,moon-luna planet-earth
-sky-motion__eclipses__explorer__0,sky-motion/eclipses,"Điều kiện để xảy ra (đồng hàng, node)",astronomy_fundamentals,eclipse inclination new_moon solar_eclipse lunar_eclipse,,moon-luna planet-earth
-sky-motion__eclipses__researcher__0,sky-motion/eclipses,"Shadow geometry — umbra, penumbra, saros (giới thiệu)",astronomy_fundamentals,umbra penumbra eclipse,,moon-luna planet-earth
-sky-motion__coordinate-systems__beginner__0,sky-motion/coordinate-systems,Alt–az — độ cao & phương vị,astronomy_fundamentals,altitude azimuth zenith nadir meridian,,
-sky-motion__coordinate-systems__explorer__0,sky-motion/coordinate-systems,RA–Dec — mặt trời xích đạo,astronomy_fundamentals,right_ascension declination celestial_equator celestial_pole celestial_sphere,,
-sky-motion__coordinate-systems__researcher__0,sky-motion/coordinate-systems,Chuyển đổi giữa các hệ — ma trận rotation,astronomy_fundamentals,right_ascension declination altitude azimuth hour_angle,,
-sky-motion__astronomical-time__beginner__0,sky-motion/astronomical-time,Ngày thường — Mặt Trời lên/xuống,astronomy_fundamentals,meridian rotation,,
-sky-motion__astronomical-time__explorer__0,sky-motion/astronomical-time,Ngày sao vs ngày Mặt Trời,astronomy_fundamentals,sidereal_day rotation meridian,,
-sky-motion__astronomical-time__researcher__0,sky-motion/astronomical-time,"Time standard — UTC, leap second, equation of time (ý niệm)",astronomy_fundamentals,universal_time julian_date,,
-light-observation__what-is-light__beginner__0,light-observation/what-is-light,"Sóng — bước sóng, màu",astronomy_fundamentals,wavelength visible_light electromagnetic_spectrum,,
-light-observation__what-is-light__explorer__0,light-observation/what-is-light,Photon — năng lượng & momentum,astronomy_fundamentals,photon electron_volt frequency,,
-light-observation__what-is-light__researcher__0,light-observation/what-is-light,Dual nature — thí nghiệm gợi ý sóng–hạt,astronomy_fundamentals,photon wavelength electromagnetic_radiation,,
-light-observation__spectrum__beginner__0,light-observation/spectrum,Màu sắc — phổ liên tục,astronomy_fundamentals,spectrum visible_light white_light,,
-light-observation__spectrum__explorer__0,light-observation/spectrum,Phát xạ / hấp thụ — vạch phổ,astronomy_fundamentals,absorption_spectrum spectral_line emission_nebula,,
-light-observation__spectrum__researcher__0,light-observation/spectrum,"Phân tích vạch phổ — nguyên tố, vận tốc",astronomy_fundamentals,spectroscopy spectral_line radial_velocity doppler_effect,,
-light-observation__doppler__beginner__0,light-observation/doppler,Ví dụ âm thanh — qua xe cứu thương,astronomy_fundamentals,doppler_effect frequency wavelength,,
-light-observation__doppler__explorer__0,light-observation/doppler,Redshift / blueshift trong thiên văn,astronomy_fundamentals,redshift blueshift radial_velocity,,
-light-observation__doppler__researcher__0,light-observation/doppler,Relativistic Doppler — khi v ~ c,astronomy_fundamentals,redshift doppler_effect hubbles_law,,
-light-observation__telescopes__beginner__0,light-observation/telescopes,Thu thập thêm ánh sáng — nhìn xa hơn,astronomy_fundamentals,telescope aperture eyepiece finder,,
-light-observation__telescopes__explorer__0,light-observation/telescopes,Độ phân giải — Rayleigh,astronomy_fundamentals,aperture arc_second chromatic_aberration,,
-light-observation__telescopes__researcher__0,light-observation/telescopes,Interferometry — ghép nhiều kính,astronomy_fundamentals,telescope aperture arc_second,,
-light-observation__multi-wavelength__beginner__0,light-observation/multi-wavelength,Radio / X-ray / quang — mỗi kênh một câu chuyện,astronomy_fundamentals,electromagnetic_spectrum x_ray infrared gamma_ray,,sc-hubble sc-jwst
-light-observation__multi-wavelength__explorer__0,light-observation/multi-wavelength,"Tại sao cần nhiều loại — bụi, nhiệt độ",astronomy_fundamentals,infrared dust_grains interstellar_medium,,sc-jwst
-light-observation__multi-wavelength__researcher__0,light-observation/multi-wavelength,Atmospheric window — chỗ nào quan sát được từ mặt đất,astronomy_fundamentals,atmosphere electromagnetic_spectrum infrared ultraviolet,,
-solar-system__the-sun__beginner__0,solar-system/the-sun,Nguồn sáng & nhiệt cho Hệ Mặt Trời,astronomy_fundamentals,star luminosity solar_wind heliosphere,planet-earth,sun sc-parker_solar_probe
-solar-system__the-sun__explorer__0,solar-system/the-sun,"Cấu trúc lớp — lõi, bức xạ, đối lưu",astronomy_fundamentals,photosphere convection_zone chromosphere corona,planet-earth,sun sc-parker_solar_probe
-solar-system__the-sun__researcher__0,solar-system/the-sun,"Fusion — proton–proton, cân bằng thủy tĩnh",astronomy_fundamentals,nuclear_fusion thermonuclear_fusion neutrino proton,planet-earth,sun sc-parker_solar_probe
-solar-system__planets__beginner__0,solar-system/planets,8 hành tinh — thứ tự và nhóm,astronomy_fundamentals,planet major_planet inferior_planet superior_planets,planet-mercury,planet-earth planet-mercury planet-venus planet-mars planet-jupiter planet-saturn planet-uranus planet-neptune
-solar-system__planets__explorer__0,solar-system/planets,Rocky / gas giant / ice giant,astronomy_fundamentals,terrestrial_planet jovian_planet density,planet-mercury,planet-earth planet-jupiter planet-neptune
-solar-system__planets__researcher__0,solar-system/planets,"Formation models — accretion, migration (ý niệm)",astronomy_fundamentals,planetesimal accretion solar_nebula,planet-mercury,planet-jupiter planet-saturn
-solar-system__orbits__beginner__0,solar-system/orbits,Chuyển động quanh Mặt Trời,astronomy_fundamentals,orbit orbital_period heliocentric_model gravity,planet-jupiter planet-saturn,planet-earth planet-jupiter planet-saturn
-solar-system__orbits__explorer__0,solar-system/orbits,Ellipse — Kepler,astronomy_fundamentals,keplers_first_law keplers_second_law keplers_third_law ellipse perihelion aphelion,planet-jupiter planet-saturn,planet-mars comet-halley
-solar-system__orbits__researcher__0,solar-system/orbits,"N-body problem — hỗn loạn nhẹ, resonance",astronomy_fundamentals,perturb kirkwood_gaps barycenter lagrange_point trojan_satellites,planet-jupiter planet-saturn,planet-jupiter planet-saturn sc-lucy
-solar-system__small-bodies__beginner__0,solar-system/small-bodies,Sao chổi / tiểu hành tinh — khác nhau thế nào,astronomy_fundamentals,comet asteroid coma meteor,,comet-halley asteroid-bennu comet-67p
-solar-system__small-bodies__explorer__0,solar-system/small-bodies,Vành đai Kuiper — Pluto & bạn,astronomy_fundamentals,kuiper_belt minor_planet,,dwarf-pluto moon-charon dwarf-eris dwarf-makemake dwarf-haumea
-solar-system__small-bodies__researcher__0,solar-system/small-bodies,Mô hình đám mây Oort — nguồn sao chổi dài chu kỳ,astronomy_fundamentals,oort_cloud comet orbital_period,,comet-halebopp comet-halley
-solar-system__solar-system-formation__beginner__0,solar-system/solar-system-formation,Từ đám mây khí — trực giác,astronomy_fundamentals,solar_nebula molecular_cloud gravity,,sun
-solar-system__solar-system-formation__explorer__0,solar-system/solar-system-formation,Accretion disk — gom khối lượng,astronomy_fundamentals,accretion disk planetesimal,,sun
-solar-system__solar-system-formation__researcher__0,solar-system/solar-system-formation,Angular momentum problem — hướng giải thích,astronomy_fundamentals,rotation solar_nebula disk,,sun
-stars-evolution__what-is-a-star__beginner__0,stars-evolution/what-is-a-star,Quả cầu khí nóng — phát sáng,astronomy_fundamentals,star luminosity plasma,,sun
-stars-evolution__what-is-a-star__explorer__0,stars-evolution/what-is-a-star,"Khối lượng, nhiệt độ, độ sáng liên hệ",astronomy_fundamentals,luminosity mass hr_diagram kelvin,,sun
-stars-evolution__what-is-a-star__researcher__0,stars-evolution/what-is-a-star,Hydrostatic equilibrium — cân bằng áp suất vs hấp dẫn,astronomy_fundamentals,gravity star nuclear_fusion,,sun
-stars-evolution__stellar-energy__beginner__0,stars-evolution/stellar-energy,Sao “cháy” bằng fusion — trực giác,astronomy_fundamentals,nuclear_fusion thermonuclear_fusion hydrogen helium,,sun
-stars-evolution__stellar-energy__explorer__0,stars-evolution/stellar-energy,Vai trò fusion — vùng lõi,astronomy_fundamentals,nuclear_fusion thermonuclear_fusion hydrogen helium,,sun
-stars-evolution__stellar-energy__researcher__0,stars-evolution/stellar-energy,Proton–proton chain / CNO — điều kiện nhiệt độ,astronomy_fundamentals,proton nuclear_fusion neutrino helium,,sun
-stars-evolution__hr-diagram__beginner__0,stars-evolution/hr-diagram,Màu vs độ sáng — nhóm sao,astronomy_fundamentals,hr_diagram luminosity absolute_magnitude,,
-stars-evolution__hr-diagram__explorer__0,stars-evolution/hr-diagram,"Phân loại sao — dãy chính, khổng lồ",astronomy_fundamentals,hr_diagram dwarf_star red_giant supergiant,,
-stars-evolution__hr-diagram__researcher__0,stars-evolution/hr-diagram,Stellar modeling — đường đẳng thế,astronomy_fundamentals,hr_diagram evolved_star luminosity,,
-stars-evolution__stellar-lifecycle__beginner__0,stars-evolution/stellar-lifecycle,Sinh → già → chết — câu chuyện,astronomy_fundamentals,protostar star white_dwarf supernova,,
-stars-evolution__stellar-lifecycle__explorer__0,stars-evolution/stellar-lifecycle,"Red giant — lõi He, vỏ H",astronomy_fundamentals,red_giant helium hydrogen,,
-stars-evolution__stellar-lifecycle__researcher__0,stars-evolution/stellar-lifecycle,Stellar evolution equations — ý niệm,astronomy_fundamentals,evolved_star hr_diagram nuclear_fusion,,
-stars-evolution__stellar-remnants__beginner__0,stars-evolution/stellar-remnants,Lùn trắng — lõi còn lại,astronomy_fundamentals,white_dwarf planetary_nebula,,
-stars-evolution__stellar-remnants__explorer__0,stars-evolution/stellar-remnants,Sao neutron — vật chất siêu đặc,astronomy_fundamentals,neutron_star pulsar supernova_remnant,,
-stars-evolution__stellar-remnants__researcher__0,stars-evolution/stellar-remnants,"Vật lý lỗ đen — horizon, singularity (giới thiệu)",astronomy_fundamentals,black_hole event_horizon singularity,,
-universe-cosmology__galaxies__beginner__0,universe-cosmology/galaxies,Tập hợp sao + khí + bụi,astronomy_fundamentals,galaxy interstellar_medium dust_grains,,
-universe-cosmology__galaxies__explorer__0,universe-cosmology/galaxies,Xoắn ốc / elip — hình dạng,astronomy_fundamentals,spiral_galaxy elliptical_galaxy irregular_galaxy lenticular_galaxy,,
-universe-cosmology__galaxies__researcher__0,universe-cosmology/galaxies,Dark matter halo — quay mép sao,astronomy_fundamentals,dark_matter galactic_halo,,
-universe-cosmology__big-bang__beginner__0,universe-cosmology/big-bang,"Vũ trụ bắt đầu từ trạng thái nóng, đặc",astronomy_fundamentals,big_bang cosmology,,
-universe-cosmology__big-bang__explorer__0,universe-cosmology/big-bang,"Timeline — hạt nhân nguyên thủy, CMB (ý niệm)",astronomy_fundamentals,big_bang hydrogen helium redshift,,
-universe-cosmology__big-bang__researcher__0,universe-cosmology/big-bang,Inflation — giải quyết thống nhất/thẳng (ý niệm),astronomy_fundamentals,big_bang cosmology,,
-universe-cosmology__expansion__beginner__0,universe-cosmology/expansion,Vũ trụ “lớn dần” — khoảng cách tăng,astronomy_fundamentals,hubbles_law redshift cosmology,,
-universe-cosmology__expansion__explorer__0,universe-cosmology/expansion,Định luật Hubble — v ~ d,astronomy_fundamentals,hubbles_law redshift cosmology,,
-universe-cosmology__expansion__researcher__0,universe-cosmology/expansion,Metric expansion — FLRW (ý niệm),astronomy_fundamentals,hubbles_law redshift cosmology,,
-universe-cosmology__dark-matter__beginner__0,universe-cosmology/dark-matter,Không phát sáng nhưng có hấp dẫn,astronomy_fundamentals,dark_matter gravitational_lens galactic_halo,,
-universe-cosmology__dark-matter__explorer__0,universe-cosmology/dark-matter,"Bằng chứng — quay thiên hà, thấu kính",astronomy_fundamentals,dark_matter gravitational_lens galactic_halo,,
-universe-cosmology__dark-matter__researcher__0,universe-cosmology/dark-matter,"Particle models — WIMP, axion (tổng quan)",astronomy_fundamentals,dark_matter neutrino,,
-universe-cosmology__dark-energy__beginner__0,universe-cosmology/dark-energy,Làm vũ trụ giãn nhanh dần,astronomy_fundamentals,cosmology hubbles_law redshift,,
-universe-cosmology__dark-energy__explorer__0,universe-cosmology/dark-energy,Quan sát — supernovae Ia,astronomy_fundamentals,supernova redshift hubbles_law,,
-universe-cosmology__dark-energy__researcher__0,universe-cosmology/dark-energy,Hằng số vũ trụ — ΛCDM,astronomy_fundamentals,cosmology hubbles_law redshift,,
-universe-cosmology__fate-of-universe__beginner__0,universe-cosmology/fate-of-universe,"Kết thúc — nhiệt độ, giãn nở",astronomy_fundamentals,cosmology big_bang,,
-universe-cosmology__fate-of-universe__explorer__0,universe-cosmology/fate-of-universe,Kịch bản — Big Rip / Big Freeze (ý niệm),astronomy_fundamentals,cosmology big_bang,,
-universe-cosmology__fate-of-universe__researcher__0,universe-cosmology/fate-of-universe,"Thermodynamics — entropy, heat death (ý niệm)",astronomy_fundamentals,cosmology absolute_zero kelvin,,
-exoplanets-worlds__exoplanet-detection__beginner__0,exoplanets-worlds/exoplanet-detection,Transit là gì?,astronomy_fundamentals,transit planet,,
-exoplanets-worlds__exoplanet-detection__beginner__1,exoplanets-worlds/exoplanet-detection,Radial velocity — sao “lắc” nhẹ,astronomy_fundamentals,radial_velocity doppler_effect barycenter,,
-exoplanets-worlds__exoplanet-detection__beginner__2,exoplanets-worlds/exoplanet-detection,Tại sao khó chụp ảnh trực tiếp,astronomy_fundamentals,luminosity telescope planet,,
-exoplanets-worlds__exoplanet-detection__explorer__0,exoplanets-worlds/exoplanet-detection,Độ lệch transit và kích thước hành tinh,astronomy_fundamentals,transit planet,,
-exoplanets-worlds__exoplanet-detection__explorer__1,exoplanets-worlds/exoplanet-detection,Đường cong RV và khối lượng tối thiểu,astronomy_fundamentals,radial_velocity mass doppler_effect,,
-exoplanets-worlds__exoplanet-detection__explorer__2,exoplanets-worlds/exoplanet-detection,Microlensing — phóng đại trọng lực,astronomy_fundamentals,gravitational_lens,,
-exoplanets-worlds__exoplanet-detection__researcher__0,exoplanets-worlds/exoplanet-detection,False positive trong survey,astronomy_fundamentals,transit binary_stars,,
-exoplanets-worlds__exoplanet-detection__researcher__1,exoplanets-worlds/exoplanet-detection,Mass–radius degeneracy,astronomy_fundamentals,mass density,,
-exoplanets-worlds__exoplanet-detection__researcher__2,exoplanets-worlds/exoplanet-detection,Future: direct imaging với coronagraph,astronomy_fundamentals,telescope infrared,,sc-jwst
-exoplanets-worlds__habitable-zone__beginner__0,exoplanets-worlds/habitable-zone,Vùng HZ quanh sao giống Mặt Trời,astronomy_fundamentals,extraterrestrial luminosity star,,planet-earth planet-venus planet-mars
-exoplanets-worlds__habitable-zone__beginner__1,exoplanets-worlds/habitable-zone,Sao đỏ và HZ gần hơn,astronomy_fundamentals,dwarf_star luminosity,,
-exoplanets-worlds__habitable-zone__beginner__2,exoplanets-worlds/habitable-zone,Nước lỏng — điều kiện cần chưa đủ,astronomy_fundamentals,extraterrestrial atmosphere,,moon-europa moon-enceladus
-exoplanets-worlds__habitable-zone__explorer__0,exoplanets-worlds/habitable-zone,Bức xạ sao mẹ và cân bằng năng lượng,astronomy_fundamentals,luminosity albedo_feature atmosphere,,
-exoplanets-worlds__habitable-zone__explorer__1,exoplanets-worlds/habitable-zone,Tidal locking — một mặt luôn ngày,astronomy_fundamentals,synchronous_rotation tidal_forces,,moon-luna
-exoplanets-worlds__habitable-zone__explorer__2,exoplanets-worlds/habitable-zone,Atmosphere greenhouse on exoplanets,astronomy_fundamentals,greenhouse_effect atmosphere,,planet-venus planet-earth
-exoplanets-worlds__habitable-zone__researcher__0,exoplanets-worlds/habitable-zone,3D climate models (ý niệm),astronomy_fundamentals,atmosphere greenhouse_effect,,
-exoplanets-worlds__habitable-zone__researcher__1,exoplanets-worlds/habitable-zone,False negatives in HZ,astronomy_fundamentals,extraterrestrial tidal_heating,,moon-europa moon-enceladus
-exoplanets-worlds__habitable-zone__researcher__2,exoplanets-worlds/habitable-zone,"Biomarkers — O₂, CH₄ (cẩn trọng)",astronomy_fundamentals,extraterrestrial spectroscopy atmosphere,,
-exoplanets-worlds__exoplanet-atmospheres__beginner__0,exoplanets-worlds/exoplanet-atmospheres,Transmission spectrum khi transit,astronomy_fundamentals,atmosphere absorption_spectrum spectroscopy transit,,
-exoplanets-worlds__exoplanet-atmospheres__beginner__1,exoplanets-worlds/exoplanet-atmospheres,Clouds và featureless spectrum,astronomy_fundamentals,atmosphere absorption_spectrum spectroscopy transit,,
-exoplanets-worlds__exoplanet-atmospheres__beginner__2,exoplanets-worlds/exoplanet-atmospheres,Hot Jupiters — khí quyển nóng,astronomy_fundamentals,jovian_planet atmosphere,,
-exoplanets-worlds__exoplanet-atmospheres__explorer__0,exoplanets-worlds/exoplanet-atmospheres,Retrieval — suy ngược thành phần,astronomy_fundamentals,atmosphere absorption_spectrum spectroscopy transit,,
-exoplanets-worlds__exoplanet-atmospheres__explorer__1,exoplanets-worlds/exoplanet-atmospheres,Scattering vs absorption lines,astronomy_fundamentals,atmosphere absorption_spectrum spectroscopy transit,,
-exoplanets-worlds__exoplanet-atmospheres__explorer__2,exoplanets-worlds/exoplanet-atmospheres,JWST và exoplanet atmospheres,astronomy_fundamentals,infrared spectroscopy transit,,sc-jwst
-exoplanets-worlds__exoplanet-atmospheres__researcher__0,exoplanets-worlds/exoplanet-atmospheres,Degeneracy trong retrieval,astronomy_fundamentals,atmosphere absorption_spectrum spectroscopy transit,,
-exoplanets-worlds__exoplanet-atmospheres__researcher__1,exoplanets-worlds/exoplanet-atmospheres,Photochemistry on hot worlds,astronomy_fundamentals,atmosphere ultraviolet ionization,,
-exoplanets-worlds__exoplanet-atmospheres__researcher__2,exoplanets-worlds/exoplanet-atmospheres,Bio-signatures vs false positives,astronomy_fundamentals,atmosphere absorption_spectrum spectroscopy transit,,
-exoplanets-worlds__famous-exoplanets__beginner__0,exoplanets-worlds/famous-exoplanets,TRAPPIST-1 — hệ 7 hành tinh,astronomy_fundamentals,transit dwarf_star terrestrial_planet,,
-exoplanets-worlds__famous-exoplanets__beginner__1,exoplanets-worlds/famous-exoplanets,Proxima b — gần nhất,astronomy_fundamentals,alpha_centauri dwarf_star radial_velocity,,
-exoplanets-worlds__famous-exoplanets__beginner__2,exoplanets-worlds/famous-exoplanets,Kepler-186f — trong HZ,astronomy_fundamentals,planet transit terrestrial_planet,,
-exoplanets-worlds__famous-exoplanets__explorer__0,exoplanets-worlds/famous-exoplanets,Compact systems vs Solar System,astronomy_fundamentals,planet transit terrestrial_planet,,
-exoplanets-worlds__famous-exoplanets__explorer__1,exoplanets-worlds/famous-exoplanets,Tidal effects in TRAPPIST-1,astronomy_fundamentals,tidal_forces tidal_heating synchronous_rotation,,
-exoplanets-worlds__famous-exoplanets__explorer__2,exoplanets-worlds/famous-exoplanets,RV follow-up of nearby stars,astronomy_fundamentals,radial_velocity doppler_effect,,
-exoplanets-worlds__famous-exoplanets__researcher__0,exoplanets-worlds/famous-exoplanets,Population statistics from Kepler,astronomy_fundamentals,planet transit terrestrial_planet,,
-exoplanets-worlds__famous-exoplanets__researcher__1,exoplanets-worlds/famous-exoplanets,Occurrence rate of Earth-size planets,astronomy_fundamentals,planet transit terrestrial_planet,,
-exoplanets-worlds__famous-exoplanets__researcher__2,exoplanets-worlds/famous-exoplanets,Future: LIFE / HabEx concepts,astronomy_fundamentals,planet transit terrestrial_planet,,
-exoplanets-worlds__exoplanet-formation__beginner__0,exoplanets-worlds/exoplanet-formation,Hot Jupiters — bất ngờ đầu tiên,astronomy_fundamentals,accretion planetesimal disk jovian_planet,,
-exoplanets-worlds__exoplanet-formation__beginner__1,exoplanets-worlds/exoplanet-formation,Super-Earths và mini-Neptunes,astronomy_fundamentals,accretion planetesimal disk jovian_planet,,
-exoplanets-worlds__exoplanet-formation__beginner__2,exoplanets-worlds/exoplanet-formation,Migration — hành tinh “di cư”,astronomy_fundamentals,perturb orbit jovian_planet,,
-exoplanets-worlds__exoplanet-formation__explorer__0,exoplanets-worlds/exoplanet-formation,Core accretion vs disk instability,astronomy_fundamentals,accretion planetesimal disk jovian_planet,,
-exoplanets-worlds__exoplanet-formation__explorer__1,exoplanets-worlds/exoplanet-formation,Pebbles accretion (ý niệm),astronomy_fundamentals,accretion planetesimal disk jovian_planet,,
-exoplanets-worlds__exoplanet-formation__explorer__2,exoplanets-worlds/exoplanet-formation,Metallicity và số lượng hành tinh,astronomy_fundamentals,star planetesimal,,
-exoplanets-worlds__exoplanet-formation__researcher__0,exoplanets-worlds/exoplanet-formation,N-body + hydrodynamics sims,astronomy_fundamentals,accretion planetesimal disk jovian_planet,,
-exoplanets-worlds__exoplanet-formation__researcher__1,exoplanets-worlds/exoplanet-formation,Observational tests of migration,astronomy_fundamentals,accretion planetesimal disk jovian_planet,,
-exoplanets-worlds__exoplanet-formation__researcher__2,exoplanets-worlds/exoplanet-formation,Planet–disk interaction,astronomy_fundamentals,disk accretion perturb,,
-space-exploration__rockets-launch__beginner__0,space-exploration/rockets-launch,Đẩy lên quỹ đạo — delta-v cơ bản,astronomy_fundamentals,escape_velocity orbit gravity,,planet-earth
-space-exploration__rockets-launch__beginner__1,space-exploration/rockets-launch,Tầng tên lửa và booster tái sử dụng,astronomy_fundamentals,newtons_third_law mass,,
-space-exploration__rockets-launch__beginner__2,space-exploration/rockets-launch,LEO vs GEO — quỹ đạo phổ biến,astronomy_fundamentals,geosynchronous_orbit satellite orbit,,sc-iss
-space-exploration__rockets-launch__explorer__0,space-exploration/rockets-launch,Hohmann transfer (ý niệm),astronomy_fundamentals,orbit ellipse perihelion aphelion,,planet-mars
-space-exploration__rockets-launch__explorer__1,space-exploration/rockets-launch,Gravity assist,astronomy_fundamentals,gravity orbit,,sc-voyager2 sc-cassini
-space-exploration__rockets-launch__explorer__2,space-exploration/rockets-launch,Staging và hiệu suất nhiên liệu,astronomy_fundamentals,newtons_third_law mass,,
-space-exploration__rockets-launch__researcher__0,space-exploration/rockets-launch,Launch window optimization,astronomy_fundamentals,orbit orbital_period conjunction,,planet-mars
-space-exploration__rockets-launch__researcher__1,space-exploration/rockets-launch,Radiation belts và shielding,astronomy_fundamentals,van_allen_belts radiation_belt magnetosphere,,planet-earth
-space-exploration__rockets-launch__researcher__2,space-exploration/rockets-launch,"In-space propulsion (ion, nuclear)",astronomy_fundamentals,ion newtons_third_law,,sc-dawn sc-deep_space_1
-space-exploration__robotic-missions__beginner__0,space-exploration/robotic-missions,Voyager — thông điệp tới vì sao,astronomy_fundamentals,heliopause heliosphere,,sc-voyager1 sc-voyager2
-space-exploration__robotic-missions__beginner__1,space-exploration/robotic-missions,Mars rovers — Curiosity & Perseverance,astronomy_fundamentals,terrestrial_planet crater,,sc-perseverance sc-ingenuity planet-mars
-space-exploration__robotic-missions__beginner__2,space-exploration/robotic-missions,Juno tại Jupiter,astronomy_fundamentals,magnetosphere aurora jovian_planet,,sc-juno planet-jupiter
-space-exploration__robotic-missions__explorer__0,space-exploration/robotic-missions,Power: RTG vs solar at distance,astronomy_fundamentals,luminosity radiation,,sc-juno sc-voyager1
-space-exploration__robotic-missions__explorer__1,space-exploration/robotic-missions,Telecom delay và autonomy,astronomy_fundamentals,astronomical_unit electromagnetic_radiation,,sc-perseverance
-space-exploration__robotic-missions__explorer__2,space-exploration/robotic-missions,"Sample return — OSIRIS-REx, Hayabusa",astronomy_fundamentals,asteroid carbonaceous_chondrite,,sc-osiris_rex asteroid-bennu asteroid-itokawa
-space-exploration__robotic-missions__researcher__0,space-exploration/robotic-missions,Planetary protection,astronomy_fundamentals,extraterrestrial,,planet-mars moon-europa
-space-exploration__robotic-missions__researcher__1,space-exploration/robotic-missions,Fault tolerance on long missions,astronomy_fundamentals,cosmic_ray radiation,,sc-voyager1 sc-cassini
-space-exploration__robotic-missions__researcher__2,space-exploration/robotic-missions,AI planning for rovers,astronomy_fundamentals,terrestrial_planet,,sc-perseverance planet-mars
-space-exploration__human-spaceflight__beginner__0,space-exploration/human-spaceflight,ISS — phòng lab quỹ đạo,astronomy_fundamentals,satellite orbit,,sc-iss
-space-exploration__human-spaceflight__beginner__1,space-exploration/human-spaceflight,Artemis — trở lại Mặt Trăng,astronomy_fundamentals,orbit mare,,sc-artemis1 sc-artemis2 moon-luna
-space-exploration__human-spaceflight__beginner__2,space-exploration/human-spaceflight,Spacesuit và môi trường chân không,astronomy_fundamentals,atmosphere radiation bar,,
-space-exploration__human-spaceflight__explorer__0,space-exploration/human-spaceflight,Microgravity effects on body,astronomy_fundamentals,gravity satellite,,sc-iss
-space-exploration__human-spaceflight__explorer__1,space-exploration/human-spaceflight,Life support loops,astronomy_fundamentals,atmosphere,,sc-iss
-space-exploration__human-spaceflight__explorer__2,space-exploration/human-spaceflight,Re-entry heat shield,astronomy_fundamentals,atmosphere escape_velocity,,sc-artemis1
-space-exploration__human-spaceflight__researcher__0,space-exploration/human-spaceflight,Radiation risk for Mars crew,astronomy_fundamentals,cosmic_ray solar_flare radiation,,planet-mars
-space-exploration__human-spaceflight__researcher__1,space-exploration/human-spaceflight,Closed-loop ECLSS,astronomy_fundamentals,atmosphere,,sc-iss
-space-exploration__human-spaceflight__researcher__2,space-exploration/human-spaceflight,Human factors in long duration flight,astronomy_fundamentals,gravity,,sc-iss
-space-exploration__space-telescopes__beginner__0,space-exploration/space-telescopes,Hubble — ảnh icon,astronomy_fundamentals,telescope visible_light ultraviolet,,sc-hubble
-space-exploration__space-telescopes__beginner__1,space-exploration/space-telescopes,JWST — hồng ngoại sâu,astronomy_fundamentals,infrared telescope lagrange_point,,sc-jwst
-space-exploration__space-telescopes__beginner__2,space-exploration/space-telescopes,Tại sao phải đưa kính lên không gian,astronomy_fundamentals,atmosphere electromagnetic_spectrum,,sc-hubble
-space-exploration__space-telescopes__explorer__0,space-exploration/space-telescopes,Angular resolution và mirror size,astronomy_fundamentals,aperture arc_second,,sc-hubble sc-jwst
-space-exploration__space-telescopes__explorer__1,space-exploration/space-telescopes,Cooling for IR telescopes,astronomy_fundamentals,infrared kelvin,,sc-jwst
-space-exploration__space-telescopes__explorer__2,space-exploration/space-telescopes,Gaia — astrometry từ không gian,astronomy_fundamentals,parallax proper_motion,,
-space-exploration__space-telescopes__researcher__0,space-exploration/space-telescopes,Wavefront control on JWST,astronomy_fundamentals,telescope infrared,,sc-jwst
-space-exploration__space-telescopes__researcher__1,space-exploration/space-telescopes,Future: LUVOIR / Habitable Worlds Observatory,astronomy_fundamentals,telescope extraterrestrial,,
-space-exploration__space-telescopes__researcher__2,space-exploration/space-telescopes,Synergy ground + space,astronomy_fundamentals,telescope atmosphere,,
-space-exploration__future-exploration__beginner__0,space-exploration/future-exploration,Mặt Trăng là bước đệm,astronomy_fundamentals,escape_velocity orbit,,moon-luna sc-artemis1
-space-exploration__future-exploration__beginner__1,space-exploration/future-exploration,Mars — thách thức chính,astronomy_fundamentals,atmosphere terrestrial_planet,,planet-mars
-space-exploration__future-exploration__beginner__2,space-exploration/future-exploration,Tiểu hành tinh và tài nguyên,astronomy_fundamentals,asteroid main_belt iron_meteorite,,asteroid-psyche sc-psyche
-space-exploration__future-exploration__explorer__0,space-exploration/future-exploration,In-situ resource utilization,astronomy_fundamentals,mare terrestrial_planet,,moon-luna planet-mars
-space-exploration__future-exploration__explorer__1,space-exploration/future-exploration,Swarm satellites,astronomy_fundamentals,satellite,,
-space-exploration__future-exploration__explorer__2,space-exploration/future-exploration,Commercial launch market,astronomy_fundamentals,satellite geosynchronous_orbit,,
-space-exploration__future-exploration__researcher__0,space-exploration/future-exploration,Interstellar probes — Breakthrough Starshot,astronomy_fundamentals,alpha_centauri light_year,,
-space-exploration__future-exploration__researcher__1,space-exploration/future-exploration,Ethics of planetary settlement,astronomy_fundamentals,extraterrestrial,,planet-mars
-space-exploration__future-exploration__researcher__2,space-exploration/future-exploration,International governance in space,astronomy_fundamentals,satellite,,
+intro-scale__astronomy-what-is__beginner__0,intro-scale/astronomy-what-is,Thiên văn học vs chiêm tinh,astronomy zodiac constellation,astronomy zodiac constellation,,
+intro-scale__astronomy-what-is__beginner__1,intro-scale/astronomy-what-is,Các nhánh cơ bản của thiên văn học,astronomy astrochemistry cosmology,astronomy astrochemistry cosmology,,
+intro-scale__astronomy-what-is__explorer__0,intro-scale/astronomy-what-is,Observation vs Theory,astronomy telescope ephemeris,astronomy telescope ephemeris,,
+intro-scale__astronomy-what-is__explorer__1,intro-scale/astronomy-what-is,Data-driven science,astronomy spectroscopy telescope,astronomy spectroscopy telescope,,
+intro-scale__astronomy-what-is__researcher__0,intro-scale/astronomy-what-is,Model uncertainty,astronomy parallax,astronomy parallax,,
+intro-scale__astronomy-what-is__researcher__1,intro-scale/astronomy-what-is,Bias trong quan sát,astronomy apparent_magnitude absolute_magnitude,astronomy apparent_magnitude absolute_magnitude,,
+intro-scale__universe-scale__beginner__0,intro-scale/universe-scale,Earth → Sun → Galaxy — trực giác thứ bậc khoảng cách,astronomical_unit light_year galaxy,astronomical_unit light_year galaxy,planet-earth sun,planet-earth sun
+intro-scale__universe-scale__explorer__0,intro-scale/universe-scale,"AU, light-year, parsec — khi nào dùng đơn vị nào",astronomical_unit light_year parsec kiloparsec,astronomical_unit light_year parsec kiloparsec,,
+intro-scale__universe-scale__researcher__0,intro-scale/universe-scale,Log scale,magnitude light_year parsec,magnitude light_year parsec,,
+intro-scale__universe-scale__researcher__1,intro-scale/universe-scale,Fermi estimation — ước lượng đúng thứ tự độ lớn,astronomical_unit light_year,astronomical_unit light_year,,
+intro-scale__hierarchical-structure__beginner__0,intro-scale/hierarchical-structure,Hành tinh → sao → thiên hà,planet star galaxy local_group,planet star galaxy local_group,,
+intro-scale__hierarchical-structure__explorer__0,intro-scale/hierarchical-structure,Galaxy cluster — thiên hà không đứng một mình,galaxy local_group virgo_cluster,galaxy local_group virgo_cluster,,
+intro-scale__hierarchical-structure__researcher__0,intro-scale/hierarchical-structure,Cosmic web — cấu trúc xốp của vũ trụ quy mô lớn,galaxy virgo_cluster cosmology dark_matter,galaxy virgo_cluster cosmology dark_matter,,
+sky-motion__day-night__beginner__0,sky-motion/day-night,Trái Đất quay → ngày và đêm,rotation axis terminator,rotation axis terminator,planet-earth,planet-earth
+sky-motion__day-night__explorer__0,sky-motion/day-night,Trục nghiêng và mùa (liên hệ ngắn),axial_inclination obliquity equinox vernal_equinox,axial_inclination obliquity equinox vernal_equinox,planet-earth,planet-earth
+sky-motion__day-night__researcher__0,sky-motion/day-night,"Reference frame — ITRS / GCRS, sidereal vs solar day",sidereal_day celestial_sphere universal_time,sidereal_day celestial_sphere universal_time,planet-earth,planet-earth
+sky-motion__moon-phases__beginner__0,sky-motion/moon-phases,Trăng non / trăng tròn — nhận diện pha,phase new_moon lunar_month,phase new_moon lunar_month,moon-luna planet-earth,moon-luna planet-earth
+sky-motion__moon-phases__explorer__0,sky-motion/moon-phases,Vị trí Sun–Earth–Moon quyết định pha,phase lunation elongation terminator,phase lunation elongation terminator,moon-luna planet-earth,moon-luna planet-earth
+sky-motion__moon-phases__researcher__0,sky-motion/moon-phases,Mô hình hình học — góc pha và khoảng cách,phase elongation quadrature,phase elongation quadrature,moon-luna planet-earth,moon-luna planet-earth
+sky-motion__eclipses__beginner__0,sky-motion/eclipses,Hiện tượng — khi nào thấy gì,eclipse solar_eclipse lunar_eclipse umbra penumbra,eclipse solar_eclipse lunar_eclipse umbra penumbra,moon-luna planet-earth,moon-luna planet-earth
+sky-motion__eclipses__explorer__0,sky-motion/eclipses,"Điều kiện để xảy ra (đồng hàng, node)",eclipse inclination new_moon solar_eclipse lunar_eclipse,eclipse inclination new_moon solar_eclipse lunar_eclipse,moon-luna planet-earth,moon-luna planet-earth
+sky-motion__eclipses__researcher__0,sky-motion/eclipses,"Shadow geometry — umbra, penumbra, saros (giới thiệu)",umbra penumbra eclipse,umbra penumbra eclipse,moon-luna planet-earth,moon-luna planet-earth
+sky-motion__coordinate-systems__beginner__0,sky-motion/coordinate-systems,Alt–az — độ cao & phương vị,altitude azimuth zenith nadir meridian,altitude azimuth zenith nadir meridian,,
+sky-motion__coordinate-systems__explorer__0,sky-motion/coordinate-systems,RA–Dec — mặt trời xích đạo,right_ascension declination celestial_equator celestial_pole celestial_sphere,right_ascension declination celestial_equator celestial_pole celestial_sphere,,
+sky-motion__coordinate-systems__researcher__0,sky-motion/coordinate-systems,Chuyển đổi giữa các hệ — ma trận rotation,right_ascension declination altitude azimuth hour_angle,right_ascension declination altitude azimuth hour_angle,,
+sky-motion__astronomical-time__beginner__0,sky-motion/astronomical-time,Ngày thường — Mặt Trời lên/xuống,meridian rotation,meridian rotation,,
+sky-motion__astronomical-time__explorer__0,sky-motion/astronomical-time,Ngày sao vs ngày Mặt Trời,sidereal_day rotation meridian,sidereal_day rotation meridian,,
+sky-motion__astronomical-time__researcher__0,sky-motion/astronomical-time,"Time standard — UTC, leap second, equation of time (ý niệm)",universal_time julian_date,universal_time julian_date,,
+light-observation__what-is-light__beginner__0,light-observation/what-is-light,"Sóng — bước sóng, màu",wavelength visible_light electromagnetic_spectrum,wavelength visible_light electromagnetic_spectrum,,
+light-observation__what-is-light__explorer__0,light-observation/what-is-light,Photon — năng lượng & momentum,photon electron_volt frequency,photon electron_volt frequency,,
+light-observation__what-is-light__researcher__0,light-observation/what-is-light,Dual nature — thí nghiệm gợi ý sóng–hạt,photon wavelength electromagnetic_radiation,photon wavelength electromagnetic_radiation,,
+light-observation__spectrum__beginner__0,light-observation/spectrum,Màu sắc — phổ liên tục,spectrum visible_light white_light,spectrum visible_light white_light,,
+light-observation__spectrum__explorer__0,light-observation/spectrum,Phát xạ / hấp thụ — vạch phổ,absorption_spectrum spectral_line emission_nebula,absorption_spectrum spectral_line emission_nebula,,
+light-observation__spectrum__researcher__0,light-observation/spectrum,"Phân tích vạch phổ — nguyên tố, vận tốc",spectroscopy spectral_line radial_velocity doppler_effect,spectroscopy spectral_line radial_velocity doppler_effect,,
+light-observation__doppler__beginner__0,light-observation/doppler,Ví dụ âm thanh — qua xe cứu thương,doppler_effect frequency wavelength,doppler_effect frequency wavelength,,
+light-observation__doppler__explorer__0,light-observation/doppler,Redshift / blueshift trong thiên văn,redshift blueshift radial_velocity,redshift blueshift radial_velocity,,
+light-observation__doppler__researcher__0,light-observation/doppler,Relativistic Doppler — khi v ~ c,redshift doppler_effect hubbles_law,redshift doppler_effect hubbles_law,,
+light-observation__telescopes__beginner__0,light-observation/telescopes,Thu thập thêm ánh sáng — nhìn xa hơn,telescope aperture eyepiece finder,telescope aperture eyepiece finder,,
+light-observation__telescopes__explorer__0,light-observation/telescopes,Độ phân giải — Rayleigh,aperture arc_second chromatic_aberration,aperture arc_second chromatic_aberration,,
+light-observation__telescopes__researcher__0,light-observation/telescopes,Interferometry — ghép nhiều kính,telescope aperture arc_second,telescope aperture arc_second,,
+light-observation__multi-wavelength__beginner__0,light-observation/multi-wavelength,Radio / X-ray / quang — mỗi kênh một câu chuyện,electromagnetic_spectrum x_ray infrared gamma_ray,electromagnetic_spectrum x_ray infrared gamma_ray,sc-hubble sc-jwst,sc-hubble sc-jwst
+light-observation__multi-wavelength__explorer__0,light-observation/multi-wavelength,"Tại sao cần nhiều loại — bụi, nhiệt độ",infrared dust_grains interstellar_medium,infrared dust_grains interstellar_medium,sc-jwst,sc-jwst
+light-observation__multi-wavelength__researcher__0,light-observation/multi-wavelength,Atmospheric window — chỗ nào quan sát được từ mặt đất,atmosphere electromagnetic_spectrum infrared ultraviolet,atmosphere electromagnetic_spectrum infrared ultraviolet,,
+solar-system__the-sun__beginner__0,solar-system/the-sun,Nguồn sáng & nhiệt cho Hệ Mặt Trời,star luminosity solar_wind heliosphere,star luminosity solar_wind heliosphere,sun sc-parker_solar_probe,sun sc-parker_solar_probe
+solar-system__the-sun__explorer__0,solar-system/the-sun,"Cấu trúc lớp — lõi, bức xạ, đối lưu",photosphere convection_zone chromosphere corona,photosphere convection_zone chromosphere corona,sun sc-parker_solar_probe,sun sc-parker_solar_probe
+solar-system__the-sun__researcher__0,solar-system/the-sun,"Fusion — proton–proton, cân bằng thủy tĩnh",nuclear_fusion thermonuclear_fusion neutrino proton,nuclear_fusion thermonuclear_fusion neutrino proton,sun sc-parker_solar_probe,sun sc-parker_solar_probe
+solar-system__planets__beginner__0,solar-system/planets,8 hành tinh — thứ tự và nhóm,planet major_planet inferior_planet superior_planets,planet major_planet inferior_planet superior_planets,planet-earth planet-mercury planet-venus planet-mars planet-jupiter planet-saturn planet-uranus planet-neptune,planet-earth planet-mercury planet-venus planet-mars planet-jupiter planet-saturn planet-uranus planet-neptune
+solar-system__planets__explorer__0,solar-system/planets,Rocky / gas giant / ice giant,terrestrial_planet jovian_planet density,terrestrial_planet jovian_planet density,planet-earth planet-jupiter planet-neptune,planet-earth planet-jupiter planet-neptune
+solar-system__planets__researcher__0,solar-system/planets,"Formation models — accretion, migration (ý niệm)",planetesimal accretion solar_nebula,planetesimal accretion solar_nebula,planet-jupiter planet-saturn,planet-jupiter planet-saturn
+solar-system__orbits__beginner__0,solar-system/orbits,Chuyển động quanh Mặt Trời,orbit orbital_period heliocentric_model gravity,orbit orbital_period heliocentric_model gravity,planet-earth planet-jupiter planet-saturn,planet-earth planet-jupiter planet-saturn
+solar-system__orbits__explorer__0,solar-system/orbits,Ellipse — Kepler,keplers_first_law keplers_second_law keplers_third_law ellipse perihelion aphelion,keplers_first_law keplers_second_law keplers_third_law ellipse perihelion aphelion,planet-mars comet-halley,planet-mars comet-halley
+solar-system__orbits__researcher__0,solar-system/orbits,"N-body problem — hỗn loạn nhẹ, resonance",perturb kirkwood_gaps barycenter lagrange_point trojan_satellites,perturb kirkwood_gaps barycenter lagrange_point trojan_satellites,planet-jupiter planet-saturn sc-lucy,planet-jupiter planet-saturn sc-lucy
+solar-system__small-bodies__beginner__0,solar-system/small-bodies,Sao chổi / tiểu hành tinh — khác nhau thế nào,comet asteroid coma meteor,comet asteroid coma meteor,comet-halley asteroid-bennu comet-67p,comet-halley asteroid-bennu comet-67p
+solar-system__small-bodies__explorer__0,solar-system/small-bodies,Vành đai Kuiper — Pluto & bạn,kuiper_belt minor_planet,kuiper_belt minor_planet,dwarf-pluto moon-charon dwarf-eris dwarf-makemake dwarf-haumea,dwarf-pluto moon-charon dwarf-eris dwarf-makemake dwarf-haumea
+solar-system__small-bodies__researcher__0,solar-system/small-bodies,Mô hình đám mây Oort — nguồn sao chổi dài chu kỳ,oort_cloud comet orbital_period,oort_cloud comet orbital_period,comet-halebopp comet-halley,comet-halebopp comet-halley
+solar-system__solar-system-formation__beginner__0,solar-system/solar-system-formation,Từ đám mây khí — trực giác,solar_nebula molecular_cloud gravity,solar_nebula molecular_cloud gravity,sun,sun
+solar-system__solar-system-formation__explorer__0,solar-system/solar-system-formation,Accretion disk — gom khối lượng,accretion disk planetesimal,accretion disk planetesimal,sun,sun
+solar-system__solar-system-formation__researcher__0,solar-system/solar-system-formation,Angular momentum problem — hướng giải thích,rotation solar_nebula disk,rotation solar_nebula disk,sun,sun
+stars-evolution__what-is-a-star__beginner__0,stars-evolution/what-is-a-star,Quả cầu khí nóng — phát sáng,star luminosity plasma,star luminosity plasma,sun,sun
+stars-evolution__what-is-a-star__explorer__0,stars-evolution/what-is-a-star,"Khối lượng, nhiệt độ, độ sáng liên hệ",luminosity mass hr_diagram kelvin,luminosity mass hr_diagram kelvin,sun,sun
+stars-evolution__what-is-a-star__researcher__0,stars-evolution/what-is-a-star,Hydrostatic equilibrium — cân bằng áp suất vs hấp dẫn,gravity star nuclear_fusion,gravity star nuclear_fusion,sun,sun
+stars-evolution__stellar-energy__beginner__0,stars-evolution/stellar-energy,Sao “cháy” bằng fusion — trực giác,nuclear_fusion thermonuclear_fusion hydrogen helium,nuclear_fusion thermonuclear_fusion hydrogen helium,sun,sun
+stars-evolution__stellar-energy__explorer__0,stars-evolution/stellar-energy,Vai trò fusion — vùng lõi,nuclear_fusion thermonuclear_fusion hydrogen helium,nuclear_fusion thermonuclear_fusion hydrogen helium,sun,sun
+stars-evolution__stellar-energy__researcher__0,stars-evolution/stellar-energy,Proton–proton chain / CNO — điều kiện nhiệt độ,proton nuclear_fusion neutrino helium,proton nuclear_fusion neutrino helium,sun,sun
+stars-evolution__hr-diagram__beginner__0,stars-evolution/hr-diagram,Màu vs độ sáng — nhóm sao,hr_diagram luminosity absolute_magnitude,hr_diagram luminosity absolute_magnitude,,
+stars-evolution__hr-diagram__explorer__0,stars-evolution/hr-diagram,"Phân loại sao — dãy chính, khổng lồ",hr_diagram dwarf_star red_giant supergiant,hr_diagram dwarf_star red_giant supergiant,,
+stars-evolution__hr-diagram__researcher__0,stars-evolution/hr-diagram,Stellar modeling — đường đẳng thế,hr_diagram evolved_star luminosity,hr_diagram evolved_star luminosity,,
+stars-evolution__stellar-lifecycle__beginner__0,stars-evolution/stellar-lifecycle,Sinh → già → chết — câu chuyện,protostar star white_dwarf supernova,protostar star white_dwarf supernova,,
+stars-evolution__stellar-lifecycle__explorer__0,stars-evolution/stellar-lifecycle,"Red giant — lõi He, vỏ H",red_giant helium hydrogen,red_giant helium hydrogen,,
+stars-evolution__stellar-lifecycle__researcher__0,stars-evolution/stellar-lifecycle,Stellar evolution equations — ý niệm,evolved_star hr_diagram nuclear_fusion,evolved_star hr_diagram nuclear_fusion,,
+stars-evolution__stellar-remnants__beginner__0,stars-evolution/stellar-remnants,Lùn trắng — lõi còn lại,white_dwarf planetary_nebula,white_dwarf planetary_nebula,,
+stars-evolution__stellar-remnants__explorer__0,stars-evolution/stellar-remnants,Sao neutron — vật chất siêu đặc,neutron_star pulsar supernova_remnant,neutron_star pulsar supernova_remnant,,
+stars-evolution__stellar-remnants__researcher__0,stars-evolution/stellar-remnants,"Vật lý lỗ đen — horizon, singularity (giới thiệu)",black_hole event_horizon singularity,black_hole event_horizon singularity,,
+universe-cosmology__galaxies__beginner__0,universe-cosmology/galaxies,Tập hợp sao + khí + bụi,galaxy interstellar_medium dust_grains,galaxy interstellar_medium dust_grains,,
+universe-cosmology__galaxies__explorer__0,universe-cosmology/galaxies,Xoắn ốc / elip — hình dạng,spiral_galaxy elliptical_galaxy irregular_galaxy lenticular_galaxy,spiral_galaxy elliptical_galaxy irregular_galaxy lenticular_galaxy,,
+universe-cosmology__galaxies__researcher__0,universe-cosmology/galaxies,Dark matter halo — quay mép sao,dark_matter galactic_halo,dark_matter galactic_halo,,
+universe-cosmology__big-bang__beginner__0,universe-cosmology/big-bang,"Vũ trụ bắt đầu từ trạng thái nóng, đặc",big_bang cosmology,big_bang cosmology,,
+universe-cosmology__big-bang__explorer__0,universe-cosmology/big-bang,"Timeline — hạt nhân nguyên thủy, CMB (ý niệm)",big_bang hydrogen helium redshift,big_bang hydrogen helium redshift,,
+universe-cosmology__big-bang__researcher__0,universe-cosmology/big-bang,Inflation — giải quyết thống nhất/thẳng (ý niệm),big_bang cosmology,big_bang cosmology,,
+universe-cosmology__expansion__beginner__0,universe-cosmology/expansion,Vũ trụ “lớn dần” — khoảng cách tăng,hubbles_law redshift cosmology,hubbles_law redshift cosmology,,
+universe-cosmology__expansion__explorer__0,universe-cosmology/expansion,Định luật Hubble — v ~ d,hubbles_law redshift cosmology,hubbles_law redshift cosmology,,
+universe-cosmology__expansion__researcher__0,universe-cosmology/expansion,Metric expansion — FLRW (ý niệm),hubbles_law redshift cosmology,hubbles_law redshift cosmology,,
+universe-cosmology__dark-matter__beginner__0,universe-cosmology/dark-matter,Không phát sáng nhưng có hấp dẫn,dark_matter gravitational_lens galactic_halo,dark_matter gravitational_lens galactic_halo,,
+universe-cosmology__dark-matter__explorer__0,universe-cosmology/dark-matter,"Bằng chứng — quay thiên hà, thấu kính",dark_matter gravitational_lens galactic_halo,dark_matter gravitational_lens galactic_halo,,
+universe-cosmology__dark-matter__researcher__0,universe-cosmology/dark-matter,"Particle models — WIMP, axion (tổng quan)",dark_matter neutrino,dark_matter neutrino,,
+universe-cosmology__dark-energy__beginner__0,universe-cosmology/dark-energy,Làm vũ trụ giãn nhanh dần,cosmology hubbles_law redshift,cosmology hubbles_law redshift,,
+universe-cosmology__dark-energy__explorer__0,universe-cosmology/dark-energy,Quan sát — supernovae Ia,supernova redshift hubbles_law,supernova redshift hubbles_law,,
+universe-cosmology__dark-energy__researcher__0,universe-cosmology/dark-energy,Hằng số vũ trụ — ΛCDM,cosmology hubbles_law redshift,cosmology hubbles_law redshift,,
+universe-cosmology__fate-of-universe__beginner__0,universe-cosmology/fate-of-universe,"Kết thúc — nhiệt độ, giãn nở",cosmology big_bang,cosmology big_bang,,
+universe-cosmology__fate-of-universe__explorer__0,universe-cosmology/fate-of-universe,Kịch bản — Big Rip / Big Freeze (ý niệm),cosmology big_bang,cosmology big_bang,,
+universe-cosmology__fate-of-universe__researcher__0,universe-cosmology/fate-of-universe,"Thermodynamics — entropy, heat death (ý niệm)",cosmology absolute_zero kelvin,cosmology absolute_zero kelvin,,
+exoplanets-worlds__exoplanet-detection__beginner__0,exoplanets-worlds/exoplanet-detection,Transit là gì?,transit planet,transit planet,,
+exoplanets-worlds__exoplanet-detection__beginner__1,exoplanets-worlds/exoplanet-detection,Radial velocity — sao “lắc” nhẹ,radial_velocity doppler_effect barycenter,radial_velocity doppler_effect barycenter,,
+exoplanets-worlds__exoplanet-detection__beginner__2,exoplanets-worlds/exoplanet-detection,Tại sao khó chụp ảnh trực tiếp,luminosity telescope planet,luminosity telescope planet,,
+exoplanets-worlds__exoplanet-detection__explorer__0,exoplanets-worlds/exoplanet-detection,Độ lệch transit và kích thước hành tinh,transit planet,transit planet,,
+exoplanets-worlds__exoplanet-detection__explorer__1,exoplanets-worlds/exoplanet-detection,Đường cong RV và khối lượng tối thiểu,radial_velocity mass doppler_effect,radial_velocity mass doppler_effect,,
+exoplanets-worlds__exoplanet-detection__explorer__2,exoplanets-worlds/exoplanet-detection,Microlensing — phóng đại trọng lực,gravitational_lens,gravitational_lens,,
+exoplanets-worlds__exoplanet-detection__researcher__0,exoplanets-worlds/exoplanet-detection,False positive trong survey,transit binary_stars,transit binary_stars,,
+exoplanets-worlds__exoplanet-detection__researcher__1,exoplanets-worlds/exoplanet-detection,Mass–radius degeneracy,mass density,mass density,,
+exoplanets-worlds__exoplanet-detection__researcher__2,exoplanets-worlds/exoplanet-detection,Future: direct imaging với coronagraph,telescope infrared,telescope infrared,sc-jwst,sc-jwst
+exoplanets-worlds__habitable-zone__beginner__0,exoplanets-worlds/habitable-zone,Vùng HZ quanh sao giống Mặt Trời,extraterrestrial luminosity star,extraterrestrial luminosity star,planet-earth planet-venus planet-mars,planet-earth planet-venus planet-mars
+exoplanets-worlds__habitable-zone__beginner__1,exoplanets-worlds/habitable-zone,Sao đỏ và HZ gần hơn,dwarf_star luminosity,dwarf_star luminosity,,
+exoplanets-worlds__habitable-zone__beginner__2,exoplanets-worlds/habitable-zone,Nước lỏng — điều kiện cần chưa đủ,extraterrestrial atmosphere,extraterrestrial atmosphere,moon-europa moon-enceladus,moon-europa moon-enceladus
+exoplanets-worlds__habitable-zone__explorer__0,exoplanets-worlds/habitable-zone,Bức xạ sao mẹ và cân bằng năng lượng,luminosity albedo_feature atmosphere,luminosity albedo_feature atmosphere,,
+exoplanets-worlds__habitable-zone__explorer__1,exoplanets-worlds/habitable-zone,Tidal locking — một mặt luôn ngày,synchronous_rotation tidal_forces,synchronous_rotation tidal_forces,moon-luna,moon-luna
+exoplanets-worlds__habitable-zone__explorer__2,exoplanets-worlds/habitable-zone,Atmosphere greenhouse on exoplanets,greenhouse_effect atmosphere,greenhouse_effect atmosphere,planet-venus planet-earth,planet-venus planet-earth
+exoplanets-worlds__habitable-zone__researcher__0,exoplanets-worlds/habitable-zone,3D climate models (ý niệm),atmosphere greenhouse_effect,atmosphere greenhouse_effect,,
+exoplanets-worlds__habitable-zone__researcher__1,exoplanets-worlds/habitable-zone,False negatives in HZ,extraterrestrial tidal_heating,extraterrestrial tidal_heating,moon-europa moon-enceladus,moon-europa moon-enceladus
+exoplanets-worlds__habitable-zone__researcher__2,exoplanets-worlds/habitable-zone,"Biomarkers — O₂, CH₄ (cẩn trọng)",extraterrestrial spectroscopy atmosphere,extraterrestrial spectroscopy atmosphere,,
+exoplanets-worlds__exoplanet-atmospheres__beginner__0,exoplanets-worlds/exoplanet-atmospheres,Transmission spectrum khi transit,atmosphere absorption_spectrum spectroscopy transit,atmosphere absorption_spectrum spectroscopy transit,,
+exoplanets-worlds__exoplanet-atmospheres__beginner__1,exoplanets-worlds/exoplanet-atmospheres,Clouds và featureless spectrum,atmosphere absorption_spectrum spectroscopy transit,atmosphere absorption_spectrum spectroscopy transit,,
+exoplanets-worlds__exoplanet-atmospheres__beginner__2,exoplanets-worlds/exoplanet-atmospheres,Hot Jupiters — khí quyển nóng,jovian_planet atmosphere,jovian_planet atmosphere,,
+exoplanets-worlds__exoplanet-atmospheres__explorer__0,exoplanets-worlds/exoplanet-atmospheres,Retrieval — suy ngược thành phần,atmosphere absorption_spectrum spectroscopy transit,atmosphere absorption_spectrum spectroscopy transit,,
+exoplanets-worlds__exoplanet-atmospheres__explorer__1,exoplanets-worlds/exoplanet-atmospheres,Scattering vs absorption lines,atmosphere absorption_spectrum spectroscopy transit,atmosphere absorption_spectrum spectroscopy transit,,
+exoplanets-worlds__exoplanet-atmospheres__explorer__2,exoplanets-worlds/exoplanet-atmospheres,JWST và exoplanet atmospheres,infrared spectroscopy transit,infrared spectroscopy transit,sc-jwst,sc-jwst
+exoplanets-worlds__exoplanet-atmospheres__researcher__0,exoplanets-worlds/exoplanet-atmospheres,Degeneracy trong retrieval,atmosphere absorption_spectrum spectroscopy transit,atmosphere absorption_spectrum spectroscopy transit,,
+exoplanets-worlds__exoplanet-atmospheres__researcher__1,exoplanets-worlds/exoplanet-atmospheres,Photochemistry on hot worlds,atmosphere ultraviolet ionization,atmosphere ultraviolet ionization,,
+exoplanets-worlds__exoplanet-atmospheres__researcher__2,exoplanets-worlds/exoplanet-atmospheres,Bio-signatures vs false positives,atmosphere absorption_spectrum spectroscopy transit,atmosphere absorption_spectrum spectroscopy transit,,
+exoplanets-worlds__famous-exoplanets__beginner__0,exoplanets-worlds/famous-exoplanets,TRAPPIST-1 — hệ 7 hành tinh,transit dwarf_star terrestrial_planet,transit dwarf_star terrestrial_planet,,
+exoplanets-worlds__famous-exoplanets__beginner__1,exoplanets-worlds/famous-exoplanets,Proxima b — gần nhất,alpha_centauri dwarf_star radial_velocity,alpha_centauri dwarf_star radial_velocity,,
+exoplanets-worlds__famous-exoplanets__beginner__2,exoplanets-worlds/famous-exoplanets,Kepler-186f — trong HZ,planet transit terrestrial_planet,planet transit terrestrial_planet,,
+exoplanets-worlds__famous-exoplanets__explorer__0,exoplanets-worlds/famous-exoplanets,Compact systems vs Solar System,planet transit terrestrial_planet,planet transit terrestrial_planet,,
+exoplanets-worlds__famous-exoplanets__explorer__1,exoplanets-worlds/famous-exoplanets,Tidal effects in TRAPPIST-1,tidal_forces tidal_heating synchronous_rotation,tidal_forces tidal_heating synchronous_rotation,,
+exoplanets-worlds__famous-exoplanets__explorer__2,exoplanets-worlds/famous-exoplanets,RV follow-up of nearby stars,radial_velocity doppler_effect,radial_velocity doppler_effect,,
+exoplanets-worlds__famous-exoplanets__researcher__0,exoplanets-worlds/famous-exoplanets,Population statistics from Kepler,planet transit terrestrial_planet,planet transit terrestrial_planet,,
+exoplanets-worlds__famous-exoplanets__researcher__1,exoplanets-worlds/famous-exoplanets,Occurrence rate of Earth-size planets,planet transit terrestrial_planet,planet transit terrestrial_planet,,
+exoplanets-worlds__famous-exoplanets__researcher__2,exoplanets-worlds/famous-exoplanets,Future: LIFE / HabEx concepts,planet transit terrestrial_planet,planet transit terrestrial_planet,,
+exoplanets-worlds__exoplanet-formation__beginner__0,exoplanets-worlds/exoplanet-formation,Hot Jupiters — bất ngờ đầu tiên,accretion planetesimal disk jovian_planet,accretion planetesimal disk jovian_planet,,
+exoplanets-worlds__exoplanet-formation__beginner__1,exoplanets-worlds/exoplanet-formation,Super-Earths và mini-Neptunes,accretion planetesimal disk jovian_planet,accretion planetesimal disk jovian_planet,,
+exoplanets-worlds__exoplanet-formation__beginner__2,exoplanets-worlds/exoplanet-formation,Migration — hành tinh “di cư”,perturb orbit jovian_planet,perturb orbit jovian_planet,,
+exoplanets-worlds__exoplanet-formation__explorer__0,exoplanets-worlds/exoplanet-formation,Core accretion vs disk instability,accretion planetesimal disk jovian_planet,accretion planetesimal disk jovian_planet,,
+exoplanets-worlds__exoplanet-formation__explorer__1,exoplanets-worlds/exoplanet-formation,Pebbles accretion (ý niệm),accretion planetesimal disk jovian_planet,accretion planetesimal disk jovian_planet,,
+exoplanets-worlds__exoplanet-formation__explorer__2,exoplanets-worlds/exoplanet-formation,Metallicity và số lượng hành tinh,star planetesimal,star planetesimal,,
+exoplanets-worlds__exoplanet-formation__researcher__0,exoplanets-worlds/exoplanet-formation,N-body + hydrodynamics sims,accretion planetesimal disk jovian_planet,accretion planetesimal disk jovian_planet,,
+exoplanets-worlds__exoplanet-formation__researcher__1,exoplanets-worlds/exoplanet-formation,Observational tests of migration,accretion planetesimal disk jovian_planet,accretion planetesimal disk jovian_planet,,
+exoplanets-worlds__exoplanet-formation__researcher__2,exoplanets-worlds/exoplanet-formation,Planet–disk interaction,disk accretion perturb,disk accretion perturb,,
+space-exploration__rockets-launch__beginner__0,space-exploration/rockets-launch,Đẩy lên quỹ đạo — delta-v cơ bản,escape_velocity orbit gravity,escape_velocity orbit gravity,planet-earth,planet-earth
+space-exploration__rockets-launch__beginner__1,space-exploration/rockets-launch,Tầng tên lửa và booster tái sử dụng,newtons_third_law mass,newtons_third_law mass,,
+space-exploration__rockets-launch__beginner__2,space-exploration/rockets-launch,LEO vs GEO — quỹ đạo phổ biến,geosynchronous_orbit satellite orbit,geosynchronous_orbit satellite orbit,sc-iss,sc-iss
+space-exploration__rockets-launch__explorer__0,space-exploration/rockets-launch,Hohmann transfer (ý niệm),orbit ellipse perihelion aphelion,orbit ellipse perihelion aphelion,planet-mars,planet-mars
+space-exploration__rockets-launch__explorer__1,space-exploration/rockets-launch,Gravity assist,gravity orbit,gravity orbit,sc-voyager2 sc-cassini,sc-voyager2 sc-cassini
+space-exploration__rockets-launch__explorer__2,space-exploration/rockets-launch,Staging và hiệu suất nhiên liệu,newtons_third_law mass,newtons_third_law mass,,
+space-exploration__rockets-launch__researcher__0,space-exploration/rockets-launch,Launch window optimization,orbit orbital_period conjunction,orbit orbital_period conjunction,planet-mars,planet-mars
+space-exploration__rockets-launch__researcher__1,space-exploration/rockets-launch,Radiation belts và shielding,van_allen_belts radiation_belt magnetosphere,van_allen_belts radiation_belt magnetosphere,planet-earth,planet-earth
+space-exploration__rockets-launch__researcher__2,space-exploration/rockets-launch,"In-space propulsion (ion, nuclear)",ion newtons_third_law,ion newtons_third_law,sc-dawn sc-deep_space_1,sc-dawn sc-deep_space_1
+space-exploration__robotic-missions__beginner__0,space-exploration/robotic-missions,Voyager — thông điệp tới vì sao,heliopause heliosphere,heliopause heliosphere,sc-voyager1 sc-voyager2,sc-voyager1 sc-voyager2
+space-exploration__robotic-missions__beginner__1,space-exploration/robotic-missions,Mars rovers — Curiosity & Perseverance,terrestrial_planet crater,terrestrial_planet crater,sc-perseverance sc-ingenuity planet-mars,sc-perseverance sc-ingenuity planet-mars
+space-exploration__robotic-missions__beginner__2,space-exploration/robotic-missions,Juno tại Jupiter,magnetosphere aurora jovian_planet,magnetosphere aurora jovian_planet,sc-juno planet-jupiter,sc-juno planet-jupiter
+space-exploration__robotic-missions__explorer__0,space-exploration/robotic-missions,Power: RTG vs solar at distance,luminosity radiation,luminosity radiation,sc-juno sc-voyager1,sc-juno sc-voyager1
+space-exploration__robotic-missions__explorer__1,space-exploration/robotic-missions,Telecom delay và autonomy,astronomical_unit electromagnetic_radiation,astronomical_unit electromagnetic_radiation,sc-perseverance,sc-perseverance
+space-exploration__robotic-missions__explorer__2,space-exploration/robotic-missions,"Sample return — OSIRIS-REx, Hayabusa",asteroid carbonaceous_chondrite,asteroid carbonaceous_chondrite,sc-osiris_rex asteroid-bennu asteroid-itokawa,sc-osiris_rex asteroid-bennu asteroid-itokawa
+space-exploration__robotic-missions__researcher__0,space-exploration/robotic-missions,Planetary protection,extraterrestrial,extraterrestrial,planet-mars moon-europa,planet-mars moon-europa
+space-exploration__robotic-missions__researcher__1,space-exploration/robotic-missions,Fault tolerance on long missions,cosmic_ray radiation,cosmic_ray radiation,sc-voyager1 sc-cassini,sc-voyager1 sc-cassini
+space-exploration__robotic-missions__researcher__2,space-exploration/robotic-missions,AI planning for rovers,terrestrial_planet,terrestrial_planet,sc-perseverance planet-mars,sc-perseverance planet-mars
+space-exploration__human-spaceflight__beginner__0,space-exploration/human-spaceflight,ISS — phòng lab quỹ đạo,satellite orbit,satellite orbit,sc-iss,sc-iss
+space-exploration__human-spaceflight__beginner__1,space-exploration/human-spaceflight,Artemis — trở lại Mặt Trăng,orbit mare,orbit mare,sc-artemis1 sc-artemis2 moon-luna,sc-artemis1 sc-artemis2 moon-luna
+space-exploration__human-spaceflight__beginner__2,space-exploration/human-spaceflight,Spacesuit và môi trường chân không,atmosphere radiation bar,atmosphere radiation bar,,
+space-exploration__human-spaceflight__explorer__0,space-exploration/human-spaceflight,Microgravity effects on body,gravity satellite,gravity satellite,sc-iss,sc-iss
+space-exploration__human-spaceflight__explorer__1,space-exploration/human-spaceflight,Life support loops,atmosphere,atmosphere,sc-iss,sc-iss
+space-exploration__human-spaceflight__explorer__2,space-exploration/human-spaceflight,Re-entry heat shield,atmosphere escape_velocity,atmosphere escape_velocity,sc-artemis1,sc-artemis1
+space-exploration__human-spaceflight__researcher__0,space-exploration/human-spaceflight,Radiation risk for Mars crew,cosmic_ray solar_flare radiation,cosmic_ray solar_flare radiation,planet-mars,planet-mars
+space-exploration__human-spaceflight__researcher__1,space-exploration/human-spaceflight,Closed-loop ECLSS,atmosphere,atmosphere,sc-iss,sc-iss
+space-exploration__human-spaceflight__researcher__2,space-exploration/human-spaceflight,Human factors in long duration flight,gravity,gravity,sc-iss,sc-iss
+space-exploration__space-telescopes__beginner__0,space-exploration/space-telescopes,Hubble — ảnh icon,telescope visible_light ultraviolet,telescope visible_light ultraviolet,sc-hubble,sc-hubble
+space-exploration__space-telescopes__beginner__1,space-exploration/space-telescopes,JWST — hồng ngoại sâu,infrared telescope lagrange_point,infrared telescope lagrange_point,sc-jwst,sc-jwst
+space-exploration__space-telescopes__beginner__2,space-exploration/space-telescopes,Tại sao phải đưa kính lên không gian,atmosphere electromagnetic_spectrum,atmosphere electromagnetic_spectrum,sc-hubble,sc-hubble
+space-exploration__space-telescopes__explorer__0,space-exploration/space-telescopes,Angular resolution và mirror size,aperture arc_second,aperture arc_second,sc-hubble sc-jwst,sc-hubble sc-jwst
+space-exploration__space-telescopes__explorer__1,space-exploration/space-telescopes,Cooling for IR telescopes,infrared kelvin,infrared kelvin,sc-jwst,sc-jwst
+space-exploration__space-telescopes__explorer__2,space-exploration/space-telescopes,Gaia — astrometry từ không gian,parallax proper_motion,parallax proper_motion,,
+space-exploration__space-telescopes__researcher__0,space-exploration/space-telescopes,Wavefront control on JWST,telescope infrared,telescope infrared,sc-jwst,sc-jwst
+space-exploration__space-telescopes__researcher__1,space-exploration/space-telescopes,Future: LUVOIR / Habitable Worlds Observatory,telescope extraterrestrial,telescope extraterrestrial,,
+space-exploration__space-telescopes__researcher__2,space-exploration/space-telescopes,Synergy ground + space,telescope atmosphere,telescope atmosphere,,
+space-exploration__future-exploration__beginner__0,space-exploration/future-exploration,Mặt Trăng là bước đệm,escape_velocity orbit,escape_velocity orbit,moon-luna sc-artemis1,moon-luna sc-artemis1
+space-exploration__future-exploration__beginner__1,space-exploration/future-exploration,Mars — thách thức chính,atmosphere terrestrial_planet,atmosphere terrestrial_planet,planet-mars,planet-mars
+space-exploration__future-exploration__beginner__2,space-exploration/future-exploration,Tiểu hành tinh và tài nguyên,asteroid main_belt iron_meteorite,asteroid main_belt iron_meteorite,asteroid-psyche sc-psyche,asteroid-psyche sc-psyche
+space-exploration__future-exploration__explorer__0,space-exploration/future-exploration,In-situ resource utilization,mare terrestrial_planet,mare terrestrial_planet,moon-luna planet-mars,moon-luna planet-mars
+space-exploration__future-exploration__explorer__1,space-exploration/future-exploration,Swarm satellites,satellite,satellite,,
+space-exploration__future-exploration__explorer__2,space-exploration/future-exploration,Commercial launch market,satellite geosynchronous_orbit,satellite geosynchronous_orbit,,
+space-exploration__future-exploration__researcher__0,space-exploration/future-exploration,Interstellar probes — Breakthrough Starshot,alpha_centauri light_year,alpha_centauri light_year,,
+space-exploration__future-exploration__researcher__1,space-exploration/future-exploration,Ethics of planetary settlement,extraterrestrial,extraterrestrial,planet-mars,planet-mars
+space-exploration__future-exploration__researcher__2,space-exploration/future-exploration,International governance in space,satellite,satellite,,

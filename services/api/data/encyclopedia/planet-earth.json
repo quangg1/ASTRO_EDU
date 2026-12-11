@@ -1,0 +1,181 @@
+{
+  "id": "planet-earth",
+  "titleVi": "Trái Đất",
+  "titleEn": "Earth",
+  "kickerVi": "Hành tinh duy nhất ta biết có sự sống",
+  "leadVi": "Trái Đất là hành tinh đá lớn nhất và đặc nhất Hệ Mặt Trời, nơi duy nhất có nước lỏng ổn định trên bề mặt. Từ trường, khí quyển và Mặt Trăng cùng giữ cho nó dễ sống suốt hàng tỷ năm.",
+  "facts": {
+    "kind": "terrestrial",
+    "diameterKm": 12756,
+    "massE24Kg": 5.97,
+    "densityKgM3": 5514,
+    "gravityMS2": 9.8,
+    "escapeKmS": 11.2,
+    "rotationHours": 23.9,
+    "dayHours": 24,
+    "distanceMkm": 149.6,
+    "perihelionMkm": 147.1,
+    "aphelionMkm": 152.1,
+    "orbitalPeriodDays": 365.2,
+    "orbitalVelocityKmS": 29.8,
+    "inclinationDeg": 0,
+    "eccentricity": 0.017,
+    "obliquityDeg": 23.4,
+    "meanTempC": 15,
+    "surfacePressureBar": 1,
+    "moons": { "count": 1, "atLeast": false, "asOf": 2025 },
+    "rings": false,
+    "globalMagneticField": true,
+    "atmosphereVi": "N₂ 78%, O₂ 21%, Ar 0,9%, hơi nước, CO₂ ~0,04%"
+  },
+  "sections": {
+    "beginner": [
+      {
+        "heading": "Ngày và năm",
+        "paragraphs": [
+          "Trái Đất tự quay quanh trục một vòng mỗi ngày, nên ta thấy Mặt Trời mọc ở đông và lặn ở tây. Đồng thời nó đi một vòng quanh Mặt Trời mất khoảng 365,25 ngày — đó là một năm; phần lẻ 1/4 ngày là lý do có năm nhuận.",
+          "Khoảng cách trung bình tới Mặt Trời, gần 150 triệu km, được dùng làm thước đo trong thiên văn: 1 đơn vị thiên văn (AU)."
+        ],
+        "conceptIds": ["rotation", "orbit", "astronomical_unit"]
+      },
+      {
+        "heading": "Vì sao có mùa",
+        "paragraphs": [
+          "Trục Trái Đất nghiêng khoảng 23,4°. Khi bán cầu Bắc nghiêng về phía Mặt Trời, nắng chiếu gần thẳng đứng hơn và ngày dài hơn — đó là mùa hè ở bán cầu Bắc, còn bán cầu Nam đang mùa đông.",
+          "Mùa không phải do khoảng cách: Trái Đất thật ra ở gần Mặt Trời nhất vào đầu tháng 1, giữa mùa đông của bán cầu Bắc."
+        ],
+        "conceptIds": ["obliquity", "axial_inclination", "hemisphere", "perihelion"]
+      }
+    ],
+    "explorer": [
+      {
+        "heading": "Lá chắn từ trường",
+        "paragraphs": [
+          "Sắt lỏng chuyển động trong lõi ngoài tạo ra từ trường toàn cầu. Từ quyển làm lệch phần lớn gió Mặt Trời và giữ lại hạt tích điện trong các vành đai Van Allen.",
+          "Khi bão Mặt Trời mạnh, hạt tích điện đổ xuống vùng gần cực và làm khí quyển phát sáng — cực quang. Không có lá chắn này, gió Mặt Trời có thể bào mòn khí quyển như đã xảy ra với Sao Hỏa."
+        ],
+        "conceptIds": ["magnetosphere", "magnetic_field", "van_allen_belts", "aurora", "solar_wind"]
+      },
+      {
+        "heading": "Mặt Trăng và thủy triều",
+        "paragraphs": [
+          "Lực hấp dẫn của Mặt Trăng kéo phần nước gần nó và phần xa nó khác nhau, tạo hai chỗ phồng — mỗi ngày phần lớn bờ biển có hai lần nước lớn.",
+          "Ma sát thủy triều làm Trái Đất quay chậm dần (ngày dài thêm khoảng 2 mili giây mỗi thế kỷ), còn Mặt Trăng lùi xa khoảng 3,8 cm mỗi năm."
+        ],
+        "conceptIds": ["tidal_forces", "gravity", "satellite"]
+      }
+    ],
+    "researcher": [
+      {
+        "heading": "Kiến tạo mảng và chiếc điều nhiệt carbon",
+        "paragraphs": [
+          "Vỏ Trái Đất chia thành các mảng trôi vài cm mỗi năm. Ở đới hút chìm, đá carbonat bị kéo xuống lớp phủ; núi lửa trả CO₂ lại khí quyển. Phong hóa đá silicat nhanh hơn khi trời ấm, rút CO₂ nhiều hơn — một vòng phản hồi giữ khí hậu trong khoảng nước lỏng suốt hàng tỷ năm.",
+          "Trái Đất là hành tinh duy nhất được biết có kiến tạo mảng đang hoạt động; Sao Kim, thiếu nước, không có chiếc điều nhiệt này."
+        ],
+        "conceptIds": ["tectonic", "subduction", "greenhouse_effect", "volcano"]
+      },
+      {
+        "heading": "Chu kỳ Milankovitch",
+        "paragraphs": [
+          "Độ nghiêng trục dao động giữa khoảng 22,1° và 24,5° (chu kỳ ~41.000 năm), trục tiến động (~26.000 năm) và độ dẹt quỹ đạo thay đổi (~100.000 năm). Chúng phân bố lại ánh nắng theo mùa và vĩ độ, nhịp theo các kỷ băng hà.",
+          "Mặt Trăng lớn giữ độ nghiêng ổn định; không có nó, mô phỏng cho thấy trục Trái Đất có thể dao động hỗn loạn như Sao Hỏa."
+        ],
+        "conceptIds": ["precession", "obliquity", "perturb"]
+      }
+    ]
+  },
+  "checks": {
+    "beginner": [
+      {
+        "id": "earth-b1",
+        "question": "Nguyên nhân chính tạo ra các mùa trên Trái Đất là gì?",
+        "options": ["Khoảng cách tới Mặt Trời thay đổi", "Trục Trái Đất nghiêng so với mặt phẳng quỹ đạo", "Mặt Trăng che bớt ánh nắng", "Mặt Trời nóng lên rồi nguội đi"],
+        "answer": 1,
+        "explanation": "Trục nghiêng 23,4° làm góc chiếu và độ dài ngày thay đổi theo mùa; Trái Đất còn gần Mặt Trời nhất vào tháng 1.",
+        "conceptId": "obliquity"
+      },
+      {
+        "id": "earth-b2",
+        "question": "1 đơn vị thiên văn (AU) là gì?",
+        "options": ["Bán kính Trái Đất", "Khoảng cách Trái Đất – Mặt Trăng", "Khoảng cách trung bình Trái Đất – Mặt Trời", "Quãng đường ánh sáng đi trong một năm"],
+        "answer": 2,
+        "explanation": "1 AU ≈ 149,6 triệu km — khoảng cách trung bình từ Trái Đất tới Mặt Trời.",
+        "conceptId": "astronomical_unit"
+      },
+      {
+        "id": "earth-b3",
+        "question": "Vì sao cứ bốn năm lại có một năm nhuận?",
+        "options": ["Vì một năm dài khoảng 365,25 ngày", "Vì Trái Đất quay nhanh dần", "Vì Mặt Trăng kéo dài tháng 2", "Vì quỹ đạo là hình tròn"],
+        "answer": 0,
+        "explanation": "Phần lẻ 1/4 ngày mỗi năm cộng lại thành một ngày sau bốn năm.",
+        "conceptId": "orbit"
+      }
+    ],
+    "explorer": [
+      {
+        "id": "earth-e1",
+        "question": "Cực quang xuất hiện chủ yếu ở đâu và vì sao?",
+        "options": ["Ở xích đạo, vì nắng mạnh nhất", "Gần hai cực, nơi đường sức từ dẫn hạt tích điện xuống khí quyển", "Ở mọi nơi vào ban đêm", "Trên biển, do phản xạ ánh trăng"],
+        "answer": 1,
+        "explanation": "Hạt từ gió Mặt Trời theo đường sức từ đổ xuống vùng cực và kích thích khí quyển phát sáng.",
+        "conceptId": "aurora"
+      },
+      {
+        "id": "earth-e2",
+        "question": "Vì sao mỗi ngày phần lớn bờ biển có hai lần nước lớn?",
+        "options": ["Mặt Trăng tạo hai chỗ phồng: phía gần và phía xa nó", "Mặt Trời mọc và lặn", "Gió đổi chiều hai lần mỗi ngày", "Trái Đất rung hai lần mỗi ngày"],
+        "answer": 0,
+        "explanation": "Lực hấp dẫn khác nhau giữa hai phía tạo hai chỗ phồng; Trái Đất quay qua cả hai trong một ngày.",
+        "conceptId": "tidal_forces"
+      },
+      {
+        "id": "earth-e3",
+        "question": "Từ trường Trái Đất sinh ra ở đâu?",
+        "options": ["Trong lớp vỏ đá", "Trong khí quyển", "Do sắt lỏng chuyển động trong lõi ngoài", "Do Mặt Trăng"],
+        "answer": 2,
+        "explanation": "Dòng sắt lỏng dẫn điện trong lõi ngoài hoạt động như một máy phát (dynamo).",
+        "conceptId": "magnetic_field"
+      }
+    ],
+    "researcher": [
+      {
+        "id": "earth-r1",
+        "question": "Khi khí hậu ấm lên, phong hóa đá silicat tác động thế nào lên CO₂?",
+        "options": ["Giải phóng thêm CO₂", "Rút CO₂ khỏi khí quyển nhanh hơn", "Không ảnh hưởng", "Biến CO₂ thành O₂"],
+        "answer": 1,
+        "explanation": "Phong hóa mạnh hơn khi ấm, nhốt CO₂ vào carbonat — phản hồi âm làm khí hậu ổn định.",
+        "conceptId": "greenhouse_effect"
+      },
+      {
+        "id": "earth-r2",
+        "question": "Chu kỳ khoảng 26.000 năm trong các chu kỳ Milankovitch là của hiện tượng nào?",
+        "options": ["Độ dẹt quỹ đạo", "Tiến động trục quay", "Chu kỳ vết đen Mặt Trời", "Mặt Trăng lùi xa"],
+        "answer": 1,
+        "explanation": "Trục Trái Đất vẽ một hình nón trong khoảng 26.000 năm — tiến động.",
+        "conceptId": "precession"
+      },
+      {
+        "id": "earth-r3",
+        "question": "Ở đới hút chìm, điều gì xảy ra?",
+        "options": ["Hai mảng tách xa nhau", "Một mảng chìm xuống dưới mảng kia vào lớp phủ", "Hai mảng trượt ngang qua nhau", "Mảng tan chảy hoàn toàn trên bề mặt"],
+        "answer": 1,
+        "explanation": "Mảng đặc hơn chìm xuống lớp phủ, mang theo nước và carbonat.",
+        "conceptId": "subduction"
+      }
+    ]
+  },
+  "timeline": [
+    { "year": -240, "kind": "observation", "textVi": "Eratosthenes ước tính chu vi Trái Đất từ bóng nắng ở Syene và Alexandria." },
+    { "year": 1543, "kind": "theory", "textVi": "Copernicus công bố mô hình nhật tâm: Trái Đất là một hành tinh quay quanh Mặt Trời." },
+    { "year": 1851, "kind": "observation", "textVi": "Con lắc Foucault ở Paris chứng minh trực tiếp Trái Đất tự quay." },
+    { "year": 1958, "kind": "discovery", "textVi": "Vệ tinh Explorer 1 phát hiện các vành đai bức xạ Van Allen." },
+    { "year": 1968, "kind": "observation", "textVi": "Phi hành đoàn Apollo 8 chụp ảnh 'Earthrise' — Trái Đất mọc trên đường chân trời Mặt Trăng." },
+    { "year": 1990, "kind": "observation", "textVi": "Voyager 1 chụp 'Chấm xanh nhạt' từ khoảng cách khoảng 6 tỷ km.", "entityId": "sc-voyager1" },
+    { "year": 2015, "kind": "mission", "textVi": "DSCOVR bắt đầu chụp toàn bộ mặt ban ngày của Trái Đất từ điểm Lagrange L1.", "entityId": "sc-dscovr" }
+  ],
+  "sources": [
+    { "label": "NASA NSSDC — Earth Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" },
+    { "label": "NASA Science — Earth", "url": "https://science.nasa.gov/earth/" }
+  ],
+  "updatedAt": "2026-12-11"
+}

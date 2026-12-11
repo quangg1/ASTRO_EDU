@@ -35,7 +35,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 | `/courses/[slug]/learn/[lessonSlug]` | 26 | courses | /api/courses, /api/tutorials | — |
 | `/courses/[slug]/learn` | 17 | courses | /api/courses, /api/tutorials | — |
 | `/courses/[slug]` | 44 | courses | /api/courses, /api/tutorials | — |
-| `/courses` | 621 | courses | /api/courses, /api/tutorials | MISSING |
+| `/courses` | 536 | courses | /api/courses, /api/tutorials | MISSING |
 | `/dashboard/moderate` | 414 | auth | /api/admin | MISSING |
 | `/dashboard` | 541 | astronomy-calendar, auth, learning-path, onboarding, rewards | /api/admin, /api/astronomy-calendar, /api/concepts, /api/gems, /api/learning-path, /api/onboarding, /api/showcase | MISSING |
 | `/dashboard/saved` | 10 | saved | /api/users | — |
@@ -71,7 +71,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 | `/tutorial/[moduleId]/[nodeId]` | 25 | learning-path | /api/concepts, /api/learning-path | — |
 | `/tutorial/[moduleId]` | 23 | learning-path | /api/concepts, /api/learning-path | — |
 | `/tutorial/knowledge-map` | 31 | — | — | — |
-| `/tutorial` | 16 | learning-path | /api/concepts, /api/learning-path | — |
+| `/tutorial` | 19 | learning-path | /api/concepts, /api/learning-path | — |
 | `/users/[id]` | 326 | auth, messages, rewards, users | /api/admin, /api/gems, /api/messages, /api/showcase, /api/users | — |
 
 ## Detail
@@ -322,7 +322,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 ### `/courses`
 
-- **page:** `src/app/courses/page.tsx` (621 lines)
+- **page:** `src/app/courses/page.tsx` (536 lines)
 - **features:** `courses`
 - **entry:** `@/features/courses/public`
 - **api paths (sampled):** `/analytics`, `/announcements`, `/announcements/`, `/assignment/`, `/attempts`, `/attempts/`, `/attempts/active`, `/categories`, `/checkpoint`, `/cohort/`, `/cohorts`, `/cohorts/enroll`
@@ -617,7 +617,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 ### `/tutorial`
 
-- **page:** `src/app/tutorial/page.tsx` (16 lines)
+- **page:** `src/app/tutorial/page.tsx` (19 lines)
 - **features:** `learning-path`
 - **entry:** `@/features/learning-path/public`
 - **api paths (sampled):** `/concepts`, `/editor`, `/editor/generate-quiz`, `/learning-path`, `/lessons/`, `/recall-quiz`, `/recall-quiz/submit`

@@ -16,6 +16,8 @@ const courseSceneLessons = require('../../courses/services/courseSceneLessonServ
 const catalogService = require('../../content3d/services/showcaseCatalogService');
 const astronomyEvents = require('../../astronomy-calendar/services/astronomyEventService');
 const communityRead = require('../../community/services/communityReadService');
+const encyclopedia = require('../../encyclopedia/services/encyclopediaService');
+const surfaceAnchors = require('../../anchors/services/anchorService');
 const { knowledgeEdgeRepository } = require('../repositories/knowledgeEdgeRepository');
 const { buildGraphFromSources } = require('../lib/buildGraphFromSources');
 
@@ -43,7 +45,7 @@ async function safe(label, fn, fallback) {
 }
 
 async function loadSources() {
-  const [concepts, published, bundle, courseLessons, events, posts, storedEdges] = await Promise.all([
+  const [concepts, published, bundle, courseLessons, events, posts, storedEdges, articles, anchors] = await Promise.all([
     safe('concepts', () => conceptService.listPublishedConcepts(), []),
     safe('learning-path', () => learningPathContent.getPublishedPath({ userRole: null }), { modules: [] }),
     safe('catalog', () => catalogService.getBundle(), null),
@@ -51,6 +53,8 @@ async function loadSources() {
     safe('events', () => astronomyEvents.listUpcomingPublished({ limit: 60 }), []),
     safe('posts', () => communityRead.listLessonDiscussionPosts({ limit: 2000 }), []),
     safe('edges', () => knowledgeEdgeRepository.listAll(), []),
+    safe('encyclopedia', () => encyclopedia.listForGraph(), []),
+    safe('anchors', () => surfaceAnchors.listAllPublished(), []),
   ]);
   // Catalog chưa seed trong DB thì dùng bản sao gọn trong repo (client cũng dựng cảnh từ bản này).
   const entities = bundle?.catalog?.length
@@ -73,6 +77,8 @@ async function loadSources() {
     })),
     posts,
     storedEdges,
+    articles,
+    anchors,
   };
 }
 

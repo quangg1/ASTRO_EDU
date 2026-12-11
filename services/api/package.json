@@ -25,7 +25,10 @@
     "cleanup:assignment-staging": "node features/courses/workers/cleanupOrphanUploads.js",
     "index:lp-rag": "node scripts/index-lp-lessons-rag.js",
     "rag:reindex-full": "node scripts/rebuild-project-rag.js",
-    "graph:backfill": "node scripts/graph-backfill.js"
+    "graph:backfill": "node scripts/graph-backfill.js",
+    "encyclopedia:seed": "node scripts/encyclopedia-seed.js",
+    "anchors:seed": "node scripts/anchors-seed.js",
+    "anchors:media": "node scripts/anchors-media.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1009.0",

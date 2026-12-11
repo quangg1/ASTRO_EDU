@@ -13,6 +13,7 @@ import type {
   AgentSessionSummary,
   LearnerSnapshot,
   SessionContext,
+  SpacedReviewLesson,
 } from '../types'
 
 const GUEST_KEY = 'galaxies_agent_guest_session'
@@ -295,25 +296,14 @@ export async function postAgentQuizOutcome(body: {
 }
 
 export async function fetchSpacedReviewDue(limit = 5): Promise<{
-  dueLessons: Array<{
-    lessonId: string
-    title: string
-    moduleId?: string
-    nodeId?: string
-    dueReason?: string
-  }>
+  dueLessons: SpacedReviewLesson[]
   totalDue: number
 } | null> {
   if (!hasClientSession()) return null
   const res = await fetch(`${getAgentApiBase()}/spaced-review?limit=${limit}`, agentFetchInit({}))
   if (!res.ok) return null
   const data = (await res.json()) as {
-    dueLessons?: Array<{
-      lessonId: string
-      title: string
-      moduleId?: string
-      nodeId?: string
-    }>
+    dueLessons?: SpacedReviewLesson[]
     totalDue?: number
   }
   return {

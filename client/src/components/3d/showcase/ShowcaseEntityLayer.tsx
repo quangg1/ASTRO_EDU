@@ -243,7 +243,10 @@ export function ShowcaseEntityLayer({
   selectedPlanetName,
   systemFocusMode = false,
   orbitEntities = SHOWCASE_ORBIT_ENTITIES,
+  activeSurfaceSlot,
 }: {
+  /** Gắn lên bề mặt thiên thể đang focus (marker địa danh) — chỉ entity `activeItemId` nhận. */
+  activeSurfaceSlot?: (radius: number) => React.ReactNode
   planetPositionsRef: React.MutableRefObject<THREE.Vector3[]>
   activeItemId?: string | null
   visible: boolean
@@ -625,6 +628,7 @@ export function ShowcaseEntityLayer({
             revealAlpha={revealAlpha}
             satelliteLayout={satelliteLayout}
             systemFocusMode={systemFocusMode}
+            surfaceSlot={entity.id === activeItemId ? activeSurfaceSlot : undefined}
           />
         </Suspense>
         </AssetBoundary>
@@ -937,7 +941,9 @@ function ShowcaseEntityRow({
   revealAlpha,
   satelliteLayout,
   systemFocusMode = false,
+  surfaceSlot,
 }: {
+  surfaceSlot?: (radius: number) => React.ReactNode
   entity: ShowcaseOrbitEntity
   tier: EntityLodTier
   showLabel: boolean
@@ -1112,6 +1118,7 @@ function ShowcaseEntityRow({
             visualOpacity={rowRevealAlpha}
             skipDistanceBasedScale={systemFocusMode && active && isSatelliteAroundPlanet}
             onSelect={() => onSelectEntity?.(entity.id)}
+            surfaceSlot={surfaceSlot}
           />
         )}
         {showLabel ? (

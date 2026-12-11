@@ -7,8 +7,10 @@ import { z } from 'zod';
  *   path:<moduleId>                 path:<moduleId>/<nodeId>
  *   event:<eventId>                 post:<postId>
  *   small-body:<number|name>        constellation:<id>       stage:<id>
+ *   article:<entityId>              (bài bách khoa của một thiên thể)
+ *   anchor:<bodyId>/<anchorId>      (điểm neo trên bề mặt, vd. anchor:planet-mars/jezero)
  */
-export declare const URN_KINDS: readonly ["entity", "concept", "lesson", "path", "event", "post", "small-body", "constellation", "stage"];
+export declare const URN_KINDS: readonly ["entity", "article", "anchor", "concept", "lesson", "path", "event", "post", "small-body", "constellation", "stage"];
 export type UrnKind = (typeof URN_KINDS)[number];
 export type ParsedUrn = {
     kind: UrnKind;
@@ -22,6 +24,8 @@ export declare const UrnSchema: z.ZodEffects<z.ZodString, string, string>;
 /** Các dạng hay dùng — tránh tự ghép chuỗi ở nhiều nơi. */
 export declare const urn: {
     entity: (id: string) => string;
+    article: (id: string) => string;
+    anchor: (bodyId: string, anchorId: string) => string;
     concept: (id: string) => string;
     lpLesson: (lessonId: string) => string;
     courseLesson: (courseSlug: string, lessonSlug: string) => string;

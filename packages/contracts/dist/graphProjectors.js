@@ -8,6 +8,8 @@ exports.projectCatalog = projectCatalog;
 exports.matchConceptHints = matchConceptHints;
 exports.projectCourseLessons = projectCourseLessons;
 exports.projectCalendarEvents = projectCalendarEvents;
+exports.projectAnchors = projectAnchors;
+exports.projectArticles = projectArticles;
 exports.projectPosts = projectPosts;
 exports.projectStoredEdges = projectStoredEdges;
 exports.mergeProjections = mergeProjections;
@@ -345,6 +347,69 @@ function projectCalendarEvents(events) {
         }
         for (const cid of exports.EVENT_TYPE_CONCEPTS[str(ev.type)] ?? []) {
             edges.push(edge(self, urn_1.urn.concept(cid), 'illustrates', 'derived', 0.8));
+        }
+    }
+    return { nodes, edges };
+}
+/** Điểm neo: partOf → thiên thể, explains → concept, visitedBy → tàu, relatedTo → bài bách khoa. */
+function projectAnchors(anchors) {
+    const nodes = [];
+    const edges = [];
+    for (const a of anchors ?? []) {
+        const bodyId = str(a?.bodyId);
+        const self = safeUrn(() => urn_1.urn.anchor(bodyId, str(a?.id)));
+        if (!self)
+            continue;
+        nodes.push({ urn: self, kind: 'anchor', title: str(a.titleVi) || str(a.id), subtitle: str(a.blurbVi) || 'Địa danh' });
+        edges.push(edge(self, urn_1.urn.entity(bodyId), 'partOf', 'curated', 1));
+        const taught = new Set([...ids(a.conceptIds), ...(a.checks ?? []).map((c) => str(c?.conceptId)).filter(Boolean)]);
+        for (const cid of taught) {
+            const to = safeUrn(() => urn_1.urn.concept(cid));
+            if (to)
+                edges.push(edge(self, to, 'explains', 'curated', 0.9));
+        }
+        for (const mission of ids(a.missionEntityIds)) {
+            const to = safeUrn(() => urn_1.urn.entity(mission));
+            if (to)
+                edges.push(edge(self, to, 'visitedBy', 'curated', 1));
+        }
+        const articleId = str(a.article?.id);
+        if (articleId) {
+            const to = safeUrn(() => urn_1.urn.article(articleId));
+            if (to)
+                edges.push(edge(self, to, 'relatedTo', 'curated', 0.8));
+        }
+    }
+    return { nodes, edges };
+}
+/** Bài bách khoa: about → thiên thể cùng id, explains → concept được dạy/kiểm tra trong bài. */
+function projectArticles(articles) {
+    const nodes = [];
+    const edges = [];
+    for (const a of articles ?? []) {
+        const id = str(a?.id);
+        const self = safeUrn(() => urn_1.urn.article(id));
+        if (!self)
+            continue;
+        nodes.push({ urn: self, kind: 'article', title: str(a.titleVi) || id, subtitle: str(a.kickerVi) || 'Bách khoa' });
+        edges.push(edge(self, urn_1.urn.entity(id), 'about', 'curated', 1));
+        const taught = new Map();
+        for (const list of Object.values(a.sections ?? {})) {
+            for (const s of list ?? [])
+                for (const c of ids(s?.conceptIds))
+                    taught.set(c, Math.max(taught.get(c) ?? 0, 0.9));
+        }
+        for (const list of Object.values(a.checks ?? {})) {
+            for (const q of list ?? []) {
+                const c = str(q?.conceptId);
+                if (c)
+                    taught.set(c, 1);
+            }
+        }
+        for (const [cid, w] of taught) {
+            const to = safeUrn(() => urn_1.urn.concept(cid));
+            if (to)
+                edges.push(edge(self, to, 'explains', 'curated', w));
         }
     }
     return { nodes, edges };

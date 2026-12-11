@@ -8,9 +8,13 @@ import { z } from 'zod'
  *   path:<moduleId>                 path:<moduleId>/<nodeId>
  *   event:<eventId>                 post:<postId>
  *   small-body:<number|name>        constellation:<id>       stage:<id>
+ *   article:<entityId>              (bài bách khoa của một thiên thể)
+ *   anchor:<bodyId>/<anchorId>      (điểm neo trên bề mặt, vd. anchor:planet-mars/jezero)
  */
 export const URN_KINDS = [
   'entity',
+  'article',
+  'anchor',
   'concept',
   'lesson',
   'path',
@@ -42,6 +46,7 @@ export function parseUrn(raw: unknown): ParsedUrn | null {
   const id = value.slice(cut + 1)
   if (!isUrnKind(kind) || !ID_PATTERN.test(id)) return null
   if (kind === 'lesson' && !/^(lp:|course:[^/]+\/).+/.test(id)) return null
+  if (kind === 'anchor' && !/^[^/]+\/[^/]+$/.test(id)) return null
   return { kind, id, urn: `${kind}:${id}` }
 }
 
@@ -56,6 +61,8 @@ export const UrnSchema = z.string().refine((v) => parseUrn(v) !== null, { messag
 /** Các dạng hay dùng — tránh tự ghép chuỗi ở nhiều nơi. */
 export const urn = {
   entity: (id: string) => formatUrn('entity', id),
+  article: (id: string) => formatUrn('article', id),
+  anchor: (bodyId: string, anchorId: string) => formatUrn('anchor', `${bodyId}/${anchorId}`),
   concept: (id: string) => formatUrn('concept', id),
   lpLesson: (lessonId: string) => formatUrn('lesson', `lp:${lessonId}`),
   courseLesson: (courseSlug: string, lessonSlug: string) => formatUrn('lesson', `course:${courseSlug}/${lessonSlug}`),
@@ -77,6 +84,12 @@ export function defaultUrnHref(raw: string): string | null {
   switch (kind) {
     case 'entity':
       return id === 'sun' ? '/explore' : `/explore?entity=${enc(id)}`
+    case 'article':
+      return `/encyclopedia/${enc(id)}`
+    case 'anchor': {
+      const [bodyId, anchorId] = id.split('/')
+      return `/explore?entity=${enc(bodyId)}&anchor=${enc(anchorId)}`
+    }
     case 'concept':
       return `/tutorial/knowledge-map?c=${enc(id)}`
     case 'lesson': {

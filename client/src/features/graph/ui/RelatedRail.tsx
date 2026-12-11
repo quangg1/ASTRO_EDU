@@ -5,7 +5,9 @@ import { useState, type ComponentType } from 'react'
 import {
   BookOpen,
   CalendarDays,
+  Library,
   Lightbulb,
+  MapPin,
   MessagesSquare,
   Orbit,
   Route,
@@ -18,6 +20,8 @@ import type { NeighborGroup, NeighborItem, UrnKind } from '@galaxies/contracts'
 import { useRelated } from '../hooks/useRelated'
 
 const KIND_ICON: Record<UrnKind, ComponentType<{ className?: string }>> = {
+  article: Library,
+  anchor: MapPin,
   lesson: BookOpen,
   concept: Lightbulb,
   entity: Orbit,
@@ -30,6 +34,8 @@ const KIND_ICON: Record<UrnKind, ComponentType<{ className?: string }>> = {
 }
 
 const KIND_TONE: Record<UrnKind, string> = {
+  article: 'text-rose-300',
+  anchor: 'text-orange-300',
   lesson: 'text-cyan-300',
   concept: 'text-amber-300',
   entity: 'text-violet-300',

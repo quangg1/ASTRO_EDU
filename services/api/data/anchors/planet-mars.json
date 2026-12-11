@@ -1,0 +1,445 @@
+{
+  "bodyId": "planet-mars",
+  "noteVi": "Toạ độ planetocentric, kinh độ đông dương (−180..180) theo USGS/IAU.",
+  "anchors": [
+    {
+      "id": "olympus-mons",
+      "bodyId": "planet-mars",
+      "lat": 18.65,
+      "lng": -133.8,
+      "kind": "volcano",
+      "titleVi": "Olympus Mons",
+      "titleEn": "Olympus Mons",
+      "blurbVi": "Núi lửa cao nhất Hệ Mặt Trời — gần gấp ba Everest.",
+      "paragraphs": [
+        "Olympus Mons cao khoảng 22 km, chân núi rộng gần 600 km — lớn cỡ cả nước Việt Nam theo chiều ngang. Miệng núi trên đỉnh (caldera) rộng khoảng 80 km, gồm nhiều hố sụt chồng lên nhau.",
+        "Nó lớn như vậy vì Sao Hỏa không có kiến tạo mảng: điểm nóng dưới lớp vỏ cứ phun dung nham lên cùng một chỗ suốt hàng trăm triệu năm, và trọng lực yếu giúp núi chồng cao mà không sụp."
+      ],
+      "stats": [
+        {
+          "labelVi": "Độ cao",
+          "value": "~22 km"
+        },
+        {
+          "labelVi": "Chân núi",
+          "value": "~600 km"
+        }
+      ],
+      "conceptIds": [
+        "shield_volcano",
+        "caldera",
+        "tectonic"
+      ],
+      "article": {
+        "id": "planet-mars",
+        "depth": "beginner"
+      },
+      "missionEntityIds": [
+        "sc-mro"
+      ],
+      "media": [
+        {
+          "url": "https://images-assets.nasa.gov/image/PIA02806/PIA02806~small.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/PIA02806/PIA02806~thumb.jpg",
+          "captionVi": "Olympus Mons dựng từ dữ liệu độ cao laser MOLA",
+          "credit": "NASA/MOLA Science Team / NASA JPL",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/PIA02806",
+          "nasaId": "PIA02806"
+        },
+        {
+          "url": "https://images-assets.nasa.gov/image/PIA01011/PIA01011~medium.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/PIA01011/PIA01011~thumb.jpg",
+          "captionVi": "Olympus Mons nhìn từ quỹ đạo",
+          "credit": "NASA/JPL/GSFC / NASA JPL",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/PIA01011",
+          "nasaId": "PIA01011"
+        }
+      ],
+      "checks": [
+        {
+          "id": "mars-olympus-1",
+          "question": "Vì sao núi lửa trên Sao Hỏa có thể cao hơn nhiều so với Trái Đất?",
+          "options": [
+            "Sao Hỏa nóng hơn",
+            "Không có kiến tạo mảng và trọng lực yếu hơn",
+            "Có nhiều nước hơn",
+            "Gió thổi bụi chất thành núi"
+          ],
+          "answer": 1,
+          "explanation": "Vỏ không trôi nên dung nham chồng mãi lên một chỗ; trọng lực 3,7 m/s² giúp núi đứng vững.",
+          "conceptId": "shield_volcano"
+        },
+        {
+          "id": "mars-olympus-2",
+          "question": "Caldera trên đỉnh Olympus Mons là gì?",
+          "options": [
+            "Hồ nước",
+            "Hố sụt khi buồng magma bên dưới rút đi",
+            "Hố thiên thạch",
+            "Bãi đáp tàu"
+          ],
+          "answer": 1,
+          "explanation": "Khi magma rút, mái buồng magma sụp xuống tạo caldera.",
+          "conceptId": "caldera"
+        }
+      ],
+      "viewDistance": 1.6,
+      "order": 1
+    },
+    {
+      "id": "valles-marineris",
+      "bodyId": "planet-mars",
+      "lat": -13.9,
+      "lng": -59.2,
+      "kind": "canyon",
+      "titleVi": "Valles Marineris",
+      "titleEn": "Valles Marineris",
+      "blurbVi": "Hẻm núi dài 4.000 km, sâu tới 7 km.",
+      "paragraphs": [
+        "Valles Marineris dài hơn 4.000 km, rộng tới 200 km, sâu tới 7 km — gấp khoảng bốn lần Grand Canyon về độ sâu. Nó được đặt theo tên tàu Mariner 9, tàu đã phát hiện nó năm 1971.",
+        "Đây không phải hẻm do sông đào: lớp vỏ bị kéo căng và nứt toác khi vùng Tharsis phồng lên vì núi lửa, tạo một hệ thống rift khổng lồ; sau đó sụt lở và có thể cả nước ngầm làm nó rộng thêm."
+      ],
+      "stats": [
+        {
+          "labelVi": "Chiều dài",
+          "value": "> 4.000 km"
+        },
+        {
+          "labelVi": "Độ sâu",
+          "value": "tới 7 km"
+        }
+      ],
+      "conceptIds": [
+        "rift",
+        "vallis",
+        "tectonic"
+      ],
+      "article": {
+        "id": "planet-mars",
+        "depth": "beginner"
+      },
+      "missionEntityIds": [
+        "sc-mars_global_surveyor"
+      ],
+      "media": [
+        {
+          "url": "https://images-assets.nasa.gov/image/PIA06926/PIA06926~medium.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/PIA06926/PIA06926~thumb.jpg",
+          "captionVi": "Ảnh ghép Valles Marineris",
+          "credit": "NASA/JPL/Arizona State University / NASA JPL",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/PIA06926",
+          "nasaId": "PIA06926"
+        }
+      ],
+      "checks": [
+        {
+          "id": "mars-vm-1",
+          "question": "Valles Marineris chủ yếu hình thành do?",
+          "options": [
+            "Một con sông lớn đào qua hàng tỷ năm",
+            "Vỏ bị kéo căng và nứt (rift) khi vùng Tharsis phồng lên",
+            "Thiên thạch cày qua",
+            "Gió bào mòn"
+          ],
+          "answer": 1,
+          "explanation": "Đây là một hệ thống rift kiến tạo, sau đó được sụt lở mở rộng.",
+          "conceptId": "rift"
+        }
+      ],
+      "viewDistance": 2,
+      "order": 2
+    },
+    {
+      "id": "jezero",
+      "bodyId": "planet-mars",
+      "lat": 18.44,
+      "lng": 77.45,
+      "kind": "landing-site",
+      "titleVi": "Hố Jezero (Perseverance)",
+      "titleEn": "Jezero crater",
+      "blurbVi": "Hồ cổ có châu thổ sông — nơi Perseverance tìm dấu vết sự sống.",
+      "paragraphs": [
+        "Hố Jezero rộng khoảng 45 km. Hơn 3,5 tỷ năm trước nó chứa một hồ nước, và một con sông đổ vào để lại châu thổ hình quạt vẫn còn thấy rõ từ quỹ đạo — nơi lý tưởng để trầm tích giữ lại dấu vết sinh học nếu từng có.",
+        "Perseverance hạ cánh ngày 18/2/2021 và khoan lấy mẫu đá cất vào ống kín. Trực thăng Ingenuity đi kèm đã bay 72 chuyến — lần đầu tiên có chuyến bay có động cơ trên hành tinh khác, dù khí quyển chỉ dày khoảng 1% Trái Đất."
+      ],
+      "stats": [
+        {
+          "labelVi": "Hạ cánh",
+          "value": "18/2/2021"
+        },
+        {
+          "labelVi": "Chuyến bay Ingenuity",
+          "value": "72"
+        }
+      ],
+      "conceptIds": [
+        "crater",
+        "atmosphere"
+      ],
+      "article": {
+        "id": "planet-mars",
+        "depth": "researcher"
+      },
+      "missionEntityIds": [
+        "sc-perseverance",
+        "sc-ingenuity"
+      ],
+      "media": [
+        {
+          "url": "https://images-assets.nasa.gov/image/PIA24485/PIA24485~small.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/PIA24485/PIA24485~thumb.jpg",
+          "captionVi": "Tàn tích châu thổ hình quạt nhìn từ chỗ Perseverance hạ cánh",
+          "credit": "NASA/JPL-Caltech/ASU/MSSS / NASA JPL",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/PIA24485",
+          "nasaId": "PIA24485"
+        },
+        {
+          "url": "https://images-assets.nasa.gov/image/PIA24814/PIA24814~medium.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/PIA24814/PIA24814~thumb.jpg",
+          "captionVi": "Hố Jezero chụp bởi camera HiRISE (MRO)",
+          "credit": "NASA/JPL-Caltech/University of Arizona/USGS / NASA JPL",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/PIA24814",
+          "nasaId": "PIA24814"
+        }
+      ],
+      "checks": [
+        {
+          "id": "mars-jezero-1",
+          "question": "Vì sao Jezero được chọn để tìm dấu vết sự sống cổ?",
+          "options": [
+            "Vì nóng nhất Sao Hỏa",
+            "Vì từng là hồ có châu thổ sông, nơi trầm tích lưu giữ dấu vết",
+            "Vì gần Olympus Mons",
+            "Vì có băng trên bề mặt"
+          ],
+          "answer": 1,
+          "explanation": "Trầm tích hồ và châu thổ là nơi tốt nhất để bảo tồn dấu vết sinh học.",
+          "conceptId": "crater"
+        },
+        {
+          "id": "mars-jezero-2",
+          "question": "Điều gì khiến bay trực thăng trên Sao Hỏa rất khó?",
+          "options": [
+            "Trọng lực quá mạnh",
+            "Khí quyển chỉ dày khoảng 1% Trái Đất",
+            "Quá nhiều mưa",
+            "Từ trường mạnh"
+          ],
+          "answer": 1,
+          "explanation": "Không khí loãng nên cánh quạt Ingenuity phải quay ~2.400 vòng/phút để tạo đủ lực nâng.",
+          "conceptId": "atmosphere"
+        }
+      ],
+      "viewDistance": 1.6,
+      "order": 3
+    },
+    {
+      "id": "gale",
+      "bodyId": "planet-mars",
+      "lat": -4.59,
+      "lng": 137.44,
+      "kind": "landing-site",
+      "titleVi": "Hố Gale (Curiosity)",
+      "titleEn": "Gale crater",
+      "blurbVi": "Ngọn núi trầm tích cao 5 km ghi lại lịch sử khí hậu Sao Hỏa.",
+      "paragraphs": [
+        "Hố Gale rộng khoảng 154 km, giữa hố là núi Sharp (Aeolis Mons) cao khoảng 5 km, xếp từ hàng trăm lớp trầm tích như trang sách.",
+        "Curiosity hạ cánh ngày 6/8/2012 và từ đó leo dần lên sườn núi. Nó chứng minh nơi đây từng có hồ nước có thể nuôi sự sống vi sinh, và tìm thấy phân tử hữu cơ trong đá bùn cổ."
+      ],
+      "stats": [
+        {
+          "labelVi": "Hạ cánh",
+          "value": "6/8/2012"
+        },
+        {
+          "labelVi": "Núi Sharp",
+          "value": "~5 km"
+        }
+      ],
+      "conceptIds": [
+        "crater"
+      ],
+      "article": {
+        "id": "planet-mars",
+        "depth": "researcher"
+      },
+      "missionEntityIds": [],
+      "media": [
+        {
+          "url": "https://images-assets.nasa.gov/image/PIA16099/PIA16099~medium.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/PIA16099/PIA16099~thumb.jpg",
+          "captionVi": "Các lớp đá dưới chân núi Sharp — camera MastCam của Curiosity",
+          "credit": "NASA/JPL-Caltech/MSSS / NASA JPL",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/PIA16099",
+          "nasaId": "PIA16099"
+        },
+        {
+          "url": "https://images-assets.nasa.gov/image/PIA16032/PIA16032~small.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/PIA16032/PIA16032~thumb.jpg",
+          "captionVi": "Núi Sharp ở đường chân trời trong toàn cảnh màu đầu tiên của Curiosity",
+          "credit": "NASA/JPL-Caltech/MSSS / NASA JPL",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/PIA16032",
+          "nasaId": "PIA16032"
+        }
+      ],
+      "checks": [
+        {
+          "id": "mars-gale-1",
+          "question": "Vì sao Curiosity leo dần lên núi Sharp?",
+          "options": [
+            "Để chụp ảnh đẹp hơn",
+            "Mỗi lớp trầm tích cao hơn là một giai đoạn trẻ hơn của lịch sử khí hậu",
+            "Để tránh bão bụi",
+            "Vì chân núi quá nóng"
+          ],
+          "answer": 1,
+          "explanation": "Leo lên tức là đọc lần lượt các 'trang' lịch sử từ cũ tới mới.",
+          "conceptId": "crater"
+        }
+      ],
+      "viewDistance": 1.7,
+      "order": 4
+    },
+    {
+      "id": "hellas",
+      "bodyId": "planet-mars",
+      "lat": -42.4,
+      "lng": 70.5,
+      "kind": "basin",
+      "titleVi": "Lòng chảo Hellas",
+      "titleEn": "Hellas Planitia",
+      "blurbVi": "Điểm thấp nhất Sao Hỏa — nơi áp suất đủ cho nước lỏng tồn tại ngắn.",
+      "paragraphs": [
+        "Hellas là lòng chảo va chạm rộng khoảng 2.300 km, sâu hơn 7 km — một trong những hố va chạm lớn nhất Hệ Mặt Trời.",
+        "Vì quá sâu, không khí dưới đáy dày gần gấp đôi mức trung bình (khoảng 12 millibar), vượt ngưỡng để nước lỏng có thể tồn tại chốc lát trước khi bay hơi hoặc đóng băng."
+      ],
+      "stats": [
+        {
+          "labelVi": "Đường kính",
+          "value": "~2.300 km"
+        },
+        {
+          "labelVi": "Áp suất đáy",
+          "value": "~12 mbar"
+        }
+      ],
+      "conceptIds": [
+        "crater",
+        "millibar",
+        "atmosphere"
+      ],
+      "article": {
+        "id": "planet-mars",
+        "depth": "researcher"
+      },
+      "missionEntityIds": [],
+      "media": [
+        {
+          "url": "https://images-assets.nasa.gov/image/PIA21570/PIA21570~medium.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/PIA21570/PIA21570~thumb.jpg",
+          "captionVi": "Một phần lòng chảo Hellas",
+          "credit": "NASA/JPL-Caltech/Univ. of Arizona / NASA JPL",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/PIA21570",
+          "nasaId": "PIA21570"
+        }
+      ],
+      "checks": [
+        {
+          "id": "mars-hellas-1",
+          "question": "Vì sao đáy Hellas có áp suất cao hơn phần lớn Sao Hỏa?",
+          "options": [
+            "Vì có núi lửa phun khí",
+            "Vì rất sâu, cột không khí phía trên dày hơn",
+            "Vì có đại dương",
+            "Vì gần xích đạo"
+          ],
+          "answer": 1,
+          "explanation": "Như dưới đáy thung lũng sâu, càng xuống thấp khí quyển càng dày.",
+          "conceptId": "millibar"
+        }
+      ],
+      "viewDistance": 2.2,
+      "order": 5
+    },
+    {
+      "id": "north-polar-cap",
+      "bodyId": "planet-mars",
+      "lat": 87,
+      "lng": 0,
+      "kind": "polar",
+      "titleVi": "Chỏm băng cực Bắc",
+      "titleEn": "Planum Boreum",
+      "blurbVi": "Lớp băng nước dày ~3 km, ghi lại các chu kỳ khí hậu.",
+      "paragraphs": [
+        "Chỏm cực Bắc chủ yếu là băng nước, dày khoảng 3 km, rộng hơn 1.000 km. Mùa đông, CO₂ trong khí quyển đóng băng phủ thêm một lớp mỏng rồi bốc hơi lại vào mùa xuân.",
+        "Vách các rãnh xoắn ốc cắt qua chỏm băng lộ ra các lớp sáng tối xen kẽ — mỗi cặp lớp có thể ứng với một chu kỳ dao động độ nghiêng trục, như vân gỗ ghi lại khí hậu."
+      ],
+      "stats": [
+        {
+          "labelVi": "Độ dày",
+          "value": "~3 km"
+        },
+        {
+          "labelVi": "Thành phần chính",
+          "value": "băng nước"
+        }
+      ],
+      "conceptIds": [
+        "obliquity",
+        "atmosphere"
+      ],
+      "article": {
+        "id": "planet-mars",
+        "depth": "researcher"
+      },
+      "missionEntityIds": [
+        "sc-mro"
+      ],
+      "media": [
+        {
+          "url": "https://images-assets.nasa.gov/image/PIA13286/PIA13286~small.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/PIA13286/PIA13286~thumb.jpg",
+          "captionVi": "Các lớp băng và bụi ở vùng cực — ảnh Mars Odyssey",
+          "credit": "NASA/JPL/ASU   / NASA JPL",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/PIA13286",
+          "nasaId": "PIA13286"
+        },
+        {
+          "url": "https://images-assets.nasa.gov/image/PIA01247/PIA01247~medium.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/PIA01247/PIA01247~thumb.jpg",
+          "captionVi": "Chỏm băng cực Bắc thay đổi theo mùa",
+          "credit": "JPL/NASA/STScI / NASA JPL",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/PIA01247",
+          "nasaId": "PIA01247"
+        }
+      ],
+      "checks": [
+        {
+          "id": "mars-npc-1",
+          "question": "Các lớp băng xen kẽ ở chỏm cực Sao Hỏa có thể ghi lại điều gì?",
+          "options": [
+            "Số lần tàu hạ cánh",
+            "Các chu kỳ thay đổi độ nghiêng trục và khí hậu",
+            "Động đất",
+            "Bão Mặt Trời mỗi ngày"
+          ],
+          "answer": 1,
+          "explanation": "Độ nghiêng trục Sao Hỏa dao động mạnh, làm lượng băng tích tụ thay đổi theo chu kỳ.",
+          "conceptId": "obliquity"
+        }
+      ],
+      "viewDistance": 2,
+      "order": 6
+    }
+  ]
+}

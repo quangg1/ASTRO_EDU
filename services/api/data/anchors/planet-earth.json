@@ -1,0 +1,294 @@
+{
+  "bodyId": "planet-earth",
+  "noteVi": "Toạ độ địa lý (WGS84), kinh độ đông dương.",
+  "anchors": [
+    {
+      "id": "chicxulub",
+      "bodyId": "planet-earth",
+      "lat": 21.4,
+      "lng": -89.5,
+      "kind": "impact",
+      "titleVi": "Hố Chicxulub",
+      "titleEn": "Chicxulub crater",
+      "blurbVi": "Vết va chạm chấm dứt thời đại khủng long.",
+      "paragraphs": [
+        "Khoảng 66 triệu năm trước, một tiểu hành tinh rộng khoảng 10 km lao xuống bán đảo Yucatán (Mexico), tạo hố rộng khoảng 180 km nay bị vùi dưới trầm tích.",
+        "Bụi và khí sunfat che ánh nắng nhiều năm, gây sự kiện tuyệt chủng làm biến mất khủng long không phải chim và khoảng 3/4 loài sinh vật. Bằng chứng then chốt là một lớp đất sét giàu iridi — nguyên tố hiếm trên vỏ Trái Đất nhưng phổ biến trong thiên thạch — cùng các hạt thủy tinh nóng chảy khắp thế giới."
+      ],
+      "stats": [
+        {
+          "labelVi": "Tuổi",
+          "value": "~66 triệu năm"
+        },
+        {
+          "labelVi": "Đường kính hố",
+          "value": "~180 km"
+        }
+      ],
+      "conceptIds": [
+        "asteroid",
+        "crater",
+        "impact_melt_spherule"
+      ],
+      "article": {
+        "id": "planet-earth",
+        "depth": "explorer"
+      },
+      "missionEntityIds": [],
+      "media": [
+        {
+          "url": "https://images-assets.nasa.gov/image/PIA03379/PIA03379~medium.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/PIA03379/PIA03379~thumb.jpg",
+          "captionVi": "Vòng cung mờ của hố Chicxulub trên địa hình Yucatán — dữ liệu radar SRTM",
+          "credit": "NASA/JPL / NASA JPL",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/PIA03379",
+          "nasaId": "PIA03379"
+        }
+      ],
+      "checks": [
+        {
+          "id": "earth-chix-1",
+          "question": "Lớp đất sét giàu iridi khắp thế giới là bằng chứng cho điều gì?",
+          "options": [
+            "Một đợt núi lửa nhỏ",
+            "Một vụ va chạm thiên thạch lớn",
+            "Băng hà toàn cầu",
+            "Động đất"
+          ],
+          "answer": 1,
+          "explanation": "Iridi hiếm trên vỏ Trái Đất nhưng phổ biến trong thiên thạch.",
+          "conceptId": "asteroid"
+        }
+      ],
+      "viewDistance": 1.7,
+      "order": 1
+    },
+    {
+      "id": "barringer",
+      "bodyId": "planet-earth",
+      "lat": 35.03,
+      "lng": -111.02,
+      "kind": "crater",
+      "titleVi": "Hố Thiên Thạch Barringer",
+      "titleEn": "Barringer Meteor Crater",
+      "blurbVi": "Hố thiên thạch được chứng minh đầu tiên trên Trái Đất.",
+      "paragraphs": [
+        "Hố ở bang Arizona (Mỹ) rộng khoảng 1,2 km, sâu 170 m, hình thành khoảng 50.000 năm trước khi một khối sắt–niken cỡ vài chục mét lao xuống.",
+        "Năm 1960, Eugene Shoemaker tìm thấy coesite — dạng thạch anh chỉ hình thành dưới áp suất cực lớn — chứng minh hố do va chạm chứ không phải núi lửa. Shoemaker sau này huấn luyện phi hành gia Apollo về địa chất hố va chạm."
+      ],
+      "stats": [
+        {
+          "labelVi": "Đường kính",
+          "value": "~1,2 km"
+        },
+        {
+          "labelVi": "Tuổi",
+          "value": "~50.000 năm"
+        }
+      ],
+      "conceptIds": [
+        "crater",
+        "iron_meteorite"
+      ],
+      "missionEntityIds": [],
+      "media": [
+        {
+          "url": "https://images-assets.nasa.gov/image/PIA03212/PIA03212~orig.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/PIA03212/PIA03212~thumb.jpg",
+          "captionVi": "Hố Thiên Thạch Barringer nhìn từ vệ tinh",
+          "credit": "NASA/JPL / NASA JPL",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/PIA03212",
+          "nasaId": "PIA03212"
+        }
+      ],
+      "checks": [
+        {
+          "id": "earth-barringer-1",
+          "question": "Phát hiện nào chứng minh hố Barringer do va chạm?",
+          "options": [
+            "Dung nham bazan",
+            "Coesite — thạch anh bị ép dưới áp suất cực lớn",
+            "Hóa thạch khủng long",
+            "Nước ngầm"
+          ],
+          "answer": 1,
+          "explanation": "Núi lửa không tạo đủ áp suất để hình thành coesite; va chạm thì có.",
+          "conceptId": "iron_meteorite"
+        }
+      ],
+      "viewDistance": 1.6,
+      "order": 2
+    },
+    {
+      "id": "mauna-kea",
+      "bodyId": "planet-earth",
+      "lat": 19.82,
+      "lng": -155.47,
+      "kind": "observatory",
+      "titleVi": "Mauna Kea",
+      "titleEn": "Mauna Kea Observatories",
+      "blurbVi": "Đỉnh núi lửa trên mây — một trong những nơi quan sát tốt nhất thế giới.",
+      "paragraphs": [
+        "Đỉnh Mauna Kea ở Hawaii cao 4.207 m, nằm trên lớp nghịch nhiệt giữ mây và hơi ẩm ở bên dưới. Không khí phía trên khô, ổn định và ít ánh đèn — điều kiện vàng cho kính thiên văn quang học và hồng ngoại.",
+        "Ở đây có hơn chục đài quan sát lớn như Keck và Subaru. Tính từ đáy đại dương, Mauna Kea cao hơn 10.000 m — cao hơn cả Everest."
+      ],
+      "stats": [
+        {
+          "labelVi": "Độ cao",
+          "value": "4.207 m"
+        },
+        {
+          "labelVi": "Từ đáy biển",
+          "value": "> 10.000 m"
+        }
+      ],
+      "conceptIds": [
+        "telescope",
+        "atmosphere",
+        "infrared"
+      ],
+      "missionEntityIds": [],
+      "media": [
+        {
+          "url": "https://images-assets.nasa.gov/image/PIA23339/PIA23339~medium.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/PIA23339/PIA23339~thumb.jpg",
+          "captionVi": "Các đài quan sát trên đỉnh Mauna Kea nhìn từ vệ tinh",
+          "credit": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team / NASA JPL",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/PIA23339",
+          "nasaId": "PIA23339"
+        }
+      ],
+      "checks": [
+        {
+          "id": "earth-mk-1",
+          "question": "Vì sao các đài thiên văn lớn thích đặt trên đỉnh núi cao, khô?",
+          "options": [
+            "Để gần sao hơn",
+            "Để ở trên phần lớn hơi nước và nhiễu loạn của khí quyển",
+            "Vì đất rẻ",
+            "Để tránh động đất"
+          ],
+          "answer": 1,
+          "explanation": "Hơi nước hấp thụ hồng ngoại; không khí ổn định cho ảnh sắc nét hơn.",
+          "conceptId": "atmosphere"
+        }
+      ],
+      "viewDistance": 1.6,
+      "order": 3
+    },
+    {
+      "id": "everest",
+      "bodyId": "planet-earth",
+      "lat": 27.99,
+      "lng": 86.93,
+      "kind": "mountain",
+      "titleVi": "Đỉnh Everest",
+      "titleEn": "Mount Everest",
+      "blurbVi": "Đỉnh cao nhất — và trên đỉnh có hóa thạch sinh vật biển.",
+      "paragraphs": [
+        "Everest cao 8.849 m. Dãy Himalaya mọc lên khi mảng Ấn Độ đâm vào mảng Á–Âu khoảng 50 triệu năm trước, và vẫn đang được đẩy lên vài mm mỗi năm.",
+        "Đá vôi gần đỉnh chứa hóa thạch sinh vật biển: đáy một đại dương cổ đã bị kiến tạo mảng nâng lên nóc nhà thế giới."
+      ],
+      "stats": [
+        {
+          "labelVi": "Độ cao",
+          "value": "8.849 m"
+        },
+        {
+          "labelVi": "Va chạm mảng",
+          "value": "~50 triệu năm trước"
+        }
+      ],
+      "conceptIds": [
+        "tectonic"
+      ],
+      "article": {
+        "id": "planet-earth",
+        "depth": "researcher"
+      },
+      "missionEntityIds": [],
+      "media": [
+        {
+          "url": "https://images-assets.nasa.gov/image/sts066-208-025/sts066-208-025~medium.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/sts066-208-025/sts066-208-025~thumb.jpg",
+          "captionVi": "Đỉnh Everest chụp từ tàu con thoi Atlantis, 1994",
+          "credit": "NASA JSC",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/sts066-208-025",
+          "nasaId": "sts066-208-025"
+        }
+      ],
+      "checks": [
+        {
+          "id": "earth-everest-1",
+          "question": "Vì sao có hóa thạch sinh vật biển gần đỉnh Everest?",
+          "options": [
+            "Chim mang lên",
+            "Đáy biển cổ bị nâng lên khi hai mảng kiến tạo va nhau",
+            "Từng có lũ lụt toàn cầu phủ đỉnh núi",
+            "Do thiên thạch"
+          ],
+          "answer": 1,
+          "explanation": "Va chạm Ấn Độ – Á–Âu đẩy trầm tích đáy biển lên cao hàng nghìn mét.",
+          "conceptId": "tectonic"
+        }
+      ],
+      "viewDistance": 1.6,
+      "order": 4
+    },
+    {
+      "id": "mariana-trench",
+      "bodyId": "planet-earth",
+      "lat": 11.35,
+      "lng": 142.2,
+      "kind": "feature",
+      "titleVi": "Rãnh Mariana",
+      "titleEn": "Mariana Trench",
+      "blurbVi": "Chỗ sâu nhất đại dương — nơi một mảng chìm xuống lòng đất.",
+      "paragraphs": [
+        "Vực Challenger trong rãnh Mariana sâu gần 11 km — nếu đặt Everest vào, đỉnh vẫn cách mặt nước hơn 2 km.",
+        "Rãnh hình thành ở đới hút chìm: mảng Thái Bình Dương già, lạnh và đặc chìm xuống dưới mảng Mariana, kéo theo nước và đá carbonat vào lớp phủ — một mắt xích của chiếc điều nhiệt carbon giữ khí hậu Trái Đất ổn định."
+      ],
+      "stats": [
+        {
+          "labelVi": "Độ sâu",
+          "value": "~10.935 m"
+        },
+        {
+          "labelVi": "Áp suất đáy",
+          "value": "> 1.000 bar"
+        }
+      ],
+      "conceptIds": [
+        "subduction",
+        "tectonic"
+      ],
+      "article": {
+        "id": "planet-earth",
+        "depth": "researcher"
+      },
+      "missionEntityIds": [],
+      "media": [],
+      "checks": [
+        {
+          "id": "earth-mariana-1",
+          "question": "Rãnh Mariana hình thành ở loại ranh giới mảng nào?",
+          "options": [
+            "Hai mảng tách xa nhau",
+            "Đới hút chìm — một mảng chìm xuống dưới mảng kia",
+            "Hai mảng trượt ngang",
+            "Không phải ranh giới mảng"
+          ],
+          "answer": 1,
+          "explanation": "Mảng Thái Bình Dương chìm xuống dưới mảng Mariana.",
+          "conceptId": "subduction"
+        }
+      ],
+      "viewDistance": 1.7,
+      "order": 5
+    }
+  ]
+}

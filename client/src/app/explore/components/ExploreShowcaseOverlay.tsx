@@ -1,7 +1,9 @@
 'use client'
 
 import { useCallback, useMemo, useState } from 'react'
+import { BookMarked, Clapperboard, HelpCircle, LayoutGrid, Telescope, X } from 'lucide-react'
 import { RelatedRail, urnOf } from '@/features/graph/public'
+import { AnchorList } from '@/features/anchors/public'
 import { ShowcaseEntityPanel } from '@/components/3d/showcase/ShowcaseEntityPanel'
 import {
   listShowcaseSatellitesForPlanet,
@@ -24,6 +26,10 @@ import { ExploreStoryTourOverlay } from './ExploreStoryTourOverlay'
 import { ExploreStoryTourPicker } from './ExploreStoryTourPicker'
 import { ExplorePassportOverlay } from './ExplorePassportOverlay'
 import { ExploreJourneyCta } from './ExploreJourneyCta'
+
+/** Nút HUD kính mờ dùng chung cho thanh công cụ Explore. */
+const HUD_BTN =
+  'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-white/[0.1] bg-[rgba(6,9,20,0.62)] px-3 text-[12px] font-medium text-ds-muted shadow-[0_6px_20px_rgba(0,0,0,0.3)] backdrop-blur-xl transition-colors hover:border-white/25 hover:text-ds-text'
 
 type Props = Pick<
   ExplorePageModel,
@@ -76,6 +82,9 @@ type Props = Pick<
   | 'navigateExploreView'
   | 'openSkyForEntity'
   | 'skyActiveTargetId'
+  | 'surfaceAnchorList'
+  | 'selectedSurfaceAnchorId'
+  | 'selectSurfaceAnchor'
 > & {
   tourOpen: boolean
   onOpenTour?: () => void
@@ -134,6 +143,9 @@ export function ExploreShowcaseOverlay(props: Props) {
     navigateExploreView,
     openSkyForEntity,
     skyActiveTargetId,
+    surfaceAnchorList,
+    selectedSurfaceAnchorId,
+    selectSurfaceAnchor,
   } = props
 
   const toast = useToast()
@@ -304,11 +316,11 @@ export function ExploreShowcaseOverlay(props: Props) {
   return (
     <>
       <div
-        className={`fixed top-14 left-0 right-0 border-b border-white/10 bg-black/35 backdrop-blur-sm pointer-events-auto ${
+        className={`fixed top-14 left-0 right-0 bg-gradient-to-b from-[rgba(4,6,15,0.7)] to-transparent pointer-events-auto ${
           showcaseMenuOpen ? 'z-[40]' : 'z-[22]'
         }`}
       >
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-4 py-2 text-[11px]">
+        <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-2 px-3 py-2 text-[11px] sm:px-4">
           <ExploreViewToggle
             exploreView={exploreView}
             onSelectView={(v) =>
@@ -322,19 +334,19 @@ export function ExploreShowcaseOverlay(props: Props) {
               )
             }
           />
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none]">
             {(user || effectiveLessonLinks.length > 0) && (
               <div
                 data-explore-tour="explore-progress-strip"
                 className="flex items-center gap-2"
               >
                 {user ? (
-                  <span className="rounded border border-cyan-400/35 px-2 py-1 text-[10px] uppercase tracking-wider text-cyan-100 bg-cyan-950/45 tabular-nums">
+                  <span className="inline-flex h-8 items-center rounded-full border border-cyan-300/30 bg-cyan-400/10 px-3 font-mono text-[11px] tabular-nums text-cyan-100 backdrop-blur-md">
                     {gemBalance} Gem
                   </span>
                 ) : null}
                 {effectiveLessonLinks.length > 0 ? (
-                  <span className="rounded border border-emerald-300/35 px-2 py-1 text-[10px] uppercase tracking-wider text-emerald-100 bg-emerald-500/10">
+                  <span className="inline-flex h-8 items-center rounded-full border border-emerald-300/30 bg-emerald-400/10 px-3 text-[11px] font-medium text-emerald-100 backdrop-blur-md">
                     Tiến độ {bridgeVisitedLessonsForEntity}/{effectiveLessonLinks.length}
                   </span>
                 ) : null}
@@ -344,35 +356,39 @@ export function ExploreShowcaseOverlay(props: Props) {
               <button
                 type="button"
                 onClick={onOpenTour}
-                className="rounded border border-white/15 px-2 py-1 text-[10px] uppercase tracking-wider text-slate-300 hover:bg-white/10 hover:text-cyan-100"
+                className={HUD_BTN}
               >
-                Hướng dẫn
+                <HelpCircle className="h-3.5 w-3.5 text-ds-accent" aria-hidden />
+                <span className="hidden sm:inline">Hướng dẫn</span>
               </button>
             ) : null}
             <button
               type="button"
               onClick={() => setStoryPickerOpen(true)}
-              className="rounded border border-violet-400/30 px-2 py-1 text-[10px] uppercase tracking-wider text-violet-100 hover:bg-violet-500/15"
+              className={HUD_BTN}
             >
-              Story tour
+              <Clapperboard className="h-3.5 w-3.5 text-violet-300" aria-hidden />
+              <span className="hidden sm:inline">Story tour</span>
             </button>
             <button
               type="button"
               onClick={() => setPassportOpen(true)}
-              className="rounded border border-amber-400/30 px-2 py-1 text-[10px] uppercase tracking-wider text-amber-100 hover:bg-amber-500/10 tabular-nums"
+              className={HUD_BTN}
             >
-              Sổ thám hiểm · {summary.counts.total}
+              <BookMarked className="h-3.5 w-3.5 text-amber-300" aria-hidden />
+              <span className="hidden sm:inline">Sổ thám hiểm</span>
+              <span className="rounded-full bg-amber-400/15 px-1.5 font-mono text-[10px] tabular-nums text-amber-200">{summary.counts.total}</span>
             </button>
             <button
               type="button"
               data-explore-tour="explore-catalog-btn"
               onClick={() => setShowcaseMenuOpen((open) => !open)}
-              className={`rounded border px-2 py-1 text-[10px] uppercase tracking-wider ${
-                showcaseMenuOpen
-                  ? 'border-cyan-300/45 bg-cyan-500/20 text-cyan-100'
-                  : 'border-white/15 text-slate-300 hover:bg-white/10'
+              className={`${HUD_BTN} ${
+                showcaseMenuOpen ? '!border-cyan-300/45 !bg-cyan-400/15 !text-cyan-50' : ''
               }`}
+              aria-expanded={showcaseMenuOpen}
             >
+              {showcaseMenuOpen ? <X className="h-3.5 w-3.5" aria-hidden /> : <LayoutGrid className="h-3.5 w-3.5 text-ds-accent" aria-hidden />}
               {showcaseMenuOpen ? 'Đóng' : 'Danh mục'}
             </button>
           </div>
@@ -436,15 +452,27 @@ export function ExploreShowcaseOverlay(props: Props) {
             activeEntityId={showcaseActiveItemId}
             onSelectSatellite={(entityId) => onMenuSelect(entityId, 'panel-satellite', false)}
             crossViewSlot={
-              activeResolved && !isSkyOnlyTarget(showcaseActiveItemId) ? (
-                <button
-                  type="button"
-                  onClick={() => openSkyForEntity(showcaseActiveItemId)}
-                  className="mt-2 w-full rounded border border-violet-400/30 bg-violet-950/35 px-3 py-2 text-left text-[11px] text-violet-100 hover:bg-violet-900/40"
-                >
-                  Xem trên bầu trời đêm (La bàn chòm sao) →
-                </button>
-              ) : null
+              <>
+                {surfaceAnchorList.length > 0 && surfaceAnchorList[0]?.bodyId === showcaseActiveItemId ? (
+                  <AnchorList
+                    anchors={surfaceAnchorList}
+                    activeId={selectedSurfaceAnchorId}
+                    onSelect={selectSurfaceAnchor}
+                    className="mb-2"
+                  />
+                ) : null}
+                {activeResolved && !isSkyOnlyTarget(showcaseActiveItemId) ? (
+                  <button
+                    type="button"
+                    onClick={() => openSkyForEntity(showcaseActiveItemId)}
+                    className="group mt-1 flex w-full items-center gap-2.5 rounded-xl border border-violet-400/25 bg-violet-500/[0.08] px-3 py-2.5 text-left text-[12px] text-violet-100 transition hover:border-violet-300/45 hover:bg-violet-500/15"
+                  >
+                    <Telescope className="h-4 w-4 shrink-0 text-violet-300" aria-hidden />
+                    <span className="flex-1">Xem trên bầu trời đêm (La bàn chòm sao)</span>
+                    <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+                  </button>
+                ) : null}
+              </>
             }
             learningStepsSlot={
               <ExploreLearningSteps
@@ -455,7 +483,7 @@ export function ExploreShowcaseOverlay(props: Props) {
             }
             relatedSlot={
               activeResolved ? (
-                <RelatedRail urn={urnOf('entity', showcaseActiveItemId)} variant="panel" exclude={['path']} />
+                <RelatedRail urn={urnOf('entity', showcaseActiveItemId)} variant="panel" exclude={['path', 'anchor']} />
               ) : null
             }
             conceptChipsSlot={

@@ -1,0 +1,179 @@
+{
+  "id": "planet-mercury",
+  "titleVi": "Sao Thủy",
+  "titleEn": "Mercury",
+  "kickerVi": "Hành tinh nhỏ nhất, gần Mặt Trời nhất",
+  "leadVi": "Sao Thủy chạy một vòng quanh Mặt Trời chỉ trong 88 ngày nhưng phải mất 176 ngày Trái Đất mới hết một ngày đêm. Không có khí quyển giữ nhiệt, bề mặt nóng hơn 400 °C ban ngày và lạnh dưới −170 °C ban đêm.",
+  "facts": {
+    "kind": "terrestrial",
+    "diameterKm": 4879,
+    "massE24Kg": 0.33,
+    "densityKgM3": 5429,
+    "gravityMS2": 3.7,
+    "escapeKmS": 4.3,
+    "rotationHours": 1407.6,
+    "dayHours": 4222.6,
+    "distanceMkm": 57.9,
+    "perihelionMkm": 46,
+    "aphelionMkm": 69.8,
+    "orbitalPeriodDays": 88,
+    "orbitalVelocityKmS": 47.4,
+    "inclinationDeg": 7,
+    "eccentricity": 0.206,
+    "obliquityDeg": 0.034,
+    "meanTempC": 167,
+    "surfacePressureBar": 0,
+    "moons": { "count": 0, "atLeast": false, "asOf": 2025 },
+    "rings": false,
+    "globalMagneticField": true,
+    "atmosphereVi": "Ngoại quyển cực loãng (oxy, natri, hydro, heli, kali)"
+  },
+  "sections": {
+    "beginner": [
+      {
+        "heading": "Nhanh nhất, nhỏ nhất",
+        "paragraphs": [
+          "Sao Thủy là hành tinh nhỏ nhất (đường kính chỉ hơn Mặt Trăng khoảng 40%) và gần Mặt Trời nhất. Nó di chuyển nhanh nhất trên quỹ đạo, khoảng 47 km/s, nên một năm ở đây chỉ dài 88 ngày.",
+          "Bề mặt đầy hố va chạm, trông giống Mặt Trăng. Sao Thủy không có vệ tinh nào."
+        ],
+        "conceptIds": ["terrestrial_planet", "crater", "orbital_period"]
+      },
+      {
+        "heading": "Nóng như lò, lạnh như băng",
+        "paragraphs": [
+          "Gần như không có khí quyển nên Sao Thủy không giữ được nhiệt: ban ngày khoảng 430 °C, ban đêm xuống khoảng −180 °C — chênh lệch lớn nhất trong các hành tinh.",
+          "Dù nóng nhất về ban ngày, Sao Thủy không phải hành tinh nóng nhất tính trung bình: danh hiệu đó thuộc về Sao Kim, nơi khí quyển dày giữ nhiệt."
+        ],
+        "conceptIds": ["atmosphere"]
+      }
+    ],
+    "explorer": [
+      {
+        "heading": "Ba vòng quay cho hai năm",
+        "paragraphs": [
+          "Sao Thủy tự quay đúng 3 vòng trong thời gian chạy 2 vòng quanh Mặt Trời (cộng hưởng quỹ đạo–tự quay 3:2), phát hiện bằng radar năm 1965. Kết hợp hai chuyển động này, một ngày Mặt Trời ở đó dài 176 ngày Trái Đất — gấp đôi một năm của chính nó.",
+          "Quỹ đạo khá dẹt (độ lệch tâm 0,21): ở cận điểm chỉ cách Mặt Trời 46 triệu km, ở viễn điểm 70 triệu km."
+        ],
+        "conceptIds": ["rotation", "perihelion", "aphelion", "ellipse"]
+      },
+      {
+        "heading": "Một lõi sắt khổng lồ",
+        "paragraphs": [
+          "Mật độ Sao Thủy cao gần bằng Trái Đất dù nhỏ hơn nhiều: lõi sắt chiếm khoảng 85% bán kính. Lõi một phần còn lỏng tạo ra từ trường toàn cầu yếu, khoảng 1% của Trái Đất.",
+          "Khi lõi nguội và co lại, cả hành tinh 'nhăn' lại thành những vách đứt gãy dài hàng trăm km. Tàu MESSENGER còn xác nhận có băng nước trong các hố ở hai cực, nơi ánh nắng không bao giờ chiếu tới."
+        ],
+        "conceptIds": ["density", "differentiated", "magnetic_field"]
+      }
+    ],
+    "researcher": [
+      {
+        "heading": "Cận điểm 'trôi' và thuyết tương đối",
+        "paragraphs": [
+          "Cận điểm của Sao Thủy dịch chuyển dần quanh Mặt Trời. Phần lớn do các hành tinh khác kéo, nhưng còn dư khoảng 43 giây cung mỗi thế kỷ mà cơ học Newton không giải thích được.",
+          "Năm 1915, Einstein tính ra đúng con số 43″ từ thuyết tương đối rộng — một trong những kiểm chứng đầu tiên cho thấy không–thời gian cong quanh Mặt Trời."
+        ],
+        "conceptIds": ["perihelion", "perturb", "gravity"]
+      },
+      {
+        "heading": "Khó thấy vì quá gần Mặt Trời",
+        "paragraphs": [
+          "Là hành tinh vòng trong, Sao Thủy không bao giờ lệch xa Mặt Trời quá khoảng 28° (ly giác cực đại), nên chỉ thấy được thấp ở chân trời lúc chạng vạng hoặc rạng sáng.",
+          "Khoảng 13–14 lần mỗi thế kỷ, nó đi ngang qua đĩa Mặt Trời (sự kiện transit); lần gần nhất là 11/11/2019, lần tới là 13/11/2032."
+        ],
+        "conceptIds": ["elongation", "inferior_planet", "transit"]
+      }
+    ]
+  },
+  "checks": {
+    "beginner": [
+      {
+        "id": "mercury-b1",
+        "question": "Một năm trên Sao Thủy dài khoảng bao lâu?",
+        "options": ["24 giờ", "88 ngày Trái Đất", "365 ngày", "12 năm"],
+        "answer": 1,
+        "explanation": "Sao Thủy chạy hết một vòng quanh Mặt Trời trong khoảng 88 ngày.",
+        "conceptId": "orbital_period"
+      },
+      {
+        "id": "mercury-b2",
+        "question": "Vì sao đêm trên Sao Thủy rất lạnh dù gần Mặt Trời?",
+        "options": ["Vì nó quá xa Mặt Trời", "Vì gần như không có khí quyển giữ nhiệt", "Vì bề mặt toàn băng", "Vì nó không tự quay"],
+        "answer": 1,
+        "explanation": "Không có lớp khí quyển 'chăn' giữ nhiệt nên nhiệt thoát ra không gian khi mặt đó quay khỏi Mặt Trời.",
+        "conceptId": "atmosphere"
+      },
+      {
+        "id": "mercury-b3",
+        "question": "Bề mặt Sao Thủy trông giống thiên thể nào nhất?",
+        "options": ["Mặt Trăng", "Sao Mộc", "Trái Đất", "Mặt Trời"],
+        "answer": 0,
+        "explanation": "Cả hai đều đầy hố va chạm và không có khí quyển đáng kể để xóa dấu vết.",
+        "conceptId": "crater"
+      }
+    ],
+    "explorer": [
+      {
+        "id": "mercury-e1",
+        "question": "Cộng hưởng 3:2 của Sao Thủy nghĩa là gì?",
+        "options": ["Quay 3 vòng quanh trục trong 2 vòng quanh Mặt Trời", "Có 3 vệ tinh và 2 vành đai", "Luôn quay một mặt về Mặt Trời", "Quay 2 vòng quanh trục mỗi năm Trái Đất"],
+        "answer": 0,
+        "explanation": "Tỉ lệ tự quay : quỹ đạo là 3:2, không phải khóa thủy triều 1:1 như từng được tin trước 1965.",
+        "conceptId": "rotation"
+      },
+      {
+        "id": "mercury-e2",
+        "question": "Vì sao Sao Thủy có mật độ cao gần bằng Trái Đất?",
+        "options": ["Vì có đại dương dày", "Vì lõi sắt chiếm phần rất lớn thể tích", "Vì khí quyển nặng", "Vì làm từ băng nén"],
+        "answer": 1,
+        "explanation": "Lõi sắt chiếm khoảng 85% bán kính, làm mật độ trung bình lên tới ~5.430 kg/m³.",
+        "conceptId": "density"
+      },
+      {
+        "id": "mercury-e3",
+        "question": "Điểm trên quỹ đạo gần Mặt Trời nhất gọi là gì?",
+        "options": ["Viễn điểm", "Cận điểm", "Điểm phân", "Điểm chí"],
+        "answer": 1,
+        "explanation": "Cận điểm (perihelion); với Sao Thủy là khoảng 46 triệu km.",
+        "conceptId": "perihelion"
+      }
+    ],
+    "researcher": [
+      {
+        "id": "mercury-r1",
+        "question": "Phần dịch chuyển cận điểm 'dư' 43″/thế kỷ của Sao Thủy được giải thích bởi lý thuyết nào?",
+        "options": ["Định luật Kepler thứ ba", "Thuyết tương đối rộng", "Một hành tinh ẩn tên Vulcan", "Áp suất bức xạ Mặt Trời"],
+        "answer": 1,
+        "explanation": "Einstein (1915) tính đúng 43″/thế kỷ; giả thuyết hành tinh Vulcan bị loại bỏ.",
+        "conceptId": "perihelion"
+      },
+      {
+        "id": "mercury-r2",
+        "question": "Vì sao Sao Thủy chỉ thấy được thấp gần chân trời lúc chạng vạng?",
+        "options": ["Vì nó quá mờ", "Vì ly giác cực đại chỉ khoảng 28° so với Mặt Trời", "Vì quỹ đạo nghiêng 90°", "Vì nó chỉ hiện ra mỗi 11 năm"],
+        "answer": 1,
+        "explanation": "Hành tinh vòng trong không bao giờ lệch xa Mặt Trời trên bầu trời; với Sao Thủy tối đa khoảng 28°.",
+        "conceptId": "elongation"
+      },
+      {
+        "id": "mercury-r3",
+        "question": "Sự kiện Sao Thủy đi ngang qua đĩa Mặt Trời gọi là gì?",
+        "options": ["Che khuất (occultation)", "Transit", "Giao hội trên", "Xung đối"],
+        "answer": 1,
+        "explanation": "Transit — xảy ra khoảng 13–14 lần mỗi thế kỷ; lần tới là 13/11/2032.",
+        "conceptId": "transit"
+      }
+    ]
+  },
+  "timeline": [
+    { "year": 1631, "kind": "observation", "textVi": "Pierre Gassendi quan sát transit của Sao Thủy đầu tiên, đúng như Kepler dự báo." },
+    { "year": 1965, "kind": "discovery", "textVi": "Radar từ đài Arecibo cho thấy Sao Thủy quay theo cộng hưởng 3:2, không khóa một mặt về Mặt Trời." },
+    { "year": 1974, "untilYear": 1975, "kind": "mission", "textVi": "Mariner 10 bay ngang ba lần, chụp khoảng 45% bề mặt và phát hiện từ trường." },
+    { "year": 2011, "untilYear": 2015, "kind": "mission", "textVi": "MESSENGER là tàu đầu tiên bay quanh Sao Thủy, lập bản đồ toàn cầu và tìm thấy băng ở hai cực.", "entityId": "sc-messenger" },
+    { "year": 2018, "kind": "mission", "textVi": "BepiColombo (ESA–JAXA) được phóng, đặt hai tàu quanh Sao Thủy theo kế hoạch cuối thập niên 2020." }
+  ],
+  "sources": [
+    { "label": "NASA NSSDC — Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" },
+    { "label": "NASA Science — Mercury", "url": "https://science.nasa.gov/mercury/" }
+  ],
+  "updatedAt": "2026-12-11"
+}

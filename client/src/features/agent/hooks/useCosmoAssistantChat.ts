@@ -399,6 +399,12 @@ export function useCosmoAssistantChat({
       if (chip.action === 'spaced_review' && chip.lessonId) {
         if (navigateLpLesson(chip, onClose)) return
         const due = learnerSnapshot?.spacedReviewDue?.dueLessons?.find((d) => d.lessonId === chip.lessonId)
+        // Đơn vị bách khoa (enc:…) — server gửi sẵn link.
+        if (due?.href) {
+          router.push(due.href)
+          onClose?.()
+          return
+        }
         if (due?.moduleId && due?.nodeId) {
           router.push(
             `/tutorial/${encodeURIComponent(due.moduleId)}/${encodeURIComponent(due.nodeId)}/${encodeURIComponent(due.lessonId)}`,

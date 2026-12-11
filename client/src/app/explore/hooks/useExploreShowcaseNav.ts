@@ -103,6 +103,8 @@ export function useExploreShowcaseNav({
       next.delete('history')
       next.delete('beat')
       next.delete('pin')
+      // Địa danh thuộc thiên thể cũ — không mang sang thiên thể mới.
+      if (searchParams.get('entity') !== id) next.delete('anchor')
 
       const updated = next.toString()
       if (updated === searchParams.toString()) return

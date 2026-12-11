@@ -10,13 +10,13 @@ export declare const GemTransactionSchema: z.ZodObject<{
         entityId: z.ZodOptional<z.ZodString>;
         depth: z.ZodOptional<z.ZodString>;
     }, "strip", z.ZodTypeAny, {
-        lessonId?: string | undefined;
         entityId?: string | undefined;
         depth?: string | undefined;
+        lessonId?: string | undefined;
     }, {
-        lessonId?: string | undefined;
         entityId?: string | undefined;
         depth?: string | undefined;
+        lessonId?: string | undefined;
     }>>;
 }, "strip", z.ZodTypeAny, {
     type: string;
@@ -25,9 +25,9 @@ export declare const GemTransactionSchema: z.ZodObject<{
     reason: string;
     createdAt: string;
     meta?: {
-        lessonId?: string | undefined;
         entityId?: string | undefined;
         depth?: string | undefined;
+        lessonId?: string | undefined;
     } | undefined;
 }, {
     type: string;
@@ -36,9 +36,9 @@ export declare const GemTransactionSchema: z.ZodObject<{
     reason: string;
     createdAt: string;
     meta?: {
-        lessonId?: string | undefined;
         entityId?: string | undefined;
         depth?: string | undefined;
+        lessonId?: string | undefined;
     } | undefined;
 }>;
 export type GemTransaction = z.infer<typeof GemTransactionSchema>;
@@ -59,13 +59,13 @@ export declare const GemWalletDataSchema: z.ZodObject<{
             entityId: z.ZodOptional<z.ZodString>;
             depth: z.ZodOptional<z.ZodString>;
         }, "strip", z.ZodTypeAny, {
-            lessonId?: string | undefined;
             entityId?: string | undefined;
             depth?: string | undefined;
+            lessonId?: string | undefined;
         }, {
-            lessonId?: string | undefined;
             entityId?: string | undefined;
             depth?: string | undefined;
+            lessonId?: string | undefined;
         }>>;
     }, "strip", z.ZodTypeAny, {
         type: string;
@@ -74,9 +74,9 @@ export declare const GemWalletDataSchema: z.ZodObject<{
         reason: string;
         createdAt: string;
         meta?: {
-            lessonId?: string | undefined;
             entityId?: string | undefined;
             depth?: string | undefined;
+            lessonId?: string | undefined;
         } | undefined;
     }, {
         type: string;
@@ -85,9 +85,9 @@ export declare const GemWalletDataSchema: z.ZodObject<{
         reason: string;
         createdAt: string;
         meta?: {
-            lessonId?: string | undefined;
             entityId?: string | undefined;
             depth?: string | undefined;
+            lessonId?: string | undefined;
         } | undefined;
     }>, "many">;
 }, "strip", z.ZodTypeAny, {
@@ -99,9 +99,9 @@ export declare const GemWalletDataSchema: z.ZodObject<{
         reason: string;
         createdAt: string;
         meta?: {
-            lessonId?: string | undefined;
             entityId?: string | undefined;
             depth?: string | undefined;
+            lessonId?: string | undefined;
         } | undefined;
     }[];
     level?: number | undefined;
@@ -116,9 +116,9 @@ export declare const GemWalletDataSchema: z.ZodObject<{
         reason: string;
         createdAt: string;
         meta?: {
-            lessonId?: string | undefined;
             entityId?: string | undefined;
             depth?: string | undefined;
+            lessonId?: string | undefined;
         } | undefined;
     }[];
     level?: number | undefined;
@@ -145,13 +145,13 @@ export declare const GemWalletResponseSchema: z.ZodObject<{
                 entityId: z.ZodOptional<z.ZodString>;
                 depth: z.ZodOptional<z.ZodString>;
             }, "strip", z.ZodTypeAny, {
-                lessonId?: string | undefined;
                 entityId?: string | undefined;
                 depth?: string | undefined;
+                lessonId?: string | undefined;
             }, {
-                lessonId?: string | undefined;
                 entityId?: string | undefined;
                 depth?: string | undefined;
+                lessonId?: string | undefined;
             }>>;
         }, "strip", z.ZodTypeAny, {
             type: string;
@@ -160,9 +160,9 @@ export declare const GemWalletResponseSchema: z.ZodObject<{
             reason: string;
             createdAt: string;
             meta?: {
-                lessonId?: string | undefined;
                 entityId?: string | undefined;
                 depth?: string | undefined;
+                lessonId?: string | undefined;
             } | undefined;
         }, {
             type: string;
@@ -171,9 +171,9 @@ export declare const GemWalletResponseSchema: z.ZodObject<{
             reason: string;
             createdAt: string;
             meta?: {
-                lessonId?: string | undefined;
                 entityId?: string | undefined;
                 depth?: string | undefined;
+                lessonId?: string | undefined;
             } | undefined;
         }>, "many">;
     }, "strip", z.ZodTypeAny, {
@@ -185,9 +185,9 @@ export declare const GemWalletResponseSchema: z.ZodObject<{
             reason: string;
             createdAt: string;
             meta?: {
-                lessonId?: string | undefined;
                 entityId?: string | undefined;
                 depth?: string | undefined;
+                lessonId?: string | undefined;
             } | undefined;
         }[];
         level?: number | undefined;
@@ -202,9 +202,9 @@ export declare const GemWalletResponseSchema: z.ZodObject<{
             reason: string;
             createdAt: string;
             meta?: {
-                lessonId?: string | undefined;
                 entityId?: string | undefined;
                 depth?: string | undefined;
+                lessonId?: string | undefined;
             } | undefined;
         }[];
         level?: number | undefined;
@@ -222,9 +222,9 @@ export declare const GemWalletResponseSchema: z.ZodObject<{
             reason: string;
             createdAt: string;
             meta?: {
-                lessonId?: string | undefined;
                 entityId?: string | undefined;
                 depth?: string | undefined;
+                lessonId?: string | undefined;
             } | undefined;
         }[];
         level?: number | undefined;
@@ -242,9 +242,9 @@ export declare const GemWalletResponseSchema: z.ZodObject<{
             reason: string;
             createdAt: string;
             meta?: {
-                lessonId?: string | undefined;
                 entityId?: string | undefined;
                 depth?: string | undefined;
+                lessonId?: string | undefined;
             } | undefined;
         }[];
         level?: number | undefined;

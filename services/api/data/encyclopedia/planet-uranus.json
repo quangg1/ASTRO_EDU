@@ -1,0 +1,180 @@
+{
+  "id": "planet-uranus",
+  "titleVi": "Sao Thiên Vương",
+  "titleEn": "Uranus",
+  "kickerVi": "Hành tinh lăn nghiêng",
+  "leadVi": "Sao Thiên Vương là khổng lồ băng nằm nghiêng gần 98°, như lăn trên quỹ đạo. Nó là hành tinh đầu tiên được phát hiện bằng kính thiên văn và có bầu khí quyển lạnh nhất trong các hành tinh.",
+  "facts": {
+    "kind": "ice-giant",
+    "diameterKm": 51118,
+    "massE24Kg": 86.8,
+    "densityKgM3": 1270,
+    "gravityMS2": 8.7,
+    "escapeKmS": 21.3,
+    "rotationHours": -17.2,
+    "dayHours": 17.2,
+    "distanceMkm": 2867,
+    "perihelionMkm": 2732.7,
+    "aphelionMkm": 3001.4,
+    "orbitalPeriodDays": 30589,
+    "orbitalVelocityKmS": 6.8,
+    "inclinationDeg": 0.8,
+    "eccentricity": 0.047,
+    "obliquityDeg": 97.8,
+    "meanTempC": -195,
+    "surfacePressureBar": null,
+    "moons": { "count": 29, "atLeast": true, "asOf": 2025 },
+    "rings": true,
+    "globalMagneticField": true,
+    "atmosphereVi": "H₂ ~83%, He ~15%, CH₄ ~2%"
+  },
+  "sections": {
+    "beginner": [
+      {
+        "heading": "Nằm nghiêng mà đi",
+        "paragraphs": [
+          "Trục Sao Thiên Vương nghiêng khoảng 98°, gần như nằm trong mặt phẳng quỹ đạo. Nó trông như một quả bóng lăn quanh Mặt Trời, khác hẳn các hành tinh 'đứng' khác.",
+          "Một năm của nó dài 84 năm Trái Đất. Mỗi cực lần lượt có khoảng 42 năm ban ngày liên tục rồi 42 năm đêm tối."
+        ],
+        "conceptIds": ["obliquity", "axial_inclination", "orbital_period"]
+      },
+      {
+        "heading": "Màu xanh ngọc",
+        "paragraphs": [
+          "Khí metan trong khí quyển hấp thụ ánh sáng đỏ, phản xạ ánh sáng xanh lục–lam, tạo màu xanh ngọc nhạt.",
+          "Sao Thiên Vương được gọi là 'khổng lồ băng' vì bên trong chủ yếu là hỗn hợp nước, amoniac và metan ở dạng lỏng nóng đặc — các nhà khoa học gọi chung là 'băng'."
+        ],
+        "conceptIds": ["jovian_planet", "atmosphere", "spectrum"]
+      }
+    ],
+    "explorer": [
+      {
+        "heading": "Phát hiện bằng kính thiên văn",
+        "paragraphs": [
+          "Năm 1781 William Herschel thấy một 'ngôi sao' có dạng đĩa và di chuyển chậm qua các đêm. Đó là hành tinh đầu tiên được phát hiện trong thời hiện đại, làm Hệ Mặt Trời rộng gấp đôi chỉ sau một đêm.",
+          "Các mặt trăng của nó được đặt tên theo nhân vật của Shakespeare và Alexander Pope: Titania, Oberon, Miranda, Ariel, Umbriel…"
+        ],
+        "conceptIds": ["telescope", "satellite", "planet"]
+      },
+      {
+        "heading": "Vành đai tìm thấy nhờ che sao",
+        "paragraphs": [
+          "Năm 1977, khi Sao Thiên Vương sắp đi qua trước một ngôi sao, các nhà thiên văn thấy sao nhấp nháy nhiều lần trước và sau khi hành tinh che nó — dấu hiệu của các vành mảnh, tối.",
+          "Hiện biết 13 vành, hẹp và tối như than, khác hẳn vành băng sáng của Sao Thổ."
+        ],
+        "conceptIds": ["occultation"]
+      }
+    ],
+    "researcher": [
+      {
+        "heading": "Vì sao nằm nghiêng?",
+        "paragraphs": [
+          "Giả thuyết phổ biến: một hay vài va chạm lớn với vật thể cỡ Trái Đất thời Hệ Mặt Trời trẻ đã hất trục quay. Một giả thuyết khác cho rằng một mặt trăng lớn từng tồn tại đã dần kéo trục nghiêng qua cộng hưởng.",
+          "Vì trục nghiêng hơn 90°, chiều tự quay được tính là quay nghịch."
+        ],
+        "conceptIds": ["obliquity", "retrograde", "perturb"]
+      },
+      {
+        "heading": "Lạnh bất thường và từ trường lệch",
+        "paragraphs": [
+          "Dù gần Mặt Trời hơn Sao Hải Vương, khí quyển Sao Thiên Vương lạnh hơn (tới khoảng −224 °C) vì gần như không tỏa nhiệt bên trong ra.",
+          "Từ trường lệch khoảng 59° so với trục quay và tâm từ trường lệch khỏi tâm hành tinh — có thể sinh ra trong một lớp lỏng dẫn điện mỏng thay vì lõi sâu. Voyager 2 (1986) là tàu duy nhất từng ghé qua."
+        ],
+        "conceptIds": ["magnetic_field", "magnetosphere"]
+      }
+    ]
+  },
+  "checks": {
+    "beginner": [
+      {
+        "id": "uranus-b1",
+        "question": "Điều gì đặc biệt nhất về trục quay của Sao Thiên Vương?",
+        "options": ["Không nghiêng chút nào", "Nghiêng khoảng 98°, gần như nằm ngang", "Nghiêng giống Trái Đất", "Đổi hướng mỗi ngày"],
+        "answer": 1,
+        "explanation": "Trục gần nằm trong mặt phẳng quỹ đạo — hành tinh 'lăn' quanh Mặt Trời.",
+        "conceptId": "obliquity"
+      },
+      {
+        "id": "uranus-b2",
+        "question": "Màu xanh ngọc của Sao Thiên Vương đến từ?",
+        "options": ["Đại dương trên bề mặt", "Metan hấp thụ ánh sáng đỏ", "Phản chiếu Trái Đất", "Băng nước trên vành đai"],
+        "answer": 1,
+        "explanation": "Metan nuốt ánh sáng đỏ, phần xanh lục–lam được phản xạ.",
+        "conceptId": "atmosphere"
+      },
+      {
+        "id": "uranus-b3",
+        "question": "Mỗi cực của Sao Thiên Vương có ban ngày liên tục trong khoảng?",
+        "options": ["1 ngày", "1 năm Trái Đất", "42 năm Trái Đất", "Không bao giờ"],
+        "answer": 2,
+        "explanation": "Một năm 84 năm Trái Đất; mỗi cực có nửa năm sáng, nửa năm tối.",
+        "conceptId": "orbital_period"
+      }
+    ],
+    "explorer": [
+      {
+        "id": "uranus-e1",
+        "question": "Sao Thiên Vương được phát hiện như thế nào?",
+        "options": ["Bằng mắt thường thời cổ đại", "Herschel thấy nó qua kính thiên văn năm 1781", "Dự đoán bằng toán học", "Tàu Voyager 2 phát hiện"],
+        "answer": 1,
+        "explanation": "Hành tinh đầu tiên phát hiện bằng kính thiên văn.",
+        "conceptId": "telescope"
+      },
+      {
+        "id": "uranus-e2",
+        "question": "Vành đai Sao Thiên Vương được phát hiện năm 1977 nhờ?",
+        "options": ["Ảnh chụp trực tiếp", "Một ngôi sao nhấp nháy khi bị vành che", "Tàu Voyager 1", "Radar"],
+        "answer": 1,
+        "explanation": "Phép che sao: ánh sao bị chặn nhiều lần trước khi hành tinh che nó.",
+        "conceptId": "occultation"
+      },
+      {
+        "id": "uranus-e3",
+        "question": "Vì sao gọi là 'khổng lồ băng'?",
+        "options": ["Bề mặt phủ băng tuyết", "Bên trong chủ yếu là nước, amoniac, metan", "Vì rất lạnh", "Vì có vành băng"],
+        "answer": 1,
+        "explanation": "'Băng' là thuật ngữ cho các chất dễ bay hơi này, dù bên trong chúng nóng và đặc.",
+        "conceptId": "jovian_planet"
+      }
+    ],
+    "researcher": [
+      {
+        "id": "uranus-r1",
+        "question": "Giả thuyết phổ biến giải thích trục nghiêng của Sao Thiên Vương là?",
+        "options": ["Bị Sao Thổ kéo", "Va chạm lớn thời Hệ Mặt Trời trẻ", "Gió Mặt Trời đẩy", "Nó sinh ra đã nằm nghiêng"],
+        "answer": 1,
+        "explanation": "Một hay nhiều va chạm cỡ hành tinh có thể đã hất trục quay.",
+        "conceptId": "perturb"
+      },
+      {
+        "id": "uranus-r2",
+        "question": "Vì sao khí quyển Sao Thiên Vương lạnh hơn Sao Hải Vương dù gần Mặt Trời hơn?",
+        "options": ["Vì nó phản xạ hết ánh nắng", "Vì gần như không tỏa nhiệt bên trong ra", "Vì có vành đai che", "Vì quay nghịch"],
+        "answer": 1,
+        "explanation": "Sao Hải Vương tỏa nhiều nhiệt nội tại, Sao Thiên Vương thì hầu như không.",
+        "conceptId": "atmosphere"
+      },
+      {
+        "id": "uranus-r3",
+        "question": "Điều gì lạ về từ trường Sao Thiên Vương?",
+        "options": ["Không có từ trường", "Lệch ~59° so với trục quay và lệch khỏi tâm", "Mạnh nhất Hệ Mặt Trời", "Trùng hoàn toàn với trục quay"],
+        "answer": 1,
+        "explanation": "Gợi ý dynamo nằm trong lớp lỏng gần bề mặt, không phải lõi.",
+        "conceptId": "magnetic_field"
+      }
+    ]
+  },
+  "timeline": [
+    { "year": 1781, "kind": "discovery", "textVi": "William Herschel phát hiện Sao Thiên Vương bằng kính thiên văn." },
+    { "year": 1787, "kind": "discovery", "textVi": "Herschel phát hiện hai mặt trăng lớn Titania và Oberon." },
+    { "year": 1977, "kind": "discovery", "textVi": "Phát hiện hệ vành đai nhờ một lần che sao." },
+    { "year": 1986, "kind": "mission", "textVi": "Voyager 2 bay ngang — tàu duy nhất từng ghé thăm, phát hiện 10 mặt trăng mới.", "entityId": "sc-voyager2" },
+    { "year": 2023, "kind": "observation", "textVi": "Kính James Webb chụp vành đai và chỏm mây cực rõ nét trong hồng ngoại.", "entityId": "sc-jwst" },
+    { "year": 2025, "kind": "discovery", "textVi": "James Webb phát hiện một mặt trăng nhỏ mới, nâng số mặt trăng lên 29." }
+  ],
+  "sources": [
+    { "label": "NASA NSSDC — Uranus Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html" },
+    { "label": "NASA Science — Uranus", "url": "https://science.nasa.gov/uranus/" }
+  ],
+  "updatedAt": "2026-12-11"
+}

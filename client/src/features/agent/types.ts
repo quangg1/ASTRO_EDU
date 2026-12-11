@@ -93,6 +93,9 @@ export type SpacedReviewLesson = {
   nodeId?: string
   dueReason?: string
   daysSinceReview?: number
+  /** Có với đơn vị ngoài Lộ trình (vd. bách khoa `enc:…`) — mở thẳng link này. */
+  href?: string
+  kind?: 'encyclopedia' | 'anchor'
 }
 
 export type DepthSuggestion = {

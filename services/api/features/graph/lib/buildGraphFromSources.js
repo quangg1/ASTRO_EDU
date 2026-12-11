@@ -2,6 +2,8 @@ const {
   buildKnowledgeGraph,
   matchConceptHints,
   mergeProjections,
+  projectAnchors,
+  projectArticles,
   projectCalendarEvents,
   projectCatalog,
   projectConcepts,
@@ -23,6 +25,8 @@ const {
  * @param {object[]} [sources.events]
  * @param {object[]} [sources.posts]
  * @param {object[]} [sources.storedEdges]    — KnowledgeEdge trong DB
+ * @param {object[]} [sources.articles]       — bài bách khoa đã publish
+ * @param {object[]} [sources.anchors]        — điểm neo bề mặt đã publish
  * @param {{ includeUnreviewed?: boolean }} [opts]
  */
 function buildGraphFromSources(sources, opts = {}) {
@@ -35,6 +39,8 @@ function buildGraphFromSources(sources, opts = {}) {
     projectCourseLessons(sources.courseLessons || []),
     projectCalendarEvents(sources.events || []),
     projectPosts(sources.posts || []),
+    projectArticles(sources.articles || []),
+    projectAnchors(sources.anchors || []),
     projectStoredEdges(sources.storedEdges || []),
   );
   return buildKnowledgeGraph(projection, opts);

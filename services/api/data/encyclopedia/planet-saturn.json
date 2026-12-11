@@ -1,0 +1,181 @@
+{
+  "id": "planet-saturn",
+  "titleVi": "Sao Thổ",
+  "titleEn": "Saturn",
+  "kickerVi": "Hành tinh vành đai",
+  "leadVi": "Sao Thổ là hành tinh lớn thứ hai, nổi tiếng với hệ vành đai băng rộng gần 300.000 km nhưng có chỗ chỉ dày vài chục mét. Mật độ trung bình của nó thấp hơn nước, và nó có nhiều mặt trăng được biết nhất.",
+  "facts": {
+    "kind": "gas-giant",
+    "diameterKm": 120536,
+    "massE24Kg": 568,
+    "densityKgM3": 687,
+    "gravityMS2": 9,
+    "escapeKmS": 35.5,
+    "rotationHours": 10.7,
+    "dayHours": 10.7,
+    "distanceMkm": 1432,
+    "perihelionMkm": 1357.6,
+    "aphelionMkm": 1506.5,
+    "orbitalPeriodDays": 10747,
+    "orbitalVelocityKmS": 9.7,
+    "inclinationDeg": 2.5,
+    "eccentricity": 0.052,
+    "obliquityDeg": 26.7,
+    "meanTempC": -140,
+    "surfacePressureBar": null,
+    "moons": { "count": 274, "atLeast": true, "asOf": 2025 },
+    "rings": true,
+    "globalMagneticField": true,
+    "atmosphereVi": "H₂ ~96%, He ~3%; vết metan, amoniac"
+  },
+  "sections": {
+    "beginner": [
+      {
+        "heading": "Vành đai làm từ băng",
+        "paragraphs": [
+          "Vành đai Sao Thổ gồm vô số mảnh băng nước, từ hạt bụi tới tảng to bằng ngôi nhà, mỗi mảnh tự quay quanh hành tinh như một mặt trăng tí hon.",
+          "Vành đai chính rộng gần 300.000 km nhưng nhiều chỗ chỉ dày khoảng 10 m — mỏng hơn tờ giấy nếu thu nhỏ theo tỉ lệ."
+        ],
+        "conceptIds": ["satellite", "orbit"]
+      },
+      {
+        "heading": "Nhẹ hơn nước",
+        "paragraphs": [
+          "Sao Thổ chủ yếu là hydro và heli, nên mật độ trung bình chỉ 687 kg/m³ — thấp hơn nước (1.000 kg/m³). Nếu có một bồn nước đủ lớn, về lý thuyết nó sẽ nổi.",
+          "Dù to gần bằng Sao Mộc, khối lượng của nó chỉ bằng khoảng 30% Sao Mộc."
+        ],
+        "conceptIds": ["density", "jovian_planet", "hydrogen"]
+      }
+    ],
+    "explorer": [
+      {
+        "heading": "Vì sao vành đai không thành mặt trăng?",
+        "paragraphs": [
+          "Vành đai chính nằm trong giới hạn Roche: ở gần hành tinh như vậy, lực thủy triều kéo hai phía của một khối vật chất khác nhau quá nhiều, khiến các mảnh không thể kết dính lại thành mặt trăng.",
+          "Những mặt trăng nhỏ như Prometheus và Pandora đi hai bên vành F, dùng lực hấp dẫn 'chăn' các hạt giữ vành hẹp."
+        ],
+        "conceptIds": ["roche_limit", "tidal_forces", "gravity"]
+      },
+      {
+        "heading": "Vành đai biến mất mỗi ~15 năm",
+        "paragraphs": [
+          "Trục Sao Thổ nghiêng 26,7°. Trong một năm Sao Thổ (29,5 năm Trái Đất), ta lần lượt thấy mặt trên rồi mặt dưới của vành đai.",
+          "Khoảng 15 năm một lần, Trái Đất đi qua mặt phẳng vành đai và vành gần như biến mất trong kính thiên văn vì quá mỏng — lần gần nhất vào tháng 3/2025."
+        ],
+        "conceptIds": ["axial_inclination", "orbital_period"]
+      }
+    ],
+    "researcher": [
+      {
+        "heading": "Titan và Enceladus",
+        "paragraphs": [
+          "Titan, mặt trăng lớn thứ hai Hệ Mặt Trời, có khí quyển nitơ dày hơn Trái Đất (áp suất ~1,5 bar) và hồ metan lỏng — nơi duy nhất ngoài Trái Đất có chất lỏng ổn định trên bề mặt. Đầu dò Huygens hạ cánh ở đó năm 2005.",
+          "Enceladus phun các cột hơi nước và hạt băng từ khe nứt ở cực nam; Cassini bay xuyên qua và tìm thấy muối, silica và phân tử hữu cơ — dấu hiệu đại dương ngầm có hoạt động thủy nhiệt."
+        ],
+        "conceptIds": ["satellite", "atmosphere", "tidal_heating"]
+      },
+      {
+        "heading": "Vành đai trẻ hay già?",
+        "paragraphs": [
+          "Trong các vòng cuối (2017), Cassini bay giữa hành tinh và vành đai, đo được khối lượng vành. Vành rất sạch, ít bụi đá bám — gợi ý tuổi chỉ vài trăm triệu năm.",
+          "Một số mô hình cho rằng băng có thể tự làm sạch, nên vành có thể già hơn. Dù vậy, vành đang 'mưa' vật chất xuống hành tinh và có thể mỏng dần trong vài trăm triệu năm tới."
+        ],
+        "conceptIds": ["roche_limit", "density"]
+      }
+    ]
+  },
+  "checks": {
+    "beginner": [
+      {
+        "id": "saturn-b1",
+        "question": "Vành đai Sao Thổ chủ yếu được làm từ gì?",
+        "options": ["Khí hydro", "Các mảnh băng nước", "Đá nóng chảy", "Kim loại"],
+        "answer": 1,
+        "explanation": "Hơn 90% là băng nước, từ hạt bụi tới tảng lớn.",
+        "conceptId": "satellite"
+      },
+      {
+        "id": "saturn-b2",
+        "question": "Điều gì đặc biệt về mật độ của Sao Thổ?",
+        "options": ["Đặc nhất Hệ Mặt Trời", "Thấp hơn mật độ nước", "Bằng Trái Đất", "Bằng sắt"],
+        "answer": 1,
+        "explanation": "687 kg/m³, thấp hơn nước 1.000 kg/m³.",
+        "conceptId": "density"
+      },
+      {
+        "id": "saturn-b3",
+        "question": "Vành đai chính của Sao Thổ dày khoảng bao nhiêu ở nhiều chỗ?",
+        "options": ["Khoảng 10 mét", "Khoảng 1.000 km", "Bằng đường kính Trái Đất", "300.000 km"],
+        "answer": 0,
+        "explanation": "Rộng gần 300.000 km nhưng nhiều chỗ chỉ dày cỡ 10 m.",
+        "conceptId": "orbit"
+      }
+    ],
+    "explorer": [
+      {
+        "id": "saturn-e1",
+        "question": "Vì sao vật chất trong vành đai không kết lại thành mặt trăng?",
+        "options": ["Vì quá lạnh", "Vì nằm trong giới hạn Roche, lực thủy triều xé chúng ra", "Vì quay quá chậm", "Vì có từ trường"],
+        "answer": 1,
+        "explanation": "Gần hành tinh, chênh lệch lực hấp dẫn lớn hơn lực tự hút giữa các mảnh.",
+        "conceptId": "roche_limit"
+      },
+      {
+        "id": "saturn-e2",
+        "question": "Vì sao vành đai đôi khi gần như biến mất khi nhìn từ Trái Đất?",
+        "options": ["Vành đai tan chảy", "Trái Đất đi qua mặt phẳng vành, ta nhìn ngang mép rất mỏng", "Sao Thổ che vành", "Mây che vành"],
+        "answer": 1,
+        "explanation": "Xảy ra khoảng 15 năm một lần do trục Sao Thổ nghiêng; lần gần nhất 2025.",
+        "conceptId": "axial_inclination"
+      },
+      {
+        "id": "saturn-e3",
+        "question": "Vai trò của 'mặt trăng chăn cừu' như Prometheus là gì?",
+        "options": ["Tạo ra vành đai", "Dùng hấp dẫn giữ hạt trong vành hẹp", "Phản chiếu ánh sáng", "Làm Sao Thổ quay nhanh"],
+        "answer": 1,
+        "explanation": "Prometheus và Pandora đi hai bên vành F, giữ vành gọn.",
+        "conceptId": "gravity"
+      }
+    ],
+    "researcher": [
+      {
+        "id": "saturn-r1",
+        "question": "Phát hiện nào ở Enceladus gợi ý đại dương ngầm có hoạt động thủy nhiệt?",
+        "options": ["Hồ metan trên bề mặt", "Hạt silica và muối trong cột phun", "Vết đỏ lớn", "Vành đai riêng"],
+        "answer": 1,
+        "explanation": "Silica nano cần nước nóng tương tác với đá — giống miệng phun thủy nhiệt.",
+        "conceptId": "tidal_heating"
+      },
+      {
+        "id": "saturn-r2",
+        "question": "Titan đặc biệt vì?",
+        "options": ["Không có khí quyển", "Có khí quyển nitơ dày và hồ metan lỏng", "Là mặt trăng nhỏ nhất", "Quay nghịch"],
+        "answer": 1,
+        "explanation": "Áp suất ~1,5 bar và hồ hydrocarbon — chất lỏng ổn định trên bề mặt.",
+        "conceptId": "atmosphere"
+      },
+      {
+        "id": "saturn-r3",
+        "question": "Bằng chứng nào cho thấy vành đai có thể còn trẻ?",
+        "options": ["Vành rất sạch, ít bụi đá bám", "Vành có màu đỏ", "Vành quay ngược", "Vành dày hàng nghìn km"],
+        "answer": 0,
+        "explanation": "Bụi thiên thạch làm bẩn băng theo thời gian; vành sạch gợi ý tuổi vài trăm triệu năm.",
+        "conceptId": "density"
+      }
+    ]
+  },
+  "timeline": [
+    { "year": 1610, "kind": "observation", "textVi": "Galileo thấy Sao Thổ có 'hai tai' — chưa nhận ra là vành đai." },
+    { "year": 1655, "kind": "discovery", "textVi": "Huygens phát hiện Titan; năm 1659 ông giải thích 'hai tai' là một vành đai phẳng." },
+    { "year": 1675, "kind": "discovery", "textVi": "Cassini phát hiện khe hở lớn giữa vành A và B — khe Cassini." },
+    { "year": 1980, "untilYear": 1981, "kind": "mission", "textVi": "Voyager 1 và 2 bay ngang, chụp cấu trúc vành chi tiết.", "entityId": "sc-voyager1" },
+    { "year": 2004, "untilYear": 2017, "kind": "mission", "textVi": "Cassini quay quanh Sao Thổ 13 năm; đầu dò Huygens hạ cánh xuống Titan năm 2005.", "entityId": "sc-cassini" },
+    { "year": 2005, "kind": "discovery", "textVi": "Cassini phát hiện cột phun nước ở cực nam Enceladus." },
+    { "year": 2025, "kind": "discovery", "textVi": "Công bố 128 mặt trăng mới, nâng tổng số lên 274." }
+  ],
+  "sources": [
+    { "label": "NASA NSSDC — Saturn Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" },
+    { "label": "NASA Science — Saturn", "url": "https://science.nasa.gov/saturn/" }
+  ],
+  "updatedAt": "2026-12-11"
+}

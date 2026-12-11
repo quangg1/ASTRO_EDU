@@ -7,7 +7,7 @@
  *   npm run build:graph-snapshot
  */
 import { createRequire } from 'node:module'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
@@ -21,6 +21,10 @@ const {
   graphStats,
   matchConceptHints,
   mergeProjections,
+  parseBodyAnchorSet,
+  parseEncyclopediaArticle,
+  projectAnchors,
+  projectArticles,
   projectCatalog,
   projectConcepts,
   projectLearningPath,
@@ -35,13 +39,35 @@ const { modules } = readJson('services/api/data/learningPathDefault.json')
 const { catalog } = readJson('client/src/data/showcaseCatalogBundle.json')
 const { hints } = readJson('services/api/data/showcaseEntityConceptHints.json')
 
+const readDir = (p) =>
+  readdirSync(join(repo, p))
+    .filter((f) => f.endsWith('.json') && !f.startsWith('_'))
+    .map((f) => readJson(`${p}/${f}`))
+
+const articles = readDir('services/api/data/encyclopedia').map((a) => parseEncyclopediaArticle(a))
+const anchorSets = readDir('services/api/data/anchors').map((s) => parseBodyAnchorSet(s))
+
 const index = buildKnowledgeGraph(
   mergeProjections(
     projectConcepts(concepts),
     projectLearningPath(modules),
     projectCatalog(catalog, { hints: matchConceptHints(hints, concepts) }),
+    projectArticles(articles),
+    projectAnchors(anchorSets.flatMap((s) => s.anchors)),
   ),
 )
+
+// Bản sao điểm neo theo thiên thể — Explore dùng khi /api/anchors không trả lời.
+const anchorsDir = join(here, '../public/data/anchors/v1')
+mkdirSync(anchorsDir, { recursive: true })
+for (const set of anchorSets) {
+  writeFileSync(join(anchorsDir, `${set.bodyId}.json`), JSON.stringify({ bodyId: set.bodyId, anchors: set.anchors }))
+}
+writeFileSync(
+  join(anchorsDir, 'index.json'),
+  JSON.stringify(Object.fromEntries(anchorSets.map((s) => [s.bodyId, s.anchors.length]))),
+)
+console.log(`anchors: ${anchorSets.length} thiên thể, ${anchorSets.reduce((n, s) => n + s.anchors.length, 0)} điểm`)
 const stats = graphStats(index)
 if (stats.danglingCount) {
   console.warn(`! ${stats.danglingCount} cạnh trỏ tới node không tồn tại (bị bỏ):`)

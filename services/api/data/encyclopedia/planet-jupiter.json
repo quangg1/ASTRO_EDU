@@ -1,0 +1,181 @@
+{
+  "id": "planet-jupiter",
+  "titleVi": "Sao Mộc",
+  "titleEn": "Jupiter",
+  "kickerVi": "Gã khổng lồ khí cầm đầu Hệ Mặt Trời",
+  "leadVi": "Sao Mộc nặng gấp hơn hai lần tất cả các hành tinh khác cộng lại. Nó quay nhanh nhất, có cơn bão lớn hơn Trái Đất và một họ mặt trăng như một hệ hành tinh thu nhỏ.",
+  "facts": {
+    "kind": "gas-giant",
+    "diameterKm": 142984,
+    "massE24Kg": 1898,
+    "densityKgM3": 1326,
+    "gravityMS2": 23.1,
+    "escapeKmS": 59.5,
+    "rotationHours": 9.9,
+    "dayHours": 9.9,
+    "distanceMkm": 778.5,
+    "perihelionMkm": 740.6,
+    "aphelionMkm": 816.4,
+    "orbitalPeriodDays": 4331,
+    "orbitalVelocityKmS": 13.1,
+    "inclinationDeg": 1.3,
+    "eccentricity": 0.049,
+    "obliquityDeg": 3.1,
+    "meanTempC": -110,
+    "surfacePressureBar": null,
+    "moons": { "count": 95, "atLeast": true, "asOf": 2023 },
+    "rings": true,
+    "globalMagneticField": true,
+    "atmosphereVi": "H₂ ~90%, He ~10%; vết metan, amoniac"
+  },
+  "sections": {
+    "beginner": [
+      {
+        "heading": "Khổng lồ khí",
+        "paragraphs": [
+          "Sao Mộc chủ yếu là hydro và heli — giống thành phần Mặt Trời. Nó không có bề mặt rắn: đi xuống, khí cứ dày dần thành lỏng.",
+          "Đường kính gấp khoảng 11 lần Trái Đất; hơn 1.300 Trái Đất mới lấp đầy được thể tích của nó."
+        ],
+        "conceptIds": ["jovian_planet", "hydrogen", "helium"]
+      },
+      {
+        "heading": "Vết Đỏ Lớn và những dải mây",
+        "paragraphs": [
+          "Các dải sáng tối là mây amoniac bị gió mạnh kéo dài thành vệt quanh hành tinh. Vết Đỏ Lớn là một cơn bão xoáy rộng hơn Trái Đất, được quan sát liên tục từ thế kỷ 19.",
+          "Một ngày trên Sao Mộc chỉ khoảng 10 giờ — nhanh nhất trong các hành tinh."
+        ],
+        "conceptIds": ["atmosphere", "rotation"]
+      }
+    ],
+    "explorer": [
+      {
+        "heading": "Bốn mặt trăng Galileo",
+        "paragraphs": [
+          "Io, Europa, Ganymede và Callisto được Galileo phát hiện năm 1610 — bằng chứng đầu tiên có vật quay quanh một thiên thể khác ngoài Trái Đất.",
+          "Io là nơi núi lửa hoạt động mạnh nhất Hệ Mặt Trời, Europa có đại dương nước mặn dưới lớp băng, còn Ganymede là mặt trăng lớn nhất — lớn hơn cả Sao Thủy."
+        ],
+        "conceptIds": ["galilean_moons", "satellite", "volcano"]
+      },
+      {
+        "heading": "Quay nhanh nên dẹt",
+        "paragraphs": [
+          "Quay một vòng chưa đầy 10 giờ làm Sao Mộc phình ở xích đạo: đường kính xích đạo lớn hơn đường kính cực khoảng 6,5%, thấy rõ qua kính thiên văn nhỏ.",
+          "Trọng lực mạnh của nó còn giữ hàng nghìn tiểu hành tinh Trojan ở hai điểm Lagrange L4, L5 trên cùng quỹ đạo."
+        ],
+        "conceptIds": ["oblateness", "lagrange_point", "trojan_satellites"]
+      }
+    ],
+    "researcher": [
+      {
+        "heading": "Bên trong: hydro kim loại và lõi 'mờ'",
+        "paragraphs": [
+          "Sâu vài nghìn km, áp suất hàng triệu bar ép hydro thành dạng kim loại dẫn điện. Dòng chảy trong lớp này tạo từ trường mạnh nhất trong các hành tinh và từ quyển lớn nhất Hệ Mặt Trời.",
+          "Đo trường hấp dẫn của tàu Juno cho thấy lõi không gọn mà loãng, hòa lẫn vào lớp hydro — có thể do một va chạm lớn thời trẻ hoặc do lõi hòa tan dần."
+        ],
+        "conceptIds": ["magnetic_field", "magnetosphere", "hydrogen", "differentiated"]
+      },
+      {
+        "heading": "Nhiệt thủy triều và vai trò 'người dọn đường'",
+        "paragraphs": [
+          "Cộng hưởng quỹ đạo 1:2:4 giữa Io, Europa và Ganymede giữ quỹ đạo của chúng hơi elip; Sao Mộc nhào nặn Io liên tục, sinh nhiệt thủy triều nuôi hàng trăm núi lửa.",
+          "Lực hấp dẫn của Sao Mộc nhiễu loạn vành đai tiểu hành tinh, tạo các khe Kirkwood, và từng làm vỡ sao chổi Shoemaker–Levy 9 trước khi nó lao vào khí quyển năm 1994."
+        ],
+        "conceptIds": ["tidal_heating", "perturb", "kirkwood_gaps", "comet"]
+      }
+    ]
+  },
+  "checks": {
+    "beginner": [
+      {
+        "id": "jupiter-b1",
+        "question": "Sao Mộc chủ yếu được cấu tạo từ gì?",
+        "options": ["Đá và sắt", "Hydro và heli", "Băng nước", "CO₂"],
+        "answer": 1,
+        "explanation": "Như Mặt Trời, Sao Mộc chủ yếu là hydro và heli.",
+        "conceptId": "jovian_planet"
+      },
+      {
+        "id": "jupiter-b2",
+        "question": "Vết Đỏ Lớn là gì?",
+        "options": ["Một núi lửa", "Một cơn bão xoáy khổng lồ", "Một mặt trăng", "Một hồ dung nham"],
+        "answer": 1,
+        "explanation": "Cơn bão rộng hơn Trái Đất, tồn tại ít nhất từ thế kỷ 19.",
+        "conceptId": "atmosphere"
+      },
+      {
+        "id": "jupiter-b3",
+        "question": "Một ngày trên Sao Mộc dài khoảng?",
+        "options": ["10 giờ", "24 giờ", "12 năm", "243 ngày"],
+        "answer": 0,
+        "explanation": "Khoảng 9,9 giờ — nhanh nhất trong các hành tinh; 12 năm là một năm của nó.",
+        "conceptId": "rotation"
+      }
+    ],
+    "explorer": [
+      {
+        "id": "jupiter-e1",
+        "question": "Mặt trăng nào có núi lửa hoạt động mạnh nhất Hệ Mặt Trời?",
+        "options": ["Europa", "Io", "Callisto", "Ganymede"],
+        "answer": 1,
+        "explanation": "Io có hàng trăm núi lửa, được nung bởi lực thủy triều của Sao Mộc.",
+        "conceptId": "galilean_moons"
+      },
+      {
+        "id": "jupiter-e2",
+        "question": "Vì sao Sao Mộc phình ra ở xích đạo?",
+        "options": ["Do va chạm", "Do tự quay rất nhanh", "Do Mặt Trời kéo", "Do vành đai đè lên"],
+        "answer": 1,
+        "explanation": "Quay một vòng chưa tới 10 giờ, lực ly tâm làm xích đạo phình ~6,5%.",
+        "conceptId": "oblateness"
+      },
+      {
+        "id": "jupiter-e3",
+        "question": "Tiểu hành tinh Trojan của Sao Mộc nằm ở đâu?",
+        "options": ["Trong vành đai Kuiper", "Ở hai điểm Lagrange L4, L5 trên quỹ đạo Sao Mộc", "Quanh Io", "Giữa Trái Đất và Sao Kim"],
+        "answer": 1,
+        "explanation": "Chúng đi trước và sau Sao Mộc 60° — điểm cân bằng ổn định.",
+        "conceptId": "lagrange_point"
+      }
+    ],
+    "researcher": [
+      {
+        "id": "jupiter-r1",
+        "question": "Từ trường mạnh của Sao Mộc sinh ra từ đâu?",
+        "options": ["Lõi sắt rắn", "Lớp hydro kim loại dẫn điện chuyển động", "Vành đai bụi", "Các mặt trăng Galileo"],
+        "answer": 1,
+        "explanation": "Áp suất cực lớn biến hydro thành kim loại dẫn điện — dynamo khổng lồ.",
+        "conceptId": "magnetic_field"
+      },
+      {
+        "id": "jupiter-r2",
+        "question": "Điều gì duy trì núi lửa trên Io?",
+        "options": ["Phân rã phóng xạ", "Nhiệt thủy triều do cộng hưởng quỹ đạo với Europa và Ganymede", "Ánh nắng Mặt Trời", "Va chạm thiên thạch"],
+        "answer": 1,
+        "explanation": "Cộng hưởng 1:2:4 giữ quỹ đạo Io hơi elip, Sao Mộc nhào nặn nó liên tục.",
+        "conceptId": "tidal_heating"
+      },
+      {
+        "id": "jupiter-r3",
+        "question": "Các khe Kirkwood trong vành đai tiểu hành tinh là kết quả của?",
+        "options": ["Va chạm giữa tiểu hành tinh", "Cộng hưởng quỹ đạo với Sao Mộc", "Gió Mặt Trời", "Lực hút của Sao Hỏa"],
+        "answer": 1,
+        "explanation": "Ở chu kỳ là tỉ số đơn giản với chu kỳ Sao Mộc, nhiễu loạn tích lũy đẩy tiểu hành tinh ra.",
+        "conceptId": "kirkwood_gaps"
+      }
+    ]
+  },
+  "timeline": [
+    { "year": 1610, "kind": "discovery", "textVi": "Galileo phát hiện bốn mặt trăng lớn của Sao Mộc." },
+    { "year": 1665, "kind": "observation", "textVi": "Cassini mô tả một vết lớn trên Sao Mộc — có thể là tiền thân Vết Đỏ Lớn." },
+    { "year": 1973, "kind": "mission", "textVi": "Pioneer 10 bay ngang Sao Mộc lần đầu tiên.", "entityId": "sc-pioneer10" },
+    { "year": 1979, "kind": "mission", "textVi": "Voyager 1 và 2 phát hiện vành đai mỏng và núi lửa trên Io.", "entityId": "sc-voyager1" },
+    { "year": 1994, "kind": "observation", "textVi": "Các mảnh sao chổi Shoemaker–Levy 9 lao vào Sao Mộc." },
+    { "year": 1995, "untilYear": 2003, "kind": "mission", "textVi": "Tàu Galileo quay quanh Sao Mộc, thả đầu dò vào khí quyển; tìm thấy dấu hiệu đại dương dưới băng Europa.", "entityId": "sc-galileo" },
+    { "year": 2016, "kind": "mission", "textVi": "Juno vào quỹ đạo cực, khảo sát bên trong và từ trường.", "entityId": "sc-juno" }
+  ],
+  "sources": [
+    { "label": "NASA NSSDC — Jupiter Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" },
+    { "label": "NASA Science — Jupiter", "url": "https://science.nasa.gov/jupiter/" }
+  ],
+  "updatedAt": "2026-12-11"
+}

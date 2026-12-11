@@ -1,0 +1,396 @@
+{
+  "bodyId": "moon-luna",
+  "noteVi": "Kinh độ đông dương, 0° là điểm giữa mặt luôn hướng về Trái Đất.",
+  "anchors": [
+    {
+      "id": "apollo-11",
+      "bodyId": "moon-luna",
+      "lat": 0.674,
+      "lng": 23.473,
+      "kind": "landing-site",
+      "titleVi": "Căn cứ Tĩnh Lặng (Apollo 11)",
+      "titleEn": "Tranquility Base",
+      "blurbVi": "Nơi con người lần đầu đặt chân lên một thế giới khác.",
+      "paragraphs": [
+        "Ngày 20/7/1969, mô-đun Eagle hạ cánh xuống Biển Tĩnh Lặng — một đồng bằng bazan tối, phẳng, được chọn vì ít đá tảng. Neil Armstrong và Buzz Aldrin ở trên bề mặt khoảng 21 giờ, đi bộ hơn 2 giờ và mang về 21,5 kg đất đá.",
+        "Tấm gương phản xạ laser họ đặt lại vẫn đang được dùng: các đài trên Trái Đất bắn laser tới và đo thời gian ánh sáng quay về, cho thấy Mặt Trăng lùi xa khoảng 3,8 cm mỗi năm."
+      ],
+      "stats": [
+        {
+          "labelVi": "Hạ cánh",
+          "value": "20/7/1969"
+        },
+        {
+          "labelVi": "Mẫu mang về",
+          "value": "21,5 kg"
+        }
+      ],
+      "conceptIds": [
+        "mare",
+        "basalt",
+        "tidal_forces"
+      ],
+      "missionEntityIds": [
+        "sc-apollo_lunar_module"
+      ],
+      "media": [
+        {
+          "url": "https://images-assets.nasa.gov/image/as11-40-5902/as11-40-5902~medium.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/as11-40-5902/as11-40-5902~thumb.jpg",
+          "captionVi": "Buzz Aldrin đi bộ cạnh chân mô-đun Eagle, 20/7/1969",
+          "credit": "NASA JSC",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/as11-40-5902",
+          "nasaId": "as11-40-5902"
+        }
+      ],
+      "checks": [
+        {
+          "id": "luna-a11-1",
+          "question": "Vì sao Biển Tĩnh Lặng có màu tối và bề mặt phẳng?",
+          "options": [
+            "Đó là nước đóng băng",
+            "Đó là dung nham bazan đã nguội, lấp đầy một lòng chảo cổ",
+            "Đó là bóng của núi",
+            "Đó là bụi than từ sao chổi"
+          ],
+          "answer": 1,
+          "explanation": "Các 'biển' Mặt Trăng là đồng bằng bazan — dung nham tràn ra lấp đầy lòng chảo va chạm khoảng 3–3,8 tỷ năm trước.",
+          "conceptId": "mare"
+        },
+        {
+          "id": "luna-a11-2",
+          "question": "Gương laser Apollo đặt lại giúp đo được điều gì?",
+          "options": [
+            "Nhiệt độ Mặt Trăng",
+            "Mặt Trăng đang lùi xa Trái Đất khoảng 3,8 cm/năm",
+            "Tốc độ gió trên Mặt Trăng",
+            "Tuổi của Mặt Trời"
+          ],
+          "answer": 1,
+          "explanation": "Đo thời gian ánh sáng đi–về cho khoảng cách chính xác tới milimét; lực thủy triều đang đẩy Mặt Trăng ra xa.",
+          "conceptId": "tidal_forces"
+        }
+      ],
+      "viewDistance": 1.7,
+      "order": 1
+    },
+    {
+      "id": "tycho",
+      "bodyId": "moon-luna",
+      "lat": -43.31,
+      "lng": -11.36,
+      "kind": "crater",
+      "titleVi": "Hố Tycho",
+      "titleEn": "Tycho crater",
+      "blurbVi": "Hố trẻ với các tia sáng toả ra hơn 1.500 km.",
+      "paragraphs": [
+        "Tycho rộng khoảng 85 km và chỉ khoảng 108 triệu năm tuổi — rất trẻ so với phần lớn bề mặt Mặt Trăng. Vào đêm trăng tròn, có thể thấy bằng ống nhòm những tia sáng trắng toả ra từ nó như nan hoa.",
+        "Các tia là vật liệu văng ra (ejecta) khi va chạm xảy ra. Theo thời gian, bức xạ và vi thiên thạch làm sẫm màu chúng; tia còn sáng nghĩa là hố còn trẻ."
+      ],
+      "stats": [
+        {
+          "labelVi": "Đường kính",
+          "value": "~85 km"
+        },
+        {
+          "labelVi": "Tuổi",
+          "value": "~108 triệu năm"
+        }
+      ],
+      "conceptIds": [
+        "crater",
+        "ejecta"
+      ],
+      "missionEntityIds": [
+        "sc-lro"
+      ],
+      "media": [
+        {
+          "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001873/GSFC_20171208_Archive_e001873~small.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001873/GSFC_20171208_Archive_e001873~thumb.jpg",
+          "captionVi": "Đỉnh trung tâm hố Tycho lúc bình minh — ảnh tàu LRO",
+          "credit": "NASA GSFC",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001873",
+          "nasaId": "GSFC_20171208_Archive_e001873"
+        }
+      ],
+      "checks": [
+        {
+          "id": "luna-tycho-1",
+          "question": "Các tia sáng quanh hố Tycho là gì?",
+          "options": [
+            "Dòng dung nham",
+            "Vật liệu bị văng ra khi va chạm",
+            "Vết xe tự hành",
+            "Băng phản chiếu ánh nắng"
+          ],
+          "answer": 1,
+          "explanation": "Ejecta văng xa hàng nghìn km tạo thành các tia sáng.",
+          "conceptId": "ejecta"
+        },
+        {
+          "id": "luna-tycho-2",
+          "question": "Tia sáng còn rõ cho biết hố va chạm…",
+          "options": [
+            "Còn tương đối trẻ",
+            "Rất già, hơn 4 tỷ năm",
+            "Đang phun trào",
+            "Chứa nước"
+          ],
+          "answer": 0,
+          "explanation": "Tia sẫm dần theo thời gian vì phong hóa không gian; Tycho chỉ ~108 triệu năm tuổi.",
+          "conceptId": "crater"
+        }
+      ],
+      "viewDistance": 1.8,
+      "order": 2
+    },
+    {
+      "id": "mare-imbrium",
+      "bodyId": "moon-luna",
+      "lat": 32.8,
+      "lng": -15.6,
+      "kind": "mare",
+      "titleVi": "Biển Mưa (Mare Imbrium)",
+      "titleEn": "Mare Imbrium",
+      "blurbVi": "Lòng chảo va chạm khổng lồ được dung nham lấp đầy.",
+      "paragraphs": [
+        "Khoảng 3,9 tỷ năm trước, một vật thể lớn đâm vào Mặt Trăng tạo lòng chảo rộng hơn 1.100 km. Hàng trăm triệu năm sau, dung nham từ bên trong dâng lên lấp đầy nó, tạo đồng bằng tối mà ta thấy bằng mắt thường.",
+        "Các dãy núi bao quanh — như Montes Apenninus — là vành của lòng chảo bị đẩy lên khi va chạm."
+      ],
+      "stats": [
+        {
+          "labelVi": "Đường kính",
+          "value": "~1.100 km"
+        },
+        {
+          "labelVi": "Hình thành",
+          "value": "~3,9 tỷ năm trước"
+        }
+      ],
+      "conceptIds": [
+        "mare",
+        "lava",
+        "basalt",
+        "crater"
+      ],
+      "missionEntityIds": [],
+      "media": [
+        {
+          "url": "https://images-assets.nasa.gov/image/PIA12931/PIA12931~small.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/PIA12931/PIA12931~thumb.jpg",
+          "captionVi": "Gờ nếp nhăn cắt ngang đồng bằng bazan Biển Mưa — ảnh LRO",
+          "credit": "NASA/GSFC/Arizona State University / NASA JPL",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/PIA12931",
+          "nasaId": "PIA12931"
+        },
+        {
+          "url": "https://images-assets.nasa.gov/image/PIA12967/PIA12967~small.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/PIA12967/PIA12967~thumb.jpg",
+          "captionVi": "Tàu đổ bộ Luna 17 của Liên Xô vẫn nằm trên Biển Mưa — ảnh LRO",
+          "credit": "NASA/GSFC/Arizona State University / NASA JPL",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/PIA12967",
+          "nasaId": "PIA12967"
+        }
+      ],
+      "checks": [
+        {
+          "id": "luna-imbrium-1",
+          "question": "Thứ tự đúng trong lịch sử Biển Mưa là?",
+          "options": [
+            "Dung nham trước, va chạm sau",
+            "Va chạm tạo lòng chảo, rồi dung nham lấp đầy",
+            "Băng tan tạo biển",
+            "Gió thổi bụi tạo đồng bằng"
+          ],
+          "answer": 1,
+          "explanation": "Lòng chảo va chạm có trước; dung nham bazan tràn vào hàng trăm triệu năm sau.",
+          "conceptId": "lava"
+        }
+      ],
+      "viewDistance": 2.2,
+      "order": 3
+    },
+    {
+      "id": "apollo-15",
+      "bodyId": "moon-luna",
+      "lat": 26.13,
+      "lng": 3.63,
+      "kind": "landing-site",
+      "titleVi": "Hadley Rille (Apollo 15)",
+      "titleEn": "Hadley–Apennine",
+      "blurbVi": "Rãnh dung nham uốn khúc và chiếc xe tự hành đầu tiên.",
+      "paragraphs": [
+        "Năm 1971, Apollo 15 hạ cánh bên Hadley Rille — một rãnh dài khoảng 80 km, sâu hơn 300 m. Đây có lẽ là kênh dẫn dung nham hoặc ống dung nham bị sập mái.",
+        "Đây là chuyến đầu tiên mang xe tự hành Mặt Trăng (LRV), giúp phi hành gia đi xa hơn nhiều. Họ tìm thấy 'Hòn đá Khởi nguyên' — mẫu anorthosite từ lớp vỏ cổ nhất của Mặt Trăng."
+      ],
+      "stats": [
+        {
+          "labelVi": "Hạ cánh",
+          "value": "30/7/1971"
+        },
+        {
+          "labelVi": "Chiều dài rãnh",
+          "value": "~80 km"
+        }
+      ],
+      "conceptIds": [
+        "lava",
+        "vallis"
+      ],
+      "missionEntityIds": [],
+      "media": [
+        {
+          "url": "https://images-assets.nasa.gov/image/as15-89-12100/as15-89-12100~medium.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/as15-89-12100/as15-89-12100~thumb.jpg",
+          "captionVi": "Nhìn qua Hadley Rille bằng ống kính tele, 2/8/1971",
+          "credit": "NASA JSC",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/as15-89-12100",
+          "nasaId": "as15-89-12100"
+        }
+      ],
+      "checks": [
+        {
+          "id": "luna-a15-1",
+          "question": "Hadley Rille có lẽ được hình thành do?",
+          "options": [
+            "Sông nước chảy",
+            "Kênh hoặc ống dung nham bị sập",
+            "Động đất",
+            "Xe tự hành đào"
+          ],
+          "answer": 1,
+          "explanation": "Rãnh uốn khúc trên Mặt Trăng là dấu vết dòng dung nham, không phải nước.",
+          "conceptId": "lava"
+        }
+      ],
+      "viewDistance": 1.7,
+      "order": 4
+    },
+    {
+      "id": "change-4",
+      "bodyId": "moon-luna",
+      "lat": -45.44,
+      "lng": 177.6,
+      "kind": "landing-site",
+      "titleVi": "Hố Von Kármán (Hằng Nga 4)",
+      "titleEn": "Von Kármán crater — Chang'e 4",
+      "blurbVi": "Lần hạ cánh mềm đầu tiên ở mặt khuất của Mặt Trăng.",
+      "paragraphs": [
+        "Mặt Trăng tự quay đồng bộ: một vòng tự quay bằng đúng một vòng quanh Trái Đất, nên ta luôn thấy cùng một mặt. Mặt bên kia không 'tối' — nó cũng có ngày và đêm — chỉ là khuất khỏi Trái Đất.",
+        "Ngày 3/1/2019, tàu Hằng Nga 4 của Trung Quốc hạ cánh trong hố Von Kármán, nằm trong lòng chảo Nam Cực–Aitken khổng lồ. Vì không liên lạc thẳng được với Trái Đất, nó dùng vệ tinh chuyển tiếp Thước Kiều đặt gần điểm Lagrange L2 của hệ Trái Đất–Mặt Trăng."
+      ],
+      "stats": [
+        {
+          "labelVi": "Hạ cánh",
+          "value": "3/1/2019"
+        },
+        {
+          "labelVi": "Lòng chảo chứa nó",
+          "value": "Nam Cực–Aitken (~2.500 km)"
+        }
+      ],
+      "conceptIds": [
+        "synchronous_rotation",
+        "lagrange_point",
+        "crater"
+      ],
+      "missionEntityIds": [],
+      "media": [
+        {
+          "url": "https://images-assets.nasa.gov/image/01_m1303619844lr_closC5A1C/01_m1303619844lr_closC5A1C~small.jpg",
+          "thumbUrl": "https://images-assets.nasa.gov/image/01_m1303619844lr_closC5A1C/01_m1303619844lr_closC5A1C~thumb.jpg",
+          "captionVi": "Tàu Hằng Nga 4 trong hố Von Kármán nhìn từ quỹ đạo — ảnh LRO",
+          "credit": "NASA GSFC",
+          "license": "public-domain",
+          "sourceUrl": "https://images.nasa.gov/details/01_m1303619844lr_closC5A1C",
+          "nasaId": "01_m1303619844lr_closC5A1C"
+        }
+      ],
+      "checks": [
+        {
+          "id": "luna-ce4-1",
+          "question": "Vì sao ta luôn thấy cùng một mặt của Mặt Trăng?",
+          "options": [
+            "Mặt Trăng không tự quay",
+            "Nó tự quay đúng một vòng trong mỗi vòng quanh Trái Đất",
+            "Mặt kia luôn tối",
+            "Trái Đất che mặt kia"
+          ],
+          "answer": 1,
+          "explanation": "Tự quay đồng bộ do lực thủy triều — mặt khuất vẫn có ngày và đêm.",
+          "conceptId": "synchronous_rotation"
+        },
+        {
+          "id": "luna-ce4-2",
+          "question": "Hằng Nga 4 liên lạc về Trái Đất bằng cách nào?",
+          "options": [
+            "Phát thẳng xuyên qua Mặt Trăng",
+            "Qua vệ tinh chuyển tiếp gần điểm Lagrange L2",
+            "Bằng tia laser",
+            "Không liên lạc được"
+          ],
+          "answer": 1,
+          "explanation": "Thước Kiều ở gần L2 nhìn thấy cả mặt khuất lẫn Trái Đất.",
+          "conceptId": "lagrange_point"
+        }
+      ],
+      "viewDistance": 1.9,
+      "order": 5
+    },
+    {
+      "id": "shackleton",
+      "bodyId": "moon-luna",
+      "lat": -89.67,
+      "lng": 129.78,
+      "kind": "polar",
+      "titleVi": "Hố Shackleton (cực Nam)",
+      "titleEn": "Shackleton crater",
+      "blurbVi": "Đáy hố chưa từng thấy ánh nắng — nơi có thể giữ băng nước.",
+      "paragraphs": [
+        "Trục Mặt Trăng chỉ nghiêng khoảng 1,5°, nên ở gần cực, Mặt Trời luôn sát đường chân trời. Đáy những hố sâu như Shackleton (rộng ~21 km) chìm trong bóng tối vĩnh viễn, lạnh dưới −170 °C.",
+        "Dữ liệu của tàu LRO và các sứ mệnh khác cho thấy dấu hiệu băng nước trong những 'bẫy lạnh' này. Còn vành hố lại được chiếu sáng gần như liên tục — lý tưởng cho pin mặt trời. Vì vậy vùng cực Nam là mục tiêu của chương trình Artemis."
+      ],
+      "stats": [
+        {
+          "labelVi": "Đường kính",
+          "value": "~21 km"
+        },
+        {
+          "labelVi": "Độ nghiêng trục Mặt Trăng",
+          "value": "~1,5°"
+        }
+      ],
+      "conceptIds": [
+        "obliquity",
+        "crater"
+      ],
+      "missionEntityIds": [
+        "sc-lro"
+      ],
+      "media": [],
+      "checks": [
+        {
+          "id": "luna-shack-1",
+          "question": "Vì sao đáy hố gần cực Mặt Trăng có thể không bao giờ được nắng chiếu?",
+          "options": [
+            "Vì Mặt Trăng không quay",
+            "Vì trục Mặt Trăng gần như không nghiêng, Mặt Trời luôn sát chân trời",
+            "Vì mây che",
+            "Vì Trái Đất che"
+          ],
+          "answer": 1,
+          "explanation": "Độ nghiêng ~1,5° khiến ánh nắng ở cực luôn gần như nằm ngang.",
+          "conceptId": "obliquity"
+        }
+      ],
+      "viewDistance": 1.7,
+      "order": 6
+    }
+  ]
+}

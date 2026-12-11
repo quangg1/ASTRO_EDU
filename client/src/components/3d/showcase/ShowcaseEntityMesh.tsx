@@ -1,5 +1,6 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import { getStaticAssetUrl, resolveMediaUrl } from '@/lib/apiConfig'
 import { isResolvableShowcaseAssetUrl } from '@/features/content3d/showcase/lib/showcaseMediaUrl'
 import type { ShowcaseOrbitEntity } from '@/features/content3d/showcase/lib/showcaseEntities'
@@ -13,6 +14,7 @@ export function ShowcaseEntityMesh({
   visualOpacity = 1,
   skipDistanceBasedScale = false,
   onSelect,
+  surfaceSlot,
 }: {
   entity: ShowcaseOrbitEntity
   active: boolean
@@ -22,6 +24,8 @@ export function ShowcaseEntityMesh({
   /** Giữ tỉ lệ mesh con/cha khi focus — không phóng theo camera. */
   skipDistanceBasedScale?: boolean
   onSelect?: () => void
+  /** Marker địa danh… gắn lên bề mặt quả cầu (không áp dụng cho model GLB). */
+  surfaceSlot?: (radius: number) => ReactNode
 }) {
   const remoteModelRaw = entity.remoteModelUrl?.trim()
   if (allowModel && remoteModelRaw && isResolvableShowcaseAssetUrl(remoteModelRaw)) {
@@ -67,6 +71,7 @@ export function ShowcaseEntityMesh({
         visualOpacity={visualOpacity}
         active={active}
         skipDistanceBasedScale={skipDistanceBasedScale || active}
+        surfaceSlot={surfaceSlot}
       />
     </group>
   )

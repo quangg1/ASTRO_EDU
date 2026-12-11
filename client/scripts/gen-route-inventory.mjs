@@ -130,6 +130,8 @@ function mapMountToFeature(mount) {
     [/\/api\/learning-path/, 'learning-path'],
     [/\/api\/concepts/, 'concepts'],
     [/\/api\/graph/, 'graph'],
+    [/\/api\/encyclopedia/, 'encyclopedia'],
+    [/\/api\/anchors/, 'anchors'],
     [/\/api\/showcase-entities/, 'content3d'],
     [/\/api\/showcase-catalog/, 'content3d'],
     [/\/api\/showcase-orbits/, 'content3d'],

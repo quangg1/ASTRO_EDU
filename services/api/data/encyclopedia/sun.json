@@ -1,0 +1,179 @@
+{
+  "id": "sun",
+  "titleVi": "Mặt Trời",
+  "titleEn": "Sun",
+  "kickerVi": "Ngôi sao của chúng ta",
+  "leadVi": "Mặt Trời là một ngôi sao lùn vàng, chiếm khoảng 99,86% khối lượng của cả Hệ Mặt Trời. Ánh sáng của nó mất khoảng 8 phút 20 giây để tới Trái Đất và nuôi gần như mọi sự sống ở đây.",
+  "facts": {
+    "kind": "star",
+    "diameterKm": 1391400,
+    "massE24Kg": 1988500,
+    "densityKgM3": 1408,
+    "gravityMS2": 274,
+    "escapeKmS": 617.6,
+    "rotationHours": 609.12,
+    "dayHours": null,
+    "distanceMkm": null,
+    "perihelionMkm": null,
+    "aphelionMkm": null,
+    "orbitalPeriodDays": null,
+    "orbitalVelocityKmS": null,
+    "inclinationDeg": null,
+    "eccentricity": null,
+    "obliquityDeg": 7.25,
+    "meanTempC": 5499,
+    "surfacePressureBar": null,
+    "moons": { "count": 0, "atLeast": false, "asOf": 2025 },
+    "rings": false,
+    "globalMagneticField": true,
+    "atmosphereVi": "Hydro ~73%, heli ~25% (theo khối lượng), còn lại là nguyên tố nặng"
+  },
+  "sections": {
+    "beginner": [
+      {
+        "heading": "Một ngôi sao rất bình thường, rất gần",
+        "paragraphs": [
+          "Mặt Trời là một quả cầu khí nóng tự phát sáng — nghĩa là một ngôi sao, giống hàng trăm tỉ ngôi sao khác trong Ngân Hà. Nó chỉ trông khác biệt vì ở rất gần: 150 triệu km, so với 40 nghìn tỉ km tới ngôi sao gần kế tiếp.",
+          "Đường kính Mặt Trời gấp khoảng 109 lần Trái Đất; xếp vừa khoảng 1,3 triệu Trái Đất vào bên trong. Lực hấp dẫn của khối lượng khổng lồ ấy giữ mọi hành tinh, tiểu hành tinh và sao chổi trên quỹ đạo."
+        ],
+        "conceptIds": ["star", "luminosity"]
+      },
+      {
+        "heading": "Ánh sáng 8 phút trước",
+        "paragraphs": [
+          "Ánh sáng đi từ bề mặt Mặt Trời tới mắt bạn mất khoảng 8 phút 20 giây. Vì vậy bạn luôn thấy Mặt Trời 'của 8 phút trước'.",
+          "Đừng bao giờ nhìn thẳng vào Mặt Trời hay nhìn qua ống nhòm, kính thiên văn không có kính lọc chuyên dụng: võng mạc có thể bị tổn thương vĩnh viễn chỉ trong vài giây."
+        ],
+        "conceptIds": ["light_year", "astronomical_unit"]
+      }
+    ],
+    "explorer": [
+      {
+        "heading": "Từ lõi ra bề mặt",
+        "paragraphs": [
+          "Năng lượng sinh ra ở lõi (khoảng 15 triệu °C). Ở vùng bức xạ phía ngoài lõi, photon bị hấp thụ rồi phát lại vô số lần nên mất hàng chục nghìn năm trở lên mới đi qua được. Lớp ngoài cùng của phần trong là vùng đối lưu: khí nóng cuộn lên, nguội đi rồi chìm xuống như nồi nước sôi.",
+          "Thứ ta thấy là quang cầu (photosphere), khoảng 5.500 °C, lốm đốm những ô hạt (granulation) — đỉnh của các cột đối lưu."
+        ],
+        "conceptIds": ["photosphere", "convection_zone", "granulation"]
+      },
+      {
+        "heading": "Vết đen và chu kỳ 11 năm",
+        "paragraphs": [
+          "Vết đen Mặt Trời là vùng từ trường mạnh chặn bớt dòng nhiệt đối lưu nên nguội hơn xung quanh (vẫn khoảng 3.500 °C). Số vết đen lên xuống theo chu kỳ khoảng 11 năm.",
+          "Quanh đỉnh chu kỳ, Mặt Trời hay có bùng nổ (flare) và phun trào nhật hoa (CME). Khi đám plasma này tới Trái Đất, nó gây bão địa từ và cực quang — như đợt cực quang thấy được ở vĩ độ thấp tháng 5/2024."
+        ],
+        "conceptIds": ["sunspot", "solar_cycle", "solar_flare", "coronal_mass_ejections", "aurora"]
+      }
+    ],
+    "researcher": [
+      {
+        "heading": "Chuỗi proton–proton và cân bằng thủy tĩnh",
+        "paragraphs": [
+          "Trong lõi, bốn hạt nhân hydro hợp lại thành một hạt nhân heli qua chuỗi proton–proton. Khối lượng heli nhẹ hơn tổng bốn proton khoảng 0,7%; phần chênh lệch biến thành năng lượng theo E = mc². Mỗi giây Mặt Trời chuyển khoảng 4 triệu tấn vật chất thành năng lượng.",
+          "Áp suất khí nóng đẩy ra ngoài cân bằng với hấp dẫn kéo vào (cân bằng thủy tĩnh). Nhờ vậy Mặt Trời ổn định suốt khoảng 10 tỉ năm trên dãy chính; hiện nó khoảng 4,6 tỉ tuổi."
+        ],
+        "conceptIds": ["nuclear_fusion", "thermonuclear_fusion", "hydrogen", "helium", "gravity"]
+      },
+      {
+        "heading": "Nhật hoa nóng triệu độ và gió Mặt Trời",
+        "paragraphs": [
+          "Nhật hoa (corona) nóng hơn một triệu độ dù nằm xa lõi hơn quang cầu — bài toán đốt nóng nhật hoa vẫn chưa có lời giải trọn vẹn; sóng từ thủy động và các vụ tái kết nối từ trường nhỏ là ứng viên chính. Parker Solar Probe bay xuyên nhật hoa để đo trực tiếp.",
+          "Plasma thoát khỏi nhật hoa thành gió Mặt Trời (khoảng 400–800 km/s), thổi ra một 'bong bóng' gọi là nhật quyển. Voyager 1 vượt ra ngoài nhật quyển năm 2012. Neutrino từ phản ứng nhiệt hạch bay thẳng ra ngoài trong vài giây, cho ta 'nhìn' trực tiếp vào lõi."
+        ],
+        "conceptIds": ["corona", "solar_wind", "heliosphere", "heliopause", "neutrino"]
+      }
+    ]
+  },
+  "checks": {
+    "beginner": [
+      {
+        "id": "sun-b1",
+        "question": "Mặt Trời thực chất là gì?",
+        "options": ["Một hành tinh rất nóng", "Một ngôi sao", "Một khối lửa đang cháy bằng oxy", "Một thiên hà nhỏ"],
+        "answer": 1,
+        "explanation": "Mặt Trời là một ngôi sao: quả cầu plasma tự phát sáng nhờ phản ứng nhiệt hạch, không phải cháy hóa học.",
+        "conceptId": "star"
+      },
+      {
+        "id": "sun-b2",
+        "question": "Ánh sáng Mặt Trời mất khoảng bao lâu để tới Trái Đất?",
+        "options": ["Ngay lập tức", "8 giây", "Khoảng 8 phút 20 giây", "Khoảng 8 giờ"],
+        "answer": 2,
+        "explanation": "150 triệu km chia cho tốc độ ánh sáng 300.000 km/s ≈ 500 giây ≈ 8 phút 20 giây.",
+        "conceptId": "astronomical_unit"
+      },
+      {
+        "id": "sun-b3",
+        "question": "Đường kính Mặt Trời gấp khoảng bao nhiêu lần đường kính Trái Đất?",
+        "options": ["10 lần", "109 lần", "1.000 lần", "1,3 triệu lần"],
+        "answer": 1,
+        "explanation": "Khoảng 109 lần về đường kính. Con số 1,3 triệu là số Trái Đất xếp vừa theo thể tích.",
+        "conceptId": "star"
+      }
+    ],
+    "explorer": [
+      {
+        "id": "sun-e1",
+        "question": "Lớp nào là 'bề mặt' ta nhìn thấy của Mặt Trời?",
+        "options": ["Lõi", "Vùng bức xạ", "Quang cầu", "Nhật hoa"],
+        "answer": 2,
+        "explanation": "Quang cầu (photosphere) là lớp phát ra phần lớn ánh sáng khả kiến, khoảng 5.500 °C.",
+        "conceptId": "photosphere"
+      },
+      {
+        "id": "sun-e2",
+        "question": "Vì sao vết đen Mặt Trời trông tối?",
+        "options": ["Vì đó là lỗ thủng trên bề mặt", "Vì nguội hơn vùng xung quanh do từ trường mạnh chặn đối lưu", "Vì bị Mặt Trăng che", "Vì là hành tinh đi ngang qua"],
+        "answer": 1,
+        "explanation": "Từ trường mạnh cản dòng đối lưu mang nhiệt lên, nên vết đen nguội hơn (~3.500 °C) và trông tối trên nền sáng.",
+        "conceptId": "sunspot"
+      },
+      {
+        "id": "sun-e3",
+        "question": "Số vết đen Mặt Trời thay đổi theo chu kỳ khoảng bao lâu?",
+        "options": ["1 năm", "11 năm", "76 năm", "1.000 năm"],
+        "answer": 1,
+        "explanation": "Chu kỳ hoạt động Mặt Trời dài trung bình khoảng 11 năm.",
+        "conceptId": "solar_cycle"
+      }
+    ],
+    "researcher": [
+      {
+        "id": "sun-r1",
+        "question": "Trong chuỗi proton–proton, khoảng bao nhiêu phần khối lượng của 4 proton biến thành năng lượng?",
+        "options": ["0,07%", "0,7%", "7%", "70%"],
+        "answer": 1,
+        "explanation": "Hạt nhân heli-4 nhẹ hơn 4 proton khoảng 0,7%; phần đó thành năng lượng theo E = mc².",
+        "conceptId": "nuclear_fusion"
+      },
+      {
+        "id": "sun-r2",
+        "question": "Điều gì giữ Mặt Trời không co sụp cũng không nổ tung?",
+        "options": ["Từ trường", "Cân bằng giữa áp suất khí và hấp dẫn", "Chuyển động quay nhanh", "Gió Mặt Trời"],
+        "answer": 1,
+        "explanation": "Cân bằng thủy tĩnh: áp suất khí nóng đẩy ra cân bằng với hấp dẫn kéo vào.",
+        "conceptId": "gravity"
+      },
+      {
+        "id": "sun-r3",
+        "question": "Hạt nào cho phép quan sát trực tiếp phản ứng trong lõi Mặt Trời?",
+        "options": ["Photon ánh sáng khả kiến", "Neutrino", "Proton của gió Mặt Trời", "Electron trong cực quang"],
+        "answer": 1,
+        "explanation": "Neutrino gần như không tương tác với vật chất nên thoát khỏi lõi trong vài giây; photon mất hàng chục nghìn năm.",
+        "conceptId": "neutrino"
+      }
+    ]
+  },
+  "timeline": [
+    { "year": 1610, "untilYear": 1613, "kind": "observation", "textVi": "Galileo và những người cùng thời quan sát vết đen bằng kính thiên văn, chứng tỏ Mặt Trời tự quay." },
+    { "year": 1868, "kind": "discovery", "textVi": "Janssen và Lockyer thấy vạch phổ lạ khi nhật thực — nguyên tố heli được tìm ra trên Mặt Trời trước cả trên Trái Đất." },
+    { "year": 1939, "kind": "theory", "textVi": "Hans Bethe giải thích nguồn năng lượng của sao bằng phản ứng nhiệt hạch hydro thành heli." },
+    { "year": 1995, "kind": "mission", "textVi": "Đài quan sát SOHO (ESA–NASA) bắt đầu theo dõi Mặt Trời liên tục từ điểm Lagrange L1." },
+    { "year": 2018, "kind": "mission", "textVi": "Parker Solar Probe được phóng; cuối 2024 bay cách bề mặt khoảng 6,1 triệu km — vật thể nhân tạo gần Mặt Trời nhất.", "entityId": "sc-parker_solar_probe" }
+  ],
+  "sources": [
+    { "label": "NASA NSSDC — Sun Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" },
+    { "label": "NASA Science — The Sun", "url": "https://science.nasa.gov/sun/" }
+  ],
+  "updatedAt": "2026-12-11"
+}

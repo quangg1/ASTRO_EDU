@@ -1,7 +1,7 @@
 'use client'
 
 import type { MeshProps } from '@react-three/fiber'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   getProceduralBodyGeometry,
   getProceduralBodyMaterial,
@@ -61,6 +61,11 @@ export type ShowcaseDiffuseGlobeProps = {
   spinPeriod?: number
   spinTimeScale?: number
   meshProps?: Omit<MeshProps, 'children'>
+  /**
+   * Vật gắn lên bề mặt (marker địa danh…) — render trong nhóm tự quay nên bám đúng texture.
+   * Nhận bán kính thực của quả cầu.
+   */
+  surfaceSlot?: (radius: number) => ReactNode
 }
 
 /**
@@ -76,6 +81,7 @@ export function ShowcaseDiffuseGlobe({
   spinPeriod: spinPeriodProp,
   spinTimeScale = 1,
   meshProps,
+  surfaceSlot,
 }: ShowcaseDiffuseGlobeProps) {
   const { gl } = useThree()
   const rootRef = useRef<THREE.Group>(null)
@@ -276,6 +282,7 @@ export function ShowcaseDiffuseGlobe({
           />
         </mesh>
       ) : null}
+      {surfaceSlot?.(radius)}
       </group>
     </group>
   )

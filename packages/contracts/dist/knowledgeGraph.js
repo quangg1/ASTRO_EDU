@@ -60,6 +60,8 @@ const RELATION_VI = {
     relatedTo: ['Liên quan', 'Liên quan'],
 };
 exports.GROUP_ORDER = [
+    'article',
+    'anchor',
     'lesson',
     'concept',
     'entity',
@@ -71,6 +73,8 @@ exports.GROUP_ORDER = [
     'stage',
 ];
 exports.GROUP_LABEL_VI = {
+    article: 'Bách khoa',
+    anchor: 'Địa danh trên bề mặt',
     lesson: 'Bài học',
     concept: 'Khái niệm',
     entity: 'Thiên thể & tàu vũ trụ',

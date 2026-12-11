@@ -1,0 +1,180 @@
+{
+  "id": "planet-neptune",
+  "titleVi": "Sao Hải Vương",
+  "titleEn": "Neptune",
+  "kickerVi": "Hành tinh tìm thấy bằng toán học",
+  "leadVi": "Sao Hải Vương là hành tinh xa nhất, được dự đoán bằng tính toán trước khi ai nhìn thấy nó. Nó có gió mạnh nhất Hệ Mặt Trời và mặt trăng Triton quay ngược chiều — có lẽ là một vật thể bị bắt từ vành đai Kuiper.",
+  "facts": {
+    "kind": "ice-giant",
+    "diameterKm": 49528,
+    "massE24Kg": 102,
+    "densityKgM3": 1638,
+    "gravityMS2": 11,
+    "escapeKmS": 23.5,
+    "rotationHours": 16.1,
+    "dayHours": 16.1,
+    "distanceMkm": 4515,
+    "perihelionMkm": 4471.1,
+    "aphelionMkm": 4558.9,
+    "orbitalPeriodDays": 59800,
+    "orbitalVelocityKmS": 5.4,
+    "inclinationDeg": 1.8,
+    "eccentricity": 0.01,
+    "obliquityDeg": 28.3,
+    "meanTempC": -200,
+    "surfacePressureBar": null,
+    "moons": { "count": 16, "atLeast": true, "asOf": 2024 },
+    "rings": true,
+    "globalMagneticField": true,
+    "atmosphereVi": "H₂ ~80%, He ~19%, CH₄ ~1,5%"
+  },
+  "sections": {
+    "beginner": [
+      {
+        "heading": "Xa nhất, lạnh và xanh",
+        "paragraphs": [
+          "Sao Hải Vương cách Mặt Trời khoảng 30 AU — ánh nắng mất hơn 4 giờ mới tới nơi và yếu hơn ở Trái Đất khoảng 900 lần.",
+          "Một năm của nó dài 165 năm Trái Đất: từ khi được phát hiện năm 1846, nó mới đi trọn một vòng quỹ đạo vào năm 2011."
+        ],
+        "conceptIds": ["astronomical_unit", "orbital_period", "jovian_planet"]
+      },
+      {
+        "heading": "Gió nhanh nhất Hệ Mặt Trời",
+        "paragraphs": [
+          "Gió trên Sao Hải Vương có thể đạt khoảng 2.000 km/h — nhanh hơn tốc độ âm thanh trên Trái Đất.",
+          "Voyager 2 thấy 'Vết Tối Lớn' cỡ Trái Đất năm 1989; vài năm sau kính Hubble nhìn lại thì nó đã biến mất — bão ở đây đến và đi."
+        ],
+        "conceptIds": ["atmosphere"]
+      }
+    ],
+    "explorer": [
+      {
+        "heading": "Phát hiện trên giấy",
+        "paragraphs": [
+          "Sao Thiên Vương lệch khỏi quỹ đạo tính toán một chút. Urbain Le Verrier (và độc lập John Couch Adams) suy ra phải có một hành tinh xa hơn đang kéo nó.",
+          "Ngày 23/9/1846, Johann Galle hướng kính thiên văn đến vị trí Le Verrier gửi và thấy Sao Hải Vương chỉ cách dự đoán khoảng 1° — chiến thắng của cơ học Newton."
+        ],
+        "conceptIds": ["perturb", "orbit", "gravity"]
+      },
+      {
+        "heading": "Triton đi ngược",
+        "paragraphs": [
+          "Triton, mặt trăng lớn nhất, quay quanh Sao Hải Vương ngược chiều hành tinh tự quay — điều không thể có nếu nó hình thành cùng hành tinh. Nhiều khả năng Triton là một vật thể vành đai Kuiper bị bắt giữ.",
+          "Voyager 2 thấy các mạch phun nitơ trên bề mặt băng của Triton. Lực thủy triều đang kéo nó xoắn dần vào trong."
+        ],
+        "conceptIds": ["retrograde", "satellite", "kuiper_belt"]
+      }
+    ],
+    "researcher": [
+      {
+        "heading": "Nguồn nhiệt bên trong",
+        "paragraphs": [
+          "Sao Hải Vương tỏa ra khoảng 2,6 lần năng lượng nó nhận từ Mặt Trời — nhiệt bên trong còn sót lại từ lúc hình thành. Nguồn năng lượng này có thể nuôi các cơn gió dữ dội dù ánh nắng rất yếu.",
+          "Ngược lại, Sao Thiên Vương gần như không tỏa nhiệt nội tại — vì sao hai khổng lồ băng giống nhau lại khác nhau như vậy vẫn là câu hỏi mở."
+        ],
+        "conceptIds": ["atmosphere", "convection"]
+      },
+      {
+        "heading": "Người canh giữ vành đai Kuiper",
+        "paragraphs": [
+          "Lực hấp dẫn của Sao Hải Vương sắp xếp vành đai Kuiper: Sao Diêm Vương và các 'plutino' bị khóa trong cộng hưởng 3:2 — đi hai vòng khi Sao Hải Vương đi ba vòng — nên không bao giờ va vào nó dù quỹ đạo cắt nhau.",
+          "Phân tích lại năm 2024 cho thấy màu thật của Sao Hải Vương và Sao Thiên Vương gần giống nhau; ảnh Voyager từng được tăng tương phản làm Sao Hải Vương trông xanh đậm hơn thực tế."
+        ],
+        "conceptIds": ["kuiper_belt", "perturb", "keplers_third_law"]
+      }
+    ]
+  },
+  "checks": {
+    "beginner": [
+      {
+        "id": "neptune-b1",
+        "question": "Một năm của Sao Hải Vương dài khoảng bao lâu?",
+        "options": ["1 năm Trái Đất", "12 năm", "84 năm", "165 năm"],
+        "answer": 3,
+        "explanation": "Khoảng 165 năm Trái Đất; nó hoàn thành vòng đầu tiên kể từ khi được phát hiện vào năm 2011.",
+        "conceptId": "orbital_period"
+      },
+      {
+        "id": "neptune-b2",
+        "question": "Điều gì xảy ra với 'Vết Tối Lớn' mà Voyager 2 thấy năm 1989?",
+        "options": ["Vẫn còn đến nay", "Đã biến mất vài năm sau", "Hóa thành mặt trăng", "Chuyển sang Sao Thiên Vương"],
+        "answer": 1,
+        "explanation": "Hubble nhìn lại năm 1994 thì nó không còn — bão trên Sao Hải Vương đến và đi.",
+        "conceptId": "atmosphere"
+      },
+      {
+        "id": "neptune-b3",
+        "question": "Sao Hải Vương cách Mặt Trời khoảng?",
+        "options": ["1 AU", "5 AU", "30 AU", "100 AU"],
+        "answer": 2,
+        "explanation": "Khoảng 4,5 tỷ km ≈ 30 AU.",
+        "conceptId": "astronomical_unit"
+      }
+    ],
+    "explorer": [
+      {
+        "id": "neptune-e1",
+        "question": "Sao Hải Vương được phát hiện như thế nào?",
+        "options": ["Tình cờ bằng mắt thường", "Dự đoán từ nhiễu loạn quỹ đạo Sao Thiên Vương rồi tìm bằng kính thiên văn", "Voyager 2 phát hiện", "Nhờ radar"],
+        "answer": 1,
+        "explanation": "Le Verrier tính vị trí; Galle tìm thấy nó cách dự đoán khoảng 1°.",
+        "conceptId": "perturb"
+      },
+      {
+        "id": "neptune-e2",
+        "question": "Vì sao các nhà khoa học nghĩ Triton là vật thể bị bắt giữ?",
+        "options": ["Vì nó rất nóng", "Vì nó quay quanh Sao Hải Vương ngược chiều hành tinh tự quay", "Vì nó có vành đai", "Vì nó lớn hơn Sao Hải Vương"],
+        "answer": 1,
+        "explanation": "Mặt trăng hình thành cùng hành tinh sẽ quay cùng chiều; quỹ đạo nghịch gợi ý bị bắt từ vành đai Kuiper.",
+        "conceptId": "retrograde"
+      },
+      {
+        "id": "neptune-e3",
+        "question": "Triton có lẽ đến từ đâu?",
+        "options": ["Vành đai tiểu hành tinh", "Vành đai Kuiper", "Mặt Trăng của Trái Đất", "Mây Oort trong"],
+        "answer": 1,
+        "explanation": "Kích thước và thành phần giống Sao Diêm Vương — một vật thể vành đai Kuiper.",
+        "conceptId": "kuiper_belt"
+      }
+    ],
+    "researcher": [
+      {
+        "id": "neptune-r1",
+        "question": "Sao Hải Vương tỏa ra năng lượng so với lượng nhận từ Mặt Trời là?",
+        "options": ["Ít hơn nhiều", "Bằng nhau", "Khoảng 2,6 lần", "Không tỏa ra gì"],
+        "answer": 2,
+        "explanation": "Nhiệt nội tại còn sót lại từ lúc hình thành — khác hẳn Sao Thiên Vương.",
+        "conceptId": "convection"
+      },
+      {
+        "id": "neptune-r2",
+        "question": "Vì sao Sao Diêm Vương không va vào Sao Hải Vương dù quỹ đạo cắt nhau?",
+        "options": ["Vì hai quỹ đạo ở hai mặt phẳng hoàn toàn khác nhau", "Vì cộng hưởng 3:2 giữ chúng luôn xa nhau", "Vì Sao Diêm Vương quá nhỏ", "Vì Triton che chắn"],
+        "answer": 1,
+        "explanation": "Sao Diêm Vương đi 2 vòng khi Sao Hải Vương đi 3 vòng, nên mỗi lần nó qua điểm cắt thì Sao Hải Vương ở xa.",
+        "conceptId": "perturb"
+      },
+      {
+        "id": "neptune-r3",
+        "question": "Phân tích năm 2024 về màu của Sao Hải Vương cho thấy?",
+        "options": ["Nó thực ra màu đỏ", "Màu thật gần giống Sao Thiên Vương; ảnh cũ tăng tương phản làm nó xanh đậm hơn", "Nó đổi màu theo mùa mỗi năm", "Nó không có metan"],
+        "answer": 1,
+        "explanation": "Ảnh Voyager được xử lý tăng tương phản; màu thật chỉ hơi xanh hơn Sao Thiên Vương.",
+        "conceptId": "atmosphere"
+      }
+    ]
+  },
+  "timeline": [
+    { "year": 1846, "kind": "discovery", "textVi": "Galle tìm thấy Sao Hải Vương ở vị trí Le Verrier dự đoán; vài tuần sau Lassell phát hiện Triton." },
+    { "year": 1949, "kind": "discovery", "textVi": "Gerard Kuiper phát hiện mặt trăng Nereid." },
+    { "year": 1989, "kind": "mission", "textVi": "Voyager 2 bay ngang — tàu duy nhất từng ghé thăm; thấy Vết Tối Lớn, vành đai mảnh và mạch phun trên Triton.", "entityId": "sc-voyager2" },
+    { "year": 1994, "kind": "observation", "textVi": "Kính Hubble cho thấy Vết Tối Lớn đã biến mất.", "entityId": "sc-hubble" },
+    { "year": 2011, "kind": "observation", "textVi": "Sao Hải Vương hoàn thành vòng quỹ đạo đầu tiên kể từ khi được phát hiện." },
+    { "year": 2022, "kind": "observation", "textVi": "Kính James Webb chụp vành đai Sao Hải Vương rõ nhất từ thời Voyager.", "entityId": "sc-jwst" }
+  ],
+  "sources": [
+    { "label": "NASA NSSDC — Neptune Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html" },
+    { "label": "NASA Science — Neptune", "url": "https://science.nasa.gov/neptune/" }
+  ],
+  "updatedAt": "2026-12-11"
+}

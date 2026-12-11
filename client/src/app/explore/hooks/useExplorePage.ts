@@ -16,6 +16,7 @@ import { useExplorePassport } from './useExplorePassport'
 import { useExploreSkyCatalog } from './useExploreSkyCatalog'
 import { useExploreViewNavigation } from './useExploreViewNavigation'
 import { useExploreSkyObserver } from './useExploreSkyObserver'
+import { useExploreSurfaceAnchors } from './useExploreSurfaceAnchors'
 import { useSkyWeather } from '@/features/astronomy-calendar/public'
 import { expandVisibleOrbitEntitiesForFocus } from '@/features/content3d/showcase/public'
 import {
@@ -210,9 +211,18 @@ export function useExplorePage() {
     pushBridgeDebug: bridge.pushBridgeDebug,
   })
 
+  const surfaceAnchors = useExploreSurfaceAnchors({
+    enabled: mode.exploreView === 'solar' && !mode.planetHistoryOpen && !mode.earthHistoryOpen,
+    bodyId: mode.showcaseActiveItemId,
+    searchParams: mode.searchParams,
+    pathname: mode.pathname,
+    router: mode.router,
+  })
+
   return {
     user,
     activeEntityHasDeepHistory,
+    ...surfaceAnchors,
     ...mode,
     ...skyObserver,
     skyWeather: skyWeatherState.data,

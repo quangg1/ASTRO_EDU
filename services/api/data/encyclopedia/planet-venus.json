@@ -1,0 +1,180 @@
+{
+  "id": "planet-venus",
+  "titleVi": "Sao Kim",
+  "titleEn": "Venus",
+  "kickerVi": "Người anh em song sinh nóng như lò",
+  "leadVi": "Sao Kim gần bằng Trái Đất về kích thước nhưng là hành tinh nóng nhất Hệ Mặt Trời: 464 °C dưới lớp khí CO₂ dày, áp suất gấp 92 lần Trái Đất. Nó là 'sao Mai' và 'sao Hôm' — vật sáng nhất bầu trời đêm sau Mặt Trăng.",
+  "facts": {
+    "kind": "terrestrial",
+    "diameterKm": 12104,
+    "massE24Kg": 4.87,
+    "densityKgM3": 5243,
+    "gravityMS2": 8.9,
+    "escapeKmS": 10.4,
+    "rotationHours": -5832.5,
+    "dayHours": 2802,
+    "distanceMkm": 108.2,
+    "perihelionMkm": 107.5,
+    "aphelionMkm": 108.9,
+    "orbitalPeriodDays": 224.7,
+    "orbitalVelocityKmS": 35,
+    "inclinationDeg": 3.4,
+    "eccentricity": 0.007,
+    "obliquityDeg": 177.4,
+    "meanTempC": 464,
+    "surfacePressureBar": 92,
+    "moons": { "count": 0, "atLeast": false, "asOf": 2025 },
+    "rings": false,
+    "globalMagneticField": false,
+    "atmosphereVi": "CO₂ 96,5%, N₂ 3,5%; mây axit sunfuric"
+  },
+  "sections": {
+    "beginner": [
+      {
+        "heading": "Sao Mai, sao Hôm",
+        "paragraphs": [
+          "Sao Kim là hành tinh vòng trong nên luôn ở gần Mặt Trời trên bầu trời: lúc thì mọc trước bình minh (sao Mai), lúc thì sáng rực sau hoàng hôn (sao Hôm). Lớp mây trắng phản xạ khoảng 3/4 ánh nắng làm nó sáng nhất sau Mặt Trăng.",
+          "Kích thước và khối lượng gần bằng Trái Đất (đường kính 95%), nên Sao Kim từng được gọi là 'hành tinh song sinh'."
+        ],
+        "conceptIds": ["inferior_planet", "elongation", "terrestrial_planet"]
+      },
+      {
+        "heading": "Nóng nhất, dù không gần nhất",
+        "paragraphs": [
+          "Bầu khí quyển gần như toàn CO₂ giữ nhiệt cực mạnh (hiệu ứng nhà kính), khiến bề mặt nóng khoảng 464 °C cả ngày lẫn đêm — đủ làm chảy chì, nóng hơn cả Sao Thủy.",
+          "Áp suất ở mặt đất bằng 92 lần Trái Đất, tương đương lặn sâu gần 900 m dưới biển. Các tàu đổ bộ Venera của Liên Xô chỉ sống được khoảng một đến hai giờ."
+        ],
+        "conceptIds": ["greenhouse_effect", "atmosphere", "bar"]
+      }
+    ],
+    "explorer": [
+      {
+        "heading": "Quay ngược và rất chậm",
+        "paragraphs": [
+          "Sao Kim tự quay theo chiều ngược hầu hết các hành tinh (quay nghịch), và rất chậm: một vòng mất 243 ngày Trái Đất — lâu hơn cả một năm của nó (225 ngày). Ở đó Mặt Trời mọc ở phía tây và lặn ở phía đông.",
+          "Kết hợp lại, từ lúc Mặt Trời mọc đến lần mọc kế tiếp mất khoảng 117 ngày Trái Đất. Trong khi đó, lớp mây trên cao lại chạy vòng quanh hành tinh chỉ trong khoảng 4 ngày (siêu tự quay)."
+        ],
+        "conceptIds": ["retrograde", "rotation", "sidereal_day"]
+      },
+      {
+        "heading": "Pha của Sao Kim và Galileo",
+        "paragraphs": [
+          "Qua kính thiên văn, Sao Kim có pha như Mặt Trăng: khi ở xa phía bên kia Mặt Trời, nó gần tròn và nhỏ; khi tới gần ta, nó thành lưỡi liềm lớn.",
+          "Năm 1610 Galileo thấy đủ chuỗi pha này — điều chỉ xảy ra nếu Sao Kim quay quanh Mặt Trời. Đây là một bằng chứng mạnh cho mô hình nhật tâm."
+        ],
+        "conceptIds": ["phase", "heliocentric_model"]
+      }
+    ],
+    "researcher": [
+      {
+        "heading": "Hiệu ứng nhà kính mất kiểm soát",
+        "paragraphs": [
+          "Sao Kim có thể từng có nước. Khi Mặt Trời sáng dần, nước bốc hơi, hơi nước là khí nhà kính nên làm nóng thêm, khiến càng nhiều nước bốc hơi — vòng lặp mất kiểm soát. Tia cực tím tách hơi nước, hydro thoát ra không gian.",
+          "Bằng chứng: tỉ lệ deuteri/hydro trong khí quyển Sao Kim cao hơn Trái Đất khoảng 100 lần, phù hợp với việc đã mất rất nhiều nước. Không còn nước, CO₂ không bị nhốt vào đá như trên Trái Đất mà tích tụ trong khí quyển."
+        ],
+        "conceptIds": ["greenhouse_effect", "atmosphere", "hydrogen"]
+      },
+      {
+        "heading": "Bề mặt trẻ, núi lửa còn hoạt động?",
+        "paragraphs": [
+          "Radar của tàu Magellan (1990–1994) xuyên qua mây và lập bản đồ 98% bề mặt: hàng nghìn núi lửa, đồng bằng dung nham và rất ít hố va chạm — bề mặt chỉ khoảng vài trăm triệu năm tuổi.",
+          "Năm 2023, các nhà khoa học so sánh ảnh Magellan chụp cách nhau 8 tháng và thấy một miệng núi lửa đổi hình dạng — bằng chứng trực tiếp đầu tiên cho núi lửa đang hoạt động. Sao Kim không có từ trường toàn cầu, nên gió Mặt Trời tác động thẳng lên tầng trên khí quyển."
+        ],
+        "conceptIds": ["volcano", "shield_volcano", "crater", "magnetic_field"]
+      }
+    ]
+  },
+  "checks": {
+    "beginner": [
+      {
+        "id": "venus-b1",
+        "question": "Vì sao Sao Kim nóng hơn Sao Thủy dù xa Mặt Trời hơn?",
+        "options": ["Vì có nhiều núi lửa phun liên tục", "Vì khí quyển CO₂ dày gây hiệu ứng nhà kính", "Vì nó tự phát sáng", "Vì lõi của nó lớn hơn"],
+        "answer": 1,
+        "explanation": "Hiệu ứng nhà kính của lớp CO₂ dày giữ nhiệt, làm bề mặt khoảng 464 °C.",
+        "conceptId": "greenhouse_effect"
+      },
+      {
+        "id": "venus-b2",
+        "question": "'Sao Mai' và 'sao Hôm' là tên gọi của?",
+        "options": ["Hai ngôi sao khác nhau", "Sao Kim", "Sao Hỏa", "Sao Bắc Cực"],
+        "answer": 1,
+        "explanation": "Cùng là Sao Kim, thấy lúc rạng sáng hoặc lúc chạng vạng tùy vị trí trên quỹ đạo.",
+        "conceptId": "inferior_planet"
+      },
+      {
+        "id": "venus-b3",
+        "question": "Áp suất ở bề mặt Sao Kim khoảng bao nhiêu lần Trái Đất?",
+        "options": ["Bằng nhau", "2 lần", "92 lần", "1.000 lần"],
+        "answer": 2,
+        "explanation": "Khoảng 92 bar — tương đương độ sâu gần 900 m dưới biển.",
+        "conceptId": "bar"
+      }
+    ],
+    "explorer": [
+      {
+        "id": "venus-e1",
+        "question": "Trên Sao Kim, Mặt Trời mọc ở hướng nào?",
+        "options": ["Đông", "Tây", "Bắc", "Không bao giờ mọc"],
+        "answer": 1,
+        "explanation": "Sao Kim quay nghịch nên Mặt Trời mọc ở phía tây, lặn ở phía đông.",
+        "conceptId": "retrograde"
+      },
+      {
+        "id": "venus-e2",
+        "question": "Quan sát pha của Sao Kim (1610) ủng hộ mô hình nào?",
+        "options": ["Địa tâm (Ptolemy)", "Nhật tâm", "Vũ trụ tĩnh", "Trái Đất phẳng"],
+        "answer": 1,
+        "explanation": "Chuỗi pha đầy đủ từ tròn đến lưỡi liềm chỉ xảy ra nếu Sao Kim quay quanh Mặt Trời.",
+        "conceptId": "heliocentric_model"
+      },
+      {
+        "id": "venus-e3",
+        "question": "Điều nào đúng về chuyển động tự quay của Sao Kim?",
+        "options": ["Một vòng tự quay dài hơn một năm của nó", "Nó không tự quay", "Nó quay nhanh nhất Hệ Mặt Trời", "Nó luôn quay một mặt về Trái Đất"],
+        "answer": 0,
+        "explanation": "Tự quay 243 ngày, còn một năm chỉ 225 ngày.",
+        "conceptId": "rotation"
+      }
+    ],
+    "researcher": [
+      {
+        "id": "venus-r1",
+        "question": "Bằng chứng nào cho thấy Sao Kim từng mất nhiều nước?",
+        "options": ["Có sông băng ở hai cực", "Tỉ lệ deuteri/hydro cao bất thường", "Có đại dương dưới mây", "Mây chứa nhiều băng"],
+        "answer": 1,
+        "explanation": "Hydro nhẹ thoát ra không gian dễ hơn deuteri, nên mất nước làm tỉ lệ D/H tăng (~100 lần Trái Đất).",
+        "conceptId": "hydrogen"
+      },
+      {
+        "id": "venus-r2",
+        "question": "Ít hố va chạm trên Sao Kim cho biết điều gì?",
+        "options": ["Không có thiên thạch nào tới được", "Bề mặt tương đối trẻ, được dung nham làm mới", "Bề mặt làm bằng băng", "Tàu Magellan chụp sai"],
+        "answer": 1,
+        "explanation": "Đếm hố cho tuổi bề mặt chỉ vài trăm triệu năm — núi lửa đã phủ lại phần lớn bề mặt.",
+        "conceptId": "crater"
+      },
+      {
+        "id": "venus-r3",
+        "question": "Vì sao khí CO₂ tích tụ trên Sao Kim mà không trên Trái Đất?",
+        "options": ["Sao Kim có nhiều núi lửa hơn gấp nghìn lần", "Không có nước lỏng để đưa CO₂ vào đá carbonat", "Trái Đất không có CO₂", "Từ trường Sao Kim hút CO₂"],
+        "answer": 1,
+        "explanation": "Trên Trái Đất, nước và phong hóa nhốt CO₂ vào đá; Sao Kim mất nước nên CO₂ ở lại trong khí quyển.",
+        "conceptId": "greenhouse_effect"
+      }
+    ]
+  },
+  "timeline": [
+    { "year": 1610, "kind": "observation", "textVi": "Galileo quan sát pha của Sao Kim, ủng hộ mô hình nhật tâm." },
+    { "year": 1761, "kind": "discovery", "textVi": "Trong lần transit của Sao Kim, Lomonosov nhận ra vầng sáng quanh hành tinh — dấu hiệu có khí quyển." },
+    { "year": 1962, "kind": "mission", "textVi": "Mariner 2 bay ngang Sao Kim — chuyến thăm hành tinh khác thành công đầu tiên, đo được bề mặt cực nóng." },
+    { "year": 1970, "kind": "mission", "textVi": "Venera 7 truyền dữ liệu từ bề mặt hành tinh khác lần đầu tiên; Venera 9 (1975) gửi ảnh bề mặt đầu tiên." },
+    { "year": 1990, "untilYear": 1994, "kind": "mission", "textVi": "Magellan lập bản đồ radar 98% bề mặt.", "entityId": "sc-magellan" },
+    { "year": 2023, "kind": "discovery", "textVi": "Phân tích lại ảnh Magellan cho thấy một miệng núi lửa thay đổi — bằng chứng núi lửa đang hoạt động." }
+  ],
+  "sources": [
+    { "label": "NASA NSSDC — Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" },
+    { "label": "NASA Science — Venus", "url": "https://science.nasa.gov/venus/" }
+  ],
+  "updatedAt": "2026-12-11"
+}

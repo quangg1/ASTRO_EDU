@@ -13,7 +13,16 @@ const {
 } = require('../../learning-path/services/learningPathQueryService');
 const { getLearningPathLessonIndex } = require('../../agent/services/toolAuthorizers/lpCurriculum');
 const entityLearningLinks = require('../../content3d/services/entityLearningLinksService');
+const encyclopedia = require('../../encyclopedia/services/encyclopediaService');
+const surfaceAnchors = require('../../anchors/services/anchorService');
 const { AppError } = require('../../../shared/errors');
+const {
+  ENCYCLOPEDIA_DEPTH_VI,
+  anchorHref,
+  encyclopediaHref,
+  parseAnchorUnitId,
+  parseEncyclopediaUnitId,
+} = require('@galaxies/contracts');
 const {
   markExploreContextualQuizDayCompleted,
   getExploreContextualQuizCompletedToday,
@@ -322,8 +331,44 @@ async function recordLearningEvent(userId, event) {
   return { eventId, type };
 }
 
+/**
+ * Chỉ bài Lộ trình mới có trong UserProgress; đơn vị bách khoa (`enc:…`) và điểm neo (`anc:…`)
+ * chỉ sống trong learning-state.
+ */
 async function syncLessonMasteryToUserProgress(userId, lessonId) {
+  if (parseEncyclopediaUnitId(lessonId) || parseAnchorUnitId(lessonId)) return;
   await markLessonCompletedAndMastered(userId, lessonId);
+}
+
+/** Tên + link cho đơn vị ngoài Lộ trình (bách khoa, điểm neo) trong danh sách ôn tập. */
+async function externalUnitMeta() {
+  const [articles, anchors] = await Promise.all([
+    encyclopedia.list().then((r) => r.items).catch(() => []),
+    surfaceAnchors.listAllPublished().catch(() => []),
+  ]);
+  const articleTitle = new Map(articles.map((a) => [a.id, a.titleVi]));
+  const anchorTitle = new Map(anchors.map((a) => [`${a.bodyId}/${a.id}`, a.titleVi]));
+  return (unitId) => {
+    const enc = parseEncyclopediaUnitId(unitId);
+    if (enc) {
+      return {
+        titleVi: `${articleTitle.get(enc.articleId) || enc.articleId} · ${ENCYCLOPEDIA_DEPTH_VI[enc.depth]}`,
+        href: encyclopediaHref(enc.articleId, enc.depth),
+        kind: 'encyclopedia',
+      };
+    }
+    const anc = parseAnchorUnitId(unitId);
+    if (anc) {
+      const body = articleTitle.get(anc.bodyId);
+      const title = anchorTitle.get(`${anc.bodyId}/${anc.anchorId}`) || anc.anchorId;
+      return {
+        titleVi: body ? `${title} (${body})` : title,
+        href: anchorHref(anc.bodyId, anc.anchorId),
+        kind: 'anchor',
+      };
+    }
+    return null;
+  };
 }
 
 async function recordQuizOutcome(userId, { lessonId, passed, misconceptionTag, score }) {
@@ -410,13 +455,14 @@ async function getSpacedReviewDue(userId, opts = {}) {
   if (!userId) return { dueLessons: [], totalDue: 0 };
   await ensureMigrated(userId);
 
-  const [progress, lessons, { byId }] = await Promise.all([
+  const [progress, lessons, { byId }, encMeta] = await Promise.all([
     getLearnerProgress(userId),
     LessonLearningState.find({
       userId,
       $or: [{ masteredAt: { $ne: null } }, { mastery: { $gte: 80 } }],
     }).lean(),
     getLearningPathLessonIndex(),
+    externalUnitMeta(),
   ]);
 
   const masteredSet = new Set(
@@ -431,7 +477,7 @@ async function getSpacedReviewDue(userId, opts = {}) {
       (await LessonLearningState.findOne({ userId, lessonId }).lean());
     if (!row) continue;
     if (!isSpacedReviewDue(row)) continue;
-    const meta = byId.get(lessonId);
+    const meta = byId.get(lessonId) || encMeta(lessonId);
     if (!meta) continue;
     const reviewCount = Number(row.spacedReview?.reviewCount) || 0;
     const elapsed = spacedReviewPriority(row);
@@ -440,6 +486,7 @@ async function getSpacedReviewDue(userId, opts = {}) {
       title: meta.titleVi || lessonId,
       moduleId: meta.moduleId,
       nodeId: meta.nodeId,
+      ...(meta.href ? { href: meta.href, kind: meta.kind } : {}),
       dueReason: reviewCount === 0 ? 'first_review' : 'scheduled',
       daysSinceReview: Math.floor(elapsed * (reviewCount === 0 ? 1 : 3)),
       priority: elapsed,

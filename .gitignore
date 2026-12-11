@@ -5,6 +5,8 @@ login_page
 !.env.example
 *.pyc
 __pycache__/
+# file làm việc của script seed (vd. ứng viên ảnh điểm neo)
+services/api/data/anchors/_*.json
 aws_credentials.txt
 *.credentials
 *.key

@@ -1,0 +1,181 @@
+{
+  "id": "planet-mars",
+  "titleVi": "Sao Hỏa",
+  "titleEn": "Mars",
+  "kickerVi": "Hành tinh đỏ từng có nước",
+  "leadVi": "Sao Hỏa nhỏ bằng nửa Trái Đất, lạnh và khô với khí quyển rất mỏng, nhưng mang dấu vết sông hồ cổ. Nó có núi lửa cao nhất và hẻm núi dài nhất Hệ Mặt Trời, và là hành tinh được robot thám hiểm nhiều nhất.",
+  "facts": {
+    "kind": "terrestrial",
+    "diameterKm": 6792,
+    "massE24Kg": 0.642,
+    "densityKgM3": 3934,
+    "gravityMS2": 3.7,
+    "escapeKmS": 5,
+    "rotationHours": 24.6,
+    "dayHours": 24.7,
+    "distanceMkm": 228,
+    "perihelionMkm": 206.7,
+    "aphelionMkm": 249.3,
+    "orbitalPeriodDays": 687,
+    "orbitalVelocityKmS": 24.1,
+    "inclinationDeg": 1.8,
+    "eccentricity": 0.094,
+    "obliquityDeg": 25.2,
+    "meanTempC": -65,
+    "surfacePressureBar": 0.01,
+    "moons": { "count": 2, "atLeast": false, "asOf": 2025 },
+    "rings": false,
+    "globalMagneticField": false,
+    "atmosphereVi": "CO₂ 95%, N₂ 2,8%, Ar 2%"
+  },
+  "sections": {
+    "beginner": [
+      {
+        "heading": "Vì sao đỏ?",
+        "paragraphs": [
+          "Bề mặt Sao Hỏa phủ bụi giàu oxit sắt — nói nôm na là gỉ sắt — nên nhìn từ Trái Đất nó có màu cam đỏ.",
+          "Một ngày trên Sao Hỏa (sol) dài 24 giờ 40 phút, gần bằng ngày Trái Đất; còn một năm dài 687 ngày, gần gấp đôi."
+        ],
+        "conceptIds": ["terrestrial_planet", "rotation", "orbital_period"]
+      },
+      {
+        "heading": "Núi lửa khổng lồ, hẻm núi dài",
+        "paragraphs": [
+          "Olympus Mons là núi lửa hình khiên cao khoảng 22 km — gần gấp ba đỉnh Everest. Trọng lực yếu và vỏ không trôi giúp dung nham chồng mãi lên một chỗ.",
+          "Valles Marineris dài khoảng 4.000 km, sâu tới 7 km — nếu ở Trái Đất, nó trải ngang cả nước Mỹ."
+        ],
+        "conceptIds": ["shield_volcano", "volcano", "vallis", "rift"]
+      }
+    ],
+    "explorer": [
+      {
+        "heading": "Hai mặt trăng nhỏ",
+        "paragraphs": [
+          "Phobos và Deimos là hai mặt trăng nhỏ, hình củ khoai, có lẽ là tiểu hành tinh bị bắt hoặc mảnh vỡ sau va chạm lớn. Phobos rộng khoảng 22 km, quay quanh Sao Hỏa ba lần mỗi ngày.",
+          "Phobos đang xoắn vào trong; trong vài chục triệu năm tới nó sẽ vượt giới hạn Roche và bị lực thủy triều xé thành vành đai."
+        ],
+        "conceptIds": ["satellite", "roche_limit", "tidal_forces"]
+      },
+      {
+        "heading": "Đi lùi trên bầu trời",
+        "paragraphs": [
+          "Khoảng 26 tháng một lần, Trái Đất vượt qua Sao Hỏa ở phía cùng bên Mặt Trời (xung đối). Khi đó Sao Hỏa sáng nhất và trông như đi lùi vài tuần trên nền sao — chuyển động nghịch hành biểu kiến.",
+          "Đó cũng là 'cửa sổ phóng' tiết kiệm nhiên liệu nhất, nên các sứ mệnh tới Sao Hỏa thường khởi hành cách nhau khoảng 26 tháng."
+        ],
+        "conceptIds": ["opposition", "retrograde", "orbit"]
+      }
+    ],
+    "researcher": [
+      {
+        "heading": "Nước đã đi đâu?",
+        "paragraphs": [
+          "Lòng sông khô, châu thổ và khoáng sét cho thấy hơn 3 tỷ năm trước Sao Hỏa có nước lỏng trên bề mặt. Ngày nay áp suất chỉ khoảng 6 millibar — nước lỏng sẽ sôi hoặc đóng băng gần như ngay lập tức. Nước còn lại nằm trong chỏm băng hai cực và băng dưới đất.",
+          "Sao Hỏa mất từ trường toàn cầu từ sớm; tàu MAVEN đo được gió Mặt Trời vẫn đang tước dần khí quyển. Trọng lực yếu cũng giúp khí thoát ra dễ hơn."
+        ],
+        "conceptIds": ["atmosphere", "millibar", "magnetic_field", "solar_wind"]
+      },
+      {
+        "heading": "Đi tìm dấu vết sự sống",
+        "paragraphs": [
+          "Curiosity tìm thấy phân tử hữu cơ và đá trầm tích hồ ở hố Gale. Perseverance khoan đá ở châu thổ cổ trong hố Jezero và cất mẫu vào ống để một sứ mệnh tương lai mang về Trái Đất.",
+          "Không có Mặt Trăng lớn giữ ổn định, độ nghiêng trục Sao Hỏa dao động mạnh qua hàng triệu năm, làm băng di chuyển giữa cực và vĩ độ thấp — một lý do khí hậu cổ khó tái dựng."
+        ],
+        "conceptIds": ["crater", "obliquity", "perturb"]
+      }
+    ]
+  },
+  "checks": {
+    "beginner": [
+      {
+        "id": "mars-b1",
+        "question": "Sao Hỏa có màu đỏ chủ yếu vì?",
+        "options": ["Bề mặt rất nóng", "Bụi chứa nhiều oxit sắt", "Khí quyển dày màu đỏ", "Phản chiếu ánh sáng từ Sao Mộc"],
+        "answer": 1,
+        "explanation": "Oxit sắt (gỉ) trong bụi và đá tạo màu cam đỏ.",
+        "conceptId": "terrestrial_planet"
+      },
+      {
+        "id": "mars-b2",
+        "question": "Olympus Mons là gì?",
+        "options": ["Hẻm núi dài nhất", "Núi lửa hình khiên cao nhất Hệ Mặt Trời", "Một mặt trăng của Sao Hỏa", "Chỏm băng cực bắc"],
+        "answer": 1,
+        "explanation": "Cao khoảng 22 km, gần gấp ba Everest.",
+        "conceptId": "shield_volcano"
+      },
+      {
+        "id": "mars-b3",
+        "question": "Một ngày trên Sao Hỏa dài khoảng bao lâu?",
+        "options": ["10 giờ", "24 giờ 40 phút", "687 giờ", "243 ngày"],
+        "answer": 1,
+        "explanation": "Một sol dài hơn ngày Trái Đất khoảng 40 phút; 687 là số ngày trong một năm Sao Hỏa.",
+        "conceptId": "rotation"
+      }
+    ],
+    "explorer": [
+      {
+        "id": "mars-e1",
+        "question": "Vì sao Sao Hỏa đôi khi trông như đi lùi trên bầu trời?",
+        "options": ["Nó thực sự đổi chiều quỹ đạo", "Trái Đất đi nhanh hơn và vượt qua nó", "Do Phobos kéo nó lại", "Do khí quyển Trái Đất khúc xạ"],
+        "answer": 1,
+        "explanation": "Nghịch hành biểu kiến: khi Trái Đất vượt qua Sao Hỏa gần xung đối, góc nhìn làm nó như lùi lại.",
+        "conceptId": "retrograde"
+      },
+      {
+        "id": "mars-e2",
+        "question": "Số phận dự kiến của Phobos là gì?",
+        "options": ["Bay ra khỏi Hệ Mặt Trời", "Bị lực thủy triều xé thành vành đai khi tới quá gần Sao Hỏa", "Trở thành hành tinh", "Va vào Trái Đất"],
+        "answer": 1,
+        "explanation": "Phobos xoắn vào trong và sẽ vượt giới hạn Roche.",
+        "conceptId": "roche_limit"
+      },
+      {
+        "id": "mars-e3",
+        "question": "Vì sao các sứ mệnh tới Sao Hỏa phóng cách nhau khoảng 26 tháng?",
+        "options": ["Do lịch nghỉ của kỹ sư", "Đó là chu kỳ Trái Đất và Sao Hỏa trở lại vị trí thuận lợi", "Do bão bụi kéo dài 26 tháng", "Do Mặt Trời che Sao Hỏa"],
+        "answer": 1,
+        "explanation": "Khoảng cách giữa hai lần xung đối là ~26 tháng — cửa sổ phóng tiết kiệm nhiên liệu.",
+        "conceptId": "opposition"
+      }
+    ],
+    "researcher": [
+      {
+        "id": "mars-r1",
+        "question": "Yếu tố nào góp phần lớn khiến Sao Hỏa mất khí quyển?",
+        "options": ["Quá nhiều núi lửa", "Mất từ trường toàn cầu, gió Mặt Trời tước dần khí", "Quá gần Mặt Trời", "Mặt Trăng hút khí đi"],
+        "answer": 1,
+        "explanation": "Không có từ quyển che chắn; MAVEN đo được khí đang bị gió Mặt Trời mang đi.",
+        "conceptId": "solar_wind"
+      },
+      {
+        "id": "mars-r2",
+        "question": "Áp suất bề mặt Sao Hỏa khoảng 6 millibar nghĩa là?",
+        "options": ["Bằng khoảng 0,6% Trái Đất — nước lỏng không bền", "Gấp 6 lần Trái Đất", "Bằng Trái Đất", "Không có khí quyển"],
+        "answer": 0,
+        "explanation": "Khoảng 0,006 bar; nước lỏng nhanh chóng sôi hoặc đóng băng.",
+        "conceptId": "millibar"
+      },
+      {
+        "id": "mars-r3",
+        "question": "Vì sao độ nghiêng trục Sao Hỏa dao động mạnh hơn Trái Đất?",
+        "options": ["Nó quay nhanh hơn", "Không có mặt trăng lớn giữ ổn định trục", "Nó có vành đai", "Nó ở gần Sao Mộc nên quay nghịch"],
+        "answer": 1,
+        "explanation": "Phobos và Deimos quá nhỏ; nhiễu loạn từ các hành tinh khác làm trục dao động hỗn loạn.",
+        "conceptId": "obliquity"
+      }
+    ]
+  },
+  "timeline": [
+    { "year": 1659, "kind": "observation", "textVi": "Huygens vẽ vùng tối Syrtis Major và ước tính một ngày Sao Hỏa." },
+    { "year": 1877, "kind": "discovery", "textVi": "Asaph Hall phát hiện hai mặt trăng Phobos và Deimos." },
+    { "year": 1965, "kind": "mission", "textVi": "Mariner 4 gửi những ảnh cận cảnh đầu tiên: bề mặt đầy hố, không có kênh đào." },
+    { "year": 1976, "kind": "mission", "textVi": "Viking 1 và 2 hạ cánh, thực hiện thí nghiệm tìm sự sống đầu tiên." },
+    { "year": 1997, "untilYear": 2006, "kind": "mission", "textVi": "Mars Global Surveyor lập bản đồ địa hình toàn cầu.", "entityId": "sc-mars_global_surveyor" },
+    { "year": 2006, "kind": "mission", "textVi": "Mars Reconnaissance Orbiter tới quỹ đạo, chụp ảnh độ phân giải dưới 1 m.", "entityId": "sc-mro" },
+    { "year": 2021, "kind": "mission", "textVi": "Perseverance hạ cánh ở hố Jezero; trực thăng Ingenuity thực hiện chuyến bay có động cơ đầu tiên trên hành tinh khác.", "entityId": "sc-perseverance" }
+  ],
+  "sources": [
+    { "label": "NASA NSSDC — Mars Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" },
+    { "label": "NASA Science — Mars", "url": "https://science.nasa.gov/mars/" }
+  ],
+  "updatedAt": "2026-12-11"
+}

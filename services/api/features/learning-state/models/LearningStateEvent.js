@@ -22,7 +22,7 @@ const learningStateEventSchema = new mongoose.Schema(
         'explore_panel_read',
       ],
     },
-    surface: { type: String, enum: ['lp', 'explore', 'course', 'agent'], default: 'lp' },
+    surface: { type: String, enum: ['lp', 'explore', 'course', 'agent', 'encyclopedia', 'anchor'], default: 'lp' },
     lessonId: { type: String, default: null, index: true },
     conceptId: { type: String, default: null, index: true },
     entityId: { type: String, default: null },

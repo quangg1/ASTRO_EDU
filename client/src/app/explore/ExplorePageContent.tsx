@@ -14,6 +14,7 @@ import { ExplorePlanetHistoryOverlay } from './components/ExplorePlanetHistoryOv
 import { ExploreShowcaseOverlay } from './components/ExploreShowcaseOverlay'
 import { ExploreSimTimeBar } from './components/ExploreSimTimeBar'
 import { ExploreSmallBodyPanel } from './components/ExploreSmallBodyPanel'
+import { ExploreAnchorWindow } from './components/ExploreAnchorWindow'
 import { ExploreSkyOverlay } from './components/ExploreSkyOverlay'
 import { ExploreOnboardingTour } from './components/ExploreOnboardingTour'
 import { shouldAutoOpenExploreTour } from './lib/exploreTourPrefs'
@@ -153,6 +154,9 @@ function ExplorePageInner() {
         handleShowcaseEntityClicked={explore.handleShowcaseEntityClicked}
         syncSelectedPlanetFromItem={explore.syncSelectedPlanetFromItem}
         handleShowcaseCameraSettled={explore.handleShowcaseCameraSettled}
+        surfaceSceneAnchors={explore.surfaceSceneAnchors}
+        selectedSurfaceAnchorId={explore.selectedSurfaceAnchorId}
+        selectSurfaceAnchor={explore.selectSurfaceAnchor}
       />
 
       <div className="ui-overlay">
@@ -174,6 +178,15 @@ function ExplorePageInner() {
             />
             <ExploreSimTimeBar />
             <ExploreSmallBodyPanel />
+            <ExploreAnchorWindow
+              anchor={explore.selectedSurfaceAnchor}
+              loading={explore.selectedSurfaceAnchorLoading}
+              open={Boolean(explore.selectedSurfaceAnchorId)}
+              siblings={explore.surfaceAnchorList}
+              catalog={explore.resolvedCatalog}
+              onClose={() => explore.selectSurfaceAnchor(null)}
+              onSelectAnchor={explore.selectSurfaceAnchor}
+            />
           </>
         )}
       </div>

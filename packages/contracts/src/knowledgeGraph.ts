@@ -71,6 +71,8 @@ const RELATION_VI: Record<EdgeType, [string, string]> = {
 }
 
 export const GROUP_ORDER: UrnKind[] = [
+  'article',
+  'anchor',
   'lesson',
   'concept',
   'entity',
@@ -83,6 +85,8 @@ export const GROUP_ORDER: UrnKind[] = [
 ]
 
 export const GROUP_LABEL_VI: Record<UrnKind, string> = {
+  article: 'Bách khoa',
+  anchor: 'Địa danh trên bề mặt',
   lesson: 'Bài học',
   concept: 'Khái niệm',
   entity: 'Thiên thể & tàu vũ trụ',

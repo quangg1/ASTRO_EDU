@@ -56,6 +56,9 @@ type Props = Pick<
   | 'handleShowcaseEntityClicked'
   | 'syncSelectedPlanetFromItem'
   | 'handleShowcaseCameraSettled'
+  | 'surfaceSceneAnchors'
+  | 'selectedSurfaceAnchorId'
+  | 'selectSurfaceAnchor'
 > & {
   earthHistoryStage: import('@/features/content3d/earth/public').EarthStage | null
   earthHistoryFossils: import('@/features/content3d/earth/public').Fossil[]
@@ -85,6 +88,9 @@ export function ExploreSceneCanvas({
   handleShowcaseEntityClicked,
   syncSelectedPlanetFromItem,
   handleShowcaseCameraSettled,
+  surfaceSceneAnchors,
+  selectedSurfaceAnchorId,
+  selectSurfaceAnchor,
 }: Props) {
   useEffect(() => {
     if (exploreView === 'sky') preloadHipBrightCatalog()
@@ -151,6 +157,9 @@ export function ExploreSceneCanvas({
               observerExploreEntityId={null}
               initialSpherical={initialShowcaseSpherical}
               onCameraSettled={handleShowcaseCameraSettled}
+              surfaceAnchors={surfaceSceneAnchors}
+              selectedSurfaceAnchorId={selectedSurfaceAnchorId}
+              onSelectSurfaceAnchor={selectSurfaceAnchor}
             />
           ) : null}
         </SharedSceneCanvas>

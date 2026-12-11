@@ -96,6 +96,35 @@ export type CalendarEventInput = {
     startAt?: string | Date | null;
 };
 export declare function projectCalendarEvents(events: CalendarEventInput[]): Projection;
+export type AnchorInput = {
+    id: string;
+    bodyId: string;
+    titleVi?: string;
+    blurbVi?: string;
+    conceptIds?: string[];
+    checks?: Array<{
+        conceptId?: string;
+    }>;
+    missionEntityIds?: string[];
+    article?: {
+        id?: string;
+    };
+};
+/** Điểm neo: partOf → thiên thể, explains → concept, visitedBy → tàu, relatedTo → bài bách khoa. */
+export declare function projectAnchors(anchors: AnchorInput[]): Projection;
+export type ArticleInput = {
+    id: string;
+    titleVi?: string;
+    kickerVi?: string;
+    sections?: Partial<Record<'beginner' | 'explorer' | 'researcher', Array<{
+        conceptIds?: string[];
+    }>>>;
+    checks?: Partial<Record<'beginner' | 'explorer' | 'researcher', Array<{
+        conceptId?: string;
+    }>>>;
+};
+/** Bài bách khoa: about → thiên thể cùng id, explains → concept được dạy/kiểm tra trong bài. */
+export declare function projectArticles(articles: ArticleInput[]): Projection;
 export type PostInput = {
     id: string;
     title?: string;
