@@ -28,7 +28,8 @@
     "graph:backfill": "node scripts/graph-backfill.js",
     "encyclopedia:seed": "node scripts/encyclopedia-seed.js",
     "anchors:seed": "node scripts/anchors-seed.js",
-    "anchors:media": "node scripts/anchors-media.js"
+    "anchors:media": "node scripts/anchors-media.js",
+    "lp:content": "node scripts/lp-content.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1009.0",
