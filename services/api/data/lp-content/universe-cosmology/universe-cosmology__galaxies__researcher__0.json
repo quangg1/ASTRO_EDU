@@ -1,0 +1,137 @@
+{
+  "id": "universe-cosmology__galaxies__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Những ngôi sao quay quá nhanh",
+      "html": "<p>Năm 1933 Fritz Zwicky nhận thấy các thiên hà trong cụm Coma chuyển động nhanh hơn mức lực hấp dẫn của vật chất nhìn thấy có thể giữ lại, và gọi phần khối lượng thiếu là “dunkle Materie”. Đến thập niên 1970, Vera Rubin và các cộng sự đo tốc độ quay của sao và khí ở rìa thiên hà xoắn ốc và gặp đúng nghịch lý ấy: tốc độ không giảm khi ra xa, mà gần như phẳng.</p><p>Bài này đi từ định luật Newton tới một ước lượng khối lượng cụ thể, mô tả quầng vật chất tối bằng một hàm mật độ có thể tính, rồi liệt kê trung thực những chỗ mô hình còn bị thách thức.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Suy ra khối lượng bên trong bán kính r từ đường cong quay, và vì sao dự đoán Kepler khác với quan sát.",
+        "Hàm mật độ NFW của quầng vật chất tối và ý nghĩa của hai độ dốc của nó.",
+        "Tính được cấp độ lớn khối lượng của Ngân Hà từ số liệu thật (v = 229 km/s, R = 8,178 kpc).",
+        "Các bằng chứng độc lập và những tranh luận mở: MOND, bài toán lõi – nhọn, đường cong quay của Ngân Hà có giảm Kepler hay không."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ đường cong quay đến khối lượng",
+      "html": "<p>Với một thiên hà gần đối xứng cầu, một ngôi sao trên quỹ đạo tròn bán kính r chịu lực hướng tâm do khối lượng M(&lt;r) bên trong, nên v²/r = GM(&lt;r)/r². Nếu toàn bộ khối lượng gom ở giữa, như Hệ Mặt Trời, tốc độ giảm theo r<sup>−1/2</sup>. Nếu mật độ giảm theo r<sup>−2</sup> (quầng “đẳng nhiệt”), khối lượng tăng tuyến tính theo r và v không đổi. Các thiên hà xoắn ốc cho thấy đường cong gần phẳng ở ngoài rìa đĩa nhìn thấy, nghĩa là khối lượng vẫn tiếp tục tăng ở nơi chẳng còn thấy sao.</p><p>Đây là xấp xỉ cầu; với đĩa phẳng, hệ số hình học thay đổi vài chục phần trăm, vì vậy kết quả dưới đây chỉ có giá trị về bậc độ lớn.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Khối lượng bao quanh và hai trường hợp giới hạn",
+      "latex": "\\begin{gathered} v_c^2(r)=\\frac{G\\,M(<r)}{r}\\;\\Rightarrow\\;M(<r)=\\frac{v_c^2\\,r}{G} \\\\ M=\\text{const}\\;\\Rightarrow\\;v_c\\propto r^{-1/2} \\\\ \\rho\\propto r^{-2}\\;\\Rightarrow\\;M(<r)=4\\pi\\int_0^{r}\\rho\\,r'^2\\,dr'\\propto r\\;\\Rightarrow\\;v_c=\\text{const} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính số cho Ngân Hà",
+      "html": "<p>Eilers và cộng sự (2019) đo đường cong quay của Ngân Hà và được tốc độ tròn tại vị trí Mặt Trời v<sub>c</sub> = 229,0 ± 0,2 km/s (sai số hệ thống cỡ 2–5%), sau đó đường cong giảm nhẹ khoảng 1,7 ± 0,1 km/s mỗi kpc. Khoảng cách tới tâm lấy từ phép đo bám sao S2 của hợp tác GRAVITY (2019): R<sub>0</sub> = 8.178 pc ± 13 (thống kê) ± 22 (hệ thống).</p><p><strong>Bước 1.</strong> Đổi đơn vị: v = 2,29 × 10⁵ m/s; R = 8,178 kpc × 3,0857 × 10¹⁹ m/kpc = 2,524 × 10²⁰ m.</p><p><strong>Bước 2.</strong> M(&lt;R<sub>0</sub>) = v²R/G = (5,244 × 10¹⁰ × 2,524 × 10²⁰) ÷ (6,674 × 10⁻¹¹) ≈ 1,98 × 10⁴¹ kg.</p><p><strong>Bước 3.</strong> Chia cho M<sub>☉</sub> = 1,989 × 10³⁰ kg: M(&lt;R<sub>0</sub>) ≈ <strong>1,0 × 10¹¹ M<sub>☉</sub></strong>. Bland-Hawthorn và Gerhard (2016) ước tính khối lượng của riêng các ngôi sao vào khoảng 5 ± 1 × 10¹⁰ M<sub>☉</sub>; phần còn lại bên trong R<sub>0</sub> gồm khí và vật chất tối, với tỉ lệ từng thành phần phụ thuộc mô hình khối lượng chi tiết.</p><p><strong>Bước 4: ra xa.</strong> Nếu mọi khối lượng này nằm trong R<sub>0</sub> thì ở 100 kpc, Kepler dự đoán v = 229 × √(8,178 ÷ 100) ≈ 65,5 km/s. Nếu đường cong vẫn phẳng ở 229 km/s thì M(&lt;100 kpc) = 1,0 × 10¹¹ × (100 ÷ 8,178) ≈ 1,2 × 10¹² M<sub>☉</sub>, gấp khoảng 24 lần khối lượng sao. Thực tế đường cong giảm nhẹ, nên khối lượng thấp hơn: với độ dốc −1,7 km/s/kpc, tại 20 kpc v ≈ 229 − 1,7 × (20 − 8,2) ≈ 209 km/s (ngoại suy tuyến tính, chỉ minh hoạ) và M(&lt;20 kpc) ≈ 2 × 10¹¹ M<sub>☉</sub>. Eilers và cộng sự suy ra khối lượng quầng vật chất tối trong bán kính virial là (7,25 ± 0,26) × 10¹¹ M<sub>☉</sub>, phụ thuộc vào mô hình quầng.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Tốc độ quay theo Kepler nếu toàn bộ khối lượng nằm trong R₀ = 8,178 kpc, chuẩn hoá 229 km/s tại R₀ (x = bán kính theo kpc): f(x) = v, đơn vị km/s",
+      "sliderMin": 8,
+      "sliderMax": 100,
+      "sliderStep": 1,
+      "sliderFormula": "229*Math.sqrt(8.178/x)",
+      "sliderLabel": "Bán kính r (kpc) → tốc độ Kepler v",
+      "sliderUnit": "km/s"
+    },
+    {
+      "type": "image",
+      "title": "Bản đồ vật chất tối dựng từ dữ liệu Webb",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA26702/PIA26702~medium.jpg",
+      "caption": "Ảnh của Kính thiên văn James Webb chứa gần 800.000 thiên hà, chồng với bản đồ vật chất tối (màu xanh dương, càng sáng thì mật độ càng cao) suy ra từ hiệu ứng thấu kính hấp dẫn yếu. Ảnh: NASA/STScI/J. DePasquale/A. Pagan (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quầng thiên hà và mặt cắt NFW",
+      "html": "<p><strong>Quầng thiên hà</strong> (galactic halo) gồm hai thành phần khác nhau: quầng sao thưa, khuếch tán, chứa sao già, và quầng vật chất tối có khối lượng lớn hơn nhiều, trải xa hơn đĩa sao cỡ mười lần. Chẳng hạn với M₂₀₀ = 7,25 × 10¹¹ M☉ và khối lượng riêng tới hạn ρ_c = 3H₀²/(8πG) ≈ 126 M☉/kpc³ (H₀ = 67,4 km/s/Mpc), bán kính r₂₀₀ = [3M₂₀₀/(4π · 200 ρ_c)]<sup>1/3</sup> = [2,175 × 10¹² ÷ 3,17 × 10⁵]<sup>1/3</sup> ≈ 190 kpc, so với đĩa sao bán kính vài chục kpc (ngưỡng 200ρ_c chỉ để minh hoạ; ngưỡng “virial” có thể cho số hơi khác). Mô phỏng N-vật thể về vật chất tối lạnh của Navarro, Frenk và White (1996) cho thấy quầng ở mọi khối lượng, từ thiên hà lùn đến cụm thiên hà, đều khớp một dạng hàm phổ quát: nông hơn r<sup>−2</sup> ở gần tâm và dốc hơn r<sup>−2</sup> ở gần bán kính viriall, với độ tập trung phụ thuộc khối lượng.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Mặt cắt NFW và khối lượng bao quanh",
+      "latex": "\\begin{gathered} \\rho_{\\rm NFW}(r)=\\frac{\\rho_s}{(r/r_s)\\,(1+r/r_s)^2} \\\\ M(<r)=4\\pi\\rho_s r_s^3\\left[\\ln(1+c)-\\frac{c}{1+c}\\right],\\quad c=\\frac{r}{r_s} \\\\ \\frac{d\\ln\\rho}{d\\ln r}=-1-\\frac{2c}{1+c}\\;\\Rightarrow\\;-1\\ (c\\ll1),\\;-2\\ (c=1),\\;-3\\ (c\\gg1) \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Thử với hàm khối lượng NFW",
+      "html": "<p>Đại lượng trong ngoặc, m(c) = ln(1 + c) − c/(1 + c), cho biết khối lượng bên trong bán kính r tính theo đơn vị 4πρ<sub>s</sub>r<sub>s</sub>³. Chẳng hạn m(1) = ln 2 − 1/2 ≈ 0,193, trong khi m(10) = ln 11 − 10/11 ≈ 1,489: bán kính tăng mười lần, khối lượng tăng khoảng 7,7 lần; m tăng chậm vì mật độ rơi theo r<sup>−3</sup> ở ngoài. Kéo thanh trượt để xem m(c) với c = r/r<sub>s</sub> từ 0,1 đến 20.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Hàm khối lượng NFW không thứ nguyên: f(x) = m(c) = ln(1 + c) − c/(1 + c), với x = c = r/r_s",
+      "sliderMin": 0.1,
+      "sliderMax": 20,
+      "sliderStep": 0.1,
+      "sliderFormula": "Math.log(1+x)-x/(1+x)",
+      "sliderLabel": "c = r/r_s → m(c)",
+      "sliderUnit": ""
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bằng chứng độc lập và tranh luận mở",
+      "html": "<p><strong>Đã xác lập.</strong> Nhiều phép đo độc lập cùng chỉ ra khối lượng không nhìn thấy. Với Planck 2018, Ω<sub>b</sub>h² = 0,0224 ± 0,0001 và Ω<sub>c</sub>h² = 0,120 ± 0,001 (tỉ số 0,120 ÷ 0,0224 cho thấy khối lượng vật chất tối gấp khoảng 5,4 lần vật chất thường, tức chiếm khoảng 84% vật chất). Ở cụm Bullet, Clowe và cộng sự (2006) thấy khối lượng đo bằng thấu kính hấp dẫn lệch khỏi khí X-quang nóng với ý nghĩa 8σ, điều khó giải thích nếu chỉ sửa lực hấp dẫn.</p><p><strong>Còn tranh luận.</strong> (1) Hạt vật chất tối vẫn chưa được phát hiện: WIMP, axion và lỗ đen nguyên thuỷ đều là ứng viên, chưa cái nào được xác nhận. (2) McGaugh, Lelli và Schombert (2016) tìm thấy quan hệ rất chặt giữa gia tốc quan sát và gia tốc tính từ riêng vật chất thường trên 2693 điểm của 153 thiên hà; điều đó tự nhiên với MOND, còn trong khuôn khổ vật chất tối nó đòi hỏi quầng và baryon phải “biết” nhau chặt chẽ. (3) Bài toán lõi – nhọn: quan sát thiên hà lùn gợi ý mật độ vật chất tối gần như hằng số ở trong (lõi), trong khi mô phỏng chỉ có vật chất tối lạnh dự đoán một đỉnh nhọn kiểu NFW (de Blok 2010); phản hồi từ sao và siêu tân tinh được đề xuất làm phẳng lõi, nhưng chưa có đồng thuận. (4) Jiao và cộng sự (2023), dùng Gaia DR3, báo cáo sự giảm Kepler khoảng 30 km/s giữa 19,5 và 26,5 kpc ở Ngân Hà, suy ra tổng khối lượng cỡ 2,06 × 10¹¹ M<sub>☉</sub> (giới hạn trên 5,4 × 10¹¹), thấp hơn đáng kể so với mức 7,25 × 10¹¹ ở trên (hai đại lượng không hoàn toàn cùng định nghĩa). Họ bác bỏ đường cong phẳng chỉ ở mức 3σ, nên kết quả này vẫn cần được kiểm chứng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Đường cong quay phẳng chứng tỏ định luật Newton sai.” Không: nó cho thấy có thêm khối lượng nếu Newton đúng, hoặc cần sửa luật; chính các phép đo độc lập (thấu kính hấp dẫn, CMB, cụm Bullet) mới giúp phân biệt hai khả năng. “Vật chất tối là lỗ đen hay đám bụi tối.” Không: vật chất thường (baryon) chỉ khoảng 5% năng lượng vũ trụ; các giới hạn từ CMB và nucleosynthesis loại trừ việc vật chất tối chủ yếu là baryon. “Vật chất tối đã được phát hiện trực tiếp.” Chưa: bằng chứng hiện nay hoàn toàn dựa vào tác dụng hấp dẫn."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Từ v² = GM(<r)/r, đường cong quay phẳng nghĩa là M(<r) ∝ r; Kepler (v ∝ r^−1/2) không mô tả được các thiên hà xoắn ốc.",
+        "Với v = 229 km/s tại R = 8,178 kpc, khối lượng bên trong quỹ đạo Mặt Trời cỡ 1,0 × 10¹¹ M☉, so với khoảng 5 × 10¹⁰ M☉ trong sao.",
+        "Quầng vật chất tối được mô tả tốt bằng mặt cắt NFW (độ dốc −1 ở trong, −3 ở ngoài), nhưng bài toán lõi – nhọn ở thiên hà lùn chưa ngã ngũ.",
+        "Planck 2018 cho tỉ lệ vật chất tối : baryon ≈ 5,4 : 1; cụm Bullet và bản đồ thấu kính ủng hộ vật chất tối, trong khi MOND giải thích tốt quan hệ gia tốc chặt chẽ.",
+        "Hình dạng đường cong quay của Ngân Hà ở xa (giảm nhẹ hay giảm Kepler) vẫn là câu hỏi đang nghiên cứu."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Eilers et al. 2019, The circular velocity curve of the Milky Way: <a href=\"https://arxiv.org/abs/1810.09466\">https://arxiv.org/abs/1810.09466</a></li><li>Navarro, Frenk &amp; White 1996, The Structure of Cold Dark Matter Halos: <a href=\"https://arxiv.org/abs/astro-ph/9508025\">https://arxiv.org/abs/astro-ph/9508025</a></li><li>Clowe et al. 2006, A direct empirical proof of the existence of dark matter: <a href=\"https://arxiv.org/abs/astro-ph/0608407\">https://arxiv.org/abs/astro-ph/0608407</a></li><li>McGaugh, Lelli &amp; Schombert 2016, Radial Acceleration Relation: <a href=\"https://arxiv.org/abs/1609.05917\">https://arxiv.org/abs/1609.05917</a></li><li>Planck Collaboration 2020, Planck 2018 results VI: <a href=\"https://arxiv.org/abs/1807.06209\">https://arxiv.org/abs/1807.06209</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Eilers et al. 2019, The circular velocity curve of the Milky Way",
+      "url": "https://arxiv.org/abs/1810.09466"
+    },
+    {
+      "label": "Navarro, Frenk & White 1996, The Structure of Cold Dark Matter Halos",
+      "url": "https://arxiv.org/abs/astro-ph/9508025"
+    },
+    {
+      "label": "Clowe et al. 2006, A direct empirical proof of the existence of dark matter",
+      "url": "https://arxiv.org/abs/astro-ph/0608407"
+    },
+    {
+      "label": "McGaugh, Lelli & Schombert 2016, Radial Acceleration Relation",
+      "url": "https://arxiv.org/abs/1609.05917"
+    },
+    {
+      "label": "Planck Collaboration 2020, Planck 2018 results VI",
+      "url": "https://arxiv.org/abs/1807.06209"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1579
+}

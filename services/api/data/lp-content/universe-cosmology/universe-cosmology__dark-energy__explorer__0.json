@@ -1,0 +1,150 @@
+{
+  "id": "universe-cosmology__dark-energy__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cân vũ trụ bằng những vụ nổ sao",
+      "html": "<p>Năm 1998, hai nhóm thiên văn mỗi nhóm chỉ có vài chục vụ nổ sao trong tay, vậy mà kết luận của họ làm đảo lộn bức tranh về số phận vũ trụ. Nhóm của Riess dùng 16 siêu tân tinh ở xa (cùng 34 vụ ở gần), còn nhóm của Perlmutter dùng 42 vụ ở xa. Cả hai thấy cùng một điều: các vụ nổ ở xa <strong>mờ hơn</strong> mức mà một vũ trụ chỉ có vật chất cho phép.</p><p>Bài này đi vào chi tiết quan sát: vì sao một loại sao nổ dùng được làm “thước đo khoảng cách”, độ mờ ấy đổi ra khoảng cách thế nào, các tập dữ liệu hiện đại như Pantheon+ cho kết quả ra sao, và vì sao gần đây chính các tập siêu tân tinh lại nằm ở trung tâm của cuộc tranh luận về năng lượng tối.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao siêu tân tinh loại Ia là “nến chuẩn” và hiệu chuẩn độ sáng của chúng thế nào.",
+        "Cách đổi độ sáng biểu kiến sang khoảng cách, và vì sao Định luật Hubble chỉ đúng gần đúng ở dịch chuyển về đỏ nhỏ.",
+        "Tự tính xem một siêu tân tinh ở z = 0,5 mờ đi bao nhiêu nếu có năng lượng tối.",
+        "Kết quả của Pantheon+ và SH0ES, cùng chỗ còn tranh luận (căng thẳng Hubble, DESI)."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Siêu tân tinh loại Ia: “ngọn nến” gần chuẩn",
+      "html": "<p>Siêu tân tinh loại Ia xảy ra trong hệ sao đôi có một sao lùn trắng; cơ chế chi tiết (hai sao lùn trắng va chạm hay một sao lùn trắng hút khí từ sao bạn) vẫn đang được nghiên cứu, như ví dụ ở di tích N103B trong Đám mây Magellan Lớn mà Hubble khảo sát. Dù vậy, điều quan trọng với vũ trụ học là các vụ nổ này đạt độ sáng đỉnh khá đồng đều.</p><p>“Khá đồng đều” chứ chưa phải “giống hệt”: các vụ sáng hơn thì sáng đỉnh kéo dài hơn (quan hệ giữa độ rộng của đường cong ánh sáng và độ sáng đỉnh), và màu sắc cũng hiệu chỉnh được. Sau khi hiệu chuẩn như vậy, chúng thành những nến chuẩn tốt. Trong phân tích SH0ES (Riess và cộng sự 2022), độ sáng tuyệt đối đỉnh ở băng B được hiệu chuẩn vào khoảng <strong>M_B ≈ −19,25 mag</strong>, dựa trên 42 siêu tân tinh Ia trong 37 thiên hà chủ mà khoảng cách được đo bằng sao Cepheid.</p><p>Có độ sáng thật M và đo độ sáng biểu kiến m, ta suy ra khoảng cách. Đồng thời quang phổ của thiên hà chủ cho dịch chuyển về đỏ z. Mỗi siêu tân tinh cho một điểm trên đồ thị “khoảng cách – dịch chuyển về đỏ”, tức đồ thị Hubble mở rộng.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Siêu tân tinh loại Ia SN 2014J trong thiên hà M82",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001206/GSFC_20171208_Archive_e001206~medium.jpg",
+      "caption": "SN 2014J, siêu tân tinh loại Ia gần nhất trong vài thập niên, trong thiên hà M82 cách khoảng 11,5 triệu năm ánh sáng (ảnh ghép của Kính thiên văn Hubble, chụp ngày 31/1/2014). Ảnh: NASA, ESA, A. Goobar (Đại học Stockholm) và Hubble Heritage Team (STScI/AURA) (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ độ sáng đến khoảng cách",
+      "html": "<p>Nhà thiên văn đo độ sáng bằng cấp sao (magnitude), thang loga ngược: số càng nhỏ càng sáng, và chênh 5 cấp tương ứng 100 lần độ sáng. <strong>Môđun khoảng cách</strong> μ = m − M liên hệ với khoảng cách trắc quang d<sub>L</sub> như công thức dưới đây (d<sub>L</sub> tính bằng megaparsec, 1 Mpc ≈ 3,26 triệu năm ánh sáng).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Môđun khoảng cách và khai triển gần đúng ở z nhỏ",
+      "latex": "\\begin{gathered} \\mu = m - M = 5\\log_{10}\\!\\left(\\frac{d_L}{1\\,\\text{Mpc}}\\right) + 25 \\\\ d_L \\approx \\frac{cz}{H_0}\\left[1 + \\frac{1-q_0}{2}\\,z\\right],\\quad q_0 = \\frac{\\Omega_m}{2} - \\Omega_\\Lambda \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Định luật Hubble và nơi nó cần hiệu chỉnh",
+      "html": "<p>Ở z nhỏ, <strong>Định luật Hubble</strong> cho d ≈ cz/H₀. Số hạng thứ hai trong công thức trên mang thông tin về gia tốc: q₀ là tham số hãm. Với tham số Planck 2018 (Ω_m = 0,315, Ω_Λ = 0,685, giả sử vũ trụ phẳng), q₀ = 0,315/2 − 0,685 = <strong>−0,5275</strong>. Dấu âm nghĩa là giãn nở đang nhanh dần; một vũ trụ chỉ có vật chất (Ω_m = 1) có q₀ = +0,5, tức chậm dần.</p><p>Thanh trượt dưới đây tính d<sub>L</sub> (đơn vị Mpc) bằng công thức khai triển với H₀ = 67,4 km/s/Mpc và q₀ = −0,5275, chính xác tới vài phần trăm khi z ≲ 0,3. Với z = 0,1, bạn được khoảng 479 Mpc; công thức Hubble thuần tuý cz/H₀ chỉ cho 445 Mpc, lệch gần 7% — chính là phần “gia tốc” mà siêu tân tinh phát hiện.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "d_L (Mpc) theo dịch chuyển về đỏ z, khai triển bậc hai (H₀ = 67,4; q₀ = −0,5275)",
+      "sliderMin": 0.01,
+      "sliderMax": 0.3,
+      "sliderStep": 0.01,
+      "sliderFormula": "299792.458*x/67.4*(1+0.76375*x)",
+      "sliderLabel": "z =",
+      "sliderUnit": "Mpc"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ: một siêu tân tinh ở z = 0,5 mờ đến mức nào?",
+      "html": "<p>Dùng tích phân đầy đủ cho vũ trụ phẳng ΛCDM (Ω_m = 0,315, H₀ = 67,4 km/s/Mpc), khoảng cách trắc quang tới z = 0,5 là d<sub>L</sub> ≈ 2.927 Mpc (ánh sáng khởi hành cách đây khoảng 5,2 tỉ năm). So sánh với một vũ trụ mở không có năng lượng tối (Ω_m = 0,3, Ω_Λ = 0) cho cùng H₀: d<sub>L</sub> ≈ 2.617 Mpc.</p><ol><li>Môđun khoảng cách trong ΛCDM: μ = 5 log₁₀(2.927) + 25 ≈ 5 × 3,4664 + 25 = <strong>42,33</strong>.</li><li>Trong vũ trụ mở: μ = 5 log₁₀(2.617) + 25 ≈ 42,09.</li><li>Với M_B ≈ −19,25 (bỏ qua hiệu chỉnh K và bụi), độ sáng biểu kiến đỉnh là m ≈ 23,08 (ΛCDM) so với 22,84 (vũ trụ mở): chênh <strong>≈ 0,24 mag</strong>.</li><li>Tỉ số độ sáng = 10<sup>−0,4×0,243</sup> ≈ 0,80: vụ nổ yếu đi khoảng 20%, nghĩa là khoảng cách lớn hơn 12%. Khớp với phát hiện của nhóm Riess năm 1998: siêu tân tinh ở xa nằm xa hơn 10–15% so với dự đoán của vũ trụ nhẹ không có hằng số vũ trụ.</li></ol><p>Ở z = 1 chênh lệch tăng lên khoảng 0,34 mag. Chính đường cong “chênh lệch càng lớn khi z càng lớn” cho thấy gia tốc.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "title": "Δm (mag) giữa ΛCDM Planck 2018 (Ω_m = 0,315) và vũ trụ mở Ω_m = 0,3, Ω_Λ = 0 — theo z (mô hình tính toán)",
+      "caption": "Nguồn: tính từ tích phân khoảng cách trắc quang với H₀ = 67,4 km/s/Mpc (Planck Collaboration 2018, arXiv:1807.06209); Δm = μ(ΛCDM) − μ(vũ trụ mở). Đây là kết quả mô hình, không phải dữ liệu đo.",
+      "chartData": [
+        {
+          "x": 0.1,
+          "y": 0.067
+        },
+        {
+          "x": 0.3,
+          "y": 0.171
+        },
+        {
+          "x": 0.5,
+          "y": 0.243
+        },
+        {
+          "x": 0.8,
+          "y": 0.314
+        },
+        {
+          "x": 1,
+          "y": 0.344
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dữ liệu hiện đại và những điểm còn tranh luận",
+      "html": "<p><strong>Pantheon+</strong> (Brout và cộng sự 2022) dùng 1.701 đường cong ánh sáng của 1.550 siêu tân tinh Ia, dải z từ 0,001 đến 2,26. Riêng siêu tân tinh, mô hình ΛCDM phẳng cho Ω_m = 0,334 ± 0,018; mô hình năng lượng tối với phương trình trạng thái w không đổi cho w = −0,90 ± 0,14, và khi thêm vi sóng nền cùng BAO (dao động âm baryon) thì w = −0,978 (+0,024/−0,031), tương thích với hằng số vũ trụ (w = −1). Planck 2018 cho kết quả tương tự khi thêm siêu tân tinh: w = −1,03 ± 0,03.</p><p><strong>Căng thẳng Hubble.</strong> Dùng 42 siêu tân tinh Ia hiệu chuẩn bằng Cepheid, SH0ES đo H₀ = 73,04 ± 1,04 km/s/Mpc, trong khi Planck cho H₀ = 67,4 ± 0,5 (khi giả định ΛCDM). Hai giá trị lệch nhau khoảng 5σ và nguyên nhân chưa rõ: sai số hệ thống chưa phát hiện, hay vật lý mới? Pantheon+ ước tính sai số hệ thống từ siêu tân tinh chỉ chiếm chưa tới một phần ba tổng sai số H₀, nên chưa giải thích được căng thẳng này.</p><p><strong>DESI và siêu tân tinh.</strong> Với DESI DR2, tham số hoá năng lượng tối tiến hoá w(a) = w₀ + w<sub>a</sub>(1 − a) khớp hơn ΛCDM. Mức ý nghĩa phụ thuộc tập siêu tân tinh kết hợp: 2,8σ với Pantheon+, 3,8σ với Union3, 4,2σ với DESY5; chỉ DESI + vi sóng nền (không siêu tân tinh) cho 3,1σ. Vì ba tập siêu tân tinh có phần dữ liệu chung nhưng khác phương pháp xử lý, sự khác biệt này nhắc ta rằng hiệu chuẩn siêu tân tinh là một nguồn sai số hệ thống quan trọng. Các tác giả DESI nhấn mạnh kết quả là một <strong>gợi ý</strong>: trừ khi có sai số hệ thống chưa biết, ΛCDM đang bị thách thức. Chưa có độ tin cậy 5σ nên chưa gọi là phát hiện.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "(1) “Siêu tân tinh mờ vì bị bụi che.” Bụi được hiệu chỉnh bằng màu sắc, và các nhóm đã kiểm tra nhiều nguồn sai số (bụi, chọn mẫu, lệch tiến hoá); không cái nào giải thích được toàn bộ độ mờ. (2) “Nến chuẩn nghĩa là mọi vụ nổ sáng như nhau.” Thực tế phải hiệu chỉnh theo hình dạng đường cong ánh sáng và màu. (3) “Siêu tân tinh một mình xác định được H₀.” Không: chúng chỉ cho khoảng cách tương đối; muốn có H₀ cần hiệu chuẩn tuyệt đối bằng Cepheid hoặc phương pháp khác, đó là lý do có căng thẳng Hubble. (4) “DESI đã chứng minh năng lượng tối tiến hoá.” Chưa: mới là 2,8–4,2σ."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Siêu tân tinh loại Ia, sau hiệu chuẩn, là nến chuẩn với M_B ≈ −19,25 mag (SH0ES), cho phép dựng đồ thị Hubble tới z ≈ 2.",
+        "Ở z nhỏ, d_L ≈ (cz/H₀)[1 + (1 − q₀)z/2]; q₀ < 0 nghĩa là giãn nở nhanh dần. Với tham số Planck, q₀ ≈ −0,53.",
+        "Tại z = 0,5, ΛCDM khiến siêu tân tinh mờ hơn khoảng 0,24 mag (≈ 20% độ sáng) so với vũ trụ mở không có năng lượng tối.",
+        "Pantheon+ cho w = −0,90 ± 0,14 (riêng siêu tân tinh); kết hợp CMB và BAO tương thích với hằng số vũ trụ, nhưng DESI gợi ý tiến hoá (2,8–4,2σ), chưa kết luận.",
+        "Căng thẳng Hubble giữa SH0ES (73,04) và Planck (67,4) vẫn là bài toán mở."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Riess và cộng sự 1998: <a href=\"https://arxiv.org/abs/astro-ph/9805201\">https://arxiv.org/abs/astro-ph/9805201</a></li><li>Brout và cộng sự 2022, Pantheon+: <a href=\"https://arxiv.org/abs/2202.04077\">https://arxiv.org/abs/2202.04077</a></li><li>Riess và cộng sự 2022, SH0ES: <a href=\"https://arxiv.org/abs/2112.04510\">https://arxiv.org/abs/2112.04510</a></li><li>DESI Collaboration 2025, DR2: <a href=\"https://arxiv.org/abs/2503.14738\">https://arxiv.org/abs/2503.14738</a></li><li>Planck Collaboration 2018 VI: <a href=\"https://arxiv.org/abs/1807.06209\">https://arxiv.org/abs/1807.06209</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Riess và cộng sự 1998",
+      "url": "https://arxiv.org/abs/astro-ph/9805201"
+    },
+    {
+      "label": "Planck Collaboration 2018 VI",
+      "url": "https://arxiv.org/abs/1807.06209"
+    },
+    {
+      "label": "Brout và cộng sự 2022, Pantheon+",
+      "url": "https://arxiv.org/abs/2202.04077"
+    },
+    {
+      "label": "Riess và cộng sự 2022, SH0ES",
+      "url": "https://arxiv.org/abs/2112.04510"
+    },
+    {
+      "label": "DESI Collaboration 2025, DR2",
+      "url": "https://arxiv.org/abs/2503.14738"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1518
+}

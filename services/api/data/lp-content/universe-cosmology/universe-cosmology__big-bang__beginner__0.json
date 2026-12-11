@@ -1,0 +1,111 @@
+{
+  "id": "universe-cosmology__big-bang__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tua ngược bộ phim vũ trụ",
+      "html": "<p>Gần như mọi thiên hà xa xôi mà kính thiên văn nhìn thấy đều đang rời xa chúng ta, và thiên hà càng xa thì càng chạy nhanh. Nếu tua ngược bộ phim ấy, các thiên hà sẽ lại gần nhau, rồi toàn bộ vũ trụ dồn vào một trạng thái cực nóng và cực đặc. Đó là ý tưởng cốt lõi của <strong>Vụ nổ lớn</strong> (Big Bang): không phải một quả bom nổ trong không gian trống, mà là lịch sử của một vũ trụ đã giãn nở và nguội dần suốt khoảng 13,8 tỉ năm.</p><p>Ngành khoa học nghiên cứu vũ trụ như một tổng thể, về nguồn gốc, cấu trúc và tiến hoá của nó, gọi là <strong>Vũ Trụ Học</strong> (cosmology). Bài này cho bạn bức tranh lớn trước khi đi vào chi tiết ở các bài sau.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao các thiên hà rời xa nhau, và vì sao đó là không gian giãn ra chứ không phải thiên hà bay trong không gian cố định.",
+        "Vũ trụ sơ khai nóng đến mức nào, và những nguyên tố đầu tiên hình thành ra sao.",
+        "Ba bằng chứng chính cho Vụ nổ lớn: sự giãn nở, ánh sáng nền vi sóng, tỉ lệ hiđrô và heli.",
+        "Điều Vụ nổ lớn không nói tới, và những gì còn là giả thuyết."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Không gian đang giãn ra",
+      "html": "<p>Hãy hình dung một quả bóng bay có vẽ nhiều chấm. Khi thổi phồng, mọi chấm đều rời xa nhau, và chấm càng xa thì rời xa càng nhanh, nhưng không chấm nào là “tâm”; bề mặt tự nó giãn ra. Vũ trụ cũng vậy: các thiên hà không lao đi trong không gian cố định, mà chính không gian giữa chúng đang dài ra.</p><p>Năm 1929, Edwin Hubble phát hiện thiên hà càng xa thì chạy càng nhanh. Quy luật này gọi là định luật Hubble: tốc độ rời xa v = H<sub>0</sub> × d, với d là khoảng cách và H<sub>0</sub> là hằng số Hubble. Với H<sub>0</sub> ≈ 67,4 km/s/Mpc (Planck 2018), một thiên hà cách 100 Mpc, tức khoảng 326 triệu năm ánh sáng, đang rời xa với tốc độ khoảng 6.740 km/s. Phép đo dựa trên siêu tân tinh và sao biến quang (SH0ES) cho H<sub>0</sub> ≈ 73,0 km/s/Mpc, tức khoảng 7.300 km/s. Hai con số này chưa khớp nhau, và sự lệch đó, gọi là “căng thẳng Hubble”, vẫn là một câu hỏi mở của Vũ Trụ Học.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ lửa nóng đến ánh sáng đầu tiên",
+      "html": "<p>Khi vũ trụ còn nhỏ, mọi thứ bị nén chặt nên cực kỳ nóng. Theo NASA, một giây sau Vụ nổ lớn, nhiệt độ vào khoảng 10 tỉ độ C. Trong vài phút tiếp theo, vũ trụ đủ nóng và đặc để hạt nhân hiđrô hợp lại thành heli (cùng vết lithi); phần lớn heli ngày nay ra đời trong khoảng năm phút ấy.</p><p>Suốt khoảng 380.000 năm, vũ trụ là một thứ “súp” plasma đục, ánh sáng không đi thẳng được. Rồi nó nguội xuống đủ để nguyên tử trung hòa hình thành, và ánh sáng bỗng tự do thoát ra. Ánh sáng đó vẫn còn: gọi là <strong>bức xạ nền vi sóng vũ trụ</strong> (CMB), “ánh sáng cổ nhất ta có thể quan sát”. Vào lúc ấy vũ trụ khoảng 3.000 K; cho tới nay không gian đã giãn khoảng 1.090 lần, kéo dài ánh sáng theo và hạ nhiệt độ xuống 2,7255 K. Ví dụ: một photon hồng ngoại bước sóng 1 micrômét lúc đó, sau khi bị kéo giãn 1.090 lần, thành 1,09 milimét: sóng vi ba.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Ánh sáng nền vi sóng qua ba thế hệ vệ tinh",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA16874/PIA16874~medium.jpg",
+      "caption": "Bản đồ ánh sáng nền vi sóng do COBE của NASA (trái), WMAP của NASA (giữa) và Planck của ESA (phải) chụp: càng về sau càng chi tiết, nhưng đều là “ảnh em bé” của vũ trụ. Ảnh: NASA/JPL-Caltech/ESA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 75
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ba bằng chứng chính",
+      "html": "<p>Thứ nhất là <strong>sự giãn nở</strong>: dịch chuyển về đỏ của ánh sáng thiên hà cho thấy chúng rời xa. Thứ hai là <strong>CMB</strong>: nó có phổ của vật đen với nhiệt độ gần như đồng đều khắp bầu trời, đúng như dự đoán của một vũ trụ từng nóng và đặc. Thứ ba là <strong>thành phần hoá học</strong>: lý thuyết nucleosynthesis nguyên thủy dự đoán chất liệu ban đầu của vũ trụ gồm khoảng ba phần tư hiđrô và một phần tư heli theo khối lượng (mô hình cập nhật cho Y<sub>p</sub> = 0,2463), phù hợp với các quan sát đám khí và sao cổ.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "pie",
+      "title": "Thành phần khối lượng vật chất thường sau Vụ nổ lớn (%) — dự đoán của Coc và cộng sự (2013)",
+      "caption": "Nguồn: Coc, Uzan, Vangioni, Standard Big-Bang Nucleosynthesis after Planck (arXiv:1307.6955): Yp = 0,2463; hiđrô còn lại ≈ 75,37%; các nguyên tố khác không đáng kể.",
+      "chartData": [
+        {
+          "name": "Hiđrô",
+          "value": 75.37
+        },
+        {
+          "name": "Heli",
+          "value": 24.63
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Vụ nổ lớn là vụ nổ từ một điểm trong không gian.” Không: không gian là thứ giãn ra, không có tâm vụ nổ và không có “bên ngoài” mà vật chất bay vào. “Vụ nổ lớn giải thích vũ trụ bắt nguồn từ đâu hoặc có gì trước đó.” Không: lý thuyết mô tả vũ trụ nóng và đặc giãn nở ra sao, còn chuyện trước đó hoặc khoảnh khắc đầu tiên vẫn là giả thuyết (ví dụ lạm phát). “Mọi thiên hà đều chạy ra xa chúng ta nên Trái Đất ở trung tâm.” Không: từ thiên hà nào quan sát cũng thấy các thiên hà khác rời xa, giống mọi chấm trên quả bóng."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Vũ Trụ Học nghiên cứu vũ trụ như một tổng thể; mô hình Vụ nổ lớn nói vũ trụ nóng, đặc và đã giãn nở khoảng 13,8 tỉ năm.",
+        "Định luật Hubble: v = H₀d, với H₀ ≈ 67–73 km/s/Mpc tuỳ cách đo; sự lệch ấy là căng thẳng Hubble, chưa có lời giải.",
+        "Sau khoảng 1 giây vũ trụ ở cỡ 10 tỉ độ C; trong vài phút hình thành hiđrô và heli (≈ 75% : 25% theo khối lượng).",
+        "CMB là ánh sáng giải phóng sau khoảng 380.000 năm; hiện nay có nhiệt độ 2,7255 K.",
+        "Vụ nổ lớn không nói về “trước” thời điểm ban đầu và không có tâm."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Universe overview: <a href=\"https://science.nasa.gov/universe/overview/\">https://science.nasa.gov/universe/overview/</a></li><li>Planck 2018 results VI. Cosmological parameters: <a href=\"https://arxiv.org/abs/1807.06209\">https://arxiv.org/abs/1807.06209</a></li><li>Riess et al. 2022 (SH0ES): <a href=\"https://arxiv.org/abs/2112.04510\">https://arxiv.org/abs/2112.04510</a></li><li>Coc, Uzan &amp; Vangioni, Standard BBN after Planck: <a href=\"https://arxiv.org/abs/1307.6955\">https://arxiv.org/abs/1307.6955</a></li><li>Fixsen 2009, The Temperature of the CMB: <a href=\"https://arxiv.org/abs/0911.1955\">https://arxiv.org/abs/0911.1955</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Universe overview",
+      "url": "https://science.nasa.gov/universe/overview/"
+    },
+    {
+      "label": "Planck 2018 results VI. Cosmological parameters",
+      "url": "https://arxiv.org/abs/1807.06209"
+    },
+    {
+      "label": "Riess et al. 2022 (SH0ES)",
+      "url": "https://arxiv.org/abs/2112.04510"
+    },
+    {
+      "label": "Coc, Uzan & Vangioni, Standard BBN after Planck",
+      "url": "https://arxiv.org/abs/1307.6955"
+    },
+    {
+      "label": "Fixsen 2009, The Temperature of the CMB",
+      "url": "https://arxiv.org/abs/0911.1955"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 963
+}

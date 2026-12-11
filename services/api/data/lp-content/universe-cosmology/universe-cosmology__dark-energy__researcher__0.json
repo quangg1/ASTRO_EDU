@@ -1,0 +1,138 @@
+{
+  "id": "universe-cosmology__dark-energy__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một hằng số đứng sau 68% vũ trụ",
+      "html": "<p>Einstein đưa số hạng Λ vào phương trình trường năm 1917 để có nghiệm vũ trụ tĩnh, rồi bỏ nó khi vũ trụ giãn nở được xác lập. Nửa thế kỷ sau, các quan sát siêu tân tinh (1998) và vi sóng nền buộc người ta đưa nó trở lại, và mô hình <strong>ΛCDM</strong> (Λ cộng vật chất tối lạnh) trở thành mô hình chuẩn của <strong>Vũ Trụ Học</strong> hiện đại: sáu tham số khớp hàng nghìn phép đo.</p><p>Nhưng sự thành công ấy đi kèm hai vấn đề chưa giải quyết và, từ năm 2025, một dấu hiệu rằng Λ có thể không thực sự là hằng số. Bài này đặt mô hình trên nền phương trình Friedmann, tính vài đại lượng cụ thể, rồi nêu rõ phần nào đã xác lập, phần nào còn tranh luận.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phương trình Friedmann với năng lượng tối tham số hoá w₀–w<sub>a</sub>, và điều kiện để có giãn nở nhanh dần.",
+        "Tự tính tuổi vũ trụ, dịch chuyển về đỏ khi bắt đầu tăng tốc và mật độ chân không từ các thông số Planck 2018.",
+        "Kết quả DESI DR2 kết hợp CMB và siêu tân tinh, kể cả hiện tượng “vượt rào phantom” và vì sao nó khó giải thích.",
+        "Giới hạn của ΛCDM: bài toán hằng số vũ trụ, căng thẳng Hubble, và độ bất định của kết luận “năng lượng tối tiến hoá”."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nền tảng: phương trình Friedmann và phương trình trạng thái",
+      "html": "<p>Với vũ trụ đồng nhất đẳng hướng, phương trình Friedmann cho tốc độ giãn nở H(z) theo các thành phần: vật chất (Ω<sub>m</sub>, gồm baryon và vật chất tối lạnh), bức xạ (Ω<sub>r</sub>, nhỏ ngày nay), độ cong (Ω<sub>k</sub>) và năng lượng tối với tham số hoá của Chevallier–Polarski–Linder (CPL): w(a) = w₀ + w<sub>a</sub>(1 − a), với a = 1/(1 + z) là hệ số tỉ lệ. Hằng số vũ trụ ứng với w₀ = −1, w<sub>a</sub> = 0. Dịch chuyển về đỏ z đo mức kéo giãn bước sóng; <strong>Định luật Hubble</strong> v = H₀d là giới hạn z ≪ 1 của quan hệ đầy đủ này, với H₀ = H(z = 0).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Phương trình Friedmann với năng lượng tối CPL (phẳng nếu Ω_k = 0)",
+      "latex": "\\begin{gathered} H^2(z) = H_0^2\\left[\\Omega_m(1+z)^3 + \\Omega_r(1+z)^4 + \\Omega_k(1+z)^2 + \\Omega_{DE}\\,f(z)\\right] \\\\ f(z) = (1+z)^{3(1+w_0+w_a)}\\exp\\!\\left(-\\frac{3 w_a z}{1+z}\\right) \\\\ \\frac{\\ddot a}{a} = -\\frac{4\\pi G}{3}\\left(\\rho + \\frac{3p}{c^2}\\right) \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Điều kiện tăng tốc và ý nghĩa của w",
+      "html": "<p>Dòng thứ ba ở trên cho thấy giãn nở nhanh dần (ä > 0) khi áp suất đủ âm: ρ + 3p/c² &lt; 0. Với phương trình trạng thái p = wρc², điều kiện cho thành phần chiếm ưu thế là <strong>w &lt; −1/3</strong>. Với Λ, w = −1 nên mật độ năng lượng không đổi theo a (ρ<sub>Λ</sub> = const), trong khi vật chất loãng theo a⁻³: sớm muộn Λ chiếm ưu thế. Tham số hãm q = −äa/ȧ² cho phẳng ΛCDM tại hiện tại là q₀ = Ω<sub>m</sub>/2 − Ω<sub>Λ</sub>.</p><p>ΛCDM phẳng có sáu tham số tự do. Planck 2018 (TT,TE,EE+lowE+lensing) cho H₀ = 67,4 ± 0,5 km/s/Mpc, Ω<sub>m</sub> = 0,315 ± 0,007, Ω<sub>c</sub>h² = 0,120 ± 0,001, Ω<sub>b</sub>h² = 0,0224 ± 0,0001, n<sub>s</sub> = 0,965 ± 0,004, σ₈ = 0,811 ± 0,006. Khi thêm siêu tân tinh và BAO, w₀ = −1,03 ± 0,03 trong mô hình w không đổi, nhất quán với hằng số vũ trụ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có lời giải: tuổi vũ trụ và lúc bắt đầu tăng tốc",
+      "html": "<p>Với vũ trụ phẳng chỉ có vật chất và Λ (bỏ qua bức xạ, sai số nhỏ), tuổi vũ trụ có dạng đóng. Dùng Ω<sub>m</sub> = 0,315, Ω<sub>Λ</sub> = 0,685, H₀ = 67,4 km/s/Mpc:</p><ol><li>Thời gian Hubble: 1/H₀ = 977,8/67,4 Gyr ≈ <strong>14,51 Gyr</strong> (977,8 là hệ số đổi từ (km/s/Mpc)⁻¹ sang Gyr).</li><li>√Ω<sub>Λ</sub> = 0,8276, nên 2/(3√Ω<sub>Λ</sub>) = 0,8055.</li><li>√(Ω<sub>Λ</sub>/Ω<sub>m</sub>) = √2,1746 = 1,4746; arsinh(1,4746) = ln(1,4746 + 1,7817) = ln 3,2563 ≈ 1,1810.</li><li>Tuổi t₀ = 0,8055 × 14,51 × 1,1810 ≈ <strong>13,80 Gyr</strong>, khớp với tuổi Planck 2018 khoảng 13,8 tỉ năm.</li></ol><p>Thời điểm bắt đầu tăng tốc là khi q = 0, tức Ω<sub>m</sub>(1 + z)³ = 2Ω<sub>Λ</sub>: (1 + z)³ = 2 × 0,685/0,315 = 4,349, nên 1 + z = 1,632 và <strong>z<sub>acc</sub> ≈ 0,63</strong>. Tích phân thời gian lùi cho thấy mốc này cách nay khoảng 6,1 Gyr, khi vũ trụ khoảng 7,7 tỉ năm tuổi. Mật độ chân không: ρ<sub>crit</sub> = 3H₀²/(8πG) ≈ 8,53 × 10⁻²⁷ kg/m³, nên ρ<sub>Λ</sub>c² = 0,685 × 8,53 × 10⁻²⁷ × c² ≈ <strong>5,3 × 10⁻¹⁰ J/m³</strong>, tương ứng thang khối lượng chân không M<sub>vac</sub> = (ρ<sub>Λ</sub>c²)<sup>1/4</sup> ≈ 2,2 meV.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Tham số hãm q(z) trong ΛCDM phẳng (Ω_m = 0,315; Ω_Λ = 0,685), q < 0 là tăng tốc, theo z",
+      "sliderMin": 0,
+      "sliderMax": 2,
+      "sliderStep": 0.05,
+      "sliderFormula": "(0.1575*(1+x)^3-0.685)/(0.315*(1+x)^3+0.685)",
+      "sliderLabel": "z =",
+      "sliderUnit": "(không thứ nguyên)"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "DESI DR2: năng lượng tối tiến hoá?",
+      "html": "<p>DESI DR2 (2025) dùng dao động âm baryon (BAO) của hơn 14 triệu thiên hà và quasar để đo khoảng cách theo z. Riêng BAO, kết quả nhất quán với ΛCDM nhưng thông số ưa chuộng chênh với CMB khoảng 2,3σ. Khi cho phép w₀–w<sub>a</sub>, mô hình khớp hơn ở vùng w₀ > −1, w<sub>a</sub> &lt; 0: DESI + CMB cho w₀ = −0,42 ± 0,21, w<sub>a</sub> = −1,75 ± 0,58, ưa chuộng hơn ΛCDM ở mức <strong>3,1σ</strong>. Thêm từng tập siêu tân tinh cho w₀ = −0,838 ± 0,055 (Pantheon+), −0,667 ± 0,088 (Union3) và −0,752 ± 0,057 (DESY5), với w<sub>a</sub> lần lượt −0,62, −1,09 và −0,86 (giá trị trung bình), ứng với mức ưa chuộng <strong>2,8σ, 3,8σ và 4,2σ</strong>.</p><p>Hãy giải thích hình dạng: lấy bộ DESY5 (w₀ = −0,752; w<sub>a</sub> = −0,86). Phương trình trạng thái bằng −1 khi 1 − a = (−1 − w₀)/w<sub>a</sub> = (−0,248)/(−0,86) = 0,288, tức a = 0,712, <strong>z ≈ 0,40</strong>. Ở z > 0,4 có w &lt; −1 (“phantom”) và ở z &lt; 0,4 có w > −1. Nói cách khác dữ liệu ưa chuộng năng lượng tối từng mạnh hơn hằng số rồi yếu đi. Việc w vượt −1 rất khó với một trường vô hướng đơn; các tác giả DESI lưu ý điều này gây khó khăn lý thuyết và gợi ý những mô hình nhiều trường phức tạp hơn.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Mức ưa chuộng w₀w_aCDM so với ΛCDM (σ) — DESI DR2 (Collaboration 2025)",
+      "caption": "Nguồn: DESI Collaboration 2025 (arXiv:2503.14738): DESI + CMB = 3,1σ; thêm siêu tân tinh Pantheon+ = 2,8σ, Union3 = 3,8σ, DESY5 = 4,2σ. Ngưỡng quy ước phát hiện là 5σ.",
+      "chartData": [
+        {
+          "x": "DESI+CMB",
+          "y": 3.1
+        },
+        {
+          "x": "+Pantheon+",
+          "y": 2.8
+        },
+        {
+          "x": "+Union3",
+          "y": 3.8
+        },
+        {
+          "x": "+DESY5",
+          "y": 4.2
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn của ΛCDM và độ bất định",
+      "html": "<p><strong>Bài toán hằng số vũ trụ.</strong> Ước lượng ngây thơ năng lượng điểm không của trường lượng tử với ngưỡng cắt ở thang Planck lớn hơn giá trị quan sát khoảng 120 bậc độ lớn (về mật độ năng lượng), hoặc khoảng 30 bậc nếu tính theo thang khối lượng M<sub>vac</sub> = ρ<sup>1/4</sup>, theo Carroll (2001) — cả hai đều chưa có cơ chế triệt tiêu được chấp nhận. Kèm theo là bài toán “vì sao bây giờ”: Ω<sub>m</sub> và Ω<sub>Λ</sub> chỉ xấp xỉ nhau trong một giai đoạn ngắn của lịch sử vũ trụ (Ω<sub>Λ</sub> chỉ 0,07 ở z = 2).</p><p><strong>Căng thẳng Hubble.</strong> Planck (ΛCDM) cho H₀ = 67,4 ± 0,5, còn SH0ES cho 73,04 ± 1,04 km/s/Mpc từ 42 siêu tân tinh Ia hiệu chuẩn Cepheid. Chênh lệch 5,64 km/s/Mpc so với sai số tổ hợp √(1,04² + 0,5²) ≈ 1,15 là khoảng <strong>4,9σ</strong>. Riêng BAO của DESI, hiệu chuẩn bằng nucleosynthesis Big Bang (không dùng CMB), cho H₀ = 68,51 ± 0,58 trong ΛCDM, và chính các tác giả DESI nhận xét kết quả này bất đồng mạnh với SH0ES. Vậy DESI không tự nó giải quyết căng thẳng Hubble; nó vẫn mở.</p><p><strong>Độ bất định của tín hiệu DESI.</strong> (i) Mức 2,8–4,2σ phụ thuộc rõ vào tập siêu tân tinh, báo hiệu hệ thống hiệu chuẩn có thể quan trọng. (ii) w₀–w<sub>a</sub> là tham số hoá hai tham số, không phải mô hình vật lý; nó có thể mô tả sai hình dạng thật của w(a). (iii) Mức ý nghĩa tính bằng 2Δχ² theo định lý Wilks, giả định sai số Gaussian. (iv) Nếu bỏ lensing CMB, mức ưa chuộng giảm còn 2,7σ; nếu chỉ dùng tiên nghiệm (θ*, ω<sub>b</sub>, ω<sub>bc</sub>) từ CMB thì còn 2,4σ. (v) Giới hạn tổng khối lượng neutrino thay đổi mạnh: Σm<sub>ν</sub> &lt; 0,064 eV trong ΛCDM so với &lt; 0,16 eV trong w₀w<sub>a</sub>, cho thấy các tham số suy biến với nhau. Chưa mô hình nào ngoài ΛCDM được xác lập; vài năm tới sẽ có dữ liệu Euclid, DESI toàn bộ và các tập siêu tân tinh mới.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "(1) “3σ hay 4σ nghĩa là mô hình mới đúng với xác suất 99,7% hay 99,99%.” Không: σ cho biết mức bất thường của dữ liệu nếu ΛCDM đúng, và chỉ có nghĩa khi mọi sai số hệ thống đã được xử lý. (2) “w < −1 là không thể.” Không hẳn: với một trường vô hướng đơn giản thì rất khó, nhưng mô hình nhiều trường hoặc hấp dẫn sửa đổi có thể cho w hiệu dụng vượt −1; DESI cũng bàn luận điều này. (3) “Năng lượng tối tiến hoá sẽ tự động giải quyết căng thẳng Hubble.” Chưa: DESI không giải quyết được nó. (4) “Λ có nghĩa là có một dạng vật chất mới.” Λ có thể là thuộc tính của chân không hoặc của hấp dẫn; dữ liệu chỉ cho w, không cho bản chất."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "ΛCDM phẳng với Ω_Λ ≈ 0,685, Ω_m ≈ 0,315, H₀ ≈ 67,4 km/s/Mpc cho t₀ ≈ 13,80 Gyr và bắt đầu tăng tốc tại z ≈ 0,63 (cách nay ≈ 6,1 Gyr); tăng tốc đòi hỏi w < −1/3.",
+        "Planck 2018 + siêu tân tinh + BAO cho w₀ = −1,03 ± 0,03, nhất quán với hằng số vũ trụ; Pantheon+ riêng cho w = −0,90 ± 0,14.",
+        "DESI DR2 + CMB ưa chuộng w₀w_aCDM ở 3,1σ, và 2,8–4,2σ khi thêm siêu tân tinh; điểm đáng chú ý là vượt rào phantom ở z ≈ 0,4, nhưng đây mới là gợi ý, chưa xác lập.",
+        "Bài toán hằng số vũ trụ (≈120 hoặc 30 bậc độ lớn) và căng thẳng Hubble (≈4,9σ) vẫn mở; kết quả DESI nhạy với tập siêu tân tinh (2,8–4,2σ), với lensing CMB (còn 2,7σ khi bỏ) và với tham số hoá w₀–w_a."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Planck Collaboration 2018 VI: <a href=\"https://arxiv.org/abs/1807.06209\">https://arxiv.org/abs/1807.06209</a></li><li>DESI Collaboration 2025, DR2 BAO: <a href=\"https://arxiv.org/abs/2503.14738\">https://arxiv.org/abs/2503.14738</a></li><li>Brout và cộng sự 2022, Pantheon+: <a href=\"https://arxiv.org/abs/2202.04077\">https://arxiv.org/abs/2202.04077</a></li><li>Riess và cộng sự 2022, SH0ES: <a href=\"https://arxiv.org/abs/2112.04510\">https://arxiv.org/abs/2112.04510</a></li><li>Carroll 2001, The Cosmological Constant: <a href=\"https://arxiv.org/abs/astro-ph/0004075\">https://arxiv.org/abs/astro-ph/0004075</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Planck Collaboration 2018 VI",
+      "url": "https://arxiv.org/abs/1807.06209"
+    },
+    {
+      "label": "DESI Collaboration 2025, DR2 BAO",
+      "url": "https://arxiv.org/abs/2503.14738"
+    },
+    {
+      "label": "Brout và cộng sự 2022, Pantheon+",
+      "url": "https://arxiv.org/abs/2202.04077"
+    },
+    {
+      "label": "Riess và cộng sự 2022, SH0ES",
+      "url": "https://arxiv.org/abs/2112.04510"
+    },
+    {
+      "label": "Carroll 2001, The Cosmological Constant",
+      "url": "https://arxiv.org/abs/astro-ph/0004075"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1706
+}

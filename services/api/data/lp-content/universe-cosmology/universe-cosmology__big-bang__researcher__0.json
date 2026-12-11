@@ -1,0 +1,135 @@
+{
+  "id": "universe-cosmology__big-bang__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hai câu đố mà Vụ nổ lớn nóng không tự giải thích",
+      "html": "<p>Bầu trời vi sóng có nhiệt độ 2,7255 K đồng đều tới mức hai vùng cách nhau gần như nửa vòng trời chỉ khác nhau cỡ một phần chục nghìn. Thế nhưng trong mô hình <strong>Vụ nổ lớn</strong> nóng thuần tuý, những vùng này chưa từng có thời gian để trao đổi tín hiệu. Cùng lúc, hình học vũ trụ phẳng tới mức một phần nghìn đòi hỏi điều kiện đầu được tinh chỉnh tới hàng chục chữ số thập phân. Đó là hai trong các động cơ khiến Guth (1981) và nhiều tác giả khác đề xuất <strong>lạm phát</strong> (inflation): một giai đoạn giãn nở tăng tốc cực nhanh trước khi vũ trụ nóng của <strong>Vũ Trụ Học</strong> chuẩn bắt đầu.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phát biểu định lượng bài toán chân trời và bài toán độ phẳng qua bán kính Hubble đồng chuyển (aH)⁻¹.",
+        "Điều kiện toán học của lạm phát và vì sao khoảng 60 e-fold là đủ.",
+        "Các tiên đoán kiểm chứng được: n_s, r và so sánh với số liệu Planck, BICEP/Keck, ACT.",
+        "Những chỗ còn tranh luận: căng thẳng mới về n_s, thiếu mode B, và phê bình về mặt triết học khoa học."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bài toán chân trời và bài toán độ phẳng",
+      "html": "<p>Gọi a là hệ số tỉ lệ và H = ȧ/a là tham số Hubble. Bán kính Hubble đồng chuyển (aH)⁻¹ đo khoảng cách mà ánh sáng đi được trong một thời gian giãn nở, tính theo toạ độ đồng chuyển. Trong vũ trụ chỉ có bức xạ hoặc vật chất, ä &lt; 0 nên (aH)⁻¹ <em>tăng</em> theo thời gian: ngày càng nhiều vùng trời lọt vào tầm nhìn nhân quả. Hệ quả ngược lại: lúc CMB phát ra, những vùng cách nhau hơn khoảng một đến vài độ trên trời chưa thể liên hệ nhân quả với nhau. Ước lượng thô từ thang góc âm thanh θ* = 1,0411 × 10⁻² rad ≈ 0,6° (Planck 2018) cho thấy khoảng vài nghìn đến vài chục nghìn vùng không liên hệ với nhau trên toàn bầu trời, vậy mà chúng cùng nhiệt độ tới cỡ 10⁻⁵.</p><p>Bài toán độ phẳng viết gọn nhờ phương trình Friedmann: độ lệch khỏi phẳng |Ω − 1| bằng |k|c²/(aH)², tăng khi (aH)⁻¹ tăng. Planck 2018 kết hợp BAO xác nhận vũ trụ phẳng với độ chính xác khoảng 0,4% (95%), tức |Ω<sub>k</sub>| ≲ 0,004 ngày nay.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ lệch khỏi phẳng và điều kiện giãn nở tăng tốc",
+      "latex": "\\begin{gathered} H^2=\\frac{8\\pi G}{3}\\rho-\\frac{kc^2}{a^2}\\;\\Rightarrow\\;|\\Omega-1|=\\frac{|k|c^2}{(aH)^2} \\\\ \\ddot a>0\\;\\iff\\;\\frac{d}{dt}\\!\\left(\\frac{1}{aH}\\right)<0\\;\\iff\\;\\rho+\\frac{3p}{c^2}<0 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính số: |Ω − 1| lúc đầu phải nhỏ cỡ nào?",
+      "html": "<p>Trong thời kỳ bức xạ (aH)⁻² ∝ a², trong thời kỳ vật chất (aH)⁻² ∝ a, nên |Ω − 1| tăng theo cùng các luỹ thừa đó. Ta bỏ qua năng lượng tối để ước lượng bậc độ lớn và lấy độ dịch chuyển về đỏ lúc cân bằng bức xạ – vật chất z<sub>eq</sub> ≈ 3.400.</p><p><strong>Bước 1.</strong> Từ t = 1 s (T ≈ 10¹⁰ K) tới nay: a<sub>nay</sub>/a<sub>1s</sub> = 10¹⁰ ÷ 2,7255 ≈ 3,7 × 10⁹.</p><p><strong>Bước 2.</strong> Giai đoạn bức xạ: a<sub>eq</sub>/a<sub>1s</sub> = 3,7 × 10⁹ ÷ 3.400 ≈ 1,1 × 10⁶, nên |Ω − 1| tăng (1,1 × 10⁶)² ≈ 1,2 × 10¹².</p><p><strong>Bước 3.</strong> Giai đoạn vật chất: tăng thêm 3.400 lần. Tổng: 1,2 × 10¹² × 3.400 ≈ 4 × 10¹⁵.</p><p><strong>Bước 4.</strong> Vì ngày nay |Ω − 1| ≲ 0,004, lúc t = 1 s phải có |Ω − 1| ≲ 0,004 ÷ 4 × 10¹⁵ ≈ 10⁻¹⁸. Nếu lùi tới thời điểm tái nhiệt sau lạm phát, giả sử T<sub>reh</sub> ≈ 10¹⁵ GeV ≈ 1,2 × 10²⁸ K (một giả định cực đoan), hệ số tăng lên cỡ 5 × 10⁵¹ và điều kiện là |Ω − 1| ≲ 10⁻⁵⁴. Lạm phát đạt được điều đó nhờ (aH)⁻² giảm như e<sup>−2N</sup>: cần e<sup>−2N</sup> ≲ 10⁻⁵⁴ ⇒ N ≳ 62 e-fold (N là số lần a tăng gấp e). Với tái nhiệt ở năng lượng thấp hơn, N cần thiết nhỏ hơn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Lạm phát chậm lăn và các đại lượng quan sát được",
+      "html": "<p>Một cách thực hiện lạm phát là cho một trường vô hướng φ (inflaton) lăn chậm trong thế V(φ). Khi động năng nhỏ hơn nhiều thế năng, p ≈ −ρc², đúng điều kiện ρ + 3p/c² &lt; 0, và H gần như hằng số nên a tăng theo hàm mũ. Hai tham số chậm lăn ε và η đo độ dốc và độ cong của thế (M<sub>Pl</sub> là khối lượng Planck rút gọn); lạm phát kết thúc khi ε ≈ 1. Dao động lượng tử của φ bị kéo giãn ra thang vĩ mô và trở thành nhiễu loạn mật độ gần bất biến theo thang: chúng là hạt giống của CMB và của thiên hà.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Chậm lăn: ε, số e-fold N và các quan sát n_s, r",
+      "latex": "\\begin{gathered} \\epsilon\\simeq\\frac{M_{\\rm Pl}^2}{2}\\left(\\frac{V'}{V}\\right)^2,\\quad \\eta\\simeq M_{\\rm Pl}^2\\frac{V''}{V},\\quad N=\\int_t^{t_{\\rm end}}H\\,dt=\\ln\\frac{a_{\\rm end}}{a} \\\\ n_s-1\\simeq-6\\epsilon+2\\eta,\\qquad r\\simeq16\\epsilon \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "So với số liệu: ví dụ mô hình dạng Starobinsky",
+      "html": "<p>Planck 2018 đo chỉ số phổ n<sub>s</sub> = 0,9649 ± 0,0042 (68%), không có dấu hiệu phụ thuộc vào thang; n<sub>s</sub> = 1 (bất biến thang tuyệt đối) bị loại ở mức (1 − 0,9649) ÷ 0,0042 ≈ 8σ. Tỉ số tensor trên vô hướng r chưa được phát hiện: Planck kết hợp BICEP2/Keck BK15 cho r<sub>0,002</sub> &lt; 0,056 (95%), và BICEP/Keck BK18 kết hợp Planck, WMAP cho r<sub>0,05</sub> &lt; 0,036 (95%).</p><p>Với các thế dạng “cao nguyên” như mô hình Starobinsky, khi N lớn ta có xấp xỉ n<sub>s</sub> ≈ 1 − 2/N và r ≈ 12/N². Thử N = 60: n<sub>s</sub> = 1 − 0,0333 = 0,9667 và r = 12 ÷ 3.600 ≈ 0,0033: hoàn toàn nằm trong giới hạn r &lt; 0,036. Đảo lại, n<sub>s</sub> = 0,9649 ứng với N = 2 ÷ 0,0351 ≈ 57; trong khoảng ±1σ của n<sub>s</sub> (1 − n<sub>s</sub> từ 0,0309 đến 0,0393) thì N từ khoảng 51 đến 65, tương hợp với bài toán 62 e-fold ở trên. Hãy tự thử bằng hai thanh trượt.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Dạng xấp xỉ của mô hình cao nguyên khi N lớn",
+      "latex": "n_s\\simeq 1-\\frac{2}{N},\\qquad r\\simeq\\frac{12}{N^2}"
+    },
+    {
+      "type": "slider",
+      "title": "Chỉ số phổ của mô hình dạng Starobinsky theo số e-fold (x = N): f(x) = n_s = 1 − 2/N (Planck 2018: 0,9649 ± 0,0042)",
+      "sliderMin": 40,
+      "sliderMax": 80,
+      "sliderStep": 1,
+      "sliderFormula": "1-2/x",
+      "sliderLabel": "Số e-fold N → chỉ số phổ n_s",
+      "sliderUnit": ""
+    },
+    {
+      "type": "slider",
+      "title": "Tỉ số tensor/vô hướng của mô hình dạng Starobinsky theo số e-fold (x = N): f(x) = r = 12/N² (giới hạn BK18: r < 0,036)",
+      "sliderMin": 40,
+      "sliderMax": 80,
+      "sliderStep": 1,
+      "sliderFormula": "12/(x*x)",
+      "sliderLabel": "Số e-fold N → tỉ số r",
+      "sliderUnit": ""
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn và tranh luận hiện nay",
+      "html": "<p><strong>Căng thẳng mới về n<sub>s</sub>.</strong> Công trình ACT DR6 (2025) kết hợp Planck, thấu kính ACT và DESI DR1 BAO cho n<sub>s</sub> = 0,974 ± 0,003, cao hơn con số 0,9649 của Planck một mình. So với dự đoán 0,9667 của mô hình Starobinsky ở N = 60, độ lệch là (0,974 − 0,9667) ÷ 0,003 ≈ 2,4σ (tính nhanh của bài này, không phải kết luận của các tác giả). Đây là chủ đề đang được thảo luận tích cực; việc có thể giải bằng thay đổi N, cơ chế tái nhiệt hay mô hình khác còn bỏ ngỏ.</p><p><strong>Chưa thấy mode B nguyên thuỷ.</strong> Với r &lt; 0,036, nhiều mô hình lạm phát “thế năng lớn” (r ≳ 0,1) đã bị loại, nhưng các mô hình r ~ 10⁻³ vẫn sống. Mode B từ lạm phát, nếu có, sẽ là bằng chứng gần như trực tiếp về sóng hấp dẫn nguyên thuỷ.</p><p><strong>Phê bình về khuôn khổ.</strong> Ijjas, Steinhardt và Loeb (2013) cho rằng dữ liệu Planck ưu tiên thế dạng cao nguyên, làm bài toán điều kiện đầu và tính dự đoán (đa vũ trụ) thêm nặng nề. Guth, Kaiser và Nomura (2013) phản biện rằng những phê bình này dựa trên các giả định có vấn đề, và các dự đoán định lượng như độ phẳng, n<sub>s</sub> đã khớp tốt với Planck. Ijjas và cộng sự nhấn mạnh rằng các cuộc tìm mode B, phi-Gauss và hạt mới sắp tới sẽ có tính quyết định.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Lạm phát là các vật chuyển động nhanh hơn ánh sáng.” Không: khoảng cách đồng chuyển giữa các điểm giãn ra, còn không vật nào đi qua không gian nhanh hơn ánh sáng; thuyết tương đối không bị vi phạm. “Lạm phát thay thế Vụ nổ lớn.” Không: nó là giai đoạn trước vũ trụ nóng; nucleosynthesis và CMB vẫn như cũ. “Lạm phát đã được chứng minh.” Chưa: độ phẳng và n_s < 1 phù hợp với nó, nhưng mode B chưa được phát hiện và nhiều mô hình lạm phát khác nhau còn cạnh tranh, cùng các lý thuyết thay thế."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Bài toán chân trời và độ phẳng gắn với (aH)⁻¹ tăng trong vũ trụ bức xạ/vật chất; |Ω − 1| = |k|c²/(aH)².",
+        "Lạm phát cần ä > 0, tức (aH)⁻¹ giảm; cần cỡ 60 e-fold (≈ 62 nếu T_reh ≈ 10¹⁵ GeV, nhỏ hơn nếu tái nhiệt ở năng lượng thấp).",
+        "Chậm lăn cho n_s − 1 ≈ −6ε + 2η và r ≈ 16ε; Planck: n_s = 0,9649 ± 0,0042; BK18: r < 0,036 (95%).",
+        "Mô hình dạng Starobinsky cho n_s ≈ 1 − 2/N, r ≈ 12/N²; ACT DR6 đẩy n_s lên 0,974 ± 0,003, tạo căng thẳng cỡ 2–3σ đang được tranh luận.",
+        "Mode B nguyên thuỷ chưa được phát hiện; lạm phát vẫn là khung chủ đạo nhưng chưa phải kết luận cuối cùng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Planck 2018 results X. Constraints on inflation: <a href=\"https://arxiv.org/abs/1807.06211\">https://arxiv.org/abs/1807.06211</a></li><li>BICEP/Keck 2021, Improved constraints on primordial gravitational waves: <a href=\"https://arxiv.org/abs/2110.00483\">https://arxiv.org/abs/2110.00483</a></li><li>ACT DR6 (2025), Atacama Cosmology Telescope: cosmological parameters: <a href=\"https://arxiv.org/abs/2503.14452\">https://arxiv.org/abs/2503.14452</a></li><li>Baumann, TASI Lectures on Inflation: <a href=\"https://arxiv.org/abs/0907.5424\">https://arxiv.org/abs/0907.5424</a></li><li>Guth, Kaiser &amp; Nomura 2013, Inflationary paradigm after Planck 2013: <a href=\"https://arxiv.org/abs/1312.7619\">https://arxiv.org/abs/1312.7619</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Planck 2018 results X. Constraints on inflation",
+      "url": "https://arxiv.org/abs/1807.06211"
+    },
+    {
+      "label": "BICEP/Keck 2021, Improved constraints on primordial gravitational waves",
+      "url": "https://arxiv.org/abs/2110.00483"
+    },
+    {
+      "label": "ACT DR6 (2025), Atacama Cosmology Telescope: cosmological parameters",
+      "url": "https://arxiv.org/abs/2503.14452"
+    },
+    {
+      "label": "Baumann, TASI Lectures on Inflation",
+      "url": "https://arxiv.org/abs/0907.5424"
+    },
+    {
+      "label": "Guth, Kaiser & Nomura 2013, Inflationary paradigm after Planck 2013",
+      "url": "https://arxiv.org/abs/1312.7619"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1497
+}

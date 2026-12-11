@@ -1,0 +1,134 @@
+{
+  "id": "universe-cosmology__expansion__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giãn nở như một tính chất của hình học",
+      "html": "<p>Ở mức sơ cấp, “thiên hà bay ra xa” là cách nói tiện lợi nhưng dễ gây hiểu lầm. Trong thuyết tương đối rộng, giãn nở là tính chất của <em>metric</em>: khoảng cách riêng giữa hai quan sát viên “đứng yên” theo dòng vật chất (các quan sát viên đồng chuyển động) tăng theo thời gian, trong khi toạ độ đồng chuyển động của họ không đổi. Định luật Hubble khi đó không phải một quy luật thực nghiệm lẻ loi mà là hệ quả hình học của giả thiết đồng nhất và đẳng hướng.</p><p>Bài này phát biểu khung FLRW (Friedmann–Lemaître–Robertson–Walker), suy ra định luật Hubble và liên hệ giữa dịch chuyển về đỏ với hệ số tỉ lệ, rồi tính vài đại lượng cụ thể bằng tham số Planck 2018. Sau đó ta xem chính độ chính xác của H₀ đang đặt ra câu hỏi gì cho mô hình.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Metric FLRW và cách định luật Hubble xuất hiện như v = H(t)·D với H = ȧ/a.",
+        "Liên hệ chính xác 1+z = a₀/a giữa dịch chuyển về đỏ và hệ số tỉ lệ, khác với diễn giải Doppler thuần tuý.",
+        "Phương trình Friedmann dưới dạng E²(z) và các phép tính: H(z = 1), vận tốc rời xa, thời điểm vũ trụ bắt đầu tăng tốc.",
+        "Độ bất định hiện nay của H₀: căng thẳng Hubble ở mức khoảng 5σ và kết quả DESI DR2."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Metric FLRW và định luật Hubble chính xác",
+      "html": "<p>Nguyên lí vũ trụ học nói rằng ở quy mô đủ lớn vũ trụ đồng nhất và đẳng hướng. Dữ liệu ủng hộ điều này: theo tổng quan của Particle Data Group, các thăng giáng mật độ baryon tại thời điểm tái hợp chỉ cỡ 10⁻⁵. Hình học duy nhất thoả mãn nguyên lí này là metric FLRW, với hệ số tỉ lệ a(t) và độ cong không gian k (k = 0 là phẳng; Planck kết hợp BAO cho Ωₖ = 0,001 ± 0,002, phù hợp với vũ trụ phẳng).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Metric FLRW và dòng Hubble",
+      "latex": "\\begin{gathered} ds^2 = -c^2\\,dt^2 + a(t)^2\\left[\\frac{d\\chi^2}{1-k\\chi^2} + \\chi^2\\,(d\\theta^2 + \\sin^2\\theta\\, d\\phi^2)\\right] \\\\ D_{\\text{p}}(t) = a(t)\\,\\chi \\;\\Rightarrow\\; \\dot D_{\\text{p}} = \\frac{\\dot a}{a}\\,D_{\\text{p}} \\equiv H(t)\\,D_{\\text{p}} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ý nghĩa các ký hiệu và dịch chuyển về đỏ",
+      "html": "<p>Ở đây t là thời gian vũ trụ, (χ, θ, φ) là toạ độ đồng chuyển động không đổi với mỗi thiên hà, a(t) là hệ số tỉ lệ (chuẩn hoá a₀ = 1 hôm nay), D_p là khoảng cách riêng (khoảng cách đo tại một thời điểm), và H(t) = ȧ/a là tham số Hubble. Lấy đạo hàm D_p theo t với χ cố định cho ngay <strong>định luật Hubble</strong> v = H·D_p, <em>chính xác</em> ở mọi khoảng cách. Hệ quả: khi D_p > c/H thì v > c; điều này không mâu thuẫn với thuyết tương đối vì v ở đây là tốc độ thay đổi của khoảng cách riêng chứ không phải vận tốc cục bộ của một vật chuyển động trong không gian.</p><p>Một photon đi dọc tia sáng thoả mãn c·dt = a·dχ. Xét hai đỉnh sóng liên tiếp phát ra cách nhau δt_e và thu cách nhau δt_o: vì χ giữa nguồn và ta không đổi nên δt_o/δt_e = a(t_o)/a(t_e). Vậy bước sóng bị kéo giãn đúng bằng tỉ số hệ số tỉ lệ, tức:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Dịch chuyển về đỏ vũ trụ học",
+      "latex": "1+z = \\frac{\\lambda_{\\text{o}}}{\\lambda_{\\text{e}}} = \\frac{a(t_{\\text{o}})}{a(t_{\\text{e}})}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phương trình Friedmann và E(z)",
+      "html": "<p>Với vũ trụ phẳng chứa vật chất (baryon và vật chất tối), bức xạ và hằng số vũ trụ Λ, phương trình Friedmann cho phép viết tham số Hubble qua dịch chuyển về đỏ. Các Ω_i là mật độ hiện nay của từng thành phần so với mật độ tới hạn; với vũ trụ phẳng, Ωₘ + Ω_Λ ≈ 1 nếu bỏ qua bức xạ (đóng góp rất nhỏ ở z nhỏ). Planck 2018 cho Ωₘ = 0,315 ± 0,007 và H₀ = 67,4 ± 0,5 km/s/Mpc (giả định ΛCDM), nên Ω_Λ ≈ 0,685.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Tham số Hubble trong ΛCDM phẳng",
+      "latex": "\\begin{gathered} H^2(z) = H_0^2\\,E^2(z), \\qquad E^2(z) = \\Omega_m(1+z)^3 + \\Omega_\\Lambda \\quad (\\Omega_m+\\Omega_\\Lambda=1) \\\\ q(z) = \\frac{\\Omega_m(1+z)^3/2 - \\Omega_\\Lambda}{\\Omega_m(1+z)^3 + \\Omega_\\Lambda} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính số có lời giải",
+      "html": "<h4>Ví dụ 1: tham số Hubble tại z = 1</h4><p>Lấy Ωₘ = 0,315, Ω_Λ = 0,685, H₀ = 67,4 km/s/Mpc. Tại z = 1: (1+z)³ = 8, nên E² = 0,315 × 8 + 0,685 = 2,520 + 0,685 = 3,205, E ≈ 1,790. Suy ra H(z = 1) ≈ 67,4 × 1,790 ≈ <strong>120,7 km/s/Mpc</strong>. Vũ trụ khi ấy (a = 1/2) giãn nhanh gần gấp đôi hôm nay (tính theo tốc độ trên mỗi đơn vị khoảng cách).</p><h4>Ví dụ 2: khi nào vũ trụ bắt đầu tăng tốc?</h4><p>Gia tốc của hệ số tỉ lệ đổi dấu khi q = 0, tức Ωₘ(1+z)³ = 2Ω_Λ. Do đó (1+z)³ = 2 × 0,685 / 0,315 ≈ 4,35, 1+z ≈ 1,63, nghĩa là z ≈ <strong>0,63</strong>. Hôm nay (z = 0): q₀ = 0,315/2 − 0,685 = −0,5275 ≈ −0,53. Giá trị này khớp với q₀ = −0,51 ± 0,02 mà nhóm SH0ES suy ra khi thêm siêu tân tinh Ia ở z cao, một phép kiểm tra chéo độc lập khá tốt (hai số chưa hoàn toàn cùng mô hình nên chỉ so sánh bậc độ lớn).</p><h4>Ví dụ 3: ánh sáng từ z = 1</h4><p>Vạch Hα (656,28 nm) từ thiên hà z = 1 đến ta ở 1 312,6 nm vì 1+z = 2: a lúc phát là một nửa hiện nay. Đó là lí do các kính hồng ngoại như Webb quan trọng khi nghiên cứu thiên hà xa.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Tham số Hubble H(z) trong ΛCDM phẳng (Ωₘ = 0,315, Ω_Λ = 0,685, H₀ = 67,4); kéo để đổi z; kết quả là H(z) tính bằng km/s/Mpc",
+      "sliderMin": 0,
+      "sliderMax": 3,
+      "sliderStep": 0.1,
+      "sliderFormula": "67.4 * Math.sqrt(0.315 * Math.pow(1 + x, 3) + 0.685)",
+      "sliderLabel": "Dịch chuyển về đỏ z",
+      "sliderUnit": ""
+    },
+    {
+      "type": "slider",
+      "title": "Tham số giảm tốc q(z) trong ΛCDM phẳng (Ωₘ = 0,315); kéo để đổi z; q < 0 nghĩa là giãn nở tăng tốc, q > 0 là giảm tốc (không có đơn vị)",
+      "sliderMin": 0,
+      "sliderMax": 2,
+      "sliderStep": 0.05,
+      "sliderFormula": "(0.5 * 0.315 * Math.pow(1 + x, 3) - 0.685) / (0.315 * Math.pow(1 + x, 3) + 0.685)",
+      "sliderLabel": "Dịch chuyển về đỏ z",
+      "sliderUnit": ""
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Căng thẳng Hubble: độ bất định và nghiên cứu hiện nay",
+      "html": "<p>H₀ nhập vào E(z) như một tham số, nên mọi sai số của nó lan sang khoảng cách và tuổi vũ trụ. Planck 2018 (suy ra từ CMB trong ΛCDM) cho 67,36 ± 0,54 km/s/Mpc; tuổi vũ trụ 13,797 ± 0,023 tỉ năm. Nhóm SH0ES, đo trực tiếp bằng thang khoảng cách Cepheid–siêu tân tinh Ia, cho 73,04 ± 1,04, và tuyên bố mức chênh khoảng 5σ so với dự đoán Planck+ΛCDM. Kiểm tra nhanh: hiệu 73,04 − 67,36 = 5,68; sai số kết hợp √(1,04² + 0,54²) ≈ 1,17; tỉ số ≈ 4,8σ, phù hợp con số cỡ 5σ.</p><p>Nhóm CCHP, dùng đỉnh nhánh sao khổng lồ đỏ (TRGB) và nhánh khổng lồ tiệm cận giàu cacbon (JAGB) với HST và JWST, báo 70,39 ± 1,22 (thống kê) ± 1,33 (hệ thống) ± 0,70 (SN) và kết luận kết quả của họ không đòi hỏi vật lí mới. Cùng một tập thiên thể được hai nhóm đọc ra hai kết quả khác nhau, nên đây vẫn là tranh luận về sai số hệ thống chưa khép lại.</p><p>Một đường kiểm tra khác tới từ dao động âm baryon (BAO). DESI DR2 (2025), từ hơn 14 triệu thiên hà và quasar, cho Ωₘ = 0,3027 ± 0,0036 và H₀ = 68,17 ± 0,28 khi kết hợp với CMB trong ΛCDM; riêng BAO+BBN cho 68,51 ± 0,58. Các tham số hơi lệch so với riêng CMB (khoảng 2,3σ trong ΛCDM phẳng), và nếu cho phép năng lượng tối tiến hoá theo w(a) = w₀ + wₐ(1−a), DESI kết hợp CMB ưa mô hình này ở mức 3,1σ, còn kết hợp thêm siêu tân tinh thì 2,8 đến 4,2σ tuỳ mẫu. Đó là gợi ý, chưa phải bằng chứng quyết định; Planck kết hợp BAO và siêu tân tinh từng đo w₀ = −1,03 ± 0,03, phù hợp hằng số vũ trụ.</p><p>Điều cần nhớ: BAO và CMB đều suy ra H₀ qua mô hình ΛCDM, nên cả hai thuộc nhóm “gián tiếp”; chúng ăn khớp với nhau hơn là với thang khoảng cách địa phương. Vấn đề còn mở: hoặc có sai số hệ thống ở một trong hai cách đo, hoặc ΛCDM thiếu vật lí ở giai đoạn sớm hoặc muộn.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "(1) “Dịch chuyển về đỏ vũ trụ học là hiệu ứng Doppler.” Chính xác hơn, nó là sự kéo giãn bước sóng theo hệ số tỉ lệ, 1+z = a₀/a; công thức Doppler v = cz chỉ là xấp xỉ ở z nhỏ. (2) “Vật nằm ngoài bán kính Hubble thì không thể quan sát.” Sai: ánh sáng phát ra từ nguồn hiện đang rời xa nhanh hơn c vẫn có thể đến được ta, vì bán kính Hubble thay đổi theo thời gian; trong mô hình này các thiên hà ở z ≳ 1,5 hiện nay đã vượt bán kính Hubble mà ta vẫn thấy ánh sáng cũ của chúng (tính gần đúng). (3) “Căng thẳng Hubble chứng tỏ ΛCDM sai.” Chưa: có thể là sai số hệ thống, và nhiều phép đo (như CCHP) cho giá trị trung gian."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Metric FLRW cho khoảng cách riêng D_p = a(t)χ, từ đó v = H·D_p với H = ȧ/a chính xác ở mọi khoảng cách; 1+z = a₀/a.",
+        "Trong ΛCDM phẳng, E²(z) = Ωₘ(1+z)³ + Ω_Λ; với Ωₘ = 0,315: H(z=1) ≈ 120,7 km/s/Mpc, vũ trụ bắt đầu tăng tốc ở z ≈ 0,63 và q₀ ≈ −0,53.",
+        "Planck cho H₀ = 67,4 ± 0,5, SH0ES cho 73,04 ± 1,04 (lệch cỡ 5σ), CCHP cho 70,39, DESI+CMB cho 68,17 ± 0,28; căng thẳng Hubble chưa được giải quyết.",
+        "DESI DR2 gợi ý năng lượng tối có thể tiến hoá (2,8 đến 4,2σ), nhưng chưa đủ để loại bỏ hằng số vũ trụ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Planck Collaboration (2018) — Planck 2018 results. VI. Cosmological parameters: <a href=\"https://arxiv.org/abs/1807.06209\">https://arxiv.org/abs/1807.06209</a></li><li>Riess et al. (2022) — SH0ES, local value of the Hubble constant: <a href=\"https://arxiv.org/abs/2112.04510\">https://arxiv.org/abs/2112.04510</a></li><li>Freedman et al. (2025) — Chicago-Carnegie Hubble Program status report: <a href=\"https://arxiv.org/abs/2408.06153\">https://arxiv.org/abs/2408.06153</a></li><li>DESI Collaboration (2025) — DESI DR2 Results II: BAO and cosmological constraints: <a href=\"https://arxiv.org/abs/2503.14738\">https://arxiv.org/abs/2503.14738</a></li><li>Particle Data Group (2024) — Dark Matter review (Baudis &amp; Profumo): <a href=\"https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf\">https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Planck Collaboration — Planck 2018 results. VI. Cosmological parameters",
+      "url": "https://arxiv.org/abs/1807.06209"
+    },
+    {
+      "label": "Riess et al. — SH0ES, local value of the Hubble constant",
+      "url": "https://arxiv.org/abs/2112.04510"
+    },
+    {
+      "label": "Freedman et al. — Chicago-Carnegie Hubble Program status report",
+      "url": "https://arxiv.org/abs/2408.06153"
+    },
+    {
+      "label": "DESI Collaboration — DESI DR2 Results II: BAO and cosmological constraints",
+      "url": "https://arxiv.org/abs/2503.14738"
+    },
+    {
+      "label": "Particle Data Group — Dark Matter review (Baudis & Profumo)",
+      "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1533
+}

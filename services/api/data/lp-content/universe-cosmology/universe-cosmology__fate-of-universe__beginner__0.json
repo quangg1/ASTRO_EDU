@@ -1,0 +1,122 @@
+{
+  "id": "universe-cosmology__fate-of-universe__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Lửa hay băng?",
+      "html": "<p>Robert Frost từng hỏi thế giới sẽ kết thúc trong lửa hay trong băng. Với vũ trụ, thiên văn học hiện đại có một câu trả lời nghiêng hẳn về một phía: <strong>băng</strong>, hay đúng hơn là một sự nguội lạnh, loãng dần và tối dần kéo dài không tưởng.</p><p>Lý do nằm ở hai chữ quen thuộc: <em>nhiệt độ</em> và <em>giãn nở</em>. Vũ trụ đã nguội đi suốt 13,8 tỉ năm kể từ <strong>Vụ nổ lớn</strong>, và theo các phép đo hiện nay nó sẽ tiếp tục giãn ra mãi. Bài này kể cách các nhà <strong>Vũ Trụ Học</strong> đi tới kết luận đó, và chỗ nào trong câu chuyện vẫn còn bỏ ngỏ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao vũ trụ nguội đi khi giãn nở, và nhiệt độ hiện nay của nó là bao nhiêu.",
+        "Ba kịch bản kết thúc cổ điển: co lại, giãn nở mãi, và xé toạc; dữ liệu hiện nay ủng hộ kịch bản nào.",
+        "Một dòng thời gian thô: khi nào các ngôi sao cuối cùng tắt, và những điều xảy ra sau đó.",
+        "Phần nào là kết luận vững, phần nào là suy đoán."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vũ trụ nguội dần vì giãn nở",
+      "html": "<p>Trong những khoảnh khắc đầu sau <strong>Vụ nổ lớn</strong>, vũ trụ cực nóng và đặc. Ánh sáng đầu tiên thoát ra khi vũ trụ còn rất trẻ, và nó vẫn đến được chúng ta dưới dạng <em>bức xạ nền vi sóng</em>. Khi không gian giãn ra, bước sóng của bức xạ này bị kéo dài và nhiệt độ hạ xuống: nếu vũ trụ lớn gấp đôi thì nhiệt độ còn một nửa. Ngày nay các phép đo cho nhiệt độ bức xạ nền là <strong>2,7255 K</strong>, tức chỉ khoảng 2,7 độ trên độ không tuyệt đối.</p><p>Vì nhiệt độ tỉ lệ nghịch với kích thước, ta dự đoán được tương lai: khi vũ trụ lớn gấp 10 lần ngày nay, bức xạ nền chỉ còn khoảng 2,7255 ÷ 10 ≈ <strong>0,27 K</strong>. Nó sẽ ngày càng lạnh và nhạt, tiến dần tới độ không tuyệt đối nhưng không bao giờ chạm tới, miễn là sự giãn nở còn tiếp diễn.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "title": "Nhiệt độ bức xạ nền (K) theo kích thước vũ trụ so với hiện nay (hiện nay = 1) — T = 2,7255 K ÷ kích thước",
+      "caption": "Nguồn: nhiệt độ hiện nay 2,7255 K theo Fixsen 2009 (arXiv:0911.1955); các điểm khác tính từ quan hệ T tỉ lệ nghịch với kích thước (hệ số tỉ lệ a). Đây là giá trị tính từ mô hình.",
+      "chartData": [
+        {
+          "x": 1,
+          "y": 2.7255
+        },
+        {
+          "x": 2,
+          "y": 1.3628
+        },
+        {
+          "x": 5,
+          "y": 0.5451
+        },
+        {
+          "x": 10,
+          "y": 0.2726
+        },
+        {
+          "x": 20,
+          "y": 0.1363
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ba kịch bản kết thúc",
+      "html": "<p>Câu hỏi là sự giãn nở có dừng lại không. Có ba khả năng cổ điển:</p><ul><li><strong>Co lại (Big Crunch):</strong> nếu hấp dẫn đủ mạnh, vũ trụ sẽ ngừng giãn và rơi ngược về trạng thái đặc, nóng.</li><li><strong>Giãn nở mãi (còn gọi là “đóng băng lớn”, Big Freeze):</strong> vũ trụ giãn mãi, nguội dần, sao tắt hết, vật chất loãng ra.</li><li><strong>Xé toạc (Big Rip):</strong> nếu năng lượng tối ngày càng mạnh hơn (loại “phantom”), nó sẽ xé thiên hà, sao, hành tinh và cuối cùng cả nguyên tử trong một thời gian hữu hạn.</li></ul><p>Dữ liệu hiện nay ủng hộ kịch bản thứ hai. Vệ tinh Planck cho thấy vũ trụ gần như phẳng, với vật chất chỉ khoảng 31,5% và năng lượng tối khoảng 68,5%; năng lượng tối này đẩy sự giãn nở nhanh dần, nên Big Crunch hầu như bị loại trừ nếu năng lượng tối không đổi. Với Big Rip, phép đo cho “độ cứng” của năng lượng tối w = −1,03 ± 0,03 (w = −1 là hằng số vũ trụ). Bất định đó còn dư chỗ để w hơi nhỏ hơn −1, nên Big Rip chưa bị loại hẳn, nhưng không được ủng hộ.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Thiên hà Andromeda: láng giềng lớn nhất của Ngân Hà",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000833/GSFC_20171208_Archive_e000833~small.jpg",
+      "caption": "Một phần thiên hà Andromeda (M31), cách chúng ta hơn 2 triệu năm ánh sáng, trong ảnh ghép lớn nhất từng chụp bằng Kính thiên văn Hubble, phân giải được hơn 100 triệu ngôi sao. Ảnh: NASA, ESA và G. Bacon (STScI) (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dòng thời gian trong một vũ trụ giãn mãi",
+      "html": "<p>Nếu vũ trụ tiếp tục giãn nở, các nhà vật lý thiên văn Fred Adams và Gregory Laughlin (1997) phác ra bức tranh sau; các mốc đều là ước lượng và phụ thuộc giả thiết:</p><ul><li><strong>Khoảng 10¹² đến 10¹³ năm nữa:</strong> khí liên sao trong thiên hà cạn dần, việc sinh sao gần như dừng. Những ngôi sao nhẹ nhất (sao lùn đỏ) cạn hiđrô sau cỡ 10¹³ năm, gấp khoảng 700 lần tuổi vũ trụ hiện nay.</li><li><strong>Sau đó:</strong> các thiên hà tản dần; phần lớn sao bị tống ra xa, một số rơi vào hố đen siêu khối lượng ở trung tâm. Còn lại tàn tích sao: sao lùn trắng, sao neutron, sao lùn nâu và hố đen.</li><li><strong>Rất xa về sau:</strong> hố đen bay hơi chậm bằng bức xạ Hawking; hố đen cỡ một thiên hà mất cỡ 10⁹⁸ năm. Nếu proton không bền (chưa được quan sát), vật chất thường cũng tan rã dần.</li></ul><p>Trong lúc đó, hiệu ứng của năng lượng tối là đẩy các thiên hà ở xa ra khỏi tầm nhìn của ta. Các thiên hà liên kết với Ngân Hà bằng hấp dẫn, như Andromeda, vẫn ở lại gần nhau, nhưng bầu trời xa dần trở nên trống vắng và tối.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "(1) “Vũ trụ sẽ kết thúc bằng một vụ nổ ngược (Big Crunch).” Với dữ liệu hiện nay và năng lượng tối gần như không đổi, kịch bản này không được ủng hộ. (2) “Vũ trụ kết thúc sớm, trong vài tỉ năm.” Không: mọi mốc nghiêm túc nói tới hàng nghìn tỉ năm trở lên; ngay cả Big Rip, nếu xảy ra, cũng cách chúng ta hàng chục đến hàng trăm tỉ năm (ước lượng thô) với các giá trị w gần −1. (3) “Khoa học đã biết chắc số phận vũ trụ.” Chưa: số phận phụ thuộc bản chất của năng lượng tối; khảo sát DESI năm 2025 gợi ý nó có thể thay đổi theo thời gian, nhưng mới ở mức gợi ý (khoảng 2,8–4,2σ), chưa phải khám phá."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Vũ trụ nguội đi khi giãn nở: nhiệt độ bức xạ nền hiện nay là 2,7255 K và sẽ giảm tỉ lệ nghịch với kích thước.",
+        "Ba kịch bản: co lại, giãn nở mãi, xé toạc; dữ liệu Planck (vũ trụ phẳng, w = −1,03 ± 0,03) ủng hộ giãn nở mãi.",
+        "Trong kịch bản đó, sao cuối cùng tắt sau khoảng 10¹³ năm và hố đen lớn bay hơi sau cỡ 10⁹⁸ năm, theo ước tính của Adams và Laughlin.",
+        "Số phận cuối cùng còn phụ thuộc bản chất năng lượng tối, điều chưa biết; Big Rip chưa bị loại hẳn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Fixsen 2009, nhiệt độ bức xạ nền vi sóng: <a href=\"https://arxiv.org/abs/0911.1955\">https://arxiv.org/abs/0911.1955</a></li><li>Planck Collaboration 2018 VI: <a href=\"https://arxiv.org/abs/1807.06209\">https://arxiv.org/abs/1807.06209</a></li><li>Adams và Laughlin 1997, A Dying Universe: <a href=\"https://arxiv.org/abs/astro-ph/9701131\">https://arxiv.org/abs/astro-ph/9701131</a></li><li>Caldwell, Kamionkowski, Weinberg 2003, Phantom Energy and Cosmic Doomsday: <a href=\"https://arxiv.org/abs/astro-ph/0302506\">https://arxiv.org/abs/astro-ph/0302506</a></li><li>DESI Collaboration 2025, DR2 BAO: <a href=\"https://arxiv.org/abs/2503.14738\">https://arxiv.org/abs/2503.14738</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Fixsen 2009, nhiệt độ bức xạ nền vi sóng",
+      "url": "https://arxiv.org/abs/0911.1955"
+    },
+    {
+      "label": "Planck Collaboration 2018 VI",
+      "url": "https://arxiv.org/abs/1807.06209"
+    },
+    {
+      "label": "Adams và Laughlin 1997, A Dying Universe",
+      "url": "https://arxiv.org/abs/astro-ph/9701131"
+    },
+    {
+      "label": "Caldwell, Kamionkowski, Weinberg 2003, Phantom Energy and Cosmic Doomsday",
+      "url": "https://arxiv.org/abs/astro-ph/0302506"
+    },
+    {
+      "label": "DESI Collaboration 2025, DR2 BAO",
+      "url": "https://arxiv.org/abs/2503.14738"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1034
+}

@@ -1,0 +1,122 @@
+{
+  "id": "universe-cosmology__dark-energy__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quả bóng ném lên mà không rơi xuống",
+      "html": "<p>Tung một quả bóng lên trời, nó chậm dần rồi rơi xuống vì Trái Đất kéo về. Đầu thập niên 1990, các nhà thiên văn nghĩ về vũ trụ như vậy: sau Vụ nổ lớn mọi thứ bay ra xa nhau, nhưng hấp dẫn của toàn bộ vật chất phải <em>kéo phanh</em> cuộc giãn nở.</p><p>Năm 1998, hai nhóm nghiên cứu độc lập đo độ sáng của những vụ nổ sao ở rất xa và nhận được kết quả ngược hẳn: quả bóng vũ trụ đang <strong>chạy nhanh dần</strong>. Người ta tạm gọi thứ đang đẩy không gian ra là <strong>năng lượng tối</strong> (dark energy), và tới nay vẫn chưa ai biết bản chất của nó.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Định luật Hubble và dịch chuyển về đỏ cho ta biết vũ trụ giãn nở thế nào.",
+        "Vì sao phát hiện năm 1998 gây bất ngờ: giãn nở nhanh dần chứ không chậm dần.",
+        "Năng lượng tối chiếm bao nhiêu phần vũ trụ, và ta biết (chưa biết) gì về nó.",
+        "Gợi ý của DESI năm 2025 rằng năng lượng tối có thể thay đổi, và vì sao đó mới chỉ là gợi ý."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vũ trụ giãn nở: bằng chứng từ ánh sáng",
+      "html": "<p>Ngành nghiên cứu vũ trụ như một tổng thể gọi là <strong>Vũ Trụ Học</strong> (cosmology). Nền tảng của nó là một quan sát giản dị: các thiên hà ở xa đều đang rời xa chúng ta.</p><p>Làm sao biết? Nhờ <strong>dịch chuyển về đỏ</strong> (redshift). Ánh sáng từ một thiên hà đang lùi xa bị kéo giãn bước sóng, nên màu của nó dịch về phía đỏ, giống tiếng còi xe cứu thương trầm xuống khi xe chạy ra xa. Năm 1929, Edwin Hubble và Milton Humason chỉ ra quy luật: tốc độ lùi xa tỉ lệ thuận với khoảng cách. Đó là <strong>Định luật Hubble</strong>: v = H₀ × d, với H₀ là hằng số Hubble.</p><p>Phép đo vi sóng nền của vệ tinh Planck cho H₀ ≈ 67,4 km/s mỗi megaparsec (1 megaparsec ≈ 3,26 triệu năm ánh sáng). Ví dụ: thiên hà cách ta 100 megaparsec (khoảng 326 triệu năm ánh sáng) lùi xa với tốc độ khoảng 67,4 × 100 ≈ 6.740 km/s. Thực ra chính <em>không gian giữa các thiên hà giãn ra</em>, như những chấm vẽ trên quả bóng đang được thổi phồng.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Hubble eXtreme Deep Field: một góc trời nhỏ xíu chứa hàng nghìn thiên hà",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001651/GSFC_20171208_Archive_e001651~medium.jpg",
+      "caption": "Hubble eXtreme Deep Field (XDF): ghép từ 10 năm ảnh của Kính thiên văn Hubble trên một vùng trời nhỏ hơn đường kính biểu kiến của Mặt Trăng tròn, chứa khoảng 5.500 thiên hà. Ảnh: NASA, ESA, G. Illingworth, D. Magee, P. Oesch (UC Santa Cruz), R. Bouwens (Leiden) và nhóm HUDF09 (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Điều bất ngờ năm 1998",
+      "html": "<p>Nếu chỉ có vật chất, lực hấp dẫn sẽ làm giãn nở chậm dần. Để kiểm tra, các nhà thiên văn dùng “ngọn nến chuẩn”: <strong>siêu tân tinh loại Ia</strong>, vụ nổ sao lùn trắng có độ sáng đỉnh gần như giống nhau, nên nhìn nó mờ bao nhiêu là biết nó xa bấy nhiêu.</p><p>Nhóm của Adam Riess và Brian Schmidt cùng nhóm của Saul Perlmutter thấy các siêu tân tinh ở xa <strong>mờ hơn dự kiến</strong>: theo bài báo của nhóm Riess, chúng nằm xa hơn khoảng 10–15% so với dự đoán của một vũ trụ nhẹ chỉ có vật chất. Cách giải thích đơn giản nhất: trong vài tỉ năm gần đây sự giãn nở đã nhanh dần, nên ánh sáng phải vượt thêm quãng đường và đến nơi yếu hơn. Ba nhà khoa học này chia nhau Giải Nobel Vật lý 2011.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Năng lượng tối: phần lớn vũ trụ mà ta chưa hiểu",
+      "html": "<p>Theo mô hình chuẩn được vệ tinh Planck (2018) khớp tốt với dữ liệu, năng lượng tối chiếm khoảng <strong>68–69%</strong> tổng năng lượng vũ trụ ngày nay; vật chất tối khoảng 26–27%; vật chất thường (sao, hành tinh, khí, bạn và tôi) chỉ khoảng 5%.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "pie",
+      "title": "Thành phần năng lượng–vật chất của vũ trụ hiện nay (%) — Planck 2018, mô hình ΛCDM phẳng",
+      "caption": "Nguồn: Planck Collaboration 2018 (arXiv:1807.06209): Ω_m = 0,315 (Ω_c h² = 0,120, Ω_b h² = 0,0224, h = 0,674); năng lượng tối = 1 − Ω_m. Các tỉ lệ được làm tròn.",
+      "chartData": [
+        {
+          "name": "Năng lượng tối",
+          "value": 68.5
+        },
+        {
+          "name": "Vật chất tối",
+          "value": 26.5
+        },
+        {
+          "name": "Vật chất thường",
+          "value": 4.9
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao nó thắng thế đúng vào “bây giờ”?",
+      "html": "<p>Vũ trụ giãn nở làm vật chất loãng dần, còn năng lượng tối, theo giả thuyết đơn giản nhất, có mật độ <em>không đổi</em>. Ban đầu vật chất đông đặc nên hấp dẫn thắng; khi vật chất loãng đủ, năng lượng tối nắm quyền. Tính từ thông số Planck, bước ngoặt từ giãn chậm dần sang nhanh dần xảy ra cách đây khoảng 6 tỉ năm, khi vũ trụ khoảng 7,7 tỉ năm tuổi (nay khoảng 13,8 tỉ năm).</p><p>Mật độ năng lượng tối thực ra rất nhỏ: khối lượng tương đương chỉ khoảng 6 × 10⁻²⁷ kg mỗi mét khối, cỡ 3–4 nguyên tử hiđrô. Nó thắng chỉ vì khoảng không giữa các thiên hà quá rộng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Năng lượng tối là gì? Còn tranh luận",
+      "html": "<p>Thành thật: <strong>chưa ai biết</strong>. Ba hướng chính: <em>hằng số vũ trụ</em> (năng lượng vốn có của chân không, không đổi); <em>quintessence</em> (một trường mới có thể biến thiên chậm); hoặc phải chỉnh lại lý thuyết hấp dẫn của Einstein. Hằng số vũ trụ đơn giản nhất và vẫn khớp tốt.</p><p>Tuy nhiên, năm 2025 khảo sát DESI (đo hơn 14 triệu thiên hà và quasar) cho thấy khi kết hợp với vi sóng nền và siêu tân tinh, mô hình năng lượng tối <em>thay đổi theo thời gian</em> khớp hơn, ở mức 2,8σ đến 4,2σ tuỳ tập siêu tân tinh. Độ lệch 3σ nghĩa là nếu hằng số vũ trụ đúng, khả năng thấy chênh lệch như vậy do ngẫu nhiên chỉ khoảng 1 phần 370; thiên văn học thường đòi 5σ mới gọi là khám phá. Đó là <strong>gợi ý, chưa phải kết luận</strong>; Euclid của ESA và dữ liệu DESI tiếp theo sẽ kiểm tra lại.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "(1) “Năng lượng tối là vật chất tối.” Không: vật chất tối kéo bằng hấp dẫn, còn năng lượng tối đẩy sự giãn nở của không gian. (2) “Trái Đất và cơ thể ta cũng đang giãn ra.” Không: vật thể liên kết chặt bởi hấp dẫn hay lực điện từ không giãn; chỉ khoảng cách giữa các cụm thiên hà xa nhau tăng. (3) “DESI đã chứng minh năng lượng tối thay đổi.” Chưa: mới là gợi ý 2,8–4,2σ, dưới ngưỡng 5σ."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Thiên hà càng xa càng lùi nhanh (v = H₀ × d, H₀ ≈ 67,4 km/s/Mpc theo Planck) và ánh sáng của chúng bị dịch về đỏ.",
+        "Năm 1998, siêu tân tinh loại Ia ở xa mờ hơn dự kiến 10–15%, cho thấy giãn nở đang nhanh dần; phát hiện nhận Nobel Vật lý 2011.",
+        "Theo mô hình chuẩn, năng lượng tối chiếm khoảng 68–69% vũ trụ; bản chất của nó vẫn chưa biết.",
+        "Dữ liệu DESI 2025 gợi ý năng lượng tối có thể tiến hoá (2,8–4,2σ), nhưng chưa đủ để kết luận."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Planck Collaboration 2018 VI (thông số vũ trụ học): <a href=\"https://arxiv.org/abs/1807.06209\">https://arxiv.org/abs/1807.06209</a></li><li>DESI Collaboration 2025, DR2 BAO: <a href=\"https://arxiv.org/abs/2503.14738\">https://arxiv.org/abs/2503.14738</a></li><li>Riess và cộng sự 1998, siêu tân tinh và vũ trụ giãn nhanh: <a href=\"https://arxiv.org/abs/astro-ph/9805201\">https://arxiv.org/abs/astro-ph/9805201</a></li><li>NASA Science — Dark Energy: <a href=\"https://science.nasa.gov/dark-energy/\">https://science.nasa.gov/dark-energy/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Planck Collaboration 2018 VI (thông số vũ trụ học)",
+      "url": "https://arxiv.org/abs/1807.06209"
+    },
+    {
+      "label": "DESI Collaboration 2025, DR2 BAO",
+      "url": "https://arxiv.org/abs/2503.14738"
+    },
+    {
+      "label": "Riess và cộng sự 1998, siêu tân tinh và vũ trụ giãn nhanh",
+      "url": "https://arxiv.org/abs/astro-ph/9805201"
+    },
+    {
+      "label": "NASA Science — Dark Energy",
+      "url": "https://science.nasa.gov/dark-energy/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1092
+}

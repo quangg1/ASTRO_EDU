@@ -1,0 +1,116 @@
+{
+  "id": "universe-cosmology__dark-matter__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khối lượng thiếu mất",
+      "html": "<p>Hãy tưởng tượng một chiếc đu quay khổng lồ mà ghế ở mép ngoài quay nhanh y như ghế gần tâm. Theo vật lí, điều đó chỉ xảy ra nếu có thứ gì đó rất nặng và vô hình nằm quanh cả chiếc đu. Các nhà thiên văn gặp đúng tình huống ấy khi đo tốc độ quay của thiên hà: lượng sao, khí và bụi nhìn thấy được quá ít để giữ chúng lại.</p><p>Phần khối lượng “thiếu mất” ấy gọi là <strong>vật chất tối</strong> (dark matter). Nó không phát sáng, nhưng ta biết nó tồn tại nhờ lực hấp dẫn mà nó tác dụng lên mọi thứ xung quanh. Theo Particle Data Group, vật chất tối chiếm khoảng 26,4% tổng năng lượng của vũ trụ, nhiều gấp hơn 5 lần vật chất thông thường như sao, hành tinh và con người.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vật chất tối là gì, và vì sao gọi là “tối”: nó không phát, phản xạ, hấp thụ hay chắn ánh sáng, chỉ hấp dẫn.",
+        "Ba dấu hiệu chính cho thấy nó tồn tại: các thiên hà quay quá nhanh, cụm thiên hà quá nặng, và ánh sáng bị bẻ cong (thấu kính hấp dẫn).",
+        "Quầng thiên hà là gì và vì sao thiên hà nằm giữa một “biển” vật chất tối.",
+        "Vật chất tối chiếm bao nhiêu phần vũ trụ, và điều gì vẫn chưa ai biết."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dấu hiệu đầu tiên: những vì sao chạy quá nhanh",
+      "html": "<p>Năm 1933, nhà thiên văn Fritz Zwicky xét cụm thiên hà Coma. Theo tổng quan lịch sử của Bertone và Hooper, ông dùng định lí virial (một quy tắc liên hệ tốc độ chuyển động với khối lượng) và ước tính rằng 800 thiên hà, mỗi cái nặng khoảng một tỉ lần Mặt Trời, trong một khối cầu rộng một triệu năm ánh sáng chỉ nên chuyển động với tốc độ phân tán cỡ 80 km/s. Nhưng đo thực tế cho khoảng 1.000 km/s.</p><h4>Ví dụ: tốc độ nhanh hơn 12,5 lần nghĩa là gì?</h4><p>Khối lượng cần để giữ một hệ chuyển động tăng theo bình phương tốc độ. 1.000 ÷ 80 = 12,5; bình phương lên được khoảng 156. Tức cụm cần nặng gấp cỡ trăm lần khối lượng Zwicky đếm được.Các con số thời đó còn thô: theo Bertone và Hooper, trong bài năm 1937 Zwicky dùng hằng số Hubble quá lớn nên phóng đại tỉ số khối lượng trên độ sáng khoảng 8 lần, nhưng ngay cả khi đã sửa, cụm Coma vẫn nặng hơn nhiều so với phần nhìn thấy.</p><p>Từ thập niên 1970, các phép đo quay của thiên hà xoắn ốc (Vera Rubin và Kent Ford đo thiên hà Tiên Nữ từ năm 1970, cùng nhiều phép đo sóng vô tuyến) cho thấy tốc độ quay giữ gần như phẳng ở rất xa tâm, thay vì giảm dần. Ngay Ngân Hà của chúng ta cũng vậy: theo Particle Data Group, tốc độ quay quanh tâm tại vị trí Mặt Trời là khoảng 233 km/s.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Bản đồ vật chất tối do kính thiên văn Webb vẽ",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA26702/PIA26702~medium.jpg",
+      "caption": "Vùng trời rộng 0,54 độ vuông (khoảng 2,5 lần Mặt Trăng tròn) trong chòm sao Sextans, chứa gần 800.000 thiên hà. Màu xanh lam là bản đồ vật chất tối suy ra từ lực hấp dẫn của nó bẻ cong ánh sáng của các thiên hà nền; vùng xanh sáng hơn có vật chất tối dày đặc hơn. Ảnh: NASA/STScI/J. DePasquale/A. Pagan (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dấu hiệu thứ hai: ánh sáng bị bẻ cong",
+      "html": "<p>Theo thuyết tương đối rộng của Einstein, vật nặng làm cong không-thời gian, và ánh sáng đi qua vùng cong sẽ bị lệch đường. Khối lượng càng lớn, độ lệch càng đáng kể. Hiệu ứng này gọi là <strong>thấu kính hấp dẫn</strong> (gravitational lens): một cụm thiên hà nặng hoạt động như một thấu kính khổng lồ, kéo méo hoặc nhân đôi hình ảnh của các thiên hà nằm phía sau.</p><p>Đo mức độ méo cho biết tổng khối lượng, kể cả phần không nhìn thấy. Bản đồ trong ảnh trên dùng “thấu kính hấp dẫn yếu”: những biến dạng rất nhỏ trên ánh sáng của hàng nghìn thiên hà. Kết quả luôn giống nhau: khối lượng tìm được lớn hơn nhiều so với sao và khí.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Quầng thiên hà: thiên hà nằm trong một đám mây tối",
+      "html": "<p>Vật chất tối không nằm gọn trong đĩa sáng của thiên hà. Nó trải ra thành một khối cầu lớn hơn nhiều, gọi là <strong>quầng thiên hà</strong> (galactic halo), bao quanh đĩa sao. Quầng này giữ cho thiên hà không bị “văng” ra khi quay.</p><p>Ngay ở gần Mặt Trời, vật chất tối cũng hiện diện nhưng cực loãng. Các phép đo hiện đại ước tính mật độ cỡ 0,55 GeV/cm³ (không chắc chắn khoảng 30%). Vì 1 GeV xấp xỉ khối lượng một hạt proton, nên đó chỉ tương đương khoảng 0,6 proton trong mỗi cm³ — loãng đến mức bạn không hề cảm thấy.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "pie",
+      "title": "Thành phần năng lượng của vũ trụ (%) — suy từ Planck 2018 và NASA",
+      "caption": "Nguồn: Planck Collaboration 2018 (arXiv:1807.06209) với Ωbh² = 0,0224, h ≈ 0,674 cho vật chất thường ≈ 4,9%; Particle Data Group 2024 cho vật chất tối 26,4%; phần còn lại là năng lượng tối ≈ 68,5% (làm tròn nên tổng lệch nhỏ).",
+      "chartData": [
+        {
+          "name": "Vật chất thường (sao, khí, bụi…)",
+          "value": 4.9
+        },
+        {
+          "name": "Vật chất tối",
+          "value": 26.4
+        },
+        {
+          "name": "Năng lượng tối",
+          "value": 68.5
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chưa ai biết nó là gì",
+      "html": "<p>Điều chắc chắn: có khối lượng vô hình tạo ra lực hấp dẫn mà ta đo được. Điều chưa biết: nó <em>làm bằng gì</em>. Theo Particle Data Group, chỉ một phần rất nhỏ (từ 0,5% đến 1,6%) vật chất không phải baryon có bản chất đã biết — đó là neutrino; phần lớn còn lại vẫn chưa xác định. Một hướng khác là sửa luật hấp dẫn thay vì thêm vật chất mới, nhưng theo Particle Data Group, các lí thuyết đó thường chỉ mô phỏng được hiệu ứng ở một số thang đo và thất bại ở thang lớn nhất.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Vật chất tối là hố đen.” Không đúng: hố đen là vật chất thường đã sụp đổ; bản chất của vật chất tối vẫn chưa rõ và theo các đo đạc nó không phải vật chất baryon. “Vật chất tối là bóng tối, mây bụi che ánh sáng.” Cũng sai: bụi che khuất ánh sáng, còn vật chất tối không hấp thụ hay chắn ánh sáng — ánh sáng đi xuyên qua, chỉ bị bẻ nhẹ bởi hấp dẫn. Và “đã tìm ra hạt vật chất tối”: chưa, chưa ai phát hiện trực tiếp."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Vật chất tối không phát sáng nhưng có hấp dẫn; theo Particle Data Group nó chiếm khoảng 26,4% vũ trụ, vật chất thường chỉ khoảng 4,9%.",
+        "Bằng chứng: thiên hà quay quá nhanh (Rubin, Ford), cụm thiên hà nặng hơn phần nhìn thấy (Zwicky 1933: 1.000 km/s so với 80 km/s dự kiến), và ánh sáng bị bẻ cong bởi thấu kính hấp dẫn.",
+        "Mỗi thiên hà nằm trong một quầng vật chất tối lớn và nặng hơn phần sáng; ở Mặt Trời mật độ chỉ cỡ 0,55 GeV/cm³, tức khoảng 0,6 proton mỗi cm³.",
+        "Bản chất của vật chất tối vẫn chưa được biết; chưa có hạt vật chất tối nào được phát hiện trực tiếp."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Particle Data Group (2024) — Dark Matter review: <a href=\"https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf\">https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf</a></li><li>Bertone &amp; Hooper (2018) — A History of Dark Matter: <a href=\"https://arxiv.org/abs/1605.04909\">https://arxiv.org/abs/1605.04909</a></li><li>Planck Collaboration (2018) — Planck 2018 results. VI: <a href=\"https://arxiv.org/abs/1807.06209\">https://arxiv.org/abs/1807.06209</a></li><li>NASA Science — Dark Matter: <a href=\"https://science.nasa.gov/universe/dark-matter/\">https://science.nasa.gov/universe/dark-matter/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Particle Data Group — Dark Matter review (Baudis & Profumo)",
+      "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf"
+    },
+    {
+      "label": "Bertone & Hooper — A History of Dark Matter",
+      "url": "https://arxiv.org/abs/1605.04909"
+    },
+    {
+      "label": "Planck Collaboration — Planck 2018 results. VI. Cosmological parameters",
+      "url": "https://arxiv.org/abs/1807.06209"
+    },
+    {
+      "label": "NASA Science — Dark Matter",
+      "url": "https://science.nasa.gov/universe/dark-matter/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1088
+}

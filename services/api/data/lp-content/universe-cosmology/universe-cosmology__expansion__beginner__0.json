@@ -1,0 +1,96 @@
+{
+  "id": "universe-cosmology__expansion__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chiếc bánh mì nho đang nở",
+      "html": "<p>Hãy tưởng tượng một ổ bột bánh mì có rắc những hạt nho, đặt trong lò. Khi bột nở, mỗi hạt nho đều thấy các hạt nho khác lùi ra xa, và hạt nào ở xa hơn thì lùi nhanh hơn. Không hạt nho nào là “trung tâm”, và cũng không hạt nào tự chạy qua bột — chính bột ở giữa đang phồng lên.</p><p>Vũ trụ của chúng ta cư xử gần giống như vậy. Từ cuối thập niên 1920, các nhà thiên văn nhận ra rằng hầu hết các thiên hà đều đang rời xa Ngân Hà, và thiên hà càng xa thì càng rời đi nhanh. Đó là nền tảng quan sát của vũ trụ học hiện đại: <strong>vũ trụ đang giãn nở</strong>.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao ánh sáng của thiên hà xa bị “kéo giãn” sang màu đỏ (dịch chuyển về đỏ) và nó cho ta biết điều gì.",
+        "Định luật Hubble nói gì: thiên hà càng xa thì càng lùi nhanh.",
+        "Giãn nở nghĩa là không gian lớn dần, không phải thiên hà bay ra từ một điểm nào đó.",
+        "Tốc độ giãn nở hiện nay là bao nhiêu và vì sao các nhà khoa học vẫn đang tranh luận về con số chính xác."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ánh sáng kể lại chuyển động: dịch chuyển về đỏ",
+      "html": "<p>Làm sao biết một thiên hà đang rời xa? Nhờ màu ánh sáng. Ánh sáng là sóng, và mỗi nguyên tố như hiđrô phát ra những “vạch” có bước sóng rất xác định. Khi không gian giữa thiên hà và ta giãn ra trong lúc ánh sáng đang bay, bước sóng bị kéo dài theo, vạch bị dời về phía bước sóng dài hơn, tức là phía đỏ. Hiện tượng này gọi là <strong>dịch chuyển về đỏ</strong> (redshift). Thiên hà càng xa, ánh sáng đi càng lâu, bị kéo giãn càng nhiều, nên dịch chuyển về đỏ càng lớn.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Hàng nghìn thiên hà trong một mảnh trời bé xíu",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001651/GSFC_20171208_Archive_e001651~medium.jpg",
+      "caption": "Hubble eXtreme Deep Field: chứa khoảng 5.500 thiên hà trong một vùng nhỏ hơn nhiều so với đường kính góc của Mặt Trăng tròn. Những thiên hà xa nhất có ánh sáng bị dịch chuyển về đỏ mạnh. Ảnh: NASA, ESA, G. Illingworth, D. Magee, P. Oesch (UC Santa Cruz), R. Bouwens (Leiden) và nhóm HUDF09 (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Định luật Hubble: càng xa, càng nhanh",
+      "html": "<p>Khi đo dịch chuyển về đỏ của nhiều thiên hà và so với khoảng cách của chúng, Edwin Hubble và Milton Humason thấy một quy luật đơn giản: tốc độ rời xa tỉ lệ thuận với khoảng cách. Quy luật ấy gọi là <strong>định luật Hubble</strong>. Hệ số tỉ lệ gọi là hằng số Hubble, ký hiệu H₀, tính bằng km/s trên mỗi megaparsec (Mpc). Một Mpc xấp xỉ 3,26 triệu năm ánh sáng.</p><p>Con số đầu tiên rất lớn: theo bài tổng quan lịch sử của Bertone và Hooper, các phép đo của Hubble và Humason năm 1931 cho khoảng 558 km/s/Mpc. Sau gần một thế kỉ cải tiến, ngày nay các phép đo cho giá trị chỉ khoảng 67 đến 73 km/s/Mpc: phép đo từ bức xạ nền vũ trụ của vệ tinh Planck cho 67,4 ± 0,5, còn nhóm SH0ES dùng sao biến quang Cepheid và siêu tân tinh cho 73,04 ± 1,04.</p><h4>Ví dụ: một thiên hà cách ta 100 Mpc</h4><p>100 Mpc là khoảng 326 triệu năm ánh sáng. Với H₀ ≈ 67,4 km/s/Mpc, tốc độ rời xa là 67,4 × 100 ≈ <strong>6.740 km/s</strong>, bằng khoảng 2,2% tốc độ ánh sáng. Nếu dùng 73 km/s/Mpc, kết quả là 7.300 km/s — sự chênh lệch này chính là điều đang được tranh luận.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Không gian giãn ra — nhưng giãn nhanh cỡ nào?",
+      "html": "<p>Nghe thì khủng khiếp, nhưng ở quy mô đời thường, giãn nở cực kì chậm. Thử tính cho một Mpc: 1 Mpc ≈ 3,09 × 10¹⁹ km. Với H₀ = 67,4 km/s/Mpc, mỗi giây khoảng cách đó tăng thêm 67,4 km, tức mỗi năm tăng khoảng 2,1 × 10⁹ km. Chia cho 3,09 × 10¹⁹ km, tỉ lệ tăng chỉ khoảng 7 × 10⁻¹¹ mỗi năm — vào cỡ 0,000000007% mỗi năm. Muốn khoảng cách giữa hai thiên hà xa nhau tăng thêm 1% theo tốc độ hiện nay phải mất khoảng <strong>145 triệu năm</strong>.</p><p>Vì thế giãn nở không làm “bành trướng” bạn, Trái Đất hay Hệ Mặt Trời. Những vật gắn kết bởi lực khác (liên kết nguyên tử, hấp dẫn của chính hệ) không bị kéo ra. Hiệu ứng chỉ thắng khi khoảng cách rất lớn, giữa các cụm thiên hà chưa liên kết chặt với nhau.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Căng thẳng Hubble: hai cách đo, hai kết quả",
+      "html": "<p>Có hai cách chính để tìm H₀. Cách thứ nhất đo vũ trụ <em>gần</em>: dựng “thang khoảng cách” từ sao Cepheid tới siêu tân tinh. Cách thứ hai đọc bức xạ nền vũ trụ (ánh sáng cổ nhất ta thấy được) rồi dùng mô hình vũ trụ học chuẩn để suy ra H₀ ngày nay. Kết quả: SH0ES báo 73,04 ± 1,04, Planck suy ra 67,4 ± 0,5 — lệch nhau mức tương đương khoảng 5 độ lệch chuẩn theo chính nhóm SH0ES.</p><p>Đó là <strong>căng thẳng Hubble</strong>. Nó chưa được giải quyết. Nhóm Chicago-Carnegie (CCHP) dùng kính Webb và Hubble với một phương pháp khác (đỉnh nhánh sao khổng lồ đỏ) thu được 70,39 ± 1,22 ± 1,33 ± 0,70 và cho rằng kết quả của họ phù hợp mô hình chuẩn mà không cần vật lí mới. Nguyên nhân (sai số còn sót hay vật lí mới) chưa ai biết chắc.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Vũ trụ giãn ra từ một điểm ở giữa, thiên hà bay tung tóe như mảnh bom.” Không đúng: không có tâm của giãn nở; ở bất kì thiên hà nào cũng thấy các thiên hà khác lùi xa theo quy luật như nhau. Hiểu nhầm khác: “thiên hà chạy nhanh hơn ánh sáng nên vô lí”. Không mâu thuẫn, vì đây là không gian giữa chúng giãn ra, không phải thiên hà chạy xuyên không gian. Và “Trái Đất cũng đang to ra” là sai: những vật liên kết chặt bằng lực khác không giãn theo."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Các thiên hà xa đang rời xa nhau vì không gian giãn ra; ánh sáng của chúng bị kéo về phía đỏ (dịch chuyển về đỏ).",
+        "Định luật Hubble: tốc độ rời xa = H₀ × khoảng cách; ví dụ thiên hà ở 100 Mpc lùi khoảng 6.740 km/s với H₀ = 67,4.",
+        "Giãn nở diễn ra rất chậm (khoảng 1% mỗi 145 triệu năm) và chỉ thắng ở quy mô cụm thiên hà trở lên.",
+        "Căng thẳng Hubble: Planck cho 67,4 ± 0,5, SH0ES cho 73,04 ± 1,04 km/s/Mpc; nguyên nhân vẫn đang được tranh luận."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Planck Collaboration (2018) — Planck 2018 results. VI. Cosmological parameters: <a href=\"https://arxiv.org/abs/1807.06209\">https://arxiv.org/abs/1807.06209</a></li><li>Riess et al. (2022) — Comprehensive measurement of the local value of the Hubble constant (SH0ES): <a href=\"https://arxiv.org/abs/2112.04510\">https://arxiv.org/abs/2112.04510</a></li><li>Freedman et al. (2025) — Status report on the Chicago-Carnegie Hubble Program: <a href=\"https://arxiv.org/abs/2408.06153\">https://arxiv.org/abs/2408.06153</a></li><li>Bertone &amp; Hooper (2018) — A History of Dark Matter: <a href=\"https://arxiv.org/abs/1605.04909\">https://arxiv.org/abs/1605.04909</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Planck Collaboration — Planck 2018 results. VI. Cosmological parameters",
+      "url": "https://arxiv.org/abs/1807.06209"
+    },
+    {
+      "label": "Riess et al. — SH0ES, local value of the Hubble constant",
+      "url": "https://arxiv.org/abs/2112.04510"
+    },
+    {
+      "label": "Freedman et al. — Chicago-Carnegie Hubble Program status report",
+      "url": "https://arxiv.org/abs/2408.06153"
+    },
+    {
+      "label": "Bertone & Hooper — A History of Dark Matter",
+      "url": "https://arxiv.org/abs/1605.04909"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1080
+}

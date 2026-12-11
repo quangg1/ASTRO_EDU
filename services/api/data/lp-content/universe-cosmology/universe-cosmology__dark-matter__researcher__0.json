@@ -1,0 +1,159 @@
+{
+  "id": "universe-cosmology__dark-matter__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ “có” sang “là gì”",
+      "html": "<p>Bằng chứng hấp dẫn cho <strong>vật chất tối</strong> hiện rất mạnh: từ quay của thiên hà, cụm thiên hà, thấu kính hấp dẫn tới phổ công suất của CMB. Nhưng toàn bộ bằng chứng ấy chỉ nói về <em>khối lượng</em>, không nói về <em>hạt</em>. Theo Particle Data Group (PDG), vật chất tối chiếm khoảng 26,4% mật độ tới hạn của vũ trụ và chỉ một phần nhỏ của vật chất không baryon, từ 0,5% đến 1,6%, có bản chất đã biết, đó là ba loại neutrino của Mô hình Chuẩn. Phần lớn còn lại thuộc về vật lí chưa biết.</p><p>Bài này tổng quan các ứng viên hạt lớn nhất (neutrino, WIMP, axion và các hạt cực nhẹ), dựa trên ba phép tính định lượng, rồi nêu cái giá của mỗi hướng: thí nghiệm nào đã loại trừ gì, và còn gì mở.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Những yêu cầu mà ứng viên vật chất tối phải thoả (lạnh, bền, gần như không tương tác với ánh sáng) và vì sao neutrino đã biết không đủ.",
+        "Phép tính mật độ tàn dư của neutrino và của WIMP: Ωνh² = Σmν/93 eV và Ωh² ≈ 0,1·(x_f/20)·(10⁻⁸ GeV⁻²/⟨σv⟩).",
+        "Axion QCD, axion cực nhẹ (“fuzzy”) và các giới hạn khối lượng: ma = 5,691 μeV·(10¹² GeV/fa), λ ≈ 1,9 kpc.",
+        "Tình trạng tìm kiếm hiện nay: LZ loại trừ tiết diện WIMP-nucleon xuống 2,2 × 10⁻⁴⁸ cm² tại 40 GeV."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Yêu cầu đối với một ứng viên và vai trò của neutrino",
+      "html": "<p>Dữ liệu cấu trúc vũ trụ đòi hỏi vật chất tối là <em>lạnh</em> (non-relativistic) từ rất sớm, gần như không va chạm, ổn định trên thang tuổi vũ trụ, và không phải baryon (Planck 2018: Ωch² = 0,120 ± 0,001 so với Ωbh² = 0,0224 ± 0,0001). <strong>Neutrino</strong> thoả hai điều kiện sau nhưng chúng quá nhẹ: ở thời điểm quyết định hình thành cấu trúc chúng vẫn tương đối tính (vật chất tối “nóng”), xoá các cấu trúc nhỏ. Mật độ tàn dư của neutrino cho trong biểu thức dưới đây, với Σmν là tổng khối lượng ba loại neutrino và h là hằng số Hubble thu gọn (H₀ = 100h km/s/Mpc).</p>"
+    },
+    {
+      "type": "math",
+      "title": "Mật độ tàn dư của neutrino",
+      "latex": "\\Omega_\\nu h^2 = \\frac{\\sum m_\\nu}{93\\ \\text{eV}}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ 1: neutrino chiếm bao nhiêu phần vật chất tối?",
+      "html": "<p>Planck 2018 kết hợp BAO cho Σmν &lt; 0,12 eV (giới hạn trên 95%). Khi đó Ωνh² &lt; 0,12 / 93 ≈ 1,3 × 10⁻³. So với Ωch² = 0,120, neutrino không thể đóng góp quá 1,3 × 10⁻³ / 0,120 ≈ <strong>1,1%</strong>. DESI DR2 kết hợp CMB siết chặt giới hạn xuống Σmν &lt; 0,064 eV (trong ΛCDM): Ωνh² &lt; 6,9 × 10⁻⁴, tức dưới khoảng 0,57% lượng vật chất không baryon tương ứng. Cận dưới từ dao động neutrino, Σmν ≥ 0,06 eV, cho Ωνh² ≥ 6,5 × 10⁻⁴, khoảng 0,54%, khớp với khoảng 0,5% đến 1,6% mà PDG đưa ra. Kết luận: neutrino chắc chắn có mặt nhưng chiếm cỡ một phần trăm; vật chất tối chính yếu phải là thứ mới.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "WIMP và “phép màu WIMP”",
+      "html": "<p>Ý tưởng cổ điển: một hạt nặng X nằm trong cân bằng nhiệt với plasma sơ khai; khi vũ trụ giãn nở và nguội, tốc độ huỷ cặp XX không còn theo kịp tốc độ giãn và số hạt “đóng băng” (freeze-out) ở nhiệt độ T_f ≈ m_X/x_f, với x_f nằm giữa khoảng 10 và 50. PDG cho mật độ tàn dư của một hạt lạnh tỉ lệ nghịch với tiết diện huỷ cặp:</p>"
+    },
+    {
+      "type": "math",
+      "title": "Mật độ tàn dư của relic lạnh (PDG 2024)",
+      "latex": "\\Omega_{\\text{cold}} h^2 \\approx 0.1\\,\\left(\\frac{x_{f}}{20}\\right)\\left(\\frac{10^{-8}\\ \\text{GeV}^{-2}}{\\langle\\sigma v\\rangle}\\right)"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ 2: tiết diện huỷ cặp cần cho Ωh² = 0,120",
+      "html": "<p>Ở đây ⟨σv⟩ là tiết diện huỷ cặp nhân vận tốc, lấy trung bình nhiệt. Đặt x_f = 20 và Ωh² = 0,120 thì ⟨σv⟩ ≈ 10⁻⁸ × (0,1 / 0,120) ≈ 8 × 10⁻⁹ GeV⁻². Đổi sang đơn vị thông dụng: 1 GeV⁻² ≈ 1,17 × 10⁻¹⁷ cm³/s (ħ = c = 1), được ⟨σv⟩ ≈ 1 × 10⁻²⁵ cm³/s theo công thức bậc độ lớn này (các tính toán chính xác cho cỡ vài × 10⁻²⁶ cm³/s). Giá trị ấy gần với tiết diện của tương tác yếu ở thang vài trăm GeV, nên các hạt nặng tương tác yếu (WIMP) được gọi là ứng viên tự nhiên, “phép màu WIMP”. PDG nhắc rằng công thức này thực ra không gắn trực tiếp với thang yếu: sự trùng hợp mang tính gợi ý chứ không phải bằng chứng.</p><p>Vì WIMP được kì vọng thỉnh thoảng va chạm với hạt nhân, người ta đặt các bể xenon cực lớn dưới lòng đất. Kết quả LZ (4,2 tấn-năm dữ liệu, 280 ngày) không thấy dư thừa so với nền và đặt giới hạn tiết diện tán xạ độc lập spin WIMP-nucleon 2,2 × 10⁻⁴⁸ cm² ở mức tin cậy 90% tại khối lượng 40 GeV. Nghĩa là các mô hình WIMP đơn giản đã bị thu hẹp mạnh, nhưng chưa bị loại hoàn toàn: khối lượng, spin và các kênh tương tác khác vẫn mở.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Axion và vật chất tối “sóng”",
+      "html": "<p>Axion QCD vừa giải quyết bài toán CP mạnh vừa là ứng viên vật chất tối lạnh sinh ra bằng cơ chế lệch pha (misalignment) chứ không phải từ cân bằng nhiệt. Khối lượng của nó liên hệ nghịch với hằng số phân rã f_a của đối xứng Peccei–Quinn: theo PDG, m_a = 5,691(51) μeV khi f_a = 10¹² GeV (viết là 5,691 meV·(10⁹ GeV/f_a)). Ví dụ f_a = 10¹¹ GeV cho m_a ≈ 57 μeV; f_a = 10¹² GeV cho 5,7 μeV. Các thí nghiệm cộng hưởng khoang như ADMX tìm tín hiệu chuyển axion thành photon trong từ trường mạnh.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Khối lượng axion QCD theo PDG 2024: m_a = 5,691 μeV × (10¹² GeV / f_a); kéo để đổi f_a (đơn vị 10¹² GeV), kết quả là m_a tính bằng μeV",
+      "sliderMin": 0.1,
+      "sliderMax": 10,
+      "sliderStep": 0.1,
+      "sliderFormula": "5.691 / x",
+      "sliderLabel": "Hằng số phân rã f_a",
+      "sliderUnit": "×10¹² GeV"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khối lượng nào thì được? Một bản đồ các thang",
+      "html": "<p>Khối lượng ứng viên trải qua hơn ba mươi bậc độ lớn. Ở đầu nhẹ, hạt bosonic cực nhẹ cỡ 10⁻²² eV có bước sóng de Broglie λ ≈ 1,9 kpc × (10⁻²² eV/m_a)·(10 km/s/v), cỡ kích thước các thiên hà lùn; vì thế nó tạo lõi soliton và làm mờ cấu trúc nhỏ (“fuzzy dark matter”). Với fermion, giới hạn Tremaine–Gunn đòi m ≳ 70 eV từ thiên hà lùn Fornax. Vật chất tối ấm (ví dụ neutrino vô trùng) bị giới hạn m ≳ 1,6 đến 2,3 keV bởi số vệ tinh. Ở đầu nặng, WIMP nằm trong khoảng vài GeV đến vài TeV.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Khối lượng các thang ứng viên, log₁₀(m / eV) — PDG 2024 (ví dụ tiêu biểu, không phải kết quả đo)",
+      "caption": "Nguồn: Particle Data Group 2024 (Dark Matter, Axions): fuzzy 10⁻²² eV; axion QCD 5,69 μeV tại f_a = 10¹² GeV; giới hạn Tremaine–Gunn 70 eV; vật chất tối ấm 1,6 keV; WIMP 100 GeV (ví dụ ở thang điện yếu).",
+      "chartData": [
+        {
+          "x": "Fuzzy (10⁻²² eV)",
+          "y": -22
+        },
+        {
+          "x": "Axion QCD (5,7 μeV)",
+          "y": -5.24
+        },
+        {
+          "x": "Tremaine–Gunn (70 eV)",
+          "y": 1.85
+        },
+        {
+          "x": "Ấm (1,6 keV)",
+          "y": 3.2
+        },
+        {
+          "x": "WIMP (100 GeV)",
+          "y": 11
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Độ bất định và vấn đề còn mở",
+      "html": "<p>Ba điểm cần giữ trong đầu. Thứ nhất, các phép đo hấp dẫn không phân biệt được hạt: vật chất tối lạnh (CDM) là mô hình thành công nhất ở thang lớn, còn ở thang thiên hà lùn thì các vấn đề như “lõi-đỉnh” và “vệ tinh thiếu” vẫn được thảo luận; tương tác tự thân giữa các hạt (σ/m khoảng 0,5 đến 10 cm²/g) hoặc vật lí baryon có thể giải quyết, và từ các cụm, giới hạn hiện nay là σ/m &lt; 0,47 cm²/g (95%). Thứ hai, mật độ vật chất tối cục bộ quanh Mặt Trời chỉ biết với sai số lớn: từ 0,2 đến 0,6 GeV/cm³ theo các phép đo toàn cục, và 0,3 đến 1,5 GeV/cm³ theo dữ liệu Gaia, ảnh hưởng trực tiếp đến dự đoán của các thí nghiệm dò tìm. Thứ ba, các tín hiệu gián tiếp không nhất quán: vạch tia X 3,5 keV từng được báo cáo ở các cụm nhưng không thấy trong mẫu thiên hà và nhóm lớn, nên chưa kết luận.</p><p>Những hướng đang phát triển gồm dò tìm trực tiếp với bể xenon lớn hơn, cộng hưởng khoang cho axion trên dải khối lượng rộng, và lập bản đồ thấu kính yếu chính xác hơn để thử các mô hình cấu trúc nhỏ. Cho tới nay, chưa có hạt vật chất tối nào được phát hiện trực tiếp.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "(1) “WIMP đã bị loại trừ.” Chưa: LZ và các thí nghiệm khác đã loại một vùng lớn của không gian tham số, nhưng chỉ cho các mô hình cụ thể (khối lượng, spin, kênh tương tác). (2) “Phép màu WIMP chứng minh vật chất tối là WIMP.” PDG chỉ ra rằng sự trùng hợp với thang yếu không gắn với vật lí điện yếu; đó là một động cơ, không phải bằng chứng. (3) “Vật chất tối là neutrino.” Neutrino đã biết chỉ có thể đóng góp cỡ 0,5% đến 1,6% vì chúng quá nhẹ."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Ωch² = 0,120 ± 0,001 (Planck 2018); vật chất tối ≈ 26,4% mật độ tới hạn (PDG); chỉ 0,5% đến 1,6% vật chất không baryon có bản chất đã biết (neutrino).",
+        "Neutrino: Ωνh² = Σmν/93 eV; với Σmν < 0,12 eV, chúng chiếm tối đa khoảng 1,1% lượng vật chất tối; DESI+CMB siết xuống Σmν < 0,064 eV.",
+        "WIMP: Ωh² ≈ 0,1(x_f/20)(10⁻⁸ GeV⁻²/⟨σv⟩) cho ⟨σv⟩ cỡ 10⁻²⁵ đến 10⁻²⁶ cm³/s; LZ giới hạn 2,2 × 10⁻⁴⁸ cm² ở 40 GeV, chưa thấy tín hiệu.",
+        "Axion: m_a = 5,691 μeV·(10¹² GeV/f_a); hạt cực nhẹ 10⁻²² eV có bước sóng ~1,9 kpc; bản chất vật chất tối chưa được xác định."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Particle Data Group (2024) — Dark Matter (Baudis &amp; Profumo): <a href=\"https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf\">https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf</a></li><li>Particle Data Group (2024) — Axions and other similar particles: <a href=\"https://pdg.lbl.gov/2024/reviews/rpp2024-rev-axions.pdf\">https://pdg.lbl.gov/2024/reviews/rpp2024-rev-axions.pdf</a></li><li>LZ Collaboration (2024) — Dark matter search results from 4.2 tonne-years of exposure: <a href=\"https://arxiv.org/abs/2410.17036\">https://arxiv.org/abs/2410.17036</a></li><li>Planck Collaboration (2018) — Planck 2018 results. VI: <a href=\"https://arxiv.org/abs/1807.06209\">https://arxiv.org/abs/1807.06209</a></li><li>DESI Collaboration (2025) — DESI DR2 Results II: <a href=\"https://arxiv.org/abs/2503.14738\">https://arxiv.org/abs/2503.14738</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Particle Data Group — Dark Matter review (Baudis & Profumo)",
+      "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf"
+    },
+    {
+      "label": "Particle Data Group — Axions and other similar particles",
+      "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-axions.pdf"
+    },
+    {
+      "label": "LZ Collaboration — Dark matter search results from 4.2 tonne-years of exposure",
+      "url": "https://arxiv.org/abs/2410.17036"
+    },
+    {
+      "label": "Planck Collaboration — Planck 2018 results. VI. Cosmological parameters",
+      "url": "https://arxiv.org/abs/1807.06209"
+    },
+    {
+      "label": "DESI Collaboration — DESI DR2 Results II",
+      "url": "https://arxiv.org/abs/2503.14738"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1507
+}

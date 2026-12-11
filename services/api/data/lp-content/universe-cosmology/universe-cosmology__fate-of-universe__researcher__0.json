@@ -1,0 +1,149 @@
+{
+  "id": "universe-cosmology__fate-of-universe__researcher__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "“Cái chết nhiệt” có thật sự là nhiệt độ về không?",
+      "html": "<p>Giải thích phổ biến cho kết cục vũ trụ là “cái chết nhiệt”: entropy tăng đến cực đại, mọi chênh lệch nhiệt độ biến mất, không còn năng lượng tự do để làm việc. Nghe như hình ảnh một vũ trụ ở <strong>độ không tuyệt đối</strong>. Nhưng khi đặt vào <strong>Vũ Trụ Học</strong> hiện đại, câu chuyện tinh tế hơn nhiều: vũ trụ giãn nở không có trạng thái cân bằng cuối cùng theo nghĩa của một hộp kín, nhiệt độ không rơi về đúng 0, và entropy còn “chỗ” để tăng lên bằng rất nhiều bậc độ lớn.</p><p>Bài này đặt vấn đề bằng các công thức entropy–nhiệt độ của hố đen và chân trời vũ trụ, tính vài đại lượng có số, và chỉ rõ chỗ nào là vật lý đã xác lập, chỗ nào là ngoại suy.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Entropy và nhiệt độ của hố đen (Bekenstein–Hawking) và của chân trời vũ trụ khi có hằng số vũ trụ.",
+        "Tự tính nhiệt độ “sàn” của vũ trụ giãn mãi, bằng kelvin, từ các thông số Planck 2018.",
+        "Thang entropy: hố đen siêu khối lượng, chân trời vũ trụ và vì sao vũ trụ còn rất xa cực đại entropy.",
+        "Giới hạn của khái niệm “cái chết nhiệt”: những giả thiết chưa kiểm chứng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhiệt độ của hố đen và entropy Bekenstein–Hawking",
+      "html": "<p>Định luật II nhiệt động lực học nói entropy của hệ cô lập không giảm. Với hố đen khối lượng M, entropy S tỉ lệ với diện tích chân trời sự kiện A (tính theo đơn vị hằng số Boltzmann k<sub>B</sub>); hố đen cũng bức xạ nhiệt với nhiệt độ T<sub>H</sub> tỉ lệ nghịch với M, và vì thế bay hơi. Adams và Laughlin (1997) dùng các kết quả này để tính thời gian sống của hố đen; trong bài tổng quan của họ, hố đen 10⁶ khối lượng Mặt Trời bay hơi sau cỡ 10⁸³ năm và hố đen cỡ cả thiên hà (10¹¹ M☉) sau cỡ 10⁹⁸ năm.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Entropy, nhiệt độ và thời gian bay hơi của hố đen (chỉ phát xạ photon)",
+      "latex": "\\begin{gathered} S_{BH} = \\frac{k_B c^3 A}{4 G \\hbar},\\quad A = 4\\pi R_s^2,\\quad R_s = \\frac{2GM}{c^2} \\\\ T_H = \\frac{\\hbar c^3}{8\\pi G M k_B},\\qquad t_{\\text{bay hơi}} \\approx \\frac{5120\\pi G^2 M^3}{\\hbar c^4} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có lời giải: hố đen 1 khối lượng Mặt Trời",
+      "html": "<p>Lấy M = 1,989 × 10³⁰ kg và các hằng số SI (G = 6,674 × 10⁻¹¹, ħ = 1,0546 × 10⁻³⁴, c = 2,998 × 10⁸, k<sub>B</sub> = 1,381 × 10⁻²³):</p><ol><li>Bán kính Schwarzschild R<sub>s</sub> = 2GM/c² ≈ 2,95 km; diện tích A = 4πR<sub>s</sub>² ≈ 1,1 × 10⁸ m².</li><li>Entropy S/k<sub>B</sub> = c³A/(4Għ) ≈ <strong>1,05 × 10⁷⁷</strong>. Entropy tỉ lệ với M²: hố đen 10⁶ M☉ có S/k<sub>B</sub> ≈ 10⁸⁹.</li><li>Nhiệt độ T<sub>H</sub> = ħc³/(8πGMk<sub>B</sub>) ≈ <strong>6,2 × 10⁻⁸ K</strong>, lạnh hơn rất nhiều bức xạ nền hiện nay (2,7255 K): hố đen đang hấp thụ nhiều hơn phát. Chỉ khi nhiệt độ nền xuống dưới 6,2 × 10⁻⁸ K (vũ trụ lớn gấp khoảng 4 × 10⁷ lần) hố đen này mới bắt đầu mất khối lượng thật sự.</li><li>Thời gian bay hơi (chỉ photon) t ≈ 2,1 × 10⁶⁷ năm. Với 10⁶ M☉ công thức này cho 2 × 10⁸⁵ năm, lớn hơn con số 10⁸³ của Adams–Laughlin khoảng 200 lần; sự khác biệt đến từ số bậc tự do hiệu dụng của các hạt phát xạ (họ tính cả các loại hạt khác).</li></ol>"
+    },
+    {
+      "type": "slider",
+      "title": "log₁₀(t bay hơi / năm) của hố đen khối lượng M, với x = log₁₀(M / M☉) (chỉ photon)",
+      "sliderMin": 0,
+      "sliderMax": 11,
+      "sliderStep": 0.5,
+      "sliderFormula": "67.32+3*x",
+      "sliderLabel": "log10(M/M☉) =",
+      "sliderUnit": "(log10 năm)"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chân trời vũ trụ: nhiệt độ “sàn” của một vũ trụ giãn mãi",
+      "html": "<p>Nếu năng lượng tối là hằng số vũ trụ, vũ trụ tiến tới giãn nở hàm mũ với tốc độ H<sub>Λ</sub> = H₀√Ω<sub>Λ</sub>, và có một chân trời sự kiện kiểu de Sitter ở khoảng cách c/H<sub>Λ</sub>. Chân trời này cũng có entropy và nhiệt độ (Gibbons–Hawking). Nhiệt độ ấy là <em>sàn</em> mà nhiệt độ bức xạ nền không thể xuống dưới, vì mọi quan sát viên bên trong đều thấy bức xạ nhiệt từ chân trời.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Nhiệt độ và entropy của chân trời de Sitter (suy ra từ H_Λ)",
+      "latex": "\\begin{gathered} H_\\Lambda = H_0\\sqrt{\\Omega_\\Lambda},\\qquad R_{dS} = \\frac{c}{H_\\Lambda},\\qquad T_{dS} = \\frac{\\hbar H_\\Lambda}{2\\pi k_B} \\\\ S_{dS} = \\frac{k_B c^3\\, 4\\pi R_{dS}^2}{4 G \\hbar} = \\frac{\\pi k_B c^5}{G \\hbar H_\\Lambda^2} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có lời giải: tính sàn nhiệt độ và entropy chân trời",
+      "html": "<p>Với Planck 2018 (H₀ = 67,4 km/s/Mpc, Ω<sub>Λ</sub> ≈ 0,685):</p><ol><li>H<sub>Λ</sub> = 67,4 × √0,685 = 67,4 × 0,8276 ≈ 55,8 km/s/Mpc. Đổi sang s⁻¹: 55,8 ÷ 3,0857 × 10¹⁹ ≈ <strong>1,81 × 10⁻¹⁸ s⁻¹</strong>.</li><li>R<sub>dS</sub> = c/H<sub>Λ</sub> = 2,998 × 10⁸ ÷ 1,81 × 10⁻¹⁸ ≈ 1,66 × 10²⁶ m, tức khoảng 17,5 tỉ năm ánh sáng.</li><li>T<sub>dS</sub> = ħH<sub>Λ</sub>/(2πk<sub>B</sub>) = (1,0546 × 10⁻³⁴ × 1,81 × 10⁻¹⁸)/(2π × 1,381 × 10⁻²³) ≈ <strong>2,2 × 10⁻³⁰ K</strong>.</li><li>Bức xạ nền T = 2,7255 K ÷ a sẽ chạm sàn này khi a ≈ 2,7255/(2,2 × 10⁻³⁰) ≈ 1,2 × 10³⁰: vũ trụ phải lớn gấp 10³⁰ lần ngày nay.</li><li>Entropy chân trời: S/k<sub>B</sub> = πc⁵/(GħH<sub>Λ</sub>²) ≈ <strong>3,3 × 10¹²²</strong>. Egan và Lineweaver (2010), tính với chân trời sự kiện thực của vũ trụ, nhận 2,6 × 10¹²²: cùng bậc độ lớn; phần chênh có lẽ phản ánh việc ta dùng xấp xỉ de Sitter thuần tuý với bán kính c/H<sub>Λ</sub>, còn họ xác định chân trời sự kiện theo cách khác.</li></ol><p>Vậy “cái chết nhiệt” trong vũ trụ giãn mãi tiến tới nhiệt độ sàn khoảng 10⁻³⁰ K, <em>không phải</em> đúng độ không tuyệt đối. Để so sánh: 1 K là đơn vị kelvin, nên con số này nhỏ hơn nhiệt độ bức xạ nền hiện nay khoảng 10³⁰ lần.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thang entropy: vũ trụ còn rất xa cực đại",
+      "html": "<p>Egan và Lineweaver (2010), dùng khối lượng hố đen siêu khối lượng đo được gần đây, ước tính entropy của vũ trụ quan sát được là khoảng 3,1 (+3,0/−1,7) × 10¹⁰⁴ k<sub>B</sub>, trong đó hố đen siêu khối lượng đóng góp lớn nhất, ít nhất gấp 10 lần ước lượng trước đó. Entropy chứa trong chân trời sự kiện vũ trụ chỉ khoảng 1,2 × 10¹⁰³ k<sub>B</sub>, trong khi entropy của chính chân trời là khoảng 2,6 × 10¹²² k<sub>B</sub>. Tỉ số cỡ 10¹⁹ (hay cỡ 10¹⁸ nếu so với entropy của vũ trụ quan sát được) cho thấy vật chất và bức xạ hiện có chỉ lấp một phần cực nhỏ của entropy mà chân trời cho phép. Nói cách khác, vũ trụ đang rất xa cực đại entropy, và con đường tới đó phải đi qua những thang thời gian của hố đen.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "log₁₀(S/k_B): từ hố đen 1 M☉ đến chân trời vũ trụ — Egan & Lineweaver 2010 và tính toán",
+      "caption": "Nguồn: Egan & Lineweaver 2010 (arXiv:0909.3983): entropy trong chân trời sự kiện 1,2 × 10¹⁰³ k; vũ trụ quan sát được 3,1 × 10¹⁰⁴ k; chân trời sự kiện 2,6 × 10¹²² k. Hố đen 1 M☉ (1,0 × 10⁷⁷ k) tính từ công thức Bekenstein–Hawking trong bài.",
+      "chartData": [
+        {
+          "x": "Hố đen 1 M☉",
+          "y": 77
+        },
+        {
+          "x": "Trong chân trời sự kiện",
+          "y": 103.1
+        },
+        {
+          "x": "Vũ trụ quan sát được",
+          "y": 104.5
+        },
+        {
+          "x": "Chân trời sự kiện vũ trụ",
+          "y": 122.4
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn của kết luận và các giả thiết",
+      "html": "<p><strong>Đã xác lập tương đối chắc:</strong> vũ trụ nguội theo T ∝ 1/a; nếu năng lượng tối là hằng số vũ trụ thì giãn nở mãi và tiến tới chân trời de Sitter; hố đen có nhiệt độ Hawking (về mặt lý thuyết, chưa quan sát trực tiếp).</p><p><strong>Còn là giả thiết:</strong> (i) w có đúng bằng −1 mãi mãi hay không. Planck 2018 kết hợp siêu tân tinh và BAO cho w = −1,03 ± 0,03, và khảo sát DESI DR2 (2025) ưa chuộng năng lượng tối tiến hoá ở mức 2,8–4,2σ khi kết hợp với siêu tân tinh, chưa đủ để khẳng định; nếu w thay đổi thì sàn de Sitter không còn hợp lệ. (ii) Phân rã proton chưa từng quan sát; Adams và Laughlin chỉ nêu khoảng 10³² đến 10⁴¹–10⁴⁹ năm (tuỳ ràng buộc dùng) cho tuổi thọ nếu nó tồn tại. (iii) Vật lý hố đen cuối đời, kể cả bức xạ Hawking hoàn chỉnh, vẫn thuộc về lượng tử hấp dẫn chưa hoàn chỉnh. (iv) Khái niệm entropy toàn vũ trụ trong không thời gian giãn nở phụ thuộc cách chọn ranh giới hệ (chân trời quan sát, chân trời sự kiện) và vì thế mỗi tác giả có thể ra một số khác nhau như 10¹⁰³ so với 10¹⁰⁴.</p><p>Một kết luận khiêm tốn hơn “cái chết nhiệt” có lẽ chính xác hơn: trong kịch bản giãn mãi, sau cỡ 10¹⁰⁰ năm phần lớn vật chất đã chuyển thành bức xạ, electron, positron và sản phẩm phân rã (theo Adams và Laughlin), nhiệt độ tiến tới sàn cỡ 10⁻³⁰ K, và mọi quá trình sinh công đều tắt dần.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "(1) “Cái chết nhiệt là khi nhiệt độ về 0 K.” Không: nhiệt độ bức xạ nền chỉ tiến tới sàn de Sitter cỡ 10⁻³⁰ K, và độ không tuyệt đối không thể đạt tới hữu hạn bước. (2) “Vũ trụ đã đạt gần cực đại entropy.” Sai: entropy hiện nay khoảng 10¹⁰⁴ k nhỏ hơn 10¹²² k của chân trời tới 18 bậc. (3) “Sự hình thành thiên hà và sự sống vi phạm định luật II.” Không: entropy cục bộ giảm đi đổi lấy entropy toàn phần tăng (sao phát bức xạ, hố đen tích lũy entropy). (4) “Các thời gian 10⁶⁷ hay 10⁹⁸ năm là tiên đoán chắc chắn.” Chúng là ước lượng theo mô hình, nhạy với số loại hạt và vật lý chưa kiểm chứng."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Entropy hố đen S = k_B c³A/(4Għ); T_H = ħc³/(8πGMk_B): hố đen 1 M☉ có S/k_B ≈ 10⁷⁷ và T_H ≈ 6,2 × 10⁻⁸ K.",
+        "Với hằng số vũ trụ, chân trời de Sitter có T_dS = ħH_Λ/(2πk_B) ≈ 2,2 × 10⁻³⁰ K (H_Λ ≈ 1,81 × 10⁻¹⁸ s⁻¹) và entropy ≈ 3 × 10¹²² k_B.",
+        "Entropy vũ trụ quan sát được cỡ 3 × 10¹⁰⁴ k_B (chủ yếu từ hố đen siêu khối lượng), cách cực đại chân trời cỡ 18 bậc độ lớn.",
+        "“Cái chết nhiệt” đúng hơn là sàn nhiệt độ khác 0 cộng với mọi quá trình tắt dần; kết luận phụ thuộc w = −1, phân rã proton và vật lý hố đen chưa kiểm chứng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Adams và Laughlin 1997, A Dying Universe: <a href=\"https://arxiv.org/abs/astro-ph/9701131\">https://arxiv.org/abs/astro-ph/9701131</a></li><li>Egan và Lineweaver 2010, A Larger Estimate of the Entropy of the Universe: <a href=\"https://arxiv.org/abs/0909.3983\">https://arxiv.org/abs/0909.3983</a></li><li>Planck Collaboration 2018 VI: <a href=\"https://arxiv.org/abs/1807.06209\">https://arxiv.org/abs/1807.06209</a></li><li>Fixsen 2009, nhiệt độ bức xạ nền vi sóng: <a href=\"https://arxiv.org/abs/0911.1955\">https://arxiv.org/abs/0911.1955</a></li><li>DESI Collaboration 2025, DR2 BAO: <a href=\"https://arxiv.org/abs/2503.14738\">https://arxiv.org/abs/2503.14738</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Adams và Laughlin 1997, A Dying Universe",
+      "url": "https://arxiv.org/abs/astro-ph/9701131"
+    },
+    {
+      "label": "Egan và Lineweaver 2010, A Larger Estimate of the Entropy of the Universe",
+      "url": "https://arxiv.org/abs/0909.3983"
+    },
+    {
+      "label": "Planck Collaboration 2018 VI",
+      "url": "https://arxiv.org/abs/1807.06209"
+    },
+    {
+      "label": "Fixsen 2009, nhiệt độ bức xạ nền vi sóng",
+      "url": "https://arxiv.org/abs/0911.1955"
+    },
+    {
+      "label": "DESI Collaboration 2025, DR2 BAO",
+      "url": "https://arxiv.org/abs/2503.14738"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1610
+}

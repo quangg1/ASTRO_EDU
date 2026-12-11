@@ -1,0 +1,101 @@
+{
+  "id": "universe-cosmology__galaxies__beginner__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Những hòn đảo sao trong đêm tối",
+      "html": "<p>Ở một nơi đủ tối, bạn sẽ thấy một vệt sáng mờ như sữa vắt ngang bầu trời: dải Ngân Hà. Đó không phải đám mây mà là hàng trăm tỉ ngôi sao chồng lên nhau theo tầm mắt, vì chúng ta đang sống bên trong một cái đĩa sao khổng lồ và nhìn dọc theo mặt đĩa. Bằng mắt thường, trong chòm Tiên Nữ còn có một vệt mờ nhỏ khác: thiên hà Tiên Nữ (Andromeda), cách ta khoảng 2,5 triệu năm ánh sáng.</p><p>Mỗi vệt sáng như thế là một <strong>thiên hà</strong> (galaxy): một “hòn đảo” gồm sao, khí và bụi, giữ lại với nhau bằng lực hấp dẫn và ngăn cách với hòn đảo kế bên bởi những khoảng trống mênh mông.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Thiên hà là gì, to nhỏ ra sao, và Ngân Hà của chúng ta có kích thước cỡ nào.",
+        "Khoảng giữa các vì sao thực ra không trống: môi trường giữa các vì sao chứa khí và bụi vũ trụ.",
+        "Vì sao bụi che khuất tâm Ngân Hà, và vì sao kính thiên văn hồng ngoại nhìn xuyên qua được.",
+        "Người ta ước tính số thiên hà ra sao, và vì sao con số ấy còn gây tranh luận."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thiên hà là gì và lớn đến đâu?",
+      "html": "<p>NASA mô tả thiên hà gồm sao, hành tinh và những đám mây khí, bụi khổng lồ, tất cả bị lực hấp dẫn trói lại với nhau. Kích thước chênh lệch rất lớn: thiên hà nhỏ nhất chỉ chứa vài nghìn ngôi sao và rộng vài trăm năm ánh sáng, còn thiên hà lớn nhất chứa hàng nghìn tỉ sao và rộng hơn một triệu năm ánh sáng.</p><p>Ngân Hà nằm ở khoảng giữa. Đĩa sao của nó rộng hơn 100.000 năm ánh sáng. Theo tổng quan của Bland-Hawthorn và Gerhard (2016), khối lượng của toàn bộ các ngôi sao trong Ngân Hà vào cỡ 5 × 10¹⁰ lần khối lượng Mặt Trời, với độ bất định khoảng 20%. Vì sao điển hình nhẹ hơn Mặt Trời, con số đó tương ứng với cỡ một đến vài trăm tỉ ngôi sao.</p><p>Mặt Trời nằm cách tâm khoảng 26.000–27.000 năm ánh sáng (phép đo bám theo quỹ đạo sao S2 quanh hố đen ở tâm cho khoảng cách 8.178 parsec): không ở rìa, cũng không ở giữa, mà ở một cánh tay xoắn nhỏ. Cả hệ Mặt Trời quay quanh tâm với tốc độ khoảng 250 km/s, vậy mà một vòng vẫn mất cỡ 200 triệu năm.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Thiên hà Tiên Nữ trong ánh sáng hồng ngoại",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA26276/PIA26276~medium.jpg",
+      "caption": "Thiên hà Tiên Nữ (M31) chụp bằng kính Spitzer trong ánh sáng hồng ngoại: các đám bụi hiện lên thành vòng và dải. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khoảng giữa các vì sao: khí và bụi",
+      "html": "<p>Giữa các ngôi sao không phải chân không tuyệt đối mà là <strong>môi trường giữa các vì sao</strong> (interstellar medium). Khoảng 99% vật chất ở đó là khí, chủ yếu hiđrô và heli, phần còn lại, khoảng 1%, là chất rắn: các hạt <strong>bụi vũ trụ</strong> (dust grains), mỗi hạt thường nhỏ hơn một phần mười nghìn milimét, cỡ hạt khói. Con số 1% là mức điển hình ở vùng quanh Mặt Trời; tính trung bình cho cả thiên hà, tỉ lệ bụi có thể thấp hơn.</p><p>Môi trường này cực loãng. Nếu dàn đều toàn bộ khí giữa các sao trong Ngân Hà, mật độ chỉ cỡ một nguyên tử trên mỗi centimét khối; trong căn phòng của bạn, không khí chứa khoảng 10¹⁹ nguyên tử trong cùng thể tích. Nghĩa là khí giữa các sao loãng hơn không khí khoảng mười tỉ tỉ lần. Có điều khoảng trống ấy kéo dài hàng chục nghìn năm ánh sáng, nên bụi tích lại thành những tấm màn đáng kể.</p><p>Màn bụi này che khuất ánh sáng nhìn thấy, đó là lý do ta không thấy rõ tâm Ngân Hà bằng kính quang học. Ánh sáng hồng ngoại có bước sóng dài hơn nên xuyên qua bụi dễ hơn, vì vậy ảnh hồng ngoại cho thấy cả những ngôi sao nằm sau tấm màn. Khí và bụi cũng là nguyên liệu: những đám mây đặc nhất co lại thành sao mới, còn sao già khi chết sẽ trả lại các nguyên tố nặng cho môi trường, tạo ra bụi cho thế hệ sao sau.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Có bao nhiêu thiên hà?",
+      "html": "<p>Ngân Hà thuộc Nhóm Địa phương (Local Group) gồm hơn 50 thiên hà. Nhóm thiên hà thường có cỡ 100 thành viên trở xuống, còn cụm thiên hà có thể chứa hàng nghìn. Để đếm toàn vũ trụ, các nhà thiên văn chụp những “ô trời” rất sâu như Hubble Deep Field, nơi vài trăm thiên hà chưa từng thấy hiện ra trong một mảnh trời nhỏ xíu, rồi ngoại suy cho cả bầu trời.</p><p>Năm 2016, Conselice và cộng sự ước tính khoảng 2 nghìn tỉ thiên hà tới độ dịch chuyển về đỏ z = 8, nếu đếm cả những thiên hà rất mờ, nhỏ cỡ một triệu lần khối lượng Mặt Trời. Con số này gần gấp mười lần số mà một khảo sát toàn trời ở độ sâu Hubble Ultra Deep Field thấy trực tiếp, và phụ thuộc vào việc các thiên hà mờ có thật sự nhiều như mô hình giả định. Hãy coi đây là ước tính còn tranh luận, từ hàng trăm tỉ đến vài nghìn tỉ, chứ chưa phải con số đã chốt.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Hubble Deep Field: một mảnh trời nhỏ chứa vô số thiên hà",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA12110/PIA12110~medium.jpg",
+      "caption": "Hubble Deep Field, ảnh chụp sâu của Kính thiên văn Hubble vào một vùng trời tối nhỏ xíu: hầu hết các vệt sáng trong ảnh đều là thiên hà. Ảnh: NASA/JPL/STScI Hubble Deep Field Team (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Ngân Hà và thiên hà là một.” Không hẳn: thiên hà là tên chung của loại vật thể; Ngân Hà (Milky Way) chỉ là thiên hà chứa Hệ Mặt Trời. “Có ảnh Ngân Hà chụp từ bên ngoài.” Chưa có: ta nằm trong đĩa nên mọi hình toàn cảnh đều là bản dựng hoặc minh hoạ; ảnh xoắn ốc bạn thấy là của thiên hà khác. “Giữa các sao là chân không rỗng.” Rất loãng, nhưng vẫn có khí và bụi, nguyên liệu tạo sao."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Thiên hà là hệ sao, khí và bụi bị hấp dẫn trói lại; kích thước từ vài trăm đến hơn một triệu năm ánh sáng.",
+        "Ngân Hà rộng hơn 100.000 năm ánh sáng, chứa khoảng 5 × 10¹⁰ khối lượng Mặt Trời dưới dạng sao; Mặt Trời cách tâm cỡ 26.000–27.000 năm ánh sáng.",
+        "Môi trường giữa các vì sao gồm khoảng 99% khí và 1% bụi vũ trụ, cực loãng nhưng đủ để che ánh sáng nhìn thấy và sinh ra sao mới.",
+        "Số thiên hà trong vũ trụ quan sát được ước tính từ hàng trăm tỉ đến cỡ hai nghìn tỉ, tuỳ giả định về thiên hà mờ; vẫn còn tranh luận."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Galaxies: <a href=\"https://science.nasa.gov/universe/galaxies/\">https://science.nasa.gov/universe/galaxies/</a></li><li>OpenStax Astronomy 2e — The Interstellar Medium: <a href=\"https://openstax.org/books/astronomy-2e/pages/20-1-the-interstellar-medium\">https://openstax.org/books/astronomy-2e/pages/20-1-the-interstellar-medium</a></li><li>Bland-Hawthorn &amp; Gerhard 2016, The Galaxy in Context (ARA&amp;A): <a href=\"https://arxiv.org/abs/1602.07702\">https://arxiv.org/abs/1602.07702</a></li><li>Conselice et al. 2016, The evolution of galaxy number density at z &lt; 8: <a href=\"https://arxiv.org/abs/1607.03909\">https://arxiv.org/abs/1607.03909</a></li><li>GRAVITY Collaboration 2019, khoảng cách tới tâm Ngân Hà: <a href=\"https://arxiv.org/abs/1904.05721\">https://arxiv.org/abs/1904.05721</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Galaxies",
+      "url": "https://science.nasa.gov/universe/galaxies/"
+    },
+    {
+      "label": "OpenStax Astronomy 2e — The Interstellar Medium",
+      "url": "https://openstax.org/books/astronomy-2e/pages/20-1-the-interstellar-medium"
+    },
+    {
+      "label": "Bland-Hawthorn & Gerhard 2016, The Galaxy in Context (ARA&A)",
+      "url": "https://arxiv.org/abs/1602.07702"
+    },
+    {
+      "label": "Conselice et al. 2016, The evolution of galaxy number density at z < 8",
+      "url": "https://arxiv.org/abs/1607.03909"
+    },
+    {
+      "label": "GRAVITY Collaboration 2019, khoảng cách tới tâm Ngân Hà",
+      "url": "https://arxiv.org/abs/1904.05721"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1092
+}

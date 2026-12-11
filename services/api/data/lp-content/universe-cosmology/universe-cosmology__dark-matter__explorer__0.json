@@ -1,0 +1,110 @@
+{
+  "id": "universe-cosmology__dark-matter__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cân khối lượng của thiên hà bằng chuyển động",
+      "html": "<p>Không ai có thể đặt một thiên hà lên cân. Nhưng ta có thể đo bao nhanh các vì sao và khí chuyển động quanh nó, và từ tốc độ ấy suy ra khối lượng đang giữ chúng lại. Mỗi lần các nhà thiên văn làm phép “cân” này, cho dù với một thiên hà, một cụm thiên hà hay cả vũ trụ, họ nhận về cùng một kết quả: khối lượng cần thiết lớn hơn nhiều so với tổng sao, khí và bụi mà kính thiên văn thấy.</p><p>Bài này đi qua ba dòng bằng chứng độc lập — quay của thiên hà, khối lượng cụm thiên hà và thấu kính hấp dẫn — rồi thêm một dòng thứ tư từ vũ trụ sơ khai. Mỗi dòng đều có phép tính mà bạn tự làm được bằng máy tính bỏ túi.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Tính khối lượng của một thiên hà từ đường cong quay: M(≤ r) = v²r/G, và vì sao đường cong phẳng đòi hỏi khối lượng tăng theo bán kính.",
+        "Hiểu bằng chứng từ cụm thiên hà (Zwicky 1933/1937) và cụm va chạm Bullet Cluster.",
+        "Ước tính độ lệch ánh sáng do thấu kính hấp dẫn: α = 4GM/(c²b).",
+        "Biết vì sao vật chất tối cũng cần thiết để các cấu trúc vũ trụ hình thành, và những điều còn bỏ ngỏ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Đường cong quay: v² = GM/r",
+      "html": "<p>Một vật khối lượng nhỏ quay tròn ở bán kính r quanh một khối lượng M(≤ r) (tổng khối lượng nằm bên trong r) có tốc độ v = √(G·M/r). Nếu gần như toàn bộ khối lượng nằm ở tâm, như Mặt Trời trong Hệ Mặt Trời, tốc độ giảm theo r^(−1/2): hành tinh càng xa càng chậm. Thiên hà xoắn ốc có phần lớn ánh sáng tập trung ở lõi và đĩa nên người ta kì vọng sao ở rìa cũng quay chậm dần.</p><p>Thực tế khác hẳn. Theo Bertone và Hooper, các quan sát vô tuyến 21 cm đầu thập niên 1970 (Rogstad và Shostak 1972, Roberts và Rots 1973) cho thấy đường cong quay của nhiều thiên hà xoắn ốc <em>phẳng</em> ra tới tận bán kính lớn nhất đo được. Phẳng nghĩa là v không đổi, và từ M(≤ r) = v²r/G, khối lượng tăng tỉ lệ thuận với r.</p><h4>Ví dụ: khối lượng của Ngân Hà</h4><p>Theo Particle Data Group, vận tốc quay quanh tâm tại vị trí Mặt Trời là khoảng 233 km/s. Lấy r ≈ 8 kpc (xấp xỉ khoảng cách từ Mặt Trời tới tâm Ngân Hà) và G = 4,30 × 10⁻⁶ kpc·(km/s)²/M☉. Khi đó M(≤ 8 kpc) ≈ 233² × 8 / (4,30 × 10⁻⁶) = 54.289 × 8 / 4,30 × 10⁻⁶ ≈ <strong>1,0 × 10¹¹ M☉</strong>. Nếu đường cong vẫn phẳng ra tới 30 kpc, khối lượng bên trong 30 kpc là 233² × 30 / (4,30 × 10⁻⁶) ≈ 3,8 × 10¹¹ M☉, gấp 30/8 = 3,75 lần, trong khi sao và khí gần như không tăng thêm ở bán kính đó. Phần dôi ra thuộc về <strong>quầng thiên hà</strong> vật chất tối.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Tốc độ quay theo định luật Kepler nếu khối lượng nằm hết bên trong: v = 233·√(8/r), chuẩn hoá 233 km/s tại r = 8 kpc; kéo để đổi r (kpc), kết quả là v (km/s); thực tế đường cong gần như đi ngang ở ~233 km/s",
+      "sliderMin": 2,
+      "sliderMax": 40,
+      "sliderStep": 1,
+      "sliderFormula": "233 * Math.sqrt(8 / x)",
+      "sliderLabel": "Bán kính r",
+      "sliderUnit": "kpc"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cụm thiên hà: từ Zwicky đến Bullet Cluster",
+      "html": "<p>Năm 1933, Fritz Zwicky áp dụng định lí virial cho cụm Coma. Theo Bertone và Hooper: ông dự đoán độ phân tán vận tốc khoảng 80 km/s cho 800 thiên hà (mỗi cái 10⁹ M☉) trong một khối cầu 10⁶ năm ánh sáng, nhưng đo được khoảng 1.000 km/s. Năm 1937, với độ phân tán 700 km/s và 1.000 thiên hà trong bán kính 2 × 10⁶ năm ánh sáng, ông tìm cận dưới khối lượng cụm là 4,5 × 10¹³ M☉, tương ứng tỉ số khối lượng trên độ sáng khoảng 500 (đơn vị Mặt Trời). Do dùng hằng số Hubble quá lớn, kết quả bị phóng đại khoảng 8,3 lần, nhưng tỉ số sau khi sửa vẫn rất cao.</p><p>Bằng chứng thuyết phục nhất về sự tách rời giữa khối lượng và vật chất thường đến từ Bullet Cluster (1E 0657-558, z = 0,296). Clowe và cộng sự (2006) cho thấy khi hai cụm đâm xuyên nhau, khí nóng phát tia X (phần lớn khối lượng baryon) bị chậm lại ở giữa, còn các thiên hà đi tiếp; bản đồ thấu kính yếu chỉ ra khối lượng toàn phần nằm theo các thiên hà, lệch khỏi khí khoảng 8σ. Họ lập luận rằng sửa luật hấp dẫn khó giải thích được độ lệch này, nên phần lớn vật chất của hệ là vật chất tối không va chạm.</p><p>Cũng cần thận trọng: NASA báo cáo ở cụm Abell 520 một “lõi vật chất tối” nằm cạnh khí nóng, nơi ít thiên hà — kết quả này chưa khớp gọn với dự đoán đơn giản và vẫn được thảo luận.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Abell 1689: cụm thiên hà là thấu kính khổng lồ",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001983/GSFC_20171208_Archive_e001983~medium.jpg",
+      "caption": "Cụm thiên hà Abell 1689 do Hubble chụp, với phân bố khối lượng của thấu kính hấp dẫn phủ màu tím. Các thiên hà phía sau bị kéo méo thành cung quanh rìa. Khối lượng của thấu kính gồm cả vật chất thường lẫn vật chất tối. Ảnh: NASA, ESA, E. Jullo (JPL/LAM), P. Natarajan (Yale), J.-P. Kneib (LAM) (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thấu kính hấp dẫn: cân bằng ánh sáng",
+      "html": "<p>Ánh sáng đi qua gần một khối lượng M ở khoảng cách tiếp cận b bị lệch một góc α = 4GM/(c²b) (trường yếu; gấp đôi giá trị tiên đoán của Newton). Đại lượng GM/c² có đơn vị độ dài; với Mặt Trời nó là 1,477 km.</p><h4>Ví dụ: độ lệch qua một cụm thiên hà</h4><p>Giả sử một cụm có M = 10¹⁵ M☉ (cỡ cụm giàu thiên hà) và tia sáng đi qua ở b = 500 kpc ≈ 1,54 × 10¹⁹ km. Khi đó GM/c² = 1,477 × 10¹⁵ km, α = 4 × 1,477 × 10¹⁵ / 1,54 × 10¹⁹ ≈ 3,8 × 10⁻⁴ rad. Đổi ra giây cung (1 rad = 206.265″): α ≈ <strong>79″</strong>. Đó là độ lệch cỡ phút cung, đủ để tạo cung và ảnh nhân đôi mà Hubble và Webb quan sát. Điểm mấu chốt: khối lượng suy ra từ thấu kính không phụ thuộc vào việc vật chất có sáng hay không, nên phép đo này “thấy” cả vật chất tối.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bằng chứng thứ tư: vũ trụ sơ khai",
+      "html": "<p>Theo Particle Data Group, các thăng giáng mật độ baryon lúc tái hợp (khi vũ trụ khoảng 380.000 năm tuổi, a_rec ≈ 1/1.100) chỉ cỡ 10⁻⁵. Trong vật chất thường, chúng chỉ lớn lên cùng hệ số tỉ lệ, tức khoảng 10⁻⁵ × 1.100 ≈ 10⁻² ngày nay — quá nhỏ so với các thiên hà và cụm đặc hơn môi trường hàng trăm lần mà ta thấy. Nếu có một thành phần vật chất lạnh không tương tác với ánh sáng, nó bắt đầu co cụm sớm hơn và tạo “giếng thế” để baryon rơi vào.</p><p>Số liệu Planck 2018 phù hợp bức tranh đó: mật độ vật chất tối Ωch² = 0,120 ± 0,001, vật chất thường Ωbh² = 0,0224 ± 0,0001. Tỉ số 0,120 / 0,0224 ≈ <strong>5,4</strong>: vật chất tối nhiều gấp khoảng 5,4 lần vật chất thường.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Chỉ cần sửa luật hấp dẫn là xong, không cần vật chất tối.” Các lí thuyết hấp dẫn thay thế có thể bắt chước hiệu ứng ở một số thang đo, nhưng theo Particle Data Group chúng gặp khó khăn ở thang lớn nhất và với bằng chứng như Bullet Cluster. “Vật chất tối chỉ nằm trong thiên hà.” Không: bằng chứng đến cả từ cụm thiên hà và từ CMB. “Đã tìm thấy vật chất tối bằng thấu kính.” Thấu kính đo khối lượng chứ không cho biết nó là hạt gì; bản chất vẫn chưa biết."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Đường cong quay phẳng nghĩa là M(≤ r) ∝ r; với v = 233 km/s, M(≤ 8 kpc) ≈ 1,0 × 10¹¹ M☉ và M(≤ 30 kpc) ≈ 3,8 × 10¹¹ M☉ — phần dôi ra là quầng vật chất tối.",
+        "Zwicky: 80 km/s dự kiến so với ~1.000 km/s đo được ở Coma; Bullet Cluster cho khối lượng lệch khỏi khí khoảng 8σ.",
+        "Thấu kính hấp dẫn: α = 4GM/(c²b); cụm 10¹⁵ M☉ ở b = 500 kpc bẻ ánh sáng khoảng 79″.",
+        "CMB và sự hình thành cấu trúc đòi hỏi vật chất lạnh không va chạm; Planck: vật chất tối ≈ 5,4 lần vật chất thường, bản chất chưa rõ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Bertone &amp; Hooper (2018) — A History of Dark Matter: <a href=\"https://arxiv.org/abs/1605.04909\">https://arxiv.org/abs/1605.04909</a></li><li>Clowe et al. (2006) — A direct empirical proof of the existence of dark matter: <a href=\"https://arxiv.org/abs/astro-ph/0608407\">https://arxiv.org/abs/astro-ph/0608407</a></li><li>Particle Data Group (2024) — Dark Matter review: <a href=\"https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf\">https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf</a></li><li>Planck Collaboration (2018) — Planck 2018 results. VI: <a href=\"https://arxiv.org/abs/1807.06209\">https://arxiv.org/abs/1807.06209</a></li><li>NASA Science — Dark Matter: <a href=\"https://science.nasa.gov/universe/dark-matter/\">https://science.nasa.gov/universe/dark-matter/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Bertone & Hooper — A History of Dark Matter",
+      "url": "https://arxiv.org/abs/1605.04909"
+    },
+    {
+      "label": "Clowe et al. — A direct empirical proof of the existence of dark matter",
+      "url": "https://arxiv.org/abs/astro-ph/0608407"
+    },
+    {
+      "label": "Particle Data Group — Dark Matter review (Baudis & Profumo)",
+      "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf"
+    },
+    {
+      "label": "Planck Collaboration — Planck 2018 results. VI. Cosmological parameters",
+      "url": "https://arxiv.org/abs/1807.06209"
+    },
+    {
+      "label": "NASA Science — Dark Matter",
+      "url": "https://science.nasa.gov/universe/dark-matter/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1355
+}

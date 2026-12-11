@@ -1,0 +1,129 @@
+{
+  "id": "universe-cosmology__galaxies__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao thiên hà này có cánh tay, thiên hà kia chỉ là quả bóng?",
+      "html": "<p>Ngân Hà là một cái đĩa phẳng có cánh tay xoắn và một thanh sao ở giữa. Còn M87, thiên hà khổng lồ ở cụm Xử Nữ, là một quả cầu sao mịn màng, không cánh tay, gần như không có khí. Hai vật thể cùng gọi là thiên hà, cùng gồm hàng trăm tỉ sao, nhưng nhìn qua kính thiên văn thì chẳng giống nhau chút nào.</p><p>Năm 1926, Edwin Hubble sắp xếp các thiên hà theo hình dạng thành một sơ đồ hình âm thoa. Hơn một thế kỷ sau, hình dạng vẫn là chiếc chìa khoá đầu tiên để đọc lịch sử của một thiên hà: nó nhiều hay ít khí, còn tạo sao hay đã ngừng, từng va chạm với hàng xóm hay chưa.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Đọc sơ đồ âm thoa Hubble: xoắn ốc, elip, hạt đậu (lenticular) và vô định hình khác nhau ở đâu.",
+        "Thiên hà xoắn ốc có những thành phần nào, và Mặt Trời quay quanh tâm Ngân Hà mất bao lâu (tính được bằng máy tính).",
+        "Số hiệu E của thiên hà elip nghĩa là gì và vì sao nó phụ thuộc góc nhìn.",
+        "Hình dạng gợi ý điều gì về khí, sao trẻ và những vụ va chạm, và đâu là chỗ sơ đồ dễ bị hiểu sai."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sơ đồ âm thoa của Hubble",
+      "html": "<p>Hubble chia thiên hà “bình thường” thành ba họ dựa trên vẻ ngoài: <strong>elip</strong> ở cán âm thoa, <strong>xoắn ốc</strong> ở hai nhánh (nhánh trên là xoắn ốc thường, nhánh dưới là xoắn ốc có thanh), còn <strong>hạt đậu</strong> (lenticular, ký hiệu S0) nằm ngay chỗ cán nối với hai nhánh. Những thiên hà không vào khuôn nào được xếp riêng là <strong>vô định hình</strong> (irregular).</p><p>Elip và hạt đậu hay được gọi chung là “kiểu sớm” (early-type), xoắn ốc và vô định hình là “kiểu muộn” (late-type). Đây chỉ là tên lịch sử; xem tiếp phần hiểu nhầm bên dưới để thấy vì sao nó dễ gây lầm lẫn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thiên hà xoắn ốc: đĩa, thanh và cánh tay",
+      "html": "<p>Thiên hà xoắn ốc có một đĩa phẳng chứa khí, bụi và nhiều sao trẻ, một phần phình ở giữa gọi là bầu (bulge), và các cánh tay xoắn nơi khí tập trung và sao trẻ xanh sáng ra đời. Chữ a, b, c trong Sa, Sb, Sc xếp theo độ trội của bầu và độ cuộn của cánh tay: Sa có bầu lớn, cánh tay cuộn chặt; Sc có bầu nhỏ, cánh tay mở và lốm đốm. Theo NASA, khoảng hai phần ba thiên hà xoắn ốc có thanh sao ở giữa (loại SB), trong đó có Ngân Hà và Tiên Nữ.</p><p>Điều làm đĩa phẳng giữ được hình dạng là chuyển động quay có trật tự. Ta tính thử với số liệu của Ngân Hà. Theo Bland-Hawthorn và Gerhard (2016), Mặt Trời cách tâm R = 8,2 ± 0,1 kpc và chuyển động quanh tâm với tốc độ v ≈ 248 ± 3 km/s. Một kiloparsec bằng 3,0857 × 10¹⁶ km, nên R = 8,2 × 3,0857 × 10¹⁶ ≈ 2,53 × 10¹⁷ km. Chu vi quỹ đạo gần tròn là 2πR ≈ 1,59 × 10¹⁸ km. Chia cho v: T = 1,59 × 10¹⁸ ÷ 248 ≈ 6,4 × 10¹⁵ s. Một triệu năm có khoảng 3,156 × 10¹³ s, nên T ≈ <strong>203 triệu năm</strong>. Từ khi ra đời cách đây 4,6 tỉ năm, Mặt Trời mới đi quanh tâm cỡ 20 vòng.</p><p>Hãy thử đổi tốc độ trong thanh trượt dưới đây: chu kỳ T (triệu năm) = 2πR ÷ v, với R = 8,2 kpc cố định.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Chu kỳ quỹ đạo của Mặt Trời quanh tâm Ngân Hà theo tốc độ v (km/s), R = 8,2 kpc: f(x) = T, đơn vị triệu năm",
+      "sliderMin": 150,
+      "sliderMax": 300,
+      "sliderStep": 1,
+      "sliderFormula": "50378/x",
+      "sliderLabel": "Tốc độ quỹ đạo v (km/s) → chu kỳ T",
+      "sliderUnit": "triệu năm"
+    },
+    {
+      "type": "image",
+      "title": "Thiên hà xoắn ốc Whirlpool (M51)",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA04230/PIA04230~small.jpg",
+      "caption": "Thiên hà xoắn ốc Whirlpool (M51) qua Kính thiên văn Hubble: cánh tay xoắn đầy bụi và sao trẻ. Ảnh: NASA và Hubble Heritage Team (STScI/AURA) (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thiên hà elip và thiên hà hạt đậu",
+      "html": "<p>Thiên hà elip trông như một quả bóng sao mịn: gần như không có bụi hay khí lạnh, hầu như không còn sao mới sinh, và ánh sáng của nó do các sao già, đỏ chi phối. Nhãn E0 đến E7 đo độ dẹt: số hiệu n = 10 × (1 − b/a), với a và b là bán trục dài và ngắn của hình elip trên bầu trời. E0 gần tròn, E7 dẹt nhất. Ví dụ, nếu b/a = 0,6 thì n = 10 × 0,4 = 4, tức E4.</p><p>Nhưng đây là độ dẹt <em>nhìn thấy</em> trên bầu trời, không phải hình dạng thật: một thiên hà thực ra dẹt có thể trông như E0 nếu ta nhìn thẳng vào “trục” của nó. Hãy kéo thanh trượt để thấy số hiệu E thay đổi theo tỉ lệ b/a.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Số hiệu E của thiên hà elip theo tỉ lệ b/a: f(x) = n = 10 × (1 − b/a)",
+      "sliderMin": 0.3,
+      "sliderMax": 1,
+      "sliderStep": 0.05,
+      "sliderFormula": "10*(1-x)",
+      "sliderLabel": "Tỉ lệ b/a (x) → số hiệu E",
+      "sliderUnit": ""
+    },
+    {
+      "type": "image",
+      "title": "M87, thiên hà elip khổng lồ",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA23122/PIA23122~medium.jpg",
+      "caption": "M87, thiên hà elip khổng lồ ở cụm Xử Nữ, chụp bằng kính Spitzer trong hồng ngoại: một khối sao mịn, không cánh tay. Ảnh: NASA/JPL-Caltech/IPAC/Event Horizon Telescope Collaboration (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thiên hà hạt đậu và thiên hà vô định hình",
+      "html": "<p>Thiên hà <strong>hạt đậu</strong> có bầu và đĩa như thiên hà xoắn ốc nhưng không có cánh tay; giống thiên hà elip, chúng ít khí và gần như không còn sinh sao. Hubble ban đầu chỉ đặt chúng ra như một giả thuyết cho khớp sơ đồ, sau này người ta tìm thấy chúng thật.</p><p>Thiên hà <strong>vô định hình</strong> thì không có cấu trúc đều đặn. Nhiều thiên hà thuộc loại này, như hai Đám mây Magellan, còn nhiều khí và sao trẻ. Theo NASA, các thiên hà vô định hình lùn có khối lượng từ khoảng 100 triệu đến 10 tỉ lần khối lượng Mặt Trời, so với cỡ 5 × 10¹⁰ lần khối lượng Mặt Trời dưới dạng sao của Ngân Hà.</p><p>Về số lượng, bức tranh phụ thuộc cách đếm: trong các thiên hà sáng, thiên hà elip ít phổ biến hơn xoắn ốc; nhưng nếu tính cả thiên hà lùn mờ, thì thiên hà elip lùn lại là loại đông nhất vũ trụ.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hình dạng kể gì về lịch sử?",
+      "html": "<p>Thiên hà xoắn ốc và vô định hình còn nhiều khí và đang tạo sao nên có màu hơi xanh; elip và hạt đậu đã “nguội”, đầy sao già đỏ. Đó là lý do hình dạng thường đi cùng tuổi sao và lượng khí. Va chạm giữa các thiên hà là một trong những cơ chế làm thay đổi hình dạng, và ngay Ngân Hà cũng không nằm ngoài chuyện này: dựa trên dữ liệu Hubble và Gaia, Sawala cùng cộng sự (2025) ước tính chỉ khoảng 50% khả năng Ngân Hà và Tiên Nữ va chạm trong 10 tỉ năm tới, thấp hơn nhiều so với niềm tin “gần như chắc chắn” thấy trong phân tích năm 2012. Độ bất định lớn nhất nằm ở chuyển động ngang của Tiên Nữ, nên kết luận vẫn còn bỏ ngỏ.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Sơ đồ âm thoa cho thấy thiên hà tiến hoá từ elip sang xoắn ốc (hoặc ngược lại).” Hubble đã dặn tránh hàm ý thời gian: đó là sơ đồ phân loại theo hình dạng, và tiến hoá thật phức tạp hơn nhiều. “Kiểu sớm là thiên hà trẻ hơn.” Không phải: “sớm” và “muộn” chỉ là tên lịch sử. “E0 là thiên hà hình cầu.” Chưa chắc: E0 chỉ nghĩa là nó trông tròn trên bầu trời. “Thiên hà elip luôn khổng lồ.” Cũng không: elip lùn nhỏ và nhẹ hơn nhiều, vậy mà lại là loại đông nhất về số lượng."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Sơ đồ âm thoa Hubble (1926) phân loại theo hình dạng: elip, hạt đậu (S0), xoắn ốc (có hoặc không có thanh) và vô định hình; đây không phải chuỗi tiến hoá.",
+        "Thiên hà xoắn ốc có đĩa, bầu và cánh tay chứa khí, bụi, sao trẻ; Mặt Trời mất khoảng 203 triệu năm để đi một vòng quanh tâm Ngân Hà (T = 2πR/v).",
+        "Số hiệu E = 10(1 − b/a) chỉ độ dẹt nhìn thấy trên bầu trời, phụ thuộc góc nhìn.",
+        "Elip và hạt đậu ít khí, sao già; xoắn ốc và vô định hình nhiều khí, sao trẻ; kết quả mô phỏng 2025 cho thấy số phận va chạm Ngân Hà – Tiên Nữ chỉ khoảng 50% trong 10 tỉ năm."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA Science — Galaxy types: <a href=\"https://science.nasa.gov/universe/galaxies/types/\">https://science.nasa.gov/universe/galaxies/types/</a></li><li>Penn State (Astro 801) — Hubble's Tuning Fork and Galaxy Classification: <a href=\"https://courses.ems.psu.edu/astro801/node/1938\">https://courses.ems.psu.edu/astro801/node/1938</a></li><li>Bland-Hawthorn &amp; Gerhard 2016, The Galaxy in Context: <a href=\"https://arxiv.org/abs/1602.07702\">https://arxiv.org/abs/1602.07702</a></li><li>ESA/Hubble — Hubble and Gaia revisit fate of our galaxy (heic2508): <a href=\"https://esahubble.org/news/heic2508/\">https://esahubble.org/news/heic2508/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA Science — Galaxy types",
+      "url": "https://science.nasa.gov/universe/galaxies/types/"
+    },
+    {
+      "label": "Penn State (Astro 801) — Hubble's Tuning Fork and Galaxy Classification",
+      "url": "https://courses.ems.psu.edu/astro801/node/1938"
+    },
+    {
+      "label": "Bland-Hawthorn & Gerhard 2016, The Galaxy in Context",
+      "url": "https://arxiv.org/abs/1602.07702"
+    },
+    {
+      "label": "ESA/Hubble — Hubble and Gaia revisit fate of our galaxy (heic2508)",
+      "url": "https://esahubble.org/news/heic2508/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1330
+}

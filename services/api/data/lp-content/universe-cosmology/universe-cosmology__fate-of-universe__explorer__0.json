@@ -1,0 +1,145 @@
+{
+  "id": "universe-cosmology__fate-of-universe__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ba mươi phút cuối cùng của Trái Đất",
+      "html": "<p>Trong một kịch bản được tính toán nghiêm túc năm 2003, Trái Đất sẽ nổ tung chỉ <strong>30 phút</strong> trước khi vũ trụ kết thúc, Hệ Mặt Trời mất liên kết 3 tháng trước đó, và nguyên tử bị xé rời trong khoảng 10⁻¹⁹ giây cuối cùng. Đó là “Big Rip” (xé toạc lớn), một trong hai kịch bản cực đoan cho số phận vũ trụ; kịch bản kia là “Big Freeze” (đóng băng lớn), êm ái và dài hơn nhiều.</p><p>Hai kịch bản đối lập này khác nhau chủ yếu ở một tham số: <strong>phương trình trạng thái w</strong> của năng lượng tối. Bài này đi từ ý niệm đến phép tính: vì sao w quyết định mọi thứ, ước lượng thời gian tới Big Rip, và bức tranh Big Freeze qua các mốc thời gian dài.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vì sao w của năng lượng tối quyết định số phận vũ trụ (giãn mãi, xé toạc hay đổi chiều).",
+        "Công thức ước lượng thời gian tới Big Rip và tự tính với w khác nhau.",
+        "Dòng thời gian Big Freeze theo thang loga: sao, thiên hà, hố đen.",
+        "Vì sao dữ liệu hiện nay chưa cho phép khẳng định số phận cuối cùng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "w quyết định số phận",
+      "html": "<p>Năng lượng tối có áp suất p = wρc². Sau <strong>Vụ nổ lớn</strong>, vũ trụ được hãm bởi vật chất, rồi gia tốc nhờ năng lượng tối. Bằng ngôn ngữ của <strong>Vũ Trụ Học</strong>, ta phân loại như sau:</p><ul><li><strong>−1 ≤ w &lt; −1/3:</strong> giãn nở nhanh dần, mãi mãi. Với w = −1 (hằng số vũ trụ) mật độ năng lượng tối không đổi, vũ trụ tiến tới giãn theo hàm mũ.</li><li><strong>w &lt; −1 (“phantom”):</strong> mật độ năng lượng tối <em>tăng</em> theo thời gian và hệ số tỉ lệ đạt vô cực sau thời gian hữu hạn: Big Rip.</li><li>Nếu w <em>thay đổi</em> theo thời gian, mọi kết luận trên chỉ đúng cho giai đoạn w giữ nguyên dạng.</li></ul><p>Phép đo hiện nay nằm sát biên giới giữa hai vùng đầu. Planck 2018 kết hợp siêu tân tinh và dao động âm baryon cho w = −1,03 ± 0,03; riêng siêu tân tinh Pantheon+ cho w = −0,90 ± 0,14. Cả hai tương thích với −1, nhưng không loại trừ w hơi dưới −1.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ước lượng thời gian tới Big Rip",
+      "html": "<p>Với w không đổi và w &lt; −1, bỏ qua vật chất ở thời kỳ muộn, Caldwell và cộng sự (2003) tìm được thời gian còn lại tới lúc hệ số tỉ lệ phân kỳ: t<sub>rip</sub> − t₀ ≈ (2/3) × 1/|1 + w| × 1/H₀ × 1/√(1 − Ω<sub>m</sub>). Ví dụ trong bài báo: w = −3/2, H₀ = 70 km/s/Mpc cho khoảng 22 tỉ năm.</p><p>Hãy tính lại với thông số Planck 2018 (H₀ = 67,4 km/s/Mpc, Ω<sub>m</sub> = 0,315). Thời gian Hubble 1/H₀ ≈ 14,51 tỉ năm và 1/√(1 − 0,315) = 1/0,8276 = 1,208. Với w = −1,1: (2/3) × (1/0,1) × 14,51 × 1,208 ≈ <strong>117 tỉ năm</strong>. Với w = −1,03 (giá trị trung tâm Planck + SN + BAO): ≈ <strong>390 tỉ năm</strong>. Khi w càng sát −1, Big Rip càng xa; ở w = −1 đúng thì không xảy ra. Đây là ước lượng thô: công thức bỏ qua vật chất, và mọi giá trị chỉ có nghĩa nếu w không đổi.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Thời gian còn lại tới Big Rip (tỉ năm) theo w, công thức Caldwell (H₀ = 67,4; Ω_m = 0,315)",
+      "sliderMin": -1.5,
+      "sliderMax": -1.02,
+      "sliderStep": 0.01,
+      "sliderFormula": "11.685/Math.abs(1+x)",
+      "sliderLabel": "w =",
+      "sliderUnit": "tỉ năm"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khi nào cấu trúc bị xé? Dòng thời gian của Big Rip",
+      "html": "<p>Với w = −3/2, bảng của Caldwell cho thấy cụm thiên hà bị xé khoảng 1 tỉ năm trước điểm cuối, Ngân Hà khoảng 60 triệu năm trước, hệ Mặt Trời 3 tháng trước, Trái Đất nổ tung 30 phút trước, nguyên tử tách ra 10⁻¹⁹ giây trước. Cấu trúc càng chặt thì bị xé càng muộn, vì lực liên kết càng lớn mới thắng được sự đẩy phantom.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Cụm thiên hà Abell 1689: cấu trúc liên kết hấp dẫn lớn nhất",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA13339/PIA13339~medium.jpg",
+      "caption": "Vùng trong của cụm thiên hà Abell 1689, cách khoảng 2,2 tỉ năm ánh sáng; trường hấp dẫn của cụm bẻ cong ánh sáng các thiên hà phía sau thành những cung sáng. Trong kịch bản Big Rip, những cụm như thế là cấu trúc đầu tiên bị xé. Ảnh: NASA/ESA/JPL-Caltech/Yale/CNRS (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Big Freeze: kịch bản chủ đạo và các mốc thời gian",
+      "html": "<p>Nếu w = −1 và hằng số, vũ trụ giãn mãi; các thiên hà bị hấp dẫn giữ lại (như Nhóm Địa Phương) giữ nguyên, còn mọi thứ ngoài khoảng cách Hubble giới hạn c/H<sub>Λ</sub> (với H<sub>Λ</sub> = H₀√Ω<sub>Λ</sub> ≈ 55,8 km/s/Mpc, tức c/H<sub>Λ</sub> ≈ 17,5 tỉ năm ánh sáng) dần biến mất khỏi tầm nhìn vĩnh viễn. Adams và Laughlin (1997) phác thảo diễn biến bên trong thiên hà theo log<sub>10</sub> của số năm (kí hiệu η): khí liên sao cạn quanh η = 12–13; sao lùn đỏ nhẹ nhất cạn nhiên liệu quanh η = 13; nếu proton phân rã với tuổi thọ 10³⁷ năm thì hành tinh tan rã quanh η = 38; hố đen cỡ 10⁶ khối lượng Mặt Trời bay hơi bằng bức xạ Hawking quanh η = 83 và hố đen cỡ cả thiên hà quanh η = 98.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Các mốc thời gian của Big Freeze, log₁₀(năm) — Adams & Laughlin 1997 (ước lượng)",
+      "caption": "Nguồn: Adams & Laughlin 1997 (arXiv:astro-ph/9701131): tuổi vũ trụ hiện nay η ≈ 10; sao lùn đỏ nhẹ nhất cạn nhiên liệu η ≈ 13; hành tinh tan rã do phân rã proton η ≈ 38 (giả thiết tuổi thọ proton 10³⁷ năm, chưa quan sát được); hố đen 10⁶ M☉ bay hơi η ≈ 83; hố đen cỡ thiên hà (10¹¹ M☉) η ≈ 98.",
+      "chartData": [
+        {
+          "x": "Tuổi vũ trụ hiện nay",
+          "y": 10.1
+        },
+        {
+          "x": "Sao lùn đỏ nhẹ nhất tắt",
+          "y": 13
+        },
+        {
+          "x": "Hành tinh tan rã (nếu proton phân rã)",
+          "y": 38
+        },
+        {
+          "x": "Hố đen 10⁶ M☉ bay hơi",
+          "y": 83
+        },
+        {
+          "x": "Hố đen cỡ thiên hà bay hơi",
+          "y": 98
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao chưa thể chốt số phận",
+      "html": "<p><strong>Tham số hoá CPL không cho phép ngoại suy.</strong> Khảo sát DESI DR2 (2025), kết hợp CMB và siêu tân tinh, ưa chuộng mô hình w(a) = w₀ + w<sub>a</sub>(1 − a) hơn hằng số vũ trụ ở mức 2,8σ–4,2σ tuỳ tập siêu tân tinh, nhưng chưa vượt ngưỡng 5σ. Giả sử bộ DESY5: w₀ = −0,752 và w<sub>a</sub> = −0,86. Phương trình tuyến tính này cho w = −1 tại z ≈ 0,40 và, nếu ngoại suy mù quáng tới a = 2 (vũ trụ lớn gấp đôi), w = −0,752 + 0,86 = +0,108, tức không còn gia tốc. Kết luận đó vô nghĩa vì công thức chỉ là cách khớp dữ liệu ở a ≤ 1. Vì vậy dữ liệu hiện nay chưa nói được năng lượng tối sẽ mạnh lên hay yếu đi trong tương lai.</p><p>Về nguyên tắc, nếu năng lượng tối suy yếu thì sự giãn nở có thể chậm lại, và kịch bản co lại quay trở lại; nếu nó mạnh lên theo kiểu phantom thì có Big Rip. Hiện chưa có dữ liệu ủng hộ hai khả năng này; hằng số vũ trụ (Big Freeze) vẫn là kịch bản khớp đơn giản nhất.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "(1) “Big Rip sẽ xảy ra sớm.” Với w trong khoảng dữ liệu cho phép, thời gian tới Big Rip là hàng trăm tỉ năm hoặc không bao giờ. (2) “Big Freeze nghĩa là vũ trụ đóng băng ở vài độ K.” Nhiệt độ tiếp tục giảm theo giãn nở; ‘đóng băng’ chỉ ý rằng nó tiến tới rất sát độ không tuyệt đối. (3) “Các mốc 10³⁸ hay 10⁹⁸ năm là dự đoán chắc chắn.” Chúng phụ thuộc giả thiết chưa kiểm chứng (phân rã proton, vật lý hố đen); với tuổi vũ trụ chỉ 1,38 × 10¹⁰ năm, đó là ngoại suy rất xa. (4) “DESI đã chứng minh năng lượng tối tiến hoá.” Chưa; đó mới là gợi ý."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Số phận vũ trụ phụ thuộc w của năng lượng tối: w = −1 giãn mãi (Big Freeze), w < −1 dẫn tới Big Rip, và w biến thiên có thể thay đổi cả hai.",
+        "Công thức Caldwell: t_rip − t₀ ≈ (2/3)(1/|1+w|)(1/H₀)/√(1−Ω_m); với Planck, w = −1,1 cho ≈ 117 tỉ năm, w = −1,03 cho ≈ 390 tỉ năm.",
+        "Planck + SN + BAO cho w = −1,03 ± 0,03 và Pantheon+ cho w = −0,90 ± 0,14: tương thích với hằng số vũ trụ, chưa loại Big Rip.",
+        "Theo Adams & Laughlin: sao lùn đỏ tắt quanh 10¹³ năm, hố đen thiên hà bay hơi quanh 10⁹⁸ năm.",
+        "Gợi ý của DESI về năng lượng tối tiến hoá (2,8–4,2σ) chưa thể ngoại suy thành tiên đoán về tương lai xa."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Caldwell, Kamionkowski, Weinberg 2003, Phantom Energy and Cosmic Doomsday: <a href=\"https://arxiv.org/abs/astro-ph/0302506\">https://arxiv.org/abs/astro-ph/0302506</a></li><li>Adams và Laughlin 1997, A Dying Universe: <a href=\"https://arxiv.org/abs/astro-ph/9701131\">https://arxiv.org/abs/astro-ph/9701131</a></li><li>Planck Collaboration 2018 VI: <a href=\"https://arxiv.org/abs/1807.06209\">https://arxiv.org/abs/1807.06209</a></li><li>DESI Collaboration 2025, DR2 BAO: <a href=\"https://arxiv.org/abs/2503.14738\">https://arxiv.org/abs/2503.14738</a></li><li>Brout và cộng sự 2022, Pantheon+: <a href=\"https://arxiv.org/abs/2202.04077\">https://arxiv.org/abs/2202.04077</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Caldwell, Kamionkowski, Weinberg 2003, Phantom Energy and Cosmic Doomsday",
+      "url": "https://arxiv.org/abs/astro-ph/0302506"
+    },
+    {
+      "label": "Adams và Laughlin 1997, A Dying Universe",
+      "url": "https://arxiv.org/abs/astro-ph/9701131"
+    },
+    {
+      "label": "Planck Collaboration 2018 VI",
+      "url": "https://arxiv.org/abs/1807.06209"
+    },
+    {
+      "label": "DESI Collaboration 2025, DR2 BAO",
+      "url": "https://arxiv.org/abs/2503.14738"
+    },
+    {
+      "label": "Brout và cộng sự 2022, Pantheon+",
+      "url": "https://arxiv.org/abs/2202.04077"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1294
+}

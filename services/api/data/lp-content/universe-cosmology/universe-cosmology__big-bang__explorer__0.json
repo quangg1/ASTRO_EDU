@@ -1,0 +1,144 @@
+{
+  "id": "universe-cosmology__big-bang__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một cuốn lịch nhiệt độ",
+      "html": "<p>Lịch sử sớm của vũ trụ có thể đọc như một cuốn lịch có cột nhiệt độ: sau 1 giây khoảng 10 tỉ độ C; sau vài phút, đủ nguội để hạt nhân bền vững hình thành; sau khoảng 380.000 năm, đủ nguội để nguyên tử hình thành và ánh sáng tự do thoát ra. Bài này nối ba mốc ấy bằng những phép tính bạn làm được trên máy tính, và nói rõ điểm nào đã được kiểm chứng, điểm nào còn tranh cãi.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Dịch chuyển về đỏ liên hệ với nhiệt độ và kích thước vũ trụ ra sao: T = T₀(1 + z).",
+        "Dùng quy tắc T ≈ 10¹⁰ K / √t và tỉ lệ nơtron : prôtôn để tính ra khoảng 25% heli theo khối lượng.",
+        "Hiđrô trung hoà hình thành lúc nào và vì sao ánh sáng nền vi sóng (CMB) xuất hiện.",
+        "Những chỗ còn mở: căng thẳng Hubble và “bài toán lithi”."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Dịch chuyển về đỏ và nhiệt độ",
+      "html": "<p><strong>Dịch chuyển về đỏ</strong> (redshift) z đo mức ánh sáng bị kéo dài trong lúc vũ trụ giãn: 1 + z = λ<sub>nhận</sub> ÷ λ<sub>phát</sub> = a<sub>nay</sub> ÷ a<sub>lúc phát</sub>, với a là hệ số tỉ lệ của vũ trụ. Với thiên hà ở gần (z nhỏ), v ≈ cz. Ví dụ: một thiên hà có z = 0,01 chạy với tốc độ 0,01 × 299.792 ≈ 2.998 km/s; theo định luật Hubble d = v/H<sub>0</sub>, khoảng cách là 2.998 ÷ 67,4 ≈ 44,5 Mpc nếu H<sub>0</sub> = 67,4 (Planck) nhưng 2.998 ÷ 73,04 ≈ 41,0 Mpc nếu H<sub>0</sub> = 73,04 (SH0ES): chênh khoảng 8% chỉ vì chọn hằng số Hubble.</p><p>Điều thú vị là bức xạ nền cũng bị kéo giãn như vậy. Nhiệt độ của một khí photon vật đen giảm tỉ lệ nghịch với a, nên T(z) = T<sub>0</sub>(1 + z), với T<sub>0</sub> = 2,7255 K hiện nay (Fixsen 2009 cho 2,72548 ± 0,00057 K). Planck cho thời điểm photon tách khỏi vật chất tại z<sub>*</sub> ≈ 1090. Do đó T = 2,7255 × 1.090,8 ≈ <strong>2.973 K</strong>. Theo định luật Wien, bước sóng đỉnh khi đó là 2,898 × 10⁻³ m·K ÷ 2.973 K ≈ 975 nm (hồng ngoại gần), còn hôm nay là 2,898 × 10⁻³ ÷ 2,7255 ≈ 1,06 mm, đúng bằng 1.090 lần dài hơn.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Nhiệt độ của bức xạ nền vi sóng theo độ dịch chuyển về đỏ z (x = z): f(x) = T = 2,7255 × (1 + z), đơn vị K",
+      "sliderMin": 0,
+      "sliderMax": 1100,
+      "sliderStep": 10,
+      "sliderFormula": "2.7255*(1+x)",
+      "sliderLabel": "Độ dịch chuyển về đỏ z → nhiệt độ T",
+      "sliderUnit": "K"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Những phút đầu tiên: từ nơtron đến heli",
+      "html": "<p>Khi bức xạ chi phối vũ trụ, nhiệt độ giảm theo căn bậc hai của thời gian: T ≈ 10¹⁰ K ÷ √(t/1 s). Quy tắc xấp xỉ này khớp với con số NASA đưa ra: sau 1 giây, khoảng 10 tỉ độ C. Tại t = 180 s, T ≈ 10¹⁰ ÷ √180 ≈ 7,5 × 10⁸ K, tức năng lượng nhiệt k<sub>B</sub>T ≈ 64 keV, đúng vào cửa sổ 60–70 keV khi các hạt nhân nhẹ bắt đầu sống sót.</p><p>Vì sao phải đợi đến lúc đó, trong khi deuteri chỉ cần 2,2 MeV để bị bẻ gãy? Vì mỗi hạt nhân đi cùng hàng tỉ photon: ngay cả khi k<sub>B</sub>T còn thấp hơn nhiều so với 2,2 MeV, đuôi năng lượng cao của photon vẫn đủ phá deuteri mới sinh, cho đến khi T xuống khoảng dưới 100 keV. Khi cửa mở, gần như mọi nơtron còn lại gom vào heli-4.</p><p>Số nơtron quyết định lượng heli. Tỉ lệ nơtron : prôtôn đóng băng ở khoảng 1/6, rồi nơtron tự do phân rã trong lúc chờ nên còn khoảng <strong>1/7</strong> khi deuteri hình thành. Cứ 14 prôtôn có 2 nơtron; 2 nơtron cộng 2 prôtôn tạo thành một hạt nhân heli-4, còn lại 12 prôtôn. Phần khối lượng heli là Y<sub>p</sub> = 2(n/p) ÷ (1 + n/p) = (2/7) ÷ (8/7) = 0,25. Tính toán chi tiết dùng mật độ baryon của Planck cho Y<sub>p</sub> = 0,2463 ± 0,0003 (Coc, Uzan và Vangioni, 2013): chỉ lệch 1,5% so với phép tính nhẩm.</p><p>Hãy kéo thanh trượt dưới đây để xem nhiệt độ theo thời gian.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Nhiệt độ vũ trụ sớm trong thời kỳ bức xạ thống trị (x = t, giây): f(x) = T ≈ 10 ÷ √t, đơn vị 10⁹ K",
+      "sliderMin": 1,
+      "sliderMax": 1000,
+      "sliderStep": 1,
+      "sliderFormula": "10/Math.sqrt(x)",
+      "sliderLabel": "Thời gian t (giây) → nhiệt độ T",
+      "sliderUnit": "tỉ K"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hiđrô, heli và ánh sáng nền",
+      "html": "<p>Sau nucleosynthesis nguyên thủy, vũ trụ gồm khoảng ba phần tư hiđrô và một phần tư heli theo khối lượng, cộng vết deuteri, heli-3 và lithi. Chúng vẫn bị ion hoá: electron tự do liên tục tán xạ photon nên vũ trụ đục. Chỉ khi T xuống cỡ 3.000 K (z ≈ 1090, tuổi khoảng 380.000 năm) electron mới kết hợp với hạt nhân thành nguyên tử trung hoà, photon thôi bị tán xạ và bay tự do: đó là CMB. Nhiệt độ CMB đồng đều đến mức hai vùng trời chỉ khác nhau 2,7251 K và 2,7249 K, tức chênh 0,0002 K, cỡ 7 × 10⁻⁵ về tỉ lệ (WMAP).</p>"
+    },
+    {
+      "type": "image",
+      "title": "Bản đồ CMB của vệ tinh Planck",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA16873/PIA16873~medium.jpg",
+      "caption": "Bản đồ ánh sáng nền vi sóng do vệ tinh Planck của ESA đo, in dấu lên bầu trời khi vũ trụ khoảng 370.000 năm tuổi. Các đốm nóng và lạnh chỉ lệch nhau cỡ 0,0002 K. Ảnh: ESA và Planck Collaboration (qua thư viện ảnh NASA/JPL-Caltech).",
+      "imageWidthPct": 75
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Chỗ còn mở: căng thẳng Hubble và bài toán lithi",
+      "html": "<p><strong>Căng thẳng Hubble.</strong> Planck 2018 cho H<sub>0</sub> = 67,4 ± 0,5 km/s/Mpc trong mô hình ΛCDM phẳng. Dữ liệu DESI DR2 kết hợp với BBN và thang góc θ* cho 68,45 ± 0,47. Ngược lại, phép đo thang khoảng cách SH0ES (Cepheid và siêu tân tinh) cho 73,04 ± 1,04, lệch “5σ” so với Planck theo chính nhóm này. Freedman và cộng sự (2024), dùng JWST, thu được 70,39 ± 1,22 (thống kê) ± 1,33 (hệ thống) ± 0,70 (mẫu siêu tân tinh) và cho rằng kết quả phù hợp với ΛCDM. Nguyên nhân (sai số hệ thống hay vật lý mới) chưa ngã ngũ.</p><p><strong>Bài toán lithi.</strong> Deuteri và heli khớp tốt giữa lý thuyết và quan sát, nhưng lithi-7 dự đoán 4,89 (+0,41/−0,39) × 10⁻¹⁰ so với hạt nhân hiđrô, gấp khoảng 3 lần giá trị đo ở các sao quầng cổ. Chưa rõ đó là vật lý hạt nhân còn thiếu, tiến hoá của lithi trong sao, hay vật lý mới.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Hằng số Hubble H₀ theo từng phép đo (km/s/Mpc) — Planck 2018, DESI DR2, JWST (Freedman 2024), SH0ES (2022)",
+      "caption": "Nguồn: Planck 2018 VI (arXiv:1807.06209); DESI DR2 BAO+BBN+θ* (arXiv:2503.14738); Freedman et al. 2024 (arXiv:2408.06153); Riess et al. 2022 (arXiv:2112.04510). Giá trị trung tâm, chưa vẽ sai số.",
+      "chartData": [
+        {
+          "x": "Planck 2018",
+          "y": 67.4
+        },
+        {
+          "x": "DESI DR2 + BBN + θ*",
+          "y": 68.45
+        },
+        {
+          "x": "JWST TRGB (Freedman 2024)",
+          "y": 70.39
+        },
+        {
+          "x": "SH0ES (2022)",
+          "y": 73.04
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Vụ nổ lớn tạo ra mọi nguyên tố.” Không: nó chỉ tạo hiđrô, heli và vết lithi; các nguyên tố nặng hơn (cacbon, ôxi, sắt…) hình thành trong sao. “Dịch chuyển về đỏ là hiệu ứng Doppler của thiên hà chạy trong không gian.” Với z lớn thì không: ánh sáng bị kéo dài vì chính không gian giãn ra. “CMB đến từ một nơi xa xôi nào đó.” Không: nó đến từ mọi hướng, từ “mặt cầu” cách ta rất xa tại thời điểm tách photon; mọi nơi trong vũ trụ cũng thấy bầu trời vi sóng riêng của mình."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Dịch chuyển về đỏ: 1 + z = a_nay/a_lúc phát; nhiệt độ CMB T = 2,7255(1 + z) K, nên ở z ≈ 1090 là khoảng 2.973 K.",
+        "Thời kỳ bức xạ: T ≈ 10¹⁰ K/√(t/1 s); heli hình thành ở T ≈ 60–70 keV (t ≈ vài phút), với n/p ≈ 1/7 cho Yp ≈ 0,25 (tính chi tiết 0,2463).",
+        "Hiđrô trung hoà hình thành ở T ≈ 3.000 K, khoảng 380.000 năm tuổi; photon thoát ra thành CMB.",
+        "Căng thẳng Hubble (67–73 km/s/Mpc) và bài toán lithi (khoảng 3 lần) là hai điểm mở của mô hình."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Planck 2018 results VI. Cosmological parameters: <a href=\"https://arxiv.org/abs/1807.06209\">https://arxiv.org/abs/1807.06209</a></li><li>Coc, Uzan &amp; Vangioni, Standard Big-Bang Nucleosynthesis after Planck: <a href=\"https://arxiv.org/abs/1307.6955\">https://arxiv.org/abs/1307.6955</a></li><li>DESI DR2 Results II (BAO và hạn chế vũ trụ học): <a href=\"https://arxiv.org/abs/2503.14738\">https://arxiv.org/abs/2503.14738</a></li><li>Riess et al. 2022 (SH0ES): <a href=\"https://arxiv.org/abs/2112.04510\">https://arxiv.org/abs/2112.04510</a></li><li>NASA Science — Universe overview: <a href=\"https://science.nasa.gov/universe/overview/\">https://science.nasa.gov/universe/overview/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Planck 2018 results VI. Cosmological parameters",
+      "url": "https://arxiv.org/abs/1807.06209"
+    },
+    {
+      "label": "Coc, Uzan & Vangioni, Standard Big-Bang Nucleosynthesis after Planck",
+      "url": "https://arxiv.org/abs/1307.6955"
+    },
+    {
+      "label": "DESI DR2 Results II (BAO và hạn chế vũ trụ học)",
+      "url": "https://arxiv.org/abs/2503.14738"
+    },
+    {
+      "label": "Riess et al. 2022 (SH0ES)",
+      "url": "https://arxiv.org/abs/2112.04510"
+    },
+    {
+      "label": "NASA Science — Universe overview",
+      "url": "https://science.nasa.gov/universe/overview/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1191
+}

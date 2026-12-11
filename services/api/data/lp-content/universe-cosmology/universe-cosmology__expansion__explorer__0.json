@@ -1,0 +1,131 @@
+{
+  "id": "universe-cosmology__expansion__explorer__0",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một cây thước cho cả vũ trụ",
+      "html": "<p>Nếu tốc độ rời xa của một thiên hà tỉ lệ với khoảng cách của nó, thì chỉ cần đo tốc độ (việc dễ, nhờ ánh sáng) là suy ra được khoảng cách (việc khó). Đó chính là sức mạnh của <strong>định luật Hubble</strong>: v = H₀ × d. Nó biến mỗi quang phổ thiên hà thành một cây thước.</p><p>Nhưng cây thước ấy chỉ chính xác tới mức ta biết hệ số H₀. Hai nhóm nghiên cứu uy tín hiện cho hai giá trị khác nhau hơn 5 km/s/Mpc. Bài này đi từ phép đo dịch chuyển về đỏ tới những phép tính cụ thể, rồi tới chỗ cây thước đang gây tranh cãi.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Tính dịch chuyển về đỏ z từ bước sóng đo được và đổi sang vận tốc, khoảng cách.",
+        "Dùng định luật Hubble v = H₀d và hiểu “thời gian Hubble” 1/H₀ cùng bán kính Hubble c/H₀ nghĩa là gì.",
+        "Biết giới hạn của định luật: chỉ đúng gần đúng khi z nhỏ, và chuyển động riêng làm nhiễu các thiên hà gần.",
+        "Đọc được bức tranh hiện nay của H₀ qua nhiều phép đo, và nơi còn tranh luận."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Từ bước sóng đến vận tốc",
+      "html": "<p>Dịch chuyển về đỏ được định nghĩa là độ lệch tương đối của bước sóng: z = (λ_đo − λ_phát) / λ_phát. Một vạch hiđrô đỏ (Hα) khi phát ra có bước sóng 656,28 nm trong phòng thí nghiệm. Nếu ta thấy nó ở 670,0 nm, thì z = (670,0 − 656,28) / 656,28 ≈ 0,0209.</p><p>Với z rất nhỏ (so với 1), vận tốc rời xa gần đúng v ≈ c·z, trong đó c = 299.792 km/s là tốc độ ánh sáng. Vậy v ≈ 299.792 × 0,0209 ≈ <strong>6.270 km/s</strong>. Đây chỉ là tốc độ <em>biểu kiến</em> quy đổi từ z; ở z lớn công thức này không còn dùng được (xem bài tiếp theo về mô hình FLRW).</p><h4>Ví dụ: từ z suy ra khoảng cách</h4><p>Với H₀ = 67,4 km/s/Mpc (Planck): d = v / H₀ = 6.270 / 67,4 ≈ <strong>93 Mpc</strong> (khoảng 303 triệu năm ánh sáng). Với H₀ = 73,04 (SH0ES): d = 6.270 / 73,04 ≈ <strong>86 Mpc</strong> (khoảng 280 triệu năm ánh sáng). Cùng một quang phổ, hai giá trị H₀ cho khoảng cách chênh nhau khoảng 8%.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Tốc độ rời xa v = H₀·d theo định luật Hubble (H₀ = 67,4 km/s/Mpc; kéo để đổi khoảng cách d, đơn vị Mpc; kết quả là v tính bằng km/s)",
+      "sliderMin": 0,
+      "sliderMax": 500,
+      "sliderStep": 10,
+      "sliderFormula": "67.4 * x",
+      "sliderLabel": "Khoảng cách d",
+      "sliderUnit": "Mpc"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thời gian Hubble và bán kính Hubble",
+      "html": "<p>Đơn vị của H₀ là “1 trên thời gian”. Nghịch đảo của nó, <strong>thời gian Hubble</strong> t_H = 1/H₀, là khoảng thời gian nếu vũ trụ luôn giãn đều với tốc độ hiện nay. Đổi đơn vị cho kết quả t_H ≈ 977,8 / H₀ tỉ năm (H₀ tính bằng km/s/Mpc). Với 67,4: t_H ≈ 14,5 tỉ năm. Với 73,04: t_H ≈ 13,4 tỉ năm.</p><p>So với tuổi vũ trụ theo Planck 2018, 13,797 ± 0,023 tỉ năm, thời gian Hubble chỉ là cùng bậc độ lớn, không trùng khít. Lí do: tốc độ giãn không hề không đổi — nó bị hấp dẫn hãm lại trong nhiều tỉ năm đầu, rồi lại nhanh dần ở thời gian gần đây.</p><p>Còn <strong>bán kính Hubble</strong> c/H₀ là khoảng cách tại đó v = c theo định luật tuyến tính: 299.792 / 67,4 ≈ 4.448 Mpc, khoảng 14,5 tỉ năm ánh sáng. Thiên hà ngoài quả cầu này có “tốc độ rời xa” vượt c, nhưng điều đó không vi phạm thuyết tương đối vì không có vật nào chạy xuyên không gian nhanh hơn ánh sáng; chính khoảng không gian giữa chúng giãn ra.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn của định luật v ∝ d",
+      "html": "<p>Định luật Hubble gần như hoàn hảo khi so với dữ liệu đủ xa để chuyển động riêng của từng thiên hà (do hấp dẫn của các thiên hà lân cận kéo, cỡ vài trăm km/s) bị lấn át bởi dòng giãn nở chung, gọi là “dòng Hubble”. Với thiên hà quá gần, chuyển động riêng có thể lớn hơn cả tốc độ giãn nở, nên các thiên hà trong Nhóm Địa Phương không tuân theo v = H₀d.</p><p>Ở khoảng cách lớn thì ngược lại: z không còn nhỏ, quan hệ giữa v, z và d bị cong, vì H thay đổi theo thời gian và ánh sáng đã đi qua nhiều giai đoạn giãn nở khác nhau. Khi đó phải dùng mô hình vũ trụ học đầy đủ.</p><p>Một điểm lịch sử đáng nhớ: theo bài tổng quan của Bertone và Hooper, các phép đo của Hubble và Humason năm 1931 cho H₀ ≈ 558 km/s/Mpc, gấp hơn 8 lần giá trị ngày nay. Giá trị cao ấy phản ánh việc thang khoảng cách thời đó còn thô và về sau phải hiệu chuẩn lại nhiều lần — một ví dụ cho thấy “cây thước” này đòi hỏi hiệu chuẩn cẩn thận.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Hằng số Hubble H₀ theo từng phép đo (km/s/Mpc) — Planck 2018, DESI DR2, CCHP, SH0ES",
+      "caption": "Nguồn: Planck 2018 VI (arXiv:1807.06209, TT,TE,EE+lowE); DESI DR2 (arXiv:2503.14738, ΛCDM); Freedman et al. 2025 (arXiv:2408.06153, TRGB HST+JWST); Riess et al. 2022 (arXiv:2112.04510).",
+      "chartData": [
+        {
+          "x": "Planck 2018 (CMB)",
+          "y": 67.36
+        },
+        {
+          "x": "DESI+CMB",
+          "y": 68.17
+        },
+        {
+          "x": "DESI+BBN+θ*",
+          "y": 68.45
+        },
+        {
+          "x": "CCHP (TRGB)",
+          "y": 70.39
+        },
+        {
+          "x": "SH0ES (Cepheid)",
+          "y": 73.04
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bức tranh hiện nay và chỗ còn tranh luận",
+      "html": "<p>Biểu đồ trên gom các giá trị công bố: Planck 2018 cho 67,36 ± 0,54 (suy ra gián tiếp từ bức xạ nền, giả định mô hình ΛCDM). Khảo sát DESI năm 2025, dùng dao động âm baryon quanh 14 triệu thiên hà và quasar, cho 68,17 ± 0,28 khi kết hợp với CMB, và 68,45 ± 0,47 khi chỉ hiệu chuẩn bằng nucleosynthesis nguyên thủy và thang góc âm θ*. Nhóm CCHP thu 70,39 (sai số thống kê ± 1,22, hệ thống ± 1,33). SH0ES, dựa vào sao Cepheid, thu 73,04 ± 1,04.</p><p>Chênh lệch giữa SH0ES và dự đoán của Planck+ΛCDM được nhóm SH0ES tính ở mức khoảng 5σ — gọi là <strong>căng thẳng Hubble</strong>. Hai cách nhìn đối lập: hoặc còn sai số hệ thống chưa được kiểm soát trong thang khoảng cách (CCHP thấy giá trị thấp hơn khi dùng chỉ thị khác), hoặc mô hình ΛCDM cần vật lí mới. Hiện chưa có kết luận. Đáng chú ý, DESI cũng thấy dấu hiệu 3,1σ (kết hợp CMB) ủng hộ năng lượng tối có thể tiến hoá theo thời gian, nhưng chưa đủ để khẳng định.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Hằng số Hubble là hằng số theo thời gian.” Không đúng: nó chỉ “hằng” theo vị trí (tại một thời điểm, mọi nơi trong vũ trụ có cùng H). Theo thời gian H thay đổi; H₀ là giá trị hôm nay. Hiểu nhầm khác: “công thức v = H₀d luôn đúng”. Nó chỉ gần đúng ở z nhỏ. Và “thiên hà chạy nhanh hơn ánh sáng thì vi phạm thuyết tương đối”: sai, vì đó là không gian giãn, không phải chuyển động trong không gian."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "z = (λ_đo − λ_phát)/λ_phát; khi z nhỏ, v ≈ cz và định luật Hubble cho d = v/H₀.",
+        "Ví dụ: Hα lệch từ 656,28 nm sang 670,0 nm cho z ≈ 0,0209, v ≈ 6.270 km/s, d ≈ 93 Mpc (H₀ = 67,4) hoặc ≈ 86 Mpc (H₀ = 73,04).",
+        "1/H₀ ≈ 14,5 tỉ năm và c/H₀ ≈ 4.448 Mpc với H₀ = 67,4; thời gian Hubble khác tuổi vũ trụ (13,797 tỉ năm) vì tốc độ giãn thay đổi.",
+        "H₀ dao động từ 67,4 (CMB, DESI) tới 73,04 (SH0ES); căng thẳng Hubble khoảng 5σ vẫn chưa được giải quyết."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Planck Collaboration (2018) — Planck 2018 results. VI. Cosmological parameters: <a href=\"https://arxiv.org/abs/1807.06209\">https://arxiv.org/abs/1807.06209</a></li><li>Riess et al. (2022) — SH0ES, local value of the Hubble constant: <a href=\"https://arxiv.org/abs/2112.04510\">https://arxiv.org/abs/2112.04510</a></li><li>Freedman et al. (2025) — Chicago-Carnegie Hubble Program status report: <a href=\"https://arxiv.org/abs/2408.06153\">https://arxiv.org/abs/2408.06153</a></li><li>DESI Collaboration (2025) — DESI DR2 Results II: <a href=\"https://arxiv.org/abs/2503.14738\">https://arxiv.org/abs/2503.14738</a></li><li>Bertone &amp; Hooper (2018) — A History of Dark Matter: <a href=\"https://arxiv.org/abs/1605.04909\">https://arxiv.org/abs/1605.04909</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Planck Collaboration — Planck 2018 results. VI. Cosmological parameters",
+      "url": "https://arxiv.org/abs/1807.06209"
+    },
+    {
+      "label": "Riess et al. — SH0ES, local value of the Hubble constant",
+      "url": "https://arxiv.org/abs/2112.04510"
+    },
+    {
+      "label": "Freedman et al. — Chicago-Carnegie Hubble Program status report",
+      "url": "https://arxiv.org/abs/2408.06153"
+    },
+    {
+      "label": "DESI Collaboration — DESI DR2 Results II",
+      "url": "https://arxiv.org/abs/2503.14738"
+    },
+    {
+      "label": "Bertone & Hooper — A History of Dark Matter",
+      "url": "https://arxiv.org/abs/1605.04909"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1205
+}
