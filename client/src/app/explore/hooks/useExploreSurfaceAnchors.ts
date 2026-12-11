@@ -33,11 +33,9 @@ export function useExploreSurfaceAnchors({
     setSelectedAnchorId(urlAnchor)
   }, [urlAnchor])
 
-  // Đổi thiên thể mà địa danh không thuộc thiên thể mới → bỏ chọn.
-  useEffect(() => {
-    if (!selectedAnchorId || !anchors.length) return
-    if (!anchors.some((a) => a.id === selectedAnchorId)) setSelectedAnchorId(null)
-  }, [anchors, selectedAnchorId])
+  // Không xoá lựa chọn khi danh sách chưa khớp: lúc mở trang, Explore focus Trái Đất trước rồi mới
+  // đọc `?entity=` — danh sách của thiên thể cũ về trước sẽ xoá nhầm `?anchor=`. Lựa chọn chỉ "hiệu lực"
+  // khi có trong danh sách hiện tại (validSelected); đổi thiên thể thì useExploreShowcaseNav xoá `anchor` trên URL.
 
   const selectAnchor = useCallback(
     (anchorId: string | null) => {
