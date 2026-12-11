@@ -160,7 +160,7 @@ export default function LearningModuleView({ module }: Props) {
   const nextMod = modules.find((x) => x.order === m.order + 1)
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--color-bg-base)', position: 'relative', overflow: 'hidden', fontFamily: "'Space Grotesk', sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: 'var(--color-bg-base)', position: 'relative', overflow: 'hidden', fontFamily: 'var(--font-heading)' }}>
 
       {/* ── Keyframes + hover CSS ── */}
       <style>{`
@@ -225,12 +225,12 @@ export default function LearningModuleView({ module }: Props) {
 
       {/* ── Edge labels ── */}
       <div className="mv-edge" style={{ position: 'fixed', left: 6, top: 0, bottom: 0, display: 'flex', alignItems: 'center', pointerEvents: 'none', zIndex: 2 }}>
-        <span style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', color: '#263042', whiteSpace: 'nowrap', textTransform: 'uppercase' }}>
+        <span style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', color: '#263042', whiteSpace: 'nowrap', textTransform: 'uppercase' }}>
           COSMOLEARN · V2.6 · MODULE / {ord} IN
         </span>
       </div>
       <div className="mv-edge" style={{ position: 'fixed', right: 6, top: 0, bottom: 0, display: 'flex', alignItems: 'center', pointerEvents: 'none', zIndex: 2 }}>
-        <span style={{ writingMode: 'vertical-rl', fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', color: '#263042', whiteSpace: 'nowrap', textTransform: 'uppercase' }}>
+        <span style={{ writingMode: 'vertical-rl', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', color: '#263042', whiteSpace: 'nowrap', textTransform: 'uppercase' }}>
           Lat 21.0285° N — Lon 105.8542° E — Alt 12m
         </span>
       </div>
@@ -243,7 +243,7 @@ export default function LearningModuleView({ module }: Props) {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 44, fontFamily: "'JetBrains Mono',monospace", fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase' }}
+          style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 44, fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase' }}
         >
           <Link
             href="/tutorial"
@@ -268,7 +268,7 @@ export default function LearningModuleView({ module }: Props) {
           style={{ marginBottom: 36 }}
         >
           {/* Eyebrow */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 22, fontFamily: "'JetBrains Mono',monospace", fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: ac }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 22, fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: ac }}>
             <span style={{ width: 22, height: 1, background: ac, display: 'inline-block', boxShadow: `0 0 4px ${ac}` }} />
             Module {ord}
           </div>
@@ -292,13 +292,13 @@ export default function LearningModuleView({ module }: Props) {
             <div style={{ flex: 1, paddingTop: 6 }}>
               <h1 className="mv-title" style={{
                 fontSize: 'clamp(32px,5vw,54px)',
-                fontFamily: "'Space Grotesk',sans-serif",
+                fontFamily: 'var(--font-heading)',
                 fontWeight: 600, lineHeight: 1.1, letterSpacing: '-0.025em',
                 color: 'var(--color-text-primary)', margin: '0 0 10px',
               }}>
                 <TitleDisplay titleVi={m.titleVi} accentColor={ac} />
               </h1>
-              <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 13, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8a9bb8' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 13, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8a9bb8' }}>
                 // {m.title}
               </div>
             </div>
@@ -311,7 +311,7 @@ export default function LearningModuleView({ module }: Props) {
             padding: '12px 18px',
             marginBottom: 28,
           }}>
-            <p style={{ margin: 0, fontSize: 16, color: 'var(--color-text-muted)', lineHeight: 1.7, fontFamily: "'Space Grotesk',sans-serif" }}>
+            <p style={{ margin: 0, fontSize: 16, color: 'var(--color-text-muted)', lineHeight: 1.7, fontFamily: 'var(--font-heading)' }}>
               {m.goalVi}
             </p>
           </div>
@@ -319,10 +319,10 @@ export default function LearningModuleView({ module }: Props) {
           {/* Progress */}
           <div style={{ marginBottom: m.connections.length > 0 ? 20 : 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-              <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8a9bb8' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8a9bb8' }}>
                 // Tiến độ module
               </span>
-              <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 14, color: CYAN, fontWeight: 600 }}>{pct}%</span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 14, color: CYAN, fontWeight: 600 }}>{pct}%</span>
             </div>
             <div style={{ position: 'relative', height: 8, background: 'rgba(255,255,255,0.04)', clipPath: 'polygon(5px 0%,100% 0%,calc(100% - 5px) 100%,0% 100%)', border: 'rgba(126,231,255,0.12)' }}>
               {[1, 2, 3, 4].map(i => (
@@ -351,7 +351,7 @@ export default function LearningModuleView({ module }: Props) {
                   clipPath: 'polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)',
                   background: 'rgba(126,231,255,0.07)',
                   border: '1px solid var(--color-border-accent, var(--color-border))',
-                  fontFamily: "'JetBrains Mono',monospace", fontSize: 13, letterSpacing: '0.12em', textTransform: 'uppercase',
+                  fontFamily: 'var(--font-mono)', fontSize: 13, letterSpacing: '0.12em', textTransform: 'uppercase',
                   color: CYAN, fontWeight: 600,
                 }}>
                   → {c}
@@ -375,7 +375,7 @@ export default function LearningModuleView({ module }: Props) {
             clipPath: 'polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%)',
             background: `rgba(${acRgb},0.10)`,
             border: `1px solid rgba(${acRgb},0.38)`,
-            fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase',
+            fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase',
             color: ac, whiteSpace: 'nowrap', flexShrink: 0,
           }}>
             <span style={{ position: 'relative', width: 6, height: 6, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -383,7 +383,7 @@ export default function LearningModuleView({ module }: Props) {
             </span>
             // Chủ đề
           </div>
-          <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: 'var(--color-text-subtle)', letterSpacing: '0.12em', whiteSpace: 'nowrap', flexShrink: 0 }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--color-text-subtle)', letterSpacing: '0.12em', whiteSpace: 'nowrap', flexShrink: 0 }}>
             / <b style={{ color: 'var(--color-text-muted)' }}>{m.nodes.length}</b> chủ đề
           </span>
           <div style={{ flex: 1, height: 1, background: `linear-gradient(90deg,rgba(${acRgb},0.22),transparent)` }} />
@@ -450,7 +450,7 @@ export default function LearningModuleView({ module }: Props) {
                           boxShadow: `inset 0 0 10px rgba(${nRgb},0.04)`,
                         }}
                       >
-                        <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 22, fontWeight: 700, color: nAc, lineHeight: 1, textShadow: `0 0 10px rgba(${nRgb},0.55)` }}>
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 22, fontWeight: 700, color: nAc, lineHeight: 1, textShadow: `0 0 10px rgba(${nRgb},0.55)` }}>
                           {i + 1}
                         </span>
                       </div>
@@ -458,10 +458,10 @@ export default function LearningModuleView({ module }: Props) {
 
                     {/* Content */}
                     <div style={{ flex: 1, padding: '14px 18px', minWidth: 0 }}>
-                      <p style={{ margin: '0 0 5px', fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, fontSize: 17, color: 'var(--color-text-primary)', lineHeight: 1.3 }}>
+                      <p style={{ margin: '0 0 5px', fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: 17, color: 'var(--color-text-primary)', lineHeight: 1.3 }}>
                         {node.titleVi}
                       </p>
-                      <p style={{ margin: 0, fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--color-text-subtle)' }}>
+                      <p style={{ margin: 0, fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--color-text-subtle)' }}>
                         // {node.title}
                       </p>
                     </div>
@@ -474,7 +474,7 @@ export default function LearningModuleView({ module }: Props) {
                         clipPath: 'polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%)',
                         background: `rgba(${nRgb},0.07)`,
                         border: `1px solid rgba(${nRgb},0.22)`,
-                        fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase',
+                        fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase',
                         color: nAc, whiteSpace: 'nowrap',
                       }}>
                         {nLessons} bài
@@ -518,16 +518,16 @@ export default function LearningModuleView({ module }: Props) {
             width: 28, height: 28, flexShrink: 0, borderRadius: '50%',
             border: '1px solid rgba(126,231,255,0.32)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: CYAN, fontFamily: "'JetBrains Mono',monospace", fontSize: 12, fontWeight: 700,
+            color: CYAN, fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700,
           }}>i</div>
-          <div style={{ flex: 1, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
+          <div style={{ flex: 1, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
             <span style={{ padding: '2px 9px', border: '1px solid rgba(126,231,255,0.28)', clipPath: 'polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%)', color: CYAN }}>↵ Enter</span>
             <span>mở chủ đề đầu</span>
             <span style={{ color: '#3a4560', margin: '0 2px' }}>—</span>
             <span style={{ padding: '2px 9px', border: '1px solid rgba(126,231,255,0.28)', clipPath: 'polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%)', color: CYAN }}>↑ ↓</span>
             <span>duyệt chủ đề</span>
           </div>
-          <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, color: '#3a4560', letterSpacing: '0.12em', flexShrink: 0 }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#3a4560', letterSpacing: '0.12em', flexShrink: 0 }}>
             // {m.nodes.length} nodes
           </span>
         </motion.div>
@@ -537,7 +537,7 @@ export default function LearningModuleView({ module }: Props) {
           {m.order > 1 ? (
             <Link
               href={`/tutorial/${prevMod?.id ?? ''}`}
-              style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 13, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#8a9bb8', textDecoration: 'none' }}
+              style={{ fontFamily: 'var(--font-mono)', fontSize: 13, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#8a9bb8', textDecoration: 'none' }}
               onMouseEnter={e => (e.currentTarget.style.color = CYAN)}
               onMouseLeave={e => (e.currentTarget.style.color = '#8a9bb8')}
             >
@@ -549,7 +549,7 @@ export default function LearningModuleView({ module }: Props) {
           {m.order < 6 ? (
             <Link
               href={`/tutorial/${nextMod?.id ?? ''}`}
-              style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 13, letterSpacing: '0.12em', textTransform: 'uppercase', color: ac, textDecoration: 'none', fontWeight: 600 }}
+              style={{ fontFamily: 'var(--font-mono)', fontSize: 13, letterSpacing: '0.12em', textTransform: 'uppercase', color: ac, textDecoration: 'none', fontWeight: 600 }}
               onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-text-primary)')}
               onMouseLeave={e => (e.currentTarget.style.color = ac)}
             >
@@ -558,7 +558,7 @@ export default function LearningModuleView({ module }: Props) {
           ) : (
             <Link
               href="/tutorial"
-              style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 13, letterSpacing: '0.12em', textTransform: 'uppercase', color: ac, textDecoration: 'none', fontWeight: 600 }}
+              style={{ fontFamily: 'var(--font-mono)', fontSize: 13, letterSpacing: '0.12em', textTransform: 'uppercase', color: ac, textDecoration: 'none', fontWeight: 600 }}
             >
               Về tổng quan →
             </Link>

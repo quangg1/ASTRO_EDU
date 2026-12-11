@@ -1,18 +1,23 @@
 /**
- * Cosmo Learn v2 — semantic palette (SSOT toàn app).
+ * Cosmo Learn v3 "Deep Space" — semantic palette (SSOT toàn app).
  * Space-premium, HUD, cosmic landing và surfaces đều alias về đây.
+ *
+ * Hướng thiết kế: nền xanh-đen sâu (không #000), hai màu chữ ký
+ *   · Plasma cyan  (--color-accent)       — tương tác, focus, HUD
+ *   · Solar amber  (--color-brand-amber)  — CTA chính, nhấn ấm
+ * cộng hai accent tinh vân (violet / magenta) CHỈ dùng cho gradient & glow.
  */
 
 :root {
   /* ── Backgrounds (dark, soft black — không #000 thuần) ───────────────── */
-  --color-bg-base: #0a0b10;
-  --color-bg-surface: #12141c;
-  --color-bg-elevated: #1a1d28;
-  --color-bg-overlay: rgba(10, 11, 16, 0.92);
+  --color-bg-base: #04060f;
+  --color-bg-surface: #0a0f1f;
+  --color-bg-elevated: #111830;
+  --color-bg-overlay: rgba(4, 6, 15, 0.9);
 
   /** Thay rgba(6,9,26,…) HUD cũ — panel inline style */
   --color-panel-solid: var(--color-bg-surface);
-  --color-panel-glass: color-mix(in srgb, var(--color-bg-surface) 92%, transparent);
+  --color-panel-glass: color-mix(in srgb, var(--color-bg-surface) 86%, transparent);
   --color-panel-muted: color-mix(in srgb, var(--color-bg-surface) 72%, transparent);
 
   /** Light cards trên nền tối (LP hub, marketing modules) */
@@ -22,13 +27,13 @@
   --color-shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
 
   /* ── Borders ─────────────────────────────────────────────────────────── */
-  --color-border: rgba(255, 255, 255, 0.1);
-  --color-border-strong: rgba(255, 255, 255, 0.2);
+  --color-border: rgba(160, 180, 255, 0.12);
+  --color-border-strong: rgba(160, 180, 255, 0.24);
 
   /* ── Text (dark UI) ──────────────────────────────────────────────────── */
-  --color-text-primary: #f2f4f8;
-  --color-text-muted: rgba(242, 244, 248, 0.55);
-  --color-text-subtle: rgba(242, 244, 248, 0.35);
+  --color-text-primary: #eef2ff;
+  --color-text-muted: rgba(226, 232, 255, 0.68);
+  --color-text-subtle: rgba(226, 232, 255, 0.44);
 
   /* ── Text (light cards) ──────────────────────────────────────────────── */
   --color-text-on-card: #1c1d24;
@@ -51,9 +56,9 @@
   --color-gem-soft: rgba(126, 231, 255, 0.12);
   --color-gem-fg: #042028;
 
-  /** Highlight — marketing hero, featured ring (dùng tiết kiệm) */
-  --color-brand-highlight: #c41e3a;
-  --color-brand-highlight-soft: rgba(196, 30, 58, 0.28);
+  /** Highlight — marketing hero, featured ring (dùng tiết kiệm). v3: tinh vân violet thay crimson. */
+  --color-brand-highlight: #8b5cf6;
+  --color-brand-highlight-soft: rgba(124, 92, 255, 0.22);
 
   --color-brand-plasma-2: #4dd2ff;
   --color-brand-magenta: #ff5cd4;
@@ -97,6 +102,37 @@
   --motion-base: 200ms;
   --motion-easing: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* ── v3 Deep Space — nebula accents (chỉ gradient/glow, không làm chữ) ── */
+  --color-nebula-violet: #8b5cf6;
+  --color-nebula-magenta: #e879f9;
+  --color-nebula-blue: #3b82f6;
+  --color-solar: #ffb547;
+  --color-solar-deep: #ff7a1a;
+
+  /* Gradient chữ ký */
+  --gradient-aurora: linear-gradient(110deg, #7ee7ff 0%, #8b9dff 38%, #c084fc 66%, #ffb547 100%);
+  --gradient-solar: linear-gradient(135deg, #ffd27a 0%, #ffb547 45%, #ff8a2a 100%);
+  --gradient-plasma: linear-gradient(135deg, #7ee7ff 0%, #4dd2ff 50%, #8b9dff 100%);
+
+  /* Glass surfaces (dùng tiết kiệm: HUD trên 3D, header, panel nổi) */
+  --glass-bg: rgba(10, 15, 31, 0.62);
+  --glass-bg-strong: rgba(7, 11, 24, 0.86);
+  --glass-border: rgba(170, 190, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.06);
+  --glass-blur: 18px;
+
+  /* Elevation & glow */
+  --shadow-panel: 0 24px 60px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(170, 190, 255, 0.06);
+  --shadow-float: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+  --glow-accent: 0 0 0 1px rgba(126, 231, 255, 0.35), 0 8px 32px -4px rgba(126, 231, 255, 0.35);
+  --glow-solar: 0 0 0 1px rgba(255, 181, 71, 0.45), 0 10px 36px -6px rgba(255, 150, 40, 0.5);
+
+  --radius-panel: 22px;
+  --radius-hero: 28px;
+
+  --motion-slow: 420ms;
+  --motion-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
   /* ── Aliases Space-premium (legacy class .space-premium) ───────────────── */
   --sp-bg: var(--color-bg-base);
   --sp-ink: var(--color-text-primary);
@@ -111,6 +147,6 @@
   --sp-card-border: var(--color-bg-card-border);
   --sp-card-shadow: var(--color-shadow-card);
   --sp-divider: var(--color-border);
-  --sp-font-display: var(--font-heading);
+  --sp-font-display: var(--font-display);
   --sp-font-mono: var(--font-mono);
 }

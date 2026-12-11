@@ -1,7 +1,7 @@
 import { viText } from '@/messages/vi'
 
 export type NavGroup = 'learning' | 'community' | 'rewards' | 'account'
-export type NavSurface = 'headerDesktop' | 'headerMobileMenu' | 'mobileBottom' | 'dashboardSidebar'
+export type NavSurface = 'headerPrimary' | 'headerDesktop' | 'headerMobileMenu' | 'mobileBottom' | 'dashboardSidebar'
 export type NavLabelKey = keyof typeof viText.nav
 
 export type NavItemConfig = {
@@ -9,6 +9,8 @@ export type NavItemConfig = {
   href: string
   labelKey: NavLabelKey
   labelOverride?: string
+  /** Nhãn ngắn cho thanh điều hướng chính / bottom nav (tránh bị cắt). */
+  shortLabel?: string
   badge?: string
   group: NavGroup
   surfaces: NavSurface[]
@@ -17,9 +19,9 @@ export type NavItemConfig = {
 export const NAV_ITEMS: NavItemConfig[] = [
   { id: 'home', href: '/', labelKey: 'home', group: 'learning', surfaces: ['mobileBottom'] },
   { id: 'dashboard', href: '/dashboard', labelKey: 'dashboard', group: 'learning', surfaces: ['headerDesktop', 'headerMobileMenu', 'dashboardSidebar'] },
-  { id: 'sky', href: '/explore?view=sky', labelKey: 'sky', group: 'learning', surfaces: ['headerMobileMenu', 'mobileBottom', 'dashboardSidebar'] },
-  { id: 'calendar', href: '/calendar', labelKey: 'calendar', group: 'learning', surfaces: ['headerMobileMenu', 'mobileBottom', 'dashboardSidebar'] },
-  { id: 'community', href: '/community', labelKey: 'community', group: 'community', surfaces: ['headerDesktop', 'headerMobileMenu', 'mobileBottom', 'dashboardSidebar'] },
+  { id: 'sky', href: '/explore?view=sky', labelKey: 'sky', shortLabel: 'Bầu trời', group: 'learning', surfaces: ['headerPrimary', 'headerMobileMenu', 'dashboardSidebar'] },
+  { id: 'calendar', href: '/calendar', labelKey: 'calendar', shortLabel: 'Lịch', group: 'learning', surfaces: ['headerPrimary', 'headerMobileMenu', 'dashboardSidebar'] },
+  { id: 'community', href: '/community', labelKey: 'community', group: 'community', surfaces: ['headerPrimary', 'headerMobileMenu', 'mobileBottom', 'dashboardSidebar'] },
   { id: 'profile', href: '/profile', labelKey: 'profile', group: 'account', surfaces: ['headerMobileMenu'] },
   {
     id: 'messages',
@@ -38,9 +40,9 @@ export const NAV_ITEMS: NavItemConfig[] = [
     group: 'account',
     surfaces: ['headerMobileMenu', 'dashboardSidebar'],
   },
-  { id: 'courses', href: '/courses', labelKey: 'courses', group: 'learning', surfaces: ['headerMobileMenu', 'mobileBottom', 'dashboardSidebar'] },
-  { id: 'learningPath', href: '/tutorial', labelKey: 'learningPath', group: 'learning', surfaces: ['headerMobileMenu', 'mobileBottom', 'dashboardSidebar'] },
-  { id: 'explore', href: '/explore', labelKey: 'explore', group: 'learning', surfaces: ['headerMobileMenu', 'dashboardSidebar'] },
+  { id: 'courses', href: '/courses', labelKey: 'courses', group: 'learning', surfaces: ['headerPrimary', 'headerMobileMenu', 'mobileBottom', 'dashboardSidebar'] },
+  { id: 'learningPath', href: '/tutorial', labelKey: 'learningPath', shortLabel: 'Lộ trình', group: 'learning', surfaces: ['headerPrimary', 'headerMobileMenu', 'mobileBottom', 'dashboardSidebar'] },
+  { id: 'explore', href: '/explore', labelKey: 'explore', labelOverride: 'Khám phá 3D', shortLabel: 'Khám phá', group: 'learning', surfaces: ['headerPrimary', 'headerMobileMenu', 'mobileBottom', 'dashboardSidebar'] },
   { id: 'search', href: '/search', labelKey: 'search', group: 'community', surfaces: ['headerMobileMenu', 'dashboardSidebar'] },
   { id: 'gem', href: '/gem', labelKey: 'more', labelOverride: 'Gem', group: 'rewards', surfaces: ['dashboardSidebar'] },
   {
@@ -56,6 +58,10 @@ export const NAV_ITEMS: NavItemConfig[] = [
 
 export function navItemsForSurface(surface: NavSurface): NavItemConfig[] {
   return NAV_ITEMS.filter((item) => item.surfaces.includes(surface))
+}
+
+export function navShortLabel(item: NavItemConfig): string {
+  return item.shortLabel ?? navLabel(item)
 }
 
 export function navLabel(item: NavItemConfig): string {

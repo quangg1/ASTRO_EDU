@@ -225,10 +225,10 @@ export default function GemPage() {
     return { label: base, detail: null }
   }
 
-  const mono: React.CSSProperties = { fontFamily: "'JetBrains Mono', monospace" }
+  const mono: React.CSSProperties = { fontFamily: 'var(--font-mono)' }
 
   return (
-    <div style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+    <div style={{ fontFamily: 'var(--font-heading)' }}>
 
       <div className="cosmo-dark-panel relative mb-5 flex items-center justify-between rounded-xl px-4 py-2.5">
         <span style={{ ...mono, fontSize: 10, letterSpacing: '0.18em', color: 'var(--color-accent)', textTransform: 'uppercase' }}>
@@ -339,7 +339,7 @@ export default function GemPage() {
                     <text
                       x={cfg.cx} y={cfg.cy - cfg.r - 10}
                       textAnchor="middle" fill="var(--color-text-muted)"
-                      fontSize="8.5" fontFamily="JetBrains Mono, monospace" letterSpacing="0.12em"
+                      fontSize="8.5" fontFamily='var(--font-mono)' letterSpacing="0.12em"
                     >
                       {cfg.shortLabel}
                     </text>
@@ -347,14 +347,14 @@ export default function GemPage() {
                     <text
                       x={cfg.cx} y={cfg.cy + cfg.r + 14}
                       textAnchor="middle" fill={cfg.color}
-                      fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="600"
+                      fontSize="10" fontFamily='var(--font-mono)' fontWeight="600"
                     >
                       {rewardNum}
                     </text>
                     <text
                       x={cfg.cx} y={cfg.cy + cfg.r + 25}
                       textAnchor="middle" fill="var(--color-text-subtle)"
-                      fontSize="7.5" fontFamily="JetBrains Mono, monospace"
+                      fontSize="7.5" fontFamily='var(--font-mono)'
                     >
                       GEM
                     </text>

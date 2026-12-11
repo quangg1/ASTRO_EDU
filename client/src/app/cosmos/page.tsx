@@ -31,7 +31,7 @@ function CosmosTour({ show, onClose }: { show: boolean; onClose: () => void }) {
       }}
     >
       <div className="flex items-start justify-between gap-3 mb-2">
-        <p className="text-[10px] font-[JetBrains_Mono,monospace] uppercase tracking-[0.18em] text-ds-accent">
+        <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-ds-accent">
           Hướng dẫn · {step + 1}/{TOUR_STEPS.length}
         </p>
         <button type="button" onClick={onClose} className="text-ds-subtle hover:text-white" aria-label="Đóng">
@@ -87,7 +87,7 @@ function CosmosPageInner() {
       <div className="absolute top-0 inset-x-0 z-20 flex items-center justify-between gap-3 px-4 py-3 pointer-events-none">
         <Link
           href="/dashboard"
-          className="pointer-events-auto text-xs font-[JetBrains_Mono,monospace] uppercase tracking-[0.14em] text-ds-accent hover:text-white"
+          className="pointer-events-auto text-xs font-mono uppercase tracking-[0.14em] text-ds-accent hover:text-white"
         >
           ← Dashboard
         </Link>

@@ -399,7 +399,7 @@ export function StudioConceptsPage() {
       >
         <p
           className="text-xs tracking-[0.2em] uppercase"
-          style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-subtle)' }}
+          style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-subtle)' }}
         >
           // verifying credentials...
         </p>
@@ -443,7 +443,7 @@ export function StudioConceptsPage() {
             href="/studio"
             className="text-xs transition-colors"
             style={{
-              fontFamily: 'JetBrains Mono, monospace',
+              fontFamily: 'var(--font-mono)',
               color: 'var(--color-accent)',
               letterSpacing: '0.1em',
             }}
@@ -454,7 +454,7 @@ export function StudioConceptsPage() {
           <span
             className="text-xs"
             style={{
-              fontFamily: 'JetBrains Mono, monospace',
+              fontFamily: 'var(--font-mono)',
               color: 'var(--color-text-subtle)',
               letterSpacing: '0.1em',
             }}
@@ -476,7 +476,7 @@ export function StudioConceptsPage() {
           {/* Eyebrow */}
           <p
             className="mb-2 text-[10px] uppercase tracking-[0.22em]"
-            style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-accent)' }}
+            style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-accent)' }}
           >
             // concept.studio · knowledge management
           </p>
@@ -485,14 +485,14 @@ export function StudioConceptsPage() {
             <div>
               <h1
                 className="text-2xl md:text-3xl font-medium"
-                style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--color-text-primary)', letterSpacing: '-0.02em' }}
+                style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text-primary)', letterSpacing: '-0.02em' }}
               >
                 Concept{' '}
                 <em style={{ fontStyle: 'italic', fontWeight: 300, color: 'var(--color-brand-amber)' }}>Studio</em>
               </h1>
               <p
                 className="mt-1 text-xs"
-                style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-subtle)', letterSpacing: '0.05em' }}
+                style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-subtle)', letterSpacing: '0.05em' }}
               >
                 Tạo và quản lý thư viện concept dùng chung toàn hệ thống · lesson chỉ map bằng concept id
               </p>
@@ -504,7 +504,7 @@ export function StudioConceptsPage() {
                 href="/studio/learning-path"
                 className="text-xs px-4 py-2 inline-flex items-center gap-2 transition-all"
                 style={{
-                  fontFamily: 'JetBrains Mono, monospace',
+                  fontFamily: 'var(--font-mono)',
                   color: 'var(--color-accent)',
                   border: '1px solid rgba(126,231,255,0.3)',
                   letterSpacing: '0.05em',
@@ -533,7 +533,7 @@ export function StudioConceptsPage() {
                 disabled={saving || loading}
                 className="text-xs px-5 py-2 font-medium transition-all disabled:opacity-40"
                 style={{
-                  fontFamily: 'JetBrains Mono, monospace',
+                  fontFamily: 'var(--font-mono)',
                   background: saving || loading ? '#6b4a10' : 'var(--color-brand-amber)',
                   color: '#1a0e00',
                   letterSpacing: '0.05em',
@@ -550,7 +550,7 @@ export function StudioConceptsPage() {
           <span
             className="absolute bottom-3 right-7 text-[10px]"
             style={{
-              fontFamily: 'JetBrains Mono, monospace',
+              fontFamily: 'var(--font-mono)',
               color: 'rgba(126,231,255,0.35)',
               letterSpacing: '0.12em',
             }}
@@ -572,7 +572,7 @@ export function StudioConceptsPage() {
             <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#6dffb0', flexShrink: 0, display: 'inline-block', boxShadow: '0 0 8px #6dffb0' }} />
             <p
               className="text-xs"
-              style={{ fontFamily: 'JetBrains Mono, monospace', color: '#6dffb0', letterSpacing: '0.05em' }}
+              style={{ fontFamily: 'var(--font-mono)', color: '#6dffb0', letterSpacing: '0.05em' }}
             >
               {message}
             </p>
@@ -592,13 +592,13 @@ export function StudioConceptsPage() {
             <div>
               <p
                 className="text-[10px] uppercase tracking-[0.2em] mb-1"
-                style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-accent)' }}
+                style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-accent)' }}
               >
                 // 01 · taxonomy-registry
               </p>
               <h2
                 className="text-sm font-medium"
-                style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--color-text-primary)' }}
+                style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text-primary)' }}
               >
                 Domain &amp; Subdomain{' '}
                 <em style={{ fontStyle: 'italic', fontWeight: 300, color: 'var(--color-brand-amber)' }}>Registry</em>
@@ -606,7 +606,7 @@ export function StudioConceptsPage() {
             </div>
             <p
               className="text-[10px] uppercase tracking-[0.15em]"
-              style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-subtle)' }}
+              style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-subtle)' }}
             >
               domain/subdomain chỉ tạo tại đây
             </p>
@@ -624,7 +624,7 @@ export function StudioConceptsPage() {
             >
               <p
                 className="text-[10px] uppercase tracking-[0.15em]"
-                style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-muted)' }}
+                style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)' }}
               >
                 + Thêm domain
               </p>
@@ -634,14 +634,14 @@ export function StudioConceptsPage() {
                   onChange={(e) => setRegistryDomainName(e.target.value)}
                   placeholder="vd: space-missions"
                   className={`${inputCls} flex-1`}
-                  style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                  style={{ fontFamily: 'var(--font-mono)' }}
                 />
                 <button
                   type="button"
                   onClick={addRegistryDomain}
                   className="px-3 text-xs transition-all"
                   style={{
-                    fontFamily: 'JetBrains Mono, monospace',
+                    fontFamily: 'var(--font-mono)',
                     border: '1px solid rgba(126,231,255,0.35)',
                     color: 'var(--color-accent)',
                     ...chf(6),
@@ -658,7 +658,7 @@ export function StudioConceptsPage() {
                       onClick={() => setRegistryDomainTarget(domain)}
                       className="text-left transition-colors flex items-center gap-1.5"
                       style={{
-                        fontFamily: 'JetBrains Mono, monospace',
+                        fontFamily: 'var(--font-mono)',
                         color: registryDomainTarget === domain ? 'var(--color-accent)' : 'var(--color-text-muted)',
                       }}
                     >
@@ -671,7 +671,7 @@ export function StudioConceptsPage() {
                       type="button"
                       onClick={() => removeRegistryDomain(domain)}
                       className="text-[10px] transition-colors"
-                      style={{ fontFamily: 'JetBrains Mono, monospace', color: '#ff5cd4' }}
+                      style={{ fontFamily: 'var(--font-mono)', color: '#ff5cd4' }}
                     >
                       ×
                     </button>
@@ -691,7 +691,7 @@ export function StudioConceptsPage() {
             >
               <p
                 className="text-[10px] uppercase tracking-[0.15em]"
-                style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-muted)' }}
+                style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)' }}
               >
                 + Thêm subdomain
               </p>
@@ -699,7 +699,7 @@ export function StudioConceptsPage() {
                 value={registryDomainTarget}
                 onChange={(e) => setRegistryDomainTarget(e.target.value)}
                 className={inputCls}
-                style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                style={{ fontFamily: 'var(--font-mono)' }}
               >
                 {domainOptions.map((domain) => (
                   <option key={`registry-domain-opt-${domain}`} value={domain}>
@@ -713,14 +713,14 @@ export function StudioConceptsPage() {
                   onChange={(e) => setRegistrySubdomainName(e.target.value)}
                   placeholder="vd: telescope-observation"
                   className={`${inputCls} flex-1`}
-                  style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                  style={{ fontFamily: 'var(--font-mono)' }}
                 />
                 <button
                   type="button"
                   onClick={addRegistrySubdomain}
                   className="px-3 text-xs transition-all"
                   style={{
-                    fontFamily: 'JetBrains Mono, monospace',
+                    fontFamily: 'var(--font-mono)',
                     border: '1px solid rgba(126,231,255,0.35)',
                     color: 'var(--color-accent)',
                     ...chf(6),
@@ -737,7 +737,7 @@ export function StudioConceptsPage() {
                   >
                     <span
                       style={{
-                        fontFamily: 'JetBrains Mono, monospace',
+                        fontFamily: 'var(--font-mono)',
                         color: 'var(--color-text-muted)',
                       }}
                     >
@@ -747,7 +747,7 @@ export function StudioConceptsPage() {
                       type="button"
                       onClick={() => removeRegistrySubdomain(registryDomainTarget, subdomain)}
                       className="text-[10px] transition-colors"
-                      style={{ fontFamily: 'JetBrains Mono, monospace', color: '#ff5cd4' }}
+                      style={{ fontFamily: 'var(--font-mono)', color: '#ff5cd4' }}
                     >
                       ×
                     </button>
@@ -782,7 +782,7 @@ export function StudioConceptsPage() {
             />
             <p
               className="text-xs"
-              style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-brand-amber)', letterSpacing: '0.05em' }}
+              style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-brand-amber)', letterSpacing: '0.05em' }}
             >
               {unclassifiedCount} concept chưa gán đủ taxonomy (domain/subdomain)
             </p>
@@ -804,13 +804,13 @@ export function StudioConceptsPage() {
               <div>
                 <p
                   className="text-[10px] uppercase tracking-[0.2em] mb-1"
-                  style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-brand-amber)' }}
+                  style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-brand-amber)' }}
                 >
                   // 02 · unclassified-queue
                 </p>
                 <h2
                   className="text-sm font-medium flex items-center gap-2"
-                  style={{ fontFamily: 'Space Grotesk, sans-serif', color: '#ffd27a' }}
+                  style={{ fontFamily: 'var(--font-heading)', color: '#ffd27a' }}
                 >
                   <span
                     style={{
@@ -829,7 +829,7 @@ export function StudioConceptsPage() {
               <span
                 className="text-xs px-3 py-1"
                 style={{
-                  fontFamily: 'JetBrains Mono, monospace',
+                  fontFamily: 'var(--font-mono)',
                   color: 'var(--color-brand-amber)',
                   border: '1px solid rgba(245,165,36,0.35)',
                   ...chf(6),
@@ -846,7 +846,7 @@ export function StudioConceptsPage() {
                   value={activeQueueConcept.id}
                   onChange={(e) => setQueueConceptId(e.target.value)}
                   className={inputCls}
-                  style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                  style={{ fontFamily: 'var(--font-mono)' }}
                 >
                   {unclassifiedConcepts.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -866,7 +866,7 @@ export function StudioConceptsPage() {
                   <div className="flex items-center justify-between mb-2">
                     <p
                       className="text-[10px] uppercase tracking-[0.15em]"
-                      style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-muted)' }}
+                      style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)' }}
                     >
                       Chọn concept áp dụng cùng lúc
                     </p>
@@ -874,7 +874,7 @@ export function StudioConceptsPage() {
                       type="button"
                       onClick={() => setQueueSelectedIds(unclassifiedConcepts.map((c) => c.id))}
                       className="text-[10px] transition-colors"
-                      style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-accent)' }}
+                      style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-accent)' }}
                     >
                       Chọn tất cả
                     </button>
@@ -894,7 +894,7 @@ export function StudioConceptsPage() {
                             }
                             style={{ accentColor: 'var(--color-brand-amber)' }}
                           />
-                          <span style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-muted)', fontSize: 11 }}>
+                          <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)', fontSize: 11 }}>
                             {c.id} — {c.title || c.id}
                           </span>
                         </label>
@@ -913,19 +913,19 @@ export function StudioConceptsPage() {
                 >
                   <p
                     className="text-[10px] mb-1"
-                    style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-accent)' }}
+                    style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-accent)' }}
                   >
                     #{activeQueueConcept.id}
                   </p>
                   <p
                     className="text-sm font-medium"
-                    style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--color-text-primary)' }}
+                    style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text-primary)' }}
                   >
                     {activeQueueConcept.title || activeQueueConcept.id}
                   </p>
                   <p
                     className="mt-1 text-xs leading-relaxed"
-                    style={{ color: 'var(--color-text-subtle)', fontFamily: 'Space Grotesk, sans-serif' }}
+                    style={{ color: 'var(--color-text-subtle)', fontFamily: 'var(--font-heading)' }}
                   >
                     {activeQueueConcept.short_description || activeQueueConcept.explanation || 'Không có mô tả'}
                   </p>
@@ -936,7 +936,7 @@ export function StudioConceptsPage() {
                     value={queueDomain}
                     onChange={(e) => setQueueDomain(e.target.value)}
                     className={inputCls}
-                    style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                    style={{ fontFamily: 'var(--font-mono)' }}
                   >
                     {domainOptions.map((d) => (
                       <option key={d} value={d}>
@@ -948,7 +948,7 @@ export function StudioConceptsPage() {
                     value={queueSubdomain}
                     onChange={(e) => setQueueSubdomain(e.target.value)}
                     className={inputCls}
-                    style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                    style={{ fontFamily: 'var(--font-mono)' }}
                   >
                     {queueSubdomainOptions.length === 0 && <option value="">(không có subdomain)</option>}
                     {queueSubdomainOptions.map((d) => (
@@ -965,7 +965,7 @@ export function StudioConceptsPage() {
                     onClick={applyQueueTaxonomy}
                     className="text-xs font-medium px-4 py-2 transition-all"
                     style={{
-                      fontFamily: 'JetBrains Mono, monospace',
+                      fontFamily: 'var(--font-mono)',
                       background: 'var(--color-brand-amber)',
                       color: '#1a0e00',
                       boxShadow: '0 0 16px -4px rgba(245,165,36,0.5)',
@@ -980,7 +980,7 @@ export function StudioConceptsPage() {
                     onClick={applyQueueTaxonomyToSimilar}
                     className="text-xs font-medium px-4 py-2 transition-all"
                     style={{
-                      fontFamily: 'JetBrains Mono, monospace',
+                      fontFamily: 'var(--font-mono)',
                       color: '#ffd27a',
                       border: '1px solid rgba(245,165,36,0.4)',
                       background: 'rgba(245,165,36,0.06)',
@@ -1001,7 +1001,7 @@ export function StudioConceptsPage() {
           <div className="py-16 text-center">
             <p
               className="text-xs tracking-[0.2em] uppercase"
-              style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-subtle)' }}
+              style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-subtle)' }}
             >
               // loading concept library...
             </p>
@@ -1020,13 +1020,13 @@ export function StudioConceptsPage() {
               <div>
                 <p
                   className="text-[10px] uppercase tracking-[0.2em] mb-1"
-                  style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-accent)' }}
+                  style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-accent)' }}
                 >
                   // 03 · new-concept
                 </p>
                 <h2
                   className="text-sm font-medium"
-                  style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--color-text-primary)' }}
+                  style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text-primary)' }}
                 >
                   Tạo concept{' '}
                   <em style={{ fontStyle: 'italic', fontWeight: 300, color: 'var(--color-brand-amber)' }}>mới</em>
@@ -1038,48 +1038,48 @@ export function StudioConceptsPage() {
                 onChange={(e) => setNewConceptId(slugifyConceptId(e.target.value))}
                 placeholder="concept_id (vd: scientific_method)"
                 className={inputCls}
-                style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                style={{ fontFamily: 'var(--font-mono)' }}
               />
               <input
                 value={newConceptTitle}
                 onChange={(e) => setNewConceptTitle(e.target.value)}
                 placeholder="title (vd: Quỹ đạo)"
                 className={inputCls}
-                style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+                style={{ fontFamily: 'var(--font-heading)' }}
               />
               <input
                 value={newConceptShortDescription}
                 onChange={(e) => setNewConceptShortDescription(e.target.value)}
                 placeholder="short_description"
                 className={inputCls}
-                style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+                style={{ fontFamily: 'var(--font-heading)' }}
               />
               <textarea
                 value={newConceptExplanation}
                 onChange={(e) => setNewConceptExplanation(e.target.value)}
                 placeholder="explanation"
                 className={`${inputCls} min-h-[100px] resize-y`}
-                style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+                style={{ fontFamily: 'var(--font-heading)' }}
               />
               <input
                 value={newConceptExamples}
                 onChange={(e) => setNewConceptExamples(e.target.value)}
                 placeholder='examples (phân tách bởi "|")'
                 className={inputCls}
-                style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+                style={{ fontFamily: 'var(--font-heading)' }}
               />
               <input
                 value={newConceptRelated}
                 onChange={(e) => setNewConceptRelated(e.target.value)}
                 placeholder='related ids (vd: gravity|velocity)'
                 className={inputCls}
-                style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                style={{ fontFamily: 'var(--font-mono)' }}
               />
               <select
                 value={newConceptDomain}
                 onChange={(e) => setNewConceptDomain(e.target.value)}
                 className={inputCls}
-                style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                style={{ fontFamily: 'var(--font-mono)' }}
               >
                 <option value="">domain (chọn)</option>
                 {domainOptions.map((d) => (
@@ -1093,7 +1093,7 @@ export function StudioConceptsPage() {
                 onChange={(e) => setNewConceptSubdomain(e.target.value)}
                 className={inputCls}
                 disabled={!newConceptDomain}
-                style={{ fontFamily: 'JetBrains Mono, monospace', opacity: newConceptDomain ? 1 : 0.5 }}
+                style={{ fontFamily: 'var(--font-mono)', opacity: newConceptDomain ? 1 : 0.5 }}
               >
                 <option value="">subdomain (chọn)</option>
                 {newConceptSubdomainOptions.map((d) => (
@@ -1107,13 +1107,13 @@ export function StudioConceptsPage() {
                 onChange={(e) => setNewConceptAliases(e.target.value)}
                 placeholder='aliases (vd: quỹ đạo elip|elliptical orbit)'
                 className={inputCls}
-                style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+                style={{ fontFamily: 'var(--font-heading)' }}
               />
 
               <label className="block">
                 <span
                   className="text-[10px] uppercase tracking-[0.15em]"
-                  style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-muted)' }}
+                  style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)' }}
                 >
                   Prerequisites mapping
                 </span>
@@ -1140,7 +1140,7 @@ export function StudioConceptsPage() {
                             }
                             style={{ accentColor: 'var(--color-accent)' }}
                           />
-                          <span style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-muted)', fontSize: 10 }}>
+                          <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)', fontSize: 10 }}>
                             {c.id} — {c.title || c.id}
                           </span>
                         </label>
@@ -1192,7 +1192,7 @@ export function StudioConceptsPage() {
                 }}
                 className="w-full text-xs font-medium py-2 transition-all"
                 style={{
-                  fontFamily: 'JetBrains Mono, monospace',
+                  fontFamily: 'var(--font-mono)',
                   background: 'rgba(109,255,176,0.12)',
                   color: '#6dffb0',
                   border: '1px solid rgba(109,255,176,0.35)',
@@ -1217,13 +1217,13 @@ export function StudioConceptsPage() {
                 <div>
                   <p
                     className="text-[10px] uppercase tracking-[0.2em] mb-1"
-                    style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-accent)' }}
+                    style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-accent)' }}
                   >
                     // 04 · usage-report
                   </p>
                   <h2
                     className="text-sm font-medium"
-                    style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--color-text-primary)' }}
+                    style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text-primary)' }}
                   >
                     Concept{' '}
                     <em style={{ fontStyle: 'italic', fontWeight: 300, color: 'var(--color-brand-amber)' }}>Usage Report</em>
@@ -1235,7 +1235,7 @@ export function StudioConceptsPage() {
                   onChange={(e) => setConceptSearch(e.target.value)}
                   className={inputCls}
                   placeholder="Tìm theo concept id/title/nội dung hoặc lesson/module..."
-                  style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+                  style={{ fontFamily: 'var(--font-heading)' }}
                 />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -1246,7 +1246,7 @@ export function StudioConceptsPage() {
                       setSubdomainFilter('all')
                     }}
                     className={inputCls}
-                    style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                    style={{ fontFamily: 'var(--font-mono)' }}
                   >
                     <option value="all">Tất cả domain</option>
                     {domainOptions.map((d) => (
@@ -1259,7 +1259,7 @@ export function StudioConceptsPage() {
                     value={subdomainFilter}
                     onChange={(e) => setSubdomainFilter(e.target.value)}
                     className={inputCls}
-                    style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                    style={{ fontFamily: 'var(--font-mono)' }}
                   >
                     <option value="all">Tất cả subdomain</option>
                     {subdomainOptions.map((d) => (
@@ -1272,7 +1272,7 @@ export function StudioConceptsPage() {
 
                 <p
                   className="text-[10px]"
-                  style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-subtle)', letterSpacing: '0.1em' }}
+                  style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-subtle)', letterSpacing: '0.1em' }}
                 >
                   Hiển thị {filteredConcepts.length}/{concepts.length} concept
                 </p>
@@ -1282,7 +1282,7 @@ export function StudioConceptsPage() {
                 {filteredConcepts.length === 0 ? (
                   <p
                     className="text-xs py-8 text-center"
-                    style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-subtle)' }}
+                    style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-subtle)' }}
                   >
                     // no concepts found
                   </p>
@@ -1316,20 +1316,20 @@ export function StudioConceptsPage() {
                             />
                             <span
                               className="text-xs truncate"
-                              style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-accent)' }}
+                              style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-accent)' }}
                             >
                               #{c.id}
                             </span>
                             <span
                               className="text-xs truncate hidden sm:inline"
-                              style={{ color: 'var(--color-text-muted)', fontFamily: 'Space Grotesk, sans-serif' }}
+                              style={{ color: 'var(--color-text-muted)', fontFamily: 'var(--font-heading)' }}
                             >
                               · {c.title || c.id}
                             </span>
                           </div>
                           <span
                             className="text-[10px] shrink-0"
-                            style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-subtle)' }}
+                            style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-subtle)' }}
                           >
                             {rows.length} lesson{rows.length !== 1 ? 's' : ''}
                           </span>
@@ -1350,13 +1350,13 @@ export function StudioConceptsPage() {
                           >
                             <summary
                               className="cursor-pointer px-3 py-1.5 text-[10px] uppercase tracking-[0.15em]"
-                              style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-muted)' }}
+                              style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)' }}
                             >
                               Thông tin chính (full fields)
                             </summary>
                             <div className="px-3 pb-3 pt-2 space-y-2">
                               <label className="block">
-                                <span className="text-[10px] uppercase tracking-[0.12em]" style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-subtle)' }}>Title</span>
+                                <span className="text-[10px] uppercase tracking-[0.12em]" style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-subtle)' }}>Title</span>
                                 <input
                                   value={c.title || ''}
                                   onChange={(e) =>
@@ -1365,11 +1365,11 @@ export function StudioConceptsPage() {
                                     )
                                   }
                                   className={`mt-1 ${inputCls}`}
-                                  style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+                                  style={{ fontFamily: 'var(--font-heading)' }}
                                 />
                               </label>
                               <label className="block">
-                                <span className="text-[10px] uppercase tracking-[0.12em]" style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-subtle)' }}>Short description</span>
+                                <span className="text-[10px] uppercase tracking-[0.12em]" style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-subtle)' }}>Short description</span>
                                 <input
                                   value={c.short_description || ''}
                                   onChange={(e) =>
@@ -1380,11 +1380,11 @@ export function StudioConceptsPage() {
                                     )
                                   }
                                   className={`mt-1 ${inputCls}`}
-                                  style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+                                  style={{ fontFamily: 'var(--font-heading)' }}
                                 />
                               </label>
                               <label className="block">
-                                <span className="text-[10px] uppercase tracking-[0.12em]" style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-subtle)' }}>Explanation</span>
+                                <span className="text-[10px] uppercase tracking-[0.12em]" style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-subtle)' }}>Explanation</span>
                                 <textarea
                                   value={c.explanation || ''}
                                   onChange={(e) =>
@@ -1393,11 +1393,11 @@ export function StudioConceptsPage() {
                                     )
                                   }
                                   className={`mt-1 ${inputCls} min-h-[90px] resize-y`}
-                                  style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+                                  style={{ fontFamily: 'var(--font-heading)' }}
                                 />
                               </label>
                               <label className="block">
-                                <span className="text-[10px] uppercase tracking-[0.12em]" style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-subtle)' }}>Examples (phân tách bởi "|")</span>
+                                <span className="text-[10px] uppercase tracking-[0.12em]" style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-subtle)' }}>Examples (phân tách bởi "|")</span>
                                 <input
                                   value={(c.examples || []).join('|')}
                                   onChange={(e) =>
@@ -1409,11 +1409,11 @@ export function StudioConceptsPage() {
                                   }
                                   className={`mt-1 ${inputCls}`}
                                   placeholder="ví dụ 1|ví dụ 2|ví dụ 3"
-                                  style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+                                  style={{ fontFamily: 'var(--font-heading)' }}
                                 />
                               </label>
                               <label className="block">
-                                <span className="text-[10px] uppercase tracking-[0.12em]" style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-subtle)' }}>Related (ids, phân tách bởi "|")</span>
+                                <span className="text-[10px] uppercase tracking-[0.12em]" style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-subtle)' }}>Related (ids, phân tách bởi "|")</span>
                                 <input
                                   value={(c.related || []).join('|')}
                                   onChange={(e) =>
@@ -1430,7 +1430,7 @@ export function StudioConceptsPage() {
                                   }
                                   className={`mt-1 ${inputCls}`}
                                   placeholder="gravity|velocity|orbital_period"
-                                  style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                                  style={{ fontFamily: 'var(--font-mono)' }}
                                 />
                               </label>
                               <label className="inline-flex items-center gap-2 text-[11px] cursor-pointer" style={{ color: 'var(--color-text-muted)' }}>
@@ -1446,7 +1446,7 @@ export function StudioConceptsPage() {
                                   }
                                   style={{ accentColor: 'var(--color-accent)' }}
                                 />
-                                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Published</span>
+                                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Published</span>
                               </label>
                             </div>
                           </details>
@@ -1477,13 +1477,13 @@ export function StudioConceptsPage() {
                           >
                             <summary
                               className="cursor-pointer px-3 py-1.5 text-[10px] uppercase tracking-[0.15em]"
-                              style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-muted)' }}
+                              style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)' }}
                             >
                               Taxonomy &amp; mapping
                             </summary>
                             <div className="px-3 pb-3 pt-2 grid grid-cols-1 md:grid-cols-2 gap-2">
                               <label className="block">
-                                <span className="text-[10px] uppercase tracking-[0.12em]" style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-subtle)' }}>Domain</span>
+                                <span className="text-[10px] uppercase tracking-[0.12em]" style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-subtle)' }}>Domain</span>
                                 <select
                                   value={c.domain || ''}
                                   onChange={(e) => {
@@ -1504,7 +1504,7 @@ export function StudioConceptsPage() {
                                     )
                                   }}
                                   className={`mt-1 ${inputCls}`}
-                                  style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                                  style={{ fontFamily: 'var(--font-mono)' }}
                                 >
                                   <option value="">Không gán</option>
                                   {domainOptions.map((d) => (
@@ -1515,7 +1515,7 @@ export function StudioConceptsPage() {
                                 </select>
                               </label>
                               <label className="block">
-                                <span className="text-[10px] uppercase tracking-[0.12em]" style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-subtle)' }}>Subdomain</span>
+                                <span className="text-[10px] uppercase tracking-[0.12em]" style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-subtle)' }}>Subdomain</span>
                                 <select
                                   value={c.subdomain || ''}
                                   onChange={(e) => {
@@ -1526,7 +1526,7 @@ export function StudioConceptsPage() {
                                   }}
                                   className={`mt-1 ${inputCls}`}
                                   disabled={!c.domain}
-                                  style={{ fontFamily: 'JetBrains Mono, monospace', opacity: c.domain ? 1 : 0.5 }}
+                                  style={{ fontFamily: 'var(--font-mono)', opacity: c.domain ? 1 : 0.5 }}
                                 >
                                   <option value="">Không gán</option>
                                   {getSubdomainOptionsForDomain(c.domain || '', taxonomyRegistry).map((d) => (
@@ -1549,7 +1549,7 @@ export function StudioConceptsPage() {
                           >
                             <summary
                               className="cursor-pointer px-3 py-1.5 text-[10px] uppercase tracking-[0.15em]"
-                              style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-muted)' }}
+                              style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)' }}
                             >
                               Metadata nâng cao
                             </summary>
@@ -1563,7 +1563,7 @@ export function StudioConceptsPage() {
                               >
                                 <summary
                                   className="cursor-pointer px-3 py-1.5 text-[10px] uppercase tracking-[0.12em]"
-                                  style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-muted)' }}
+                                  style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)' }}
                                 >
                                   Aliases ({(c.aliases || []).length})
                                 </summary>
@@ -1579,7 +1579,7 @@ export function StudioConceptsPage() {
                                     }
                                     className={inputCls}
                                     placeholder="alias1|alias2|alias3"
-                                    style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+                                    style={{ fontFamily: 'var(--font-heading)' }}
                                   />
                                 </div>
                               </details>
@@ -1593,7 +1593,7 @@ export function StudioConceptsPage() {
                               >
                                 <summary
                                   className="cursor-pointer px-3 py-1.5 text-[10px] uppercase tracking-[0.12em]"
-                                  style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-muted)' }}
+                                  style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)' }}
                                 >
                                   Prerequisites mapping ({(c.prerequisites || []).length})
                                 </summary>
@@ -1630,7 +1630,7 @@ export function StudioConceptsPage() {
                                               }
                                               style={{ accentColor: 'var(--color-accent)' }}
                                             />
-                                            <span style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-muted)', fontSize: 10 }}>
+                                            <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)', fontSize: 10 }}>
                                               {cc.id} — {cc.title || cc.id}
                                             </span>
                                           </label>
@@ -1652,13 +1652,13 @@ export function StudioConceptsPage() {
                           >
                             <summary
                               className="cursor-pointer px-3 py-1.5 text-[10px] uppercase tracking-[0.15em]"
-                              style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-muted)' }}
+                              style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)' }}
                             >
                               Lesson usage ({rows.length})
                             </summary>
                             <div className="px-3 pb-3 pt-2 space-y-1">
                               {rows.length === 0 ? (
-                                <p className="text-[10px]" style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-subtle)' }}>
+                                <p className="text-[10px]" style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-subtle)' }}>
                                   // chưa được map vào lesson nào
                                 </p>
                               ) : (
@@ -1690,7 +1690,7 @@ export function StudioConceptsPage() {
                                 setConcepts((prev) => prev.filter((x) => x.id !== c.id))
                               }}
                               className="text-[10px] uppercase tracking-[0.12em] transition-colors"
-                              style={{ fontFamily: 'JetBrains Mono, monospace', color: 'rgba(255,92,212,0.6)' }}
+                              style={{ fontFamily: 'var(--font-mono)', color: 'rgba(255,92,212,0.6)' }}
                               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#ff5cd4' }}
                               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = 'rgba(255,92,212,0.6)' }}
                             >

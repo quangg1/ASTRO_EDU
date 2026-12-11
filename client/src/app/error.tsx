@@ -1,5 +1,8 @@
 'use client'
 
+import { AlertTriangle, Home, RotateCcw } from 'lucide-react'
+import { Button, ButtonLink, EmptyState } from '@/design-system'
+
 export default function AppError({
   error,
   reset,
@@ -8,19 +11,34 @@ export default function AppError({
   reset: () => void
 }) {
   return (
-    <div className="min-h-[40vh] w-full grid place-items-center p-6">
-      <div className="max-w-xl w-full rounded-xl border border-red-500/30 bg-red-950/20 p-5 text-sm text-red-100">
-        <p className="font-semibold">Đã xảy ra lỗi giao diện.</p>
-        <p className="mt-2 text-red-200/90">{error?.message || 'Lỗi không xác định'}</p>
-        <button
-          type="button"
-          onClick={reset}
-          className="mt-4 rounded-lg border border-red-300/40 bg-red-500/20 px-3 py-1.5 text-xs hover:bg-red-500/30"
-        >
-          Thử lại
-        </button>
-      </div>
+    <div className="grid min-h-[60vh] w-full place-items-center px-4 pb-16 pt-24">
+      <EmptyState
+        tone="error"
+        size="lg"
+        className="w-full max-w-xl"
+        icon={<AlertTriangle />}
+        title="Có trục trặc trên đường bay"
+        description={
+          <>
+            Trang này gặp lỗi khi hiển thị. Bạn thử tải lại nhé — nếu vẫn lỗi, quay về trang chủ và thử lại sau.
+            {error?.message ? (
+              <span className="mt-3 block font-mono text-[11px] text-ds-subtle">{error.message}</span>
+            ) : null}
+          </>
+        }
+        action={
+          <>
+            <Button variant="primary" onClick={reset}>
+              <RotateCcw />
+              Thử lại
+            </Button>
+            <ButtonLink href="/" variant="secondary">
+              <Home />
+              Về trang chủ
+            </ButtonLink>
+          </>
+        }
+      />
     </div>
   )
 }
-

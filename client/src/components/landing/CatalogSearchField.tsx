@@ -42,14 +42,14 @@ export function CatalogSearchField({
     <form onSubmit={onSubmit} className={clsx('w-full', className)}>
       <div
         className={clsx(
-          'flex items-center gap-3 rounded-xl border transition-colors',
+          'flex items-center gap-3 rounded-2xl border transition-[border-color,box-shadow] duration-200',
           hero
-            ? 'border-white/20 bg-white/[0.04] px-4 py-3.5 focus-within:border-white/40'
-            : 'cosmo-dark-panel border-cyan-400/20 bg-[#060a14]/80 px-4 py-3 focus-within:border-cyan-400/40',
+            ? 'ds-glass py-2 pl-4 pr-2 focus-within:border-ds-accent/50 focus-within:shadow-[0_0_0_4px_rgba(126,231,255,0.1)]'
+            : 'cosmo-dark-panel border-ds-border py-2 pl-4 pr-2 focus-within:border-ds-accent/50 focus-within:shadow-[0_0_0_4px_rgba(126,231,255,0.1)]',
         )}
       >
         <Search
-          className={clsx('h-4 w-4 shrink-0', hero ? 'text-white/50' : 'text-cyan-400/70')}
+          className={clsx('h-4 w-4 shrink-0', hero ? 'text-ds-muted' : 'text-ds-accent/80')}
           aria-hidden
         />
         <input
@@ -59,17 +59,17 @@ export function CatalogSearchField({
           placeholder={placeholder}
           className={clsx(
             'min-w-0 flex-1 bg-transparent text-sm outline-none',
-            hero ? 'text-white placeholder:text-white/35' : 'text-ds-text placeholder:text-ds-subtle',
+            'py-1.5 text-ds-text placeholder:text-ds-subtle',
           )}
           aria-label="Tìm kiếm catalog"
         />
         <button
           type="submit"
           className={clsx(
-            'shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
+            'shrink-0 rounded-xl px-4 py-2 text-xs font-semibold transition-[filter,background-color]',
             hero
-              ? 'bg-white text-black hover:bg-white/90'
-              : 'bg-cyan-500/90 text-[#042028] hover:bg-cyan-400',
+              ? 'bg-white text-[#04060f] hover:bg-white/90'
+              : 'bg-ds-accent text-ds-accent-fg hover:brightness-110',
           )}
         >
           Tìm

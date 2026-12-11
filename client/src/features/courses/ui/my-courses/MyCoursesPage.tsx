@@ -165,7 +165,7 @@ export function MyCoursesPage() {
     return (
       <div
         className="min-h-screen flex items-center justify-center"
-        style={{ background: 'var(--color-bg-base)', fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-subtle)', fontSize: 13 }}
+        style={{ background: 'var(--color-bg-base)', fontFamily: 'var(--font-mono)', color: 'var(--color-text-subtle)', fontSize: 13 }}
       >
         // syncing...
       </div>
@@ -182,7 +182,7 @@ export function MyCoursesPage() {
     <div
       className="w-full"
       style={{
-        fontFamily: 'Space Grotesk, sans-serif',
+        fontFamily: 'var(--font-heading)',
         color: 'var(--color-text-primary)',
       }}
     >
@@ -196,7 +196,7 @@ export function MyCoursesPage() {
           <div>
             <p
               style={{
-                fontFamily: 'JetBrains Mono, monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: 10,
                 letterSpacing: '0.18em',
                 textTransform: 'uppercase',
@@ -229,7 +229,7 @@ export function MyCoursesPage() {
           <div style={{ textAlign: 'right', paddingTop: 4, flexShrink: 0 }}>
             <p
               style={{
-                fontFamily: 'JetBrains Mono, monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: 13,
                 color: 'var(--color-accent)',
                 display: 'flex',
@@ -250,7 +250,7 @@ export function MyCoursesPage() {
             </p>
             <p
               style={{
-                fontFamily: 'JetBrains Mono, monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: 11,
                 color: 'var(--color-text-subtle)',
                 marginTop: 4,
@@ -296,7 +296,7 @@ export function MyCoursesPage() {
                 <div style={{ minWidth: 0 }}>
                   <p
                     style={{
-                      fontFamily: 'JetBrains Mono, monospace',
+                      fontFamily: 'var(--font-mono)',
                       fontSize: 10,
                       letterSpacing: '0.18em',
                       textTransform: 'uppercase',
@@ -337,7 +337,7 @@ export function MyCoursesPage() {
                 >
                   <p
                     style={{
-                      fontFamily: 'JetBrains Mono, monospace',
+                      fontFamily: 'var(--font-mono)',
                       fontSize: 9,
                       letterSpacing: '0.15em',
                       textTransform: 'uppercase',
@@ -349,7 +349,7 @@ export function MyCoursesPage() {
                   </p>
                   <p
                     style={{
-                      fontFamily: 'JetBrains Mono, monospace',
+                      fontFamily: 'var(--font-mono)',
                       fontSize: 22,
                       fontWeight: 400,
                       background: 'linear-gradient(180deg,#ffd27a 0%,var(--color-brand-amber) 100%)',
@@ -391,7 +391,7 @@ export function MyCoursesPage() {
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
                 <span
                   style={{
-                    fontFamily: 'JetBrains Mono, monospace',
+                    fontFamily: 'var(--font-mono)',
                     fontSize: 10,
                     color: 'var(--color-text-subtle)',
                     letterSpacing: '0.1em',
@@ -401,7 +401,7 @@ export function MyCoursesPage() {
                 </span>
                 <span
                   style={{
-                    fontFamily: 'JetBrains Mono, monospace',
+                    fontFamily: 'var(--font-mono)',
                     fontSize: 10,
                     color: 'var(--color-text-muted)',
                   }}
@@ -475,7 +475,7 @@ export function MyCoursesPage() {
                           padding: '4px 10px',
                           border: '1px solid var(--color-accent-strong)',
                           background: 'rgba(126,231,255,0.1)',
-                          fontFamily: 'JetBrains Mono, monospace',
+                          fontFamily: 'var(--font-mono)',
                           fontSize: 9,
                           letterSpacing: '0.15em',
                           color: 'var(--color-accent)',
@@ -495,7 +495,7 @@ export function MyCoursesPage() {
 
                       <p
                         style={{
-                          fontFamily: 'JetBrains Mono, monospace',
+                          fontFamily: 'var(--font-mono)',
                           fontSize: 9,
                           letterSpacing: '0.15em',
                           color: 'var(--color-text-subtle)',
@@ -519,7 +519,7 @@ export function MyCoursesPage() {
                             padding: '3px 10px',
                             border: '1px solid rgba(109,255,176,0.4)',
                             background: 'rgba(109,255,176,0.1)',
-                            fontFamily: 'JetBrains Mono, monospace',
+                            fontFamily: 'var(--font-mono)',
                             fontSize: 9,
                             letterSpacing: '0.12em',
                             textTransform: 'uppercase',
@@ -534,7 +534,7 @@ export function MyCoursesPage() {
                             padding: '3px 10px',
                             border: '1px solid rgba(255,255,255,0.12)',
                             background: 'rgba(255,255,255,0.05)',
-                            fontFamily: 'JetBrains Mono, monospace',
+                            fontFamily: 'var(--font-mono)',
                             fontSize: 9,
                             letterSpacing: '0.12em',
                             textTransform: 'uppercase',
@@ -550,7 +550,7 @@ export function MyCoursesPage() {
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
                         <span
                           style={{
-                            fontFamily: 'JetBrains Mono, monospace',
+                            fontFamily: 'var(--font-mono)',
                             fontSize: 10,
                             color: 'var(--color-text-subtle)',
                             letterSpacing: '0.12em',
@@ -561,7 +561,7 @@ export function MyCoursesPage() {
                         </span>
                         <span
                           style={{
-                            fontFamily: 'JetBrains Mono, monospace',
+                            fontFamily: 'var(--font-mono)',
                             fontSize: 10,
                             color: 'var(--color-accent)',
                           }}
@@ -593,7 +593,7 @@ export function MyCoursesPage() {
 
                       <p
                         style={{
-                          fontFamily: 'JetBrains Mono, monospace',
+                          fontFamily: 'var(--font-mono)',
                           fontSize: 10,
                           color: 'var(--color-text-subtle)',
                           marginBottom: 16,
@@ -616,7 +616,7 @@ export function MyCoursesPage() {
                           background: 'rgba(126,231,255,0.08)',
                           color: 'var(--color-accent)',
                           fontSize: 12,
-                          fontFamily: 'JetBrains Mono, monospace',
+                          fontFamily: 'var(--font-mono)',
                           letterSpacing: '0.1em',
                           textDecoration: 'none',
                           textTransform: 'uppercase',
@@ -653,7 +653,7 @@ export function MyCoursesPage() {
                       <Link
                         href="/tutorial"
                         style={{
-                          fontFamily: 'JetBrains Mono, monospace',
+                          fontFamily: 'var(--font-mono)',
                           fontSize: 11,
                           color: 'var(--color-accent)',
                           textDecoration: 'none',
@@ -703,7 +703,7 @@ export function MyCoursesPage() {
                         >
                           <span
                             style={{
-                              fontFamily: 'JetBrains Mono, monospace',
+                              fontFamily: 'var(--font-mono)',
                               fontSize: 10,
                               letterSpacing: '0.15em',
                               color: 'var(--color-text-subtle)',
@@ -716,7 +716,7 @@ export function MyCoursesPage() {
                           <span style={{ fontSize: 14, color: 'var(--color-text-muted)', flex: 1 }}>{m.titleVi}</span>
                           <span
                             style={{
-                              fontFamily: 'JetBrains Mono, monospace',
+                              fontFamily: 'var(--font-mono)',
                               fontSize: 10,
                               color: 'var(--color-text-subtle)',
                               flexShrink: 0,
@@ -749,7 +749,7 @@ export function MyCoursesPage() {
             <div>
               <p
                 style={{
-                  fontFamily: 'JetBrains Mono, monospace',
+                  fontFamily: 'var(--font-mono)',
                   fontSize: 10,
                   letterSpacing: '0.18em',
                   textTransform: 'uppercase',
@@ -778,7 +778,7 @@ export function MyCoursesPage() {
             {!loading && (
               <p
                 style={{
-                  fontFamily: 'JetBrains Mono, monospace',
+                  fontFamily: 'var(--font-mono)',
                   fontSize: 10,
                   color: 'var(--color-text-subtle)',
                   letterSpacing: '0.12em',
@@ -810,7 +810,7 @@ export function MyCoursesPage() {
                   background: 'rgba(126,231,255,0.08)',
                   color: 'var(--color-accent)',
                   fontSize: 12,
-                  fontFamily: 'JetBrains Mono, monospace',
+                  fontFamily: 'var(--font-mono)',
                   letterSpacing: '0.1em',
                   textDecoration: 'none',
                   textTransform: 'uppercase',
@@ -857,7 +857,7 @@ export function MyCoursesPage() {
                       <div style={{ minWidth: 0, flex: 1 }}>
                         <p
                           style={{
-                            fontFamily: 'JetBrains Mono, monospace',
+                            fontFamily: 'var(--font-mono)',
                             fontSize: 9,
                             letterSpacing: '0.15em',
                             color: 'var(--color-text-subtle)',
@@ -895,7 +895,7 @@ export function MyCoursesPage() {
                         >
                           <span
                             style={{
-                              fontFamily: 'JetBrains Mono, monospace',
+                              fontFamily: 'var(--font-mono)',
                               fontSize: 10,
                               color: 'var(--color-text-subtle)',
                               textTransform: 'uppercase',
@@ -915,7 +915,7 @@ export function MyCoursesPage() {
                           >
                             <span
                               style={{
-                                fontFamily: 'JetBrains Mono, monospace',
+                                fontFamily: 'var(--font-mono)',
                                 fontSize: 15,
                                 fontWeight: 600,
                                 color: 'var(--color-accent)',
@@ -970,7 +970,7 @@ export function MyCoursesPage() {
             <div>
               <p
                 style={{
-                  fontFamily: 'JetBrains Mono, monospace',
+                  fontFamily: 'var(--font-mono)',
                   fontSize: 10,
                   letterSpacing: '0.18em',
                   textTransform: 'uppercase',
@@ -999,7 +999,7 @@ export function MyCoursesPage() {
             <Link
               href="/my-orders"
               style={{
-                fontFamily: 'JetBrains Mono, monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: 11,
                 letterSpacing: '0.1em',
                 color: 'var(--color-brand-amber)',
@@ -1014,7 +1014,7 @@ export function MyCoursesPage() {
             <SkeletonList count={1} />
           ) : orders.length === 0 ? (
             <HudPanel style={{ padding: '20px 24px' }}>
-              <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 12, color: 'var(--color-text-subtle)' }}>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--color-text-subtle)' }}>
                 Chưa có đơn thanh toán.{' '}
                 <Link href="/courses" style={{ color: 'var(--color-accent)' }}>
                   Khám phá khóa học
@@ -1025,7 +1025,7 @@ export function MyCoursesPage() {
             <HudPanel style={{ padding: '16px 20px' }}>
               <p
                 style={{
-                  fontFamily: 'JetBrains Mono, monospace',
+                  fontFamily: 'var(--font-mono)',
                   fontSize: 10,
                   color: 'var(--color-text-subtle)',
                   marginBottom: 12,
@@ -1044,7 +1044,7 @@ export function MyCoursesPage() {
                       gap: 12,
                       padding: '8px 0',
                       borderTop: '1px solid rgba(255,255,255,0.06)',
-                      fontFamily: 'JetBrains Mono, monospace',
+                      fontFamily: 'var(--font-mono)',
                       fontSize: 12,
                     }}
                   >

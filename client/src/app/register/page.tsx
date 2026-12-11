@@ -143,7 +143,7 @@ export default function RegisterPage() {
           animate={{ opacity: 1, y: 0 }}
           className="hidden sm:block absolute top-6 sm:top-12 right-4 sm:right-12 z-20"
         >
-          <p className="font-[JetBrains_Mono,monospace] text-[11px] uppercase tracking-[0.22em] text-ds-muted">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-ds-muted">
             Đã có tài khoản?{' '}
             <Link
               href="/login"
@@ -187,7 +187,7 @@ export default function RegisterPage() {
         <AuthEyebrow label="// register / 01" />
 
         <h2
-          className="font-[Space_Grotesk,sans-serif] text-white leading-[1.02]"
+          className="font-heading text-white leading-[1.02]"
           style={{ fontSize: 'clamp(36px, 4vw, 56px)', letterSpacing: '-0.03em', fontWeight: 500 }}
           dangerouslySetInnerHTML={{
             __html: 'Bắt đầu <em style="font-style:italic;font-weight:300;color:var(--color-brand-amber)">hành trình</em>',
@@ -227,7 +227,7 @@ export default function RegisterPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="inline-flex items-center gap-1.5 font-[JetBrains_Mono,monospace] text-[10px] uppercase tracking-[0.18em] text-white hover:text-ds-accent"
+                    className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white hover:text-ds-accent"
                   >
                     {showPassword ? <><EyeOff className="size-[13px]" /> Ẩn</> : <><Eye className="size-[13px]" /> Hiện</>}
                   </button>
@@ -301,7 +301,7 @@ export default function RegisterPage() {
         )}
 
         <div className="lg:hidden text-center">
-          <p className="font-[JetBrains_Mono,monospace] text-[11px] uppercase tracking-[0.22em] text-ds-muted">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-ds-muted">
             Đã có tài khoản?{' '}
             <Link href="/login" className="text-ds-accent font-medium">
               Đăng nhập

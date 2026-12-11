@@ -141,7 +141,7 @@ function TourCard({
       aria-describedby="explore-tour-body"
     >
       <div className="mb-2 flex items-start justify-between gap-2">
-        <p className="text-[10px] font-[JetBrains_Mono,monospace] uppercase tracking-[0.18em] text-ds-accent">
+        <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-ds-accent">
           Khám phá 3D · {stepIndex + 1}/{stepCount}
         </p>
         <button type="button" onClick={onClose} className="text-ds-subtle hover:text-white" aria-label="Đóng tour">

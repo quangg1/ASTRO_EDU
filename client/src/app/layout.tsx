@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Suspense } from 'react'
+import { Be_Vietnam_Pro, JetBrains_Mono, Space_Grotesk, Unbounded } from 'next/font/google'
 import './globals.css'
 import { getStaticAssetUrl } from '@/lib/apiConfig'
 import { AuthProvider } from '@/features/auth/public'
@@ -13,6 +14,37 @@ import { LayoutChromeProvider } from '@/components/layout/LayoutChromeContext'
 import { ShowcaseCatalogProvider } from '@/features/content3d/showcase/public'
 import { ToastProvider } from '@/design-system'
 import { LocaleProvider } from '@/i18n/public'
+
+/**
+ * Type system (Cosmo v3) — mọi font đều có subset `vietnamese`.
+ *  - Unbounded:     display (hero, tiêu đề trang, tên thiên thể) → `font-display`
+ *  - Space Grotesk: heading UI (card, panel, HUD)                → `font-heading`
+ *  - Be Vietnam Pro: body — thiết kế riêng cho dấu tiếng Việt      → `font-sans` (mặc định)
+ *  - JetBrains Mono: số liệu / nhãn HUD                           → `font-mono`
+ */
+const fontDisplay = Unbounded({
+  subsets: ['latin', 'vietnamese'],
+  variable: '--font-display-face',
+  display: 'swap',
+})
+const fontHeading = Space_Grotesk({
+  subsets: ['latin', 'vietnamese'],
+  variable: '--font-heading-face',
+  display: 'swap',
+})
+const fontBody = Be_Vietnam_Pro({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-body-face',
+  display: 'swap',
+})
+const fontMono = JetBrains_Mono({
+  subsets: ['latin', 'vietnamese'],
+  variable: '--font-mono-face',
+  display: 'swap',
+  preload: false,
+})
+const fontVariables = `${fontDisplay.variable} ${fontHeading.variable} ${fontBody.variable} ${fontMono.variable}`
 
 export const metadata: Metadata = {
   title: { default: 'Cosmo Learn – Học thiên văn tương tác 3D', template: '%s | Cosmo Learn' },
@@ -33,7 +65,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0a0b10',
+  themeColor: '#04060f',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -45,8 +77,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="vi">
-      <body className="antialiased bg-ds-base text-ds-text">
+    <html lang="vi" className={fontVariables}>
+      <body className="antialiased bg-ds-base text-ds-text font-sans">
         <RuntimePublicConfigScript />
         <Suspense fallback={null}>
           <Analytics />

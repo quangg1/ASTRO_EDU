@@ -23,7 +23,7 @@ export function OnboardingWelcomeBanner({ title, description, dismissKey = 'onbo
           'polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)',
       }}
     >
-      <p className="text-[10px] font-[JetBrains_Mono,monospace] uppercase tracking-[0.18em] text-ds-accent mb-1">
+      <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-ds-accent mb-1">
         Trải nghiệm may đo cho bạn
       </p>
       <p className="text-sm font-medium text-white">{title}</p>

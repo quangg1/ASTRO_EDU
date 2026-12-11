@@ -172,7 +172,7 @@ export function ShowcaseEntityPanel({
         type="button"
         data-explore-tour="explore-panel-expand"
         onClick={() => setPanelCollapsed(false)}
-        className="fixed left-4 top-24 z-[24] flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.12] bg-[rgba(8,10,16,0.88)] text-white/70 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md transition hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+        className="ds-glass-strong fixed left-4 top-28 z-[24] flex h-11 w-11 items-center justify-center rounded-full text-ds-muted transition hover:border-ds-accent/50 hover:text-ds-text"
         aria-label={t('explore.showcaseOpenPanel')}
         title={t('explore.showcaseOpenPanelTitle')}
       >
@@ -201,20 +201,27 @@ export function ShowcaseEntityPanel({
   return (
     <aside
       data-explore-tour="explore-panel"
-      className="fixed left-4 top-24 z-[24] flex max-h-[calc(100vh-7rem)] w-[min(392px,calc(100vw-1.5rem))] min-h-0 flex-col overflow-hidden rounded-[1.35rem] border border-white/[0.08] bg-[rgba(8,10,16,0.82)] shadow-[0_24px_64px_rgba(0,0,0,0.55)] backdrop-blur-xl"
+      className="ds-glass-strong ds-fade-up fixed left-3 top-28 z-[24] flex max-h-[42dvh] w-[min(392px,calc(100vw-1.5rem))] md:max-h-[calc(100dvh-8.5rem)] min-h-0 flex-col overflow-hidden rounded-ds-panel sm:left-4"
     >
-      <header className="shrink-0 px-5 pb-4 pt-5">
+      {/* vệt màu hành tinh phía trên — đổi theo --planet-accent */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-40"
+        style={{ background: 'radial-gradient(ellipse 80% 100% at 20% 0%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 70%)' }}
+      />
+      <div aria-hidden className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-ds-accent to-transparent opacity-70" />
+      <header className="relative shrink-0 px-5 pb-4 pt-5">
         <div className="flex items-center gap-2">
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ds-accent shadow-[0_0_10px_var(--color-accent)]" />
-          <p className="truncate text-[10px] font-medium uppercase tracking-[0.22em] text-ds-accent">
+          <p className="truncate font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-ds-accent">
             {formatGroupLabel(item?.group, t)}
           </p>
         </div>
-        <h2 className="mt-2 font-[family-name:var(--font-heading)] text-[2rem] font-bold uppercase leading-[0.95] tracking-tight text-white">
+        <h2 className="mt-2.5 font-display text-[1.75rem] font-semibold uppercase leading-[1.02] tracking-[-0.02em] text-ds-text [text-shadow:0_0_32px_color-mix(in_srgb,var(--color-accent)_35%,transparent)]">
           {item?.displayName || t('explore.showcaseNoneSelected')}
         </h2>
         {subtitle ? (
-          <p className="mt-1.5 line-clamp-2 text-sm text-white/50">{subtitle}</p>
+          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ds-muted">{subtitle}</p>
         ) : null}
       </header>
 
@@ -222,7 +229,7 @@ export function ShowcaseEntityPanel({
         <div className="shrink-0 border-b border-white/[0.06] px-5 pb-2.5">
           <div className="mb-1.5 flex items-center gap-2">
             <Orbit className="h-3.5 w-3.5 text-ds-accent" strokeWidth={1.75} />
-            <p className="text-[9px] font-medium uppercase tracking-[0.18em] text-white/45">
+            <p className="font-mono text-[9.5px] font-medium uppercase tracking-[0.18em] text-ds-subtle">
               {t('explore.showcaseSatellitesOf', { planet: hostPlanetName })}
             </p>
           </div>
@@ -235,7 +242,7 @@ export function ShowcaseEntityPanel({
                   type="button"
                   onClick={() => onSelectSatellite?.(child.id)}
                   className={clsx(
-                    'rounded-lg border px-2.5 py-1.5 text-left transition',
+                    'rounded-full border px-2.5 py-1 text-left transition',
                     selected
                       ? 'border-ds-accent-strong bg-ds-accent-soft text-white shadow-[inset_0_0_0_1px_var(--color-accent-strong)]'
                       : 'border-white/[0.1] bg-ds-surface/50 text-white/75 hover:border-white/25 hover:bg-white/[0.08]',
@@ -251,14 +258,14 @@ export function ShowcaseEntityPanel({
 
       {tabs.length > 0 ? (
         <div
-          className="shrink-0 border-b border-white/[0.06] bg-[rgba(8,10,16,0.92)] px-5 py-2.5"
+          className="relative shrink-0 border-b border-white/[0.06] px-5 py-2.5"
           data-explore-tour="explore-panel-tabs"
         >
           <div className="mb-2 flex items-center justify-end">
             <button
               type="button"
               onClick={() => setPanelCollapsed(true)}
-              className="flex h-8 w-8 items-center justify-center rounded-md border border-white/[0.1] text-white/50 transition hover:border-white/20 hover:bg-white/[0.06] hover:text-white/85"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.1] text-ds-muted transition hover:border-white/25 hover:bg-white/[0.06] hover:text-ds-text"
               aria-label={t('explore.showcaseCollapse')}
               title={t('explore.showcaseCollapseTitle')}
             >
@@ -285,7 +292,7 @@ export function ShowcaseEntityPanel({
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
                   className={clsx(
-                    'group rounded-xl border px-2 py-2 text-left transition',
+                    'group rounded-xl border px-2.5 py-2 text-left transition-[background-color,border-color,box-shadow] duration-200',
                     active
                       ? 'border-ds-accent-strong bg-ds-accent-soft shadow-[inset_0_0_0_1px_var(--color-accent-strong)]'
                       : 'border-white/[0.08] bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.06]',
@@ -320,7 +327,7 @@ export function ShowcaseEntityPanel({
             <button
               type="button"
               onClick={() => setPanelCollapsed(true)}
-              className="flex h-8 w-8 items-center justify-center rounded-md border border-white/[0.1] text-white/50 transition hover:border-white/20 hover:bg-white/[0.06] hover:text-white/85"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.1] text-ds-muted transition hover:border-white/25 hover:bg-white/[0.06] hover:text-ds-text"
               aria-label={t('explore.showcaseCollapse')}
               title={t('explore.showcaseCollapseTitle')}
             >
@@ -335,7 +342,7 @@ export function ShowcaseEntityPanel({
         {learningStepsSlot ? <div className="shrink-0">{learningStepsSlot}</div> : null}
 
         {safeTab === 'overview' && description ? (
-          <p className="text-[13px] leading-relaxed text-white/72">{description}</p>
+          <p className="text-[13.5px] leading-[1.7] text-ds-text/80">{description}</p>
         ) : null}
 
         {safeTab === 'overview' ? (
@@ -491,13 +498,13 @@ export function ShowcaseEntityPanel({
         data-explore-tour="explore-panel-lessons"
         className="flex shrink-0 items-center justify-between gap-2 border-t border-white/[0.06] px-5 py-2.5"
       >
-        <p className="text-[10px] text-white/35">
+        <p className="text-[11px] text-ds-subtle">
           {learningLinks.length} bài trên lộ trình của bạn
         </p>
         {learningLinks[0] ? (
           <a
             href={learningLinks[0].href}
-            className="rounded-lg border border-ds-accent-strong px-2.5 py-1 text-[11px] font-medium text-ds-accent transition hover:bg-ds-accent-soft"
+            className="rounded-full border border-ds-accent-strong px-3 py-1 text-[11px] font-medium text-ds-accent transition hover:bg-ds-accent-soft"
           >
             Lộ trình học →
           </a>
@@ -516,7 +523,7 @@ function PanelBlock({ block }: { block: ShowcasePanelBlockDTO }) {
       ? 'rounded-xl border border-transparent bg-transparent p-1'
       : variant === 'solid'
         ? 'rounded-xl border p-3'
-        : 'rounded-xl border border-white/[0.08] bg-ds-surface/50 p-3'
+        : 'rounded-xl border border-white/[0.07] bg-white/[0.03] p-3.5'
   const textAlignClass = align === 'center' ? 'text-center' : align === 'right' ? 'text-right' : 'text-left'
   const style: React.CSSProperties = {
     backgroundColor: block.style?.bgColor || undefined,
@@ -528,7 +535,7 @@ function PanelBlock({ block }: { block: ShowcasePanelBlockDTO }) {
   if (block.type === 'image' && block.imageUrl) {
     return (
       <div className={`${baseClass} ${textAlignClass}`} style={style}>
-        {block.title ? <p className="mb-2 text-[10px] uppercase tracking-wider text-white/45">{block.title}</p> : null}
+        {block.title ? <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ds-subtle">{block.title}</p> : null}
         {block.body ? <p className="mb-2 text-[12px] leading-relaxed text-white/60">{block.body}</p> : null}
         <img
           src={block.imageUrl}
@@ -543,7 +550,7 @@ function PanelBlock({ block }: { block: ShowcasePanelBlockDTO }) {
     const max = Math.max(...block.points.map((p: { label: string; value: number }) => Number(p.value || 0)), 1)
     return (
       <div className={`${baseClass} ${textAlignClass}`} style={style}>
-        {block.title ? <p className="mb-2 text-[10px] uppercase tracking-wider text-white/45">{block.title}</p> : null}
+        {block.title ? <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ds-subtle">{block.title}</p> : null}
         <div className="space-y-2">
           {block.points.map((p: { label: string; value: number }) => (
             <div key={`${p.label}-${p.value}`}>
@@ -572,9 +579,9 @@ function PanelBlock({ block }: { block: ShowcasePanelBlockDTO }) {
     return (
       <div className={`${baseClass} ${textAlignClass}`} style={style}>
         {block.title ? (
-          <p className="text-[10px] uppercase tracking-wider text-white/45">{block.title}</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ds-subtle">{block.title}</p>
         ) : null}
-        {block.body ? <p className="mt-1 text-[13px] leading-relaxed text-white/80">{block.body}</p> : null}
+        {block.body ? <p className="mt-1 text-[13px] leading-[1.65] text-ds-text/85">{block.body}</p> : null}
       </div>
     )
   }

@@ -19,7 +19,7 @@ export function SiteLogo({ className = '', href = '/' }: SiteLogoProps) {
       className={`font-logo-brand inline-flex select-none items-center gap-px text-xl md:text-2xl hover:opacity-95 transition-opacity ${className}`}
       aria-label="Cosmo Learn - Trang chủ"
     >
-      <span className="text-white font-extrabold tracking-tight [letter-spacing:-0.03em] leading-none">
+      <span className="text-white font-semibold [letter-spacing:-0.04em] leading-none">
         Cosm
       </span>
       <span
@@ -37,9 +37,9 @@ export function SiteLogo({ className = '', href = '/' }: SiteLogoProps) {
         />
       </span>
       <span
-        className="font-extrabold tracking-tight [letter-spacing:-0.03em] leading-none bg-clip-text text-transparent"
+        className="font-semibold [letter-spacing:-0.04em] leading-none bg-clip-text text-transparent"
         style={{
-          backgroundImage: 'linear-gradient(135deg, #F5A623 0%, #FF8C00 100%)',
+          backgroundImage: 'var(--gradient-solar)',
         }}
       >
         Learn

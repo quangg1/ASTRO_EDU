@@ -66,7 +66,7 @@ export default function ApplyTeacherPage() {
     }
   }, [checked, user, router])
 
-  const mono: React.CSSProperties = { fontFamily: "'JetBrains Mono', monospace" }
+  const mono: React.CSSProperties = { fontFamily: 'var(--font-mono)' }
 
   if (!checked || !user || loading) {
     return (
@@ -77,7 +77,7 @@ export default function ApplyTeacherPage() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          fontFamily: "'JetBrains Mono', monospace",
+          fontFamily: 'var(--font-mono)',
           fontSize: 11,
           letterSpacing: '0.18em',
           color: 'var(--color-text-subtle)',
@@ -94,7 +94,7 @@ export default function ApplyTeacherPage() {
   }
 
   return (
-    <div className="relative z-10 px-4 pb-16 pt-2 font-sans" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+    <div className="relative z-10 px-4 pb-16 pt-2 font-sans" style={{ fontFamily: 'var(--font-heading)' }}>
       <main className="mx-auto max-w-[560px]">
 
         <div className="cosmo-dark-panel relative mb-6 flex items-center justify-between rounded-xl px-4 py-2.5">

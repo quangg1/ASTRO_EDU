@@ -365,7 +365,7 @@ export default function DashboardOverviewPage() {
                   border: '1px solid rgba(126,231,255,0.25)',
                   background: 'rgba(126,231,255,0.06)',
                   color: 'var(--color-text-muted)',
-                  fontFamily: 'JetBrains Mono, monospace',
+                  fontFamily: 'var(--font-mono)',
                   ...chamfer(8),
                 }}
               >

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import type { LearningModule } from '@/data/learningPathCurriculum'
 import { SpaceMissionCard } from '@/components/space-premium'
 import { useT } from '@/i18n/public'
+import { SectionHeader } from '@/design-system'
 
 const BADGE_KEYS = [
   'landing.lpBadgeBeginner',
@@ -19,22 +20,17 @@ export function SpaceLpPreviewSection({ modules }: { modules: LearningModule[] }
   const slice = modules.slice(0, 6)
 
   return (
-    <section id="learning-preview" className="space-premium relative py-24 md:py-32" style={{ background: 'var(--sp-bg)' }}>
-      <div className="container mx-auto px-4 sm:px-6 max-w-[1440px]">
-        <header className="mb-12 md:mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-          <div>
-            <p className="sp-display-thin text-[11px] text-white/40 mb-3">{t('landing.lpPreviewPath')}</p>
-            <h2 className="sp-title-massive text-3xl sm:text-4xl md:text-5xl text-white uppercase">
-              {t('landing.lpPreviewChoose')}
-            </h2>
-          </div>
-          <p className="max-w-sm text-sm text-white/40 font-light leading-relaxed border-l border-ds-border pl-4">
-            {t('landing.lpPreviewDescAlt')}
-          </p>
-        </header>
+    <section id="learning-preview" className="relative border-t border-white/[0.05] bg-ds-base py-24 md:py-32">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <SectionHeader
+          className="mb-14"
+          eyebrow={t('landing.lpPreviewPath')}
+          title={t('landing.lpPreviewChoose')}
+          description={t('landing.lpPreviewDescAlt')}
+        />
 
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: '-40px' }}

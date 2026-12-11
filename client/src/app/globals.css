@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap');
+/* Fonts: self-hosted qua next/font trong app/layout.tsx (không còn @import Google CSS chặn render). */
 
 @import '../design-system/tokens/semantic.css';
 @import '../design-system/tokens/surfaces/edu.css';
@@ -10,6 +10,7 @@
 @import '../design-system/tokens/surfaces/scene.css';
 @import '../components/space-premium/space-premium.css';
 @import '../design-system/tokens/cosmo-utilities.css';
+@import '../design-system/tokens/cosmic.css';
 
 :root {
   /* Legacy shadcn-style aliases → semantic palette (Cosmo v2) */
@@ -29,15 +30,24 @@
   --cosmic-accent: 187 85% 74%;
   --cosmic-destructive: 0 84% 60%;
 
-  --font-heading: 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  /* Font stacks — `*-face` do next/font cấp (app/layout.tsx). */
+  --font-display: var(--font-display-face, 'Unbounded'), var(--font-heading-face, 'Space Grotesk'), system-ui, sans-serif;
+  --font-heading: var(--font-heading-face, 'Space Grotesk'), var(--font-body-face, 'Be Vietnam Pro'), system-ui, sans-serif;
+  --font-body: var(--font-body-face, 'Be Vietnam Pro'), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: var(--font-mono-face, 'JetBrains Mono'), 'Fira Code', ui-monospace, monospace;
 }
 
 body {
   color: var(--color-text-primary);
   background: var(--color-bg-base);
-  font-family: var(--font-body), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-body);
+  font-feature-settings: 'ss01', 'cv11';
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 32%, transparent);
+  color: #fff;
 }
 
 /* Custom scrollbar */
@@ -47,16 +57,19 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.3);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(74, 144, 217, 0.5);
-  border-radius: 4px;
+  background: rgba(148, 170, 255, 0.22);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(74, 144, 217, 0.8);
+  background: rgba(126, 231, 255, 0.45);
+  background-clip: padding-box;
 }
 
 /* Transcript panel — scrollbar luôn hiện, dễ kéo như Coursera */
@@ -371,9 +384,9 @@ body.explore-cockpit-fullscreen [data-mobile-bottom-nav] {
   background: linear-gradient(90deg, transparent, hsl(45 93% 58% / 0.15), transparent);
   height: 1px;
 }
-/** Logo chữ — cùng hệ Redesign (Sora) */
+/** Logo chữ — display face (Unbounded) */
 .font-logo-brand {
-  font-family: 'Sora', var(--font-heading), system-ui, sans-serif;
+  font-family: var(--font-display);
 }
 
 .font-heading {
@@ -417,7 +430,7 @@ body.explore-cockpit-fullscreen [data-mobile-bottom-nav] {
   background-image:
     radial-gradient(1px 1px at 22% 30%, rgba(255, 255, 255, 0.4) 0, transparent 100%),
     radial-gradient(1px 1px at 64% 20%, rgba(255, 255, 255, 0.35) 0, transparent 100%),
-    radial-gradient(1.5px 1.5px at 9% 72%, rgba(196, 30, 58, 0.2) 0, transparent 100%);
+    radial-gradient(1.5px 1.5px at 9% 72%, rgba(167, 139, 250, 0.35) 0, transparent 100%);
   background-size: 760px 760px;
   animation: enduserStarDriftB 130s linear infinite reverse;
 }
@@ -622,8 +635,8 @@ body.explore-cockpit-fullscreen [data-mobile-bottom-nav] {
 }
 
 /* ── Dashboard HUD styles ─────────────────────────────────── */
-.dash-font { font-family: 'Space Grotesk', sans-serif; }
-.dash-mono { font-family: 'JetBrains Mono', monospace; }
+.dash-font { font-family: var(--font-heading); }
+.dash-mono { font-family: var(--font-mono); }
 
 .dash-nav-item:hover {
   background: var(--color-accent-soft) !important;

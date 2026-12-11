@@ -1,5 +1,28 @@
 import type { Config } from 'tailwindcss'
 
+/**
+ * Màu `ds-*` là CSS var (đổi theo surface), nên Tailwind không tự tính được
+ * opacity modifier (`bg-ds-accent/20` trước đây KHÔNG sinh CSS). Hàm này dùng
+ * color-mix để mọi `/<alpha>` hoạt động: `bg-ds-base/90`, `border-ds-accent/30`…
+ */
+type AlphaColor = (opts: { opacityValue?: string }) => string
+const withAlpha =
+  (cssVar: string): AlphaColor =>
+  ({ opacityValue }) =>
+    opacityValue === undefined
+      ? `var(${cssVar})`
+      : `color-mix(in srgb, var(${cssVar}) calc(${opacityValue} * 100%), transparent)`
+
+/** Bọc mọi giá trị `var(--x)` của key `ds-*` bằng withAlpha. */
+function alphaAware<T extends Record<string, unknown>>(colors: T): T {
+  const out: Record<string, unknown> = {}
+  for (const [key, value] of Object.entries(colors)) {
+    const m = typeof value === 'string' ? /^var\((--[\w-]+)\)$/.exec(value) : null
+    out[key] = key.startsWith('ds-') && m ? withAlpha(m[1]) : value
+  }
+  return out as T
+}
+
 const config: Config = {
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -10,7 +33,7 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      colors: {
+      colors: alphaAware({
         // ── Cosmic landing palette (HSL-based; consumed only by the marketing
         //    surface). Do not extend or reuse from product surfaces — use the
         //    `ds-*` tokens below instead. ───────────────────────────────────
@@ -75,6 +98,11 @@ const config: Config = {
         'ds-gem-soft': 'var(--color-gem-soft)',
         'ds-gem-fg': 'var(--color-gem-fg)',
 
+        // ── v3 Deep Space accents (gradient/glow; xem semantic.css) ──
+        'ds-solar': 'var(--color-solar)',
+        'ds-violet': 'var(--color-nebula-violet)',
+        'ds-magenta': 'var(--color-nebula-magenta)',
+
         // ── Domain palettes (referenced by 3D content; not theme tokens) ──
         'earth': {
           'hadean': '#8B4513',
@@ -92,15 +120,47 @@ const config: Config = {
           'cnidaria': '#ff9ff3',
           'echinodermata': '#a55eea',
         },
+      }),
+      // ── Type system v3 (fonts nạp bằng next/font trong app/layout.tsx) ──
+      fontFamily: {
+        sans: ['var(--font-body)'],
+        display: ['var(--font-display)'],
+        heading: ['var(--font-heading)'],
+        mono: ['var(--font-mono)'],
+      },
+      fontSize: {
+        // Display — dùng với `font-display`. Fluid, tracking âm, line-height chặt.
+        'display-2xl': ['clamp(2.5rem, 5.6vw, 4.75rem)', { lineHeight: '1.1', letterSpacing: '-0.035em' }],
+        'display-xl': ['clamp(2.1rem, 4.2vw, 3.5rem)', { lineHeight: '1.14', letterSpacing: '-0.03em' }],
+        'display-lg': ['clamp(1.75rem, 3vw, 2.6rem)', { lineHeight: '1.18', letterSpacing: '-0.025em' }],
+        'display-md': ['clamp(1.4rem, 2.2vw, 1.875rem)', { lineHeight: '1.25', letterSpacing: '-0.02em' }],
+        // Eyebrow / nhãn HUD
+        eyebrow: ['0.6875rem', { lineHeight: '1rem', letterSpacing: '0.2em' }],
+        // Body đọc dài
+        'body-lg': ['1.0625rem', { lineHeight: '1.75rem' }],
       },
       borderRadius: {
         'ds-card': 'var(--radius-card)',
         'ds-control': 'var(--radius-control)',
         'ds-chip': 'var(--radius-chip)',
+        'ds-panel': 'var(--radius-panel)',
+        'ds-hero': 'var(--radius-hero)',
+      },
+      boxShadow: {
+        'ds-panel': 'var(--shadow-panel)',
+        'ds-float': 'var(--shadow-float)',
+        'ds-glow': 'var(--glow-accent)',
+        'ds-glow-solar': 'var(--glow-solar)',
+      },
+      backgroundImage: {
+        'grad-aurora': 'var(--gradient-aurora)',
+        'grad-solar': 'var(--gradient-solar)',
+        'grad-plasma': 'var(--gradient-plasma)',
       },
       transitionDuration: {
         'ds-fast': '120ms',
         'ds-base': '200ms',
+        'ds-slow': '420ms',
       },
       transitionTimingFunction: {
         'ds': 'cubic-bezier(0.22, 1, 0.36, 1)',

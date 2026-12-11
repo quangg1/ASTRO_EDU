@@ -231,10 +231,10 @@ export default function GemShopPage() {
     }
   }, [])
 
-  const mono: React.CSSProperties = { fontFamily: "'JetBrains Mono', monospace" }
+  const mono: React.CSSProperties = { fontFamily: 'var(--font-mono)' }
 
   return (
-    <div style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+    <div style={{ fontFamily: 'var(--font-heading)' }}>
 
       <div className="cosmo-dark-panel relative mb-5 flex items-center justify-between rounded-xl px-4 py-2.5">
         <span style={{ ...mono, fontSize: 10, letterSpacing: '0.18em', color: 'var(--color-accent)', textTransform: 'uppercase' }}>

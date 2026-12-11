@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react'
 import type {
   DepthLevel,
   LearningConcept,
@@ -617,12 +617,23 @@ export function LearningLessonView({
     <AgentPageProvider value={agentPageValue}>
     <div className="relative z-10 w-full overflow-x-hidden text-ds-text">
       <div
-        className="pointer-events-none fixed inset-0 opacity-25"
+        className="pointer-events-none fixed inset-0 opacity-60"
         style={{
           background:
-            'radial-gradient(ellipse 60% 40% at 80% 20%, rgba(236,72,153,0.12), transparent), radial-gradient(ellipse 50% 50% at 10% 60%, rgba(34,211,238,0.08), transparent)',
+            'radial-gradient(ellipse 60% 40% at 80% 10%, rgba(124,92,255,0.16), transparent), radial-gradient(ellipse 50% 50% at 10% 60%, rgba(34,211,238,0.08), transparent)',
         }}
       />
+
+      {/* Thanh tiến độ đọc cố định ngay dưới header */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-x-0 top-[3.25rem] z-30 h-[2px] bg-white/[0.04] sm:top-14"
+      >
+        <div
+          className="h-full bg-grad-aurora shadow-[0_0_12px_rgba(126,231,255,0.6)] transition-[width] duration-200"
+          style={{ width: `${readingProgress}%` }}
+        />
+      </div>
 
       <main
         className={`relative z-10 pt-20 pb-24 px-4 xl:px-6 max-w-6xl mx-auto lg:mx-0 lg:ml-[292px] lg:mr-6 lg:max-w-[calc(100%-316px)] lg:pl-0 transition-[margin] duration-300 ${
@@ -630,7 +641,7 @@ export function LearningLessonView({
         }`}
         style={isConceptPanelOpen ? { marginRight: `${panelWidth + 40}px` } : undefined}
       >
-        <nav className="text-xs text-ds-subtle mb-6 flex flex-wrap items-center gap-2">
+        <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-ds-subtle">
           <Link href="/tutorial" className="hover:text-ds-accent transition-colors">
             Lộ trình học
           </Link>
@@ -663,23 +674,22 @@ export function LearningLessonView({
         <motion.header
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-7 rounded-2xl border border-ds-border bg-ds-overlay p-5 md:p-6"
+          className="ds-hairline relative mb-8 overflow-hidden rounded-ds-panel border border-white/[0.07] bg-[linear-gradient(160deg,rgba(17,24,48,0.92),rgba(7,11,24,0.92))] p-6 shadow-ds-panel md:p-8"
         >
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <span className={`text-xs px-2 py-0.5 rounded-lg border border-ds-border bg-gradient-to-br ${meta.gradient}`}>
               {meta.short} {meta.labelVi}
             </span>
-            <span className="text-[10px] uppercase tracking-widest text-ds-subtle">
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ds-subtle">
               {displayModule.emoji} Mô-đun {displayModule.order}
             </span>
           </div>
           <h1
-            className="text-3xl md:text-4xl font-bold text-white mb-1.5 leading-tight"
-            style={{ fontFamily: 'var(--font-heading), Space Grotesk, sans-serif' }}
+            className="mb-2 mt-3 font-display text-display-lg font-semibold text-ds-text"
           >
             {lesson.titleVi}
           </h1>
-          {lesson.title ? <p className="text-ds-muted text-sm md:text-base">{lesson.title}</p> : null}
+          {lesson.title ? <p className="text-sm text-ds-muted md:text-base">{lesson.title}</p> : null}
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -690,8 +700,9 @@ export function LearningLessonView({
                     : `Giải thích giúp tôi bài "${lesson.titleVi}" — tóm tắt ý chính.`,
                 })
               }
-              className="inline-flex items-center justify-center rounded-xl border border-cyan-500/35 bg-cyan-500/10 px-4 py-2 text-sm text-ds-text transition-colors hover:bg-ds-accent/15"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-ds-accent px-4 text-sm font-semibold text-ds-accent-fg shadow-[0_6px_24px_-6px_rgba(126,231,255,0.6)] transition hover:brightness-110 active:scale-[0.97]"
             >
+              <Sparkles className="h-4 w-4" aria-hidden />
               Hỏi CosmoLearn AI
             </button>
             <CommunityAskButton
@@ -751,8 +762,8 @@ export function LearningLessonView({
         {sections.length > 0 ? (
           <div className="relative mb-8">
             <aside className="hidden lg:block fixed top-20 left-4 w-[260px] z-20">
-              <div className="max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-ds-border bg-ds-overlay p-3.5 shadow-xl">
-                <p className="text-[11px] uppercase tracking-wider text-ds-subtle mb-2">Mục lục bài học</p>
+              <div className="ds-glass-strong max-h-[calc(100vh-6rem)] overflow-y-auto rounded-ds-panel p-4">
+                <p className="mb-3 font-mono text-[10.5px] uppercase tracking-[0.18em] text-ds-subtle">Mục lục bài học</p>
                 <div className="mb-3">
                   <div className="flex items-center justify-between text-[11px] text-ds-subtle mb-1">
                     <span>
@@ -782,7 +793,7 @@ export function LearningLessonView({
                           }}
                           className={`w-full text-left rounded-lg px-3 py-2.5 text-sm transition-colors ${
                             parentActive
-                              ? 'border border-ds-accent-strong bg-ds-accent-soft text-ds-text shadow-[inset_2px_0_0_0_rgba(34,211,238,0.9)]'
+                              ? 'border border-ds-accent-strong bg-ds-accent-soft text-ds-text shadow-[inset_3px_0_0_0_var(--color-accent)]'
                               : 'border border-transparent text-ds-muted hover:text-slate-100 hover:bg-white/5'
                           }`}
                         >
@@ -825,7 +836,7 @@ export function LearningLessonView({
                 <div
                   key={i}
                   id={`lesson-section-${i}`}
-                  className="scroll-mt-24 rounded-2xl border border-ds-border bg-ds-overlay p-6 md:p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                  className="scroll-mt-24 rounded-ds-panel border border-white/[0.07] bg-[rgba(10,15,31,0.78)] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-sm md:p-9"
                 >
                   <SectionPreview sec={sec} />
                 </div>
@@ -834,7 +845,7 @@ export function LearningLessonView({
           </div>
         ) : (
           <article
-            className="prose prose-invert prose-sm md:prose-base max-w-none rounded-2xl border border-ds-border bg-ds-overlay p-6 md:p-8 mb-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] [&_p]:my-4 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_a]:text-ds-accent [&_strong]:text-white"
+            className="ds-prose mb-8 max-w-none rounded-ds-panel border border-white/[0.07] bg-[rgba(10,15,31,0.78)] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] md:p-9"
             onMouseMove={onConceptMouseMove}
             onMouseLeave={() => setTooltip(null)}
             onClick={onConceptClick}

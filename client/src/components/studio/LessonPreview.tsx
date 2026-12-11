@@ -67,9 +67,9 @@ export function SectionPreview({ sec, conceptAnchors, concepts }: SectionPreview
           : raw
       return (
         <div className="space-y-2">
-          {sec.title && <h3 className="text-xl font-semibold tracking-tight text-white mb-2">{sec.title}</h3>}
+          {sec.title && <h3 className="mb-3 font-heading text-[1.35rem] font-semibold leading-snug tracking-tight text-ds-text">{sec.title}</h3>}
           <div
-            className="prose prose-invert prose-sm max-w-none text-gray-200 leading-relaxed [&_p]:my-4 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_h1]:text-xl [&_h1]:font-bold [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-base [&_h3]:font-semibold [&_a]:text-ds-accent [&_blockquote]:border-l-cyan-500/40 [&_blockquote]:text-ds-muted [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_code]:bg-white/10 [&_code]:px-1 [&_code]:rounded [&_img]:rounded-xl [&_img]:max-h-80 [&_img]:mx-auto [&_img]:block [&_img]:w-auto [&_img]:max-w-full"
+            className="ds-prose [&_h1]:text-[1.4rem] [&_h2]:text-[1.25rem] [&_h3]:text-[1.1rem] [&_img]:mx-auto [&_img]:block [&_img]:max-h-80 [&_img]:w-auto"
             dangerouslySetInnerHTML={{ __html: html }}
           />
         </div>
@@ -79,14 +79,14 @@ export function SectionPreview({ sec, conceptAnchors, concepts }: SectionPreview
     case 'text':
       return (
         <div className="space-y-2">
-          {sec.title && <h3 className="text-xl font-semibold tracking-tight text-white mb-2">{sec.title}</h3>}
-          {sec.summary && <p className="text-cyan-100/90 text-sm leading-7 font-medium">{sec.summary}</p>}
+          {sec.title && <h3 className="mb-3 font-heading text-[1.35rem] font-semibold leading-snug tracking-tight text-ds-text">{sec.title}</h3>}
+          {sec.summary && <p className="border-l-2 border-ds-accent/60 pl-3 text-[15px] font-medium leading-7 text-cyan-100/90">{sec.summary}</p>}
           {sec.bullets && sec.bullets.length > 0 && (
-            <ul className="list-disc list-inside text-gray-200 text-sm space-y-1 leading-7">
+            <ul className="ds-prose space-y-1 pl-5 text-[15px]">
               {sec.bullets.map((b, i) => <li key={i}>{b}</li>)}
             </ul>
           )}
-          {sec.content && <p className="text-gray-300 text-sm leading-7 whitespace-pre-wrap">{sec.content}</p>}
+          {sec.content && <p className="whitespace-pre-wrap text-[15px] leading-[1.8] text-ds-text/85">{sec.content}</p>}
         </div>
       )
 
@@ -94,7 +94,7 @@ export function SectionPreview({ sec, conceptAnchors, concepts }: SectionPreview
     case 'gif':
       return (
         <figure className="space-y-2">
-          {sec.title && <h3 className="text-xl font-semibold tracking-tight text-white mb-2">{sec.title}</h3>}
+          {sec.title && <h3 className="mb-3 font-heading text-[1.35rem] font-semibold leading-snug tracking-tight text-ds-text">{sec.title}</h3>}
           {sec.imageUrl ? (
             <img
               src={sec.imageUrl}
@@ -112,7 +112,7 @@ export function SectionPreview({ sec, conceptAnchors, concepts }: SectionPreview
     case 'video':
       return (
         <div className="space-y-2">
-          {sec.title && <h3 className="text-xl font-semibold tracking-tight text-white mb-2">{sec.title}</h3>}
+          {sec.title && <h3 className="mb-3 font-heading text-[1.35rem] font-semibold leading-snug tracking-tight text-ds-text">{sec.title}</h3>}
           {sec.videoUrl ? (
             <VideoWithTranscriptPanel
               videoUrl={sec.videoUrl}
@@ -129,7 +129,7 @@ export function SectionPreview({ sec, conceptAnchors, concepts }: SectionPreview
     case 'code':
       return (
         <div className="space-y-2">
-          {sec.title && <h3 className="text-xl font-semibold tracking-tight text-white mb-2">{sec.title}</h3>}
+          {sec.title && <h3 className="mb-3 font-heading text-[1.35rem] font-semibold leading-snug tracking-tight text-ds-text">{sec.title}</h3>}
           <div className="rounded-xl border border-ds-border bg-black/60 overflow-hidden">
             <div className="px-3 py-1.5 border-b border-ds-border flex items-center justify-between">
               <span className="text-[10px] uppercase tracking-wider text-ds-subtle">{sec.language || 'code'}</span>
@@ -142,7 +142,7 @@ export function SectionPreview({ sec, conceptAnchors, concepts }: SectionPreview
     case 'embed':
       return (
         <div className="space-y-2">
-          {sec.title && <h3 className="text-xl font-semibold tracking-tight text-white mb-2">{sec.title}</h3>}
+          {sec.title && <h3 className="mb-3 font-heading text-[1.35rem] font-semibold leading-snug tracking-tight text-ds-text">{sec.title}</h3>}
           {sec.embedUrl ? (
             <div className="aspect-video rounded-xl overflow-hidden border border-ds-border">
               <iframe src={sec.embedUrl} className="w-full h-full" allowFullScreen sandbox="allow-scripts allow-same-origin allow-popups" />
@@ -156,7 +156,7 @@ export function SectionPreview({ sec, conceptAnchors, concepts }: SectionPreview
     case '3d':
       return (
         <div className="space-y-2">
-          {sec.title && <h3 className="text-xl font-semibold tracking-tight text-white mb-2">{sec.title}</h3>}
+          {sec.title && <h3 className="mb-3 font-heading text-[1.35rem] font-semibold leading-snug tracking-tight text-ds-text">{sec.title}</h3>}
           {sec.modelUrl ? (
             <ScrollFriendlySceneFrame className="h-[350px] rounded-xl border border-ds-accent-strong overflow-hidden bg-black/50">
               <ModelViewer url={resolveMediaUrl(sec.modelUrl)} />
@@ -194,7 +194,7 @@ export function SectionPreview({ sec, conceptAnchors, concepts }: SectionPreview
     case 'math':
       return (
         <div className="space-y-2">
-          {sec.title && <h3 className="text-xl font-semibold tracking-tight text-white mb-2">{sec.title}</h3>}
+          {sec.title && <h3 className="mb-3 font-heading text-[1.35rem] font-semibold leading-snug tracking-tight text-ds-text">{sec.title}</h3>}
           {sec.latex ? (
             <div className="rounded-xl border border-ds-border bg-black/30 p-6 flex justify-center">
               <MathBlock latex={sec.latex} displayMode />
@@ -208,7 +208,7 @@ export function SectionPreview({ sec, conceptAnchors, concepts }: SectionPreview
     case 'chart':
       return (
         <div className="space-y-2">
-          {sec.title && <h3 className="text-xl font-semibold tracking-tight text-white mb-2">{sec.title}</h3>}
+          {sec.title && <h3 className="mb-3 font-heading text-[1.35rem] font-semibold leading-snug tracking-tight text-ds-text">{sec.title}</h3>}
           <div className="rounded-xl border border-ds-accent-strong overflow-hidden bg-black/30 p-4">
             <ChartBlock section={sec} update={() => {}} />
           </div>

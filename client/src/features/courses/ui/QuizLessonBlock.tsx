@@ -35,7 +35,7 @@ export function QuizLessonBlock({
     0,
   )
   const score = questions.length ? Math.round((correctCount / questions.length) * 100) : 0
-  const mono: React.CSSProperties = { fontFamily: "'JetBrains Mono', monospace" }
+  const mono: React.CSSProperties = { fontFamily: 'var(--font-mono)' }
 
   return (
     <div className="max-w-3xl space-y-6 p-6">

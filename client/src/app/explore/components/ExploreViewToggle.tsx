@@ -1,5 +1,6 @@
 'use client'
 
+import { Orbit, Telescope } from 'lucide-react'
 import type { ExploreView } from '@/features/explore/public'
 
 type Props = {
@@ -8,39 +9,48 @@ type Props = {
   className?: string
 }
 
+const OPTIONS: Array<{ id: ExploreView; label: string; icon: typeof Orbit; activeCls: string }> = [
+  {
+    id: 'solar',
+    label: 'Hệ Mặt Trời',
+    icon: Orbit,
+    activeCls: 'bg-[rgba(126,231,255,0.16)] text-ds-text shadow-[inset_0_0_0_1px_rgba(126,231,255,0.35),0_0_20px_-6px_rgba(126,231,255,0.6)]',
+  },
+  {
+    id: 'sky',
+    label: 'La bàn chòm sao',
+    icon: Telescope,
+    activeCls: 'bg-[rgba(139,92,246,0.2)] text-ds-text shadow-[inset_0_0_0_1px_rgba(167,139,250,0.4),0_0_20px_-6px_rgba(139,92,246,0.7)]',
+  },
+]
+
+/** Segmented control kính mờ: chuyển giữa Hệ Mặt Trời 3D và La bàn chòm sao. */
 export function ExploreViewToggle({ exploreView, onSelectView, className = '' }: Props) {
   return (
     <div
-      className={`inline-flex rounded-lg border border-white/15 bg-black/45 p-0.5 backdrop-blur ${className}`}
+      className={`inline-flex gap-0.5 rounded-full border border-white/[0.1] bg-[rgba(6,9,20,0.62)] p-1 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl ${className}`}
       role="tablist"
       aria-label="Chế độ khám phá"
     >
-      <button
-        type="button"
-        role="tab"
-        aria-selected={exploreView === 'solar'}
-        onClick={() => onSelectView('solar')}
-        className={`rounded-md px-3 py-1.5 text-[10px] uppercase tracking-wider transition ${
-          exploreView === 'solar'
-            ? 'bg-cyan-500/25 text-cyan-100'
-            : 'text-slate-400 hover:text-slate-200'
-        }`}
-      >
-        Hệ Mặt Trời
-      </button>
-      <button
-        type="button"
-        role="tab"
-        aria-selected={exploreView === 'sky'}
-        onClick={() => onSelectView('sky')}
-        className={`rounded-md px-3 py-1.5 text-[10px] uppercase tracking-wider transition ${
-          exploreView === 'sky'
-            ? 'bg-violet-500/25 text-violet-100'
-            : 'text-slate-400 hover:text-slate-200'
-        }`}
-      >
-        La bàn chòm sao
-      </button>
+      {OPTIONS.map(({ id, label, icon: Icon, activeCls }) => {
+        const active = exploreView === id
+        return (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => onSelectView(id)}
+            className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[12px] font-medium transition-[background-color,color,box-shadow] duration-200 ${
+              active ? activeCls : 'text-ds-muted hover:bg-white/[0.06] hover:text-ds-text'
+            }`}
+          >
+            <Icon className="h-3.5 w-3.5" aria-hidden />
+            {/* Mobile: chỉ hiện nhãn của tab đang chọn để vừa thanh công cụ. */}
+            <span className={`whitespace-nowrap ${active ? '' : 'sr-only sm:not-sr-only'}`}>{label}</span>
+          </button>
+        )
+      })}
     </div>
   )
 }

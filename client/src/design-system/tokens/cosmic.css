@@ -1,0 +1,453 @@
+/**
+ * Cosmo v3 "Deep Space" — utilities dùng chung (glass, gradient, starfield,
+ * prose đọc bài, skeleton, focus). Plain CSS, @import từ app/globals.css.
+ *
+ * Nguyên tắc motion:
+ *  - Chuyển động chậm, nền (drift / twinkle / aurora) — không giật, không loop nhanh.
+ *  - UI phản hồi nhanh (120–200ms), ease-out `--motion-easing`.
+ *  - Tôn trọng `prefers-reduced-motion`: tắt toàn bộ animation trang trí.
+ */
+
+/* ── Focus: nhất quán, dễ thấy trên nền tối ──────────────────────────── */
+:where(a, button, [role='button'], [role='tab'], [role='menuitem'], summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ── Typography helpers ──────────────────────────────────────────────── */
+.ds-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.ds-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.text-gradient-aurora,
+.text-gradient-solar,
+.text-gradient-plasma {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.text-gradient-aurora { background-image: var(--gradient-aurora); }
+.text-gradient-solar { background-image: var(--gradient-solar); }
+.text-gradient-plasma { background-image: var(--gradient-plasma); }
+
+/* ── Glass surfaces (dùng tiết kiệm) ─────────────────────────────────── */
+.ds-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-float);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+}
+
+.ds-glass-strong {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-panel);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(150%);
+  backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(150%);
+}
+
+/** Viền gradient mảnh (plasma → violet). Đặt trên phần tử có border-radius. */
+.ds-hairline {
+  position: relative;
+}
+.ds-hairline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(126, 231, 255, 0.5),
+    rgba(160, 180, 255, 0.06) 38%,
+    rgba(160, 180, 255, 0.06) 62%,
+    rgba(192, 132, 252, 0.42)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/** Card tương tác: nhấc nhẹ + viền sáng khi hover. */
+.ds-lift {
+  transition:
+    transform var(--motion-base) var(--motion-easing),
+    border-color var(--motion-base) var(--motion-easing),
+    box-shadow var(--motion-base) var(--motion-easing),
+    background-color var(--motion-base) var(--motion-easing);
+}
+.ds-lift:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-panel);
+}
+.ds-lift:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+/** Spotlight theo chuột: set --mx/--my (px) bằng JS hoặc để mặc định giữa-trên. */
+.ds-spotlight {
+  background-image: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--spot, var(--color-accent)) 12%, transparent),
+    transparent 60%
+  );
+}
+
+/* ── Cosmic backdrop: starfield nhiều lớp + tinh vân + aurora ──────────── */
+.cosmic-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+.cosmic-backdrop--fixed {
+  position: fixed;
+}
+
+.cosmic-stars {
+  position: absolute;
+  inset: -20%;
+  background-repeat: repeat;
+  will-change: transform, opacity;
+}
+.cosmic-stars--far {
+  background-image:
+    radial-gradient(1px 1px at 7% 13%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 23% 71%, rgba(200, 220, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 41% 33%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 88%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 76% 19%, rgba(190, 210, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 89% 57%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 33% 52%, rgba(255, 240, 220, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 67% 41%, rgba(255, 255, 255, 0.4) 50%, transparent 51%);
+  background-size: 340px 340px;
+  opacity: 0.75;
+  animation: ds-drift-a 160s linear infinite;
+}
+.cosmic-stars--mid {
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 38%, rgba(255, 255, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 47% 9%, rgba(170, 220, 255, 0.8) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 81% 64%, rgba(255, 225, 190, 0.75) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 29% 86%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 63% 27%, rgba(255, 255, 255, 0.65) 50%, transparent 51%);
+  background-size: 560px 560px;
+  animation:
+    ds-drift-b 220s linear infinite,
+    ds-twinkle 7s ease-in-out infinite;
+}
+.cosmic-stars--near {
+  background-image:
+    radial-gradient(2px 2px at 18% 24%, rgba(255, 255, 255, 0.95) 50%, transparent 51%),
+    radial-gradient(2px 2px at 72% 78%, rgba(160, 225, 255, 0.9) 50%, transparent 51%),
+    radial-gradient(2.2px 2.2px at 54% 52%, rgba(255, 214, 160, 0.85) 50%, transparent 51%);
+  background-size: 900px 900px;
+  filter: drop-shadow(0 0 3px rgba(180, 220, 255, 0.6));
+  animation:
+    ds-drift-a 300s linear infinite reverse,
+    ds-twinkle 11s ease-in-out infinite 2s;
+}
+
+.cosmic-nebula {
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(ellipse 42% 36% at 78% 18%, rgba(124, 92, 255, 0.22), transparent 70%),
+    radial-gradient(ellipse 38% 30% at 12% 78%, rgba(56, 189, 248, 0.14), transparent 70%),
+    radial-gradient(ellipse 30% 24% at 58% 62%, rgba(232, 121, 249, 0.08), transparent 72%),
+    radial-gradient(ellipse 50% 30% at 50% 0%, rgba(255, 181, 71, 0.07), transparent 70%);
+  animation: ds-nebula-breathe 18s ease-in-out infinite;
+}
+
+/** Dải aurora mờ — chỉ dùng ở hero. */
+.cosmic-aurora {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  top: -30%;
+  height: 80%;
+  background: conic-gradient(
+    from 200deg at 50% 50%,
+    rgba(126, 231, 255, 0) 0deg,
+    rgba(126, 231, 255, 0.18) 60deg,
+    rgba(139, 92, 246, 0.2) 140deg,
+    rgba(232, 121, 249, 0.12) 200deg,
+    rgba(255, 181, 71, 0.1) 260deg,
+    rgba(126, 231, 255, 0) 360deg
+  );
+  filter: blur(80px);
+  opacity: 0.7;
+  animation: ds-aurora-shift 26s ease-in-out infinite alternate;
+}
+
+/** Đường chân trời hành tinh phát sáng (đáy hero). */
+.cosmic-horizon {
+  position: absolute;
+  left: 50%;
+  bottom: -62vw;
+  width: 140vw;
+  height: 80vw;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 0%, #0d1838 0%, #050916 55%, #04060f 70%);
+  box-shadow:
+    0 -2px 0 0 rgba(126, 231, 255, 0.55),
+    0 -18px 60px -6px rgba(126, 231, 255, 0.35),
+    0 -60px 140px -20px rgba(139, 92, 246, 0.35);
+}
+
+.cosmic-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(160, 180, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160, 180, 255, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 0%, transparent 75%);
+}
+
+/** Fade đáy để nối section tiếp theo. */
+.cosmic-fade-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  background: linear-gradient(to bottom, transparent, var(--color-bg-base));
+}
+
+/* ── Orbit rings (trang trí) ─────────────────────────────────────────── */
+.ds-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(160, 180, 255, 0.12);
+}
+.ds-orbit--spin {
+  animation: ds-spin 60s linear infinite;
+}
+.ds-orbit--spin-rev {
+  animation: ds-spin 90s linear infinite reverse;
+}
+.ds-orbit-dot {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 12px var(--color-accent);
+}
+
+.ds-float {
+  animation: ds-float 8s ease-in-out infinite;
+}
+
+/* ── Skeleton shimmer ────────────────────────────────────────────────── */
+.ds-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(160, 180, 255, 0.07);
+  border-radius: 8px;
+}
+.ds-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(180, 200, 255, 0.09), transparent);
+  animation: ds-shimmer 1.6s ease-in-out infinite;
+}
+
+/* ── Prose: trải nghiệm đọc bài học ──────────────────────────────────── */
+.ds-prose {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: rgba(226, 232, 255, 0.86);
+  max-width: 72ch;
+}
+.ds-prose > * + * { margin-top: 1.1em; }
+.ds-prose h1,
+.ds-prose h2,
+.ds-prose h3,
+.ds-prose h4 {
+  font-family: var(--font-heading);
+  color: var(--color-text-primary);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.ds-prose h1 { font-size: 2rem; margin-top: 1.6em; }
+.ds-prose h2 {
+  font-size: 1.5rem;
+  margin-top: 2em;
+  padding-top: 0.2em;
+}
+.ds-prose h3 { font-size: 1.2rem; margin-top: 1.6em; }
+.ds-prose h4 { font-size: 1.05rem; margin-top: 1.4em; }
+.ds-prose p { text-wrap: pretty; }
+.ds-prose strong { color: var(--color-text-primary); font-weight: 600; }
+.ds-prose a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--motion-fast) ease;
+}
+.ds-prose a:hover { text-decoration-color: var(--color-accent); }
+.ds-prose ul,
+.ds-prose ol { padding-left: 1.4em; }
+.ds-prose ul { list-style: none; }
+.ds-prose ul > li { position: relative; }
+.ds-prose ul > li::before {
+  content: '';
+  position: absolute;
+  left: -1em;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+.ds-prose ol { list-style: decimal; }
+.ds-prose ol > li::marker { color: var(--color-accent); font-weight: 600; }
+.ds-prose li + li { margin-top: 0.45em; }
+.ds-prose blockquote {
+  border-left: 3px solid var(--color-accent);
+  background: linear-gradient(90deg, var(--color-accent-soft), transparent 80%);
+  padding: 0.9em 1.2em;
+  border-radius: 0 12px 12px 0;
+  color: var(--color-text-primary);
+  font-style: normal;
+}
+.ds-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: rgba(160, 180, 255, 0.1);
+  border: 1px solid rgba(160, 180, 255, 0.12);
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+}
+.ds-prose pre {
+  background: rgba(4, 6, 15, 0.8);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 1em 1.2em;
+  overflow-x: auto;
+}
+.ds-prose pre code { background: none; border: 0; padding: 0; }
+.ds-prose img,
+.ds-prose video,
+.ds-prose iframe {
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  max-width: 100%;
+}
+.ds-prose hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border-strong), transparent);
+  margin: 2.2em 0;
+}
+.ds-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.ds-prose th,
+.ds-prose td {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.6em 0.8em;
+  text-align: left;
+}
+.ds-prose th { color: var(--color-text-primary); font-weight: 600; }
+
+/* ── Keyframes ───────────────────────────────────────────────────────── */
+@keyframes ds-drift-a {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-340px, -170px, 0); }
+}
+@keyframes ds-drift-b {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(280px, -560px, 0); }
+}
+@keyframes ds-twinkle {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@keyframes ds-nebula-breathe {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+@keyframes ds-aurora-shift {
+  0% { transform: translate3d(-4%, 0, 0) rotate(-4deg); }
+  100% { transform: translate3d(4%, 3%, 0) rotate(6deg); }
+}
+@keyframes ds-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ds-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes ds-shimmer {
+  to { transform: translateX(100%); }
+}
+@keyframes ds-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.ds-fade-up {
+  animation: ds-fade-up 0.6s var(--motion-easing) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* ── Reduced motion: tắt mọi chuyển động trang trí ───────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-stars,
+  .cosmic-nebula,
+  .cosmic-aurora,
+  .ds-orbit--spin,
+  .ds-orbit--spin-rev,
+  .ds-float,
+  .ds-skeleton::after,
+  .enduser-starfield-layer,
+  .animate-spin-slow,
+  .animate-pulse-slow {
+    animation: none !important;
+  }
+  .ds-fade-up {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+  .ds-lift:hover {
+    transform: none;
+  }
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+}

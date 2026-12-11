@@ -1,175 +1,191 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
-import { ArrowRight, Compass, Orbit, Sparkles } from 'lucide-react'
+import { useRef } from 'react'
+import { ArrowRight, ChevronDown, Orbit, Route, Telescope } from 'lucide-react'
 import { CatalogSearchField } from '@/components/landing/CatalogSearchField'
 import { LandingTonightCard } from '@/components/landing/LandingTonightCard'
+import { ButtonLink, CosmicBackdrop } from '@/design-system'
 import { SKY_OBSERVING_SITES } from '@/features/explore/public'
 
 const SolarSystemVisual = dynamic(() => import('./SolarSystemVisual').then((m) => m.SolarSystemVisual), {
   ssr: false,
   loading: () => (
     <div className="flex h-full w-full items-center justify-center">
-      <div className="h-[70%] w-[70%] animate-pulse rounded-full bg-white/10" />
+      <div className="h-[18%] w-[18%] animate-pulse rounded-full bg-amber-300/30 blur-md" />
     </div>
   ),
 })
 
-/** Sao nền tĩnh — tọa độ giả ngẫu nhiên tất định (không lệch SSR/CSR). */
-const STARS = Array.from({ length: 70 }, (_, i) => {
-  const r = (n: number) => {
-    const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453
-    return x - Math.floor(x)
-  }
-  return { left: r(1) * 100, top: r(2) * 100, size: r(3) < 0.85 ? 1 : 2, opacity: 0.25 + r(4) * 0.6 }
-})
-
 const FACTS = [
-  { value: '8', label: 'hành tinh 3D' },
-  { value: '88', label: 'chòm sao' },
-  { value: String(SKY_OBSERVING_SITES.length), label: 'nơi ngắm sao' },
-  { value: '24/7', label: 'gia sư AI' },
+  { value: '8', label: 'hành tinh 3D thời gian thực' },
+  { value: '88', label: 'chòm sao IAU' },
+  { value: String(SKY_OBSERVING_SITES.length), label: 'điểm ngắm sao' },
+  { value: '6', label: 'module lộ trình học' },
 ]
 
+const EASE = [0.22, 1, 0.36, 1] as const
+
 export function SpaceHeroSection() {
+  const ref = useRef<HTMLElement>(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  // Parallax nhẹ: visual trôi chậm hơn chữ khi cuộn.
+  const visualY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 120])
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 40])
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0.2])
+
+  const rise = (delay: number) =>
+    reduce
+      ? { initial: false as const }
+      : {
+          initial: { opacity: 0, y: 18, filter: 'blur(6px)' },
+          animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+          transition: { delay, duration: 0.8, ease: EASE },
+        }
+
   return (
     <section
-      className="space-premium relative z-20 overflow-hidden"
-      style={{ background: 'var(--sp-bg)' }}
+      ref={ref}
+      className="relative isolate z-20 overflow-hidden bg-ds-base"
       aria-labelledby="landing-hero-title"
     >
-      <div className="pointer-events-none absolute inset-0 sp-glow-crimson" aria-hidden />
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_75%_45%,rgba(56,189,248,0.10),transparent_70%)]"
-        aria-hidden
-      />
-      <div className="pointer-events-none absolute inset-0" aria-hidden>
-        {STARS.map((s, i) => (
-          <span
-            key={i}
-            className="absolute rounded-full bg-white"
-            style={{ left: `${s.left}%`, top: `${s.top}%`, width: s.size, height: s.size, opacity: s.opacity }}
-          />
-        ))}
-      </div>
+      <CosmicBackdrop variant="hero" grid />
 
-      <div className="relative z-10 mx-auto grid min-h-[min(100dvh,920px)] w-full max-w-[1280px] grid-cols-1 items-center gap-12 px-4 pb-16 pt-24 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pt-28">
-        <div>
+      <div className="relative z-10 mx-auto grid min-h-[min(100dvh,980px)] w-full max-w-[1320px] grid-cols-1 items-center gap-10 px-5 pb-12 pt-24 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6 lg:pb-32 lg:pt-28">
+        <motion.div style={{ y: copyY, opacity: fade }}>
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-white/70"
+            {...rise(0)}
+            className="ds-glass inline-flex items-center gap-2.5 rounded-full py-1.5 pl-2 pr-4 text-[12px] font-medium text-ds-muted"
           >
-            <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+            <span className="inline-flex h-5 items-center gap-1.5 rounded-full bg-ds-accent/15 px-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-ds-accent">
+              <span className="h-1.5 w-1.5 rounded-full bg-ds-accent shadow-[0_0_8px_var(--color-accent)]" />
+              Mới
+            </span>
             Nền tảng học thiên văn tương tác bằng tiếng Việt
           </motion.p>
 
           <motion.h1
             id="landing-hero-title"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08, duration: 0.6 }}
-            className="mt-5 text-[clamp(2.4rem,6vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-white"
+            {...rise(0.08)}
+            className="mt-7 font-display text-display-2xl font-semibold text-ds-text"
           >
             Học thiên văn bằng cách{' '}
-            <span className="bg-gradient-to-r from-amber-200 via-orange-300 to-sky-300 bg-clip-text text-transparent">
-              bay giữa các vì sao
-            </span>
+            <span className="text-gradient-aurora">bay giữa các vì sao</span>
           </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="mt-5 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg"
-          >
-            Hệ Mặt Trời 3D theo thời gian thực, la bàn chòm sao cho bầu trời đêm nay ở bất kỳ đâu trên Trái
-            Đất, lộ trình học có cấu trúc và gia sư AI Cosmo luôn sẵn sàng giải đáp.
+          <motion.p {...rise(0.18)} className="mt-6 max-w-xl text-base leading-relaxed text-ds-muted sm:text-lg sm:leading-8">
+            Hệ Mặt Trời 3D theo thời gian thực, la bàn chòm sao cho bầu trời đêm nay ở bất kỳ đâu trên Trái Đất,
+            lộ trình học có cấu trúc và gia sư AI Cosmo luôn sẵn sàng giải đáp.
           </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
-          >
-            <Link
-              href="/explore"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-[0_0_40px_rgba(255,255,255,0.15)] transition hover:bg-white/90"
-            >
-              <Orbit className="h-4 w-4" />
+          <motion.div {...rise(0.28)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <ButtonLink href="/explore" variant="solar" size="xl" className="group">
+              <Orbit />
               Khám phá Hệ Mặt Trời 3D
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
+              <ArrowRight className="transition-transform duration-ds-base group-hover:translate-x-1" />
+            </ButtonLink>
+            <ButtonLink href="/tutorial" variant="glass" size="xl">
+              <Route />
+              Bắt đầu lộ trình học
+            </ButtonLink>
+          </motion.div>
+
+          <motion.div {...rise(0.36)} className="mt-5">
             <Link
               href="/explore?view=sky"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-sky-300/30 bg-sky-400/10 px-6 py-3.5 text-sm font-medium text-sky-100 transition hover:border-sky-300/60 hover:bg-sky-400/15"
+              className="group inline-flex items-center gap-2 text-sm font-medium text-ds-muted transition-colors hover:text-ds-text"
             >
-              <Compass className="h-4 w-4" />
-              Ngắm bầu trời đêm nay
+              <Telescope className="h-4 w-4 text-ds-accent" />
+              Hoặc ngắm bầu trời đêm nay ngay trên trình duyệt
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </motion.div>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.38, duration: 0.5 }}
-            className="mt-4 text-sm text-white/45"
-          >
-            Mới bắt đầu?{' '}
-            <Link href="/tutorial" className="font-medium text-amber-200/90 underline-offset-4 hover:underline">
-              Đi theo lộ trình 6 module →
-            </Link>
-          </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.44, duration: 0.5 }}
-            className="mt-8 w-full max-w-md"
-          >
+          <motion.div {...rise(0.44)} className="mt-9 w-full max-w-md">
             <CatalogSearchField variant="hero" placeholder="Tìm khóa học, bài học, chủ đề…" />
           </motion.div>
+        </motion.div>
 
-          <motion.dl
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
-            className="mt-10 grid max-w-lg grid-cols-4 gap-4 border-t border-white/[0.08] pt-6"
-          >
-            {FACTS.map((f) => (
-              <div key={f.label}>
-                <dt className="sr-only">{f.label}</dt>
-                <dd className="text-2xl font-semibold tabular-nums text-white">{f.value}</dd>
-                <dd className="mt-0.5 text-[11px] leading-tight text-white/45">{f.label}</dd>
-              </div>
-            ))}
-          </motion.dl>
-        </div>
-
+        {/* Visual: hệ Mặt Trời trong quả cầu kính + vành quỹ đạo HUD */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
+          style={{ y: visualY }}
+          initial={reduce ? false : { opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.15, duration: 0.9 }}
-          className="relative mx-auto w-full max-w-[520px]"
+          transition={{ delay: 0.15, duration: 1.2, ease: EASE }}
+          className="relative mx-auto w-full max-w-[560px]"
         >
           <div className="relative aspect-square w-full">
-            <div className="sp-glass-orb absolute inset-[6%] overflow-hidden">
+            {/* quầng sáng mặt trời phía sau */}
+            <div
+              aria-hidden
+              className="absolute inset-[18%] rounded-full blur-3xl"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(255,181,71,0.35) 0%, rgba(139,92,246,0.18) 45%, transparent 70%)',
+              }}
+            />
+            {/* vành quỹ đạo trang trí */}
+            <div aria-hidden className="ds-orbit ds-orbit--spin inset-[-4%] border-dashed !border-[rgba(126,231,255,0.14)]">
+              <span className="ds-orbit-dot" />
+            </div>
+            <div aria-hidden className="ds-orbit ds-orbit--spin-rev inset-[2%] !border-[rgba(192,132,252,0.12)]">
+              <span className="ds-orbit-dot !bg-[#c4b5fd] ![box-shadow:0_0_12px_#a78bfa]" />
+            </div>
+            <div
+              className="absolute inset-[7%] overflow-hidden rounded-full border border-white/[0.1]"
+              style={{
+                background:
+                  'radial-gradient(circle at 35% 28%, rgba(255,255,255,0.08), rgba(255,255,255,0.01) 45%, transparent 70%), rgba(4,6,15,0.35)',
+                boxShadow:
+                  'inset 0 0 80px rgba(126,231,255,0.06), inset 0 0 0 1px rgba(255,255,255,0.03), 0 0 120px -20px rgba(139,92,246,0.35)',
+              }}
+            >
               <div className="absolute inset-0 flex items-center justify-center">
                 <SolarSystemVisual />
               </div>
             </div>
-            <div
-              className="pointer-events-none absolute inset-0 rounded-full border border-white/[0.06]"
+            {/* nhãn HUD */}
+            <span
               aria-hidden
-            />
+              className="absolute right-[2%] top-[12%] hidden rounded-full border border-white/10 bg-black/40 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-ds-muted backdrop-blur sm:inline-flex"
+            >
+              <span className="mr-1.5 mt-[3px] h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+              Quỹ đạo trực tiếp
+            </span>
           </div>
-          <div className="relative -mt-16 px-2 sm:absolute sm:-bottom-4 sm:-left-6 sm:mt-0 sm:w-[19rem] sm:px-0 lg:-left-10">
+          <div className="relative -mt-14 px-2 sm:absolute sm:-bottom-2 sm:-left-4 sm:mt-0 sm:w-[19rem] sm:px-0 lg:-left-12">
             <LandingTonightCard />
           </div>
         </motion.div>
+      </div>
+
+      {/* Dải số liệu */}
+      <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 pb-14 sm:px-8 lg:-mt-16">
+        <motion.dl
+          initial={reduce ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.8, ease: EASE }}
+          className="ds-glass grid grid-cols-2 divide-white/[0.06] overflow-hidden rounded-ds-panel sm:grid-cols-4 sm:divide-x"
+        >
+          {FACTS.map((f) => (
+            <div key={f.label} className="flex flex-col gap-1 px-5 py-4 sm:px-6 sm:py-5">
+              <dt className="order-2 text-[12px] leading-snug text-ds-muted">{f.label}</dt>
+              <dd className="order-1 font-display text-2xl font-semibold tabular-nums text-ds-text sm:text-[1.75rem]">
+                {f.value}
+              </dd>
+            </div>
+          ))}
+        </motion.dl>
+        <a
+          href="#features"
+          className="mx-auto mt-8 hidden w-max flex-col items-center gap-1 text-[11px] font-medium uppercase tracking-[0.2em] text-ds-subtle transition-colors hover:text-ds-muted md:flex"
+        >
+          Cuộn để khám phá
+          <ChevronDown className="h-4 w-4 animate-bounce motion-reduce:animate-none" />
+        </a>
       </div>
     </section>
   )

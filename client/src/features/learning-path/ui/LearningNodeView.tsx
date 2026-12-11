@@ -57,7 +57,7 @@ export default function LearningNodeView({ module, node }: Props) {
   }, [m.id, n.id])
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--color-bg-base)', position: 'relative', overflow: 'hidden', fontFamily: "'Space Grotesk', sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: 'var(--color-bg-base)', position: 'relative', overflow: 'hidden', fontFamily: 'var(--font-heading)' }}>
 
       {/* ── Keyframes ── */}
       <style>{`
@@ -105,12 +105,12 @@ export default function LearningNodeView({ module, node }: Props) {
 
       {/* ── Edge labels ── */}
       <div className="lnv-edge" style={{ position: 'fixed', left: 6, top: 0, bottom: 0, display: 'flex', alignItems: 'center', pointerEvents: 'none', zIndex: 2 }}>
-        <span style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', color: '#263042', whiteSpace: 'nowrap', textTransform: 'uppercase' }}>
+        <span style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', color: '#263042', whiteSpace: 'nowrap', textTransform: 'uppercase' }}>
           COSMOLEARN · V2.6 · MODULE {ord} · NODE
         </span>
       </div>
       <div className="lnv-edge" style={{ position: 'fixed', right: 6, top: 0, bottom: 0, display: 'flex', alignItems: 'center', pointerEvents: 'none', zIndex: 2 }}>
-        <span style={{ writingMode: 'vertical-rl', fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', color: '#263042', whiteSpace: 'nowrap', textTransform: 'uppercase' }}>
+        <span style={{ writingMode: 'vertical-rl', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', color: '#263042', whiteSpace: 'nowrap', textTransform: 'uppercase' }}>
           Lat 21.0285° N — Lon 105.8542° E — Alt 12m
         </span>
       </div>
@@ -123,7 +123,7 @@ export default function LearningNodeView({ module, node }: Props) {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 40, fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase' }}
+          style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 40, fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase' }}
         >
           <Link
             href="/tutorial"
@@ -161,13 +161,13 @@ export default function LearningNodeView({ module, node }: Props) {
               clipPath: 'polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)',
               background: 'rgba(126,231,255,0.07)',
               border: `1px solid rgba(126,231,255,0.3)`,
-              fontFamily: "'JetBrains Mono',monospace",
+              fontFamily: 'var(--font-mono)',
               fontSize: 10, letterSpacing: '0.2em', color: CYAN, textTransform: 'uppercase' as const,
             }}>
               Module {ord}
             </div>
-            <span style={{ color: '#263042', fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em' }}>—</span>
-            <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8a9bb8' }}>
+            <span style={{ color: '#263042', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em' }}>—</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8a9bb8' }}>
               Node · {n.title}
             </span>
           </div>
@@ -175,7 +175,7 @@ export default function LearningNodeView({ module, node }: Props) {
           {/* Title */}
           <h1 className="lnv-h1" style={{
             fontSize: 'clamp(30px,5vw,52px)',
-            fontFamily: "'Space Grotesk',sans-serif",
+            fontFamily: 'var(--font-heading)',
             fontWeight: 600, lineHeight: 1.1, letterSpacing: '-0.025em',
             color: 'var(--color-text-primary)', margin: '0 0 14px',
           }}>
@@ -183,7 +183,7 @@ export default function LearningNodeView({ module, node }: Props) {
           </h1>
 
           {/* EN subtitle */}
-          <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 13, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8a9bb8' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 13, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8a9bb8' }}>
             // {n.title}
           </div>
         </motion.header>
@@ -201,7 +201,7 @@ export default function LearningNodeView({ module, node }: Props) {
         <div style={{ marginTop: 52 }}>
           {/* Section label */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18 }}>
-            <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8a9bb8', whiteSpace: 'nowrap' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8a9bb8', whiteSpace: 'nowrap' }}>
               // Điều hướng node
             </span>
             <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg,rgba(126,231,255,0.2),transparent)' }} />
@@ -224,10 +224,10 @@ export default function LearningNodeView({ module, node }: Props) {
                   transition: 'background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease',
                 }}
               >
-                <span style={{ display: 'block', fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: hoveredNav === 'prev' ? CYAN : '#8a9bb8', marginBottom: 8, transition: 'color 0.22s ease' }}>
+                <span style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: hoveredNav === 'prev' ? CYAN : '#8a9bb8', marginBottom: 8, transition: 'color 0.22s ease' }}>
                   ← Trước
                 </span>
-                <span style={{ display: 'block', fontFamily: "'Space Grotesk',sans-serif", fontSize: 14, fontWeight: 500, color: hoveredNav === 'prev' ? 'var(--color-text-primary)' : 'var(--color-text-muted)', lineHeight: 1.4, transition: 'color 0.22s ease' }}>
+                <span style={{ display: 'block', fontFamily: 'var(--font-heading)', fontSize: 14, fontWeight: 500, color: hoveredNav === 'prev' ? 'var(--color-text-primary)' : 'var(--color-text-muted)', lineHeight: 1.4, transition: 'color 0.22s ease' }}>
                   {prev.titleVi}
                 </span>
               </Link>
@@ -252,10 +252,10 @@ export default function LearningNodeView({ module, node }: Props) {
                   transition: 'background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease',
                 }}
               >
-                <span style={{ display: 'block', fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: CYAN, marginBottom: 8, opacity: 0.8 }}>
+                <span style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: CYAN, marginBottom: 8, opacity: 0.8 }}>
                   Tiếp →
                 </span>
-                <span style={{ display: 'block', fontFamily: "'Space Grotesk',sans-serif", fontSize: 14, fontWeight: 500, color: hoveredNav === 'next' ? 'var(--color-text-primary)' : 'var(--color-text-muted)', lineHeight: 1.4, transition: 'color 0.22s ease' }}>
+                <span style={{ display: 'block', fontFamily: 'var(--font-heading)', fontSize: 14, fontWeight: 500, color: hoveredNav === 'next' ? 'var(--color-text-primary)' : 'var(--color-text-muted)', lineHeight: 1.4, transition: 'color 0.22s ease' }}>
                   {next.titleVi}
                 </span>
               </Link>
@@ -276,10 +276,10 @@ export default function LearningNodeView({ module, node }: Props) {
                   transition: 'background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease',
                 }}
               >
-                <span style={{ display: 'block', fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: CYAN, marginBottom: 8, opacity: 0.8 }}>
+                <span style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: CYAN, marginBottom: 8, opacity: 0.8 }}>
                   Hoàn thành
                 </span>
-                <span style={{ display: 'block', fontFamily: "'Space Grotesk',sans-serif", fontSize: 14, fontWeight: 500, color: hoveredNav === 'next' ? 'var(--color-text-primary)' : 'var(--color-text-muted)', lineHeight: 1.4, transition: 'color 0.22s ease' }}>
+                <span style={{ display: 'block', fontFamily: 'var(--font-heading)', fontSize: 14, fontWeight: 500, color: hoveredNav === 'next' ? 'var(--color-text-primary)' : 'var(--color-text-muted)', lineHeight: 1.4, transition: 'color 0.22s ease' }}>
                   Về tổng quan →
                 </span>
               </Link>

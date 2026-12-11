@@ -55,7 +55,7 @@ export default function StudioHomePage() {
     fetchCoursesForEditor().then(setCourses).finally(() => setLoadingCourses(false))
   }, [user])
 
-  const mono: React.CSSProperties = { fontFamily: "'JetBrains Mono', monospace" }
+  const mono: React.CSSProperties = { fontFamily: 'var(--font-mono)' }
 
   if (!checked || !user) {
     return (
@@ -87,7 +87,7 @@ export default function StudioHomePage() {
         paddingBottom: 64,
         paddingLeft: 16,
         paddingRight: 16,
-        fontFamily: "'Space Grotesk', sans-serif",
+        fontFamily: 'var(--font-heading)',
       }}
     >
       <main style={{ maxWidth: 1120, margin: '0 auto' }}>
@@ -414,7 +414,7 @@ export default function StudioHomePage() {
                       fontSize: 14,
                       outline: 'none',
                       width: 200,
-                      fontFamily: "'Space Grotesk', sans-serif",
+                      fontFamily: 'var(--font-heading)',
                     }}
                     onFocus={(e) => {
                       e.currentTarget.style.borderColor = 'rgba(126,231,255,0.45)'

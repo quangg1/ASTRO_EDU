@@ -96,8 +96,8 @@ export function LandingTonightCard() {
   }, [])
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#070b14]/85 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.55)] backdrop-blur-xl">
-      <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-300/80">
+    <div className="ds-glass-strong ds-hairline rounded-2xl p-4 sm:p-5">
+      <p className="flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-ds-accent">
         <MoonStar className="h-3.5 w-3.5" />
         21:00 tối nay {tonight ? `· ${tonight.place}` : ''}
       </p>
@@ -106,16 +106,16 @@ export function LandingTonightCard() {
           <ul className="mt-2.5 space-y-1.5">
             {tonight.constellation ? (
               <li className="flex items-baseline justify-between gap-3 text-sm">
-                <span className="font-medium text-white">Chòm {tonight.constellation.name}</span>
-                <span className="text-[11px] text-white/50">
+                <span className="font-medium text-ds-text">Chòm {tonight.constellation.name}</span>
+                <span className="font-mono text-[11px] tabular-nums text-ds-subtle">
                   hướng {tonight.constellation.dir} · {Math.round(tonight.constellation.alt)}°
                 </span>
               </li>
             ) : null}
             {tonight.bodies.map((b) => (
               <li key={b.id} className="flex items-baseline justify-between gap-3 text-sm">
-                <span className="text-white/85">{b.name}</span>
-                <span className="text-[11px] text-white/50">
+                <span className="text-ds-text/90">{b.name}</span>
+                <span className="font-mono text-[11px] tabular-nums text-ds-subtle">
                   hướng {b.dir} · {Math.round(b.alt)}°
                 </span>
               </li>
@@ -126,7 +126,7 @@ export function LandingTonightCard() {
           </ul>
           <Link
             href={tonight.href}
-            className="group mt-3 inline-flex items-center gap-1 text-xs font-semibold text-sky-200 hover:text-sky-100"
+            className="group mt-3 inline-flex items-center gap-1 text-xs font-semibold text-ds-accent hover:text-ds-text"
           >
             Mở la bàn chòm sao
             <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -134,9 +134,9 @@ export function LandingTonightCard() {
         </>
       ) : (
         <div className="mt-3 space-y-2" aria-hidden>
-          <div className="h-3 w-3/4 animate-pulse rounded bg-white/10" />
-          <div className="h-3 w-1/2 animate-pulse rounded bg-white/10" />
-          <div className="h-3 w-2/3 animate-pulse rounded bg-white/10" />
+          <div className="ds-skeleton h-3 w-3/4" />
+          <div className="ds-skeleton h-3 w-1/2" />
+          <div className="ds-skeleton h-3 w-2/3" />
         </div>
       )}
     </div>

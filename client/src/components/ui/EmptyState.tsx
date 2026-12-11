@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
-import { cn } from '@/lib/cn'
+import { EmptyState as DsEmptyState } from '@/design-system/primitives/EmptyState'
 
+/** @deprecated Dùng `EmptyState` từ `@/design-system` (có icon, tone). Wrapper giữ API cũ. */
 export function EmptyState({
   title,
   description,
@@ -12,11 +13,5 @@ export function EmptyState({
   action?: ReactNode
   className?: string
 }) {
-  return (
-    <div className={cn('rounded-2xl border border-dashed border-ds-border bg-ds-surface/40 p-6 text-center', className)}>
-      <p className="text-sm font-medium text-white">{title}</p>
-      {description ? <p className="mt-2 text-sm text-ds-muted">{description}</p> : null}
-      {action ? <div className="mt-4">{action}</div> : null}
-    </div>
-  )
+  return <DsEmptyState title={title} description={description} action={action} size="sm" className={className} />
 }

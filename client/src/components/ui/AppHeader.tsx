@@ -3,14 +3,17 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
+import { motion } from 'framer-motion'
 import { useAuthStore, logout } from '@/features/auth/public'
 import { SiteLogo } from '@/components/ui/SiteLogo'
 import { viText } from '@/messages/vi'
 import { canAccessStudio, canAdminContentOverride, canModerate, canManagePlatform } from '@/lib/roles'
 import { AvatarWithDecoration } from '@/features/users/ui/AvatarWithDecoration'
 import { useEquippedDecoration } from '@/features/rewards/hooks/useEquippedDecoration'
-import { navItemsForSurface, navLabel, navItemIsActive } from '@/lib/navigationConfig'
+import { navItemsForSurface, navLabel, navShortLabel, navItemIsActive } from '@/lib/navigationConfig'
 import { NotificationBell } from '@/features/notifications/public'
+import { buttonVariants } from '@/design-system/primitives/Button'
+import { cn } from '@/lib/cn'
 import {
   BookOpen,
   CalendarDays,
@@ -20,14 +23,49 @@ import {
   LayoutDashboard,
   ListTree,
   LogOut,
+  Menu,
   MessageCircle,
+  Orbit,
   Search,
   Sparkles,
   Gavel,
   Shield,
   Telescope,
   UserRound,
+  X,
 } from 'lucide-react'
+
+/** Thứ tự hiển thị trên thanh điều hướng chính (desktop) và menu mobile. */
+const PRIMARY_ORDER = ['explore', 'sky', 'learningPath', 'courses', 'calendar', 'community'] as const
+
+const PRIMARY_ICON = {
+  explore: Orbit,
+  sky: Telescope,
+  learningPath: ListTree,
+  courses: BookOpen,
+  calendar: CalendarDays,
+  community: MessageCircle,
+} as const
+
+const DROPDOWN_ICON = {
+  dashboard: LayoutDashboard,
+  sky: Telescope,
+  calendar: CalendarDays,
+  community: MessageCircle,
+  profile: UserRound,
+  messages: MessageCircle,
+  myLearning: BookOpen,
+  courses: Sparkles,
+  learningPath: ListTree,
+  explore: Compass,
+  search: Search,
+} as const
+
+/** Mục tài khoản trong dropdown (phần điều hướng chính đã có trên thanh). */
+const ACCOUNT_MENU_IDS = new Set(['dashboard', 'profile', 'messages', 'myLearning', 'search'])
+
+const menuItemCls =
+  'flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] text-ds-muted transition-colors hover:bg-white/[0.06] hover:text-ds-text'
 
 export function AppHeader() {
   const pathname = usePathname()
@@ -36,21 +74,40 @@ export function AppHeader() {
   const equippedOverlay = useEquippedDecoration()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const userMenuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     setMobileOpen(false)
+    setUserMenuOpen(false)
   }, [pathname])
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     function onDoc(e: MouseEvent) {
       if (!userMenuRef.current?.contains(e.target as Node)) setUserMenuOpen(false)
     }
-    if (userMenuOpen) {
-      document.addEventListener('mousedown', onDoc)
-      return () => document.removeEventListener('mousedown', onDoc)
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setUserMenuOpen(false)
+        setMobileOpen(false)
+      }
     }
-  }, [userMenuOpen])
+    if (userMenuOpen || mobileOpen) {
+      document.addEventListener('mousedown', onDoc)
+      document.addEventListener('keydown', onKey)
+      return () => {
+        document.removeEventListener('mousedown', onDoc)
+        document.removeEventListener('keydown', onKey)
+      }
+    }
+  }, [userMenuOpen, mobileOpen])
 
   const handleLogout = () => {
     void logout().finally(() => {
@@ -64,116 +121,96 @@ export function AppHeader() {
   const showStudioOverride = !!user && canAdminContentOverride(user)
   const showModerate = !!user && canModerate(user)
   const showAdmin = !!user && canManagePlatform(user)
-  const headerDesktopItems = navItemsForSurface('headerDesktop')
-  const headerMobileItems = navItemsForSurface('headerMobileMenu')
-  const desktopIconById = {
-    dashboard: LayoutDashboard,
-    community: MessageCircle,
-  } as const
-  const dropdownIconById = {
-    dashboard: LayoutDashboard,
-    sky: Telescope,
-    calendar: CalendarDays,
-    community: MessageCircle,
-    profile: UserRound,
-    messages: MessageCircle,
-    myLearning: BookOpen,
-    courses: Sparkles,
-    learningPath: ListTree,
-    explore: Compass,
-    search: Search,
-  } as const
-  const mobileTopItemIds = new Set(['dashboard', 'community'])
-  const mobileMoreItemIds = new Set([
-    'profile',
-    'messages',
-    'myLearning',
-    'courses',
-    'learningPath',
-    'explore',
-    'search',
-  ])
-  const sciFiClip = 'polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)'
-  const navBtnBase =
-    'inline-flex items-center gap-2 px-4 py-[7px] text-[11px] font-bold uppercase tracking-widest border-2 transition-colors'
-  const navBtnActive = 'border-ds-accent/50 bg-ds-accent/12 text-ds-accent'
-  const navBtnIdle =
-    'border-ds-border text-ds-muted hover:border-ds-accent/40 hover:text-ds-accent hover:bg-ds-accent/8'
+
+  const primaryItems = PRIMARY_ORDER.map((id) => navItemsForSurface('headerPrimary').find((i) => i.id === id)).filter(
+    (i): i is NonNullable<typeof i> => Boolean(i),
+  )
+  const accountItems = navItemsForSurface('headerMobileMenu').filter((item) => ACCOUNT_MENU_IDS.has(item.id))
+  const authPending = !checked || loading
 
   return (
-    <header
-      className="app-header fixed top-0 left-0 right-0 z-40 border-b border-ds-border backdrop-blur-xl"
-      style={{
-        background: 'color-mix(in srgb, var(--color-bg-surface) 88%, transparent)',
-        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.35)',
-      }}
-    >
-      <div className="relative h-[3.25rem] sm:h-14 px-3 sm:px-5 flex items-center justify-between gap-3 max-w-[1600px] mx-auto">
-        <div className="flex items-stretch h-full gap-3 shrink-0">
-          <SiteLogo className="text-sm sm:text-base shrink-0 self-center" href="/" />
-          {/* Sci-fi diagonal stripes — 2 vertical bars full-height + horizontal gradient tail */}
-          <div className="hidden md:flex items-stretch gap-1.5 h-full" aria-hidden>
-            <span
-              className="block w-[6px] h-full"
-              style={{
-                background: 'var(--color-accent)',
-                transform: 'skewX(-26deg)',
-                boxShadow: '0 0 12px rgba(126,231,255,0.75)',
-              }}
-            />
-            <span
-              className="block w-[5px] h-full"
-              style={{
-                background: 'rgba(126,231,255,0.55)',
-                transform: 'skewX(-26deg)',
-              }}
-            />
-          </div>
-          <div
-            className="hidden md:block self-center h-px w-[140px]"
-            style={{
-              background:
-                'linear-gradient(90deg, rgba(126,231,255,0.8) 0%, transparent 100%)',
-            }}
-            aria-hidden
-          />
-        </div>
+    <header className="app-header fixed left-0 right-0 top-0 z-40">
+      {/* Nền kính + đường aurora mảnh ở đáy */}
+      <div
+        aria-hidden
+        className={cn(
+          'absolute inset-0 border-b backdrop-blur-xl transition-[background-color,border-color] duration-ds-slow',
+          scrolled || mobileOpen
+            ? 'border-white/[0.07] bg-[rgba(4,6,15,0.82)]'
+            : 'border-transparent bg-[rgba(4,6,15,0.5)]',
+        )}
+      />
+      <div
+        aria-hidden
+        className={cn(
+          'pointer-events-none absolute inset-x-0 bottom-0 h-px bg-grad-aurora transition-opacity duration-ds-slow',
+          scrolled ? 'opacity-40' : 'opacity-20',
+        )}
+      />
 
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-1 min-w-0 flex-1 justify-end">
-          {!checked || loading ? (
-            <span className="text-xs text-ds-subtle tabular-nums">…</span>
+      <div className="relative mx-auto flex h-[3.25rem] max-w-[1600px] items-center gap-3 px-3 sm:h-14 sm:px-5 lg:gap-6">
+        <SiteLogo className="shrink-0 text-[1.05rem] sm:text-[1.15rem]" href="/" />
+
+        {/* Điều hướng chính — desktop */}
+        <nav aria-label="Điều hướng chính" className="hidden min-w-0 flex-1 justify-center lg:flex">
+          <ul className="flex items-center gap-0.5 rounded-full border border-white/[0.06] bg-white/[0.025] p-1">
+            {primaryItems.map((item) => {
+              const active = navItemIsActive(pathname, item, searchParams)
+              const Icon = PRIMARY_ICON[item.id as keyof typeof PRIMARY_ICON]
+              return (
+                <li key={item.id} className="relative">
+                  {active ? (
+                    <motion.span
+                      layoutId="app-header-active-pill"
+                      className="absolute inset-0 rounded-full border border-ds-accent/30 bg-ds-accent/[0.12] shadow-[0_0_24px_-6px_rgba(126,231,255,0.55)]"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      aria-hidden
+                    />
+                  ) : null}
+                  <Link
+                    href={item.href}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(
+                      'relative z-10 inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium transition-colors xl:px-4',
+                      active ? 'text-ds-text' : 'text-ds-muted hover:text-ds-text',
+                    )}
+                  >
+                    {Icon ? (
+                      <Icon className={cn('h-3.5 w-3.5', active ? 'text-ds-accent' : 'opacity-70')} aria-hidden />
+                    ) : null}
+                    {navShortLabel(item)}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+
+        {/* Cụm phải — desktop */}
+        <div className="ml-auto hidden shrink-0 items-center gap-1.5 md:flex lg:ml-0">
+          <Link
+            href="/search"
+            className={buttonVariants({ variant: 'ghost', size: 'sm', className: 'h-9 w-9 rounded-full px-0' })}
+            aria-label="Tìm kiếm"
+          >
+            <Search className="h-4 w-4" />
+          </Link>
+
+          {authPending ? (
+            <span className="ds-skeleton h-9 w-28 rounded-full" aria-hidden />
           ) : user ? (
             <>
-              {headerDesktopItems
-                .filter((item) => item.id in desktopIconById)
-                .map((item) => {
-                  const Icon = desktopIconById[item.id as keyof typeof desktopIconById]
-                  return (
-                    <Link
-                      key={`desktop-${item.id}`}
-                      href={item.href}
-                      style={{ clipPath: sciFiClip }}
-                      className={`${navBtnBase} ${
-                        navItemIsActive(pathname, item, searchParams) ? navBtnActive : navBtnIdle
-                      }`}
-                    >
-                      <Icon className="w-3.5 h-3.5" aria-hidden />
-                      {navLabel(item)}
-                    </Link>
-                  )
-                })}
-
               <NotificationBell />
-
-              <div className="relative ml-1" ref={userMenuRef}>
+              <div className="relative" ref={userMenuRef}>
                 <button
                   type="button"
                   onClick={() => setUserMenuOpen((v) => !v)}
-                  style={{ clipPath: sciFiClip }}
-                  className={`inline-flex items-center gap-2 pl-1.5 pr-3 py-[5px] border-2 text-[11px] font-bold uppercase tracking-widest transition-colors ${
-                    userMenuOpen ? navBtnActive : navBtnIdle
-                  }`}
+                  className={cn(
+                    'inline-flex h-10 items-center gap-2 rounded-full border py-1 pl-1 pr-3 text-[13px] font-medium transition-colors',
+                    userMenuOpen
+                      ? 'border-ds-accent/40 bg-ds-accent/10 text-ds-text'
+                      : 'border-white/[0.08] bg-white/[0.03] text-ds-muted hover:border-white/20 hover:text-ds-text',
+                  )}
                   aria-expanded={userMenuOpen}
                   aria-haspopup="menu"
                 >
@@ -184,62 +221,63 @@ export function AppHeader() {
                     overlayUrl={equippedOverlay}
                     size="sm"
                   />
-                  <span className="max-w-[120px] truncate hidden lg:inline">{user.displayName || user.email || viText.nav.account}</span>
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${userMenuOpen ? 'rotate-180' : ''}`} />
+                  <span className="hidden max-w-[120px] truncate xl:inline">
+                    {user.displayName || user.email || viText.nav.account}
+                  </span>
+                  <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', userMenuOpen && 'rotate-180')} />
                 </button>
 
                 {userMenuOpen && (
                   <div
-                    className="absolute right-0 top-[calc(100%+8px)] w-60 py-2 backdrop-blur-xl z-50"
+                    className="ds-glass-strong absolute right-0 top-[calc(100%+10px)] z-50 w-64 origin-top-right rounded-2xl p-1.5 animate-slide-up-fade"
                     role="menu"
-                    style={{
-                      clipPath: 'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)',
-                      background: 'linear-gradient(180deg, rgba(8,16,38,0.96) 0%, rgba(3,6,15,0.96) 100%)',
-                      border: '1px solid var(--color-border-accent, var(--color-border))',
-                      boxShadow: '0 0 0 1px rgba(126,231,255,0.08), 0 12px 40px rgba(0,0,0,0.55), 0 0 24px rgba(126,231,255,0.12)',
-                    }}
                   >
-                    <p className="px-3 py-1.5 text-[10px] uppercase tracking-[0.22em] font-bold text-ds-accent/80">// Tài khoản</p>
-                    {headerMobileItems
-                      .filter((item) => item.id in dropdownIconById)
-                      .map((item) => {
-                        const Icon = dropdownIconById[item.id as keyof typeof dropdownIconById]
-                        return (
-                          <Link
-                            key={`dropdown-${item.id}`}
-                            href={item.href}
-                            role="menuitem"
-                            className="flex items-center gap-2.5 px-3 py-2 text-[13px] text-slate-200 hover:bg-ds-accent/10 hover:text-ds-accent transition-colors"
-                            onClick={() => setUserMenuOpen(false)}
-                          >
-                            <Icon className="w-4 h-4 text-ds-accent/70" />
-                            {navLabel(item)}
-                          </Link>
-                        )
-                      })}
-                    {showStudio && (
-                      <>
-                        <div className="my-1 h-px bg-ds-accent/15" />
-                        <p className="px-3 py-1.5 text-[10px] uppercase tracking-[0.22em] font-bold text-ds-accent/80">// Giảng viên</p>
+                    <div className="mb-1 flex items-center gap-3 rounded-xl px-3 py-2.5">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-ds-text">
+                          {user.displayName || viText.nav.account}
+                        </p>
+                        {user.email ? <p className="truncate text-xs text-ds-subtle">{user.email}</p> : null}
+                      </div>
+                    </div>
+                    <div className="mx-2 mb-1 h-px bg-white/[0.06]" />
+                    {accountItems.map((item) => {
+                      const Icon = DROPDOWN_ICON[item.id as keyof typeof DROPDOWN_ICON] ?? Sparkles
+                      return (
                         <Link
-                          href="/studio"
+                          key={`dropdown-${item.id}`}
+                          href={item.href}
                           role="menuitem"
-                          className="flex items-center gap-2.5 px-3 py-2 text-[13px] text-slate-200 hover:bg-ds-accent/10 hover:text-ds-accent transition-colors"
+                          className={menuItemCls}
                           onClick={() => setUserMenuOpen(false)}
                         >
-                          <Clapperboard className="w-4 h-4 text-ds-accent/70" />
-                          Studio
+                          <Icon className="h-4 w-4 text-ds-accent/80" />
+                          {navLabel(item)}
                         </Link>
+                      )
+                    })}
+                    {showStudio || showStudioOverride || showModerate || showAdmin ? (
+                      <>
+                        <div className="mx-2 my-1 h-px bg-white/[0.06]" />
+                        <p className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-ds-subtle">
+                          {viText.nav.teacher} & quản trị
+                        </p>
                       </>
+                    ) : null}
+                    {showStudio && (
+                      <Link href="/studio" role="menuitem" className={menuItemCls} onClick={() => setUserMenuOpen(false)}>
+                        <Clapperboard className="h-4 w-4 text-ds-accent/80" />
+                        Studio
+                      </Link>
                     )}
                     {showStudioOverride && (
                       <Link
                         href="/studio"
                         role="menuitem"
-                        className="flex items-center gap-2.5 px-3 py-2 text-[13px] text-amber-200/80 hover:bg-amber-500/12 hover:text-amber-100 transition-colors"
+                        className={cn(menuItemCls, 'text-amber-200/85 hover:text-amber-100')}
                         onClick={() => setUserMenuOpen(false)}
                       >
-                        <Clapperboard className="w-4 h-4 text-amber-400/70" />
+                        <Clapperboard className="h-4 w-4 text-amber-400/80" />
                         Studio (override)
                       </Link>
                     )}
@@ -247,10 +285,10 @@ export function AppHeader() {
                       <Link
                         href="/dashboard/moderate"
                         role="menuitem"
-                        className="flex items-center gap-2.5 px-3 py-2 text-[13px] text-violet-200/95 hover:bg-violet-500/15 hover:text-violet-100 transition-colors"
+                        className={cn(menuItemCls, 'text-violet-200/90 hover:text-violet-100')}
                         onClick={() => setUserMenuOpen(false)}
                       >
-                        <Gavel className="w-4 h-4 text-violet-400/90" />
+                        <Gavel className="h-4 w-4 text-violet-400/90" />
                         {viText.nav.moderate}
                       </Link>
                     )}
@@ -258,21 +296,21 @@ export function AppHeader() {
                       <Link
                         href="/admin"
                         role="menuitem"
-                        className="flex items-center gap-2.5 px-3 py-2 text-[13px] text-ds-amber hover:bg-ds-amber/12 hover:text-ds-amber transition-colors"
+                        className={cn(menuItemCls, 'text-ds-amber hover:text-ds-amber')}
                         onClick={() => setUserMenuOpen(false)}
                       >
-                        <Shield className="w-4 h-4 text-ds-amber" />
+                        <Shield className="h-4 w-4 text-ds-amber" />
                         {viText.nav.admin}
                       </Link>
                     )}
-                    <div className="my-1 h-px bg-ds-accent/15" />
+                    <div className="mx-2 my-1 h-px bg-white/[0.06]" />
                     <button
                       type="button"
                       role="menuitem"
-                      className="w-full flex items-center gap-2.5 px-3 py-2 text-[13px] text-red-300 hover:bg-red-500/12 hover:text-red-200 text-left transition-colors"
+                      className={cn(menuItemCls, 'w-full text-left text-red-300 hover:bg-red-500/10 hover:text-red-200')}
                       onClick={handleLogout}
                     >
-                      <LogOut className="w-4 h-4" />
+                      <LogOut className="h-4 w-4" />
                       {viText.nav.signOut}
                     </button>
                   </div>
@@ -280,151 +318,131 @@ export function AppHeader() {
               </div>
             </>
           ) : (
-            <div className="flex items-center gap-2">
-              <Link
-                href="/courses"
-                style={{ clipPath: 'polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)' }}
-                className="inline-flex items-center gap-2 px-4 py-[7px] text-[11px] font-bold uppercase tracking-widest border-2 border-ds-accent/30 text-ds-muted hover:border-ds-accent/70 hover:text-ds-accent hover:bg-ds-accent/10 transition-colors"
-              >
-                {viText.nav.courses}
-              </Link>
-              <Link
-                href="/login"
-                style={{ clipPath: 'polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)' }}
-                className="inline-flex items-center gap-2 px-4 py-[7px] text-[11px] font-bold uppercase tracking-widest border-2 border-ds-accent/30 text-ds-muted hover:border-ds-accent/70 hover:text-ds-accent hover:bg-ds-accent/10 transition-colors"
-              >
+            <>
+              <Link href="/login" className={buttonVariants({ variant: 'ghost', size: 'sm', className: 'h-9 rounded-full px-4' })}>
                 {viText.nav.signIn}
               </Link>
-              <Link
-                href="/register"
-                style={{
-                  clipPath: 'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)',
-                  background: 'var(--color-brand-amber)',
-                  color: '#1a0e00',
-                  boxShadow: '0 0 18px rgba(245,165,36,0.4)',
-                }}
-                className="inline-flex items-center gap-2 px-5 py-[7px] text-[11px] font-black uppercase tracking-widest hover:brightness-110 transition-all"
-              >
+              <Link href="/register" className={buttonVariants({ variant: 'solar', size: 'sm', className: 'h-9 rounded-full px-4' })}>
                 {viText.nav.signUp}
               </Link>
-            </div>
+            </>
           )}
         </div>
 
-        <div className="flex items-center gap-2 md:hidden shrink-0">
-          {user ? <NotificationBell /> : null}
+        {/* Mobile / tablet */}
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 md:ml-0 lg:hidden">
+          {user ? <span className="md:hidden"><NotificationBell /></span> : null}
           <Link
             href="/search"
-            className="h-10 w-10 inline-flex items-center justify-center rounded-xl border-2 border-ds-border bg-ds-surface/50 text-ds-muted hover:bg-white/[0.08] hover:text-white active:scale-[0.98] transition"
+            className={buttonVariants({ variant: 'glass', size: 'sm', className: 'h-10 w-10 rounded-full px-0 md:hidden' })}
             aria-label="Tìm kiếm"
           >
-            <Search className="w-5 h-5" />
+            <Search className="h-[18px] w-[18px]" />
           </Link>
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="h-10 min-w-[4.5rem] px-3 rounded-xl border-2 border-ds-border bg-ds-surface/50 text-slate-200 text-sm font-medium hover:bg-white/[0.08] active:scale-[0.98] transition"
+            className={buttonVariants({ variant: 'glass', size: 'sm', className: 'h-10 w-10 rounded-full px-0' })}
             aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
             aria-expanded={mobileOpen}
+            aria-controls="app-mobile-menu"
           >
-            {mobileOpen ? viText.common.close : viText.common.menu}
+            {mobileOpen ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
           </button>
         </div>
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-white/[0.06] bg-ds-base/98 backdrop-blur">
-          <nav className="px-3 py-3 space-y-1 max-h-[calc(100vh-3.5rem)] overflow-y-auto pb-[env(safe-area-inset-bottom)]">
-            {!checked || loading ? (
-              <div className="px-3 py-2 text-sm text-ds-subtle">{viText.common.loading}</div>
+        <div
+          id="app-mobile-menu"
+          className="relative border-t border-white/[0.06] bg-[rgba(4,6,15,0.96)] backdrop-blur-xl lg:hidden animate-slide-up-fade"
+        >
+          <nav
+            aria-label="Menu"
+            className="mx-auto max-h-[calc(100dvh-3.5rem)] max-w-2xl overflow-y-auto px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4"
+          >
+            <p className="ds-eyebrow mb-3 px-1">Khám phá vũ trụ</p>
+            <ul className="grid grid-cols-2 gap-2">
+              {primaryItems.map((item) => {
+                const active = navItemIsActive(pathname, item, searchParams)
+                const Icon = PRIMARY_ICON[item.id as keyof typeof PRIMARY_ICON]
+                return (
+                  <li key={`m-${item.id}`}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? 'page' : undefined}
+                      className={cn(
+                        'flex min-h-[3.25rem] items-center gap-3 rounded-2xl border px-3.5 text-sm font-medium transition-colors',
+                        active
+                          ? 'border-ds-accent/35 bg-ds-accent/10 text-ds-text'
+                          : 'border-white/[0.07] bg-white/[0.025] text-ds-muted hover:bg-white/[0.06] hover:text-ds-text',
+                      )}
+                    >
+                      {Icon ? <Icon className={cn('h-[18px] w-[18px]', active ? 'text-ds-accent' : 'opacity-70')} /> : null}
+                      {navLabel(item)}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+
+            {authPending ? (
+              <div className="mt-5 px-1 text-sm text-ds-subtle">{viText.common.loading}</div>
             ) : user ? (
               <>
-                {headerMobileItems
-                  .filter((item) => mobileTopItemIds.has(item.id))
-                  .map((item) => {
-                    const Icon = desktopIconById[item.id as keyof typeof desktopIconById]
-                    const activeCls =
-                      item.id === 'dashboard' ? 'bg-cyan-500/15 text-ds-text' : 'bg-violet-500/15 text-violet-100'
+                <p className="ds-eyebrow mb-2 mt-6 px-1">{viText.nav.account}</p>
+                <div className="space-y-0.5">
+                  {accountItems.map((item) => {
+                    const Icon = DROPDOWN_ICON[item.id as keyof typeof DROPDOWN_ICON] ?? Sparkles
                     return (
-                      <Link
-                        key={`mobile-top-${item.id}`}
-                        href={item.href}
-                        className={`flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-medium ${
-                          navItemIsActive(pathname, item, searchParams) ? activeCls : 'text-slate-200 hover:bg-white/[0.06]'
-                        }`}
-                      >
-                        <Icon className="w-4 h-4" />
+                      <Link key={`ma-${item.id}`} href={item.href} className={cn(menuItemCls, 'py-2.5 text-sm')}>
+                        <Icon className="h-4 w-4 text-ds-accent/80" />
                         {navLabel(item)}
                       </Link>
                     )
                   })}
-                <div className="my-2 h-px bg-white/[0.06]" />
-                <p className="px-3 text-[10px] uppercase tracking-wider text-ds-subtle">{viText.nav.more}</p>
-                {headerMobileItems
-                  .filter((item) => mobileMoreItemIds.has(item.id))
-                  .map((item) => (
-                    <Link
-                      key={`mobile-more-${item.id}`}
-                      href={item.href}
-                      className="block rounded-xl px-3 py-2.5 text-sm text-ds-muted hover:bg-white/[0.06]"
-                    >
-                      {navLabel(item)}
+                  {showStudio && (
+                    <Link href="/studio" className={cn(menuItemCls, 'py-2.5 text-sm')}>
+                      <Clapperboard className="h-4 w-4 text-ds-accent/80" />
+                      Studio
                     </Link>
-                  ))}
-                {showStudio && (
-                  <Link href="/studio" className="block rounded-xl px-3 py-2.5 text-sm text-ds-muted hover:bg-white/[0.06]">
-                    Studio
-                  </Link>
-                )}
-                {showStudioOverride && (
-                  <Link href="/studio" className="block rounded-xl px-3 py-2.5 text-sm text-amber-200/80 hover:bg-amber-500/10">
-                    Studio (override)
-                  </Link>
-                )}
-                {showModerate && (
-                  <Link
-                    href="/dashboard/moderate"
-                    className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm text-violet-200/95 hover:bg-violet-500/10"
-                  >
-                    <Gavel className="w-4 h-4 shrink-0 text-violet-400/90" />
-                    {viText.nav.moderate}
-                  </Link>
-                )}
-                {showAdmin && (
-                  <Link href="/admin" className="block rounded-xl px-3 py-2.5 text-sm text-amber-200/90 hover:bg-amber-500/10">
-                    {viText.nav.admin}
-                  </Link>
-                )}
+                  )}
+                  {showStudioOverride && (
+                    <Link href="/studio" className={cn(menuItemCls, 'py-2.5 text-sm text-amber-200/85')}>
+                      <Clapperboard className="h-4 w-4 text-amber-400/80" />
+                      Studio (override)
+                    </Link>
+                  )}
+                  {showModerate && (
+                    <Link href="/dashboard/moderate" className={cn(menuItemCls, 'py-2.5 text-sm text-violet-200/90')}>
+                      <Gavel className="h-4 w-4 text-violet-400/90" />
+                      {viText.nav.moderate}
+                    </Link>
+                  )}
+                  {showAdmin && (
+                    <Link href="/admin" className={cn(menuItemCls, 'py-2.5 text-sm text-ds-amber')}>
+                      <Shield className="h-4 w-4" />
+                      {viText.nav.admin}
+                    </Link>
+                  )}
+                </div>
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="w-full mt-2 rounded-xl px-3 py-3 text-sm font-medium text-red-300 bg-red-500/10 hover:bg-red-500/15"
+                  className={buttonVariants({ variant: 'danger', size: 'md', className: 'mt-4 w-full' })}
                 >
+                  <LogOut />
                   {viText.nav.signOut}
                 </button>
               </>
             ) : (
-              <div className="space-y-2">
-                <Link
-                  href="/courses"
-                  className="block rounded-xl px-3 py-3 text-sm font-medium text-slate-200 hover:bg-white/[0.06]"
-                >
-                  {viText.nav.courses}
+              <div className="mt-5 grid grid-cols-2 gap-2">
+                <Link href="/login" className={buttonVariants({ variant: 'secondary', size: 'lg', className: 'w-full' })}>
+                  {viText.nav.signIn}
                 </Link>
-                <div className="grid grid-cols-2 gap-2 pt-1">
-                  <Link
-                    href="/login"
-                    className="min-h-11 rounded-xl border border-ds-border text-center text-sm font-medium text-slate-200 inline-flex items-center justify-center hover:bg-white/[0.06]"
-                  >
-                    {viText.nav.signIn}
-                  </Link>
-                  <Link
-                    href="/register"
-                    className="min-h-11 rounded-xl bg-gradient-to-r from-cyan-600 to-violet-600 text-center text-sm font-semibold text-white inline-flex items-center justify-center"
-                  >
-                    {viText.nav.signUp}
-                  </Link>
-                </div>
+                <Link href="/register" className={buttonVariants({ variant: 'solar', size: 'lg', className: 'w-full' })}>
+                  {viText.nav.signUp}
+                </Link>
               </div>
             )}
           </nav>

@@ -43,7 +43,7 @@ export function LessonContentBody({ lesson }: { lesson: Lesson }) {
   const showVideoTab = !!lesson.videoUrl || videoSections.length > 0
 
   return (
-    <div className="p-6 space-y-6 w-full" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+    <div className="p-6 space-y-6 w-full" style={{ fontFamily: 'var(--font-heading)' }}>
       {lesson.coverImage && (
         <section className="cosmo-dark-panel rounded-2xl overflow-hidden border" style={{ borderColor: 'var(--color-accent-soft)', background: 'var(--color-bg-surface)' }}>
           <div className="relative w-full h-56 md:h-72">
@@ -184,7 +184,7 @@ export function LessonContentBody({ lesson }: { lesson: Lesson }) {
             >
               {lesson.content.includes('<') ? (
                 <div
-                  className="prose prose-invert prose-sm max-w-none text-ds-text leading-relaxed [&_p]:my-4"
+                  className="ds-prose max-w-none"
                   dangerouslySetInnerHTML={{ __html: lesson.content }}
                 />
               ) : (

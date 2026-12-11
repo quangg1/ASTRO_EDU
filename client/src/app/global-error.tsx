@@ -1,5 +1,9 @@
 'use client'
 
+/**
+ * Lỗi gốc — thay toàn bộ <html>, nên KHÔNG có globals.css / font. Style inline tối giản
+ * theo palette Deep Space để vẫn nhất quán thương hiệu.
+ */
 export default function GlobalError({
   error,
   reset,
@@ -9,22 +13,58 @@ export default function GlobalError({
 }) {
   return (
     <html lang="vi">
-      <body className="min-h-screen bg-[var(--color-bg-base)] text-white">
-        <div className="min-h-screen w-full grid place-items-center p-6">
-          <div className="max-w-xl w-full rounded-xl border border-red-500/30 bg-red-950/20 p-6 text-sm text-red-100">
-            <h2 className="text-base font-semibold">Ứng dụng gặp lỗi nghiêm trọng.</h2>
-            <p className="mt-2 text-red-200/90">{error?.message || 'Lỗi không xác định'}</p>
-            <button
-              type="button"
-              onClick={reset}
-              className="mt-4 rounded-lg border border-red-300/40 bg-red-500/20 px-3 py-1.5 text-xs hover:bg-red-500/30"
-            >
-              Tải lại
-            </button>
-          </div>
+      <body
+        style={{
+          margin: 0,
+          minHeight: '100vh',
+          display: 'grid',
+          placeItems: 'center',
+          padding: 24,
+          background:
+            'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(124,92,255,0.18), transparent 70%), #04060f',
+          color: '#eef2ff',
+          fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+        }}
+      >
+        <div
+          role="alert"
+          style={{
+            maxWidth: 520,
+            width: '100%',
+            borderRadius: 22,
+            border: '1px solid rgba(239,68,68,0.3)',
+            background: 'rgba(10,15,31,0.85)',
+            padding: 28,
+            textAlign: 'center',
+            boxShadow: '0 24px 60px -12px rgba(0,0,0,0.65)',
+          }}
+        >
+          <p style={{ fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#fca5a5', margin: 0 }}>
+            Mất tín hiệu
+          </p>
+          <h2 style={{ fontSize: 22, margin: '12px 0 8px', fontWeight: 600 }}>Ứng dụng gặp lỗi nghiêm trọng</h2>
+          <p style={{ fontSize: 14, lineHeight: 1.6, color: 'rgba(226,232,255,0.68)', margin: 0 }}>
+            {error?.message || 'Lỗi không xác định'}
+          </p>
+          <button
+            type="button"
+            onClick={reset}
+            style={{
+              marginTop: 20,
+              height: 40,
+              padding: '0 20px',
+              borderRadius: 999,
+              border: 0,
+              background: '#7ee7ff',
+              color: '#042028',
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            Tải lại
+          </button>
         </div>
       </body>
     </html>
   )
 }
-

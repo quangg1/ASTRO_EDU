@@ -60,6 +60,34 @@ design-system/
 | Density        | `--density-{pad-x,pad-y,content,gap}`                       | use as arbitrary (`px-[var(--density-pad-x)]`)  |
 | Motion         | `--motion-{fast,base}` / `--motion-easing`                  | `duration-ds-{fast,base}` / `ease-ds`           |
 
+## v3 "Deep Space" additions
+
+**Fonts** (next/font in `app/layout.tsx`, all with the `vietnamese` subset):
+`font-display` (Unbounded — hero/page titles, entity names), `font-heading` (Space Grotesk — card/panel titles),
+`font-sans` (Be Vietnam Pro — body, default), `font-mono` (JetBrains Mono — HUD labels, numbers).
+Never hard-code family names; use the classes or `var(--font-display|heading|body|mono)`.
+
+**Type scale** (Tailwind): `text-display-2xl | display-xl | display-lg | display-md` (fluid, use with `font-display`),
+`text-eyebrow`, `text-body-lg`. Helper classes: `.ds-display`, `.ds-eyebrow`, `.ds-prose` (long-form reading).
+
+**Colour extras**: `ds-solar`, `ds-violet`, `ds-magenta`; gradients `bg-grad-aurora | bg-grad-solar | bg-grad-plasma`;
+gradient text `.text-gradient-aurora | -solar | -plasma`. Opacity modifiers now work on every `ds-*` colour
+(`bg-ds-base/90`, `border-ds-accent/30`) via color-mix (see `tailwind.config.ts`).
+
+**Surfaces & depth**: `.ds-glass`, `.ds-glass-strong`, `.ds-hairline` (gradient border), `.ds-lift` (hover lift),
+`shadow-ds-panel | ds-float | ds-glow | ds-glow-solar`, `rounded-ds-panel` (22px) / `rounded-ds-hero` (28px).
+
+**Motion**: `.ds-fade-up` (+ `--delay`), `.ds-float`, `.ds-orbit` / `--spin`, `.ds-skeleton` shimmer. All decorative
+animation is disabled under `prefers-reduced-motion` (see `tokens/cosmic.css`).
+
+**Primitives** (`import { … } from '@/design-system'`):
+`Button` / `ButtonLink` / `buttonVariants()` (variants `primary | solar | soft | secondary | glass | ghost | danger`,
+sizes `xs–xl`), `Card` (`elevation="flat|raised|overlay|glass"`, `interactive`), `Badge` (tones incl. `solar`, `violet`; `dot`),
+`SectionHeader` (eyebrow + display title + description + actions; `size="page|section|compact"`),
+`Skeleton` / `SkeletonText` / `SkeletonCard` / `SkeletonGrid`, `EmptyState` (`tone="neutral|error|offline"`),
+`CosmicBackdrop` (CSS starfield/nebula/aurora; `variant="hero|page|subtle"`), `OrbitLoader`, plus existing
+`Tabs`, `Dialog`, `Tooltip`, `Toast`, `Input`, `Select`.
+
 ## Adding a new surface
 
 1. Drop `surfaces/<name>.css` defining `.surface-<name>` with only the variables that diverge from `:root`.

@@ -353,7 +353,7 @@ export function AstronomyCalendarStudio({ title = 'Studio · Lịch Thiên Văn'
     else setMsg(res.error || 'Lỗi publish')
   }
 
-  const mono: CSSProperties = { fontFamily: "'JetBrains Mono', monospace" }
+  const mono: CSSProperties = { fontFamily: 'var(--font-mono)' }
 
   if (loading) {
     return (

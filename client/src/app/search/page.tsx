@@ -110,13 +110,13 @@ function SectionHeader({ num, label, count, accent, accentRgb }: {
         clipPath: 'polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%)',
         background: `rgba(${accentRgb},0.10)`,
         border: `1px solid rgba(${accentRgb},0.38)`,
-        fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase' as const,
+        fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase' as const,
         color: accent, whiteSpace: 'nowrap' as const, flexShrink: 0,
       }}>
         <span style={{ width: 5, height: 5, borderRadius: '50%', background: accent, display: 'inline-block', boxShadow: `0 0 5px ${accent}`, animation: 'srch-pulse 2.2s ease-in-out infinite' }} />
         {num} · {label}
       </div>
-      <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: 'var(--color-text-subtle)', letterSpacing: '0.12em', whiteSpace: 'nowrap' as const, flexShrink: 0 }}>
+      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--color-text-subtle)', letterSpacing: '0.12em', whiteSpace: 'nowrap' as const, flexShrink: 0 }}>
         / <b style={{ color: 'var(--color-text-muted)' }}>{count}</b> kết quả
       </span>
       <div style={{ flex: 1, height: 1, background: `linear-gradient(90deg,rgba(${accentRgb},0.22),transparent)` }} />
@@ -198,7 +198,7 @@ function SearchPageContent() {
   const totalHits = courses.length + pathHits.length + communityPosts.length
 
   return (
-    <div className="relative z-10 w-full overflow-hidden font-sans text-ds-text" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+    <div className="relative z-10 w-full overflow-hidden font-sans text-ds-text" style={{ fontFamily: 'var(--font-heading)' }}>
 
       {/* ── Keyframes + hover CSS ── */}
       <style>{`
@@ -247,7 +247,7 @@ function SearchPageContent() {
                 clipPath: 'polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%)',
                 background: 'var(--color-accent-soft)',
                 border: '1px solid var(--color-border-accent, var(--color-border))',
-                fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase',
+                fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase',
                 color: CYAN, flexShrink: 0,
               }}>
                 <span style={{ width: 5, height: 5, borderRadius: '50%', background: CYAN, display: 'inline-block', boxShadow: `0 0 6px ${CYAN}`, animation: 'srch-pulse 2s ease-in-out infinite' }} />
@@ -258,7 +258,7 @@ function SearchPageContent() {
             {/* H1 */}
             <h1 className="srch-h1" style={{
               fontSize: 'clamp(40px,5.5vw,72px)',
-              fontFamily: "'Space Grotesk',sans-serif",
+              fontFamily: 'var(--font-heading)',
               fontWeight: 500, lineHeight: 1.05, letterSpacing: '-0.032em',
               margin: '0 0 18px',
               background: `linear-gradient(135deg, #dff7ff 30%, ${CYAN})`,
@@ -271,7 +271,7 @@ function SearchPageContent() {
             <div style={{
               display: 'flex', gap: 20, flexWrap: 'wrap',
               marginBottom: 22,
-              fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8a9bb8',
+              fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8a9bb8',
             }}>
               <span>// scope · catalog</span>
               <span>· depth · all</span>
@@ -301,7 +301,7 @@ function SearchPageContent() {
                   background: 'rgba(3,6,15,0.6)',
                   border: '1px solid var(--color-border)',
                   clipPath: 'polygon(14px 0%,100% 0%,100% calc(100% - 14px),calc(100% - 14px) 100%,0% 100%,0% 14px)',
-                  color: 'var(--color-text-primary)', fontSize: 16, fontFamily: "'Space Grotesk',sans-serif",
+                  color: 'var(--color-text-primary)', fontSize: 16, fontFamily: 'var(--font-heading)',
                   transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
                 }}
               />
@@ -325,12 +325,12 @@ function SearchPageContent() {
 
             {/* Meta strip */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-              <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', color: '#8a9bb8' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', color: '#8a9bb8' }}>
                 {debouncedQ.trim()
                   ? <span>Đang lọc theo từ khoá <span style={{ color: 'var(--color-text-primary)' }}>"{debouncedQ}"</span></span>
                   : 'Nhập từ khoá để bắt đầu tìm kiếm'}
               </span>
-              <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', color: '#8a9bb8' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', color: '#8a9bb8' }}>
                 <span style={{ color: '#6dffb0' }}>●</span> Index · synced
               </span>
             </div>
@@ -349,10 +349,10 @@ function SearchPageContent() {
             <CornerBrackets color={CYAN} size={14} thickness={1} />
 
             {/* Scope top label */}
-            <div style={{ position: 'absolute', top: 12, left: 16, fontFamily: "'JetBrains Mono',monospace", fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#3a4560' }}>
+            <div style={{ position: 'absolute', top: 12, left: 16, fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#3a4560' }}>
               // solar.system.live
             </div>
-            <div style={{ position: 'absolute', top: 12, right: 16, fontFamily: "'JetBrains Mono',monospace", fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#3a4560' }}>
+            <div style={{ position: 'absolute', top: 12, right: 16, fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#3a4560' }}>
               scope · catalog
             </div>
 
@@ -410,7 +410,7 @@ function SearchPageContent() {
               clipPath: 'polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)',
               background: 'var(--color-panel-muted)',
               border: '1px solid var(--color-border)',
-              fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', color: 'var(--color-text-subtle)',
+              fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', color: 'var(--color-text-subtle)',
             }}>
               <span style={{ color: 'var(--color-text-muted)' }}>{totalHits} hits</span>
               {debouncedQ.trim() && <><span style={{ color: '#3a4560' }}>·</span><span>q: "{debouncedQ}"</span></>}
@@ -421,7 +421,7 @@ function SearchPageContent() {
 
         {/* ── Results ── */}
         {(loading || communityLoading) && debouncedQ.trim() && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '20px 0', fontFamily: "'JetBrains Mono',monospace", fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--color-text-subtle)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '20px 0', fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--color-text-subtle)' }}>
             <span style={{ width: 6, height: 6, borderRadius: '50%', background: CYAN, display: 'inline-block', animation: 'srch-pulse 1s ease-in-out infinite' }} />
             Đang tìm kiếm…
           </div>
@@ -476,10 +476,10 @@ function SearchPageContent() {
 
                         {/* Content */}
                         <div style={{ flex: 1, padding: '14px 16px', minWidth: 0 }}>
-                          <p style={{ margin: '0 0 5px', fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, fontSize: 17, color: 'var(--color-text-primary)', lineHeight: 1.3 }}>
+                          <p style={{ margin: '0 0 5px', fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: 17, color: 'var(--color-text-primary)', lineHeight: 1.3 }}>
                             {highlightAmber(c.title, debouncedQ)}
                           </p>
-                          <p style={{ margin: '0 0 8px', fontFamily: "'Space Grotesk',sans-serif", fontSize: 13, color: 'var(--color-text-muted)', lineHeight: 1.5, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
+                          <p style={{ margin: '0 0 8px', fontFamily: 'var(--font-heading)', fontSize: 13, color: 'var(--color-text-muted)', lineHeight: 1.5, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
                             {c.description}
                           </p>
                           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -487,7 +487,7 @@ function SearchPageContent() {
                               display: 'inline-flex', alignItems: 'center', padding: '3px 10px',
                               clipPath: 'polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%)',
                               background: 'rgba(245,165,36,0.08)', border: '1px solid rgba(245,165,36,0.22)',
-                              fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: AMBER,
+                              fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: AMBER,
                             }}>
                               {c.lessonCount ?? 0} lessons
                             </span>
@@ -495,7 +495,7 @@ function SearchPageContent() {
                               display: 'inline-flex', alignItems: 'center', padding: '3px 10px',
                               clipPath: 'polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%)',
                               background: 'rgba(126,231,255,0.06)', border: '1px solid var(--color-border)',
-                              fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-text-muted)',
+                              fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-text-muted)',
                             }}>
                               {c.level}
                             </span>
@@ -503,7 +503,7 @@ function SearchPageContent() {
                               display: 'inline-flex', alignItems: 'center', padding: '3px 10px',
                               clipPath: 'polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%)',
                               background: 'rgba(245,165,36,0.06)', border: '1px solid rgba(245,165,36,0.16)',
-                              fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-text-subtle)',
+                              fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-text-subtle)',
                             }}>
                               // astronomy.observatory
                             </span>
@@ -575,7 +575,7 @@ function SearchPageContent() {
 
                         {/* Content */}
                         <div style={{ flex: 1, padding: '14px 16px', minWidth: 0 }}>
-                          <p style={{ margin: '0 0 5px', fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, fontSize: 17, color: 'var(--color-text-primary)', lineHeight: 1.3 }}>
+                          <p style={{ margin: '0 0 5px', fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: 17, color: 'var(--color-text-primary)', lineHeight: 1.3 }}>
                             {highlight(h.title, debouncedQ)}
                           </p>
                           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -583,11 +583,11 @@ function SearchPageContent() {
                               display: 'inline-flex', alignItems: 'center', padding: '3px 10px',
                               clipPath: 'polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%)',
                               background: 'rgba(126,231,255,0.07)', border: '1px solid var(--color-border)',
-                              fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: CYAN,
+                              fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: CYAN,
                             }}>
                               Lộ trình
                             </span>
-                            <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-text-subtle)' }}>
+                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-text-subtle)' }}>
                               · {h.subtitle}
                             </span>
                           </div>
@@ -638,13 +638,13 @@ function SearchPageContent() {
                         } as React.CSSProperties}
                       >
                         <div style={{ flex: 1, minWidth: 0 }}>
-                          <p style={{ margin: '0 0 4px', fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, fontSize: 16, color: 'var(--color-text-primary)', lineHeight: 1.35 }}>
+                          <p style={{ margin: '0 0 4px', fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: 16, color: 'var(--color-text-primary)', lineHeight: 1.35 }}>
                             {highlight(p.title, debouncedQ)}
                           </p>
                           <span style={{
                             display: 'inline-flex', alignItems: 'center', padding: '2px 8px',
                             background: 'rgba(126,231,255,0.07)', border: '1px solid var(--color-border)',
-                            fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', color: CYAN,
+                            fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', color: CYAN,
                           }}>
                             {p.forumIsNews ? 'Tin thiên văn' : 'Thảo luận'}
                           </span>
@@ -670,10 +670,10 @@ function SearchPageContent() {
                 border: '1px dashed var(--color-accent-soft)',
                 textAlign: 'center',
               }}>
-                <p style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--color-text-subtle)', margin: '0 0 8px' }}>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--color-text-subtle)', margin: '0 0 8px' }}>
                   // Không tìm thấy kết quả cho <span style={{ color: 'var(--color-text-muted)' }}>"{debouncedQ}"</span>
                 </p>
-                <Link href={`/community/search?q=${encodeURIComponent(debouncedQ.trim())}`} style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: CYAN }}>
+                <Link href={`/community/search?q=${encodeURIComponent(debouncedQ.trim())}`} style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: CYAN }}>
                   Thử tìm trong cộng đồng →
                 </Link>
               </div>
@@ -692,16 +692,16 @@ function SearchPageContent() {
                   width: 28, height: 28, flexShrink: 0, borderRadius: '50%',
                   border: '1px solid rgba(126,231,255,0.3)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: CYAN, fontFamily: "'JetBrains Mono',monospace", fontSize: 12, fontWeight: 700,
+                  color: CYAN, fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700,
                 }}>i</div>
-                <div style={{ flex: 1, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
+                <div style={{ flex: 1, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
                   <span style={{ padding: '2px 9px', border: '1px solid rgba(126,231,255,0.28)', clipPath: 'polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%)', color: CYAN }}>↵ Enter</span>
                   <span>mở bài đầu</span>
                   <span style={{ color: '#3a4560', margin: '0 2px' }}>—</span>
                   <span style={{ padding: '2px 9px', border: '1px solid rgba(126,231,255,0.28)', clipPath: 'polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%)', color: CYAN }}>↑ ↓</span>
                   <span>duyệt kết quả</span>
                 </div>
-                <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, color: '#3a4560', letterSpacing: '0.12em', flexShrink: 0 }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#3a4560', letterSpacing: '0.12em', flexShrink: 0 }}>
                   // {totalHits} kết quả · {loading ? '…' : '0.18'}s
                 </span>
               </div>

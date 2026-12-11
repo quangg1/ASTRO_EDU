@@ -69,7 +69,7 @@ export function FirebaseAuthButtons({
   const [err, setErr] = useState('')
 
   const pillStyle = variant === 'onboarding' ? onboardingPillStyle : defaultPillStyle
-  const labelClass = variant === 'onboarding' ? '' : 'font-[Space_Grotesk,sans-serif] text-ds-text'
+  const labelClass = variant === 'onboarding' ? '' : 'font-heading text-ds-text'
   const containerClass = layout === 'row' ? 'grid grid-cols-2 gap-3' : 'flex flex-col gap-3'
   const isOnboarding = variant === 'onboarding'
 

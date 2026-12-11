@@ -83,7 +83,7 @@ export function AuthEyebrow({ label }: { label: string }) {
   return (
     <div className="inline-flex items-center gap-3">
       <span aria-hidden className="block w-8 h-px bg-ds-accent/60" />
-      <span className="font-[JetBrains_Mono,monospace] text-[11px] uppercase tracking-[0.22em] text-ds-subtle">
+      <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-ds-subtle">
         {label}
       </span>
     </div>
@@ -94,7 +94,7 @@ export function AuthOrDivider() {
   return (
     <div className="flex items-center gap-4">
       <div className="flex-1 h-px bg-[var(--color-accent-soft)]" />
-      <span className="font-[JetBrains_Mono,monospace] text-[11px] uppercase tracking-[0.28em] text-ds-subtle">
+      <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-ds-subtle">
         HOẶC
       </span>
       <div className="flex-1 h-px bg-[var(--color-accent-soft)]" />
@@ -186,7 +186,7 @@ export function AuthProgressBar({ step, total, label }: { step: number; total: n
   const pct = ((step + 1) / total) * 100
   return (
     <div className="mb-2">
-      <div className="flex items-center justify-between text-[11px] font-[JetBrains_Mono,monospace] uppercase tracking-[0.18em] text-ds-subtle mb-2">
+      <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.18em] text-ds-subtle mb-2">
         <span>
           Bước {step + 1} / {total}
         </span>
@@ -253,7 +253,7 @@ export function AuthPrimaryButton({
             : '0 0 0 1px var(--color-accent-strong), 0 16px 44px -10px rgba(126,231,255,0.35)',
       }}
       whileTap={{ scale: disabled ? 1 : 0.98 }}
-      className="relative inline-flex items-center justify-center gap-2 w-full px-7 py-[18px] mt-1 font-[Space_Grotesk,sans-serif] text-[15px] uppercase tracking-[0.16em] transition-all disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden"
+      className="relative inline-flex items-center justify-center gap-2 w-full px-7 py-[18px] mt-1 font-heading text-[15px] uppercase tracking-[0.16em] transition-all disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden"
       style={{
         background: isAmber
           ? 'linear-gradient(180deg, #ffd27a, var(--color-brand-amber) 60%, #d8901c)'
@@ -269,7 +269,7 @@ export function AuthPrimaryButton({
     >
       <span className="relative z-10">{children}</span>
       {showArrow ? (
-        <span className="relative z-10 font-[JetBrains_Mono,monospace] text-[14px]" aria-hidden>
+        <span className="relative z-10 font-mono text-[14px]" aria-hidden>
           →
         </span>
       ) : null}
@@ -278,7 +278,7 @@ export function AuthPrimaryButton({
 }
 
 export const authInputClass =
-  'flex-1 bg-transparent border-0 outline-none font-[Space_Grotesk,sans-serif] text-[14px] text-ds-text placeholder:text-ds-subtle'
+  'flex-1 bg-transparent border-0 outline-none font-heading text-[14px] text-ds-text placeholder:text-ds-subtle'
 
 export function AuthTextField({
   label,
@@ -294,7 +294,7 @@ export function AuthTextField({
   return (
     <div className="flex flex-col gap-2 w-full">
       <div className="flex items-center justify-between">
-        <label className="font-[JetBrains_Mono,monospace] text-[11px] uppercase tracking-[0.2em] text-white">
+        <label className="font-mono text-[11px] uppercase tracking-[0.2em] text-white">
           {label}
         </label>
         {trailing}

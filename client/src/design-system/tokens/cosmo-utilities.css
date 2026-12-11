@@ -63,8 +63,8 @@ textarea.cosmo-field:-webkit-autofill,
 textarea.cosmo-field:-webkit-autofill:hover,
 textarea.cosmo-field:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--color-text-primary);
-  -webkit-box-shadow: 0 0 0 1000px rgba(10, 11, 16, 0.96) inset;
-  box-shadow: 0 0 0 1000px rgba(10, 11, 16, 0.96) inset;
+  -webkit-box-shadow: 0 0 0 1000px rgba(4, 6, 15, 0.96) inset;
+  box-shadow: 0 0 0 1000px rgba(4, 6, 15, 0.96) inset;
   border: 1px solid rgba(126, 231, 255, 0.24);
   transition: background-color 9999s ease-out 0s;
 }

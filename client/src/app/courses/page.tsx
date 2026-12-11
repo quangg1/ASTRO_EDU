@@ -4,7 +4,8 @@ import { useEffect, useState, useCallback } from 'react'
 import Link from 'next/link'
 import { fetchCourses, type Course } from '@/features/courses/public'
 import { resolveMediaUrl } from '@/lib/apiConfig'
-import { SkeletonList } from '@/components/ui/Skeleton'
+import { Search, SearchX } from 'lucide-react'
+import { Button, ButtonLink, CosmicBackdrop, EmptyState, SectionHeader, SkeletonGrid } from '@/design-system'
 import { CosmoPageBackdrop } from '@/components/layout/CosmoPageBackdrop'
 import { useLiveClock } from '@/hooks/useLiveClock'
 
@@ -313,7 +314,7 @@ function CourseCard({ course, index }: { course: Course; index: number }) {
           <div
             style={{
               position: 'absolute', top: 10, left: 30,
-              fontFamily: 'JetBrains Mono, monospace',
+              fontFamily: 'var(--font-mono)',
               fontSize: 9, letterSpacing: '0.12em',
               color: 'rgba(255, 255, 255, 0.72)',
               paddingLeft: 4,
@@ -330,7 +331,7 @@ function CourseCard({ course, index }: { course: Course; index: number }) {
               padding: '3px 10px',
               border: `1px solid ${meta.badgeColor}55`,
               background: `${meta.badgeColor}12`,
-              fontFamily: 'JetBrains Mono, monospace',
+              fontFamily: 'var(--font-mono)',
               fontSize: 9, letterSpacing: '0.14em',
               color: meta.badgeColor,
               textTransform: 'uppercase' as const,
@@ -345,7 +346,7 @@ function CourseCard({ course, index }: { course: Course; index: number }) {
         <div style={{ padding: '18px 20px 20px' }}>
           <p
             style={{
-              fontFamily: 'JetBrains Mono, monospace',
+              fontFamily: 'var(--font-mono)',
               fontSize: 10,
               letterSpacing: '0.16em',
               textTransform: 'uppercase',
@@ -396,7 +397,7 @@ function CourseCard({ course, index }: { course: Course; index: number }) {
           >
             <span
               style={{
-                fontFamily: 'JetBrains Mono, monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: 10,
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
@@ -414,7 +415,7 @@ function CourseCard({ course, index }: { course: Course; index: number }) {
               style={{
                 background: 'var(--color-accent)',
                 color: 'var(--color-accent-fg)',
-                fontFamily: 'JetBrains Mono, monospace',
+                fontFamily: 'var(--font-mono)',
               }}
             >
               Vào khóa
@@ -452,163 +453,77 @@ export default function CoursesPage() {
   const totalStr = String(totalCourses).padStart(2, '0')
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        background: 'var(--color-bg-base)',
-        fontFamily: 'Space Grotesk, sans-serif',
-        color: 'var(--color-text-primary)',
-        position: 'relative',
-      }}
-    >
+    <div className="relative min-h-screen bg-ds-base text-ds-text">
       <CosmoPageBackdrop />
+      <CosmicBackdrop variant="subtle" fixed />
       <CoursePageStyles />
 
-      <main
-        style={{
-          position: 'relative', zIndex: 10,
-          maxWidth: 1280, margin: '0 auto',
-          padding: '96px 32px 80px',
-        }}
-      >
-
-        {/* ① page head ─────────────────────────────────────────────────────── */}
-        <header style={{ marginBottom: 52 }}>
-          {/* eyebrow row */}
-          <div
-            style={{
-              display: 'flex', alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap', gap: 12,
-              marginBottom: 22,
-            }}
-          >
-            <p
-              style={{
-                fontFamily: 'JetBrains Mono, monospace',
-                fontSize: 10, letterSpacing: '0.18em',
-                textTransform: 'uppercase',
-                color: 'var(--color-text-subtle)',
-                display: 'flex', alignItems: 'center', gap: 8,
-              }}
-            >
-              <span
-                style={{
-                  width: 6, height: 6, borderRadius: '50%',
-                  background: 'var(--color-accent)',
-                  boxShadow: '0 0 6px var(--color-accent)',
-                  display: 'inline-block',
-                }}
-              />
-              // 01 · course catalog · live
-            </p>
-
-            <div
-              style={{
-                display: 'flex', alignItems: 'center', gap: 16,
-                fontFamily: 'JetBrains Mono, monospace',
-                fontSize: 11, color: 'var(--color-text-subtle)',
-              }}
-            >
-              <span style={{ color: 'var(--color-accent)' }}>
+      <main className="relative z-10 mx-auto max-w-[1280px] px-4 pb-24 pt-24 sm:px-8 sm:pt-28">
+        {/* ① page head */}
+        <header className="mb-12">
+          <SectionHeader
+            size="page"
+            eyebrow="Danh mục khóa học"
+            title={
+              <>
+                Khóa học <span className="text-gradient-aurora">thiên văn</span>
+              </>
+            }
+            description="Học có giảng viên, có bài tập và tương tác trực tiếp với mô phỏng 3D: Lịch sử Trái Đất, Hệ Mặt Trời và Ngân Hà."
+            actions={
+              <span className="ds-glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[11px] text-ds-muted">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" aria-hidden />
                 {zoneLabel} {localTime}
+                <span className="text-ds-subtle">·</span>
+                <span className="tabular-nums text-ds-text">{loading ? '--' : totalStr}</span> khóa học
               </span>
-              <span>·</span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                <span
-                  style={{
-                    width: 6, height: 6, borderRadius: '50%',
-                    background: '#6dffb0', boxShadow: '0 0 5px #6dffb0',
-                    display: 'inline-block',
-                  }}
-                />
-                Online
-              </span>
-              <span>·</span>
-              <span style={{ color: 'var(--color-text-muted)' }}>{loading ? '--' : totalStr}/03</span>
-            </div>
-          </div>
-
-          {/* cyan accent line */}
-          <div
-            style={{
-              height: 1,
-              background: 'linear-gradient(90deg, var(--color-accent) 0%, rgba(126,231,255,0.1) 60%, transparent 100%)',
-              marginBottom: 28,
-            }}
+            }
           />
 
-          {/* title */}
-          <h1
-            style={{
-              fontSize: 'clamp(52px, 7vw, 96px)',
-              fontWeight: 500,
-              letterSpacing: '-0.035em',
-              lineHeight: 0.96,
-              color: 'var(--color-text-primary)',
-              marginBottom: 16,
-            }}
-          >
-            Courses
-            <span style={{ color: 'var(--color-brand-amber)', marginLeft: 6 }}>.</span>
-          </h1>
-
-          <p
-            style={{
-              fontSize: 15, color: 'var(--color-text-muted)', lineHeight: 1.6,
-              maxWidth: 520,
-            }}
-          >
-            Tham gia các khóa học và tương tác với mô phỏng 3D: Lịch sử Trái Đất, Hệ Mặt Trời và Thiên hà Milky Way.
-          </p>
-
-          <label className="mt-6 block max-w-md" style={{ marginTop: 24 }}>
+          <label className="mt-8 block max-w-md">
             <span className="sr-only">Tìm khóa học</span>
-            <input
-              type="search"
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Tìm theo tên hoặc mô tả…"
-              aria-label="Tìm khóa học"
-              className="w-full rounded-xl border bg-transparent px-4 py-2.5 text-sm outline-none transition-colors focus:border-[var(--color-accent)]"
-              style={{
-                borderColor: 'var(--color-border)',
-                color: 'var(--color-text-primary)',
-                fontFamily: 'JetBrains Mono, monospace',
-              }}
-            />
+            <span className="ds-glass flex items-center gap-3 rounded-2xl px-4 transition-[border-color,box-shadow] focus-within:border-ds-accent/50 focus-within:shadow-[0_0_0_4px_rgba(126,231,255,0.1)]">
+              <Search className="h-4 w-4 shrink-0 text-ds-muted" aria-hidden />
+              <input
+                type="search"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                placeholder="Tìm theo tên hoặc mô tả…"
+                aria-label="Tìm khóa học"
+                className="h-12 w-full bg-transparent text-sm text-ds-text outline-none placeholder:text-ds-subtle"
+              />
+            </span>
           </label>
         </header>
 
-        {/* ② course grid ───────────────────────────────────────────────────── */}
+        {/* ② course grid */}
         {loading ? (
-          <SkeletonList count={3} />
+          <SkeletonGrid count={6} media label="Đang tải danh sách khóa học…" />
         ) : courses.length === 0 ? (
-          <div
-            style={{
-              padding: '40px 32px', textAlign: 'center',
-              border: '1px dashed var(--color-accent-soft)',
-              background: 'rgba(126,231,255,0.02)',
-              ...chamfer(16),
-            }}
-          >
-            <p
-              style={{
-                fontFamily: 'JetBrains Mono, monospace',
-                fontSize: 13, color: 'var(--color-text-subtle)',
-              }}
-            >
-              {searchInput.trim() ? '// no courses match your search' : '// no courses found'}
-            </p>
-          </div>
+          <EmptyState
+            size="lg"
+            icon={searchInput.trim() ? <SearchX /> : undefined}
+            title={searchInput.trim() ? 'Không tìm thấy khóa học phù hợp' : 'Chưa có khóa học nào được mở'}
+            description={
+              searchInput.trim()
+                ? 'Thử từ khóa khác ngắn hơn, hoặc khám phá lộ trình học miễn phí trong lúc chờ.'
+                : 'Các khóa học có giảng viên sẽ sớm xuất hiện ở đây. Trong lúc chờ, bạn có thể bắt đầu với lộ trình học miễn phí.'
+            }
+            action={
+              <>
+                {searchInput.trim() ? (
+                  <Button variant="secondary" onClick={() => setSearchInput('')}>
+                    Xóa tìm kiếm
+                  </Button>
+                ) : null}
+                <ButtonLink href="/tutorial" variant="primary">
+                  Mở lộ trình học
+                </ButtonLink>
+              </>
+            }
+          />
         ) : (
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(3, 1fr)',
-              gap: 20,
-            }}
-          >
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {courses.map((c, i) => (
               <CourseCard key={c.id} course={c} index={i} />
             ))}

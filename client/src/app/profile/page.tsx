@@ -70,7 +70,7 @@ function PasswordStrength({ password }: { password: string }) {
         ))}
       </div>
       {strength > 0 && (
-        <span style={{ display: 'block', marginTop: 4, fontSize: 10, fontFamily: 'JetBrains Mono, monospace', color: colors[strength], letterSpacing: '0.1em' }}>
+        <span style={{ display: 'block', marginTop: 4, fontSize: 10, fontFamily: 'var(--font-mono)', color: colors[strength], letterSpacing: '0.1em' }}>
           {labels[strength]}
         </span>
       )}
@@ -188,7 +188,7 @@ export default function ProfilePage() {
   if (!checked || !user) {
     return (
       <div style={{ minHeight: '100vh', background: 'var(--color-bg-base)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <span style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-accent)', fontSize: 12, letterSpacing: '0.18em' }}>
+        <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-accent)', fontSize: 12, letterSpacing: '0.18em' }}>
           LOADING...
         </span>
       </div>
@@ -202,8 +202,8 @@ export default function ProfilePage() {
   const accentColor = (user.role ? roleColorMap[user.role] : undefined) || 'var(--color-accent)'
 
   // shared style helpers
-  const mono: React.CSSProperties = { fontFamily: 'JetBrains Mono, monospace' }
-  const grotesk: React.CSSProperties = { fontFamily: 'Space Grotesk, sans-serif' }
+  const mono: React.CSSProperties = { fontFamily: 'var(--font-mono)' }
+  const grotesk: React.CSSProperties = { fontFamily: 'var(--font-heading)' }
 
   const labelStyle: React.CSSProperties = {
     ...mono, display: 'block', marginBottom: 6,

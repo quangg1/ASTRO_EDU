@@ -406,10 +406,10 @@ function LearningPathLessonEditor({
     <div className="w-full max-w-none space-y-4">
       <div>
         <p className="text-[10px] text-slate-600 font-mono break-all mb-2">{activeLesson.id}</p>
-        <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.2em', color: 'var(--color-accent)', textTransform: 'uppercase', marginBottom: 8 }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--color-accent)', textTransform: 'uppercase', marginBottom: 8 }}>
           // lesson editor
         </div>
-        <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 18, fontWeight: 600, color: 'var(--color-text-primary)' }}>
+        <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 18, fontWeight: 600, color: 'var(--color-text-primary)' }}>
           Soạn <em style={{ fontStyle: 'italic', fontWeight: 300, color: 'var(--color-brand-amber)' }}>bài học</em>
         </h2>
         <p className="text-xs text-slate-500 mt-1">
@@ -441,7 +441,7 @@ function LearningPathLessonEditor({
 
       <div style={{ position: 'relative', background: 'rgba(3,7,14,0.95)', border: '1px solid rgba(126,231,255,0.22)', clipPath: 'polygon(12px 0%,100% 0%,100% calc(100% - 12px),calc(100% - 12px) 100%,0% 100%,0% 12px)', padding: 16 }}>
         <SCorner color="var(--color-accent)" size={10} thick={1} />
-        <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.2em', color: 'var(--color-accent)', textTransform: 'uppercase' as const, marginBottom: 12 }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--color-accent)', textTransform: 'uppercase' as const, marginBottom: 12 }}>
           // concept mapping + highlight
         </div>
         {concepts.length === 0 ? (
@@ -656,7 +656,7 @@ function LearningPathLessonEditor({
 
       <div style={{ position: 'relative', background: 'rgba(3,7,14,0.95)', border: '1px solid rgba(109,255,176,0.2)', clipPath: 'polygon(12px 0%,100% 0%,100% calc(100% - 12px),calc(100% - 12px) 100%,0% 100%,0% 12px)', padding: 16 }}>
         <SCorner color="#6dffb0" size={10} thick={1} />
-        <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.2em', color: '#6dffb0', textTransform: 'uppercase' as const, marginBottom: 12 }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: '#6dffb0', textTransform: 'uppercase' as const, marginBottom: 12 }}>
           // concept checklist
         </div>
         <div className="space-y-2 text-[11px] text-slate-300">
@@ -729,7 +729,7 @@ function LearningPathLessonEditor({
               background: editorTab === 'blocks' ? 'rgba(126,231,255,0.12)' : 'transparent',
               border: editorTab === 'blocks' ? '1px solid rgba(126,231,255,0.45)' : '1px solid rgba(255,255,255,0.07)',
               color: editorTab === 'blocks' ? 'var(--color-accent)' : '#4a5568',
-              fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.08em',
+              fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.08em',
               cursor: 'pointer', transition: 'all 0.2s',
             }}
           >
@@ -744,7 +744,7 @@ function LearningPathLessonEditor({
               background: editorTab === 'preview' ? 'rgba(109,255,176,0.1)' : 'transparent',
               border: editorTab === 'preview' ? '1px solid rgba(109,255,176,0.45)' : '1px solid rgba(255,255,255,0.07)',
               color: editorTab === 'preview' ? '#6dffb0' : '#4a5568',
-              fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.08em',
+              fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.08em',
               cursor: 'pointer', transition: 'all 0.2s',
             }}
           >
@@ -759,7 +759,7 @@ function LearningPathLessonEditor({
               background: editorTab === 'lesson-page' ? 'rgba(139,92,246,0.12)' : 'transparent',
               border: editorTab === 'lesson-page' ? '1px solid rgba(139,92,246,0.45)' : '1px solid rgba(255,255,255,0.07)',
               color: editorTab === 'lesson-page' ? '#c4b5fd' : '#4a5568',
-              fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.08em',
+              fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.08em',
               cursor: 'pointer', transition: 'all 0.2s',
             }}
           >
@@ -841,7 +841,7 @@ function LearningPathLessonEditor({
                   style={{ position: 'relative', background: 'rgba(4,8,18,0.97)', border: '1px solid rgba(126,231,255,0.14)', clipPath: 'polygon(10px 0%,100% 0%,100% calc(100% - 10px),calc(100% - 10px) 100%,0% 100%,0% 10px)', padding: 12, backdropFilter: 'blur(12px)' }}
                 >
                   <SCorner color="var(--color-accent)" size={8} thick={1} />
-                  <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.2em', color: 'var(--color-accent)', textTransform: 'uppercase', marginBottom: 10 }}>// toc · lesson view</div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--color-accent)', textTransform: 'uppercase', marginBottom: 10 }}>// toc · lesson view</div>
                   <div className="min-h-0 flex-1 space-y-1.5 overflow-y-auto overscroll-contain pr-1">
                     {tocGroups.map((group) => {
                       return (
@@ -884,7 +884,7 @@ function LearningPathLessonEditor({
           <div style={{ borderTop: '1px solid rgba(109,255,176,0.12)', background: '#020a06' }}>
             <div style={{ padding: '8px 16px', borderBottom: '1px solid rgba(109,255,176,0.1)', background: 'rgba(109,255,176,0.05)', display: 'flex', alignItems: 'center', gap: 8 }}>
               <div style={{ width: 7, height: 7, borderRadius: '50%', background: '#6dffb0', boxShadow: '0 0 6px #6dffb0', animation: 'studio-pulse 2s ease-in-out infinite' }} />
-              <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.14em', color: '#6dffb0', textTransform: 'uppercase' }}>// preview · như học viên thấy</span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.14em', color: '#6dffb0', textTransform: 'uppercase' }}>// preview · như học viên thấy</span>
             </div>
             <div className="p-5 max-w-4xl mx-auto">
               <LessonPreview
@@ -900,16 +900,16 @@ function LearningPathLessonEditor({
           <div style={{ borderTop: '1px solid rgba(139,92,246,0.12)', background: '#030208' }}>
             <div style={{ padding: '8px 16px', borderBottom: '1px solid rgba(139,92,246,0.1)', background: 'rgba(139,92,246,0.06)', display: 'flex', alignItems: 'center', gap: 8 }}>
               <div style={{ width: 7, height: 7, borderRadius: '50%', background: '#c4b5fd', boxShadow: '0 0 6px #c4b5fd', animation: 'studio-pulse 2s ease-in-out infinite' }} />
-              <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.14em', color: '#c4b5fd', textTransform: 'uppercase' }}>// full lesson · render cục bộ</span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.14em', color: '#c4b5fd', textTransform: 'uppercase' }}>// full lesson · render cục bộ</span>
             </div>
             <div className="p-4 md:p-6" style={{ background: '#02040a' }}>
               <div className="max-w-3xl mx-auto space-y-4">
                 <div style={{ position: 'relative', border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(7,11,20,0.9)', padding: '16px 20px', clipPath: 'polygon(10px 0%,100% 0%,100% calc(100% - 10px),calc(100% - 10px) 100%,0% 100%,0% 10px)' }}>
                   <SCorner color="var(--color-accent)" size={8} thick={1} />
-                  <p style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.18em', color: '#3a4a6a', textTransform: 'uppercase', marginBottom: 8 }}>
+                  <p style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.18em', color: '#3a4a6a', textTransform: 'uppercase', marginBottom: 8 }}>
                     // learning path · studio preview
                   </p>
-                  <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 20, fontWeight: 700, color: 'var(--color-text-primary)' }}>{activeLesson.titleVi}</h2>
+                  <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 20, fontWeight: 700, color: 'var(--color-text-primary)' }}>{activeLesson.titleVi}</h2>
                   {activeLesson.title ? <p className="text-slate-500 text-sm mt-1">{activeLesson.title}</p> : null}
                 </div>
                 <LessonPreview
@@ -1286,7 +1286,7 @@ export function StudioLearningPathPage() {
   if (!checked || !user) {
     return (
       <div style={{ minHeight: '100vh', background: 'var(--color-bg-base)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.2em', color: '#3a4a6a', textTransform: 'uppercase', animation: 'studio-pulse 2s infinite' }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', color: '#3a4a6a', textTransform: 'uppercase', animation: 'studio-pulse 2s infinite' }}>
           // đang kiểm tra đăng nhập...
         </div>
       </div>
@@ -1294,7 +1294,7 @@ export function StudioLearningPathPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--color-bg-base)', position: 'relative', fontFamily: "'Space Grotesk',sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: 'var(--color-bg-base)', position: 'relative', fontFamily: 'var(--font-heading)' }}>
 
       {/* ── Animations ── */}
       <style>{`
@@ -1347,12 +1347,12 @@ export function StudioLearningPathPage() {
 
       {/* ── Edge labels ── */}
       <div className="studio-edge" style={{ position: 'fixed', left: 6, top: 0, bottom: 0, display: 'flex', alignItems: 'center', pointerEvents: 'none', zIndex: 2 }}>
-        <span style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', color: '#1e2d40', whiteSpace: 'nowrap', textTransform: 'uppercase' }}>
+        <span style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', color: '#1e2d40', whiteSpace: 'nowrap', textTransform: 'uppercase' }}>
           COSMOLEARN · STUDIO · LEARNING PATH EDITOR
         </span>
       </div>
       <div className="studio-edge" style={{ position: 'fixed', right: 6, top: 0, bottom: 0, display: 'flex', alignItems: 'center', pointerEvents: 'none', zIndex: 2 }}>
-        <span style={{ writingMode: 'vertical-rl', fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', color: '#1e2d40', whiteSpace: 'nowrap', textTransform: 'uppercase' }}>
+        <span style={{ writingMode: 'vertical-rl', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', color: '#1e2d40', whiteSpace: 'nowrap', textTransform: 'uppercase' }}>
           CTRL+S TO SAVE · MODULE / NODE / DEPTH / LESSON
         </span>
       </div>
@@ -1360,7 +1360,7 @@ export function StudioLearningPathPage() {
       {/* ── Main content ── */}
       <div style={{ position: 'relative', zIndex: 10, paddingTop: 72, paddingBottom: 40, paddingLeft: 'clamp(16px,3vw,24px)', paddingRight: 'clamp(16px,3vw,24px)', maxWidth: 1440, margin: '0 auto' }}>
         <nav className="text-sm shrink-0 mb-4">
-          <Link href="/studio" style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.12em', color: 'var(--color-accent)', textDecoration: 'none', textTransform: 'uppercase' }}>
+          <Link href="/studio" style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.12em', color: 'var(--color-accent)', textDecoration: 'none', textTransform: 'uppercase' }}>
             ← Studio
           </Link>
         </nav>
@@ -1371,10 +1371,10 @@ export function StudioLearningPathPage() {
           {/* Left accent bar */}
           <span aria-hidden style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 3, background: 'linear-gradient(180deg,transparent 0%,var(--color-accent) 38%,var(--color-accent) 62%,transparent 100%)', boxShadow: '2px 0 10px rgba(126,231,255,0.45)' }} />
           <div>
-            <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.22em', color: 'var(--color-accent)', textTransform: 'uppercase', marginBottom: 10 }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.22em', color: 'var(--color-accent)', textTransform: 'uppercase', marginBottom: 10 }}>
               // learning path · studio editor
             </div>
-            <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 'clamp(20px,3vw,28px)', fontWeight: 600, color: 'var(--color-text-primary)', display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8, lineHeight: 1.1 }}>
+            <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(20px,3vw,28px)', fontWeight: 600, color: 'var(--color-text-primary)', display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8, lineHeight: 1.1 }}>
               <ListTree style={{ width: 24, height: 24, color: 'var(--color-accent)', flexShrink: 0 }} />
               Learning <em style={{ fontStyle: 'italic', fontWeight: 300, color: 'var(--color-brand-amber)' }}>Path</em> Studio
             </h1>
@@ -1385,7 +1385,7 @@ export function StudioLearningPathPage() {
             </p>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14 }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.12em', color: 'var(--color-text-muted)', textTransform: 'uppercase' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.12em', color: 'var(--color-text-muted)', textTransform: 'uppercase' }}>
               <input
                 type="checkbox"
                 checked={published}
@@ -1405,16 +1405,16 @@ export function StudioLearningPathPage() {
                 clipPath: 'polygon(10px 0%,100% 0%,100% calc(100% - 10px),calc(100% - 10px) 100%,0% 100%,0% 10px)',
                 background: saving || loading ? 'rgba(245,165,36,0.4)' : 'var(--color-brand-amber)',
                 color: '#1a0e00', border: 'none', cursor: saving || loading ? 'not-allowed' : 'pointer',
-                fontFamily: "'JetBrains Mono',monospace", fontSize: 12, fontWeight: 700, letterSpacing: '0.1em',
+                fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '0.1em',
                 boxShadow: '0 0 16px rgba(245,165,36,0.35)',
               }}
             >
               <Save style={{ width: 14, height: 14 }} />
               {saving ? 'ĐANG LƯU...' : 'LƯU TOÀN BỘ'}
             </button>
-            <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', color: '#3a4a6a', textTransform: 'uppercase' }}>Ctrl+S</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', color: '#3a4a6a', textTransform: 'uppercase' }}>Ctrl+S</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <div style={{ padding: '6px 10px', borderRadius: 999, background: journeyIssueSummary.hasBlocking ? 'rgba(245,165,36,0.14)' : 'rgba(109,255,176,0.12)', border: `1px solid ${journeyIssueSummary.hasBlocking ? 'rgba(245,165,36,0.25)' : 'rgba(109,255,176,0.25)'}`, color: journeyIssueSummary.hasBlocking ? 'var(--color-brand-amber)' : '#6dffb0', fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              <div style={{ padding: '6px 10px', borderRadius: 999, background: journeyIssueSummary.hasBlocking ? 'rgba(245,165,36,0.14)' : 'rgba(109,255,176,0.12)', border: `1px solid ${journeyIssueSummary.hasBlocking ? 'rgba(245,165,36,0.25)' : 'rgba(109,255,176,0.25)'}`, color: journeyIssueSummary.hasBlocking ? 'var(--color-brand-amber)' : '#6dffb0', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
                 {journeyIssueSummary.count} issue{journeyIssueSummary.count === 1 ? '' : 's'}
               </div>
             </div>
@@ -1422,7 +1422,7 @@ export function StudioLearningPathPage() {
               href="/tutorial"
               target="_blank"
               rel="noopener noreferrer"
-              style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.1em', color: 'var(--color-accent)', textDecoration: 'none', textTransform: 'uppercase' }}
+              style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.1em', color: 'var(--color-accent)', textDecoration: 'none', textTransform: 'uppercase' }}
             >
               Xem học viên →
             </Link>
@@ -1431,7 +1431,7 @@ export function StudioLearningPathPage() {
         {message ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 14px', background: 'rgba(109,255,176,0.07)', border: '1px solid rgba(109,255,176,0.25)', clipPath: 'polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)' }}>
             <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#6dffb0', flexShrink: 0 }} />
-            <p style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#6dffb0', letterSpacing: '0.08em', margin: 0 }}>{message}</p>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: '#6dffb0', letterSpacing: '0.08em', margin: 0 }}>{message}</p>
           </div>
         ) : null}
         {journeyIssueSummary.count > 0 ? (
@@ -1439,7 +1439,7 @@ export function StudioLearningPathPage() {
             {journeyIssues.slice(0, 6).map((issue) => (
               <div key={`${issue.code}-${issue.lessonId || issue.conceptId || issue.entityId || 'x'}`} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: '10px 12px', background: 'rgba(245,165,36,0.06)', border: '1px solid rgba(245,165,36,0.24)', clipPath: 'polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)' }}>
                 <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--color-brand-amber)', flexShrink: 0, marginTop: 6 }} />
-                <p style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: 'var(--color-brand-amber)', letterSpacing: '0.06em', margin: 0, lineHeight: 1.5 }}>{issue.message}</p>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--color-brand-amber)', letterSpacing: '0.06em', margin: 0, lineHeight: 1.5 }}>{issue.message}</p>
               </div>
             ))}
           </div>
@@ -1447,7 +1447,7 @@ export function StudioLearningPathPage() {
         {invalidConceptIds.length > 0 ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 14px', background: 'rgba(245,165,36,0.07)', border: '1px solid rgba(245,165,36,0.25)', clipPath: 'polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)' }}>
             <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--color-brand-amber)', flexShrink: 0 }} />
-            <p style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: 'var(--color-brand-amber)', letterSpacing: '0.08em', margin: 0 }}>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--color-brand-amber)', letterSpacing: '0.08em', margin: 0 }}>
               Đã loại bỏ concept không tồn tại: <span style={{ color: '#ffd27a' }}>{invalidConceptIds.join(', ')}</span>
             </p>
           </div>
@@ -1455,17 +1455,17 @@ export function StudioLearningPathPage() {
 
         {loading ? (
           <div style={{ textAlign: 'center', padding: '64px 0' }}>
-            <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.2em', color: '#3a4a6a', textTransform: 'uppercase', animation: 'studio-pulse 2s infinite' }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', color: '#3a4a6a', textTransform: 'uppercase', animation: 'studio-pulse 2s infinite' }}>
               // đang tải...
             </div>
           </div>
         ) : modules.length === 0 ? (
           <div style={{ position: 'relative', border: '1px dashed rgba(255,255,255,0.15)', background: 'rgba(255,255,255,0.02)', clipPath: 'polygon(18px 0%,100% 0%,100% calc(100% - 18px),calc(100% - 18px) 100%,0% 100%,0% 18px)', padding: '48px 32px', textAlign: 'center', maxWidth: 520, margin: '0 auto' }}>
             <SCorner color="var(--color-accent)" size={14} thick={1} />
-            <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.2em', color: 'var(--color-accent)', textTransform: 'uppercase', marginBottom: 16 }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--color-accent)', textTransform: 'uppercase', marginBottom: 16 }}>
               // empty · no modules
             </div>
-            <p style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 16, fontWeight: 500, color: 'var(--color-text-primary)', marginBottom: 8 }}>Chưa có module nào trong Learning Path.</p>
+            <p style={{ fontFamily: 'var(--font-heading)', fontSize: 16, fontWeight: 500, color: 'var(--color-text-primary)', marginBottom: 8 }}>Chưa có module nào trong Learning Path.</p>
             <p style={{ fontSize: 12, color: 'var(--color-text-muted)', lineHeight: 1.6, marginBottom: 28 }}>
               Tạo module đầu tiên (có sẵn một chủ đề và một bài Cơ bản để bạn soạn), sau đó bấm &quot;Lưu toàn bộ&quot; để ghi lên server.
             </p>
@@ -1478,14 +1478,14 @@ export function StudioLearningPathPage() {
                 padding: '12px 28px',
                 clipPath: 'polygon(10px 0%,100% 0%,100% calc(100% - 10px),calc(100% - 10px) 100%,0% 100%,0% 10px)',
                 background: 'var(--color-brand-amber)', color: '#1a0e00', border: 'none', cursor: 'pointer',
-                fontFamily: "'JetBrains Mono',monospace", fontSize: 12, fontWeight: 700, letterSpacing: '0.1em',
+                fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '0.1em',
                 boxShadow: '0 0 16px rgba(245,165,36,0.35)',
               }}
             >
               <Plus style={{ width: 16, height: 16 }} />
               TẠO MODULE ĐẦU TIÊN
             </button>
-            <p style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, color: '#263042', marginTop: 24, letterSpacing: '0.1em' }}>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#263042', marginTop: 24, letterSpacing: '0.1em' }}>
               Hoặc seed từ <span style={{ color: '#4a5568' }}>learningPathDefault.json</span> rồi tải lại.
             </p>
           </div>
@@ -1495,11 +1495,11 @@ export function StudioLearningPathPage() {
             <aside className="w-full lg:w-[300px] shrink-0 flex flex-col gap-4">
               <section style={{ position: 'relative', background: 'rgba(4,8,18,0.95)', border: '1px solid var(--color-accent-soft)', clipPath: 'polygon(12px 0%,100% 0%,100% calc(100% - 12px),calc(100% - 12px) 100%,0% 100%,0% 12px)', padding: 16 }}>
                 <SCorner color="var(--color-accent)" size={10} thick={1} />
-                <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.22em', color: 'var(--color-accent)', textTransform: 'uppercase', marginBottom: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.22em', color: 'var(--color-accent)', textTransform: 'uppercase', marginBottom: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
                   <Layers style={{ width: 12, height: 12 }} />
                   // 01 · modules
                 </div>
-                <p style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, color: '#263042', letterSpacing: '0.1em', marginBottom: 12, lineHeight: 1.5 }}>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#263042', letterSpacing: '0.1em', marginBottom: 12, lineHeight: 1.5 }}>
                   kéo thả · ↑↓ đổi chỗ · copy nhân đôi
                 </p>
                 <div className="space-y-1.5 max-h-[280px] overflow-y-auto pr-1">
@@ -1617,7 +1617,7 @@ export function StudioLearningPathPage() {
                     clipPath: 'polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)',
                     background: 'rgba(126,231,255,0.05)', border: '1px solid rgba(126,231,255,0.3)',
                     color: 'var(--color-accent)', cursor: 'pointer',
-                    fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase',
+                    fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase',
                   }}
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -1625,7 +1625,7 @@ export function StudioLearningPathPage() {
                 </button>
                 {currentModule && (
                   <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid rgba(255,255,255,0.07)' }} className="space-y-2">
-                    <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.2em', color: '#4a5568', textTransform: 'uppercase' }}>// chỉnh module đang chọn</div>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: '#4a5568', textTransform: 'uppercase' }}>// chỉnh module đang chọn</div>
                     <label className="block text-[11px] text-slate-400">
                       Tiêu đề (VI)
                       <input
@@ -1667,7 +1667,7 @@ export function StudioLearningPathPage() {
                     <button
                       type="button"
                       onClick={removeCurrentModule}
-                      style={{ width: '100%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '6px 0', background: 'transparent', border: '1px solid rgba(239,68,68,0.3)', color: 'rgba(252,165,165,0.8)', cursor: 'pointer', fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.08em' }}
+                      style={{ width: '100%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '6px 0', background: 'transparent', border: '1px solid rgba(239,68,68,0.3)', color: 'rgba(252,165,165,0.8)', cursor: 'pointer', fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.08em' }}
                     >
                       <Trash2 style={{ width: 12, height: 12 }} />
                       Xóa module này
@@ -1678,7 +1678,7 @@ export function StudioLearningPathPage() {
 
               <section style={{ position: 'relative', background: 'rgba(4,8,18,0.95)', border: '1px solid rgba(139,92,246,0.18)', clipPath: 'polygon(12px 0%,100% 0%,100% calc(100% - 12px),calc(100% - 12px) 100%,0% 100%,0% 12px)', padding: 16 }}>
                 <SCorner color="#a78bfa" size={10} thick={1} />
-                <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.22em', color: '#a78bfa', textTransform: 'uppercase', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.22em', color: '#a78bfa', textTransform: 'uppercase', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
                   <BookOpen style={{ width: 12, height: 12 }} />
                   // 02 · nodes
                 </div>
@@ -1698,7 +1698,7 @@ export function StudioLearningPathPage() {
                           background: nodeId === n.id ? 'rgba(139,92,246,0.15)' : 'rgba(0,0,0,0.2)',
                           border: nodeId === n.id ? '1px solid rgba(139,92,246,0.5)' : '1px solid rgba(255,255,255,0.06)',
                           color: nodeId === n.id ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
-                          fontFamily: "'Space Grotesk',sans-serif", fontSize: 13,
+                          fontFamily: 'var(--font-heading)', fontSize: 13,
                         }}
                       >
                         <span className="text-slate-500 text-xs mr-1">{i + 1}.</span>
@@ -1715,7 +1715,7 @@ export function StudioLearningPathPage() {
                         clipPath: 'polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)',
                         background: 'rgba(139,92,246,0.06)', border: '1px solid rgba(139,92,246,0.3)',
                         color: '#a78bfa', cursor: 'pointer',
-                        fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase',
+                        fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase',
                       }}
                     >
                       <Plus className="w-3.5 h-3.5" />
@@ -1723,7 +1723,7 @@ export function StudioLearningPathPage() {
                     </button>
                     {currentNode && (
                       <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid rgba(255,255,255,0.07)' }} className="space-y-2">
-                        <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.2em', color: '#4a5568', textTransform: 'uppercase' }}>// chỉnh chủ đề</div>
+                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: '#4a5568', textTransform: 'uppercase' }}>// chỉnh chủ đề</div>
                         <label className="block text-[11px] text-slate-400">
                           Tiêu đề (VI)
                           <input
@@ -1755,7 +1755,7 @@ export function StudioLearningPathPage() {
                         <button
                           type="button"
                           onClick={removeCurrentNode}
-                          style={{ width: '100%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '6px 0', background: 'transparent', border: '1px solid rgba(239,68,68,0.3)', color: 'rgba(252,165,165,0.8)', cursor: 'pointer', fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.08em' }}
+                          style={{ width: '100%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '6px 0', background: 'transparent', border: '1px solid rgba(239,68,68,0.3)', color: 'rgba(252,165,165,0.8)', cursor: 'pointer', fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.08em' }}
                         >
                           <Trash2 style={{ width: 12, height: 12 }} />
                           Xóa chủ đề này
@@ -1779,7 +1779,7 @@ export function StudioLearningPathPage() {
 
               <section style={{ position: 'relative', background: 'rgba(4,8,18,0.95)', border: '1px solid rgba(126,231,255,0.12)', clipPath: 'polygon(12px 0%,100% 0%,100% calc(100% - 12px),calc(100% - 12px) 100%,0% 100%,0% 12px)', padding: 16 }}>
                 <SCorner color="var(--color-accent)" size={10} thick={1} />
-                <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.22em', color: 'var(--color-accent)', textTransform: 'uppercase', marginBottom: 8 }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.22em', color: 'var(--color-accent)', textTransform: 'uppercase', marginBottom: 8 }}>
                   // concept library
                 </div>
                 <p style={{ fontSize: 12, color: 'var(--color-text-muted)', lineHeight: 1.5, marginBottom: 14 }}>
@@ -1794,7 +1794,7 @@ export function StudioLearningPathPage() {
                     clipPath: 'polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)',
                     background: 'rgba(126,231,255,0.07)', border: '1px solid rgba(126,231,255,0.3)',
                     color: 'var(--color-accent)', textDecoration: 'none',
-                    fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase',
+                    fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase',
                   }}
                 >
                   Mở Concept Studio →
@@ -1803,7 +1803,7 @@ export function StudioLearningPathPage() {
 
               <section style={{ position: 'relative', background: 'rgba(4,8,18,0.95)', border: '1px solid rgba(126,231,255,0.12)', clipPath: 'polygon(12px 0%,100% 0%,100% calc(100% - 12px),calc(100% - 12px) 100%,0% 100%,0% 12px)', padding: 16 }}>
                 <SCorner color="var(--color-accent)" size={10} thick={1} />
-                <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.22em', color: 'var(--color-accent)', textTransform: 'uppercase', marginBottom: 12 }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.22em', color: 'var(--color-accent)', textTransform: 'uppercase', marginBottom: 12 }}>
                   // concept usage report
                 </div>
                 {concepts.length === 0 ? (
@@ -1841,7 +1841,7 @@ export function StudioLearningPathPage() {
 
               <section style={{ position: 'relative', background: 'rgba(4,8,18,0.95)', border: '1px solid rgba(245,165,36,0.18)', clipPath: 'polygon(12px 0%,100% 0%,100% calc(100% - 12px),calc(100% - 12px) 100%,0% 100%,0% 12px)', padding: 16 }}>
                 <SCorner color="var(--color-brand-amber)" size={10} thick={1} />
-                <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.22em', color: 'var(--color-brand-amber)', textTransform: 'uppercase', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.22em', color: 'var(--color-brand-amber)', textTransform: 'uppercase', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
                   <Sparkles style={{ width: 12, height: 12 }} />
                   // 03 · depth
                 </div>
@@ -1868,12 +1868,12 @@ export function StudioLearningPathPage() {
                             border: isSelected ? `1px solid rgba(${depthColorRgb},0.5)` : '1px solid rgba(255,255,255,0.07)',
                             color: isSelected ? depthColor : 'var(--color-text-muted)',
                             boxShadow: isSelected ? `0 0 16px rgba(${depthColorRgb},0.15)` : 'none',
-                            fontFamily: "'Space Grotesk',sans-serif", fontSize: 13,
+                            fontFamily: 'var(--font-heading)', fontSize: 13,
                           }}
                         >
                           <span style={{ marginRight: 6 }}>{meta.short}</span>
                           {meta.labelVi}
-                          <span style={{ float: 'right', fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.1em', color: isSelected ? depthColor : '#3a4a6a' }}>
+                          <span style={{ float: 'right', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.1em', color: isSelected ? depthColor : '#3a4a6a' }}>
                             {count === 0 ? 'no lessons' : `${count} bài`}
                           </span>
                         </button>
@@ -1888,12 +1888,12 @@ export function StudioLearningPathPage() {
             <div className="flex-1 min-w-0 flex flex-col min-h-0" style={{ background: 'rgba(3,7,14,0.97)', border: '1px solid rgba(255,255,255,0.08)' }}>
               {/* Breadcrumb */}
               <div style={{ padding: '10px 20px', borderBottom: '1px solid rgba(255,255,255,0.07)', background: 'rgba(0,0,0,0.4)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.14em', color: '#263042', textTransform: 'uppercase' }}>// editing:</span>
-                <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: 'var(--color-accent)' }}>{currentModule?.titleVi ?? '—'}</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', color: '#263042', textTransform: 'uppercase' }}>// editing:</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--color-accent)' }}>{currentModule?.titleVi ?? '—'}</span>
                 <ChevronRight style={{ width: 10, height: 10, color: '#263042' }} />
-                <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#a78bfa' }}>{currentNode?.titleVi ?? '—'}</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: '#a78bfa' }}>{currentNode?.titleVi ?? '—'}</span>
                 <ChevronRight style={{ width: 10, height: 10, color: '#263042' }} />
-                <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: 'var(--color-text-primary)' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--color-text-primary)' }}>
                   {depth ? `${DEPTH_META[depth].short} ${DEPTH_META[depth].labelVi}` : '—'}
                 </span>
               </div>
@@ -1901,7 +1901,7 @@ export function StudioLearningPathPage() {
               <div className="flex flex-col xl:flex-row flex-1 min-h-0">
                 {/* Danh sách bài (chỉ tiêu đề) */}
                 <div className="w-full xl:w-[200px] 2xl:w-[220px] shrink-0 border-b xl:border-b-0 xl:border-r border-white/10 p-3 max-h-[40vh] xl:max-h-none overflow-y-auto" style={{ borderColor: 'rgba(255,255,255,0.07)' }}>
-                  <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.2em', color: '#4a5568', textTransform: 'uppercase', marginBottom: 10, paddingLeft: 4 }}>// 04 · lessons</div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: '#4a5568', textTransform: 'uppercase', marginBottom: 10, paddingLeft: 4 }}>// 04 · lessons</div>
                   {lessonsAtDepth.length === 0 ? (
                     <div className="px-2 space-y-2">
                       <p className="text-xs text-slate-600">Chưa có bài ở tầng này.</p>
@@ -1915,7 +1915,7 @@ export function StudioLearningPathPage() {
                             clipPath: 'polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)',
                             background: 'rgba(126,231,255,0.05)', border: '1px solid rgba(126,231,255,0.3)',
                             color: 'var(--color-accent)', cursor: 'pointer',
-                            fontFamily: "'JetBrains Mono',monospace", fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase',
+                            fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase',
                           }}
                         >
                           <Plus style={{ width: 12, height: 12 }} />
@@ -1938,7 +1938,7 @@ export function StudioLearningPathPage() {
                                 background: activeLessonId === le.id ? 'rgba(126,231,255,0.1)' : 'rgba(0,0,0,0.25)',
                                 border: activeLessonId === le.id ? '1px solid rgba(126,231,255,0.4)' : '1px solid rgba(255,255,255,0.06)',
                                 color: activeLessonId === le.id ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
-                                fontFamily: "'Space Grotesk',sans-serif", fontSize: 12,
+                                fontFamily: 'var(--font-heading)', fontSize: 12,
                               }}
                             >
                               <span className="text-slate-600 text-xs mr-1">{idx + 1}.</span>
@@ -1978,7 +1978,7 @@ export function StudioLearningPathPage() {
                           clipPath: 'polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)',
                           background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.12)',
                           color: 'var(--color-text-muted)', cursor: 'pointer',
-                          fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase',
+                          fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase',
                         }}
                       >
                         <Plus style={{ width: 10, height: 10 }} />
@@ -1992,7 +1992,7 @@ export function StudioLearningPathPage() {
                             marginTop: 4, width: '100%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '6px 0',
                             background: 'transparent', border: '1px solid rgba(239,68,68,0.25)',
                             color: 'rgba(252,165,165,0.7)', cursor: 'pointer',
-                            fontFamily: "'JetBrains Mono',monospace", fontSize: 10, letterSpacing: '0.08em',
+                            fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.08em',
                           }}
                         >
                           <Trash2 style={{ width: 10, height: 10 }} />

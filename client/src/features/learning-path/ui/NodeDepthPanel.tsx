@@ -196,7 +196,7 @@ export default function NodeDepthPanel({ module, node }: Props) {
                 transition: 'box-shadow 0.22s ease',
               }} />
               <span style={{
-                fontFamily: "'Space Grotesk',sans-serif",
+                fontFamily: 'var(--font-heading)',
                 fontSize: 14, fontWeight: 600,
                 color: isOn ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
                 verticalAlign: 'middle', marginRight: 8,
@@ -205,7 +205,7 @@ export default function NodeDepthPanel({ module, node }: Props) {
               </span>
               <span style={{
                 position: 'absolute', top: 8, right: 10,
-                fontFamily: "'JetBrains Mono',monospace",
+                fontFamily: 'var(--font-mono)',
                 fontSize: 10, letterSpacing: '0.1em',
                 color: isOn ? CYAN : '#3a4a6a',
               }}>
@@ -258,7 +258,7 @@ export default function NodeDepthPanel({ module, node }: Props) {
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 18, gap: 12 }}>
             <p style={{
               margin: 0, flex: 1,
-              fontFamily: "'Space Grotesk',sans-serif",
+              fontFamily: 'var(--font-heading)',
               fontSize: 13, color: 'var(--color-text-subtle)', lineHeight: 1.6,
             }}>
               {(() => {
@@ -279,7 +279,7 @@ export default function NodeDepthPanel({ module, node }: Props) {
               clipPath: 'polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)',
               background: 'rgba(var(--lv-bleed-rgb),0.07)',
               border: '1px solid rgba(var(--lv-bleed-rgb),0.35)',
-              fontFamily: "'JetBrains Mono',monospace",
+              fontFamily: 'var(--font-mono)',
               fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase',
               color: 'rgba(var(--lv-bleed-rgb),1)',
             }}>
@@ -343,7 +343,7 @@ export default function NodeDepthPanel({ module, node }: Props) {
                       )}
 
                       <span style={{
-                        fontFamily: "'JetBrains Mono',monospace",
+                        fontFamily: 'var(--font-mono)',
                         fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase',
                         color: '#3a4a6a', flexShrink: 0, whiteSpace: 'nowrap',
                       }}>
@@ -354,7 +354,7 @@ export default function NodeDepthPanel({ module, node }: Props) {
 
                       <span style={{
                         flex: 1, minWidth: 0,
-                        fontFamily: "'Space Grotesk',sans-serif",
+                        fontFamily: 'var(--font-heading)',
                         fontSize: 15, fontWeight: 500,
                         color: done ? 'var(--color-text-subtle)' : '#c8d8f0',
                         lineHeight: 1.4,
@@ -369,7 +369,7 @@ export default function NodeDepthPanel({ module, node }: Props) {
                         border: `1px solid rgba(var(--lv-bleed-rgb),${isHov ? '0.55' : '0.28'})`,
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         color: 'rgba(var(--lv-bleed-rgb),1)',
-                        fontFamily: "'JetBrains Mono',monospace", fontSize: 14,
+                        fontFamily: 'var(--font-mono)', fontSize: 14,
                         transition: 'background 0.2s ease, transform 0.2s ease, border-color 0.2s ease',
                         transform: isHov ? 'translateX(3px)' : 'none',
                       }}>

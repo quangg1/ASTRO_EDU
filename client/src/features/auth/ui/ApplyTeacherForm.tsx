@@ -32,7 +32,7 @@ const fieldStyle: React.CSSProperties = {
   padding: '10px 14px',
   fontSize: 14,
   outline: 'none',
-  fontFamily: "'Space Grotesk', sans-serif",
+  fontFamily: 'var(--font-heading)',
   boxSizing: 'border-box',
 }
 

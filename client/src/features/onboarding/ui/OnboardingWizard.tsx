@@ -253,7 +253,7 @@ export function OnboardingWizard() {
   } else if (step === 0) {
     body = (
       <div className="space-y-3">
-        <p className="text-[13px] font-[JetBrains_Mono,monospace] uppercase tracking-[0.12em] text-ds-muted mb-1">
+        <p className="text-[13px] font-mono uppercase tracking-[0.12em] text-ds-muted mb-1">
           Bạn vào {APP_DISPLAY_NAME} chủ yếu để…
         </p>
         {options.intents.map((item) => (

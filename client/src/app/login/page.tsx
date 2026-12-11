@@ -224,7 +224,7 @@ function LoginPageContent() {
           animate={{ opacity: 1, y: 0 }}
           className="hidden sm:block absolute top-6 sm:top-12 right-4 sm:right-12 z-20"
         >
-          <p className="font-[JetBrains_Mono,monospace] text-[11px] uppercase tracking-[0.22em] text-ds-muted">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-ds-muted">
             Bạn mới ở đây?{' '}
             <Link
               href="/register"
@@ -274,14 +274,14 @@ function LoginPageContent() {
               {/* Eyebrow */}
               <div className="inline-flex items-center gap-3">
                 <span aria-hidden className="block w-8 h-px bg-ds-accent/60" />
-                <span className="font-[JetBrains_Mono,monospace] text-[11px] uppercase tracking-[0.22em] text-ds-subtle">
+                <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-ds-subtle">
                   // authenticate / 01
                 </span>
               </div>
 
               {/* Heading */}
               <h2
-                className="font-[Space_Grotesk,sans-serif] text-white leading-[1.02]"
+                className="font-heading text-white leading-[1.02]"
                 style={{
                   fontSize: 'clamp(36px, 4vw, 56px)',
                   letterSpacing: '-0.03em',
@@ -302,7 +302,7 @@ function LoginPageContent() {
               {/* Divider HOẶC */}
               <div className="flex items-center gap-4">
                 <div className="flex-1 h-px bg-[var(--color-accent-soft)]" />
-                <span className="font-[JetBrains_Mono,monospace] text-[11px] uppercase tracking-[0.28em] text-ds-subtle">
+                <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-ds-subtle">
                   HOẶC
                 </span>
                 <div className="flex-1 h-px bg-[var(--color-accent-soft)]" />
@@ -325,7 +325,7 @@ function LoginPageContent() {
 
                 {/* Email */}
                 <div className="flex flex-col gap-2 w-full">
-                  <label className="font-[JetBrains_Mono,monospace] text-[11px] uppercase tracking-[0.2em] text-white">
+                  <label className="font-mono text-[11px] uppercase tracking-[0.2em] text-white">
                     Email
                   </label>
                   <div
@@ -344,7 +344,7 @@ function LoginPageContent() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Nhập email của bạn"
                       required
-                      className="flex-1 bg-transparent border-0 outline-none font-[Space_Grotesk,sans-serif] text-[14px] text-ds-text placeholder:text-ds-subtle"
+                      className="flex-1 bg-transparent border-0 outline-none font-heading text-[14px] text-ds-text placeholder:text-ds-subtle"
                     />
                   </div>
                 </div>
@@ -352,13 +352,13 @@ function LoginPageContent() {
                 {/* Password */}
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center justify-between">
-                    <label className="font-[JetBrains_Mono,monospace] text-[11px] uppercase tracking-[0.2em] text-white">
+                    <label className="font-mono text-[11px] uppercase tracking-[0.2em] text-white">
                       Mật khẩu
                     </label>
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="inline-flex items-center gap-1.5 font-[JetBrains_Mono,monospace] text-[10px] uppercase tracking-[0.18em] text-white hover:text-ds-accent transition-colors"
+                      className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white hover:text-ds-accent transition-colors"
                     >
                       {showPassword ? (
                         <><EyeOff className="size-[13px] text-white" strokeWidth={1.6} /> Ẩn</>
@@ -383,7 +383,7 @@ function LoginPageContent() {
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Nhập mật khẩu"
                       required
-                      className="flex-1 bg-transparent border-0 outline-none font-[Space_Grotesk,sans-serif] text-[14px] text-ds-text placeholder:text-ds-subtle"
+                      className="flex-1 bg-transparent border-0 outline-none font-heading text-[14px] text-ds-text placeholder:text-ds-subtle"
                     />
                   </div>
                 </div>
@@ -394,7 +394,7 @@ function LoginPageContent() {
                   disabled={loading}
                   whileHover={{ y: loading ? 0 : -1, boxShadow: loading ? 'none' : '0 0 0 1px rgba(245,165,36,0.6), 0 16px 44px -10px rgba(245,165,36,0.7)' }}
                   whileTap={{ scale: loading ? 1 : 0.98 }}
-                  className="relative inline-flex items-center justify-center gap-2 w-full px-7 py-[18px] mt-1 font-[Space_Grotesk,sans-serif] text-[15px] uppercase tracking-[0.16em] transition-all disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden group"
+                  className="relative inline-flex items-center justify-center gap-2 w-full px-7 py-[18px] mt-1 font-heading text-[15px] uppercase tracking-[0.16em] transition-all disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden group"
                   style={{
                     background: 'linear-gradient(180deg, #ffd27a, var(--color-brand-amber) 60%, #d8901c)',
                     color: '#1a0e00',
@@ -412,11 +412,11 @@ function LoginPageContent() {
                   <span className="relative z-10">
                     {loading ? 'Đang đăng nhập...' : viText.auth.signIn}
                   </span>
-                  <span className="relative z-10 font-[JetBrains_Mono,monospace] text-[14px]" aria-hidden>→</span>
+                  <span className="relative z-10 font-mono text-[14px]" aria-hidden>→</span>
                 </motion.button>
 
                 <div className="lg:hidden text-center">
-                  <p className="font-[JetBrains_Mono,monospace] text-[11px] uppercase tracking-[0.22em] text-ds-muted">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-ds-muted">
                     Bạn mới ở đây?{' '}
                     <Link
                       href="/register"

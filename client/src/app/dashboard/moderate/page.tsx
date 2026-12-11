@@ -43,14 +43,14 @@ export default function ModerateHubPage() {
 
   if (!checked || !user || !canModerate(user)) {
     return (
-      <div className="min-h-[40vh] flex items-center justify-center" style={{ color: 'var(--color-text-subtle)', fontFamily: 'JetBrains Mono, monospace', fontSize: 13 }}>
+      <div className="min-h-[40vh] flex items-center justify-center" style={{ color: 'var(--color-text-subtle)', fontFamily: 'var(--font-mono)', fontSize: 13 }}>
         Đang tải…
       </div>
     )
   }
 
   return (
-    <div style={{ color: 'var(--color-text-primary)', fontFamily: 'Space Grotesk, sans-serif' }}>
+    <div style={{ color: 'var(--color-text-primary)', fontFamily: 'var(--font-heading)' }}>
 
       {/* ── Zone 1: Page Head ── */}
       <header style={{ marginBottom: 24 }}>
@@ -62,7 +62,7 @@ export default function ModerateHubPage() {
             background: 'rgba(126,231,255,0.08)',
             border: '1px solid rgba(126,231,255,0.3)',
             color: 'var(--color-accent)',
-            fontFamily: 'JetBrains Mono, monospace', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase',
+            fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase',
             marginBottom: 14,
             ...chamfer(8),
           }}>
@@ -85,14 +85,14 @@ export default function ModerateHubPage() {
             <span style={{
               display: 'inline-block', padding: '1px 7px',
               background: 'rgba(245,165,36,0.12)', border: '1px solid rgba(245,165,36,0.4)',
-              color: 'var(--color-brand-amber)', fontFamily: 'JetBrains Mono, monospace', fontSize: 11,
+              color: 'var(--color-brand-amber)', fontFamily: 'var(--font-mono)', fontSize: 11,
               ...chamfer(5),
             }}>Ghim</span>
             {' '}và{' '}
             <span style={{
               display: 'inline-block', padding: '1px 7px',
               background: 'rgba(255,80,80,0.1)', border: '1px solid rgba(255,80,80,0.35)',
-              color: '#ff9090', fontFamily: 'JetBrains Mono, monospace', fontSize: 11,
+              color: '#ff9090', fontFamily: 'var(--font-mono)', fontSize: 11,
               ...chamfer(5),
             }}>Xóa bài</span>
             {' '}khi cần.
@@ -107,7 +107,7 @@ export default function ModerateHubPage() {
         background: 'var(--color-panel-muted)',
         border: '1px solid var(--color-border)',
         borderBottom: '2px solid rgba(126,231,255,0.08)',
-        fontFamily: 'JetBrains Mono, monospace', fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase',
+        fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase',
         color: 'var(--color-text-subtle)',
         marginBottom: 24,
         ...chamfer(10),
@@ -187,13 +187,13 @@ export default function ModerateHubPage() {
                   display: 'inline-flex', alignItems: 'center', gap: 5,
                   padding: '3px 9px',
                   background: 'rgba(109,255,176,0.12)', border: '1px solid rgba(109,255,176,0.4)',
-                  color: '#6dffb0', fontFamily: 'JetBrains Mono, monospace', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase',
+                  color: '#6dffb0', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase',
                   ...chamfer(5),
                 }}>
                   <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#6dffb0', boxShadow: '0 0 5px #6dffb0', animation: 'pulseDot 1.6s infinite' }} />
                   Đang hoạt động
                 </span>
-                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#3a4460', letterSpacing: '0.12em' }}>// forum · 01</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#3a4460', letterSpacing: '0.12em' }}>// forum · 01</span>
               </div>
             </div>
 
@@ -205,12 +205,12 @@ export default function ModerateHubPage() {
             </p>
 
             <div style={{ borderTop: '1px dashed rgba(245,165,36,0.2)', paddingTop: 12, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-text-subtle)' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-text-subtle)' }}>
                 cần duyệt ·{' '}
                 <span style={{ color: 'var(--color-brand-amber)' }}>00</span>
               </span>
               <span style={{
-                fontFamily: 'JetBrains Mono, monospace', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase',
+                fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase',
                 color: 'var(--color-brand-amber)', display: 'inline-flex', alignItems: 'center', gap: 4,
               }}>
                 Mở diễn đàn →
@@ -264,13 +264,13 @@ export default function ModerateHubPage() {
                   display: 'inline-flex', alignItems: 'center', gap: 5,
                   padding: '3px 9px',
                   background: 'rgba(109,255,176,0.12)', border: '1px solid rgba(109,255,176,0.4)',
-                  color: '#6dffb0', fontFamily: 'JetBrains Mono, monospace', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase',
+                  color: '#6dffb0', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase',
                   ...chamfer(5),
                 }}>
                   <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#6dffb0', boxShadow: '0 0 5px #6dffb0', animation: 'pulseDot 1.6s infinite' }} />
                   Đang hoạt động
                 </span>
-                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#3a4460', letterSpacing: '0.12em' }}>// forum · 02</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#3a4460', letterSpacing: '0.12em' }}>// forum · 02</span>
               </div>
             </div>
 
@@ -282,12 +282,12 @@ export default function ModerateHubPage() {
             </p>
 
             <div style={{ borderTop: '1px dashed var(--color-accent-soft)', paddingTop: 12, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-text-subtle)' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-text-subtle)' }}>
                 khu vực ·{' '}
                 <span style={{ color: 'var(--color-accent)' }}>nhiều</span>
               </span>
               <span style={{
-                fontFamily: 'JetBrains Mono, monospace', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase',
+                fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase',
                 color: 'var(--color-accent)', display: 'inline-flex', alignItems: 'center', gap: 4,
               }}>
                 duyệt theo khu vực →
@@ -313,11 +313,11 @@ export default function ModerateHubPage() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ width: 20, height: 1, background: 'rgba(126,231,255,0.4)', display: 'inline-block' }} />
-            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
               Gợi ý thao tác
             </span>
           </div>
-          <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#3a4460' }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#3a4460' }}>
             // hai hành động khả dụng từ giao diện này
           </span>
         </div>
@@ -352,7 +352,7 @@ export default function ModerateHubPage() {
               <span style={{ color: 'var(--color-text-muted)', fontSize: 13 }}> — đưa bài quan trọng lên đầu danh sách trong diễn đàn đó.</span>
             </div>
             <span style={{
-              fontFamily: 'JetBrains Mono, monospace', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase',
+              fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase',
               padding: '2px 8px', background: 'rgba(245,165,36,0.1)', border: '1px solid rgba(245,165,36,0.25)',
               color: 'var(--color-brand-amber)', whiteSpace: 'nowrap',
               ...chamfer(5),
@@ -390,7 +390,7 @@ export default function ModerateHubPage() {
               <span style={{ color: 'var(--color-text-muted)', fontSize: 13 }}> — chỉ khi vi phạm nội quy; hành động <strong style={{ color: 'var(--color-text-primary)' }}>không thể hoàn tác</strong> qua giao diện này.</span>
             </div>
             <span style={{
-              fontFamily: 'JetBrains Mono, monospace', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase',
+              fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase',
               padding: '2px 8px', background: 'rgba(255,80,80,0.08)', border: '1px solid rgba(255,80,80,0.25)',
               color: '#ff9090', whiteSpace: 'nowrap',
               ...chamfer(5),
