@@ -14,6 +14,8 @@ const PHASE_EMOJI: Record<string, string> = {
   'Trăng khuyết đầu': '🌓',
   'Trăng tròn': '🌕',
   'Trăng khuyết cuối': '🌗',
+  'Trăng thượng huyền': '🌓',
+  'Trăng hạ huyền': '🌗',
 }
 
 export function MoonPhaseStrip({ phases, className = '' }: Props) {

@@ -122,6 +122,12 @@ export type AstronomyCalendarEvent = {
 
   engagement?: AstronomyEventEngagement
 
+  /** Link La bàn bầu trời đúng mục tiêu, đúng giờ xem tốt nhất, đúng vị trí. */
+  skyHref?: string | null
+
+  /** Thông tin quan sát tính theo vị trí người xem (API, astronomy-engine). */
+  observing?: AstronomyObserving | null
+
 }
 
 
@@ -164,6 +170,146 @@ export type AstronomyObserverInfo = {
 
 
 
+export type AstronomyVisibilityStatus = 'visible' | 'partly' | 'not_visible' | 'educational'
+
+export type AstronomyObservingFact = { labelVi: string; valueVi: string }
+
+export type AstronomyMoonVisual = {
+  kind: 'moon'
+  phaseDeg: number
+  illuminationPct: number
+  /** Góc rìa sáng tính từ thiên đỉnh (ngược chiều kim đồng hồ khi nhìn lên trời); null = không xoay. */
+  brightLimbAngleDeg: number | null
+  at: string | null
+}
+
+export type AstronomyEclipseContact = {
+  key: string
+  labelVi: string
+  at: string | null
+  timeVi: string
+  moonAltDeg?: number
+  sunAltDeg?: number
+}
+
+export type AstronomyLunarEclipseVisual = {
+  kind: 'lunar_eclipse'
+  eclipseKind: 'penumbral' | 'partial' | 'total' | string
+  umbralMagnitude: number
+  penumbralMagnitude: number
+  umbraRadiusKm: number
+  penumbraRadiusKm: number
+  moonRadiusKm: number
+  /** km trong mặt phẳng vuông góc trục bóng: x = Đông, y = Bắc. */
+  peak: { x: number; y: number }
+  path: Array<{ at: string | null; x: number; y: number }>
+  contacts: AstronomyEclipseContact[]
+}
+
+export type AstronomySolarEclipseVisual = {
+  kind: 'solar_eclipse'
+  eclipseKind: 'partial' | 'annular' | 'total' | 'hybrid' | string
+  localKind: string | null
+  obscurationPct: number | null
+  viewLabelVi: string
+  disc: {
+    sunRadiusDeg: number
+    moonRadiusDeg: number
+    moonOffsetEastDeg: number
+    moonOffsetNorthDeg: number
+    sunAltDeg: number
+    sunAzDeg: number
+  } | null
+  greatest: { lat: number; lon: number } | null
+  contacts: AstronomyEclipseContact[]
+  visibleFromObserver: boolean
+}
+
+export type AstronomyMeteorVisual = {
+  kind: 'meteor_shower'
+  radiantRaDeg: number
+  radiantDecDeg: number
+  constellationNative: string
+  constellationVi: string
+  at: string | null
+  lat: number
+  lon: number
+  radiantAltDeg: number
+  radiantAzDeg: number
+  moon: { altDeg: number; azDeg: number; illuminationPct: number }
+  zhr: number
+  velocityKms: number
+  profile: Array<{ at: string | null; radiantAltDeg: number; sunAltDeg: number; moonAltDeg: number }>
+}
+
+export type AstronomyPlanetsVisual = {
+  kind: 'planets'
+  at: string | null
+  sunAltDeg: number
+  bodies: Array<{ id: string; nameVi: string; altDeg: number; azDeg: number; mag: number | null }>
+  moon: { altDeg: number; azDeg: number; illuminationPct: number; phaseDeg: number } | null
+}
+
+export type AstronomyEventVisual =
+  | AstronomyMoonVisual
+  | AstronomyLunarEclipseVisual
+  | AstronomySolarEclipseVisual
+  | AstronomyMeteorVisual
+  | AstronomyPlanetsVisual
+
+export type AstronomyObserving = {
+  observer?: { lat: number; lon: number; labelVi: string }
+  peakAt: string | null
+  peakLocalVi: string
+  visibility: { status: AstronomyVisibilityStatus; labelVi: string; detailVi?: string }
+  best: { at: string | null; startAt: string | null; endAt: string | null; labelVi: string } | null
+  direction: { altDeg: number; azDeg: number; compassVi: string; labelVi: string } | null
+  moon: { illuminationPct: number; phaseNameVi: string; altDeg: number | null; interferenceVi: string | null } | null
+  howToWatchVi: string
+  facts: AstronomyObservingFact[]
+  sky: { view: 'sky'; target: string | null; time: string | null } | null
+  visual: AstronomyEventVisual | null
+}
+
+export type AstronomyTonightPlanet = {
+  id: string
+  nameVi: string
+  target: string
+  bestAt: string | null
+  bestTimeVi: string
+  altDeg: number
+  azDeg: number
+  compassVi: string
+  mag: number | null
+  visibleFromVi: string | null
+}
+
+export type AstronomyTonightSky = {
+  dateVi: string
+  sunsetAt: string | null
+  sunriseAt: string | null
+  sunsetVi: string | null
+  sunriseVi: string | null
+  moon: {
+    illuminationPct: number
+    phaseDeg: number
+    phaseNameVi: string
+    waxing: boolean
+    altDeg: number
+    azDeg: number
+    brightLimbAngleDeg: number
+    at: string | null
+    riseAt: string | null
+    setAt: string | null
+    riseVi: string | null
+    setVi: string | null
+    compassVi: string
+  }
+  planets: AstronomyTonightPlanet[]
+  darkSkyVi: string
+  observer: { lat: number; lon: number; labelVi: string }
+}
+
 export type AstronomyCalendarResponse = {
 
   generatedAt: string
@@ -171,6 +317,9 @@ export type AstronomyCalendarResponse = {
   source?: string
 
   observer: AstronomyObserverInfo
+
+  /** Chỉ có ở /tonight: bầu trời đêm nay (Mặt Trăng, hành tinh). */
+  sky?: AstronomyTonightSky | null
 
   presets: Array<AstronomyObserverInfo & { id: string }>
 
@@ -196,6 +345,8 @@ export type AstronomyMoonPhaseStripItem = {
 
   eventId: string
 
+  phaseDeg?: number | null
+
 }
 
 
@@ -206,7 +357,7 @@ export type AstronomyMonthResponse = {
 
   month: number
 
-  observer: Pick<AstronomyObserverInfo, 'lat' | 'lon' | 'presetId' | 'labelVi'>
+  observer: Pick<AstronomyObserverInfo, 'lat' | 'lon' | 'presetId' | 'labelVi'> & { tzOffsetMinutes?: number }
 
   days: AstronomyMonthDayMap
 

@@ -1,265 +1,205 @@
 'use client'
 
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import type { AstronomyCalendarEvent, CalendarFilterChip } from '../types'
-import { CALENDAR_FILTER_CHIPS, filterEvents, shortEventLabel } from '../lib/eventUi'
-import { eventAccent } from '../lib/eventContent'
-import { CosmoPanel, EventTypeIcon } from './calendarUiPrimitives'
-import type { useAstronomyMonthCalendar } from '../hooks/useAstronomyCalendar'
+import type { AstronomyCalendarEvent, AstronomyEventType } from '../types'
+import { TYPE_COLORS, TYPE_LABELS, eventPeakIso, vnDayKey, vnMonthLabel, vnTime } from '../lib/observingUi'
+import { EventTypeIcon } from './calendarUiPrimitives'
+import { MoonPhaseDisc } from '../visuals/MoonPhaseDisc'
+import { AgendaCompactRow } from './AgendaEventCard'
 
-const WEEKDAYS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] as const
-const SUNDAY_TONE = '#e8957a'
+const WEEKDAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'] as const
 
-const LEGEND = [
-  { color: '#fbbf24', label: 'Mặt Trăng' },
-  { color: '#c4b5fd', label: 'Thiên thạch' },
-  { color: '#fb923c', label: 'Hành tinh / Nhật thực' },
-  { color: '#22d3ee', label: 'Hội tụ' },
-] as const
-
-function daysInMonth(year: number, month: number) {
-  return new Date(year, month, 0).getDate()
-}
-
-function monthKey(year: number, month: number, day: number) {
+function dayKey(year: number, month: number, day: number) {
   return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
 }
 
-function pillAccentForEvent(ev: AstronomyCalendarEvent): string {
-  if (ev.type === 'moon_phase') {
-    const t = ev.titleVi.toLowerCase()
-    if (t.includes('trăng tròn')) return '#fbbf24'
-    if (t.includes('trăng non') || t.includes('khuyết')) return '#94a3b8'
-  }
-  return eventAccent(ev)
+function daysInMonth(year: number, month: number) {
+  return new Date(Date.UTC(year, month, 0)).getUTCDate()
 }
 
-function CalendarEventPill({
-  ev,
-  selected,
-  onSelect,
-}: {
-  ev: AstronomyCalendarEvent
-  selected: boolean
-  onSelect: () => void
-}) {
-  const accent = pillAccentForEvent(ev)
-
-  return (
-    <button
-      type="button"
-      onClick={onSelect}
-      title={ev.titleVi}
-      className={`flex w-full min-w-0 items-center gap-1 rounded-full border px-1.5 py-[3px] text-left transition hover:brightness-110 sm:gap-1.5 sm:px-2 sm:py-1 ${
-        selected ? 'ring-1 ring-white/30' : ''
-      }`}
-      style={{
-        background: `color-mix(in srgb, ${accent} 16%, rgba(8, 12, 24, 0.55))`,
-        borderColor: `color-mix(in srgb, ${accent} 42%, transparent)`,
-        color: accent,
-        boxShadow: selected ? `0 0 12px color-mix(in srgb, ${accent} 25%, transparent)` : undefined,
-      }}
-    >
-      <EventTypeIcon type={ev.type} className="h-2.5 w-2.5 shrink-0 sm:h-3 sm:w-3" />
-      <span className="min-w-0 truncate text-[9px] font-medium leading-none sm:text-[10px]">
-        {shortEventLabel(ev.titleVi, 13)}
-      </span>
-    </button>
-  )
+/** Thứ của ngày 1 (0 = Thứ hai … 6 = Chủ nhật) — lịch Việt Nam bắt đầu từ Thứ hai. */
+function firstWeekdayMon(year: number, month: number) {
+  return (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7
 }
 
-function CalendarSkeletonGrid() {
-  return (
-    <div className="grid grid-cols-7 border border-ds-border/30">
-      {Array.from({ length: 35 }).map((_, i) => (
-        <div
-          key={i}
-          className="min-h-[6.25rem] animate-pulse border-b border-r border-ds-border/20 bg-ds-elevated/20 sm:min-h-[7.25rem]"
-        />
-      ))}
-    </div>
-  )
+function isActiveOn(event: AstronomyCalendarEvent, key: string): boolean {
+  const s = vnDayKey(event.startAt)
+  const e = vnDayKey(event.endAt)
+  return !!s && !!e && s <= key && key <= e
 }
+
+const MARKER_TYPES: AstronomyEventType[] = ['meteor_shower', 'lunar_eclipse', 'solar_eclipse', 'planet_highlight', 'moon_phase']
 
 type Props = {
   year: number
   month: number
-  monthLabel: string
-  monthNameVi?: string
-  eventCount: number
-  monthData: ReturnType<typeof useAstronomyMonthCalendar>['data']
-  filter: CalendarFilterChip
-  onFilterChange: (chip: CalendarFilterChip) => void
+  events: AstronomyCalendarEvent[]
+  selectedDayKey: string | null
+  onSelectDay: (key: string) => void
   onShiftMonth: (delta: number) => void
-  selectedEventId: string | null
   onSelectEvent: (event: AstronomyCalendarEvent) => void
   loading?: boolean
 }
 
+/**
+ * Lưới tháng (phụ): mỗi ngày hiện biểu tượng theo loại tại NGÀY ĐỈNH (không còn chip chữ bị cắt),
+ * vạch màu mảnh cho những ngày sự kiện đang hoạt động. Chạm vào ngày → danh sách sự kiện bên dưới.
+ */
 export function MonthEventCalendar({
   year,
   month,
-  monthLabel,
-  monthNameVi,
-  eventCount,
-  monthData,
-  filter,
-  onFilterChange,
+  events,
+  selectedDayKey,
+  onSelectDay,
   onShiftMonth,
-  selectedEventId,
   onSelectEvent,
   loading,
 }: Props) {
-  const totalDays = daysInMonth(year, month)
-  const firstWeekday = new Date(year, month - 1, 1).getDay()
-  const today = new Date()
-  const todayKey = monthKey(today.getFullYear(), today.getMonth() + 1, today.getDate())
+  const total = daysInMonth(year, month)
+  const lead = firstWeekdayMon(year, month)
+  const todayKey = vnDayKey(new Date())
+
+  const peaksByDay = new Map<string, AstronomyCalendarEvent[]>()
+  for (const ev of events) {
+    const k = vnDayKey(eventPeakIso(ev))
+    if (!k) continue
+    if (!peaksByDay.has(k)) peaksByDay.set(k, [])
+    peaksByDay.get(k)!.push(ev)
+  }
+  const multiDay = events.filter((ev) => ev.type !== 'moon_phase' && vnDayKey(ev.startAt) !== vnDayKey(ev.endAt))
+
+  const selectedEvents = selectedDayKey
+    ? events
+        .filter((ev) => vnDayKey(eventPeakIso(ev)) === selectedDayKey || (ev.type !== 'moon_phase' && isActiveOn(ev, selectedDayKey)))
+        .sort((a, b) => new Date(eventPeakIso(a)).getTime() - new Date(eventPeakIso(b)).getTime())
+    : []
 
   return (
-    <CosmoPanel className="overflow-hidden p-3 sm:p-5">
-      <div className="mb-4 flex items-center justify-between gap-3 border-b border-ds-border/40 pb-4">
+    <section className="cosmo-dark-panel overflow-hidden rounded-2xl p-3 sm:p-5" aria-label="Lịch tháng">
+      <div className="mb-3 flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => onShiftMonth(-1)}
-          className="rounded-lg p-2 text-ds-muted transition hover:bg-ds-elevated/60 hover:text-ds-text"
+          className="flex h-10 w-10 items-center justify-center rounded-xl text-ds-muted transition hover:bg-ds-elevated/60 hover:text-ds-text"
           aria-label="Tháng trước"
         >
-          <ChevronLeft className="h-4 w-4" />
+          <ChevronLeft className="h-5 w-5" />
         </button>
-        <div className="text-center">
-          <p className="text-base font-semibold text-ds-text sm:text-lg">{monthLabel}</p>
-          <p className="text-[11px] capitalize text-ds-subtle">
-            {monthNameVi ? `${monthNameVi} · ` : ''}
-            {year} · {eventCount} sự kiện
-          </p>
-        </div>
+        <p className="text-base font-semibold text-ds-text sm:text-lg">{vnMonthLabel(year, month)}</p>
         <button
           type="button"
           onClick={() => onShiftMonth(1)}
-          className="rounded-lg p-2 text-ds-muted transition hover:bg-ds-elevated/60 hover:text-ds-text"
+          className="flex h-10 w-10 items-center justify-center rounded-xl text-ds-muted transition hover:bg-ds-elevated/60 hover:text-ds-text"
           aria-label="Tháng sau"
         >
-          <ChevronRight className="h-4 w-4" />
+          <ChevronRight className="h-5 w-5" />
         </button>
       </div>
 
-      <div className="mb-3 flex gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {CALENDAR_FILTER_CHIPS.map((chip) => (
-          <button
-            key={chip.id}
-            type="button"
-            onClick={() => onFilterChange(chip.id)}
-            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition ${
-              filter === chip.id
-                ? 'border border-ds-accent/40 bg-ds-accent/15 text-ds-text'
-                : 'border border-transparent bg-ds-elevated/40 text-ds-muted hover:border-ds-border/40 hover:text-ds-text'
-            }`}
-          >
-            {chip.label}
-          </button>
+      <div className="grid grid-cols-7 text-center">
+        {WEEKDAYS.map((d) => (
+          <div key={d} className={`pb-2 text-[11px] font-semibold uppercase tracking-wider ${d === 'CN' ? 'text-rose-300/80' : 'text-ds-subtle'}`}>
+            {d}
+          </div>
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-ds-border/35 bg-ds-elevated/[0.08]">
-        <div className="grid grid-cols-7 border-b border-ds-border/25">
-          {WEEKDAYS.map((d, i) => (
-            <div
-              key={d}
-              className="border-r border-ds-border/20 py-2 text-center last:border-r-0"
-            >
-              <span
-                className="text-[10px] font-semibold uppercase tracking-wider"
-                style={{ color: i === 0 ? SUNDAY_TONE : 'var(--color-text-subtle)' }}
-              >
-                {d}
-              </span>
-            </div>
+      {loading ? (
+        <div className="grid grid-cols-7 gap-1">
+          {Array.from({ length: 35 }).map((_, i) => (
+            <div key={i} className="aspect-square animate-pulse rounded-lg bg-ds-elevated/25 sm:aspect-[4/3]" />
           ))}
         </div>
-
-        {loading ? (
-          <CalendarSkeletonGrid />
-        ) : (
-          <div className="grid grid-cols-7">
-            {Array.from({ length: firstWeekday }).map((_, i) => (
-              <div
-                key={`pad-${i}`}
-                className="min-h-[6.25rem] border-b border-r border-ds-border/20 bg-ds-elevated/[0.04] sm:min-h-[7.25rem]"
-                aria-hidden
-              />
-            ))}
-            {Array.from({ length: totalDays }).map((_, i) => {
-              const day = i + 1
-              const key = monthKey(year, month, day)
-              const dayOfWeek = new Date(year, month - 1, day).getDay()
-              const isSunday = dayOfWeek === 0
-              const dayEvents = filterEvents(monthData?.days?.[key] ?? [], filter).sort(
-                (a, b) =>
-                  new Date(a.peakAt || a.startAt).getTime() - new Date(b.peakAt || b.startAt).getTime(),
-              )
-              const isToday = key === todayKey
-              const maxVisible = 2
-              const visible = dayEvents.slice(0, maxVisible)
-              const overflow = dayEvents.length - visible.length
-
-              return (
-                <div
-                  key={key}
-                  className={`relative flex min-h-[6.25rem] flex-col border-b border-r border-ds-border/20 p-2 sm:min-h-[7.25rem] sm:p-2.5 ${
-                    isToday ? 'bg-ds-accent/[0.05]' : 'bg-ds-elevated/[0.06]'
-                  }`}
-                >
-                  <span
-                    className="text-[11px] font-medium tabular-nums sm:text-xs"
-                    style={{
-                      color: isToday
-                        ? 'var(--color-accent)'
-                        : isSunday
-                          ? SUNDAY_TONE
-                          : 'var(--color-text-subtle)',
-                    }}
-                  >
-                    {day}
-                  </span>
-
-                  <div className="mt-auto flex flex-col gap-1 pt-2">
-                    {visible.map((ev) => (
-                      <CalendarEventPill
-                        key={ev.id}
-                        ev={ev}
-                        selected={ev.id === selectedEventId}
-                        onSelect={() => onSelectEvent(ev)}
-                      />
+      ) : (
+        <div className="grid grid-cols-7 gap-1">
+          {Array.from({ length: lead }).map((_, i) => (
+            <div key={`pad-${i}`} aria-hidden />
+          ))}
+          {Array.from({ length: total }).map((_, i) => {
+            const day = i + 1
+            const key = dayKey(year, month, day)
+            const peaks = peaksByDay.get(key) ?? []
+            const active = multiDay.filter((ev) => isActiveOn(ev, key))
+            const moonPeak = peaks.find((e) => e.type === 'moon_phase')
+            const markers = MARKER_TYPES.filter((t) => t !== 'moon_phase' && peaks.some((e) => e.type === t))
+            const isToday = key === todayKey
+            const isSelected = key === selectedDayKey
+            const tooltip = [...peaks.map((e) => `${e.titleVi} — ${vnTime(eventPeakIso(e))}`), ...active.filter((e) => !peaks.includes(e)).map((e) => `${e.titleVi} (đang hoạt động)`)].join('\n')
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => onSelectDay(key)}
+                title={tooltip || undefined}
+                aria-label={`Ngày ${day}${peaks.length ? `: ${peaks.map((e) => e.titleVi).join(', ')}` : ''}`}
+                aria-pressed={isSelected}
+                className={`relative flex aspect-square flex-col items-center rounded-lg border p-1 text-left transition sm:aspect-[4/3] sm:items-stretch sm:p-1.5 ${
+                  isSelected
+                    ? 'border-ds-accent/60 bg-ds-accent/10'
+                    : isToday
+                      ? 'border-ds-accent/30 bg-ds-elevated/30'
+                      : 'border-ds-border/30 bg-ds-elevated/10 hover:border-ds-border/70'
+                }`}
+              >
+                <span className={`text-xs font-semibold tabular-nums sm:text-sm ${isToday ? 'text-ds-accent' : 'text-ds-muted'}`}>{day}</span>
+                <span className="mt-auto flex flex-wrap items-center justify-center gap-0.5 sm:justify-start sm:gap-1">
+                  {moonPeak?.observing?.visual?.kind === 'moon' ? (
+                    <MoonPhaseDisc phaseDeg={moonPeak.observing.visual.phaseDeg} size={16} />
+                  ) : null}
+                  {markers.map((t) => (
+                    <span
+                      key={t}
+                      className="flex h-4 w-4 items-center justify-center rounded-full sm:h-5 sm:w-5"
+                      style={{ background: `color-mix(in srgb, ${TYPE_COLORS[t]} 22%, transparent)` }}
+                    >
+                      <EventTypeIcon type={t} accent={TYPE_COLORS[t]} className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
+                    </span>
+                  ))}
+                </span>
+                {active.length ? (
+                  <span className="absolute inset-x-1 bottom-0.5 flex gap-0.5" aria-hidden>
+                    {active.slice(0, 3).map((e) => (
+                      <span key={e.id} className="h-[2px] flex-1 rounded-full" style={{ background: TYPE_COLORS[e.type], opacity: 0.6 }} />
                     ))}
-                    {overflow > 0 ? (
-                      <span className="px-1 text-[9px] font-medium text-ds-subtle">+{overflow}</span>
-                    ) : null}
-                  </div>
-                </div>
-              )
-            })}
-            {(() => {
-              const trailing = (7 - ((firstWeekday + totalDays) % 7)) % 7
-              return Array.from({ length: trailing }).map((_, i) => (
-                <div
-                  key={`trail-${i}`}
-                  className="min-h-[6.25rem] border-b border-r border-ds-border/20 bg-ds-elevated/[0.04] sm:min-h-[7.25rem]"
-                  aria-hidden
-                />
-              ))
-            })()}
-          </div>
-        )}
-      </div>
+                  </span>
+                ) : null}
+              </button>
+            )
+          })}
+        </div>
+      )}
 
-      <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 border-t border-ds-border/40 pt-3">
-        {LEGEND.map(({ color, label }) => (
-          <span key={label} className="inline-flex items-center gap-1.5 text-[10px] text-ds-muted">
-            <span className="h-2 w-2 rounded-full" style={{ background: color }} />
-            {label}
+      <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1.5 border-t border-ds-border/40 pt-3">
+        {MARKER_TYPES.map((t) => (
+          <span key={t} className="inline-flex items-center gap-1.5 text-[11px] text-ds-muted">
+            <EventTypeIcon type={t} accent={TYPE_COLORS[t]} className="h-3 w-3" />
+            {TYPE_LABELS[t]}
           </span>
         ))}
+        <span className="inline-flex items-center gap-1.5 text-[11px] text-ds-muted">
+          <span className="h-[2px] w-4 rounded-full bg-violet-300/70" aria-hidden />
+          Đang hoạt động
+        </span>
       </div>
-    </CosmoPanel>
+
+      {selectedDayKey ? (
+        <div className="mt-4 border-t border-ds-border/40 pt-4">
+          <h3 className="mb-2 text-sm font-semibold text-ds-text">
+            Ngày {Number(selectedDayKey.slice(8, 10))}/{Number(selectedDayKey.slice(5, 7))}
+          </h3>
+          {selectedEvents.length ? (
+            <div className="space-y-2">
+              {selectedEvents.map((ev) => (
+                <AgendaCompactRow key={ev.id} event={ev} onOpen={onSelectEvent} />
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-ds-subtle">Không có sự kiện nổi bật trong ngày này.</p>
+          )}
+        </div>
+      ) : (
+        <p className="mt-3 text-center text-xs text-ds-subtle">Chạm vào một ngày để xem sự kiện.</p>
+      )}
+    </section>
   )
 }

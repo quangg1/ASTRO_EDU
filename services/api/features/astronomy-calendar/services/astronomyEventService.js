@@ -9,7 +9,9 @@ const { resolveObserverFromQuery, VN_OBSERVER_PRESETS } = require('../lib/vnObse
 const { GEM_EARN } = require('../../rewards/constants/gemEarn');
 const { getCachedSeasonalMultiplier, scaleEarn } = require('../../rewards/services/gemRuntimeConfigService');
 const { getTypeKitMap, resolveEventContent } = require('./typeKitService');
-const { dayKeysForEventInMonth } = require('../lib/eventDateRange');
+const { dayKeysForEventInMonth, calendarDayKey } = require('../lib/eventDateRange');
+const { computeTonightSky } = require('../lib/observingDetails');
+const { localParts } = require('../lib/astroObserving');
 
 const URGENT_WINDOW_MS = 7 * 86400000;
 
@@ -59,6 +61,7 @@ function rawComputeToDocFields(raw, overrides = {}) {
 function docToRawEvent(doc) {
   return {
     id: doc.eventId,
+    computeId: doc.computeId || null,
     type: doc.type,
     source: doc.source,
     titleVi: doc.titleVi,
@@ -84,6 +87,20 @@ function docToRawEvent(doc) {
   };
 }
 
+/**
+ * Nội dung hiển thị: chữ biên tập viết tay luôn được ưu tiên; nếu trống thì dùng thông tin
+ * quan sát tính theo vị trí (thay cho câu mặc định chung chung của type kit).
+ */
+function resolveContentWithObserving(doc, kitMap, observing) {
+  const content = resolveEventContent(doc, kitMap);
+  if (!observing) return content;
+  return {
+    ...content,
+    visibilityLabelVi: String(doc.visibilityLabelVi || '').trim() || observing.visibility?.labelVi || content.visibilityLabelVi,
+    observationTipsVi: String(doc.observationTipsVi || '').trim() || observing.howToWatchVi || content.observationTipsVi,
+  };
+}
+
 function enrichSerializedEvent(base, doc, engagement, kitMap) {
   return {
     ...base,
@@ -92,7 +109,7 @@ function enrichSerializedEvent(base, doc, engagement, kitMap) {
     moonPhaseHint: doc.moonPhaseHint || null,
     quizHref: doc.quizHref || null,
     featured: Boolean(doc.featured),
-    content: resolveEventContent(doc, kitMap),
+    content: resolveContentWithObserving(doc, kitMap, base.observing),
     engagement: engagement
       ? {
           reminded: Boolean(engagement.remindedAt),
@@ -147,9 +164,19 @@ async function buildCalendarFromDb({
   const live = events.filter((e) => e.isLive);
   const upcoming = events.filter((e) => !e.isLive);
 
+  let sky = null;
+  if (tonightOnly) {
+    try {
+      sky = computeTonightSky(now, observer);
+    } catch {
+      sky = null;
+    }
+  }
+
   return {
     generatedAt: now.toISOString(),
     source: 'database',
+    sky,
     observer: {
       lat: observer.lat,
       lon: observer.lon,
@@ -177,8 +204,10 @@ async function getMonthCalendar({ year, month, query, userId = null }) {
     throw new AppError(400, 'INVALID_MONTH', 'Tháng không hợp lệ');
   }
   const observer = resolveObserverFromQuery(query);
-  const monthStart = new Date(Date.UTC(y, m - 1, 1, 0, 0, 0));
-  const monthEnd = new Date(Date.UTC(y, m, 0, 23, 59, 59, 999));
+  // Ranh giới tháng theo giờ địa phương của người xem (không phải UTC).
+  const tzMs = observer.tzOffsetMinutes * 60000;
+  const monthStart = new Date(Date.UTC(y, m - 1, 1, 0, 0, 0) - tzMs);
+  const monthEnd = new Date(Date.UTC(y, m, 0, 23, 59, 59, 999) - tzMs);
   const now = new Date();
 
   const docs = await astronomyEventRepository.listPublished({
@@ -208,11 +237,16 @@ async function getMonthCalendar({ year, month, query, userId = null }) {
 
   const moonPhases = events
     .filter((e) => e.type === 'moon_phase')
-    .map((e) => ({
-      date: (e.peakAt || e.startAt).slice(0, 10),
-      titleVi: e.titleVi,
-      eventId: e.id,
-    }))
+    .map((e) => {
+      // Ngày theo giờ địa phương (trước đây cắt chuỗi UTC → lệch 1 ngày với pha sau 17:00 UTC).
+      const p = localParts(new Date(e.peakAt || e.startAt), observer.tzOffsetMinutes);
+      return {
+        date: calendarDayKey(p.year, p.month, p.day),
+        titleVi: e.titleVi,
+        eventId: e.id,
+        phaseDeg: e.observing?.visual?.phaseDeg ?? null,
+      };
+    })
     .sort((a, b) => a.date.localeCompare(b.date));
 
   return {
@@ -221,6 +255,7 @@ async function getMonthCalendar({ year, month, query, userId = null }) {
     observer: {
       lat: observer.lat,
       lon: observer.lon,
+      tzOffsetMinutes: observer.tzOffsetMinutes,
       presetId: observer.presetId,
       labelVi: observer.labelVi,
     },

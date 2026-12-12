@@ -88,3 +88,18 @@ POST /api/astronomy-calendar/events/:eventId/check-in (auth, trong khung sự ki
 
 - Idempotent theo `entityId` = `eventId`
 
+
+## Thông tin quan sát & minh hoạ (12/2026)
+
+- `lib/observingDetails.js` — mỗi sự kiện khi phục vụ được gắn `observing` (tính theo `preset`/`lat`/`lon`, không lưu DB):
+  giờ đỉnh (giờ VN), `visibility` (visible/partly/not_visible/educational), giờ xem tốt nhất, hướng & độ cao,
+  Mặt Trăng (độ sáng, ảnh hưởng), `howToWatchVi`, `facts`, link La bàn đúng giờ (`skyHref`) và `visual`
+  (hình học để client vẽ SVG: pha trăng + góc rìa sáng, bóng Trái Đất + đường đi Mặt Trăng, đĩa nhật thực,
+  điểm tỏa sao băng + biểu đồ độ cao, vị trí hành tinh trên chân trời).
+- `/tonight` trả thêm `sky` (Mặt Trăng & hành tinh đêm nay) — `computeTonightSky`.
+- Mưa sao băng: giờ cực đại tính lại hằng năm từ λ☉ (J2000) của IMO Working List (`data/meteorShowers.json`).
+- Nhật thực: sinh theo toàn cầu (kể cả khi VN không thấy), chi tiết địa phương tính theo vị trí.
+- Hành tinh: xung đối (Hỏa/Mộc/Thổ), elongation lớn nhất (Thủy/Kim), giao hội hành tinh < 2°.
+- Kiểm tra không ghi DB: `node scripts/print-astronomy-calendar.js --details [--preset hcm] [--from …] [--to …]`.
+- Sự kiện mới (Eta Aquariids, Leonids, hành tinh, nhật thực toàn cầu…) chỉ xuất hiện công khai sau khi admin
+  chạy **Import gợi ý** (`POST /api/admin/astronomy-calendar/import-suggestions` với `{ days: 365, publish: true }`).
