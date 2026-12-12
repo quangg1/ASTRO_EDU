@@ -53,10 +53,11 @@ export function HorizonGlowPlane({ sun }: Props) {
 
             float haze = smoothstep(0.28, -0.04, alt) * smoothstep(-0.55, -0.1, alt);
             float rim = smoothstep(1.0, 0.88, r) * 0.35;
-            vec3 lp = vec3(0.14, 0.16, 0.24);
-            vec3 warm = vec3(0.22, 0.14, 0.08);
-            vec3 col = mix(lp, warm, smoothstep(0.12, -0.05, alt) * 0.45);
-            float a = haze * (0.42 + rim) * discEdgeFade(vNdc) * (1.0 - uDay * 0.88);
+            // Ánh trời đêm (airglow) sát chân trời: xanh lam → hơi lục, để thấy rõ đường chân trời và dáng núi.
+            vec3 lp = vec3(0.16, 0.22, 0.34);
+            vec3 airglow = vec3(0.18, 0.30, 0.26);
+            vec3 col = mix(lp, airglow, smoothstep(0.10, -0.02, alt) * 0.55);
+            float a = haze * (0.55 + rim) * discEdgeFade(vNdc) * (1.0 - uDay * 0.88);
             gl_FragColor = vec4(col * a, a);
           }
         `,

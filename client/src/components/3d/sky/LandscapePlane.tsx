@@ -23,10 +23,12 @@ type Props = {
   sun: SunSkyState
   /** Ghim chòm — landscape mờ hơn để thấy phần chòm dưới chân trời. */
   constellationActive?: boolean
+  /** 0–1: ánh trăng chiếu xuống mặt đất (pha × độ cao Trăng). */
+  moonLight?: number
 }
 
 /** Panorama alt-az: đục khi nhìn ngang/lên; nhìn xuống thì mờ dần tới trong suốt, lộ bầu trời dưới chân. */
-export function LandscapePlane({ texture, pack, view, sun, constellationActive = false }: Props) {
+export function LandscapePlane({ texture, pack, view, sun, constellationActive = false, moonLight = 0 }: Props) {
   const { gl } = useThree()
   const azRot = (pack.angleRotateZDeg * Math.PI) / 180
   const uniforms = useStereoScreenUniforms({
@@ -36,6 +38,7 @@ export function LandscapePlane({ texture, pack, view, sun, constellationActive =
     uGroundOpacity: { value: 1 },
     uDay: { value: sun.dayFactor },
     uNightVis: { value: nightSkyVisibility(sun) },
+    uMoon: { value: moonLight },
   })
 
   useEffect(() => {
@@ -47,6 +50,7 @@ export function LandscapePlane({ texture, pack, view, sun, constellationActive =
     uniforms.uGroundOpacity.value = effectiveLandscapeOpacity(view, constellationActive)
     uniforms.uDay.value = sun.dayFactor
     uniforms.uNightVis.value = nightSkyVisibility(sun)
+    uniforms.uMoon.value = moonLight
   })
 
   const material = useMemo(
@@ -71,6 +75,7 @@ export function LandscapePlane({ texture, pack, view, sun, constellationActive =
           uniform float uGroundOpacity;
           uniform float uDay;
           uniform float uNightVis;
+          uniform float uMoon;
           varying vec2 vNdc;
           const float PI = 3.14159265359;
 
@@ -96,14 +101,17 @@ export function LandscapePlane({ texture, pack, view, sun, constellationActive =
             float tintA = (below * glass + haze) * (1.0 - uGroundOpacity);
             if (alpha + tintA < 0.003) discard;
             float dim = 0.5 + 0.5 * uGroundOpacity;
-            float dayBoost = mix(0.46, 2.85, uDay);
+            // Đêm: mắt đã quen bóng tối — vẫn thấy dáng núi, cây; trăng càng tròn càng sáng.
+            float dayBoost = mix(0.95 + 1.6 * uMoon, 2.85, uDay);
             float dayLift = mix(0.0, 0.14, uDay);
             vec3 rgb = tex.rgb * uDim * dim * dayBoost + vec3(dayLift);
             rgb = mix(rgb, pow(max(rgb, vec3(0.0)), vec3(0.82)), uDay * 0.65);
-            rgb *= mix(vec3(0.5, 0.53, 0.68), vec3(1.04, 1.06, 1.1), uDay);
-            // Đêm: vẫn đọc được bóng mái nhà / cây (không đen kịt).
-            rgb *= mix(0.55, 1.0, 1.0 - uNightVis);
-            vec3 earth = mix(vec3(0.16, 0.10, 0.07), vec3(0.40, 0.31, 0.22), uDay);
+            // Đêm: ánh xanh lạnh (thị giác ban đêm) thay vì tắt màu; không bao giờ đen kịt.
+            rgb *= mix(vec3(0.62, 0.70, 0.95), vec3(1.04, 1.06, 1.1), uDay);
+            rgb += vec3(0.020, 0.026, 0.045) * (1.0 - uDay);
+            // Nâng vùng tối (gamma) để cỏ, đá, cây còn chi tiết dưới bầu trời sao.
+            rgb = mix(rgb, pow(max(rgb, vec3(0.0)), vec3(0.7)) * 0.92, 1.0 - uDay);
+            vec3 earth = mix(vec3(0.17, 0.15, 0.17), vec3(0.40, 0.31, 0.22), uDay);
             vec3 fog = mix(vec3(0.30, 0.26, 0.34), vec3(0.75, 0.80, 0.88), uDay);
             float fogMix = clamp(haze / max(tintA / max(1.0 - uGroundOpacity, 1e-3), 1e-3), 0.0, 1.0);
             vec3 tint = mix(earth, fog, fogMix);

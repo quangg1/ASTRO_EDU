@@ -2,7 +2,7 @@
 
 
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 
@@ -10,7 +10,7 @@ import * as THREE from 'three'
 
 import type { SkyExploreTarget } from '@/features/explore/public'
 import { milkyWayVisibilityForBortle, skyTargetDisplayNames } from '@/features/explore/public'
-import { Crosshair, Minus, Plus } from 'lucide-react'
+import { CloudOff, CloudSun, Crosshair, Minus, Plus } from 'lucide-react'
 
 import {
 
@@ -22,7 +22,15 @@ import {
 
 } from '@/features/explore/lib/skyObserver'
 
-import { computeSunSkyState } from '@/features/explore/lib/skyAstronomy'
+import { computeSunSkyState, type SunSkyState } from '@/features/explore/lib/skyAstronomy'
+
+/**
+ * "Tắt khí quyển" (như Stellarium): bầu trời vẽ như ban đêm để thấy sao/Ngân Hà cả khi Mặt Trời đã mọc.
+ * Mặt đất và đĩa Mặt Trời vẫn dùng vị trí Mặt Trời thật.
+ */
+function effectiveSunSky(real: SunSkyState, atmosphereOff: boolean): SunSkyState {
+  return atmosphereOff ? { ...real, altDeg: Math.min(real.altDeg, -18), dayFactor: 0 } : real
+}
 import { computeMoonIllumination, shouldShowMoonDisk } from '@/features/explore/lib/skyMoonPhase'
 import {
   showScreenSunDisk,
@@ -176,9 +184,11 @@ function FisheyeSky({
   labeled,
   onFovChange,
   allowPickBelow,
+  atmosphereOff,
 }: Props & {
   onFovChange: (fovDeg: number) => void
   allowPickBelow: boolean
+  atmosphereOff: boolean
 
 
   hipCatalog: ReturnType<typeof useHipBrightCatalog>['stars']
@@ -209,9 +219,16 @@ function FisheyeSky({
 
   viewRef.current = view
 
-  const sunSky = useMemo(() => computeSunSkyState(observer), [observer])
+  const realSun = useMemo(() => computeSunSkyState(observer), [observer])
+  const sunSky = useMemo(() => effectiveSunSky(realSun, atmosphereOff), [realSun, atmosphereOff])
   const moonPhase = useMemo(() => computeMoonIllumination(observer.at), [observer.at.getTime()])
   const cloudCoverPct = skyWeather?.cloudCoverPct ?? 0
+  const moonAltForGround = useMemo(() => {
+    const m = ephemerisBodies.find((b) => b.id === 'planet-moon')
+    return m ? equatorialToHorizontal(m.raDeg, m.decDeg, observer).altDeg : -90
+  }, [ephemerisBodies, observer])
+  const moonGroundLight =
+    moonPhase.phaseFraction * Math.max(0, Math.min(1, (moonAltForGround + 2) / 20)) * (1 - cloudCoverPct / 160)
   const starrySky = useMemo(() => useStarryWorldSky(sunSky), [sunSky])
   const starVis = useMemo(() => {
     if (!starrySky) return 0
@@ -445,9 +462,9 @@ function FisheyeSky({
           view={view}
         />
       ) : null}
-      {showScreenSunDisk(sunSky) ? (
+      {showScreenSunDisk(realSun) ? (
         <ScreenSunDisk
-          sun={sunSky}
+          sun={realSun}
           cloudCoverPct={cloudCoverPct}
           active={focusTargetId === 'planet-sun'}
           onClick={() => onSkyScenePick('planet-sun')}
@@ -466,8 +483,9 @@ function FisheyeSky({
           texture={landscapeTex}
           pack={landscapePack}
           view={view}
-          sun={sunSky}
+          sun={realSun}
           constellationActive={!!activeConstellationId}
+          moonLight={moonGroundLight}
         />
       ) : null}
 
@@ -587,7 +605,10 @@ const CARDINALS: Array<{ id: string; text: string; azDeg: number }> = [
 ]
 
 export function SkyPlanetariumScene(props: Props) {
-  const sunSky = useMemo(() => computeSunSkyState(props.observer), [props.observer])
+  const [atmosphereOff, setAtmosphereOff] = useState(false)
+  const realSunOuter = useMemo(() => computeSunSkyState(props.observer), [props.observer])
+  const sunSky = useMemo(() => effectiveSunSky(realSunOuter, atmosphereOff), [realSunOuter, atmosphereOff])
+  const isDaylight = realSunOuter.dayFactor > 0.5
   const starrySkyOuter = useMemo(() => useStarryWorldSky(sunSky), [sunSky])
   const starVis = useMemo(() => {
     if (!starrySkyOuter) return 0
@@ -689,7 +710,19 @@ export function SkyPlanetariumScene(props: Props) {
   const focusTargetId = props.sceneHighlightId ?? props.pinnedTargetId
   const [recenterNonce, setRecenterNonce] = useState(0)
 
-  const observerFocusKey = `${props.observer.latDeg}|${props.observer.lonDeg}|${props.observer.at.getTime()}`
+  // Chỉ căn lại khi đổi mục tiêu / đổi nơi quan sát / bấm "Quay về" — KHÔNG theo đồng hồ (trước đây cứ 30 s
+  // là kéo góc nhìn về mục tiêu, người dùng đang lướt xem cảnh thì bị giật về).
+  const observerFocusKey = `${props.observer.latDeg}|${props.observer.lonDeg}`
+  // Chạm trực tiếp vào vật thể trên trời: nó đã nằm trong khung nhìn → chọn mà không xoay góc nhìn.
+  const inPlacePickRef = useRef<string | null>(null)
+  const onSkySceneProp = props.onSkyScenePick
+  const pickInPlace = useCallback(
+    (id: string) => {
+      inPlacePickRef.current = id
+      onSkySceneProp(id)
+    },
+    [onSkySceneProp],
+  )
   const focusSnapKeyRef = useRef<string | null>(null)
 
   useEffect(() => {
@@ -699,6 +732,11 @@ export function SkyPlanetariumScene(props: Props) {
     }
     const snapKey = `${focusTargetId}|${observerFocusKey}|${recenterNonce}`
     if (focusSnapKeyRef.current === snapKey) return
+    if (inPlacePickRef.current === focusTargetId) {
+      inPlacePickRef.current = null
+      focusSnapKeyRef.current = snapKey
+      return
+    }
 
     const dir = resolveSkyTargetSceneDirection(focusTargetId, {
       targets: props.targets,
@@ -1011,6 +1049,8 @@ export function SkyPlanetariumScene(props: Props) {
               labeled={catalogLabeled}
               onFovChange={(d) => setFovDeg(clampFovDeg(d))}
               allowPickBelow={groundReveal > 0.3}
+              atmosphereOff={atmosphereOff}
+              onSkyScenePick={pickInPlace}
             />
           </StereographicProvider>
 
@@ -1018,7 +1058,7 @@ export function SkyPlanetariumScene(props: Props) {
 
         <SkyLabelsOverlay
           labels={screenLabels}
-          onPick={props.onSkyScenePick}
+          onPick={pickInPlace}
           onFaceAzimuth={(azDeg) => setView((v) => ({ viewAzRad: wrapViewAzRad((azDeg * Math.PI) / 180), viewAltRad: Math.max(v.viewAltRad, 0.35) }))}
           view={view}
           fovDeg={fovDeg}
@@ -1070,6 +1110,29 @@ export function SkyPlanetariumScene(props: Props) {
           >
             <Crosshair className="h-4 w-4" />
           </button>
+          <span className="my-0.5 h-px w-6 bg-white/10" aria-hidden />
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setAtmosphereOff((v) => !v)}
+              aria-pressed={atmosphereOff}
+              className={`flex h-9 w-9 items-center justify-center rounded-xl transition hover:bg-white/10 ${atmosphereOff ? 'bg-sky-400/20 text-sky-200' : 'text-slate-200'}`}
+              aria-label={atmosphereOff ? 'Bật lại khí quyển' : 'Tắt khí quyển — xem sao cả ban ngày'}
+              title={atmosphereOff ? 'Bật lại khí quyển' : 'Tắt khí quyển — xem sao cả ban ngày'}
+            >
+              {atmosphereOff ? <CloudOff className="h-4 w-4" /> : <CloudSun className="h-4 w-4" />}
+            </button>
+            {isDaylight && !atmosphereOff ? (
+              <button
+                type="button"
+                onClick={() => setAtmosphereOff(true)}
+                className="absolute right-11 top-1/2 w-max max-w-[13rem] -translate-y-1/2 rounded-xl border border-sky-300/30 bg-slate-950/85 px-3 py-2 text-left text-[11px] leading-snug text-sky-100 shadow-lg backdrop-blur-md transition hover:border-sky-300/60"
+              >
+                Ban ngày, ánh nắng che hết sao.
+                <span className="block font-semibold text-sky-300">Bấm để tắt khí quyển và xem sao →</span>
+              </button>
+            ) : null}
+          </div>
         </div>
 
     </div>
