@@ -3,88 +3,152 @@
 import { Suspense, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import {
-  BookOpen, ChevronRight, Flame, Gem, TrendingUp,
-  Star, Users2, Wallet, CheckCircle2,
+  ArrowRight,
+  BookOpenCheck,
+  CalendarDays,
+  Compass,
+  Gem,
+  Globe2,
+  LogIn,
+  Medal,
+  Orbit,
+  Route,
+  Sparkles,
+  Telescope,
 } from 'lucide-react'
+import { ButtonLink } from '@/design-system'
+import { cn } from '@/lib/cn'
 import { useAuthStore } from '@/features/auth/public'
-import { useLearningPath } from '@/features/learning-path/public'
 import {
   computeProgressPercent,
-  loadLessonCompletion,
   loadLastLearningPathLessonId,
+  loadLessonCompletion,
   syncLearningPathCompletion,
+  useLearningPath,
+  type LessonCompletionMap,
 } from '@/features/learning-path/public'
-import { loadCompletedMilestoneIds, syncSolarJourneyProgress } from '@/features/rewards/public'
-import { getLessonById } from '@/data/learningPathCurriculum'
-import { loadGemWallet, syncGemWallet } from '@/features/rewards/public'
-import { fetchLearnerTiersWithProgress, type LearnerTierProgress } from '@/features/rewards/public'
-import { useLiveClock } from '@/hooks/useLiveClock'
+import { getLessonById, getLessonNeighbors, type LearningModule } from '@/data/learningPathCurriculum'
 import {
-  DashboardForYouPanel,
-  DashboardOnboardingWelcome,
-  LearningStartGuide,
-} from '@/features/onboarding/public'
-import { TonightSkyPanel } from '@/features/astronomy-calendar/public'
-import { useLearnerNextAction } from '@/features/learning-path/public'
-import { FEATURE_COURSES } from '@/lib/featureFlags'
+  fetchLearnerTiersWithProgress,
+  loadCompletedMilestoneIds,
+  loadGemWallet,
+  syncGemWallet,
+  syncSolarJourneyProgress,
+  type LearnerTierProgress,
+} from '@/features/rewards/public'
+import { DashboardForYouPanel, DashboardOnboardingWelcome } from '@/features/onboarding/public'
+import { MoonPhaseDisc, useTonightAstronomyCalendar } from '@/features/astronomy-calendar/public'
 
-const chamfer = (cut = 18) => ({
-  clipPath: `polygon(${cut}px 0,100% 0,100% calc(100% - ${cut}px),calc(100% - ${cut}px) 100%,0 100%,0 ${cut}px)`,
-})
+/* ------------------------------------------------------------------ helpers */
 
-function Brackets({ c = 'var(--color-accent)', s = 14, o = 6 }: { c?: string; s?: number; o?: number }) {
-  const b = (ex: React.CSSProperties) => ({
-    position: 'absolute' as const, width: s, height: s, opacity: 0.85,
-    pointerEvents: 'none' as const, ...ex,
-  })
+const DEPTHS = ['beginner', 'explorer', 'researcher'] as const
+
+function moduleStats(mod: LearningModule, done: LessonCompletionMap) {
+  let total = 0
+  let completed = 0
+  for (const node of mod.nodes) {
+    for (const d of DEPTHS) {
+      for (const le of node.depths[d] ?? []) {
+        total += 1
+        if (done[le.id]) completed += 1
+      }
+    }
+  }
+  return { total, completed, pct: total ? Math.round((completed / total) * 100) : 0 }
+}
+
+function lessonHref(moduleId: string, nodeId: string, lessonId: string) {
+  return `/tutorial/${encodeURIComponent(moduleId)}/${encodeURIComponent(nodeId)}/${encodeURIComponent(lessonId)}`
+}
+
+function greeting(now: Date) {
+  const h = now.getHours()
+  if (h < 5) return 'Chúc một đêm ngắm sao vui'
+  if (h < 11) return 'Chào buổi sáng'
+  if (h < 13) return 'Chào buổi trưa'
+  if (h < 18) return 'Chào buổi chiều'
+  return 'Chào buổi tối'
+}
+
+const panel =
+  'relative overflow-hidden rounded-ds-panel border border-white/[0.07] bg-[linear-gradient(170deg,rgba(17,24,48,0.88),rgba(8,12,26,0.88))]'
+
+function Eyebrow({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <>
-      <span style={b({ top: o, left: o, borderTop: `1.5px solid ${c}`, borderLeft: `1.5px solid ${c}` })} />
-      <span style={b({ top: o, right: o, borderTop: `1.5px solid ${c}`, borderRight: `1.5px solid ${c}` })} />
-      <span style={b({ bottom: o, left: o, borderBottom: `1.5px solid ${c}`, borderLeft: `1.5px solid ${c}` })} />
-      <span style={b({ bottom: o, right: o, borderBottom: `1.5px solid ${c}`, borderRight: `1.5px solid ${c}` })} />
-    </>
+    <p className={cn('font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ds-accent', className)}>
+      {children}
+    </p>
   )
 }
 
-function HudPanel({
-  children, amber, className, style: extraStyle,
-}: {
-  children: React.ReactNode
-  amber?: boolean
-  className?: string
-  style?: React.CSSProperties
-}) {
-  const accent = amber ? 'var(--color-brand-amber)' : 'var(--color-accent)'
+/** Vòng tiến độ nhỏ (SVG) — % ở giữa. */
+function ProgressRing({ pct, size = 88 }: { pct: number; size?: number }) {
+  const r = size / 2 - 6
+  const c = 2 * Math.PI * r
   return (
-    <div
-      className={`relative cosmo-dark-panel rounded-2xl${amber ? ' cosmo-dark-panel-amber' : ''}${className ? ` ${className}` : ''}`}
-      style={{ transition: 'box-shadow 0.2s', ...extraStyle }}
-    >
-      <Brackets c={accent} s={12} o={6} />
-      {children}
+    <div className="relative shrink-0" style={{ width: size, height: size }} aria-label={`Hoàn thành ${pct}%`}>
+      <svg width={size} height={size} className="-rotate-90">
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth={6} />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke="url(#dash-ring)"
+          strokeWidth={6}
+          strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={c * (1 - Math.min(100, Math.max(0, pct)) / 100)}
+          className="transition-[stroke-dashoffset] duration-700"
+        />
+        <defs>
+          <linearGradient id="dash-ring" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="var(--color-accent)" />
+            <stop offset="100%" stopColor="var(--color-brand-amber)" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <span className="absolute inset-0 flex items-center justify-center font-heading text-lg font-semibold text-ds-text">
+        {pct}%
+      </span>
     </div>
   )
 }
+
+function Bar({ pct, tone = 'accent' }: { pct: number; tone?: 'accent' | 'amber' | 'gem' }) {
+  const color =
+    tone === 'amber'
+      ? 'from-amber-300 to-[var(--color-brand-amber)]'
+      : tone === 'gem'
+        ? 'from-fuchsia-300 to-[var(--color-gem)]'
+        : 'from-cyan-300 to-[var(--color-accent)]'
+  return (
+    <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.07]">
+      <div
+        className={cn('h-full rounded-full bg-gradient-to-r transition-[width] duration-700', color)}
+        style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
+      />
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ page */
 
 export default function DashboardOverviewPage() {
   const { user, checked, loading } = useAuthStore()
   const userId = user?.id ?? null
   const { modules } = useLearningPath()
-  const [learningPathPct, setLearningPathPct] = useState(0)
-  const [learningPathDoneCount, setLearningPathDoneCount] = useState(0)
-  const [solarDoneCount, setSolarDoneCount] = useState(0)
+  const [done, setDone] = useState<LessonCompletionMap>({})
   const [lastLessonId, setLastLessonId] = useState<string | null>(null)
+  const [solarDoneCount, setSolarDoneCount] = useState(0)
   const [gemBalance, setGemBalance] = useState(0)
   const [tierProgress, setTierProgress] = useState<LearnerTierProgress | null>(null)
-  const { intent } = useLearnerNextAction()
-  const { time: localTime, zoneLabel } = useLiveClock()
-  const showSecondaryRecs = learningPathDoneCount > 0 || intent === 'mixed'
+  const [now, setNow] = useState(() => new Date())
 
-  const gemProgressPct = tierProgress?.progressPct ?? 0
-  const gemToNext = tierProgress?.gemsToNext ?? 0
-  const tierCurrent = tierProgress?.current ?? null
-  const tierNext = tierProgress?.next ?? null
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 60_000)
+    return () => clearInterval(t)
+  }, [])
 
   useEffect(() => {
     const refreshGems = () => setGemBalance(loadGemWallet(userId).balance)
@@ -95,449 +159,389 @@ export default function DashboardOverviewPage() {
   }, [userId])
 
   useEffect(() => {
+    if (!userId) {
+      setTierProgress(null)
+      return
+    }
     let cancelled = false
     void fetchLearnerTiersWithProgress().then((res) => {
-      if (!res || cancelled) return
-      setTierProgress(res.progress)
+      if (!cancelled && res) setTierProgress(res.progress)
     })
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [userId])
 
   useEffect(() => {
-    const localMap = loadLessonCompletion(userId)
-    setLearningPathPct(computeProgressPercent(localMap, modules))
-    setLearningPathDoneCount(Object.keys(localMap).filter((id) => !!localMap[id]).length)
+    setDone(loadLessonCompletion(userId))
     setLastLessonId(loadLastLearningPathLessonId(userId))
     void syncLearningPathCompletion(userId).then((synced) => {
-      setLearningPathPct(computeProgressPercent(synced, modules))
-      setLearningPathDoneCount(Object.keys(synced).filter((id) => !!synced[id]).length)
+      setDone(synced)
       setLastLessonId(loadLastLearningPathLessonId(userId))
     })
-    const localMilestones = loadCompletedMilestoneIds(userId)
-    setSolarDoneCount(localMilestones.size)
+    setSolarDoneCount(loadCompletedMilestoneIds(userId).size)
     void syncSolarJourneyProgress(userId).then((synced) => setSolarDoneCount(synced.size))
-  }, [userId, modules])
+  }, [userId])
 
-  const currentLearningPathModule = useMemo(() => {
-    if (!lastLessonId) return null
-    return getLessonById(lastLessonId, modules) ?? null
-  }, [lastLessonId, modules])
+  const doneCount = useMemo(() => Object.values(done).filter(Boolean).length, [done])
+  const overallPct = useMemo(() => computeProgressPercent(done, modules), [done, modules])
+  const perModule = useMemo(
+    () => modules.map((m) => ({ mod: m, ...moduleStats(m, done) })).sort((a, b) => a.mod.order - b.mod.order),
+    [modules, done],
+  )
 
-  const currentModulePct = useMemo(() => {
-    if (!currentLearningPathModule) return 0
-    const local = loadLessonCompletion(userId)
-    const mod = currentLearningPathModule.module
-    let total = 0, done = 0
-    for (const node of mod.nodes) {
-      for (const d of ['beginner', 'explorer', 'researcher'] as const) {
-        for (const le of node.depths[d] ?? []) {
-          total += 1
-          if (local[le.id]) done += 1
-        }
-      }
-    }
-    return total ? Math.round((done / total) * 100) : 0
-  }, [currentLearningPathModule, userId])
-
-  const pathTitle = currentLearningPathModule?.module.titleVi ?? 'Lộ trình học'
-  const pathSubtitle = 'Tiến độ lộ trình học và khóa đã ghi danh'
+  const current = useMemo(() => (lastLessonId ? getLessonById(lastLessonId, modules) ?? null : null), [lastLessonId, modules])
+  const currentModuleStats = current ? moduleStats(current.module, done) : null
+  /** Bài đã đánh dấu xong → gợi ý bài kế tiếp thay vì mở lại bài cũ. */
+  const resume = useMemo(() => {
+    if (!current) return null
+    if (!done[current.lesson.id]) return current
+    const next = getLessonNeighbors(current.lesson.id, modules)?.next
+    if (!next) return current
+    return getLessonById(next.lesson.id, modules) ?? current
+  }, [current, done, modules])
 
   if (!checked && loading) {
-    return (
-      <div
-        className="cosmo-dark-panel rounded-xl border border-ds-border p-6 text-sm"
-        style={{ color: 'var(--color-text-muted)' }}
-      >
-        Đang đồng bộ thông tin học tập...
-      </div>
-    )
+    return <div className={cn(panel, 'p-6 text-sm text-ds-muted')}>Đang đồng bộ thông tin học tập…</div>
   }
 
+  const name = user?.displayName?.trim() || (user?.email ? user.email.split('@')[0] : '')
+  const dateLabel = now.toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' })
+
   return (
-    <div className="space-y-6">
-      {/* Page Head */}
-      <header className="flex items-start justify-between gap-4 flex-wrap">
+    <div className="space-y-6 pb-10">
+      {/* ---------------------------------------------------------------- header */}
+      <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p
-            className="dash-mono text-[10px] uppercase flex items-center gap-2"
-            style={{ color: '#8a9bb8', letterSpacing: '0.18em', marginBottom: 50 }}
-          >
-            <span style={{ width: 20, height: 1, background: 'rgba(126,231,255,0.25)', display: 'inline-block', verticalAlign: 'middle' }} />
-            // 01 · bảng điều khiển / tổng quan
-          </p>
-          <h1
-            className="dash-font font-medium leading-none"
-            style={{ fontSize: 'clamp(40px,4vw,56px)', letterSpacing: '-0.03em', color: 'var(--color-text-primary)' }}
-          >
-            Tổng <em style={{ fontStyle: 'italic', fontWeight: 300, color: 'var(--color-brand-amber)' }}>quan</em>
+          <p className="text-sm capitalize text-ds-subtle">{dateLabel}</p>
+          <h1 className="mt-1 font-heading text-3xl font-semibold tracking-tight text-ds-text sm:text-4xl">
+            {greeting(now)}
+            {name ? (
+              <>
+                , <span className="text-gradient-aurora">{name}</span>
+              </>
+            ) : null}
           </h1>
-          <p className="mt-2 text-sm" style={{ color: 'var(--color-text-muted)' }}>
-            Theo dõi tiến độ và tiếp tục hành trình học của bạn.
-          </p>
         </div>
-        <div className="text-right" style={{ alignSelf: 'flex-start', paddingTop: 4 }}>
-          <p className="dash-mono text-sm flex items-center justify-end gap-2" style={{ color: 'var(--color-accent)' }}>
-            <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ background: '#6dffb0', boxShadow: '0 0 5px #6dffb0' }} />
-            {zoneLabel} {localTime}
-          </p>
-          <p className="dash-mono text-[11px] mt-0.5" style={{ color: 'var(--color-text-subtle)' }}>
-            PHIÊN <span style={{ color: 'var(--color-accent)' }}>#A-7321</span>
-          </p>
-        </div>
+        {!user ? (
+          <div className="flex gap-2">
+            <ButtonLink href="/login?redirect=/dashboard" variant="glass" size="sm">
+              <LogIn className="h-4 w-4" />
+              Đăng nhập
+            </ButtonLink>
+            <ButtonLink href="/register" variant="solar" size="sm">
+              Tạo tài khoản
+            </ButtonLink>
+          </div>
+        ) : null}
       </header>
 
       <Suspense fallback={null}>
         <DashboardOnboardingWelcome explainOnly />
       </Suspense>
-      <LearningStartGuide compact primaryOnly hideKnowledgeMap />
-      {showSecondaryRecs ? <DashboardForYouPanel secondaryOnly /> : null}
 
-      <TonightSkyPanel maxItems={3} />
-
-      {/* Stats Row — 3 cards */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-
-        {/* Card 1 — Cấp độ */}
-        <HudPanel style={{ padding: 20 }}>
-          <p className="dash-mono text-[10px] uppercase mb-4" style={{ color: 'var(--color-accent)', letterSpacing: '0.18em' }}>
-            // cấp độ
-          </p>
-          <div className="flex items-center gap-3 mb-5">
-            <div
-              className="relative flex items-center justify-center"
-              style={{
-                width: 48, height: 48, flexShrink: 0,
-                border: '1.5px solid rgba(245,165,36,0.6)',
-                boxShadow: '0 0 14px rgba(245,165,36,0.25)',
-                ...chamfer(10),
-              }}
-            >
-              <Star size={22} style={{ color: 'var(--color-brand-amber)' }} strokeWidth={1.6} />
-            </div>
-            <div>
-              <p className="text-[22px] font-semibold leading-tight" style={{ color: 'var(--color-text-primary)' }}>
-                {tierCurrent?.nameVi || 'Mầm non'}
-              </p>
-              <p className="dash-mono text-[10px] mt-0.5" style={{ color: 'var(--color-text-subtle)' }}>
-                {tierCurrent ? `Đã kiếm ${tierProgress?.gemsEarned ?? 0} gem` : 'Học tập & khám phá'}
-              </p>
-            </div>
-          </div>
-          <div className="flex justify-between mb-1.5">
-            <span className="dash-mono text-[10px]" style={{ color: 'var(--color-text-subtle)' }}>
-              {tierCurrent ? `${tierCurrent.minGemsEarned} Gem` : '0 Gem'}
-            </span>
-            <span className="dash-mono text-[10px]" style={{ color: 'var(--color-text-subtle)' }}>
-              {tierNext ? `${tierNext.minGemsEarned} Gem` : 'MAX'}
-            </span>
-          </div>
-          <div
-            className="relative overflow-hidden"
-            style={{ height: 6, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)', ...chamfer(3) }}
-          >
-            <div
-              style={{
-                position: 'absolute', left: 0, top: 0, bottom: 0,
-                width: `${gemProgressPct}%`,
-                background: 'linear-gradient(90deg,var(--color-brand-amber),#ffd27a)',
-                boxShadow: '0 0 8px rgba(245,165,36,0.7)',
-                ...chamfer(3),
-              }}
-            />
-            {gemProgressPct > 0 && (
-              <span
-                style={{
-                  position: 'absolute', top: '50%', left: `${gemProgressPct}%`,
-                  transform: 'translate(-50%,-50%)',
-                  width: 8, height: 8, borderRadius: '50%',
-                  background: '#fff',
-                  boxShadow: '0 0 6px #fff, 0 0 12px var(--color-brand-amber)',
-                }}
-              />
-            )}
-          </div>
-          <p className="text-xs mt-2" style={{ color: 'var(--color-text-muted)' }}>
-            {tierNext ? (
-              <>
-                <span className="font-semibold" style={{ color: 'var(--color-brand-amber)' }}>{gemToNext} Gem</span>
-                {' '}đến cấp độ tiếp theo
-              </>
-            ) : (
-              <span className="font-semibold" style={{ color: '#6dffb0' }}>Đã đạt hạng cao nhất</span>
-            )}
-          </p>
-        </HudPanel>
-
-        {/* Card 2 — Chuỗi ngày (amber variant) */}
-        <HudPanel amber style={{ padding: 20 }}>
-          <p className="dash-mono text-[10px] uppercase mb-4" style={{ color: 'var(--color-brand-amber)', letterSpacing: '0.18em' }}>
-            // chuỗi ngày hiện tại
-          </p>
-          <div className="flex items-center gap-4">
-            <div
-              className="flex items-center justify-center"
-              style={{
-                width: 64, height: 64, flexShrink: 0,
-                border: '1.5px solid rgba(245,165,36,0.5)',
-                boxShadow: '0 0 18px rgba(245,165,36,0.3)',
-                ...chamfer(12),
-              }}
-            >
-              <Flame size={32} style={{ color: 'var(--color-brand-amber)' }} strokeWidth={1.5} />
-            </div>
-            <div>
-              <p
-                className="dash-font font-normal leading-none"
-                style={{
-                  fontSize: 64,
-                  background: 'linear-gradient(180deg,#ffd27a 0%,var(--color-brand-amber) 60%,rgba(245,165,36,0.3) 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}
-              >
-                1
-              </p>
-              <p className="dash-mono text-[11px] uppercase mt-1" style={{ color: 'var(--color-brand-amber)', letterSpacing: '0.15em' }}>
-                // ngày
-              </p>
-            </div>
-          </div>
-          <div
-            className="flex items-center justify-between mt-4 pt-3"
-            style={{ borderTop: '1px dashed rgba(245,165,36,0.2)' }}
-          >
-            <span className="dash-mono text-[10px]" style={{ color: 'var(--color-text-subtle)' }}>Chuỗi dài nhất</span>
-            <span className="dash-mono text-[11px] font-medium" style={{ color: 'var(--color-brand-amber)' }}>1 ngày</span>
-          </div>
-        </HudPanel>
-
-        {/* Card 3 — Điểm cộng đồng / Gem */}
-        <HudPanel style={{ padding: 20 }} className="sm:col-span-2 lg:col-span-1">
-          <p className="dash-mono text-[10px] uppercase mb-4" style={{ color: 'var(--color-accent)', letterSpacing: '0.18em' }}>
-            // điểm & phần thưởng
-          </p>
-          <div className="grid grid-cols-2 gap-4 mb-4">
-            <div>
-              <p className="dash-mono text-[10px] uppercase mb-1 flex items-center gap-1.5" style={{ color: '#8a9bb8', letterSpacing: '0.12em' }}>
-                <Users2 size={10} strokeWidth={1.6} style={{ color: 'var(--color-brand-amber)' }} />
-                điểm cộng đồng
-              </p>
-              <p
-                className="dash-font text-5xl font-normal leading-none"
-                style={{
-                  background: 'linear-gradient(180deg,#ffd27a 0%,var(--color-brand-amber) 100%)',
-                  WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-                }}
-              >
-                0
-              </p>
-            </div>
-            <div>
-              <p className="dash-mono text-[10px] uppercase mb-1 flex items-center gap-1.5" style={{ color: '#8a9bb8', letterSpacing: '0.12em' }}>
-                <Gem size={10} strokeWidth={1.6} style={{ color: 'var(--color-gem)' }} />
-                gem
-              </p>
-              <p
-                className="dash-font text-5xl font-normal leading-none"
-                style={{
-                  background: 'linear-gradient(180deg,color-mix(in srgb, var(--color-gem) 85%, white) 0%,var(--color-gem) 100%)',
-                  WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-                }}
-              >
-                {gemBalance}
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2 mb-4">
-            {[
-              { href: '/gem', icon: Wallet, label: 'Ví Gem' },
-              { href: '/tutorial', icon: TrendingUp, label: 'Xem lộ trình' },
-              { href: '/community', icon: BookOpen, label: 'Cộng đồng' },
-            ].map(({ href, icon: Icon, label }) => (
-              <Link
-                key={href}
-                href={href}
-                className="inline-flex items-center gap-1.5 text-xs transition-all"
-                style={{
-                  padding: '6px 12px',
-                  border: '1px solid rgba(126,231,255,0.25)',
-                  background: 'rgba(126,231,255,0.06)',
-                  color: 'var(--color-text-muted)',
-                  fontFamily: 'var(--font-mono)',
-                  ...chamfer(8),
-                }}
-              >
-                <Icon size={11} strokeWidth={1.6} />
-                {label}
-              </Link>
-            ))}
-          </div>
-          <p
-            className="dash-mono text-[10px] pt-3"
-            style={{ borderTop: '1px dashed rgba(126,231,255,0.1)', color: 'var(--color-text-subtle)' }}
-          >
-            // Mốc Solar đã hoàn thành:{' '}
-            <span style={{ color: 'var(--color-accent)' }}>{solarDoneCount}</span>
-          </p>
-        </HudPanel>
+      {/* ---------------------------------------------------------------- hero row */}
+      <section className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <ContinueCard
+          signedIn={Boolean(user)}
+          resume={resume}
+          moduleStats={currentModuleStats}
+          doneCount={doneCount}
+        />
+        <TonightCard />
       </section>
 
-      {/* Bottom Row — 2 panels */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      {/* ---------------------------------------------------------------- stats */}
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <StatTile
+          icon={BookOpenCheck}
+          label="Bài đã học"
+          value={String(doneCount)}
+          hint={doneCount ? `${overallPct}% toàn lộ trình` : 'Chưa có bài nào'}
+          href="/tutorial"
+        />
+        <StatTile
+          icon={Gem}
+          tone="gem"
+          label="Gem"
+          value={String(gemBalance)}
+          hint="Kiếm thêm khi học, ngắm sao, khám phá"
+          href="/gem"
+        />
+        <TierTile tier={tierProgress} signedIn={Boolean(user)} />
+        <StatTile
+          icon={Orbit}
+          tone="amber"
+          label="Mốc khám phá"
+          value={String(solarDoneCount)}
+          hint="Hành trình Hệ Mặt Trời"
+          href="/explore"
+        />
+      </section>
 
-        {/* Panel 1 — Khóa học của tôi */}
-        <HudPanel style={{ padding: 24 }}>
-          <div className="flex items-center justify-between gap-2 mb-5">
-            <div className="flex items-center gap-2.5">
-              <div
-                className="flex items-center justify-center"
-                style={{ width: 30, height: 30, border: '1px solid rgba(126,231,255,0.3)', ...chamfer(6) }}
-              >
-                <BookOpen size={14} strokeWidth={1.6} style={{ color: 'var(--color-accent)' }} />
-              </div>
-              <h2 className="text-sm font-semibold" style={{ color: 'var(--color-text-primary)' }}>
-                {FEATURE_COURSES ? 'Khóa học của tôi' : 'Việc học của tôi'}
-              </h2>
+      {/* ---------------------------------------------------------------- path + quick */}
+      <section className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <div className={cn(panel, 'p-5 sm:p-6 lg:col-span-2')}>
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <Eyebrow>Lộ trình của bạn</Eyebrow>
+              <h2 className="mt-1 font-heading text-lg font-semibold text-ds-text">Tiến độ theo module</h2>
             </div>
-            <Link
-              href={FEATURE_COURSES ? '/my-courses' : '/tutorial'}
-              className="dash-mono text-[10px] uppercase flex items-center gap-0.5 transition-colors"
-              style={{ color: 'var(--color-accent)', letterSpacing: '0.12em', textDecoration: 'underline', textDecorationColor: 'rgba(126,231,255,0.3)' }}
-            >
-              Xem tất cả <ChevronRight size={11} />
+            <Link href="/tutorial" className="inline-flex items-center gap-1 text-sm font-medium text-ds-accent hover:text-ds-text">
+              Mở lộ trình <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-
-          {userId && currentLearningPathModule ? (
-            <Link
-              href={`/tutorial/${currentLearningPathModule.module.id}`}
-              className="block transition-all"
-              style={{
-                border: '1px solid var(--color-border)',
-                background: 'var(--color-panel-muted)',
-                padding: 16,
-                ...chamfer(12),
-              }}
-            >
-              <div className="flex items-start gap-3">
-                <div
-                  className="shrink-0 flex items-center justify-center text-lg font-bold"
-                  style={{
-                    width: 48, height: 48,
-                    border: '1.5px solid rgba(126,231,255,0.4)',
-                    background: 'linear-gradient(135deg,var(--color-accent-soft) 0%,rgba(77,210,255,0.08) 100%)',
-                    color: 'var(--color-accent)',
-                    boxShadow: '0 0 12px var(--color-accent-soft)',
-                    ...chamfer(8),
-                  }}
-                >
-                  {pathTitle.slice(0, 1).toUpperCase()}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="font-semibold truncate" style={{ color: 'var(--color-text-primary)' }}>{pathTitle}</p>
-                  <p className="text-sm truncate mt-0.5" style={{ color: 'var(--color-text-muted)' }}>{pathSubtitle}</p>
-                  <div className="mt-3">
-                    <div className="flex justify-between mb-1.5">
-                      <span className="dash-mono text-[10px] uppercase" style={{ color: 'var(--color-text-subtle)', letterSpacing: '0.1em' }}>Tiến độ</span>
-                      <span className="dash-mono text-[10px]" style={{ color: 'var(--color-accent)' }}>{currentModulePct}%</span>
+          {perModule.length ? (
+            <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {perModule.map(({ mod, completed, total, pct }) => (
+                <li key={mod.id}>
+                  <Link
+                    href={`/tutorial/${encodeURIComponent(mod.id)}`}
+                    className="group flex h-full flex-col gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 transition hover:border-ds-accent/30 hover:bg-white/[0.04]"
+                  >
+                    <div className="flex items-start gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-xl" aria-hidden>
+                        {mod.emoji || '🪐'}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-medium text-ds-text group-hover:text-white">{mod.titleVi}</p>
+                        <p className="mt-0.5 text-xs text-ds-subtle">
+                          {completed}/{total} bài{pct === 100 ? ' · Hoàn thành' : ''}
+                        </p>
+                      </div>
+                      <span className={cn('font-mono text-xs', pct ? 'text-ds-accent' : 'text-ds-subtle')}>{pct}%</span>
                     </div>
-                    <div style={{ height: 4, background: 'rgba(126,231,255,0.08)', border: '1px solid var(--color-border)', ...chamfer(2) }}>
-                      <div
-                        style={{
-                          height: '100%', width: `${currentModulePct}%`,
-                          background: 'linear-gradient(90deg,var(--color-accent),#4dd2ff)',
-                          boxShadow: '0 0 6px rgba(126,231,255,0.6)',
-                          transition: 'width 0.5s ease',
-                          ...chamfer(2),
-                        }}
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Link>
+                    <Bar pct={pct} tone={pct === 100 ? 'amber' : 'accent'} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           ) : (
-            <div
-              className="p-6 text-center"
-              style={{ border: '1px dashed var(--color-accent-soft)', background: 'rgba(126,231,255,0.02)', ...chamfer(10) }}
-            >
-              <p className="text-sm mb-3" style={{ color: 'var(--color-text-subtle)' }}>
-                {userId
-                  ? 'Tiến độ lộ trình sẽ hiện tại đây sau bài đầu tiên. Dùng nút phía trên để bắt đầu.'
-                  : 'Đăng nhập để đồng bộ tiến độ.'}
-              </p>
-            </div>
+            <p className="mt-5 text-sm text-ds-muted">Đang tải lộ trình…</p>
           )}
-        </HudPanel>
+        </div>
 
-        {/* Panel 2 — Hoạt động gần đây */}
-        <HudPanel style={{ padding: 24 }}>
-          <div className="flex items-center gap-2.5 mb-5">
-            <div
-              className="flex items-center justify-center"
-              style={{ width: 30, height: 30, border: '1px solid rgba(109,255,176,0.3)', ...chamfer(6) }}
-            >
-              <TrendingUp size={14} strokeWidth={1.6} style={{ color: '#6dffb0' }} />
+        <div className="flex flex-col gap-5">
+          <div className={cn(panel, 'p-5')}>
+            <Eyebrow>Đi nhanh</Eyebrow>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {[
+                { href: '/explore', icon: Globe2, label: 'Khám phá 3D' },
+                { href: '/explore?view=sky', icon: Telescope, label: 'Bầu trời đêm' },
+                { href: '/explore?view=solar&entity=overview', icon: Orbit, label: 'Toàn cảnh' },
+                { href: '/calendar', icon: CalendarDays, label: 'Lịch thiên văn' },
+                { href: '/community', icon: Compass, label: 'Cộng đồng' },
+                { href: '/tutorial', icon: Route, label: 'Lộ trình' },
+              ].map(({ href, icon: Icon, label }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="flex items-center gap-2 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2.5 text-sm text-ds-muted transition hover:border-ds-accent/30 hover:text-ds-text"
+                >
+                  <Icon className="h-4 w-4 shrink-0 text-ds-accent" />
+                  <span className="truncate">{label}</span>
+                </Link>
+              ))}
             </div>
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--color-text-primary)' }}>Hoạt động gần đây</h2>
           </div>
-          <ul className="space-y-3">
-            {learningPathDoneCount > 0 ? (
-              <li
-                className="flex items-start gap-3"
-                style={{ border: '1px solid rgba(109,255,176,0.15)', background: 'rgba(109,255,176,0.04)', padding: 12, ...chamfer(10) }}
-              >
-                <div
-                  className="shrink-0 flex items-center justify-center mt-0.5"
-                  style={{ width: 24, height: 24, borderRadius: '50%', border: '1.5px solid rgba(109,255,176,0.5)', background: 'rgba(109,255,176,0.1)', boxShadow: '0 0 8px rgba(109,255,176,0.2)' }}
-                >
-                  <CheckCircle2 size={13} strokeWidth={2} style={{ color: '#6dffb0' }} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm" style={{ color: 'var(--color-text-primary)' }}>
-                    Lộ trình học — {learningPathDoneCount} bài đã hoàn thành
-                  </p>
-                  <p className="dash-mono text-[10px] mt-0.5" style={{ color: 'var(--color-text-subtle)' }}>
-                    // {learningPathPct}% tổng lộ trình
-                  </p>
-                </div>
-                <span
-                  className="dash-mono text-[11px] font-medium shrink-0"
-                  style={{ color: 'var(--color-brand-amber)', textShadow: '0 0 8px rgba(245,165,36,0.5)' }}
-                >
-                  +{learningPathDoneCount * 10} XP
-                </span>
-              </li>
-            ) : (
-              <li className="text-sm" style={{ color: 'var(--color-text-subtle)' }}>
-                Chưa có hoạt động. Bắt đầu từ Lộ trình hoặc khóa học.
-              </li>
-            )}
-            {solarDoneCount > 0 && (
-              <li
-                className="flex items-start gap-3"
-                style={{ border: '1px solid rgba(245,165,36,0.15)', background: 'rgba(245,165,36,0.04)', padding: 12, ...chamfer(10) }}
-              >
-                <div
-                  className="shrink-0 flex items-center justify-center mt-0.5"
-                  style={{ width: 24, height: 24, borderRadius: '50%', border: '1.5px solid rgba(245,165,36,0.5)', background: 'rgba(245,165,36,0.1)', boxShadow: '0 0 8px rgba(245,165,36,0.2)' }}
-                >
-                  <CheckCircle2 size={13} strokeWidth={2} style={{ color: 'var(--color-brand-amber)' }} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm" style={{ color: 'var(--color-text-primary)' }}>
-                    Khám phá — {solarDoneCount} mốc hành trình
-                  </p>
-                </div>
-              </li>
-            )}
-          </ul>
-        </HudPanel>
+          {user && doneCount > 0 ? <DashboardForYouPanel secondaryOnly /> : null}
+        </div>
       </section>
-
     </div>
+  )
+}
+
+/* ------------------------------------------------------------------ cards */
+
+function ContinueCard({
+  signedIn,
+  resume,
+  moduleStats: stats,
+  doneCount,
+}: {
+  signedIn: boolean
+  resume: ReturnType<typeof getLessonById> | null
+  moduleStats: { pct: number; completed: number; total: number } | null
+  doneCount: number
+}) {
+  if (resume && stats) {
+    return (
+      <div className={cn(panel, 'p-6 sm:p-7 lg:col-span-2')}>
+        <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
+        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
+          <ProgressRing pct={stats.pct} />
+          <div className="min-w-0 flex-1">
+            <Eyebrow>Tiếp tục học</Eyebrow>
+            <p className="mt-1 text-sm text-ds-subtle">
+              {resume.module.emoji} {resume.module.titleVi} · {stats.completed}/{stats.total} bài
+            </p>
+            <h2 className="mt-2 font-heading text-2xl font-semibold leading-snug text-ds-text">{resume.lesson.titleVi}</h2>
+            <p className="mt-1 text-sm text-ds-muted">{resume.node.titleVi}</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <ButtonLink href={lessonHref(resume.module.id, resume.node.id, resume.lesson.id)} variant="solar">
+                Học tiếp <ArrowRight className="h-4 w-4" />
+              </ButtonLink>
+              <ButtonLink href={`/tutorial/${encodeURIComponent(resume.module.id)}`} variant="glass">
+                Xem module
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className={cn(panel, 'p-6 sm:p-7 lg:col-span-2')}>
+      <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-amber-400/10 blur-3xl" />
+      <div className="relative">
+        <Eyebrow className="text-ds-brand-amber">{signedIn ? 'Bắt đầu hành trình' : 'Chào mừng đến CosmoLearn'}</Eyebrow>
+        <h2 className="mt-2 max-w-xl font-heading text-2xl font-semibold leading-snug text-ds-text">
+          {signedIn
+            ? doneCount
+              ? 'Chọn bài tiếp theo trong lộ trình'
+              : 'Bài đầu tiên chỉ mất 5 phút: vì sao thiên văn học khác chiêm tinh?'
+            : 'Đăng nhập để lưu tiến độ, nhận Gem và được gợi ý bài học riêng cho bạn'}
+        </h2>
+        <p className="mt-2 max-w-xl text-sm text-ds-muted">
+          {signedIn
+            ? 'Mỗi bài nối thẳng sang mô phỏng 3D — học xong là bay tới tận nơi để xem.'
+            : 'Bạn vẫn có thể khám phá Hệ Mặt Trời 3D và bầu trời đêm nay mà không cần tài khoản.'}
+        </p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {signedIn ? (
+            <ButtonLink href="/tutorial" variant="solar">
+              <Sparkles className="h-4 w-4" />
+              Vào lộ trình học
+            </ButtonLink>
+          ) : (
+            <ButtonLink href="/login?redirect=/dashboard" variant="solar">
+              <LogIn className="h-4 w-4" />
+              Đăng nhập
+            </ButtonLink>
+          )}
+          <ButtonLink href="/explore" variant="glass">
+            <Globe2 className="h-4 w-4" />
+            Mở Khám phá 3D
+          </ButtonLink>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function TonightCard() {
+  const { data, loading } = useTonightAstronomyCalendar()
+  const sky = data?.sky ?? null
+  const events = [...(data?.live ?? []), ...(data?.upcoming ?? [])]
+  const next = events[0] ?? null
+  const planets = sky?.planets ?? []
+
+  return (
+    <div className={cn(panel, 'flex flex-col p-5 sm:p-6')}>
+      <div className="flex items-center justify-between gap-2">
+        <Eyebrow>Bầu trời tối nay</Eyebrow>
+        <Link href="/calendar" className="text-xs font-medium text-ds-accent hover:text-ds-text">
+          Lịch thiên văn →
+        </Link>
+      </div>
+
+      {loading && !sky ? (
+        <div className="mt-4 h-24 animate-pulse rounded-xl bg-white/[0.04]" />
+      ) : sky ? (
+        <div className="mt-4 flex items-center gap-4">
+          <MoonPhaseDisc phaseDeg={sky.moon.phaseDeg} brightLimbAngleDeg={sky.moon.brightLimbAngleDeg} size={64} />
+          <div className="min-w-0">
+            <p className="font-medium text-ds-text">{sky.moon.phaseNameVi}</p>
+            <p className="text-sm text-ds-muted">
+              Sáng {Math.round(sky.moon.illuminationPct)}%
+              {sky.moon.riseVi ? ` · mọc ${sky.moon.riseVi}` : ''}
+            </p>
+            {planets.length ? (
+              <p className="mt-1 text-xs text-ds-subtle">
+                Thấy được: {planets.slice(0, 4).map((p) => p.nameVi).join(', ')}
+              </p>
+            ) : null}
+          </div>
+        </div>
+      ) : (
+        <p className="mt-4 text-sm text-ds-muted">Chưa tải được dữ liệu bầu trời.</p>
+      )}
+
+      {next ? (
+        <Link
+          href={`/calendar?event=${encodeURIComponent(next.id)}`}
+          className="mt-4 block rounded-xl border border-white/[0.06] bg-white/[0.03] p-3 transition hover:border-ds-accent/30"
+        >
+          <p className="text-[11px] uppercase tracking-wider text-ds-brand-amber">Sự kiện gần nhất</p>
+          <p className="mt-0.5 font-medium text-ds-text">{next.titleVi}</p>
+          {next.summaryVi ? <p className="mt-0.5 line-clamp-2 text-xs text-ds-muted">{next.summaryVi}</p> : null}
+        </Link>
+      ) : null}
+
+      <ButtonLink href="/explore?view=sky" variant="glass" size="sm" className="mt-auto w-full justify-center pt-2">
+        <Telescope className="h-4 w-4" />
+        Mở bầu trời đêm nay
+      </ButtonLink>
+    </div>
+  )
+}
+
+function StatTile({
+  icon: Icon,
+  label,
+  value,
+  hint,
+  href,
+  tone = 'accent',
+}: {
+  icon: React.ElementType
+  label: string
+  value: string
+  hint: string
+  href: string
+  tone?: 'accent' | 'amber' | 'gem'
+}) {
+  const iconColor = tone === 'amber' ? 'text-ds-brand-amber' : tone === 'gem' ? 'text-[var(--color-gem)]' : 'text-ds-accent'
+  return (
+    <Link href={href} className={cn(panel, 'group block p-4 transition hover:border-white/15 sm:p-5')}>
+      <div className="flex items-center gap-2 text-xs text-ds-subtle">
+        <Icon className={cn('h-4 w-4', iconColor)} />
+        {label}
+      </div>
+      <p className="mt-2 font-heading text-3xl font-semibold tabular-nums text-ds-text">{value}</p>
+      <p className="mt-1 line-clamp-1 text-xs text-ds-muted">{hint}</p>
+    </Link>
+  )
+}
+
+function TierTile({ tier, signedIn }: { tier: LearnerTierProgress | null; signedIn: boolean }) {
+  const current = tier?.current ?? null
+  const next = tier?.next ?? null
+  return (
+    <Link href="/gem/tiers" className={cn(panel, 'group block p-4 transition hover:border-white/15 sm:p-5')}>
+      <div className="flex items-center gap-2 text-xs text-ds-subtle">
+        <Medal className="h-4 w-4 text-ds-brand-amber" />
+        Cấp độ
+      </div>
+      {signedIn && current ? (
+        <>
+          <p className="mt-2 truncate font-heading text-xl font-semibold text-ds-text">{current.nameVi}</p>
+          <div className="mt-2">
+            <Bar pct={tier?.progressPct ?? 0} tone="amber" />
+          </div>
+          <p className="mt-1.5 line-clamp-1 text-xs text-ds-muted">
+            {next ? `${tier?.gemsToNext ?? 0} Gem nữa lên ${next.nameVi}` : 'Đã đạt hạng cao nhất'}
+          </p>
+        </>
+      ) : (
+        <>
+          <p className="mt-2 font-heading text-xl font-semibold text-ds-text">—</p>
+          <p className="mt-1 line-clamp-1 text-xs text-ds-muted">
+            {signedIn ? 'Đang tải…' : 'Đăng nhập để tính hạng'}
+          </p>
+        </>
+      )}
+    </Link>
   )
 }

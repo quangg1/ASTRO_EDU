@@ -37,7 +37,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 | `/courses/[slug]` | 44 | courses | /api/courses, /api/tutorials | — |
 | `/courses` | 536 | courses | /api/courses, /api/tutorials | MISSING |
 | `/dashboard/moderate` | 414 | auth | /api/admin | MISSING |
-| `/dashboard` | 544 | astronomy-calendar, auth, learning-path, onboarding, rewards | /api/admin, /api/astronomy-calendar, /api/concepts, /api/gems, /api/learning-path, /api/onboarding, /api/showcase | MISSING |
+| `/dashboard` | 548 | astronomy-calendar, auth, learning-path, onboarding, rewards | /api/admin, /api/astronomy-calendar, /api/concepts, /api/gems, /api/learning-path, /api/onboarding, /api/showcase | MISSING |
 | `/dashboard/saved` | 10 | saved | /api/users | — |
 | `/explore` | 20 | — | — | yes |
 | `/forgot-password` | 253 | auth | /api/admin | — |
@@ -339,7 +339,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 ### `/dashboard`
 
-- **page:** `src/app/dashboard/page.tsx` (544 lines)
+- **page:** `src/app/dashboard/page.tsx` (548 lines)
 - **features:** `astronomy-calendar`, `auth`, `learning-path`, `onboarding`, `rewards`
 - **entry:** `@/features/astronomy-calendar/public`, `@/features/auth/public`, `@/features/learning-path/public`, `@/features/onboarding/public`, `@/features/rewards/public`
 - **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/astronomy-calendar`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/catalog`, `/check-in`

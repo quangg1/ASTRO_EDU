@@ -74,6 +74,8 @@ export { CalendarUrgencyBanner } from './components/CalendarUrgencyBanner'
 
 export { MoonPhaseStrip } from './components/MoonPhaseStrip'
 
+export { MoonPhaseDisc } from './visuals/MoonPhaseDisc'
+
 export { AstronomyCalendarPage } from './components/AstronomyCalendarPage'
 export { AstronomyCalendarStudio } from './admin/AstronomyCalendarStudio'
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T11:09:51.353Z",
+  "generatedAt": "2026-12-12T11:16:45.604Z",
   "routes": [
     {
       "route": "/admin/astronomy-calendar",
@@ -2688,7 +2688,7 @@
     {
       "route": "/dashboard",
       "page": "src/app/dashboard/page.tsx",
-      "lineCount": 544,
+      "lineCount": 548,
       "hasTrace": false,
       "features": [
         "astronomy-calendar",

@@ -13,6 +13,7 @@ import { useEquippedDecoration } from '@/features/rewards/hooks/useEquippedDecor
 import { AvatarWithDecoration } from '@/features/users/ui/AvatarWithDecoration'
 import { canModerate } from '@/lib/roles'
 import { CosmoPageBackdrop } from '@/components/layout/CosmoPageBackdrop'
+import { FEATURE_COURSES } from '@/lib/featureFlags'
 
 const chamfer = (cut = 14) => ({
   clipPath: `polygon(${cut}px 0,100% 0,100% calc(100% - ${cut}px),calc(100% - ${cut}px) 100%,0 100%,0 ${cut}px)`,
@@ -129,9 +130,14 @@ function NavSection({
 const learnItems: NavItem[] = [
   { href: '/dashboard', label: 'Tổng quan', icon: LayoutDashboard },
   { href: '/dashboard/saved', label: 'Đã lưu', icon: Heart },
-  { href: '/my-courses', label: 'Khóa của tôi', icon: BookMarked },
-  { href: '/my-orders', label: 'Thanh toán', icon: Receipt },
-  { href: '/courses', label: 'Khóa học', icon: BookOpen },
+  // Khóa học đang tắt (FEATURE_COURSES) → không hiện các mục khóa/thanh toán.
+  ...(FEATURE_COURSES
+    ? [
+        { href: '/my-courses', label: 'Khóa của tôi', icon: BookMarked },
+        { href: '/my-orders', label: 'Thanh toán', icon: Receipt },
+        { href: '/courses', label: 'Khóa học', icon: BookOpen },
+      ]
+    : []),
   { href: '/tutorial', label: 'Lộ trình', icon: Map },
   { href: '/explore', label: 'Khám phá 3D', icon: Globe },
   { href: '/explore?view=sky', label: 'La bàn chòm sao', icon: Telescope },
