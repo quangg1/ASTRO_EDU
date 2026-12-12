@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowRight, Moon, Sun } from 'lucide-react'
@@ -18,6 +19,9 @@ import {
 } from '@/features/explore/public'
 
 const FEATURED_IDS = ['condao', 'dalat', 'atacama', 'maunakea', 'tromso', 'aoraki']
+
+/** Bầu trời buổi tối ở chính nơi đó, chụp từ La bàn chòm sao (public/landing/site-*.webp). */
+const SITE_IMAGE: Record<string, string> = Object.fromEntries(FEATURED_IDS.map((id) => [id, `/landing/site-${id}.webp`]))
 
 const TONE: Record<ReturnType<typeof bortleTone>, string> = {
   dark: 'text-emerald-200 border-emerald-400/30 bg-emerald-500/10',
@@ -100,8 +104,21 @@ export function LandingSkySitesSection() {
               >
                 <Link
                   href={info?.href ?? siteHref(s, null)}
-                  className="ds-lift group flex h-full flex-col rounded-ds-panel border border-white/[0.07] bg-[linear-gradient(170deg,rgba(17,24,48,0.85),rgba(8,12,26,0.85))] p-6 hover:border-sky-300/30"
+                  className="ds-lift group flex h-full flex-col overflow-hidden rounded-ds-panel border border-white/[0.07] bg-[linear-gradient(170deg,rgba(17,24,48,0.85),rgba(8,12,26,0.85))] p-6 hover:border-sky-300/30"
                 >
+                  {SITE_IMAGE[s.id] ? (
+                    <div className="pointer-events-none relative -mx-6 -mt-6 mb-5 aspect-[16/9] overflow-hidden">
+                      <Image
+                        src={SITE_IMAGE[s.id]}
+                        alt={`Bầu trời buổi tối ở ${s.nameVi} trên La bàn chòm sao`}
+                        fill
+                        unoptimized
+                        sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                      />
+                      <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[rgb(12,17,36)] to-transparent" />
+                    </div>
+                  ) : null}
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <h3 className="font-heading text-lg font-semibold leading-snug text-ds-text">{s.nameVi}</h3>

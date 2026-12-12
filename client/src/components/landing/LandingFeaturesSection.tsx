@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 import Link from 'next/link'
 import type { MouseEvent } from 'react'
 import type { LucideIcon } from 'lucide-react'
@@ -21,11 +22,14 @@ type Feature = {
   rgb: string
   /** Ô rộng (bento 2 cột trên desktop). */
   wide?: boolean
+  /** Ảnh chụp thật từ app (public/landing) — xem public/landing/README.md. */
+  image?: { src: string; alt: string }
 }
 
 const FEATURES: Feature[] = [
   {
     id: 'solar',
+    image: { src: '/landing/feature-solar.webp', alt: 'Trái Đất trong chế độ Khám phá 3D, có quỹ đạo Mặt Trăng' },
     icon: Orbit,
     eyebrow: 'Khám phá 3D',
     title: 'Hệ Mặt Trời trong lòng bàn tay',
@@ -38,6 +42,7 @@ const FEATURES: Feature[] = [
   },
   {
     id: 'sky',
+    image: { src: '/landing/feature-sky.webp', alt: 'Chòm Lạp Hộ và Dải Ngân Hà trên La bàn chòm sao, sa mạc Atacama' },
     icon: Compass,
     eyebrow: 'La bàn chòm sao',
     title: 'Bầu trời đêm nay, ở bất kỳ đâu',
@@ -49,6 +54,7 @@ const FEATURES: Feature[] = [
   },
   {
     id: 'path',
+    image: { src: '/landing/feature-path.webp', alt: 'Trái Đất kỷ Jura trong Lịch sử sâu — siêu lục địa Pangaea đang tách' },
     icon: Route,
     eyebrow: 'Lộ trình học',
     title: '6 module, từ Trái Đất tới vũ trụ học',
@@ -60,6 +66,7 @@ const FEATURES: Feature[] = [
   },
   {
     id: 'ai',
+    image: { src: '/landing/feature-ai.webp', alt: 'Trái Đất 4,5 tỷ năm trước — biển dung nham sau va chạm Theia' },
     icon: Bot,
     eyebrow: 'Gia sư AI Cosmo',
     title: 'Hỏi gì cũng được, lúc nào cũng được',
@@ -72,6 +79,7 @@ const FEATURES: Feature[] = [
   },
   {
     id: 'calendar',
+    image: { src: '/landing/feature-calendar.webp', alt: 'Trăng lưỡi liềm lúc chạng vạng ở Đà Lạt' },
     icon: CalendarDays,
     eyebrow: 'Lịch thiên văn',
     title: 'Không bỏ lỡ đêm đẹp nào',
@@ -83,6 +91,7 @@ const FEATURES: Feature[] = [
   },
   {
     id: 'community',
+    image: { src: '/landing/feature-community.webp', alt: 'Dải Ngân Hà trên đồng cỏ Aoraki Mackenzie, New Zealand' },
     icon: Users,
     eyebrow: 'Cộng đồng',
     title: 'Ngắm sao cùng nhau',
@@ -156,13 +165,30 @@ export function LandingFeaturesSection() {
                     className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-60 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
                     style={{ background: `radial-gradient(closest-side, rgba(${f.rgb},0.28), transparent)` }}
                   />
-                  {f.wide ? (
-                    <Icon
-                      aria-hidden
-                      strokeWidth={0.6}
-                      className="pointer-events-none absolute -bottom-10 -right-6 hidden h-64 w-64 opacity-[0.07] transition-[opacity,transform] duration-700 group-hover:rotate-12 group-hover:opacity-[0.12] lg:block"
-                      style={{ color: `rgb(${f.rgb})` }}
-                    />
+                  {f.image ? (
+                    // Ảnh thật từ app: ô rộng → nửa phải (desktop), ô hẹp & mobile → dải ảnh trên đầu thẻ.
+                    <div
+                      className={cn(
+                        'pointer-events-none relative -mx-6 -mt-6 mb-6 h-44 overflow-hidden sm:-mx-8 sm:-mt-8 sm:h-52',
+                        f.wide && 'lg:absolute lg:inset-y-0 lg:right-0 lg:m-0 lg:h-auto lg:w-[54%]',
+                      )}
+                    >
+                      <Image
+                        src={f.image.src}
+                        alt={f.image.alt}
+                        fill
+                        unoptimized
+                        sizes={f.wide ? '(min-width: 1024px) 460px, 100vw' : '(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw'}
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                      />
+                      <div
+                        aria-hidden
+                        className={cn(
+                          'absolute inset-0 bg-gradient-to-t from-[rgb(10,15,32)] via-[rgba(10,15,32,0.25)] to-transparent',
+                          f.wide && 'lg:bg-gradient-to-r lg:from-[rgb(12,18,38)] lg:via-[rgba(12,18,38,0.35)] lg:to-transparent',
+                        )}
+                      />
+                    </div>
                   ) : null}
 
                   <div className="relative flex items-center justify-between gap-3">
@@ -188,15 +214,15 @@ export function LandingFeaturesSection() {
                   <h3
                     className={cn(
                       'relative mt-2 font-heading font-semibold leading-snug tracking-tight text-ds-text',
-                      f.wide ? 'text-2xl sm:text-[1.75rem] lg:max-w-[70%]' : 'text-xl sm:text-2xl',
+                      f.wide ? 'text-2xl sm:text-[1.75rem] lg:max-w-[52%]' : 'text-xl sm:text-2xl',
                     )}
                   >
                     {f.title}
                   </h3>
-                  <p className={cn('relative mt-3 text-[15px] leading-relaxed text-ds-muted', f.wide && 'lg:max-w-[62%]')}>
+                  <p className={cn('relative mt-3 text-[15px] leading-relaxed text-ds-muted', f.wide && 'lg:max-w-[46%]')}>
                     {f.body}
                   </p>
-                  <ul className="relative mt-5 flex flex-wrap gap-1.5">
+                  <ul className={cn('relative mt-5 flex flex-wrap gap-1.5', f.wide && 'lg:max-w-[48%]')}>
                     {f.points.map((p) => (
                       <li
                         key={p}
