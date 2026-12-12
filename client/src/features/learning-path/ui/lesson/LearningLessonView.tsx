@@ -14,11 +14,9 @@ import type {
 } from '@/features/learning-path/data/learningPathCurriculum'
 import { DEPTH_META, getLessonNeighbors, getLessonById } from '@/features/learning-path/data/learningPathCurriculum'
 import { RelatedRail, lpLessonUrn } from '@/features/graph/public'
-import {
-  buildLessonSectionTocNavItems,
-  groupLessonSectionTocItems,
-  type LessonSection,
-} from '@/features/courses/public'
+import type { LessonSection } from '@/features/courses/public'
+import { LessonArticle } from './LessonArticle'
+import { buildArticleBlocks, buildArticleOutline, buildArticleStats } from './lessonArticleModel'
 import {
   flushLearningPathBehavior,
   trackLearningPathBehavior,
@@ -266,15 +264,13 @@ export function LearningLessonView({
   )
   const activeConcept = activeConceptId ? conceptMap.get(activeConceptId) ?? null : null
   const isConceptPanelOpen = !!activeConcept
-  const sectionNavItems = useMemo(
-    () =>
-      buildLessonSectionTocNavItems(highlightedSections as LessonSection[], {
-        idPrefix: 'lesson-section',
-        fallbackStyle: 'phan',
-      }),
+  const articleBlocks = useMemo(
+    () => buildArticleBlocks(highlightedSections as LessonSection[], 'lesson-section'),
     [highlightedSections],
   )
-  const tocGroups = useMemo(() => groupLessonSectionTocItems(sectionNavItems), [sectionNavItems])
+  /** Mục lục chỉ gồm các mục chữ (mở đầu, mục đánh số, tóm tắt, tài liệu) — không liệt kê hình/công thức. */
+  const sectionNavItems = useMemo(() => buildArticleOutline(articleBlocks), [articleBlocks])
+  const articleStats = useMemo(() => buildArticleStats(articleBlocks), [articleBlocks])
 
   const activeSectionContext = useMemo(() => {
     if (!activeSectionId) return null
@@ -636,222 +632,188 @@ export function LearningLessonView({
       </div>
 
       <main
-        className={`relative z-10 pt-20 pb-24 px-4 xl:px-6 max-w-6xl mx-auto lg:mx-0 lg:ml-[292px] lg:mr-6 lg:max-w-[calc(100%-316px)] lg:pl-0 transition-[margin] duration-300 ${
-          isConceptPanelOpen ? 'md:mr-4' : ''
-        }`}
+        className="relative z-10 mx-auto w-full max-w-[80rem] px-5 pb-24 pt-20 sm:px-8 transition-[margin] duration-300"
         style={isConceptPanelOpen ? { marginRight: `${panelWidth + 40}px` } : undefined}
       >
-        <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-ds-subtle">
-          <Link href="/tutorial" className="hover:text-ds-accent transition-colors">
-            Lộ trình học
-          </Link>
-          <span className="opacity-50">/</span>
-          <Link href={`/tutorial/${displayModule.id}`} className="hover:text-ds-accent transition-colors truncate max-w-[32vw]">
-            {displayModule.titleVi}
-          </Link>
-          <span className="opacity-50">/</span>
-          <Link
-            href={`/tutorial/${displayModule.id}/${displayNode.id}`}
-            className="hover:text-ds-accent transition-colors truncate max-w-[32vw]"
-          >
-            {displayNode.titleVi}
-          </Link>
-          <span className="opacity-50">/</span>
-          <span className="text-ds-muted truncate">Bài học</span>
-        </nav>
-
-        {userId && coach.nudge?.allowed ? (
-          <AgentCoachBanner
-            nudge={coach.nudge}
-            onDismiss={() => void coach.dismiss()}
-            onOpenAgent={coach.openAgent}
-            onChip={(action) => {
-              if (action === 'recall_quiz') setQuizOverlayOpen(true)
-            }}
-          />
-        ) : null}
-
-        <motion.header
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="ds-hairline relative mb-8 overflow-hidden rounded-ds-panel border border-white/[0.07] bg-[linear-gradient(160deg,rgba(17,24,48,0.92),rgba(7,11,24,0.92))] p-6 shadow-ds-panel md:p-8"
-        >
-          <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className={`text-xs px-2 py-0.5 rounded-lg border border-ds-border bg-gradient-to-br ${meta.gradient}`}>
-              {meta.short} {meta.labelVi}
-            </span>
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ds-subtle">
-              {displayModule.emoji} Mô-đun {displayModule.order}
-            </span>
-          </div>
-          <h1
-            className="mb-2 mt-3 font-display text-display-lg font-semibold text-ds-text"
-          >
-            {lesson.titleVi}
-          </h1>
-          {lesson.title ? <p className="text-sm text-ds-muted md:text-base">{lesson.title}</p> : null}
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() =>
-                openCosmoAssistant({
-                  prompt: activeSectionContext?.activeSectionTitle
-                    ? `Giải thích giúp tôi mục "${activeSectionContext.activeSectionTitle}" trong bài "${lesson.titleVi}".`
-                    : `Giải thích giúp tôi bài "${lesson.titleVi}" — tóm tắt ý chính.`,
-                })
-              }
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-ds-accent px-4 text-sm font-semibold text-ds-accent-fg shadow-[0_6px_24px_-6px_rgba(126,231,255,0.6)] transition hover:brightness-110 active:scale-[0.97]"
-            >
-              <Sparkles className="h-4 w-4" aria-hidden />
-              Hỏi CosmoLearn AI
-            </button>
-            <CommunityAskButton
-              variant="compact"
-              context={{
-                pathSource: 'learning-path',
-                learningModuleId: displayModule.id,
-                learningNodeId: displayNode.id,
-                learningLessonId: lesson.id,
-                moduleTitle: displayModule.titleVi,
-                nodeTitle: displayNode.titleVi,
-                lessonTitle: lesson.titleVi,
-              }}
-            />
-            <SaveLessonButton
-              source="learning-path"
-              lessonId={lesson.id}
-              moduleId={displayModule.id}
-              nodeId={displayNode.id}
-              depth={depth}
-              title={lesson.titleVi}
-              subtitle={`${displayModule.titleVi} · ${displayNode.titleVi}`}
-            />
-          </div>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {done ? (
-              <span className="rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-100">
-                Đã đọc
-              </span>
-            ) : (
-              <span className="rounded-full border border-ds-border px-2.5 py-0.5 text-[11px] text-ds-subtle">Chưa đánh dấu đọc</span>
-            )}
-            {mastered ? (
-              <span className="rounded-full border border-violet-500/40 bg-violet-500/15 px-2.5 py-0.5 text-[11px] font-medium text-violet-100">
-                Đã nắm (mastery)
-              </span>
-            ) : recallGateActive ? (
-              <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] text-amber-100/90">
-                Chưa kiểm tra nhanh
-              </span>
-            ) : null}
-          </div>
-          <div className="mt-4">
-            <div className="flex items-center justify-between text-[11px] text-ds-subtle mb-1">
-              <span>Tiến độ đọc</span>
-              <span className="text-ds-accent tabular-nums">{readingProgress}%</span>
-            </div>
-            <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 transition-[width] duration-200"
-                style={{ width: `${readingProgress}%` }}
-              />
-            </div>
-          </div>
-        </motion.header>
-
-        {sections.length > 0 ? (
-          <div className="relative mb-8">
-            <aside className="hidden lg:block fixed top-20 left-4 w-[260px] z-20">
-              <div className="ds-glass-strong max-h-[calc(100vh-6rem)] overflow-y-auto rounded-ds-panel p-4">
-                <p className="mb-3 font-mono text-[10.5px] uppercase tracking-[0.18em] text-ds-subtle">Mục lục bài học</p>
-                <div className="mb-3">
-                  <div className="flex items-center justify-between text-[11px] text-ds-subtle mb-1">
-                    <span>
-                      {Math.min(activeSectionIndex + 1, Math.max(sectionNavItems.length, 1))}/{sectionNavItems.length}
-                    </span>
-                    <span className="text-ds-accent tabular-nums">{readingProgress}%</span>
-                  </div>
-                  <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 transition-[width] duration-200"
-                      style={{ width: `${readingProgress}%` }}
-                    />
-                  </div>
-                </div>
-                <div ref={tocListRef} className="space-y-2 max-h-[calc(100vh-13rem)] overflow-y-auto pr-1">
-                  {tocGroups.map((group) => {
-                    const parentActive =
-                      activeSectionId === group.parent.id ||
-                      group.children.some((child) => child.id === activeSectionId)
-                    return (
-                      <div key={`group-${group.parent.id}`} className="space-y-1.5">
-                        <button
-                          data-toc-id={group.parent.id}
-                          type="button"
-                          onClick={() => {
-                            document.getElementById(group.parent.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                          }}
-                          className={`w-full text-left rounded-lg px-3 py-2.5 text-sm transition-colors ${
-                            parentActive
-                              ? 'border border-ds-accent-strong bg-ds-accent-soft text-ds-text shadow-[inset_3px_0_0_0_var(--color-accent)]'
-                              : 'border border-transparent text-ds-muted hover:text-slate-100 hover:bg-white/5'
-                          }`}
-                        >
-                          {group.parent.title}
-                        </button>
-                        {group.children.length > 0 ? (
-                          <div className="ml-2 pl-2 border-l border-ds-border space-y-1">
-                            {group.children.map((child) => (
-                              <button
-                                key={child.id}
-                                data-toc-id={child.id}
-                                type="button"
-                                onClick={() => {
-                                  document.getElementById(child.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                                }}
-                                className={`w-full text-left rounded-md px-2.5 py-1.5 text-xs transition-colors ${
-                                  activeSectionId === child.id
-                                    ? 'text-cyan-200 bg-ds-accent-soft border border-ds-accent-strong'
-                                    : 'text-ds-subtle hover:text-ds-muted hover:bg-white/5 border border-transparent'
-                                }`}
-                              >
-                                {child.title}
-                              </button>
-                            ))}
-                          </div>
+        <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10 xl:gap-14">
+          {/* Mục lục — chỉ các mục chữ, vạch sáng ở mục đang đọc */}
+          <aside className="hidden lg:block">
+            <div ref={tocListRef} className="sticky top-24 max-h-[calc(100vh-7.5rem)] overflow-y-auto pb-6 pr-2">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-slate-500">Trong bài này</p>
+              <ol className="mt-3 border-l border-white/10">
+                {sectionNavItems.map((item) => {
+                  const active = activeSectionId === item.id
+                  return (
+                    <li key={item.id}>
+                      <button
+                        data-toc-id={item.id}
+                        type="button"
+                        onClick={() => document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                        className={`-ml-px flex w-full gap-2 border-l-2 py-1.5 pl-3 pr-1 text-left text-[13px] leading-snug transition-colors ${
+                          active
+                            ? 'border-sky-300 text-slate-100'
+                            : 'border-transparent text-slate-400 hover:border-white/25 hover:text-slate-200'
+                        }`}
+                      >
+                        {item.no ? (
+                          <span className={`font-mono text-[11px] tabular-nums ${active ? 'text-sky-300' : 'text-slate-500'}`}>
+                            {item.no}
+                          </span>
                         ) : null}
-                      </div>
-                    )
-                  })}
+                        <span className="line-clamp-2">{item.title}</span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ol>
+              <div className="mt-6 pl-3.5">
+                <div className="h-[3px] overflow-hidden rounded-full bg-white/[0.08]">
+                  <div className="h-full rounded-full bg-sky-300/80 transition-[width] duration-200" style={{ width: `${readingProgress}%` }} />
                 </div>
+                <p className="mt-2 font-mono text-[11px] tabular-nums text-slate-500">
+                  Đã đọc {readingProgress}% · {articleStats.minutes} phút
+                </p>
               </div>
-            </aside>
-            <div
-              className="space-y-5"
-              onMouseMove={onConceptMouseMove}
-              onMouseLeave={() => setTooltip(null)}
-              onClick={onConceptClick}
-            >
-              {highlightedSections.map((sec, i) => (
-                <div
-                  key={i}
-                  id={`lesson-section-${i}`}
-                  className="scroll-mt-24 rounded-ds-panel border border-white/[0.07] bg-[rgba(10,15,31,0.78)] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-sm md:p-9"
-                >
-                  <SectionPreview sec={sec} />
-                </div>
-              ))}
             </div>
-          </div>
-        ) : (
-          <article
-            className="ds-prose mb-8 max-w-none rounded-ds-panel border border-white/[0.07] bg-[rgba(10,15,31,0.78)] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] md:p-9"
-            onMouseMove={onConceptMouseMove}
-            onMouseLeave={() => setTooltip(null)}
-            onClick={onConceptClick}
-            dangerouslySetInnerHTML={{ __html: highlightedLegacyHtml }}
-          />
-        )}
+          </aside>
+
+          <div className="min-w-0">
+            <div className="mx-auto w-full max-w-[44rem]">
+              <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-slate-500">
+                <Link href="/tutorial" className="transition-colors hover:text-slate-200">
+                  Lộ trình học
+                </Link>
+                <span aria-hidden>/</span>
+                <Link href={`/tutorial/${displayModule.id}`} className="max-w-[40vw] truncate transition-colors hover:text-slate-200">
+                  {displayModule.titleVi}
+                </Link>
+                <span aria-hidden>/</span>
+                <Link
+                  href={`/tutorial/${displayModule.id}/${displayNode.id}`}
+                  className="max-w-[40vw] truncate transition-colors hover:text-slate-200"
+                >
+                  {displayNode.titleVi}
+                </Link>
+              </nav>
+
+              {userId && coach.nudge?.allowed ? (
+                <AgentCoachBanner
+                  nudge={coach.nudge}
+                  onDismiss={() => void coach.dismiss()}
+                  onOpenAgent={coach.openAgent}
+                  onChip={(action) => {
+                    if (action === 'recall_quiz') setQuizOverlayOpen(true)
+                  }}
+                />
+              ) : null}
+
+              {/* Đầu bài kiểu tạp chí: nhãn mô-đun, tiêu đề chữ có chân, dòng thông tin, thao tác nhẹ */}
+              <header className="mb-12 border-b border-white/10 pb-8">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-300/90">
+                  Mô-đun {displayModule.order} · {displayNode.titleVi}
+                </p>
+                <h1 className="mt-4 font-serif text-[clamp(2.1rem,1.5rem+2.4vw,3.15rem)] font-semibold leading-[1.1] tracking-[-0.018em] text-slate-50">
+                  {lesson.titleVi}
+                </h1>
+                {lesson.title && lesson.title !== lesson.titleVi ? (
+                  <p className="mt-3 font-serif text-[1.2rem] italic leading-snug text-slate-400">{lesson.title}</p>
+                ) : null}
+
+                <dl className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-slate-400">
+                  <div className="flex items-center gap-1.5">
+                    <dt className="sr-only">Mức độ</dt>
+                    <dd className="rounded-full border border-white/15 px-2.5 py-0.5 text-[12px] text-slate-200">
+                      {meta.labelVi}
+                    </dd>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <dt className="sr-only">Thời gian đọc</dt>
+                    <dd>{articleStats.minutes} phút đọc</dd>
+                  </div>
+                  {articleStats.figures > 0 ? (
+                    <div>
+                      <dt className="sr-only">Số hình</dt>
+                      <dd>{articleStats.figures} hình</dd>
+                    </div>
+                  ) : null}
+                  {articleStats.equations > 0 ? (
+                    <div>
+                      <dt className="sr-only">Số công thức</dt>
+                      <dd>{articleStats.equations} công thức</dd>
+                    </div>
+                  ) : null}
+                  {articleStats.interactives > 0 ? (
+                    <div>
+                      <dt className="sr-only">Số thử nghiệm</dt>
+                      <dd>{articleStats.interactives} thử nghiệm</dd>
+                    </div>
+                  ) : null}
+                  <div>
+                    <dt className="sr-only">Trạng thái</dt>
+                    <dd className={mastered ? 'text-violet-200' : done ? 'text-emerald-300' : 'text-slate-500'}>
+                      {mastered ? 'Đã nắm' : done ? 'Đã đọc' : recallGateActive ? 'Chưa kiểm tra nhanh' : 'Chưa đọc'}
+                    </dd>
+                  </div>
+                </dl>
+
+                <div className="mt-6 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openCosmoAssistant({
+                        prompt: activeSectionContext?.activeSectionTitle
+                          ? `Giải thích giúp tôi mục "${activeSectionContext.activeSectionTitle}" trong bài "${lesson.titleVi}".`
+                          : `Giải thích giúp tôi bài "${lesson.titleVi}" — tóm tắt ý chính.`,
+                      })
+                    }
+                    className="inline-flex h-9 items-center gap-2 rounded-full border border-sky-300/40 bg-sky-300/10 px-4 text-[13px] font-medium text-sky-100 transition hover:bg-sky-300/20"
+                  >
+                    <Sparkles className="h-4 w-4" aria-hidden />
+                    Hỏi CosmoLearn AI
+                  </button>
+                  <CommunityAskButton
+                    variant="compact"
+                    context={{
+                      pathSource: 'learning-path',
+                      learningModuleId: displayModule.id,
+                      learningNodeId: displayNode.id,
+                      learningLessonId: lesson.id,
+                      moduleTitle: displayModule.titleVi,
+                      nodeTitle: displayNode.titleVi,
+                      lessonTitle: lesson.titleVi,
+                    }}
+                  />
+                  <SaveLessonButton
+                    source="learning-path"
+                    lessonId={lesson.id}
+                    moduleId={displayModule.id}
+                    nodeId={displayNode.id}
+                    depth={depth}
+                    title={lesson.titleVi}
+                    subtitle={`${displayModule.titleVi} · ${displayNode.titleVi}`}
+                  />
+                </div>
+              </header>
+
+              {sections.length > 0 ? (
+                <LessonArticle
+                  blocks={articleBlocks}
+                  onMouseMove={onConceptMouseMove}
+                  onMouseLeave={() => setTooltip(null)}
+                  onClick={onConceptClick}
+                />
+              ) : (
+                <article
+                  className="lp-article"
+                  onMouseMove={onConceptMouseMove}
+                  onMouseLeave={() => setTooltip(null)}
+                  onClick={onConceptClick}
+                >
+                  <div className="lp-prose" dangerouslySetInnerHTML={{ __html: highlightedLegacyHtml }} />
+                </article>
+              )}
+
+              <div className="mt-16" />
 
         {tooltip && conceptMap.get(tooltip.id) && (
           <div
@@ -1008,6 +970,9 @@ export function LearningLessonView({
             </Link>
           )}
         </nav>
+            </div>
+          </div>
+        </div>
       </main>
       {activeConcept && (
         <>

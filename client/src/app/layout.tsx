@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Suspense } from 'react'
-import { Be_Vietnam_Pro, JetBrains_Mono, Space_Grotesk, Unbounded } from 'next/font/google'
+import { Be_Vietnam_Pro, JetBrains_Mono, Source_Serif_4, Space_Grotesk, Unbounded } from 'next/font/google'
 import './globals.css'
 import { getStaticAssetUrl } from '@/lib/apiConfig'
 import { AuthProvider } from '@/features/auth/public'
@@ -21,6 +21,7 @@ import { LocaleProvider } from '@/i18n/public'
  *  - Space Grotesk: heading UI (card, panel, HUD)                → `font-heading`
  *  - Be Vietnam Pro: body — thiết kế riêng cho dấu tiếng Việt      → `font-sans` (mặc định)
  *  - JetBrains Mono: số liệu / nhãn HUD                           → `font-mono`
+ *  - Source Serif 4: thân bài viết học thuật (bài Lộ trình)       → `font-serif`
  */
 const fontDisplay = Unbounded({
   subsets: ['latin', 'vietnamese'],
@@ -44,7 +45,14 @@ const fontMono = JetBrains_Mono({
   display: 'swap',
   preload: false,
 })
-const fontVariables = `${fontDisplay.variable} ${fontHeading.variable} ${fontBody.variable} ${fontMono.variable}`
+const fontSerif = Source_Serif_4({
+  subsets: ['latin', 'vietnamese'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif-face',
+  display: 'swap',
+  preload: false,
+})
+const fontVariables = `${fontDisplay.variable} ${fontHeading.variable} ${fontBody.variable} ${fontMono.variable} ${fontSerif.variable}`
 
 export const metadata: Metadata = {
   title: { default: 'Cosmo Learn – Học thiên văn tương tác 3D', template: '%s | Cosmo Learn' },

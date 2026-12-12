@@ -127,6 +127,7 @@ const config: Config = {
         display: ['var(--font-display)'],
         heading: ['var(--font-heading)'],
         mono: ['var(--font-mono)'],
+        serif: ['var(--font-serif)'],
       },
       fontSize: {
         // Display — dùng với `font-display`. Fluid, tracking âm, line-height chặt.

@@ -34,6 +34,7 @@
   --font-display: var(--font-display-face, 'Unbounded'), var(--font-heading-face, 'Space Grotesk'), system-ui, sans-serif;
   --font-heading: var(--font-heading-face, 'Space Grotesk'), var(--font-body-face, 'Be Vietnam Pro'), system-ui, sans-serif;
   --font-body: var(--font-body-face, 'Be Vietnam Pro'), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: var(--font-serif-face, 'Source Serif 4'), 'Noto Serif', Georgia, 'Times New Roman', serif;
   --font-mono: var(--font-mono-face, 'JetBrains Mono'), 'Fira Code', ui-monospace, monospace;
 }
 
@@ -750,4 +751,276 @@ select.studio-field:-webkit-autofill:focus {
   body[data-hide-cosmo-narrow] [data-cosmo-assistant-fab] {
     display: none;
   }
+}
+
+/* ───────────────────────── Bài Lộ trình — trình bày kiểu bài viết học thuật ─────────────────────────
+   Tham khảo Distill / Quanta: một cột đọc ~70 ký tự, chữ có chân cho thân bài, sans cho chú thích & UI,
+   hình/công thức đánh số, chú thích dưới hình, mục tiêu – tóm tắt – tài liệu tham khảo thành khối riêng. */
+.lp-article {
+  --lp-text: rgba(226, 232, 240, 0.9);
+  --lp-strong: #f4f6fb;
+  --lp-muted: #94a3b8;
+  --lp-rule: rgba(148, 163, 184, 0.16);
+  --lp-accent: #9cc3ff;
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.72;
+  color: var(--lp-text);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+.lp-article .lp-prose > * + * { margin-top: 1.05em; }
+.lp-article .lp-prose p { text-wrap: pretty; }
+.lp-article .lp-prose strong,
+.lp-article .lp-prose b { color: var(--lp-strong); font-weight: 600; }
+.lp-article .lp-prose em { font-style: italic; }
+.lp-article .lp-prose a {
+  color: var(--lp-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(156, 195, 255, 0.4);
+}
+.lp-article .lp-prose a:hover { text-decoration-color: var(--lp-accent); }
+.lp-article .lp-prose ul,
+.lp-article .lp-prose ol { padding-left: 1.35em; }
+.lp-article .lp-prose ul { list-style: disc; }
+.lp-article .lp-prose ol { list-style: decimal; }
+.lp-article .lp-prose li { padding-left: 0.2em; }
+.lp-article .lp-prose li + li { margin-top: 0.4em; }
+.lp-article .lp-prose li::marker { color: rgba(156, 195, 255, 0.65); }
+.lp-article .lp-prose h3,
+.lp-article .lp-prose h4 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--lp-strong);
+  margin-top: 1.8em;
+}
+.lp-article .lp-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+/* Mở đầu */
+.lp-intro-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--lp-strong);
+  margin: 0 0 0.6em;
+}
+.lp-lede > p:first-child { font-size: 1.27rem; line-height: 1.62; color: #e7ecf5; }
+
+/* Tiêu đề mục */
+.lp-h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.85rem);
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  color: var(--lp-strong);
+  margin: 2.6em 0 0.75em;
+  padding-top: 1.1em;
+  border-top: 1px solid var(--lp-rule);
+}
+.lp-h-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--lp-accent);
+  margin-bottom: 0.55rem;
+}
+.lp-h-num::before { content: 'MỤC '; }
+.lp-h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.12rem;
+  line-height: 1.4;
+  color: var(--lp-strong);
+  margin: 2em 0 0.6em;
+}
+
+/* Nhãn nhỏ (kicker) */
+.lp-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lp-accent);
+}
+
+/* Khối mục tiêu / tóm tắt */
+.lp-box {
+  margin: 2.2rem 0;
+  padding: 1.25rem 1.5rem 1.35rem;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.lp-box .lp-kicker { margin-bottom: 0.7rem; }
+.lp-box--objectives { border: 1px solid var(--lp-rule); background: rgba(148, 163, 184, 0.045); }
+.lp-box--summary {
+  border-left: 3px solid var(--lp-accent);
+  background: linear-gradient(90deg, rgba(156, 195, 255, 0.07), rgba(156, 195, 255, 0.015));
+  border-radius: 0 10px 10px 0;
+  margin-top: 3rem;
+}
+.lp-article .lp-prose--compact > * + * { margin-top: 0.6em; }
+
+/* Hình & biểu đồ */
+.lp-figure { margin: 2.4rem 0; }
+.lp-figure img {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  height: auto;
+  max-height: 34rem;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #000;
+}
+.lp-figure figcaption {
+  margin-top: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--lp-muted);
+}
+.lp-fig-label { font-weight: 600; color: var(--lp-accent); }
+.lp-chart-frame {
+  padding: 1.25rem 1rem 0.75rem 0.25rem;
+  border: 1px solid var(--lp-rule);
+  border-radius: 10px;
+  background: rgba(8, 12, 24, 0.6);
+}
+@media (min-width: 1280px) {
+  .lp-wide { margin-left: -3.5rem; margin-right: -3.5rem; }
+}
+
+/* Công thức */
+.lp-equation { margin: 2rem 0; }
+.lp-equation-title {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--lp-muted);
+  margin-bottom: 0.4rem;
+}
+.lp-equation-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; }
+.lp-equation-math { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; }
+.lp-equation-math > div { color: var(--lp-strong) !important; }
+.lp-equation-math .katex { font-size: 1.18em !important; }
+.lp-equation-no { font-family: var(--font-mono); font-size: 0.85rem; color: var(--lp-muted); }
+.lp-equation-caption {
+  margin-top: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--lp-muted);
+}
+
+/* Thử nghiệm tương tác */
+.lp-interactive {
+  margin: 2.4rem 0;
+  padding: 1.25rem 1.5rem 1.35rem;
+  border: 1px solid rgba(156, 195, 255, 0.22);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(156, 195, 255, 0.06), rgba(156, 195, 255, 0.015));
+}
+.lp-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #9cc3ff var(--lp-range-pct, 50%), rgba(148, 163, 184, 0.22) var(--lp-range-pct, 50%));
+  cursor: pointer;
+}
+.lp-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #eaf2ff;
+  border: 3px solid #9cc3ff;
+  box-shadow: 0 0 0 4px rgba(156, 195, 255, 0.15);
+}
+.lp-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #eaf2ff;
+  border: 3px solid #9cc3ff;
+}
+.lp-range:focus-visible { outline: 2px solid #9cc3ff; outline-offset: 4px; }
+
+/* Khung chú ý */
+.lp-callout {
+  --c: #9cc3ff;
+  margin: 2.2rem 0;
+  padding: 1rem 1.25rem 1.1rem;
+  border-left: 3px solid var(--c);
+  border-radius: 0 10px 10px 0;
+  background: color-mix(in srgb, var(--c) 7%, transparent);
+  font-family: var(--font-body);
+}
+.lp-callout--tip { --c: #7fdcb4; }
+.lp-callout--warning { --c: #f2c46d; }
+.lp-callout--danger { --c: #f59a9a; }
+.lp-callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c);
+}
+.lp-callout-body {
+  margin-top: 0.45rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: rgba(226, 232, 240, 0.88);
+  white-space: pre-line;
+}
+
+/* Tài liệu tham khảo */
+.lp-references { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--lp-rule); }
+.lp-references-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lp-muted);
+  margin-bottom: 0.9rem;
+}
+.lp-article .lp-prose--refs {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--lp-muted);
+}
+.lp-article .lp-prose--refs ul { list-style: decimal; }
+.lp-article .lp-prose--refs li + li { margin-top: 0.5em; }
+.lp-article .lp-prose--refs li::marker { color: var(--lp-muted); font-family: var(--font-mono); font-size: 0.8em; }
+.lp-article .lp-prose--refs a { color: #c3d3ec; word-break: break-word; }
+
+@media (max-width: 640px) {
+  .lp-article { font-size: 1.0625rem; line-height: 1.7; }
+  .lp-lede > p:first-child { font-size: 1.15rem; }
+  .lp-box, .lp-interactive { padding: 1rem 1.1rem; }
 }
