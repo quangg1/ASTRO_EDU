@@ -67,7 +67,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 | `/studio/showcase-entities` | 6 | content3d/showcase | /api/explore/contextual-quiz, /api/explore/learning-links, /api/showcase-catalog, /api/showcase-entities, /api/showcase-orbits | yes |
 | `/studio/sky-targets` | 541 | auth, content3d/showcase, explore, learning-path | /api/admin, /api/concepts, /api/explore/contextual-quiz, /api/explore/learning-links, /api/explore/passport, /api/explore/sky-targets, /api/learning-path, /api/showcase-catalog, /api/showcase-entities, /api/showcase-orbits | MISSING |
 | `/topics/[slug]` | 26 | learning-path | /api/concepts, /api/learning-path | — |
-| `/tutorial/[moduleId]/[nodeId]/[lessonId]` | 35 | learning-path | /api/concepts, /api/learning-path | — |
+| `/tutorial/[moduleId]/[nodeId]/[lessonId]` | 36 | learning-path | /api/concepts, /api/learning-path | — |
 | `/tutorial/[moduleId]/[nodeId]` | 25 | learning-path | /api/concepts, /api/learning-path | — |
 | `/tutorial/[moduleId]` | 23 | learning-path | /api/concepts, /api/learning-path | — |
 | `/tutorial/knowledge-map` | 31 | — | — | — |
@@ -587,7 +587,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 ### `/tutorial/[moduleId]/[nodeId]/[lessonId]`
 
-- **page:** `src/app/tutorial/[moduleId]/[nodeId]/[lessonId]/page.tsx` (35 lines)
+- **page:** `src/app/tutorial/[moduleId]/[nodeId]/[lessonId]/page.tsx` (36 lines)
 - **features:** `learning-path`
 - **entry:** `@/features/learning-path/public`, `@/features/learning-path/server`
 - **api paths (sampled):** `/concepts`, `/editor`, `/editor/generate-quiz`, `/learning-path`, `/lessons/`, `/recall-quiz`, `/recall-quiz/submit`
