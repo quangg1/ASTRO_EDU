@@ -1,8 +1,7 @@
 'use client'
 
-import { forwardRef, useCallback, useEffect, useMemo, useRef, useState, type ComponentProps } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import dynamic from 'next/dynamic'
 import clsx from 'clsx'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
@@ -26,21 +25,9 @@ import { isAgentQuizLocked } from '@/features/agent/lib/agentQuizLock'
 import { ThumbsDown, ThumbsUp } from 'lucide-react'
 import { SearchParamsSuspense } from '@/components/layout/SearchParamsSuspense'
 import { AssistantMarkdown } from './AssistantMarkdown'
-import type { Live2DAvatarHandle } from './Live2DAvatar'
-import { NITO_DOCK_RAIL_WIDTH, NITO_SIZE } from '@/lib/live2d/nitoConfig'
-
-const Live2DAvatar = dynamic(
-  () =>
-    import('./Live2DAvatar').then((mod) => {
-      const Inner = mod.Live2DAvatar
-      const Forwarded = forwardRef<Live2DAvatarHandle, ComponentProps<typeof Inner>>((props, ref) => (
-        <Inner ref={ref} {...props} />
-      ))
-      Forwarded.displayName = 'Live2DAvatar'
-      return Forwarded
-    }),
-  { ssr: false },
-)
+import { COSMO_DOCK_RAIL_WIDTH, COSMO_ROBOT_SIZE, CosmoRobot } from './CosmoRobot'
+import { useCosmoRobotMood } from '../hooks/useCosmoRobotMood'
+import { COSMO_WELCOME_CUE } from '../lib/cosmoRobotMood'
 
 function routeLabel(pathname: string): string | undefined {
   if (!pathname || pathname === '/') return 'Trang chủ'
@@ -101,12 +88,6 @@ function CosmoAssistantInner() {
   const pageAgent = pageAgentStore ?? pageAgentReact
   const { mode, course, requestAgentOpen, setRequestAgentOpen } = useTutorContextStore()
   const [open, setOpen] = useState(false)
-  // Hoãn tải Pixi + Live2D 3 giây sau khi mount, để không tranh main thread với cảnh 3D lúc khởi động.
-  const [avatarIdle, setAvatarIdle] = useState(false)
-  useEffect(() => {
-    const id = window.setTimeout(() => setAvatarIdle(true), 3000)
-    return () => window.clearTimeout(id)
-  }, [])
   const [pos, setPos] = useState({ x: 0, y: 0 })
   const [dragging, setDragging] = useState(false)
   const dragStart = useRef({ x: 0, y: 0, px: 0, py: 0 })
@@ -122,9 +103,6 @@ function CosmoAssistantInner() {
   const listEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
-  const avatarRef = useRef<Live2DAvatarHandle>(null)
-  const prevLoadingRef = useRef(false)
-  const prevMessageCountRef = useRef(0)
 
   const isCourseMode = mode === 'course' && course
   const sessionContext = useMemo(() => {
@@ -159,6 +137,20 @@ function CosmoAssistantInner() {
   const setInput = canUseAI ? chat.setInput : setGuestInput
   const loading = canUseAI ? chat.loading : guestLoading
   const error = canUseAI ? chat.error : guestError
+  // Chat stream: `loading` tắt khi có token đầu tiên; tin assistant mang `streaming: true` tới khi xong.
+  const streaming = messages.some(
+    (m) =>
+      m.role === 'assistant' &&
+      'streaming' in m &&
+      (m as { streaming?: boolean }).streaming === true &&
+      m.content.length > 0,
+  )
+  const robot = useCosmoRobotMood({
+    waiting: loading && !streaming,
+    streaming,
+    error,
+    typing: open && input.trim().length > 0,
+  })
 
   useEffect(() => {
     setMounted(true)
@@ -196,24 +188,6 @@ function CosmoAssistantInner() {
   useEffect(() => {
     listEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, loading])
-
-  useEffect(() => {
-    if (loading && !prevLoadingRef.current) {
-      avatarRef.current?.onThinking()
-    }
-    prevLoadingRef.current = loading
-  }, [loading])
-
-  useEffect(() => {
-    const count = messages.length
-    if (count > prevMessageCountRef.current) {
-      const last = messages[count - 1]
-      if (last?.role === 'assistant') {
-        avatarRef.current?.onAssistantReply()
-      }
-    }
-    prevMessageCountRef.current = count
-  }, [messages])
 
   const onDragStart = (e: React.MouseEvent) => {
     setDragging(true)
@@ -282,7 +256,7 @@ function CosmoAssistantInner() {
   const sendGuest = async () => {
     const text = guestInput.trim()
     if (!text || guestLoading) return
-    avatarRef.current?.onUserMessage(text)
+    robot.reactToUserMessage(text)
     setGuestInput('')
     setGuestError(null)
     const userMsg = { id: `u-${Date.now()}`, role: 'user' as const, content: text }
@@ -321,7 +295,7 @@ function CosmoAssistantInner() {
     }
     const text = chat.input.trim()
     if (!text && !attachmentImage) return
-    if (text) avatarRef.current?.onUserMessage(text)
+    if (text) robot.reactToUserMessage(text)
     const snap = attachmentImage
       ? { base64: attachmentImage.base64, mediaType: attachmentImage.type }
       : undefined
@@ -342,7 +316,7 @@ function CosmoAssistantInner() {
 
   const welcomeMessage = useMemo(() => {
     if (!canUseAI) {
-      return 'Mình là nito — trợ lý CosmoLearn AI. Đăng nhập để hỏi bài và lưu hội thoại nhé!'
+      return 'Mình là Cosmo — robot trợ lý CosmoLearn AI. Đăng nhập để hỏi bài và lưu hội thoại nhé!'
     }
     if (sessionContext.coachTrigger === 'quiz_failed') {
       return 'Bạn vừa chưa đạt quiz ôn — hỏi mình theo hướng gợi mở, mình sẽ giúp!'
@@ -358,11 +332,12 @@ function CosmoAssistantInner() {
       ? chat.fallbackChips
       : chat.defaultSuggestions.map((s) => ({ label: s, action: 'prompt' as const }))
 
+  const { cueMood } = robot
   useEffect(() => {
     if (!showHero) return
-    const t = window.setTimeout(() => avatarRef.current?.onWelcome(), 500)
+    const t = window.setTimeout(() => cueMood(COSMO_WELCOME_CUE), 500)
     return () => window.clearTimeout(t)
-  }, [showHero])
+  }, [showHero, cueMood])
 
   const panelHeight = isContextual
     ? 'h-[min(640px,72vh)]'
@@ -464,15 +439,14 @@ function CosmoAssistantInner() {
         data-cosmo-assistant-fab
         data-explore-tour="cosmo-fab"
       >
-        {!open && avatarIdle && (
-          <Live2DAvatar
-            ref={avatarRef}
+        {!open && (
+          <CosmoRobot
+            interactive
+            state={robot.state}
             onClick={() => setOpen(true)}
-            width={NITO_SIZE.peek.width}
-            height={NITO_SIZE.peek.height}
-            align="dock"
+            size={COSMO_ROBOT_SIZE.peek}
             title={tag ?? 'Mở CosmoLearn AI'}
-            className="drop-shadow-[0_8px_32px_rgba(6,182,212,0.35)]"
+            className="mb-1 mr-1 animate-slide-up-fade md:mb-2 md:mr-2"
           />
         )}
 
@@ -502,7 +476,7 @@ function CosmoAssistantInner() {
               <div className="flex items-center gap-2">
                 <span className="text-sm font-semibold text-ds-accent">CosmoLearn AI</span>
                 <span className="rounded-full bg-cyan-500/15 px-2 py-0.5 text-[10px] text-cyan-200/80">
-                  nito
+                  Cosmo
                 </span>
               </div>
               {tag ? (
@@ -559,13 +533,12 @@ function CosmoAssistantInner() {
               <>
               <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
                 <div className="flex min-h-full flex-col items-center justify-start px-4 pb-6 pt-5">
-                  <Live2DAvatar
-                    ref={avatarRef}
-                    width={NITO_SIZE.hero.width}
-                    height={NITO_SIZE.hero.height}
-                    align="center"
-                    interactive={false}
-                    className="drop-shadow-[0_12px_40px_rgba(6,182,212,0.25)] shrink-0"
+                  <CosmoRobot
+                    state={robot.state}
+                    size={COSMO_ROBOT_SIZE.hero}
+                    gaze="down"
+                    decorative={false}
+                    className="shrink-0"
                   />
                   <div
                     className="relative mt-4 w-full max-w-[92%] rounded-2xl rounded-bl-sm border border-cyan-400/30 bg-gradient-to-br from-cyan-500/15 to-cyan-900/10 px-4 py-3 text-center text-sm leading-relaxed text-cyan-50/95 shadow-[0_0_24px_rgba(6,182,212,0.12)]"
@@ -616,16 +589,14 @@ function CosmoAssistantInner() {
                 {showDock && (
                   <aside
                     className="relative z-0 flex shrink-0 flex-col items-center justify-end overflow-hidden border-r border-cyan-400/15 bg-gradient-to-b from-cyan-950/40 to-transparent pb-2 pt-2"
-                    style={{ width: NITO_DOCK_RAIL_WIDTH }}
+                    style={{ width: COSMO_DOCK_RAIL_WIDTH }}
                     aria-hidden
                   >
-                    <Live2DAvatar
-                      ref={avatarRef}
-                      width={NITO_SIZE.dock.width}
-                      height={NITO_SIZE.dock.height}
-                      align="center"
-                      interactive={false}
-                      className="shrink-0 drop-shadow-[0_8px_24px_rgba(6,182,212,0.3)]"
+                    <CosmoRobot
+                      state={robot.state}
+                      size={COSMO_ROBOT_SIZE.dock}
+                      gaze="right"
+                      className="shrink-0"
                     />
                   </aside>
                 )}
@@ -753,6 +724,35 @@ function CosmoAssistantInner() {
                         <ThumbsDown className="h-3.5 w-3.5" aria-hidden />
                       </button>
                     </div>
+                  ) : null}
+                  {m.role === 'assistant' && 'sources' in m && Array.isArray(m.sources) && m.sources.length ? (
+                    <details className="mt-2 rounded-lg border border-white/10 bg-black/20 px-2.5 py-1.5 text-xs text-ds-muted">
+                      <summary className="cursor-pointer select-none text-ds-subtle hover:text-ds-text">
+                        Nguồn tham khảo ({m.sources.length})
+                      </summary>
+                      <ol className="mt-1.5 space-y-1">
+                        {m.sources.map((s) => (
+                          <li key={s.n} className="flex gap-1.5">
+                            <span className="font-mono text-ds-accent">[{s.n}]</span>
+                            {s.href ? (
+                              <a
+                                href={s.href}
+                                className="min-w-0 truncate text-ds-text hover:underline"
+                                title={s.section ? `${s.title} › ${s.section}` : s.title}
+                              >
+                                {s.title}
+                                {s.section ? <span className="text-ds-subtle"> › {s.section}</span> : null}
+                              </a>
+                            ) : (
+                              <span className="min-w-0 truncate text-ds-text">
+                                {s.title}
+                                {s.section ? <span className="text-ds-subtle"> › {s.section}</span> : null}
+                              </span>
+                            )}
+                          </li>
+                        ))}
+                      </ol>
+                    </details>
                   ) : null}
                   {assistantActions ? (
                     <div className="mt-2 flex flex-wrap gap-2">

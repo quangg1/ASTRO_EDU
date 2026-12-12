@@ -6,6 +6,7 @@ import { submitConceptQuiz } from '@/features/agent/api/agentApi'
 import type { RecallQuizDeliveryQuestion, RecallQuizSubmitResult } from '@/features/learning-path/public'
 import { LessonRecallQuizOverlay } from '@/features/learning-path/public'
 import { useT } from '@/i18n/public'
+import { cueCosmoMood } from '@/features/agent/lib/cosmoRobotMood'
 
 export type ConceptQuizOpenDetail = {
   quizSessionId: string
@@ -74,7 +75,10 @@ export function CosmoConceptQuizHost() {
       lessonTitle={detail?.conceptTitle || t('learningPath.conceptFallback')}
       questions={detail?.questions ?? []}
       passed={passed}
-      onPassed={() => setPassed(true)}
+      onPassed={() => {
+        setPassed(true)
+        cueCosmoMood('happy', 2200)
+      }}
       onSubmit={onSubmit}
       headerEyebrow={t('learningPath.conceptQuizTitle')}
       headerSubtitle={detail?.conceptId ? t('learningPath.conceptQuizId', { id: detail.conceptId }) : undefined}

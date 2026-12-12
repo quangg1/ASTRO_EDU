@@ -75,6 +75,7 @@ export type AgentStreamEvent =
   | { event: 'token'; data: { content: string } }
   | { event: 'tool_calls'; data: { tool_calls: unknown } }
   | { event: 'tool_results'; data: { tool_results: AgentMessageResponse['tool_results'] } }
+  | { event: 'sources'; data: { sources: AgentMessageResponse['sources'] } }
   | { event: 'fallback'; data: { chips?: Array<{ label: string; action: string }> } }
   | { event: 'cache_meta'; data: { source?: string; cacheEntryId?: string | null; kind?: string | null } }
   | { event: 'done'; data: { ok?: boolean; fallback?: boolean; fast_path?: string } }
@@ -178,6 +179,7 @@ export async function postAgentMessage(params: {
     let session: AgentMessageResponse['session']
     let tool_calls: unknown
     let tool_results: AgentMessageResponse['tool_results']
+    let sources: AgentMessageResponse['sources']
     let fallback = false
     let chips: AgentMessageResponse['chips']
 
@@ -187,6 +189,7 @@ export async function postAgentMessage(params: {
       if (ev.event === 'token') content += ev.data.content || ''
       if (ev.event === 'tool_calls') tool_calls = ev.data.tool_calls
       if (ev.event === 'tool_results') tool_results = ev.data.tool_results
+      if (ev.event === 'sources') sources = ev.data.sources
       if (ev.event === 'fallback') {
         fallback = true
         chips = ev.data.chips
@@ -208,6 +211,7 @@ export async function postAgentMessage(params: {
       message: { role: 'assistant', content },
       tool_calls: tool_calls as AgentMessageResponse['tool_calls'],
       tool_results,
+      sources,
       fallback,
       chips,
     }

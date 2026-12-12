@@ -16,7 +16,7 @@ import {
 import { executeAgentClientAction, mergeAgentToolCalls } from '../lib/executeToolCall'
 import { normalizeAssistantMarkdown } from '../lib/normalizeAssistantMarkdown'
 import type { AgentChip } from '../ui/AgentChips'
-import type { CommunityThreadSuggestion, LearnerSnapshot, SessionContext } from '../types'
+import type { CommunityThreadSuggestion, LearnerSnapshot, SessionContext, AgentRagSource } from '../types'
 
 export type CosmoChatMessage = {
   id: string
@@ -27,6 +27,8 @@ export type CosmoChatMessage = {
   imageAttachment?: { mediaType: string; base64: string }
   cacheEntryId?: string
   cacheSource?: string
+  /** Nguồn trích dẫn [n] của câu trả lời (RAG). */
+  sources?: AgentRagSource[]
 }
 
 type SendOptions = {
@@ -313,6 +315,7 @@ export function useCosmoAssistantChat({
                   content,
                   streaming: false,
                   actions: actions.length ? actions : undefined,
+                  sources: res.sources?.length ? res.sources : undefined,
                 }
               : msg,
           ),

@@ -1,0 +1,481 @@
+/* Cosmo — robot thám hiểm phát sáng. Màu theo design tokens (cyan plasma / solar amber). */
+
+.root {
+  --cr-eye: var(--color-accent, #7ee7ff);
+  --cr-tip: var(--color-brand-amber, #f5a524);
+  --cr-core: var(--color-brand-amber, #f5a524);
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  line-height: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 6px 18px rgba(6, 182, 212, 0.28));
+  transition: filter 0.4s ease;
+}
+
+.root[data-state='listening'] {
+  --cr-tip: var(--color-accent, #7ee7ff);
+}
+
+.root[data-state='speaking'] {
+  filter: drop-shadow(0 6px 22px rgba(126, 231, 255, 0.45));
+}
+
+.root[data-state='happy'] {
+  --cr-tip: #ffd27a;
+}
+
+.root[data-state='confused'] {
+  --cr-eye: var(--color-brand-amber, #f5a524);
+  --cr-tip: #fb7185;
+  filter: drop-shadow(0 6px 18px rgba(245, 165, 36, 0.28));
+}
+
+.button {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 1.25rem;
+  transition:
+    transform 0.2s ease,
+    filter 0.4s ease;
+}
+
+.button:hover {
+  transform: scale(1.04);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-accent, #7ee7ff);
+  outline-offset: 2px;
+}
+
+.svg {
+  display: block;
+  overflow: visible;
+}
+
+/* ── Chuyển động nền ───────────────────────────────────────── */
+
+.float {
+  transform-box: view-box;
+  transform-origin: 60px 100px;
+  animation: cr-bob 3.6s ease-in-out infinite;
+}
+
+.shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cr-shadow 3.6s ease-in-out infinite;
+}
+
+.halo {
+  animation: cr-halo 4.8s ease-in-out infinite;
+}
+
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: cr-flicker 0.32s ease-in-out infinite alternate;
+}
+
+.flameSmall {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  opacity: 0.75;
+  animation: cr-flicker 0.26s ease-in-out infinite alternate;
+}
+
+.head {
+  transform-box: view-box;
+  transform-origin: 60px 84px;
+  transition: transform 0.35s ease;
+}
+
+.antenna {
+  transform-box: view-box;
+  transform-origin: 60px 22px;
+  animation: cr-sway 6s ease-in-out infinite;
+}
+
+.tipGlow,
+.tip {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.tipGlow {
+  animation: cr-pulse 2.8s ease-in-out infinite;
+}
+
+.coreGlow {
+  animation: cr-pulse 3.2s ease-in-out infinite;
+}
+
+.armL,
+.armR {
+  transform-box: view-box;
+  transition: transform 0.3s ease;
+}
+
+.armL {
+  transform-origin: 34px 90px;
+}
+
+.armR {
+  transform-origin: 86px 90px;
+}
+
+.face {
+  transition: transform 0.3s ease;
+}
+
+.faceIn {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cr-face-in 0.22s ease-out;
+}
+
+.eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cr-blink 5.2s ease-in-out infinite;
+}
+
+.visorGlow {
+  opacity: 0.45;
+  transition: opacity 0.3s ease;
+}
+
+/* ── listening: ngó về khung chat, ăng-ten nháy nhanh ─────────── */
+
+.root[data-state='listening'] .tipGlow {
+  animation-duration: 0.9s;
+}
+
+.root[data-state='listening'] .float {
+  animation-duration: 4.6s;
+}
+
+/* ── thinking: mắt thành chấm chạy + tia quét ─────────────────── */
+
+.root[data-state='thinking'] .tip {
+  animation: cr-blink-light 0.6s steps(2, jump-none) infinite;
+}
+
+.dot1,
+.dot2,
+.dot3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cr-dot 1.05s ease-in-out infinite;
+}
+
+.dot2 {
+  animation-delay: 0.17s;
+}
+
+.dot3 {
+  animation-delay: 0.34s;
+}
+
+.scan {
+  animation: cr-scan 1.4s ease-in-out infinite alternate;
+}
+
+/* ── speaking: màn hình sáng nhịp + sóng âm ───────────────────── */
+
+.root[data-state='speaking'] .visorGlow {
+  opacity: 0.85;
+  animation: cr-visor 0.9s ease-in-out infinite;
+}
+
+.root[data-state='speaking'] .coreGlow {
+  animation-duration: 0.9s;
+}
+
+.bar1,
+.bar2,
+.bar3,
+.bar4,
+.bar5 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cr-eq 0.5s ease-in-out infinite alternate;
+}
+
+.bar2 {
+  animation-delay: 0.12s;
+}
+
+.bar3 {
+  animation-delay: 0.24s;
+}
+
+.bar4 {
+  animation-delay: 0.06s;
+}
+
+.bar5 {
+  animation-delay: 0.18s;
+}
+
+/* ── happy: nhảy nhẹ, vẫy tay, lấp lánh ───────────────────────── */
+
+.root[data-state='happy'] .float {
+  animation: cr-hop 0.62s cubic-bezier(0.3, 0.7, 0.4, 1) 2;
+}
+
+.root[data-state='happy'] .armL {
+  transform: rotate(-28deg);
+}
+
+.root[data-state='happy'] .armR {
+  transform: rotate(28deg);
+}
+
+.root[data-state='happy'] .visorGlow {
+  opacity: 0.7;
+}
+
+.sparkles {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cr-sparkle 0.8s ease-out infinite alternate;
+}
+
+/* ── confused / lỗi: nghiêng đầu, mắt hổ phách, dấu hỏi ───────── */
+
+.root[data-state='confused'] .float {
+  animation-duration: 5.4s;
+}
+
+.root[data-state='confused'] .flame,
+.root[data-state='confused'] .flameSmall {
+  opacity: 0.45;
+}
+
+.question {
+  animation: cr-question 1.6s ease-in-out infinite;
+}
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+
+@keyframes cr-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes cr-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scaleX(0.82);
+    opacity: 0.12;
+  }
+}
+
+@keyframes cr-halo {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes cr-flicker {
+  from {
+    transform: scaleY(0.82);
+    opacity: 0.8;
+  }
+  to {
+    transform: scaleY(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes cr-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes cr-pulse {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.6;
+  }
+}
+
+@keyframes cr-blink-light {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes cr-blink {
+  0%,
+  90%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  93% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes cr-face-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cr-dot {
+  0%,
+  100% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-2.5px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes cr-scan {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(57px);
+  }
+}
+
+@keyframes cr-visor {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes cr-eq {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes cr-hop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  18% {
+    transform: translateY(1px) scale(1.04, 0.95);
+  }
+  45% {
+    transform: translateY(-10px) scale(0.97, 1.04);
+  }
+  75% {
+    transform: translateY(0) scale(1.03, 0.97);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes cr-sparkle {
+  from {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes cr-question {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+/* ── Giảm chuyển động: tắt nhún/nhảy/nhấp nháy; trạng thái vẫn đọc qua mắt + màu ── */
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .root * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+
+  /* Giữ thân robot đứng yên ở trạng thái "vui" (không vẫy tay). */
+  .root[data-state='happy'] .armL,
+  .root[data-state='happy'] .armR {
+    transform: none;
+  }
+
+  /* Chấm "đang nghĩ" tĩnh, sáng dần từ trái sang phải để vẫn đọc như đang tải. */
+  .dot1 {
+    opacity: 0.45;
+  }
+
+  .dot2 {
+    opacity: 0.7;
+  }
+
+  .dot3 {
+    opacity: 1;
+  }
+
+  .scan {
+    opacity: 0.2;
+  }
+}

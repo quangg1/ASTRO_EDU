@@ -242,8 +242,18 @@ export type AgentMessageResponse = {
   }>
   fallback?: boolean
   chips?: Array<{ label: string; action: string }>
+  /** Nguồn RAG đã đưa cho model — đánh số khớp [n] trong câu trả lời. */
+  sources?: AgentRagSource[]
   error?: string
   code?: string
+}
+
+export type AgentRagSource = {
+  n: number
+  type: 'lesson' | 'concept' | 'encyclopedia' | 'event' | 'community' | string
+  title: string
+  section?: string | null
+  href?: string | null
 }
 
 export type AgentSessionSummary = {
