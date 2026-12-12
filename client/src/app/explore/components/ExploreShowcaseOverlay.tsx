@@ -11,6 +11,7 @@ import {
   resolveExplorePanelConfig,
   resolveShowcaseHostPlanetName,
   getShowcaseStoryById,
+  useShowcaseCatalogGen,
   entityNeedsOrbitUnlock,
   resolveStoryUnlockEntityId,
 } from '@/features/content3d/showcase/public'
@@ -165,9 +166,12 @@ export function ExploreShowcaseOverlay(props: Props) {
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
 
+  // Danh mục story nạp sau (catalog từ API) → tính lại khi catalog đổi, không chỉ khi đổi id.
+  const catalogGen = useShowcaseCatalogGen()
   const activeStory = useMemo(
     () => (activeStoryId ? getShowcaseStoryById(activeStoryId) : null),
-    [activeStoryId],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [activeStoryId, catalogGen],
   )
 
   const onOpenBridgeQuiz = useCallback(() => {
@@ -474,7 +478,8 @@ export function ExploreShowcaseOverlay(props: Props) {
         </aside>
       ) : null}
 
-      {!bridgeDebugOn ? (
+      {/* Story tour đang chạy: chế độ điện ảnh — ẩn panel thiên thể và thẻ bước tiếp theo để không chồng lên tour. */}
+      {!bridgeDebugOn && !storyTourRunning ? (
         <>
           {/* Cửa sổ quan sát địa danh chiếm cột phải — ẩn thẻ "bước tiếp theo" cho khỏi chồng. */}
           {!selectedSurfaceAnchorId ? (
@@ -588,6 +593,7 @@ export function ExploreShowcaseOverlay(props: Props) {
             })
             toast.show('Đã thêm stamp story tour vào sổ thám hiểm', { tone: 'success' })
           }}
+          onOpenPassport={() => setPassportOpen(true)}
         />
       ) : null}
 

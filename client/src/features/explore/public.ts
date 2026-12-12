@@ -146,3 +146,6 @@ export {
 export { mergeSkyTargetContent, type SkyTargetContentDTO } from './lib/mergeSkyTargetContent'
 export { buildSkyConstellationContextualQuiz } from './lib/buildSkyContextualQuiz'
 export { SkyHudSheet } from './ui/SkyHudSheet'
+
+/** 88 chòm sao phương Tây (mã mục tiêu bầu trời) — dùng cho bộ sưu tập Sổ thám hiểm. */
+export { WESTERN_CONSTELLATION_BRIDGE_MAP } from './data/westernConstellationBridge.generated'

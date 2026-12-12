@@ -70,6 +70,8 @@ export type {
   ShowcaseStoryCamera,
 } from './lib/showcaseStoryTypes'
 export { DEFAULT_STORY_WAYPOINT_SEC, STORY_COST_GEM, ORBIT_COST_GEM } from './lib/showcaseStoryTypes'
+export { getStoryEntityFacts, STORY_ENTITY_FACTS } from './lib/storyEntityFacts'
+export type { StoryEntityFacts, StoryEntityFact } from './lib/storyEntityFacts'
 export {
   resolveCraftModelBodySceneSize,
   resolveShowcaseEntityCloseupDistance,

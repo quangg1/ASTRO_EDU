@@ -2,42 +2,25 @@
 
 import { useMemo, useState } from 'react'
 import { clsx } from 'clsx'
-import {
-  BookOpen,
-  Check,
-  Compass,
-  Globe2,
-  History,
-  Lock,
-  Sparkles,
-  Stars,
-  X,
-} from 'lucide-react'
+import { Award, BookOpen, Compass, Globe2, History, Lock, Navigation, Sparkles, Stars, X } from 'lucide-react'
 import {
   type ExplorePassportSummary,
   type PassportStamp,
-  type PassportStampKind,
-  formatPassportId,
-  listStoryVisaStamps,
-  passportKindLabel,
+  buildExploreHref,
+  getConstellationNameVi,
+  resolvePassportEntityLabel,
   resolvePassportStampVisual,
+  WESTERN_CONSTELLATION_BRIDGE_MAP,
 } from '@/features/explore/public'
+import {
+  NASA_SHOWCASE_ITEMS,
+  NASA_SHOWCASE_STORIES,
+  getStoryEntityFacts,
+  resolveStoryUnlockEntityId,
+  useShowcaseCatalogGen,
+} from '@/features/content3d/showcase/public'
 
-type TabId = 'discovery' | 'story' | 'history' | 'sky'
-
-const TAB_META: { id: TabId; label: string; kinds: PassportStampKind[] }[] = [
-  { id: 'discovery', label: 'Khám phá', kinds: ['discovery'] },
-  { id: 'story', label: 'Story', kinds: ['story'] },
-  { id: 'history', label: 'Lịch sử sâu', kinds: ['dh_beat', 'dh_site'] },
-  { id: 'sky', label: 'Bầu trời', kinds: ['sky'] },
-]
-
-const EMPTY_HINT: Record<TabId, string> = {
-  discovery: 'Focus một thiên thể ~3 giây trong Hệ Mặt Trời để nhận stamp đầu tiên.',
-  story: 'Hoàn thành story tour (Artemis, Jupiter, Saturn…) để đóng dấu visa.',
-  history: 'Ở lại beat/site trong Lịch sử sâu ≥30 giây hoặc mở pin narrative.',
-  sky: 'Mở La bàn chòm sao và chọn chòm / mục tiêu bầu trời.',
-}
+type TabId = 'solar' | 'sky' | 'story' | 'history'
 
 type Props = {
   open: boolean
@@ -49,141 +32,239 @@ type Props = {
   onNavigate?: (href: string) => void
 }
 
-function DiscoveryCard({
-  stamp,
-  compact,
-  onNavigate,
-}: {
-  stamp: PassportStamp
-  compact?: boolean
-  onNavigate?: (href: string) => void
-}) {
-  const visual = resolvePassportStampVisual(stamp)
+const GROUP_LABEL: Record<string, string> = {
+  planets_moons: 'Hành tinh & mặt trăng',
+  dwarf_asteroids: 'Hành tinh lùn & tiểu hành tinh',
+  comets: 'Sao chổi',
+  spacecraft: 'Tàu vũ trụ',
+}
+const GROUP_ORDER = ['planets_moons', 'dwarf_asteroids', 'comets', 'spacecraft']
+
+const PLANET_IDS = [
+  'planet-mercury',
+  'planet-venus',
+  'planet-earth',
+  'planet-mars',
+  'planet-jupiter',
+  'planet-saturn',
+  'planet-uranus',
+  'planet-neptune',
+]
+const NAME_VI: Record<string, string> = {
+  'planet-mercury': 'Sao Thủy',
+  'planet-venus': 'Sao Kim',
+  'planet-earth': 'Trái Đất',
+  'planet-mars': 'Sao Hỏa',
+  'planet-jupiter': 'Sao Mộc',
+  'planet-saturn': 'Sao Thổ',
+  'planet-uranus': 'Sao Thiên Vương',
+  'planet-neptune': 'Sao Hải Vương',
+  'planet-sun': 'Mặt Trời',
+  'moon-luna': 'Mặt Trăng',
+}
+const ZODIAC_SLUGS = [
+  'aries',
+  'taurus',
+  'gemini',
+  'cancer',
+  'leo',
+  'virgo',
+  'libra',
+  'scorpius',
+  'sagittarius',
+  'capricornus',
+  'aquarius',
+  'pisces',
+]
+
+/** Hạng theo tổng số dấu đã có. */
+const RANKS = [
+  { min: 0, name: 'Tân binh' },
+  { min: 5, name: 'Nhà thám hiểm' },
+  { min: 15, name: 'Hoa tiêu vũ trụ' },
+  { min: 35, name: 'Nhà du hành' },
+  { min: 70, name: 'Huyền thoại thiên hà' },
+]
+
+function entityNameVi(id: string): string {
+  return NAME_VI[id] || getStoryEntityFacts(id)?.nameVi || resolvePassportEntityLabel(id)
+}
+
+function constellationName(id: string): string {
+  const vi = getConstellationNameVi(id)
+  if (vi) return vi
+  const slug = id.replace(/^constellation-western-/, '')
+  return slug
+    .split('-')
+    .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+    .join(' ')
+}
+
+function entityImage(id: string): { image?: string; gradient: string; accent: string } {
+  const v = resolvePassportStampVisual({ kind: 'discovery', id: `discovery:${id}`, label: id } as PassportStamp)
+  return { image: v.imageUrl, gradient: v.gradient, accent: v.accent }
+}
+
+function Progress({ value, max, tone = 'sky' }: { value: number; max: number; tone?: 'sky' | 'amber' | 'violet' | 'emerald' }) {
+  const pct = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0
+  const color = { sky: 'bg-sky-300', amber: 'bg-amber-300', violet: 'bg-violet-300', emerald: 'bg-emerald-300' }[tone]
   return (
-    <button
-      type="button"
-      disabled={!stamp.exploreHref}
-      onClick={() => stamp.exploreHref && onNavigate?.(stamp.exploreHref)}
-      className={clsx(
-        'group relative overflow-hidden rounded-2xl border text-left transition',
-        compact ? 'aspect-[4/3]' : 'aspect-[16/10]',
-        stamp.exploreHref
-          ? 'border-white/10 hover:border-ds-accent-strong/50 hover:shadow-[0_0_24px_rgba(99,102,241,0.25)]'
-          : 'border-white/[0.06] opacity-80',
-      )}
-    >
-      <div
-        className="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-[1.04]"
-        style={{
-          backgroundImage: visual.imageUrl
-            ? `url(${visual.imageUrl})`
-            : visual.gradient,
-        }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#05060c] via-[#05060c]/55 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 p-3">
-        <p className="text-[9px] uppercase tracking-[0.14em] text-white/50">
-          {stamp.subtitle || passportKindLabel(stamp.kind)}
-        </p>
-        <p className={clsx('mt-0.5 font-semibold text-white', compact ? 'text-[11px] leading-snug' : 'text-sm')}>
-          {stamp.label}
-        </p>
-        {!compact ? (
-          <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
-            <div className="h-full w-full rounded-full bg-ds-accent" style={{ boxShadow: `0 0 8px ${visual.accent}` }} />
-          </div>
-        ) : null}
-        {!compact ? (
-          <p className="mt-1 text-[9px] font-medium text-ds-accent">Đã khám phá</p>
-        ) : null}
-      </div>
-    </button>
+    <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+      <div className={clsx('h-full rounded-full transition-[width] duration-700', color)} style={{ width: `${pct}%` }} />
+    </div>
   )
 }
 
-function StampChip({ stamp, onNavigate }: { stamp: PassportStamp; onNavigate?: (href: string) => void }) {
-  const visual = resolvePassportStampVisual(stamp)
-  return (
-    <button
-      type="button"
-      disabled={!stamp.exploreHref}
-      onClick={() => stamp.exploreHref && onNavigate?.(stamp.exploreHref)}
-      className={clsx(
-        'flex min-w-0 items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition',
-        stamp.exploreHref
-          ? 'border-white/10 bg-white/[0.04] hover:border-ds-accent-strong/40 hover:bg-ds-accent-soft/30'
-          : 'border-white/[0.06] bg-white/[0.02]',
-      )}
-    >
-      <span
-        className="h-8 w-8 shrink-0 rounded-full border border-white/10 bg-cover bg-center"
-        style={{
-          backgroundImage: visual.imageUrl ? `url(${visual.imageUrl})` : visual.gradient,
-        }}
-      />
-      <span className="min-w-0">
-        <span className="block truncate text-[11px] font-medium text-white">{stamp.label}</span>
-        <span className="block truncate text-[9px] text-white/40">{passportKindLabel(stamp.kind)}</span>
-      </span>
-    </button>
-  )
-}
+/**
+ * Sổ thám hiểm dạng bộ sưu tập: thấy cả những gì đã và CHƯA khám phá (mờ, bấm để bay tới),
+ * hạng thám hiểm, huy hiệu có tiến độ và gợi ý nên đi đâu tiếp.
+ */
+export function ExplorePassportOverlay({ open, summary, loggedIn, userDisplayName, onClose, onNavigate }: Props) {
+  const [tab, setTab] = useState<TabId>('solar')
+  const catalogGen = useShowcaseCatalogGen()
 
-export function ExplorePassportOverlay({
-  open,
-  summary,
-  loggedIn,
-  userDisplayName,
-  userId,
-  onClose,
-  onNavigate,
-}: Props) {
-  const [tab, setTab] = useState<TabId>('discovery')
+  const model = useMemo(() => {
+    const ids = (kind: string, prefix: string) =>
+      new Set(summary.stamps.filter((s) => s.kind === kind).map((s) => s.id.slice(prefix.length)))
+    const discovered = ids('discovery', 'discovery:')
+    const sky = ids('sky', 'sky:')
+    const stories = ids('story', 'story:')
+    const history = summary.stamps.filter((s) => s.kind === 'dh_beat' || s.kind === 'dh_site')
 
-  const discoveryStamps = useMemo(
-    () => summary.stamps.filter((s) => s.kind === 'discovery'),
-    [summary.stamps],
-  )
-  const recentDiscoveries = useMemo(() => discoveryStamps.slice(-6).reverse(), [discoveryStamps])
+    const groups = GROUP_ORDER.map((g) => {
+      const items = NASA_SHOWCASE_ITEMS.filter((i) => i.group === g)
+      return { id: g, label: GROUP_LABEL[g] ?? g, items, found: items.filter((i) => discovered.has(i.id)).length }
+    }).filter((g) => g.items.length)
+    const solarTotal = groups.reduce((s, g) => s + g.items.length, 0)
+    const solarFound = groups.reduce((s, g) => s + g.found, 0)
 
-  const earnedStoryIds = useMemo(
-    () => new Set(summary.stamps.filter((s) => s.kind === 'story').map((s) => s.id.replace(/^story:/, ''))),
-    [summary.stamps],
-  )
-  const storyVisa = useMemo(() => listStoryVisaStamps(earnedStoryIds), [earnedStoryIds])
+    const constellationIds = WESTERN_CONSTELLATION_BRIDGE_MAP.map((r) => r.entityId)
+    const zodiacIds = ZODIAC_SLUGS.map((s) => `constellation-western-${s}`)
+    const otherConstellations = constellationIds.filter((id) => !zodiacIds.includes(id))
+    const constellationsFound = constellationIds.filter((id) => sky.has(id)).length
 
-  const activeTab = TAB_META.find((t) => t.id === tab)!
-  const tabStamps = useMemo(
-    () => summary.stamps.filter((s) => activeTab.kinds.includes(s.kind)),
-    [summary.stamps, activeTab.kinds],
-  )
+    const moonsFound = [...discovered].filter((id) => id.startsWith('moon-')).length
+    const craftFound = NASA_SHOWCASE_ITEMS.filter((i) => i.group === 'spacecraft' && discovered.has(i.id)).length
+    const planetsFound = PLANET_IDS.filter((id) => discovered.has(id)).length
+    const zodiacFound = zodiacIds.filter((id) => sky.has(id)).length
+    const storyTotal = NASA_SHOWCASE_STORIES.length
 
-  const historyCount = summary.counts.dh_beat + summary.counts.dh_site
-  const passportId = formatPassportId(summary.counts.total, userId)
-  const displayName = userDisplayName?.trim() || 'Thám hiểm viên'
+    const badges = [
+      { id: 'first', icon: Compass, name: 'Bước chân đầu tiên', hint: 'Khám phá 1 thiên thể', value: Math.min(1, solarFound), max: 1 },
+      { id: 'planets', icon: Globe2, name: 'Gia đình Mặt Trời', hint: 'Đủ 8 hành tinh', value: planetsFound, max: 8 },
+      { id: 'moons', icon: Sparkles, name: 'Săn mặt trăng', hint: '5 mặt trăng', value: Math.min(5, moonsFound), max: 5 },
+      { id: 'craft', icon: Navigation, name: 'Kỹ sư sứ mệnh', hint: '3 tàu vũ trụ', value: Math.min(3, craftFound), max: 3 },
+      { id: 'story', icon: BookOpen, name: 'Người nghe chuyện', hint: 'Xong 1 story tour', value: Math.min(1, stories.size), max: 1 },
+      { id: 'stories', icon: BookOpen, name: 'Biên niên sử', hint: 'Xong mọi story tour', value: stories.size, max: Math.max(1, storyTotal) },
+      { id: 'stars', icon: Stars, name: 'Người ngắm sao', hint: '5 chòm sao', value: Math.min(5, constellationsFound), max: 5 },
+      { id: 'zodiac', icon: Stars, name: 'Vòng hoàng đạo', hint: 'Đủ 12 chòm hoàng đạo', value: zodiacFound, max: 12 },
+      { id: 'history', icon: History, name: 'Nhà cổ sinh', hint: '5 mốc lịch sử Trái Đất', value: Math.min(5, history.length), max: 5 },
+    ]
+
+    // Gợi ý: hành tinh chưa tới → story chưa xem → chòm hoàng đạo chưa gặp.
+    const suggestions: { id: string; label: string; detail: string; href: string }[] = []
+    const nextPlanet = PLANET_IDS.find((id) => !discovered.has(id))
+    if (nextPlanet) {
+      suggestions.push({
+        id: nextPlanet,
+        label: entityNameVi(nextPlanet),
+        detail: 'Hành tinh chưa ghé thăm',
+        href: buildExploreHref({ view: 'solar', entityId: nextPlanet }),
+      })
+    }
+    const nextStory = NASA_SHOWCASE_STORIES.find((s) => !stories.has(s.id))
+    if (nextStory) {
+      suggestions.push({
+        id: nextStory.id,
+        label: nextStory.title,
+        detail: 'Story tour chưa xem',
+        href: buildExploreHref({ view: 'solar', entityId: resolveStoryUnlockEntityId(nextStory) }),
+      })
+    }
+    const nextZodiac = zodiacIds.find((id) => !sky.has(id))
+    if (nextZodiac) {
+      suggestions.push({
+        id: nextZodiac,
+        label: constellationName(nextZodiac),
+        detail: 'Chòm hoàng đạo chưa tìm',
+        href: buildExploreHref({ view: 'sky', targetId: nextZodiac }),
+      })
+    }
+
+    const total = summary.counts.total
+    const rankIndex = RANKS.reduce((acc, r, i) => (total >= r.min ? i : acc), 0)
+    const rank = RANKS[rankIndex]
+    const nextRank = RANKS[rankIndex + 1] ?? null
+
+    return {
+      discovered,
+      sky,
+      stories,
+      history,
+      groups,
+      solarTotal,
+      solarFound,
+      zodiacIds,
+      otherConstellations,
+      constellationsFound,
+      constellationTotal: constellationIds.length,
+      storyTotal,
+      badges,
+      suggestions,
+      total,
+      rank,
+      nextRank,
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- catalogGen: danh mục nạp sau từ API
+  }, [summary, catalogGen])
 
   if (!open) return null
 
+  const go = (href: string) => onNavigate?.(href)
+  const name = userDisplayName?.trim() || 'Thám hiểm viên'
+  const tabs: { id: TabId; label: string; found: number; total: number }[] = [
+    { id: 'solar', label: 'Hệ Mặt Trời', found: model.solarFound, total: model.solarTotal },
+    { id: 'sky', label: 'Bầu trời', found: model.constellationsFound, total: model.constellationTotal },
+    { id: 'story', label: 'Story tour', found: model.stories.size, total: model.storyTotal },
+    { id: 'history', label: 'Lịch sử Trái Đất', found: model.history.length, total: 0 },
+  ]
+
   return (
-    <div className="pointer-events-auto fixed inset-0 z-[35] flex items-end justify-center bg-[#03050a]/75 p-3 backdrop-blur-md sm:items-center sm:p-6">
+    <div className="pointer-events-auto fixed inset-0 z-[35] flex items-end justify-center bg-[#03050a]/75 p-2 backdrop-blur-md sm:items-center sm:p-6 sm:pt-20">
       <div
         role="dialog"
         aria-labelledby="explore-passport-title"
-        className="flex max-h-[min(92vh,820px)] w-full max-w-5xl flex-col overflow-hidden rounded-[1.35rem] border border-white/[0.1] bg-[linear-gradient(165deg,rgba(12,14,24,0.98)_0%,rgba(6,8,16,0.99)_55%,rgba(10,8,22,0.98)_100%)] shadow-[0_32px_100px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.06)]"
+        className="flex max-h-[min(88vh,860px)] w-full max-w-6xl flex-col overflow-hidden rounded-[1.4rem] border border-white/[0.1] bg-[linear-gradient(165deg,rgba(12,15,28,0.98),rgba(6,8,16,0.99))] shadow-[0_32px_100px_rgba(0,0,0,0.75)]"
       >
+        {/* Đầu sổ: người dùng, hạng, tiến độ */}
         <header className="shrink-0 border-b border-white/[0.07] px-5 py-4 sm:px-6">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-ds-accent">
-                <Compass className="h-3 w-3" strokeWidth={1.75} />
-                Sổ thám hiểm 3D
-              </p>
-              <h2 id="explore-passport-title" className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-bold text-white sm:text-[1.65rem]">
-                Hộ chiếu khám phá
+          <div className="flex items-start gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/30 to-violet-500/30 ring-1 ring-white/10">
+              <Compass className="h-6 w-6 text-sky-200" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-sky-300/90">Sổ thám hiểm</p>
+              <h2 id="explore-passport-title" className="truncate font-heading text-xl font-semibold text-white sm:text-2xl">
+                {name}
               </h2>
-              <p className="mt-1 max-w-xl text-[12px] leading-relaxed text-white/50">
-                Kỷ vật hành trình — model 3D, story tour, lịch sử sâu và la bàn sao.
-              </p>
+              <div className="mt-2 flex max-w-md items-center gap-3">
+                <span className="shrink-0 rounded-full bg-amber-300/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200 ring-1 ring-amber-300/30">
+                  {model.rank.name}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <Progress
+                    value={model.total - model.rank.min}
+                    max={(model.nextRank?.min ?? model.total) - model.rank.min || 1}
+                    tone="amber"
+                  />
+                </div>
+                <span className="shrink-0 text-[11px] tabular-nums text-white/50">
+                  {model.nextRank ? `${model.total}/${model.nextRank.min} dấu` : `${model.total} dấu`}
+                </span>
+              </div>
+              {!loggedIn ? (
+                <p className="mt-1.5 text-[11px] text-amber-200/70">Đăng nhập để lưu sổ lên tài khoản và mở trên máy khác.</p>
+              ) : null}
             </div>
             <button
               type="button"
@@ -196,189 +277,266 @@ export function ExplorePassportOverlay({
           </div>
         </header>
 
-        <div className="grid min-h-0 flex-1 lg:grid-cols-[1fr_17.5rem]">
-          <div className="min-h-0 overflow-y-auto px-5 py-4 sm:px-6">
-            <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[linear-gradient(120deg,rgba(49,46,129,0.35)_0%,rgba(15,23,42,0.6)_45%,rgba(6,8,16,0.9)_100%)] p-4 sm:p-5">
-              <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-violet-500/20 blur-3xl" />
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-violet-400/30 bg-[linear-gradient(145deg,rgba(139,92,246,0.35),rgba(59,130,246,0.2))] shadow-[0_0_30px_rgba(139,92,246,0.25)]">
-                  <Globe2 className="h-8 w-8 text-violet-200" strokeWidth={1.25} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <span className="inline-flex rounded-full border border-violet-400/25 bg-violet-500/10 px-2.5 py-0.5 text-[9px] font-medium uppercase tracking-[0.16em] text-violet-200">
-                    Passport ID · {passportId}
+        <div className="grid min-h-0 flex-1 lg:grid-cols-[1fr_19rem]">
+          {/* Bộ sưu tập */}
+          <div className="min-h-0 overflow-y-auto px-4 py-4 sm:px-6">
+            <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist">
+              {tabs.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === t.id}
+                  onClick={() => setTab(t.id)}
+                  className={clsx(
+                    'rounded-xl border px-3 py-2.5 text-left transition',
+                    tab === t.id ? 'border-sky-300/40 bg-sky-400/10' : 'border-white/[0.07] bg-white/[0.02] hover:border-white/15',
+                  )}
+                >
+                  <span className={clsx('block text-xs font-semibold', tab === t.id ? 'text-white' : 'text-white/70')}>{t.label}</span>
+                  <span className="mt-1 block text-[11px] tabular-nums text-white/45">
+                    {t.total ? `${t.found}/${t.total}` : `${t.found} mốc`}
                   </span>
-                  <h3 className="mt-2 font-[family-name:var(--font-heading)] text-xl font-bold text-white">{displayName}</h3>
-                  <p className="mt-1 text-[11px] leading-relaxed text-white/55">
-                    Hệ Mặt Trời nội · Vành Orion · Dải Milky Way — được phép khám phá anomaly cấp {Math.min(12, 1 + Math.floor(summary.counts.total / 8))} và bề mặt hành tinh.
-                  </p>
-                </div>
-              </div>
-              <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
-                {[
-                  { value: summary.counts.discovery, label: 'Model 3D', hint: summary.discoveryCatalogHint ? `/ ~${summary.discoveryCatalogHint}` : '' },
-                  { value: summary.counts.story, label: 'Story tour', hint: `/ ${summary.storyCatalogTotal}` },
-                  { value: historyCount, label: 'Lịch sử sâu', hint: 'beat · site' },
-                ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-xl border border-white/[0.07] bg-black/25 px-3 py-2.5 text-center backdrop-blur-sm"
-                  >
-                    <p className="font-[family-name:var(--font-heading)] text-xl font-bold tabular-nums text-white">
-                      {stat.value}
-                      {stat.hint ? (
-                        <span className="text-sm font-normal text-white/35">{stat.hint}</span>
-                      ) : null}
-                    </p>
-                    <p className="mt-0.5 text-[9px] uppercase tracking-[0.12em] text-white/45">{stat.label}</p>
-                  </div>
-                ))}
-              </div>
-              {!loggedIn ? (
-                <p className="mt-3 text-[10px] text-amber-200/75">Đăng nhập để đồng bộ stamp lên server.</p>
-              ) : null}
-            </section>
+                  {t.total ? (
+                    <span className="mt-1.5 block">
+                      <Progress value={t.found} max={t.total} />
+                    </span>
+                  ) : null}
+                </button>
+              ))}
+            </div>
 
-            {recentDiscoveries.length > 0 ? (
-              <section className="mt-5">
-                <div className="mb-3 flex items-end justify-between gap-2">
-                  <div>
-                    <h3 className="text-sm font-semibold text-white">Khám phá gần đây</h3>
-                    <p className="text-[11px] text-white/40">Những thiên thể bạn vừa mở trong 3D</p>
+            {tab === 'solar'
+              ? model.groups.map((g) => (
+                  <section key={g.id} className="mb-5">
+                    <div className="mb-2 flex items-baseline justify-between">
+                      <h3 className="text-sm font-semibold text-white">{g.label}</h3>
+                      <span className="text-[11px] tabular-nums text-white/45">
+                        {g.found}/{g.items.length}
+                      </span>
+                    </div>
+                    <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-6">
+                      {g.items.map((item) => {
+                        const found = model.discovered.has(item.id)
+                        const vis = entityImage(item.id)
+                        return (
+                          <li key={item.id}>
+                            <button
+                              type="button"
+                              onClick={() => go(buildExploreHref({ view: 'solar', entityId: item.id }))}
+                              title={found ? 'Đã khám phá — bấm để bay tới' : 'Chưa khám phá — bấm để bay tới'}
+                              className={clsx(
+                                'group flex w-full flex-col items-center gap-1.5 rounded-xl border p-2 transition',
+                                found ? 'border-white/10 bg-white/[0.04] hover:border-sky-300/40' : 'border-white/[0.05] bg-white/[0.01] hover:border-white/20',
+                              )}
+                            >
+                              <span
+                                className={clsx(
+                                  'relative h-12 w-12 rounded-full ring-1 ring-white/10 transition sm:h-14 sm:w-14',
+                                  !found && 'opacity-35 grayscale',
+                                )}
+                                style={{
+                                  background: vis.image ? `center / cover no-repeat url(${vis.image})` : vis.gradient,
+                                  boxShadow: found ? `0 0 18px ${vis.accent}44` : undefined,
+                                }}
+                              >
+                                {!found ? (
+                                  <span className="absolute inset-0 flex items-center justify-center text-base font-semibold text-white/80">?</span>
+                                ) : null}
+                              </span>
+                              <span className={clsx('w-full truncate text-center text-[11px]', found ? 'text-white/85' : 'text-white/35')}>
+                                {entityNameVi(item.id)}
+                              </span>
+                            </button>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </section>
+                ))
+              : null}
+
+            {tab === 'sky' ? (
+              <>
+                <section className="mb-5">
+                  <div className="mb-2 flex items-baseline justify-between">
+                    <h3 className="text-sm font-semibold text-white">12 chòm hoàng đạo</h3>
+                    <span className="text-[11px] tabular-nums text-white/45">
+                      {model.zodiacIds.filter((id) => model.sky.has(id)).length}/12
+                    </span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setTab('discovery')}
-                    className="text-[10px] font-medium text-ds-accent hover:underline"
-                  >
-                    Xem tất cả
-                  </button>
-                </div>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {recentDiscoveries.map((stamp) => (
-                    <DiscoveryCard key={stamp.id} stamp={stamp} compact onNavigate={onNavigate} />
+                  <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+                    {model.zodiacIds.map((id) => {
+                      const found = model.sky.has(id)
+                      return (
+                        <li key={id}>
+                          <button
+                            type="button"
+                            onClick={() => go(buildExploreHref({ view: 'sky', targetId: id }))}
+                            className={clsx(
+                              'flex w-full flex-col items-center gap-1 rounded-xl border px-2 py-3 transition',
+                              found ? 'border-sky-300/30 bg-sky-400/10 hover:border-sky-300/60' : 'border-white/[0.05] bg-white/[0.01] hover:border-white/20',
+                            )}
+                          >
+                            <Stars className={clsx('h-5 w-5', found ? 'text-sky-200' : 'text-white/20')} />
+                            <span className={clsx('w-full truncate text-center text-[11px]', found ? 'text-white/85' : 'text-white/35')}>
+                              {constellationName(id)}
+                            </span>
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </section>
+                <section>
+                  <h3 className="mb-2 text-sm font-semibold text-white">Các chòm sao khác</h3>
+                  <ul className="flex flex-wrap gap-1.5">
+                    {model.otherConstellations.map((id) => {
+                      const found = model.sky.has(id)
+                      return (
+                        <li key={id}>
+                          <button
+                            type="button"
+                            onClick={() => go(buildExploreHref({ view: 'sky', targetId: id }))}
+                            className={clsx(
+                              'rounded-full border px-2.5 py-1 text-[11px] transition',
+                              found ? 'border-sky-300/30 bg-sky-400/10 text-sky-100' : 'border-white/[0.06] text-white/35 hover:text-white/70',
+                            )}
+                          >
+                            {constellationName(id)}
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </section>
+              </>
+            ) : null}
+
+            {tab === 'story' ? (
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {NASA_SHOWCASE_STORIES.map((story) => {
+                  const done = model.stories.has(story.id)
+                  const entityId = resolveStoryUnlockEntityId(story)
+                  const vis = entityImage(entityId)
+                  return (
+                    <li key={story.id}>
+                      <button
+                        type="button"
+                        onClick={() => go(buildExploreHref({ view: 'solar', entityId }))}
+                        className="group relative flex w-full items-center gap-3 overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02] p-3 text-left transition hover:border-violet-300/40"
+                      >
+                        <span
+                          className={clsx('h-16 w-16 shrink-0 rounded-full ring-1 ring-white/10', !done && 'opacity-50 grayscale')}
+                          style={{ background: vis.image ? `center / cover no-repeat url(${vis.image})` : vis.gradient }}
+                        />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-semibold text-white">{story.title}</span>
+                          <span className="mt-0.5 block line-clamp-2 text-[11.5px] text-white/50">{story.subtitle}</span>
+                          <span className={clsx('mt-1.5 inline-block text-[11px] font-medium', done ? 'text-emerald-300' : 'text-white/40')}>
+                            {done ? '✓ Đã hoàn thành' : `${story.waypoints?.length ?? 0} chặng · chưa xem`}
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            ) : null}
+
+            {tab === 'history' ? (
+              model.history.length ? (
+                <ul className="grid gap-2 sm:grid-cols-2">
+                  {model.history.map((s) => (
+                    <li key={s.id}>
+                      <button
+                        type="button"
+                        disabled={!s.exploreHref}
+                        onClick={() => s.exploreHref && go(s.exploreHref)}
+                        className="flex w-full items-center gap-3 rounded-xl border border-amber-300/15 bg-amber-400/[0.04] px-3 py-2.5 text-left transition hover:border-amber-300/40"
+                      >
+                        <History className="h-4 w-4 shrink-0 text-amber-200" />
+                        <span className="min-w-0">
+                          <span className="block truncate text-xs font-medium text-white">{s.label}</span>
+                          <span className="block truncate text-[10.5px] text-white/40">{s.subtitle}</span>
+                        </span>
+                      </button>
+                    </li>
                   ))}
-                </div>
+                </ul>
+              ) : (
+                <p className="rounded-xl border border-dashed border-white/10 px-4 py-8 text-center text-sm text-white/45">
+                  Mở Lịch sử Trái Đất trong Hệ Mặt Trời và xem từng giai đoạn để ghi dấu tại đây.
+                </p>
+              )
+            ) : null}
+          </div>
+
+          {/* Huy hiệu + gợi ý */}
+          <aside className="min-h-0 overflow-y-auto border-t border-white/[0.07] bg-black/20 px-4 py-4 lg:border-l lg:border-t-0">
+            {model.suggestions.length ? (
+              <section className="mb-5">
+                <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">Đi đâu tiếp?</h3>
+                <ul className="space-y-2">
+                  {model.suggestions.map((s) => (
+                    <li key={s.id}>
+                      <button
+                        type="button"
+                        onClick={() => go(s.href)}
+                        className="flex w-full items-center gap-3 rounded-xl border border-sky-300/15 bg-sky-400/[0.06] px-3 py-2.5 text-left transition hover:border-sky-300/40"
+                      >
+                        <Navigation className="h-4 w-4 shrink-0 text-sky-300" />
+                        <span className="min-w-0">
+                          <span className="block truncate text-xs font-semibold text-white">{s.label}</span>
+                          <span className="block text-[10.5px] text-white/45">{s.detail}</span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               </section>
             ) : null}
 
-            <section className="mt-5">
-              <div className="mb-3 flex flex-wrap gap-1.5">
-                {TAB_META.map((t) => {
-                  const count = summary.stamps.filter((s) => t.kinds.includes(s.kind)).length
+            <section>
+              <h3 className="mb-2 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
+                Huy hiệu
+                <span className="tabular-nums normal-case tracking-normal text-white/40">
+                  {model.badges.filter((b) => b.value >= b.max).length}/{model.badges.length}
+                </span>
+              </h3>
+              <ul className="grid grid-cols-3 gap-2">
+                {model.badges.map((b) => {
+                  const earned = b.value >= b.max
                   return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => setTab(t.id)}
+                    <li
+                      key={b.id}
+                      title={`${b.name} — ${b.hint} (${Math.min(b.value, b.max)}/${b.max})`}
                       className={clsx(
-                        'rounded-full border px-3 py-1 text-[10px] font-medium transition',
-                        tab === t.id
-                          ? 'border-ds-accent-strong/50 bg-ds-accent-soft/80 text-ds-accent'
-                          : 'border-white/10 text-white/50 hover:border-white/20 hover:text-white/75',
+                        'flex flex-col items-center gap-1 rounded-xl border px-1.5 py-2.5 text-center',
+                        earned ? 'border-amber-300/30 bg-amber-300/[0.07]' : 'border-white/[0.06] bg-white/[0.02]',
                       )}
                     >
-                      {t.label}
-                      <span className="ml-1 tabular-nums text-white/35">{count}</span>
-                    </button>
+                      <span
+                        className={clsx(
+                          'flex h-9 w-9 items-center justify-center rounded-full',
+                          earned ? 'bg-amber-300/20 text-amber-200 ring-1 ring-amber-300/40' : 'bg-white/[0.04] text-white/25',
+                        )}
+                      >
+                        {earned ? <b.icon className="h-4 w-4" /> : <Lock className="h-3.5 w-3.5" />}
+                      </span>
+                      <span className={clsx('text-[10px] font-medium leading-tight', earned ? 'text-white' : 'text-white/45')}>{b.name}</span>
+                      {!earned ? (
+                        <span className="text-[9.5px] tabular-nums text-white/35">
+                          {Math.min(b.value, b.max)}/{b.max}
+                        </span>
+                      ) : (
+                        <Award className="h-3 w-3 text-amber-300" />
+                      )}
+                    </li>
                   )
                 })}
-              </div>
-
-              {tabStamps.length > 0 ? (
-                tab === 'discovery' ? (
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {tabStamps.map((stamp) => (
-                      <DiscoveryCard key={stamp.id} stamp={stamp} onNavigate={onNavigate} />
-                    ))}
-                  </div>
-                ) : (
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {tabStamps.map((stamp) => (
-                      <StampChip key={stamp.id} stamp={stamp} onNavigate={onNavigate} />
-                    ))}
-                  </div>
-                )
-              ) : (
-                <p className="rounded-xl border border-dashed border-white/10 px-4 py-6 text-center text-[11px] text-white/40">
-                  {EMPTY_HINT[tab]}
-                </p>
-              )}
+              </ul>
             </section>
-          </div>
-
-          <aside className="flex min-h-0 flex-col border-t border-white/[0.07] bg-black/20 lg:border-l lg:border-t-0">
-            <div className="shrink-0 border-b border-white/[0.06] px-4 py-3">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70">Visa stamps</h3>
-                <span className="text-[10px] tabular-nums text-white/40">
-                  {storyVisa.filter((s) => s.earned).length} / {storyVisa.length}
-                </span>
-              </div>
-              <p className="mt-0.5 text-[10px] text-white/35">Story tour đã hoàn thành</p>
-            </div>
-            <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
-              <div className="grid grid-cols-2 gap-2.5">
-                {storyVisa.map((story) => (
-                  <button
-                    key={story.id}
-                    type="button"
-                    disabled={!story.earned || !story.exploreHref}
-                    onClick={() => story.exploreHref && onNavigate?.(story.exploreHref)}
-                    className={clsx(
-                      'relative flex flex-col items-center rounded-2xl border px-2 py-3 text-center transition',
-                      story.earned
-                        ? 'border-violet-400/35 bg-[linear-gradient(160deg,rgba(76,29,149,0.45),rgba(30,27,75,0.6))] shadow-[0_0_20px_rgba(139,92,246,0.2)] hover:brightness-110'
-                        : 'border-white/[0.06] bg-white/[0.02] opacity-70',
-                    )}
-                  >
-                    <span
-                      className={clsx(
-                        'flex h-11 w-11 items-center justify-center rounded-full border',
-                        story.earned
-                          ? 'border-violet-300/40 bg-violet-500/25 text-violet-100'
-                          : 'border-white/10 bg-white/[0.04] text-white/25',
-                      )}
-                    >
-                      {story.earned ? (
-                        <BookOpen className="h-5 w-5" strokeWidth={1.5} />
-                      ) : (
-                        <Lock className="h-4 w-4" strokeWidth={1.75} />
-                      )}
-                    </span>
-                    {story.earned ? (
-                      <span className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-sky-500 text-white">
-                        <Check className="h-2.5 w-2.5" strokeWidth={3} />
-                      </span>
-                    ) : null}
-                    <p className="mt-2 line-clamp-2 text-[9px] font-semibold leading-snug text-white">{story.title}</p>
-                    <p className="mt-0.5 line-clamp-1 text-[8px] text-white/40">
-                      {story.earned ? story.subtitle : 'Chưa mở'}
-                    </p>
-                  </button>
-                ))}
-              </div>
-
-              <div className="mt-4 space-y-2 border-t border-white/[0.06] pt-4">
-                <p className="text-[9px] uppercase tracking-[0.14em] text-white/35">Huy hiệu khác</p>
-                {[
-                  { icon: Stars, label: 'La bàn sao', count: summary.counts.sky, color: 'text-sky-300' },
-                  { icon: History, label: 'Beat lịch sử', count: summary.counts.dh_beat, color: 'text-amber-200' },
-                  { icon: Sparkles, label: 'Tổng stamp', count: summary.counts.total, color: 'text-ds-accent' },
-                ].map((row) => (
-                  <div
-                    key={row.label}
-                    className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-2"
-                  >
-                    <span className="inline-flex items-center gap-2 text-[10px] text-white/60">
-                      <row.icon className={clsx('h-3.5 w-3.5', row.color)} strokeWidth={1.75} />
-                      {row.label}
-                    </span>
-                    <span className="text-[11px] font-semibold tabular-nums text-white">{row.count}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
           </aside>
         </div>
       </div>
