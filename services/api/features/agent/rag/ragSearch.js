@@ -23,10 +23,12 @@ function norm(s) {
     .toLowerCase();
 }
 
+const TIME_INTENT_RE =
+  /\b(toi nay|toi mai|dem nay|dem mai|hom nay|ngay mai|tuan nay|tuan sau|thang nay|thang sau|khi nao|luc nao|bao gio|sap toi|sap dien ra|ngay may|may gio)\b/;
+
 /** Đồng nghĩa hay gặp (vector sẽ bắt phần còn lại khi có embedding). */
 const SYNONYMS = [
   ['hố đen', 'lỗ đen'],
-  ['ngôi sao', 'sao'],
   ['dải ngân hà', 'ngân hà'],
   ['vệ tinh tự nhiên', 'mặt trăng'],
   ['sao chổi', 'comet'],
@@ -35,10 +37,15 @@ const SYNONYMS = [
   ['siêu tân tinh', 'supernova'],
 ];
 
-function expandSynonyms(text) {
+/** Thêm từ đồng nghĩa — GIỮ chế độ dấu của câu gốc (thêm từ có dấu vào câu không dấu sẽ đổi cả cách so khớp). */
+function expandSynonyms(text, accented) {
   const t = String(text || '').normalize('NFC').toLowerCase();
+  const probe = accented ? t : norm(t);
+  const form = (w) => (accented ? w : norm(w));
   const extra = [];
-  for (const group of SYNONYMS) if (group.some((w) => t.includes(w))) extra.push(...group.filter((w) => !t.includes(w)));
+  for (const group of SYNONYMS) {
+    if (group.some((w) => probe.includes(form(w)))) extra.push(...group.map(form).filter((w) => !probe.includes(w)));
+  }
   return extra.length ? `${text} ${extra.join(' ')}` : text;
 }
 
@@ -48,8 +55,7 @@ function hasDiacritics(text) {
 }
 
 /** Âm tiết có nghĩa của câu hỏi — giữ dấu nếu người dùng gõ có dấu, ngược lại bỏ dấu (khớp lớp D). */
-function queryTokens(text) {
-  const accented = hasDiacritics(text);
+function queryTokens(text, accented = hasDiacritics(text)) {
   const toks = String(text || '')
     .normalize('NFC')
     .toLowerCase()
@@ -63,8 +69,8 @@ function queryTokens(text) {
 }
 
 /** tsquery OR các âm tiết có nghĩa + cụm 2 âm tiết liền nhau (tiếng Việt ghép từ bằng âm tiết). */
-function buildTsQuery(text) {
-  const toks = queryTokens(text);
+function buildTsQuery(text, accented = hasDiacritics(text)) {
+  const toks = queryTokens(text, accented);
   if (!toks.length) return null;
   const terms = new Set(toks);
   for (let i = 0; i + 1 < toks.length; i += 1) terms.add(`(${toks[i]} <-> ${toks[i + 1]})`);
@@ -92,12 +98,13 @@ async function hybridSearch(text, { limit = 5, sourceTypes = null, boostSourceId
   await ensureSchema();
   const pool = 24;
   const typeFilter = Array.isArray(sourceTypes) && sourceTypes.length ? sourceTypes : null;
-  text = expandSynonyms(text);
-  const ts = buildTsQuery(text);
+  const accented = hasDiacritics(text);
+  text = expandSynonyms(text, accented);
+  const ts = buildTsQuery(text, accented);
 
-  const toks = queryTokens(text);
+  const toks = queryTokens(text, accented);
   // Gõ có dấu → chỉ tính vị trí A/B/C (có dấu); gõ không dấu → chỉ tính lớp D (không dấu).
-  const weightCase = hasDiacritics(text)
+  const weightCase = accented
     ? "CASE w WHEN 'A' THEN 3 WHEN 'B' THEN 2 WHEN 'C' THEN 1 ELSE 0 END"
     : "CASE w WHEN 'D' THEN 1 ELSE 0 END";
   const bigrams = [];
@@ -112,7 +119,7 @@ async function hybridSearch(text, { limit = 5, sourceTypes = null, boostSourceId
              SELECT (SELECT value FROM rag_stats WHERE key = 'n') AS n,
                     (SELECT value FROM rag_stats WHERE key = 'avgdl') AS avgdl
            ), cand AS (
-             SELECT id, tsv, length(tsv) AS dl FROM rag_chunks
+             SELECT id, tsv, length(tsv) AS dl, title, section FROM rag_chunks
              WHERE tsv @@ to_tsquery('simple', $1) AND ($2::text[] IS NULL OR source_type = ANY($2))
              -- Không LIMIT ở đây: từ phổ biến ("sao") khớp gần hết kho, cắt trước khi chấm điểm sẽ bỏ sót đoạn đúng.
            ), tf AS (
@@ -128,10 +135,18 @@ async function hybridSearch(text, { limit = 5, sourceTypes = null, boostSourceId
              GROUP BY tf.id
            )
            SELECT bm.id, bm.s + CASE WHEN $4::text IS NULL THEN 0
-                                     ELSE 6 * ts_rank_cd(c.tsv, to_tsquery('simple', $4)) END AS r
+                                     ELSE 6 * ts_rank_cd(c.tsv, to_tsquery('simple', $4)) END
+                         -- Gõ không dấu: lớp D không biết tiêu đề/mục → thưởng khi khớp tiêu đề/mục đã bỏ dấu.
+                         + CASE WHEN $5::boolean THEN 0 ELSE coalesce(tb.s, 0) END AS r
            FROM bm JOIN cand c ON c.id = bm.id
+           LEFT JOIN LATERAL (
+             SELECT 2 * sum(ln(1 + (p.n - t.df + 0.5) / (t.df + 0.5))) AS s
+             FROM unnest(tsvector_to_array(to_tsvector('simple', rag_norm(c.title || ' ' || c.section)))) w(lex)
+             JOIN rag_terms t ON t.term = w.lex, p
+             WHERE w.lex = ANY($3::text[])
+           ) tb ON true
            ORDER BY r DESC LIMIT ${pool}`,
-          [ts, typeFilter, toks, bigrams.length ? bigrams.join(' | ') : null],
+          [ts, typeFilter, toks, bigrams.length ? bigrams.join(' | ') : null, accented],
         ).then((r) => r.rows).catch((e) => (console.warn('[rag] bm25:', e.message), []))
       : [],
     (async () => {
@@ -148,11 +163,13 @@ async function hybridSearch(text, { limit = 5, sourceTypes = null, boostSourceId
     })().catch((e) => (console.warn('[rag] vector:', e.message), [])),
   ]);
 
+  // Gõ không dấu: vector của câu không dấu kém (lệch nghĩa) → tin từ khóa hơn.
+  const weights = { kw: 1, vec: accented ? 1 : 0.35 };
   const fused = new Map();
   const add = (rows, tag) =>
     rows.forEach((r, i) => {
       const cur = fused.get(r.id) || { id: r.id, score: 0, via: [] };
-      cur.score += 1 / (RRF_K + i + 1);
+      cur.score += weights[tag] / (RRF_K + i + 1);
       cur.via.push(tag);
       fused.set(r.id, cur);
     });
@@ -165,12 +182,15 @@ async function hybridSearch(text, { limit = 5, sourceTypes = null, boostSourceId
     'SELECT id, source_type, source_id, title, section, href, content FROM rag_chunks WHERE id = ANY($1)',
     [ids],
   );
+  // Câu hỏi có ý thời gian ("tối mai", "khi nào"…) → ưu tiên sự kiện thiên văn trong lịch.
+  const timeIntent = TIME_INTENT_RE.test(norm(text));
   const ranked = docs
     .map((d) => {
       const f = fused.get(d.id);
       let score = f.score;
       if (f.via.length === 2) score *= 1.15; // khớp cả từ khóa lẫn ngữ nghĩa
       if (boostSourceId && d.source_id === boostSourceId) score *= 1.25; // bài đang mở
+      if (timeIntent && d.source_type === 'event') score *= 1.8;
       return {
         id: d.id,
         sourceType: d.source_type,
