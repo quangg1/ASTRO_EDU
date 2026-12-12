@@ -233,7 +233,7 @@ export function PlanetLabel({
     <group ref={anchorRef} position={pos}>
       <Html
         distanceFactor={df}
-        style={{ opacity, pointerEvents: nasaHud ? 'none' : interactive ? 'auto' : 'none' }}
+        style={{ opacity, pointerEvents: interactive ? 'auto' : 'none', cursor: interactive ? 'pointer' : undefined }}
       >
         <div
           ref={wrapperRef}
@@ -849,7 +849,7 @@ export function Planet({
 
       {showLabel && (
         <PlanetLabel
-          name={data.name}
+          name={data.nameVi || data.name}
           radius={data.radius * bodyScale}
           visible
           nasaHud={exploreStyleLod}

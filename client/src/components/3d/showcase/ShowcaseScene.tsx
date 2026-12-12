@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useMemo, useState, useEffect, useCallback } from 'react'
+import { ShowcasePanelViewOffset } from './ShowcasePanelViewOffset'
 import { useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls, Stars, PerformanceMonitor } from '@react-three/drei'
 import * as THREE from 'three'
@@ -524,6 +525,8 @@ function ShowcaseSceneContent({
       <Stars radius={260} depth={120} count={9000} factor={3.6} saturation={0.85} fade speed={0.45} />
       <Stars radius={180} depth={70} count={4500} factor={5.2} saturation={1} fade speed={0.65} />
       <Stars radius={360} depth={180} count={12000} factor={2.3} saturation={0.9} fade speed={0.28} />
+
+      <ShowcasePanelViewOffset />
 
       <OrbitControls
         ref={controlsRef}

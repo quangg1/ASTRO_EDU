@@ -121,6 +121,9 @@ export function ShowcaseCameraManager({
 
   const focusKeyRef = useRef<string | null>(null)
   const appliedUrlRef = useRef(false)
+  /** Góc camera trong URL chỉ dùng cho thiên thể mở lúc tải trang (link chia sẻ) — đổi thiên thể thì khung chuẩn. */
+  const urlSphericalAllowedRef = useRef(true)
+  const focusChangesRef = useRef(0)
   const settledKeyEmittedRef = useRef('')
   const phaseRef = useRef<'transitioning' | 'focused' | 'recovering' | 'free' | 'idle'>('transitioning')
   const prevPhaseRef = useRef<'transitioning' | 'focused' | 'recovering' | 'free' | 'idle'>('transitioning')
@@ -156,6 +159,8 @@ export function ShowcaseCameraManager({
     const settleKey = `${activeItemId ?? ''}|${useShowcaseStore.getState().storyTourStepKey}`
     if (focusKeyRef.current !== settleKey) {
       focusKeyRef.current = settleKey
+      focusChangesRef.current += 1
+      if (focusChangesRef.current > 1) urlSphericalAllowedRef.current = false
       settledKeyEmittedRef.current = ''
       appliedUrlRef.current = false
       phaseRef.current = 'transitioning'
@@ -201,7 +206,16 @@ export function ShowcaseCameraManager({
         const isPlanet = aid.startsWith('planet-')
         const isCraft = aid.startsWith('sc-')
         const isComet = aid.startsWith('comet-')
-        wantDist = isPlanet ? 6.8 : isCraft ? craftCameraDistance(aid) : isComet ? 4.0 : 4.8
+        // Hành tinh: khoảng cách theo bán kính (trước đây cố định 6.8 → Sao Mộc / Sao Thiên Vương tràn màn hình).
+        const planetIdx = isPlanet ? planetsData.findIndex((pl) => `planet-${pl.name.toLowerCase()}` === aid) : -1
+        const planetRadius = planetIdx >= 0 ? planetsData[planetIdx]?.radius ?? 0.3 : 0.3
+        wantDist = isPlanet
+          ? THREE.MathUtils.clamp(4.6 + planetRadius * 5.2, 4.2, 20)
+          : isCraft
+            ? craftCameraDistance(aid)
+            : isComet
+              ? 4.0
+              : 4.8
       }
     }
 
@@ -340,6 +354,7 @@ export function ShowcaseCameraManager({
       safeInitial.distance > wantDist * 2.8
     if (
       !appliedUrlRef.current &&
+      (urlSphericalAllowedRef.current || !!tourSpherical) &&
       safeInitial &&
       !urlDistTooWideForFocus &&
       phaseRef.current === 'transitioning'

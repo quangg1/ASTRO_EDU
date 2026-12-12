@@ -104,7 +104,13 @@ export function useExploreShowcaseNav({
       next.delete('beat')
       next.delete('pin')
       // Địa danh thuộc thiên thể cũ — không mang sang thiên thể mới.
-      if (searchParams.get('entity') !== id) next.delete('anchor')
+      if (searchParams.get('entity') !== id) {
+        next.delete('anchor')
+        // Góc / khoảng cách camera của thiên thể cũ — áp cho thiên thể mới sẽ khung sai (Sao Thiên Vương tràn màn hình).
+        next.delete('dist')
+        next.delete('az')
+        next.delete('el')
+      }
 
       const updated = next.toString()
       if (updated === searchParams.toString()) return

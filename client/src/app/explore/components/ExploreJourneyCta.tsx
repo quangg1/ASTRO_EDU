@@ -50,7 +50,7 @@ export function ExploreJourneyCta({
 
   return (
     // md+: đứng bên trái trợ lý Cosmo (Live2D 148 px ở góc phải dưới) thay vì nằm dưới nó.
-    <div className="pointer-events-none fixed bottom-[calc(9.25rem+env(safe-area-inset-bottom))] left-4 right-4 z-[23] sm:left-auto sm:right-5 md:bottom-5 md:right-[10rem] sm:w-[min(22rem,calc(100vw-2rem))]">
+    <div className="pointer-events-none fixed bottom-[calc(9.25rem+env(safe-area-inset-bottom))] left-4 right-4 z-[23] sm:left-auto sm:right-5 md:bottom-[5.25rem] md:right-[10rem] min-[1440px]:bottom-5 sm:w-[min(22rem,calc(100vw-2rem))]">
       <div className="ds-glass-strong ds-hairline pointer-events-auto relative overflow-hidden rounded-2xl p-3.5">
         <div
           aria-hidden

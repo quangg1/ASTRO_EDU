@@ -239,7 +239,8 @@ export function ShowcaseEntityPanel({
         <div className="flex items-center gap-2">
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ds-accent shadow-[0_0_10px_var(--color-accent)]" />
           <p className="min-w-0 flex-1 truncate font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-ds-accent">
-            {formatGroupLabel(item?.group, t)}
+            {/* Danh mục chỉ có ở client → nhãn nhóm hiện sau mount, tránh lệch hydration. */}
+            <span suppressHydrationWarning>{formatGroupLabel(item?.group, t)}</span>
           </p>
           <button
             type="button"

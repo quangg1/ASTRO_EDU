@@ -30,6 +30,7 @@ import {
   type LodCandidate,
 } from '@/features/content3d/showcase/public'
 import { ShowcaseEntityPoints } from '@/components/3d/showcase/ShowcaseEntityPoints'
+import { setMajorBodyScreenPoints } from '@/components/3d/showcase/majorBodyScreenPoints'
 import type { OrbitProximityFade } from '@/components/3d/orbitProximityFade'
 import { hasUsableOrbitalElements } from '@/features/content3d/showcase/lib/mergeShowcaseCatalog'
 import { isResolvableShowcaseAssetUrl } from '@/features/content3d/showcase/lib/showcaseMediaUrl'
@@ -71,6 +72,20 @@ const ENTITY_SIZE_SCALE_KM = (BASE_AU * SIZE_DISTANCE_RATIO_KM) / AU_IN_KM
 const showcaseIdForSolarPlanetName = getShowcasePlanetIdByName
 
 /** Có diffuse CDN / texture tĩnh hoặc model — tránh vẽ “chấm rỗng” không có media. */
+/** Tên tiếng Việt cho nhãn 3D (thiên thể chính); thiên thể khác giữ tên gốc. */
+const NAME_VI_BY_EN: Record<string, string> = {
+  Sun: 'Mặt Trời',
+  Moon: 'Mặt Trăng',
+  Luna: 'Mặt Trăng',
+  Pluto: 'Diêm Vương',
+  Ceres: 'Ceres',
+  ...Object.fromEntries(planetsData.map((p) => [p.name, p.nameVi])),
+}
+
+function entityLabelVi(name: string): string {
+  return NAME_VI_BY_EN[name] ?? name
+}
+
 function hasRenderableShowcaseMedia(e: ShowcaseOrbitEntity): boolean {
   const r = String(e.remoteTextureUrl || '').trim()
   if (isResolvableShowcaseAssetUrl(r)) return true
@@ -487,6 +502,7 @@ export function ShowcaseEntityLayer({
     labelCollisionRef.current.points = []
     const ctx = { camera: cam, width: viewportSize.width, height: viewportSize.height, frustum: frustumRef.current }
     registry.forEach((update) => update(ctx))
+    setMajorBodyScreenPoints(labelCollisionRef.current.points)
   })
 
   const visibleEntities = useMemo(() => {
@@ -756,7 +772,11 @@ function ShowcaseEntityNametag({
       <div ref={wrapperRef}>
       <div
         ref={divRef}
-        className="select-none whitespace-nowrap font-normal uppercase tracking-[0.12em] pointer-events-none inline-flex items-center gap-1"
+        role={onSelect ? 'button' : undefined}
+        onClick={onSelect ? (e) => { e.stopPropagation(); onSelect() } : undefined}
+        onPointerDown={(e) => e.stopPropagation()}
+        title={onSelect ? `Xem ${label}` : undefined}
+        className={`select-none whitespace-nowrap font-normal uppercase tracking-[0.12em] inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 ${onSelect ? 'pointer-events-auto cursor-pointer transition-colors hover:bg-white/10' : 'pointer-events-none'}`}
         style={{
           fontSize: 11,
           letterSpacing: '0.12em',
@@ -1060,7 +1080,7 @@ function ShowcaseEntityRow({
             <OrbitPath
               data={{
                 name: entity.name,
-                nameVi: entity.name,
+                nameVi: entityLabelVi(entity.name),
                 explorerBlurb: '',
                 texture: '',
                 radius: 0.01,
@@ -1124,7 +1144,7 @@ function ShowcaseEntityRow({
         {showLabel ? (
         <ShowcaseEntityNametag
           anchorRef={anchorRef}
-          label={entity.name.toUpperCase()}
+          label={entityLabelVi(entity.name).toLocaleUpperCase('vi')}
           active={active}
           activeItemId={activeItemId}
           meshLift={nametagLift}

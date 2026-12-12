@@ -1,5 +1,6 @@
 'use client'
 
+import { isNearMajorBody } from './majorBodyScreenPoints'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
@@ -238,6 +239,8 @@ export function SmallBodyLayer({ planets, dimmed = false }: { planets: PlanetKno
       if (!d0 || !d) return
       if (Math.hypot(ev.clientX - d0.x, ev.clientY - d0.y) > 5 || performance.now() - d0.t > 500) return
       const rect = el.getBoundingClientRect()
+      // Bấm gần hành tinh / vệ tinh có nhãn → nhường cho thiên thể đó (không chọn nhầm tiểu hành tinh).
+      if (isNearMajorBody(ev.clientX - rect.left, ev.clientY - rect.top)) return
       const hit = pickSmallBody(
         d,
         camera,
@@ -312,7 +315,7 @@ export function pickSmallBody(
   py: number,
   width: number,
   height: number,
-  maxPx = 8,
+  maxPx = 6,
 ): number | null {
   const days = smallBodyDaysSinceEpoch(d.meta, getSimTimeMs())
   camera.updateMatrixWorld()
