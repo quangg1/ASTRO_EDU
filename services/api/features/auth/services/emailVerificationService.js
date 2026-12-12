@@ -93,7 +93,9 @@ async function verifyEmailCode({ email, code }) {
     throw new AppError(404, 'USER_NOT_FOUND', 'Không tìm thấy đăng ký với email này.');
   }
   if (user.emailVerified === true) {
-    return { user, alreadyVerified: true };
+    // Không bao giờ cấp phiên khi chưa kiểm tra mã: trước đây nhánh này trả user ngay,
+    // nên chỉ cần biết email đã xác nhận là đăng nhập được vào tài khoản đó.
+    throw new AppError(409, 'ALREADY_VERIFIED', 'Email này đã được xác nhận — hãy đăng nhập.');
   }
   if (!user.emailVerificationCodeHash || !user.emailVerificationExpires) {
     throw new AppError(400, 'NO_PENDING_CODE', 'Chưa có mã xác nhận — gửi lại mã.');
