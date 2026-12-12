@@ -232,6 +232,10 @@ export function getProceduralBodyMaterial(spec: ProceduralBodySpec): THREE.MeshS
     color,
     roughness: icy ? 0.75 : 0.95,
     metalness: spec.kind === 'm-type' ? 0.35 : 0.02,
+    // Ánh sáng nền nhẹ (như các thiên thể có ảnh thật, emissive 0.38): phía đêm không đen kịt —
+    // trước đây vệ tinh như Ariel trông như bị "cắt" một nửa khi nằm trước hành tinh mẹ.
+    emissive: new THREE.Color(color),
+    emissiveIntensity: icy ? 0.2 : 0.16,
   })
   const uniforms = {
     uPbSeed: { value: spec.seed },

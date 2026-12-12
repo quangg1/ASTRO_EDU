@@ -1,7 +1,8 @@
 'use client'
 
 import type { MeshProps } from '@react-three/fiber'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { applyNoDataMapFill, noDataFillColor } from './noDataMapFill'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   getProceduralBodyGeometry,
   getProceduralBodyMaterial,
@@ -145,6 +146,17 @@ export function ShowcaseDiffuseGlobe({
   const radius = sphereRadius
   const entityId = String(entity.id || '').trim()
 
+  // Bản đồ NASA chỉ chụp được một phần (vệ tinh Sao Thiên Vương): lấp vùng đen "không có dữ liệu".
+  const noDataFill = noDataFillColor(entityId, entity.texturePath, entity.remoteTextureUrl)
+  const noDataRef = useCallback(
+    (m: THREE.MeshPhongMaterial | null) => {
+      if (!m || !noDataFill || m.userData.noDataFill === noDataFill) return
+      m.userData.noDataFill = noDataFill
+      applyNoDataMapFill(m, noDataFill, THREE.Color)
+    },
+    [noDataFill],
+  )
+
   /**
    * Thiên thể sinh bằng thuật toán khi chưa có ảnh: vật không có ảnh thật thì dùng mãi (khối méo
    * nếu nhỏ), vật có ảnh thì dùng bản cầu làm "ảnh giữ chỗ" trong lúc tải.
@@ -246,6 +258,7 @@ export function ShowcaseDiffuseGlobe({
         <sphereGeometry args={[radius, 96, 88]} />
         {bundle.map || bundle.normalMap || bundle.specularMap ? (
           <meshPhongMaterial
+            ref={noDataRef}
             map={hiMap || bundle.map || undefined}
             normalMap={bundle.normalMap || undefined}
             specularMap={bundle.specularMap || undefined}

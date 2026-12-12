@@ -201,16 +201,20 @@ export function useExplorePage() {
     mode.solarOverviewActive ? '' : mode.showcaseActiveItemId,
   )
 
+  // Quỹ đạo chưa mở bằng gem bị ẩn — nhưng thiên thể đang chọn (từ Danh mục, link, panel) và hệ hành tinh
+  // của nó luôn được vẽ tạm. Trước đây chỉ story tour được mở rộng → người đã đăng nhập chọn vệ tinh/tàu
+  // chưa mở khóa (vd. Miranda) thì cảnh trống trơn, camera không có gì để bay tới.
+  const focusEntityId = mode.solarOverviewActive ? null : mode.showcaseActiveItemId
   const visibleOrbitEntities = useMemo(() => {
     const gated = showcaseGamification.filterOrbits(catalog.mergedOrbitEntities)
-    if (!storyTourAllowOrbitIds.length) return gated
+    if (!focusEntityId && !storyTourAllowOrbitIds.length) return gated
     return expandVisibleOrbitEntitiesForFocus(
       catalog.mergedOrbitEntities,
       gated,
-      null,
+      focusEntityId,
       storyTourAllowOrbitIds,
     )
-  }, [catalog.mergedOrbitEntities, showcaseGamification, storyTourAllowOrbitIds])
+  }, [catalog.mergedOrbitEntities, showcaseGamification, storyTourAllowOrbitIds, focusEntityId])
 
   const nav = useExploreShowcaseNav({
     pathname: mode.pathname,
