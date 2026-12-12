@@ -170,6 +170,53 @@ export function useLandscapePanoramaTexture(landscapePath?: string): {
   return state
 }
 
+/**
+ * Bản đồ che khuất của phong cảnh (kênh alpha thu nhỏ 512×256): biết một hướng nhìn có bị
+ * nhà / cây / núi che không — để ẩn nhãn và không cho chọn sao nằm sau vật cản.
+ * Ánh xạ giống shader LandscapePlane: az = atan(x, -z), u = az/2π + 0.5 + azRot/2π, v = 0.5 + alt/π.
+ */
+export function useLandscapeOcclusion(
+  texture: THREE.Texture | null,
+  azRotDeg = 0,
+): ((dir: readonly [number, number, number] | number[]) => boolean) | null {
+  const [mask, setMask] = useState<{ data: Uint8ClampedArray; w: number; h: number } | null>(null)
+  useEffect(() => {
+    setMask(null)
+    const img = texture?.image as CanvasImageSource | undefined
+    if (!img || typeof document === 'undefined') return
+    try {
+      const w = 512
+      const h = 256
+      const canvas = document.createElement('canvas')
+      canvas.width = w
+      canvas.height = h
+      const ctx = canvas.getContext('2d', { willReadFrequently: true })
+      if (!ctx) return
+      ctx.drawImage(img, 0, 0, w, h)
+      setMask({ data: ctx.getImageData(0, 0, w, h).data, w, h })
+    } catch {
+      // Ảnh khác nguồn không đọc được điểm ảnh → bỏ qua che khuất (vẫn vẽ phong cảnh bình thường).
+    }
+  }, [texture])
+
+  return useMemo(() => {
+    if (!mask) return null
+    const azRot = (azRotDeg * Math.PI) / 180
+    return (dir) => {
+      const y = Math.max(-1, Math.min(1, dir[1]))
+      const alt = Math.asin(y)
+      if (alt < 0) return false
+      const az = Math.atan2(dir[0], -dir[2])
+      let u = az / (2 * Math.PI) + 0.5 + azRot / (2 * Math.PI)
+      u -= Math.floor(u)
+      const v = 0.5 + alt / Math.PI
+      const px = Math.min(mask.w - 1, Math.floor(u * mask.w))
+      const py = Math.min(mask.h - 1, Math.max(0, Math.floor((1 - v) * mask.h)))
+      return mask.data[(py * mask.w + px) * 4 + 3] > 140
+    }
+  }, [mask, azRotDeg])
+}
+
 /** Ưu tiên HIP (~9k sao); fallback ALL_STARS nếu chưa fetch xong. */
 function resolveStarCatalog(catalogOverride?: CatalogStar[] | null): CatalogStar[] {
   if (catalogOverride && catalogOverride.length > 0) return catalogOverride

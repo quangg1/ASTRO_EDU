@@ -67,6 +67,38 @@ export function keepGroundConnected(alpha, W, H) {
   return removed
 }
 
+/**
+ * "Loang màu" chống viền: điểm ảnh trời (trong suốt / bán trong suốt ở mép) vẫn mang màu trời xanh,
+ * nên khi GPU lọc song tuyến hoặc thu nhỏ (mipmap) ở xa, màu xanh hòa vào mép đất thành viền/vệt xanh
+ * dọc chân trời. Mỗi cột: phủ màu của điểm đất đục cao nhất lên mọi điểm phía trên nó.
+ */
+export function bleedGroundColor(data, W, H) {
+  const horizon = Math.round(H / 2)
+  let changed = 0
+  for (let x = 0; x < W; x += 1) {
+    let top = -1
+    for (let y = 0; y < H; y += 1) {
+      if (data[(y * W + x) * 4 + 3] >= 200) {
+        top = y
+        break
+      }
+    }
+    if (top < 0) top = horizon
+    const t = (top * W + x) * 4
+    const r = data[t], g = data[t + 1], b = data[t + 2]
+    for (let y = 0; y < top; y += 1) {
+      const i = (y * W + x) * 4
+      if (data[i] !== r || data[i + 1] !== g || data[i + 2] !== b) {
+        data[i] = r
+        data[i + 1] = g
+        data[i + 2] = b
+        changed += 1
+      }
+    }
+  }
+  return changed
+}
+
 async function cleanFile(file) {
   const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
   const W = info.width
@@ -74,17 +106,18 @@ async function cleanFile(file) {
   const alpha = new Uint8Array(W * H)
   for (let i = 0; i < W * H; i += 1) alpha[i] = data[i * 4 + 3]
   const removed = keepGroundConnected(alpha, W, H)
-  if (!removed) {
+  for (let i = 0; i < W * H; i += 1) data[i * 4 + 3] = alpha[i]
+  const bled = bleedGroundColor(data, W, H)
+  if (!removed && !bled) {
     console.log(`${path.basename(file)}: sạch, không đổi`)
     return
   }
-  for (let i = 0; i < W * H; i += 1) data[i * 4 + 3] = alpha[i]
   const tmp = `${file}.tmp.webp`
   await sharp(data, { raw: { width: W, height: H, channels: 4 } })
     .webp({ quality: 86, alphaQuality: 90, effort: 5 })
     .toFile(tmp)
   fs.renameSync(tmp, file)
-  console.log(`${path.basename(file)}: xóa ${removed} điểm ảnh lơ lửng`)
+  console.log(`${path.basename(file)}: xóa ${removed} điểm ảnh lơ lửng, loang màu ${bled} điểm`)
 }
 
 const files = process.argv.slice(2)

@@ -47,6 +47,7 @@ import { useHipBrightCatalog } from '@/features/explore/hooks/useHipBrightCatalo
 import {
 
   useLandscapePanoramaTexture,
+  useLandscapeOcclusion,
 
   useCatalogStarGeometry,
 
@@ -185,10 +186,16 @@ function FisheyeSky({
   onFovChange,
   allowPickBelow,
   atmosphereOff,
+  landscapePack,
+  landscapeTex,
+  landscapeLoaded,
 }: Props & {
   onFovChange: (fovDeg: number) => void
   allowPickBelow: boolean
   atmosphereOff: boolean
+  landscapePack: ReturnType<typeof resolveSkyLandscapeForSite>
+  landscapeTex: THREE.Texture | null
+  landscapeLoaded: boolean
 
 
   hipCatalog: ReturnType<typeof useHipBrightCatalog>['stars']
@@ -238,9 +245,6 @@ function FisheyeSky({
 
   const milkyWay = useMilkyWayTexture()
 
-  // Phong cảnh theo nơi ngắm (phố, núi, sa mạc, biển, tuyết).
-  const landscapePack = useMemo(() => resolveSkyLandscapeForSite(observer.siteId), [observer.siteId])
-  const { texture: landscapeTex, loaded: landscapeLoaded } = useLandscapePanoramaTexture(landscapePack.path)
 
   const { gl } = useThree()
 
@@ -467,7 +471,6 @@ function FisheyeSky({
           sun={realSun}
           cloudCoverPct={cloudCoverPct}
           active={focusTargetId === 'planet-sun'}
-          onClick={() => onSkyScenePick('planet-sun')}
         />
       ) : null}
 
@@ -543,7 +546,6 @@ function FisheyeSky({
             sunAltDeg={sunSky.altDeg}
             moonPhase={moonPhase}
             active={focusTargetId === 'planet-moon'}
-            onClick={() => onSkyScenePick('planet-moon')}
           />
         )
       })() : null}
@@ -565,14 +567,12 @@ function FisheyeSky({
               size={glow * 1.5}
               color={color}
               opacity={(isActive ? 0.65 : 0.35) * op}
-              onClick={() => onSkyScenePick(id)}
             />
             <StereographicBillboard
               position={pos}
               size={glow}
               color={color}
               opacity={(isActive ? 0.98 : 0.82) * op}
-              onClick={() => onSkyScenePick(id)}
             />
           </group>
         )
@@ -606,6 +606,11 @@ const CARDINALS: Array<{ id: string; text: string; azDeg: number }> = [
 
 export function SkyPlanetariumScene(props: Props) {
   const [atmosphereOff, setAtmosphereOff] = useState(false)
+  // Phong cảnh theo nơi ngắm (phố, núi, sa mạc, biển, tuyết) — tải ở đây để cả cảnh 3D lẫn nhãn/chạm dùng chung.
+  const landscapePack = useMemo(() => resolveSkyLandscapeForSite(props.observer.siteId), [props.observer.siteId])
+  const { texture: landscapeTex, loaded: landscapeLoaded } = useLandscapePanoramaTexture(landscapePack.path)
+  /** Hướng nhìn bị nhà/cây/núi che → ẩn nhãn, không cho chọn. */
+  const isOccludedByLandscape = useLandscapeOcclusion(landscapeLoaded ? landscapeTex : null, landscapePack.angleRotateZDeg)
   const realSunOuter = useMemo(() => computeSunSkyState(props.observer), [props.observer])
   const sunSky = useMemo(() => effectiveSunSky(realSunOuter, atmosphereOff), [realSunOuter, atmosphereOff])
   const isDaylight = realSunOuter.dayFactor > 0.5
@@ -666,12 +671,18 @@ export function SkyPlanetariumScene(props: Props) {
     const sunAlt = sunBody ? equatorialToHorizontal(sunBody.raDeg, sunBody.decDeg, props.observer).altDeg : -90
     const moonAlt = moonBody ? equatorialToHorizontal(moonBody.raDeg, moonBody.decDeg, props.observer).altDeg : -90
 
+    // Mặt Trời: chọn qua cùng bộ xử lý chạm (phân biệt kéo / nhấp). Trước đây đĩa Mặt Trời là một mặt
+    // phẳng phủ cả màn hình gắn onClick → ban ngày nhấp/kéo ở đâu cũng chọn Mặt Trời, chòm sao mất focus.
+    if (sunBody && sunAlt > 0.5) {
+      push({ id: 'planet-sun', dir: equatorialToSceneVector(sunBody.raDeg, sunBody.decDeg, props.observer), hitRadiusPx: 36, mag: -26 })
+    }
+
     // Hành tinh / Mặt Trăng — vùng chạm rộng hơn.
     for (const b of props.ephemerisBodies) {
       if (b.id === 'planet-sun') continue
       const dir = equatorialToSceneVector(b.raDeg, b.decDeg, props.observer)
       if (b.id === 'planet-moon') {
-        if (useStarryWorldSky(sunSky) && shouldShowMoonDisk(sunAlt, moonAlt)) push({ id: b.id, dir, hitRadiusPx: 30, mag: -11 })
+        if (shouldShowMoonDisk(sunAlt, moonAlt)) push({ id: b.id, dir, hitRadiusPx: 30, mag: -11 })
         continue
       }
       const mag = SOLAR_VISUAL_MAG[b.id] ?? 0
@@ -930,14 +941,24 @@ export function SkyPlanetariumScene(props: Props) {
   const groundReveal = viewNadirLookAmount(view)
   const allowBelowHorizon = !!props.constellationTargetId || groundReveal > 0.3
 
+  // Không chọn được sao / hành tinh nằm sau nhà, cây, núi (chạm vào đó là chạm vào vật cản).
+  const pickableCandidates = useMemo(
+    () => (isOccludedByLandscape ? pickCandidates.filter((c) => !isOccludedByLandscape(c.dir)) : pickCandidates),
+    [pickCandidates, isOccludedByLandscape],
+  )
+
   const screenLabels = useMemo(() => {
     // Mặt đất còn đục: dưới chân trời chỉ hiện nhãn của chòm đang ghim (không dán chữ lên ảnh đất).
     const seeThrough = groundReveal > 0.3
     const visible = seeThrough
       ? labelCandidates
       : labelCandidates.filter((c) => c.altDeg == null || c.altDeg >= 0 || c.pinned || c.forceShow && c.altDeg > -1)
-    return layoutSkyLabels(visible, view, fovDeg, aspect, allowBelowHorizon)
-  }, [labelCandidates, view, fovDeg, aspect, allowBelowHorizon, groundReveal])
+    // Nhãn của vật nằm sau nhà / cây / núi thì ẩn (trừ hướng Đông Tây Nam Bắc và đối tượng đang chọn).
+    const unblocked = isOccludedByLandscape
+      ? visible.filter((c) => c.emphasis === 'cardinal' || c.selected || !isOccludedByLandscape(c.dir))
+      : visible
+    return layoutSkyLabels(unblocked, view, fovDeg, aspect, allowBelowHorizon)
+  }, [labelCandidates, view, fovDeg, aspect, allowBelowHorizon, groundReveal, isOccludedByLandscape])
 
   const selectionRing = useMemo((): {
     dir: [number, number, number]
@@ -1040,10 +1061,13 @@ export function SkyPlanetariumScene(props: Props) {
           <StereographicProvider view={view} fovDeg={fovDeg}>
             <FisheyeSky
               {...props}
+              landscapePack={landscapePack}
+              landscapeTex={landscapeTex}
+              landscapeLoaded={landscapeLoaded}
               hipCatalog={hipCatalog}
               onViewChange={setView}
               view={view}
-              pickCandidates={pickCandidates}
+              pickCandidates={pickableCandidates}
               fovDeg={fovDeg}
               starfield={starfield}
               labeled={catalogLabeled}

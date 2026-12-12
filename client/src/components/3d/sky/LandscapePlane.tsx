@@ -93,7 +93,11 @@ export function LandscapePlane({ texture, pack, view, sun, constellationActive =
             float v = 0.5 + alt / PI;
 
             vec4 tex = texture2D(uMap, vec2(u, v));
-            float alpha = tex.a * discEdgeFade(vNdc) * uGroundOpacity;
+            // Nhà, cây, núi phía trên chân trời là vật cản thật — luôn gần như đục (che sao như ngoài trời).
+            // Chỉ phần đất dưới chân trời mới mờ đi khi nhìn xuống / khi đang xem chòm sao dưới chân trời.
+            float aboveOp = max(uGroundOpacity, 0.92);
+            float groundOp = mix(uGroundOpacity, aboveOp, smoothstep(-0.002, 0.012, alt));
+            float alpha = tex.a * discEdgeFade(vNdc) * groundOp;
             // Dưới chân trời luôn còn một lớp màu đất rất nhẹ — biết mình đang "nhìn xuyên đất".
             float below = 1.0 - smoothstep(-0.004, 0.006, alt);
             // "Kính màu đất": đậm sát chân trời, nhạt dần về thiên để; thêm dải sương mỏng ở chân trời.
@@ -104,9 +108,13 @@ export function LandscapePlane({ texture, pack, view, sun, constellationActive =
             if (alpha + tintA < 0.003) discard;
             float dim = 0.5 + 0.5 * uGroundOpacity;
             // Đêm: mắt đã quen bóng tối — vẫn thấy dáng núi, cây; trăng càng tròn càng sáng.
-            float dayBoost = mix(0.95 + 1.6 * uMoon, 2.85, uDay);
-            float dayLift = mix(0.0, 0.14, uDay);
+            // Ban ngày: tổng hệ số ~1,1 (trước ~1,8 + nâng 0,14 → nước, trời phản chiếu cháy thành xanh lơ/trắng).
+            float dayBoost = mix(0.95 + 1.6 * uMoon, 1.1 / max(uDim, 0.3), uDay);
+            float dayLift = mix(0.0, 0.03, uDay);
             vec3 rgb = tex.rgb * uDim * dim * dayBoost + vec3(dayLift);
+            // Nén vùng sáng nhưng giữ sắc màu: không để một kênh chạm trần làm lệch màu.
+            float peak = max(max(rgb.r, rgb.g), rgb.b);
+            rgb *= peak > 0.9 ? (0.9 + 0.1 * (1.0 - exp(-(peak - 0.9) * 4.0))) / peak : 1.0;
             rgb = mix(rgb, pow(max(rgb, vec3(0.0)), vec3(0.82)), uDay * 0.65);
             // Đêm: ánh xanh lạnh (thị giác ban đêm) thay vì tắt màu; không bao giờ đen kịt.
             rgb *= mix(vec3(0.62, 0.70, 0.95), vec3(1.04, 1.06, 1.1), uDay);
