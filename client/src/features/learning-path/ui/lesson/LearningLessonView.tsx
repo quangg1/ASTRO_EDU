@@ -16,6 +16,8 @@ import { DEPTH_META, getLessonNeighbors, getLessonById } from '@/features/learni
 import { RelatedRail, lpLessonUrn } from '@/features/graph/public'
 import type { LessonSection } from '@/features/courses/public'
 import { LessonArticle } from './LessonArticle'
+import { LessonSideRail } from './LessonSideRail'
+import { LessonTocMobile, LessonTocRail } from './LessonToc'
 import { buildArticleBlocks, buildArticleOutline, buildArticleStats } from './lessonArticleModel'
 import {
   flushLearningPathBehavior,
@@ -611,7 +613,7 @@ export function LearningLessonView({
 
   return (
     <AgentPageProvider value={agentPageValue}>
-    <div className="relative z-10 w-full overflow-x-hidden text-ds-text">
+    <div className="relative z-10 w-full overflow-x-clip text-ds-text">
       <div
         className="pointer-events-none fixed inset-0 opacity-60"
         style={{
@@ -635,46 +637,16 @@ export function LearningLessonView({
         className="relative z-10 mx-auto w-full max-w-[80rem] px-5 pb-24 pt-20 sm:px-8 transition-[margin] duration-300"
         style={isConceptPanelOpen ? { marginRight: `${panelWidth + 40}px` } : undefined}
       >
-        <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10 xl:gap-14">
+        <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[13rem_minmax(0,1fr)_15rem] xl:gap-12">
           {/* Mục lục — chỉ các mục chữ, vạch sáng ở mục đang đọc */}
           <aside className="hidden lg:block">
-            <div ref={tocListRef} className="sticky top-24 max-h-[calc(100vh-7.5rem)] overflow-y-auto pb-6 pr-2">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-slate-500">Trong bài này</p>
-              <ol className="mt-3 border-l border-white/10">
-                {sectionNavItems.map((item) => {
-                  const active = activeSectionId === item.id
-                  return (
-                    <li key={item.id}>
-                      <button
-                        data-toc-id={item.id}
-                        type="button"
-                        onClick={() => document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                        className={`-ml-px flex w-full gap-2 border-l-2 py-1.5 pl-3 pr-1 text-left text-[13px] leading-snug transition-colors ${
-                          active
-                            ? 'border-sky-300 text-slate-100'
-                            : 'border-transparent text-slate-400 hover:border-white/25 hover:text-slate-200'
-                        }`}
-                      >
-                        {item.no ? (
-                          <span className={`font-mono text-[11px] tabular-nums ${active ? 'text-sky-300' : 'text-slate-500'}`}>
-                            {item.no}
-                          </span>
-                        ) : null}
-                        <span className="line-clamp-2">{item.title}</span>
-                      </button>
-                    </li>
-                  )
-                })}
-              </ol>
-              <div className="mt-6 pl-3.5">
-                <div className="h-[3px] overflow-hidden rounded-full bg-white/[0.08]">
-                  <div className="h-full rounded-full bg-sky-300/80 transition-[width] duration-200" style={{ width: `${readingProgress}%` }} />
-                </div>
-                <p className="mt-2 font-mono text-[11px] tabular-nums text-slate-500">
-                  Đã đọc {readingProgress}% · {articleStats.minutes} phút
-                </p>
-              </div>
-            </div>
+            <LessonTocRail
+              items={sectionNavItems}
+              activeId={activeSectionId}
+              progress={readingProgress}
+              minutes={articleStats.minutes}
+              listRef={tocListRef}
+            />
           </aside>
 
           <div className="min-w-0">
@@ -814,6 +786,48 @@ export function LearningLessonView({
               )}
 
               <div className="mt-16" />
+              <section className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 font-sans">
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-slate-500">Kết thúc bài</p>
+                <p className="mt-2 font-serif text-[1.35rem] leading-snug text-slate-100">
+                  {mastered
+                    ? 'Bạn đã nắm bài này.'
+                    : done
+                      ? recallGateActive
+                        ? 'Đã đọc xong — làm kiểm tra nhanh để ghi nhận “Đã nắm”.'
+                        : 'Bạn đã đọc xong bài này.'
+                      : 'Đọc xong rồi? Đánh dấu để lưu tiến độ.'}
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={toggle}
+                    className={`inline-flex h-10 items-center gap-2 rounded-full px-5 text-[13.5px] font-medium transition ${
+                      done
+                        ? 'border border-emerald-400/40 bg-emerald-400/10 text-emerald-200 hover:bg-emerald-400/15'
+                        : 'bg-sky-200 text-slate-900 hover:bg-white'
+                    }`}
+                  >
+                    {done ? '✓ Đã đọc xong' : 'Đánh dấu đã đọc xong'}
+                  </button>
+                  {recallGateActive && !mastered ? (
+                    <button
+                      type="button"
+                      onClick={openRecallQuiz}
+                      className="inline-flex h-10 items-center rounded-full border border-violet-300/40 bg-violet-400/10 px-5 text-[13.5px] font-medium text-violet-100 hover:bg-violet-400/20"
+                    >
+                      Kiểm tra nhanh
+                    </button>
+                  ) : null}
+                  <Link
+                    href={`/tutorial/${displayModule.id}/${displayNode.id}`}
+                    className="inline-flex h-10 items-center rounded-full px-4 text-[13.5px] text-slate-400 hover:bg-white/5 hover:text-slate-200"
+                  >
+                    Về chủ đề {displayNode.titleVi}
+                  </Link>
+                </div>
+              </section>
+
+              <div className="h-10" />
 
         {tooltip && conceptMap.get(tooltip.id) && (
           <div
@@ -843,7 +857,7 @@ export function LearningLessonView({
         />
 
         {linkedConcepts.length > 0 && (
-          <aside className="mb-8 rounded-2xl border border-ds-accent-strong bg-ds-overlay p-4">
+          <aside className="mb-8 rounded-2xl border border-white/10 bg-white/[0.02] p-4 xl:hidden">
             <h3 className="text-sm font-semibold text-ds-text mb-2">Khái niệm trong bài</h3>
             <div className="flex flex-wrap gap-2">
               {linkedConcepts.map((c) => (
@@ -875,35 +889,6 @@ export function LearningLessonView({
           </aside>
         )}
 
-        <div className="flex flex-wrap gap-3 mb-12">
-          <button
-            type="button"
-            onClick={toggle}
-            className={`rounded-xl px-4 py-2.5 text-sm font-medium transition-all ${
-              done
-                ? 'bg-emerald-600/30 border border-emerald-500/50 text-emerald-200'
-                : 'bg-white/5 border border-ds-border-strong text-slate-200 hover:bg-white/10'
-            }`}
-          >
-            {done ? '✓ Đã hoàn thành bài này' : 'Đánh dấu đã học xong bài này'}
-          </button>
-          {recallGateActive && !mastered ? (
-            <button
-              type="button"
-              onClick={openRecallQuiz}
-              className="rounded-xl border border-violet-400/40 bg-gradient-to-r from-violet-600/80 to-fuchsia-600/60 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(139,92,246,0.2)] hover:from-violet-500 hover:to-fuchsia-500"
-            >
-              {done ? 'Làm kiểm tra nhanh' : 'Học xong → kiểm tra'}
-            </button>
-          ) : null}
-          <Link
-            href={`/tutorial/${displayModule.id}/${displayNode.id}`}
-            className="rounded-xl px-4 py-2.5 text-sm border border-ds-border text-ds-muted hover:text-white hover:bg-white/5"
-          >
-            ← Về danh sách chủ đề
-          </Link>
-        </div>
-
         {(done || mastered) && !(recallGateActive && !mastered) ? (
           <LessonNextStepPanel lessonId={lesson.id} lessonTitle={lesson.titleVi || lesson.title} />
         ) : null}
@@ -915,21 +900,21 @@ export function LearningLessonView({
           className="mb-10 rounded-2xl border border-ds-border bg-ds-surface/30 p-4 sm:p-5"
         />
 
-        <nav className="flex flex-col sm:flex-row gap-4 sm:justify-between">
+        <nav aria-label="Bài trước và bài tiếp" className="mt-4 grid gap-3 border-t border-white/10 pt-8 sm:grid-cols-2">
           {prev ? (
             <Link
               href={`/tutorial/${prev.moduleId}/${prev.nodeId}/${encodeURIComponent(prev.lesson.id)}`}
-              className="group flex-1 rounded-xl border border-ds-border bg-ds-surface/40 px-4 py-3 hover:border-ds-border-strong hover:bg-ds-surface/50 transition-all"
+              className="group rounded-xl border border-white/10 px-5 py-4 transition-colors hover:border-white/25 hover:bg-white/[0.03]"
             >
               <span className="text-[10px] uppercase tracking-wider text-ds-subtle flex items-center gap-1">
                 <ChevronLeft className="w-3.5 h-3.5" /> Bài trước
               </span>
-              <p className="text-sm font-medium text-slate-200 group-hover:text-cyan-200 mt-1 line-clamp-2">
+              <p className="mt-1.5 line-clamp-2 font-serif text-[1.05rem] leading-snug text-slate-200 group-hover:text-white">
                 {prev.lesson.titleVi}
               </p>
             </Link>
           ) : (
-            <div className="flex-1" />
+            <div className="hidden sm:block" />
           )}
           {next && recallGateActive && !mastered ? (
             <div className="group flex-1 rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-right">
@@ -951,12 +936,12 @@ export function LearningLessonView({
           ) : next ? (
             <Link
               href={`/tutorial/${next.moduleId}/${next.nodeId}/${encodeURIComponent(next.lesson.id)}`}
-              className="group flex-1 rounded-xl border border-ds-accent-strong bg-ds-accent-soft px-4 py-3 hover:border-ds-accent-strong hover:bg-ds-accent-soft transition-all text-right"
+              className="group rounded-xl border border-sky-300/30 bg-sky-300/[0.05] px-5 py-4 text-right transition-colors hover:border-sky-300/60 hover:bg-sky-300/10"
             >
               <span className="text-[10px] uppercase tracking-wider text-cyan-500/80 flex items-center justify-end gap-1">
                 Bài tiếp <ChevronRight className="w-3.5 h-3.5" />
               </span>
-              <p className="text-sm font-medium text-ds-text group-hover:text-white mt-1 line-clamp-2">
+              <p className="mt-1.5 line-clamp-2 font-serif text-[1.05rem] leading-snug text-slate-100 group-hover:text-white">
                 {next.lesson.titleVi}
               </p>
             </Link>
@@ -972,8 +957,34 @@ export function LearningLessonView({
         </nav>
             </div>
           </div>
+          <aside className="hidden xl:block">
+            <div className="sticky top-[7.75rem] max-h-[calc(100vh-9rem)] overflow-y-auto pb-6">
+              <LessonSideRail
+                module={displayModule}
+                node={displayNode}
+                depth={depth}
+                lessonId={lesson.id}
+                isDone={(id) => isLessonComplete(completion, id)}
+                concepts={linkedConcepts}
+                activeConceptId={activeConceptId}
+                onConcept={(id) => {
+                  setActiveConceptId(id)
+                  focusConceptInline(id)
+                  trackLearningPathBehavior({
+                    eventName: 'lp_concept_opened',
+                    moduleId: displayModule.id,
+                    nodeId: displayNode.id,
+                    lessonId: lesson.id,
+                    depth,
+                    metadata: { conceptId: id, source: 'side-rail' },
+                  })
+                }}
+              />
+            </div>
+          </aside>
         </div>
       </main>
+      <LessonTocMobile items={sectionNavItems} activeId={activeSectionId} progress={readingProgress} />
       {activeConcept && (
         <>
           <button
