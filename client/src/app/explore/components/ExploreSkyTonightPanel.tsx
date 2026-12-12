@@ -21,6 +21,7 @@ import {
   type SkyObserver,
 } from '@/features/explore/public'
 import { useHideCosmoWhile } from '@/features/agent/cosmoVisibility'
+import { DeepSkyPhoto } from './DeepSkyPhoto'
 
 type JumpEvent = Pick<AstronomyCalendarEvent, 'exploreTarget' | 'exploreView' | 'peakAt' | 'startAt' | 'lessonHref'>
 
@@ -174,7 +175,7 @@ export function ExploreSkyTonightPanel({
             Thiên hà, tinh vân & cụm sao đẹp nhất
           </p>
           {deepSky.length ? (
-            <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-1">
               {deepSky.map((d) => {
                 const Icon = EQUIPMENT_ICON[d.equipment]
                 return (
@@ -184,7 +185,8 @@ export function ExploreSkyTonightPanel({
                       onClick={() => onJump(jump(d.target.id, d.bestAt))}
                       className="flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-left transition hover:bg-white/[0.06]"
                     >
-                      <span className="min-w-0">
+                      <DeepSkyPhoto target={d.target} className="h-9 w-9" />
+                      <span className="min-w-0 flex-1">
                         <span className="block truncate text-[13px] font-medium text-slate-100">{d.target.nameVi}</span>
                         <span className="block truncate text-[10px] text-slate-500">
                           M{d.target.deepSky?.messier} · {formatSkyClockVi(d.bestAt, observer)} hướng {d.dirVi}

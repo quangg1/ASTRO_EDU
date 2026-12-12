@@ -1,5 +1,6 @@
 import { CONSTELLATION_NAME_VI } from '../data/constellationGuideVi'
 import { MESSIER_CATALOG, type DeepSkyType, type MessierEntry } from '../data/messierCatalog'
+import { MESSIER_IMAGE_CREDITS, type MessierImageCredit } from '../data/messierImages'
 import type { SkyExploreTarget } from './exploreTargets'
 
 export type { DeepSkyType, MessierEntry }
@@ -15,6 +16,9 @@ export type DeepSkyInfo = {
   equipment: DeepSkyEquipment
   /** Có tên riêng (Tiên Nữ, Lạp Hộ…) — vật nổi tiếng. */
   named: boolean
+  /** Ảnh thật — đường dẫn tĩnh (qua getStaticAssetUrl → CDN) + ghi công bắt buộc. */
+  imagePath: string | null
+  imageCredit: MessierImageCredit | null
 }
 
 export type DeepSkyEquipment = 'eye' | 'binoculars' | 'telescope'
@@ -90,6 +94,8 @@ function toTarget(e: MessierEntry): SkyExploreTarget {
     distLy: e.distLy,
     equipment: deepSkyEquipment(e.mag),
     named: Boolean(e.nameVi),
+    imagePath: CREDIT_BY_M.has(e.m) ? `/sky/messier/m${e.m}.webp` : null,
+    imageCredit: CREDIT_BY_M.get(e.m) ?? null,
   }
   return {
     id: deepSkyTargetId(e.m),
@@ -103,6 +109,8 @@ function toTarget(e: MessierEntry): SkyExploreTarget {
     deepSky: info,
   }
 }
+
+const CREDIT_BY_M = new Map(MESSIER_IMAGE_CREDITS.map((c) => [c.m, c]))
 
 let cached: SkyExploreTarget[] | null = null
 

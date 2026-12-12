@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
+import { DeepSkyPhoto } from './DeepSkyPhoto'
 import {
   SkyHudSheet,
   computeSunSkyState,
@@ -313,7 +314,8 @@ export function ExploreSkyCatalogSheet({
                         active ? 'bg-violet-500/20 ring-1 ring-violet-400/40' : 'hover:bg-white/[0.06]'
                       }`}
                     >
-                      <span className="min-w-0">
+                      <DeepSkyPhoto target={t} className="h-8 w-8" />
+                      <span className="min-w-0 flex-1">
                         <span className="block truncate text-[13px] font-medium text-slate-100">{names.primary}</span>
                         <span className="block truncate text-[10px] text-slate-500">
                           M{t.deepSky?.messier} · {t.deepSky?.typeVi} · cấp {t.mag?.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}

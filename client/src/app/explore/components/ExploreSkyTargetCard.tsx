@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { DeepSkyPhoto } from './DeepSkyPhoto'
 import { BookOpen, Building2, ChevronDown, ChevronUp, Compass, MoonStar, Star, Sun, X } from 'lucide-react'
 import {
   describeVisibilityVi,
@@ -229,6 +230,7 @@ export function ExploreSkyTargetCard({
 
           {target?.deepSky ? (
             <div className="mx-3.5 mt-2.5 rounded-xl border border-violet-300/20 bg-violet-500/[0.07] px-2.5 py-2 text-[11px] leading-relaxed text-violet-50/90">
+              <DeepSkyPhoto target={target} withCredit className="mb-2" />
               <p className="flex flex-wrap gap-x-2 gap-y-0.5 text-violet-100">
                 <span>Cấp sáng {target.mag?.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}</span>
                 <span aria-hidden>·</span>
