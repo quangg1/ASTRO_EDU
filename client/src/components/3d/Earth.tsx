@@ -17,6 +17,7 @@ import { EarthStage } from '@/types'
 export const globeSurfaceRaycast: THREE.Mesh['raycast'] = () => {}
 import { getStaticAssetUrl } from '@/lib/apiConfig'
 import { hasPaleoTexture, getPaleoTexturePath } from '@/features/content3d/earth/lib/paleoTextureMap'
+import { EarlyEarthSurface, earlyEarthRecipe } from './EarlyEarthSurface'
 
 const TEXTURE_BASE = '/textures'
 
@@ -36,7 +37,9 @@ export function Earth({ stage, effectTags }: EarthProps) {
 
   // Neogene trở lại đây (≤ 23 Ma): 8k_earth; có file paleo: texture paleo; còn lại: màu đơn sắc
   const useRealisticTextures = stage.time <= 23
-  const usePaleoTexture = !useRealisticTextures && hasPaleoTexture(stage.time)
+  // Chưa có bản đồ cổ (> 750 Ma) hoặc quả cầu tuyết: bề mặt vẽ bằng shader theo từng giai đoạn.
+  const earlyRecipe = useRealisticTextures ? null : earlyEarthRecipe(stage.time)
+  const usePaleoTexture = !useRealisticTextures && !earlyRecipe && hasPaleoTexture(stage.time)
 
   const atmosphereColor = useMemo(
     () => (stage.atmosphereColor ? new THREE.Color(stage.atmosphereColor) : new THREE.Color('#87CEEB')),
@@ -62,6 +65,8 @@ export function Earth({ stage, effectTags }: EarthProps) {
       {/* Earth: 8k_earth (Neogene+) | texture paleo (có trong web) | màu đơn sắc */}
       {useRealisticTextures ? (
         <RealisticEarth ref={earthRef} stage={stage} />
+      ) : earlyRecipe ? (
+        <EarlyEarthSurface ref={earthRef} stage={stage} recipe={earlyRecipe} />
       ) : usePaleoTexture ? (
         <PaleoEarth ref={earthRef} stageTime={stage.time} stage={stage} />
       ) : (
