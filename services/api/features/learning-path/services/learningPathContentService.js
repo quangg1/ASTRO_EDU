@@ -14,17 +14,67 @@ const MISSING = () =>
   new AppError(404, 'LEARNING_PATH_MISSING', 'Chưa có dữ liệu lộ trình');
 
 /** Chỉ admin được xem đáp án; người học nhận bản đã lược bỏ. */
-async function getPublishedPath({ userRole }) {
+/**
+ * Bộ đệm lộ trình (tài liệu ~3 MB trên Atlas): trước đây mỗi request đều kéo nguyên tài liệu qua mạng
+ * (~1 s) — kể cả learning-links của Khám phá / Bầu trời. Xoá khi lưu trong Studio; tự hết hạn sau 60 s
+ * (script apply-db ghi thẳng vào DB).
+ */
+const PATH_CACHE_TTL_MS = 60_000;
+let pathCache = null; // { at, doc, published: { learner, admin }, outline: { learner, admin } }
+
+async function loadMainDocCached() {
+  if (pathCache && Date.now() - pathCache.at < PATH_CACHE_TTL_MS) return pathCache;
   const doc = await learningPathRepository.findMain();
+  pathCache = { at: Date.now(), doc, published: {}, outline: {} };
+  return pathCache;
+}
+
+function invalidatePublishedPathCache() {
+  pathCache = null;
+}
+
+/** Bản rút gọn cho Khám phá / dashboard / mục lục: bỏ thân bài, giữ cấu trúc + khái niệm. */
+function toOutline(path) {
+  return {
+    ...path,
+    modules: (path.modules || []).map((m) => ({
+      ...m,
+      nodes: (m.nodes || []).map((n) => {
+        const depths = {};
+        for (const [k, list] of Object.entries(n.depths || {})) {
+          depths[k] = (list || []).map((lesson) => {
+            const { sections: _s, body: _b, recallQuiz, conceptAnchors, ...rest } = lesson || {};
+            return {
+              ...rest,
+              // Liên kết thiên thể ↔ bài cần conceptId của anchor (không cần đoạn văn).
+              conceptAnchors: (conceptAnchors || []).map((x) => ({ conceptId: x?.conceptId })).filter((x) => x.conceptId),
+              recallQuizCount: Array.isArray(recallQuiz) ? recallQuiz.length : 0,
+            };
+          });
+        }
+        return { ...n, depths };
+      }),
+    })),
+  };
+}
+
+async function getPublishedPath({ userRole, outline = false }) {
+  const cache = await loadMainDocCached();
+  const doc = cache.doc;
   if (!doc) throw MISSING();
   if (!doc.published) {
     throw new AppError(404, 'LEARNING_PATH_UNAVAILABLE', 'Lộ trình chưa khả dụng');
   }
-
-  return applyLearningPathLearnerPolicy(
-    { modules: doc.modules || [], concepts: doc.concepts || [] },
-    { includeQuizSecrets: userRole === 'admin' },
-  );
+  const key = userRole === 'admin' ? 'admin' : 'learner';
+  if (!cache.published[key]) {
+    cache.published[key] = applyLearningPathLearnerPolicy(
+      { modules: doc.modules || [], concepts: doc.concepts || [] },
+      { includeQuizSecrets: key === 'admin' },
+    );
+  }
+  if (!outline) return cache.published[key];
+  if (!cache.outline[key]) cache.outline[key] = toOutline(cache.published[key]);
+  return cache.outline[key];
 }
 
 async function getPathForEditor() {
@@ -80,6 +130,7 @@ async function savePath({ modules, concepts, published }) {
   scheduleRagReindex();
 
   const fresh = await learningPathRepository.findMain();
+  invalidatePublishedPathCache();
   return {
     modules: fresh?.modules || [],
     concepts: fresh?.concepts || [],
@@ -89,4 +140,4 @@ async function savePath({ modules, concepts, published }) {
   };
 }
 
-module.exports = { getPublishedPath, getPathForEditor, savePath };
+module.exports = { getPublishedPath, getPathForEditor, savePath, invalidatePublishedPathCache, toOutline };

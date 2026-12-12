@@ -11,7 +11,8 @@ const {
 
 module.exports = asyncController({
   async detail(req, res) {
-    return ok(res, { data: await content.getPublishedPath({ userRole: req.userRole }) });
+    const outline = req.query?.outline === '1';
+    return ok(res, { data: await content.getPublishedPath({ userRole: req.userRole, outline }) });
   },
 
   async editorDetail(_req, res) {

@@ -5,6 +5,7 @@
  */
 export * from './api/learningPathApi'
 export { useLearningPath } from './hooks/useLearningPath'
+export { outlineModulesExcept } from './lib/learningPathOutline'
 export { useLearnerNextAction } from './hooks/useLearnerNextAction'
 export * from './lib/learningPathProgress'
 export * from './lib/learningPathBehavior'

@@ -24,7 +24,8 @@ function loadStaticHints() {
 /** Lộ trình chưa publish thì Explore vẫn chạy — chỉ là chưa có bài để nối. */
 async function loadPublishedModules() {
   try {
-    const published = await learningPathContent.getPublishedPath({ userRole: null });
+    // Chỉ cần cấu trúc + conceptIds/sceneContext — bản rút gọn, lấy từ bộ đệm.
+    const published = await learningPathContent.getPublishedPath({ userRole: null, outline: true });
     return published.modules || [];
   } catch (err) {
     if (err instanceof AppError && err.status === 404) return [];

@@ -255,16 +255,8 @@ function FisheyeSky({
         if (!na || !nb) continue
         const va = equatorialToSceneVector(na.raDeg, na.decDeg, observer)
         const vb = equatorialToSceneVector(nb.raDeg, nb.decDeg, observer)
-        appendGreatCircleArcSegments(
-          va,
-          vb,
-          R,
-          positions,
-          18,
-          !!activeConstellationId,
-          view,
-          fovDeg,
-        )
+        // Không cắt theo góc nhìn trên CPU (shader đã cắt) → không phải dựng lại mỗi lần kéo.
+        appendGreatCircleArcSegments(va, vb, R, positions, 18, !!activeConstellationId)
       }
       if (positions.length >= 6) {
         const geom = new THREE.BufferGeometry()
@@ -273,7 +265,9 @@ function FisheyeSky({
       }
     }
     return lines
-  }, [targets, observer, activeConstellationId, view, fovDeg])
+  }, [targets, observer, activeConstellationId])
+
+  useEffect(() => () => constellationLines.forEach((l) => l.geom.dispose()), [constellationLines])
 
   const solarBillboards = useMemo(() => {
     return ephemerisBodies.map((b) => {
@@ -618,6 +612,9 @@ export function SkyPlanetariumScene(props: Props) {
   useEffect(() => {
     preloadHipBrightCatalog()
   }, [])
+
+  // Geometry ~9k sao dựng lại khi đổi thời điểm / nơi ngắm — giải phóng bản cũ (trước đây rò GPU mỗi lần).
+  useEffect(() => () => starfield.dispose(), [starfield])
 
   useEffect(() => {
     const el = discRef.current

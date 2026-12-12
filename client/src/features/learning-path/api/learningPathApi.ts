@@ -20,9 +20,13 @@ function normalizeEditorModules(modules: LearningModule[]): LearningModule[] {
   }))
 }
 
-export async function fetchPublicLearningPath(): Promise<LearningModule[] | null> {
+/**
+ * Mặc định bản rút gọn (`?outline=1`): cấu trúc mô-đun / bài + conceptIds, không có thân bài
+ * (bản đầy đủ ~3 MB chỉ trang đọc bài cần).
+ */
+export async function fetchPublicLearningPath(opts: { outline?: boolean } = {}): Promise<LearningModule[] | null> {
   try {
-    const res = await fetch(API, { cache: 'no-store' })
+    const res = await fetch(opts.outline === false ? API : `${API}?outline=1`, { cache: 'no-store' })
     const data = await res.json()
     if (data.success && Array.isArray(data.data?.modules)) return data.data.modules as LearningModule[]
     return null
@@ -31,12 +35,12 @@ export async function fetchPublicLearningPath(): Promise<LearningModule[] | null
   }
 }
 
-export async function fetchPublicLearningPathData(): Promise<{
+export async function fetchPublicLearningPathData(opts: { outline?: boolean } = {}): Promise<{
   modules: LearningModule[]
   concepts: LearningConcept[]
 } | null> {
   try {
-    const res = await fetch(API, { cache: 'no-store' })
+    const res = await fetch(opts.outline === false ? API : `${API}?outline=1`, { cache: 'no-store' })
     const data = await res.json()
     if (data.success && Array.isArray(data.data?.modules)) {
       return {

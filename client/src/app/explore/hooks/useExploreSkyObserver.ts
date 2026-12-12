@@ -48,13 +48,18 @@ export function useExploreSkyObserver(
     [searchParams.get('time')],
   )
 
+  /**
+   * Bầu trời quay 0,25°/phút — cập nhật vị trí sao mỗi 30 s là đủ (lệch tối đa 0,125°).
+   * Trước đây mỗi 1 s → tính lại ~9k sao + đường chòm sao + nhãn mỗi giây (giật trên máy yếu).
+   * Đồng hồ HUD tự chạy từng giây (ExploreSkyHudClock).
+   */
   const [liveNow, setLiveNow] = useState(() => new Date())
 
   useEffect(() => {
     if (timePinned) return
     const tick = () => setLiveNow(new Date())
     tick()
-    const id = setInterval(tick, 1000)
+    const id = setInterval(tick, 30_000)
     return () => clearInterval(id)
   }, [timePinned])
 

@@ -28,7 +28,12 @@ export function ExploreSkyHudClock({ observer, skyTimePreset, onSelectPreset }: 
 
   useEffect(() => {
     setLabels(observerTimeLabel(observer))
-  }, [observer.latDeg, observer.lonDeg, observer.timeZone, observer.at.getTime()])
+    if (skyTimePreset !== 'live') return
+    // Chế độ "Bây giờ": đồng hồ chạy từng giây, độc lập với vị trí sao (cập nhật mỗi 30 s).
+    const id = setInterval(() => setLabels(observerTimeLabel({ ...observer, at: new Date() })), 1000)
+    return () => clearInterval(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [observer.latDeg, observer.lonDeg, observer.timeZone, observer.at.getTime(), skyTimePreset])
 
   return (
     <div className="flex min-w-[9.5rem] flex-col items-stretch gap-1.5">

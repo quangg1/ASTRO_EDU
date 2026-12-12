@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import { getLessonById } from '@/data/learningPathCurriculum'
 import { getMergedLearningPathData } from '@/features/learning-path/server'
-import { LearningLessonView } from '@/features/learning-path/public'
+import { LearningLessonView, outlineModulesExcept } from '@/features/learning-path/public'
 
 type Props = { params: { moduleId: string; nodeId: string; lessonId: string } }
 
@@ -23,7 +23,8 @@ export default async function TutorialLessonPage({ params }: Props) {
   if (!hit) notFound()
   return (
     <LearningLessonView
-      modules={modules}
+      // Chỉ bài đang xem giữ nội dung đầy đủ — trang không còn nhúng cả lộ trình ~3 MB.
+      modules={outlineModulesExcept(modules, hit.lesson.id)}
       concepts={concepts}
       module={hit.module}
       node={hit.node}

@@ -8,6 +8,7 @@ const { validateApiEnv } = require('./config/env');
 const { bootstrapCoreData } = require('./bootstrap/seedCoreData');
 const { errorMiddleware } = require('./shared/errors');
 const { requestContextMiddleware } = require('./shared/requestContext');
+const { compressionMiddleware } = require('./shared/http/compression');
 const { applyPlatformSecurity, securityAuditMiddleware } = require('./shared/security');
 const authRouter = require('./features/auth');
 const { coursesRouter, tutorialsRouter } = require('./features/courses');
@@ -61,6 +62,7 @@ app.use(cors({ origin: corsOrigin, credentials: true }));
 app.use(cookieParser());
 applyPlatformSecurity(app);
 app.use(express.json({ limit: '10mb' }));
+app.use(compressionMiddleware);
 app.use(requestContextMiddleware);
 app.use(securityAuditMiddleware);
 

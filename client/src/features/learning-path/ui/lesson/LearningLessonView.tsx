@@ -81,7 +81,8 @@ export function LearningLessonView({
   depth,
   lesson: initialLesson,
 }: LearningLessonViewProps) {
-  const { modules: hookModules, concepts: hookConcepts } = useLearningPath()
+  // Trang đọc bài đã nhận modules/concepts từ server — không tải lại lộ trình (trước đây thêm ~3 MB mỗi bài).
+  const { modules: hookModules, concepts: hookConcepts } = useLearningPath({ skip: !!modulesProp && !!conceptsProp })
   const userId = useAuthStore((s) => s.user?.id ?? null)
   const pathname = usePathname()
   const router = useRouter()

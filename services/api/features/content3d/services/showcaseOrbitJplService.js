@@ -37,7 +37,9 @@ function withResolvedCenter(orbit, orbitById) {
  * Kéo quỹ đạo trực tiếp từ JPL cho toàn bộ thiên thể. Thiên thể lỗi chỉ được
  * đếm chứ không làm hỏng cả phản hồi — mạng tới NASA hay chập chờn.
  */
-async function fetchAllOrbits({ when, includeParents }) {
+const JPL_CONCURRENCY = 10;
+
+async function fetchAllOrbitsUncached({ when, includeParents }) {
   const { orbits } = await showcaseCatalogRepository.loadBundleParts();
   if (orbits.length === 0) return { items: [] };
 
@@ -49,8 +51,11 @@ async function fetchAllOrbits({ when, includeParents }) {
   const items = [];
   let failed = 0;
 
-  await Promise.all(
-    targets.map(async (entity) => {
+  // Tối đa JPL_CONCURRENCY request song song — bắn cả ~70 cùng lúc thì Horizons từ chối phần lớn.
+  let next = 0;
+  const worker = async () => {
+    while (next < targets.length) {
+      const entity = targets[next++];
       try {
         const jpl = await fetchEntityOrbit(entity, when);
         if (jpl) items.push(applyJplToEntity(entity, jpl));
@@ -58,8 +63,9 @@ async function fetchAllOrbits({ when, includeParents }) {
       } catch {
         failed += 1;
       }
-    }),
-  );
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(JPL_CONCURRENCY, targets.length) }, worker));
 
   items.sort((a, b) => String(a.id).localeCompare(String(b.id)));
   return { items, failed };
@@ -174,6 +180,43 @@ async function syncEntity({ entityId, when, overrides }) {
 
   await showcaseCatalogRepository.saveBundleParts({ orbits, catalog });
   return { item: applied, whenUsed: parsed.whenUsed || when || null };
+}
+
+/**
+ * Bộ đệm quỹ đạo JPL: trước đây MỖI request gọi thẳng NASA Horizons cho toàn bộ thiên thể (~1–1,5 s,
+ * lại được gọi trên mọi trang vì danh mục 3D nằm ở layout gốc). Quỹ đạo gần như không đổi trong vài giờ.
+ * Request trùng lúc dùng chung một lượt gọi; kết quả rỗng / thiếu hẳn so với lần tốt nhất chỉ giữ 5 phút.
+ */
+const ORBIT_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+const ORBIT_CACHE_EMPTY_TTL_MS = 5 * 60 * 1000;
+const orbitCache = new Map(); // key -> { at, ttl, promise }
+/** Số thiên thể lấy được nhiều nhất từng thấy (một số thiên thể không có mã Horizons → luôn lỗi). */
+const bestItemCount = new Map();
+
+function fetchAllOrbits({ when, includeParents }) {
+  // `when` cụ thể → khoá theo giờ; "bây giờ" → khoá theo khung 6 giờ.
+  const whenKey = when ? String(when).slice(0, 13) : `now-${Math.floor(Date.now() / ORBIT_CACHE_TTL_MS)}`;
+  const key = `${includeParents ? 1 : 0}|${whenKey}`;
+  const hit = orbitCache.get(key);
+  if (hit && Date.now() - hit.at < hit.ttl) return hit.promise;
+
+  const entry = { at: Date.now(), ttl: ORBIT_CACHE_TTL_MS, promise: null };
+  entry.promise = fetchAllOrbitsUncached({ when, includeParents })
+    .then((result) => {
+      // Rỗng, hoặc ít hơn hẳn lần tốt nhất (NASA chập chờn) → giữ ngắn để sớm lấy lại bản đủ.
+      const n = result?.items?.length || 0;
+      const best = bestItemCount.get(includeParents ? 1 : 0) || 0;
+      if (n > best) bestItemCount.set(includeParents ? 1 : 0, n);
+      if (n === 0 || n < best * 0.8) entry.ttl = ORBIT_CACHE_EMPTY_TTL_MS;
+      return result;
+    })
+    .catch((err) => {
+      orbitCache.delete(key);
+      throw err;
+    });
+  orbitCache.set(key, entry);
+  if (orbitCache.size > 64) orbitCache.delete(orbitCache.keys().next().value);
+  return entry.promise;
 }
 
 module.exports = { fetchAllOrbits, syncEntity };
