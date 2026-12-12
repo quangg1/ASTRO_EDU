@@ -10,7 +10,7 @@ import * as THREE from 'three'
 
 import type { SkyExploreTarget } from '@/features/explore/public'
 import { milkyWayVisibilityForBortle, skyTargetDisplayNames } from '@/features/explore/public'
-import { CloudOff, CloudSun, Crosshair, Minus, Plus } from 'lucide-react'
+import { ArrowUp, CloudOff, CloudSun, Crosshair, Minus, Plus, Waypoints } from 'lucide-react'
 
 import {
 
@@ -189,7 +189,9 @@ function FisheyeSky({
   landscapePack,
   landscapeTex,
   landscapeLoaded,
+  showAllConstellations,
 }: Props & {
+  showAllConstellations: boolean
   onFovChange: (fovDeg: number) => void
   allowPickBelow: boolean
   atmosphereOff: boolean
@@ -289,6 +291,30 @@ function FisheyeSky({
   }, [targets, observer, activeConstellationId])
 
   useEffect(() => () => constellationLines.forEach((l) => l.geom.dispose()), [constellationLines])
+
+  /** "Hiện mọi chòm sao" (người dùng tự bật): đường nối mờ của mọi chòm, trừ chòm đang chọn. */
+  const allConstellationGeom = useMemo(() => {
+    if (!showAllConstellations) return null
+    const positions: number[] = []
+    for (const t of targets) {
+      if (t.id === activeConstellationId || !t.starNodes?.length || !t.edges?.length) continue
+      const byId = new Map(t.starNodes.map((n) => [n.id, n]))
+      for (const [a, b] of t.edges) {
+        const na = byId.get(a)
+        const nb = byId.get(b)
+        if (!na || !nb) continue
+        const va = equatorialToSceneVector(na.raDeg, na.decDeg, observer)
+        const vb = equatorialToSceneVector(nb.raDeg, nb.decDeg, observer)
+        appendGreatCircleArcSegments(va, vb, R, positions, 12, true)
+      }
+    }
+    if (positions.length < 6) return null
+    const geom = new THREE.BufferGeometry()
+    geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+    return geom
+  }, [showAllConstellations, targets, observer, activeConstellationId])
+
+  useEffect(() => () => allConstellationGeom?.dispose(), [allConstellationGeom])
 
   const solarBillboards = useMemo(() => {
     return ephemerisBodies.map((b) => {
@@ -492,13 +518,22 @@ function FisheyeSky({
         />
       ) : null}
 
-      <BelowHorizonGuides targets={targets} observer={observer} radius={R * 0.999} reveal={viewNadirLookAmount(view)} />
+      <BelowHorizonGuides radius={R * 0.999} reveal={viewNadirLookAmount(view)} />
 
       <StereographicStarfield
         geometry={starfield}
         fovDeg={fovDeg}
         nightVisibility={starVis}
       />
+
+      {allConstellationGeom ? (
+        <StereographicLineSegments
+          geometry={allConstellationGeom}
+          color="#8fb3dc"
+          opacity={0.34 * Math.max(starVis, 0.55)}
+          renderOrder={SKY_RENDER_ORDER.constellationLines}
+        />
+      ) : null}
 
       {constellationLines.map(({ geom, constellationId }, idx) => (
         <StereographicLineSegments
@@ -604,8 +639,30 @@ const CARDINALS: Array<{ id: string; text: string; azDeg: number }> = [
   { id: 'w', text: 'Tây', azDeg: 270 },
 ]
 
+const SHOW_ALL_CONSTELLATIONS_KEY = 'cosmo-sky-show-all-constellations'
+
 export function SkyPlanetariumScene(props: Props) {
   const [atmosphereOff, setAtmosphereOff] = useState(false)
+  /** Mặc định chỉ chòm đang chọn; người dùng tự bật để xem mọi chòm (nhớ lựa chọn). */
+  const [showAllConstellations, setShowAllConstellations] = useState(false)
+  useEffect(() => {
+    try {
+      setShowAllConstellations(localStorage.getItem(SHOW_ALL_CONSTELLATIONS_KEY) === '1')
+    } catch {
+      /* bỏ qua */
+    }
+  }, [])
+  const toggleShowAllConstellations = useCallback(() => {
+    setShowAllConstellations((v) => {
+      const next = !v
+      try {
+        localStorage.setItem(SHOW_ALL_CONSTELLATIONS_KEY, next ? '1' : '0')
+      } catch {
+        /* bỏ qua */
+      }
+      return next
+    })
+  }, [])
   // Phong cảnh theo nơi ngắm (phố, núi, sa mạc, biển, tuyết) — tải ở đây để cả cảnh 3D lẫn nhãn/chạm dùng chung.
   const landscapePack = useMemo(() => resolveSkyLandscapeForSite(props.observer.siteId), [props.observer.siteId])
   const { texture: landscapeTex, loaded: landscapeLoaded } = useLandscapePanoramaTexture(landscapePack.path)
@@ -880,13 +937,12 @@ export function SkyPlanetariumScene(props: Props) {
       }
     }
 
-    // Chòm sao đang lặn — chỉ hiện khi nhìn xuyên đất (lọc theo allowBelowHorizon khi dàn nhãn).
-    for (const t of props.targets) {
+    // Tên mọi chòm sao — chỉ khi người dùng bật "Hiện mọi chòm sao" (không tự bung khi nhìn xuống).
+    for (const t of showAllConstellations ? props.targets : []) {
       if (t.id === constellationId || !t.starNodes?.length) continue
       const hor = equatorialToHorizontal(t.raDeg, t.decDeg, props.observer)
-      if (hor.altDeg > -4) continue
       out.push({
-        id: `lbl-below-${t.id}`,
+        id: `lbl-const-${t.id}`,
         pickId: t.id,
         text: skyTargetDisplayNames(t).primary,
         dir: equatorialToSceneVector(t.raDeg, t.decDeg, props.observer),
@@ -932,6 +988,7 @@ export function SkyPlanetariumScene(props: Props) {
     props.sceneHighlightId,
     props.targets,
     sunSky,
+    showAllConstellations,
   ])
 
   /**
@@ -950,15 +1007,25 @@ export function SkyPlanetariumScene(props: Props) {
   const screenLabels = useMemo(() => {
     // Mặt đất còn đục: dưới chân trời chỉ hiện nhãn của chòm đang ghim (không dán chữ lên ảnh đất).
     const seeThrough = groundReveal > 0.3
+    // Nhìn xuyên đất: chỉ nhãn của chòm đang chọn (và mọi chòm nếu người dùng bật) — không bung tên sao lẻ.
     const visible = seeThrough
-      ? labelCandidates
+      ? labelCandidates.filter(
+          (c) =>
+            c.altDeg == null ||
+            c.altDeg >= 0 ||
+            c.pinned ||
+            c.forceShow ||
+            c.selected ||
+            c.emphasis === 'cardinal' ||
+            (showAllConstellations && c.emphasis === 'constellation'),
+        )
       : labelCandidates.filter((c) => c.altDeg == null || c.altDeg >= 0 || c.pinned || c.forceShow && c.altDeg > -1)
     // Nhãn của vật nằm sau nhà / cây / núi thì ẩn (trừ hướng Đông Tây Nam Bắc và đối tượng đang chọn).
     const unblocked = isOccludedByLandscape
       ? visible.filter((c) => c.emphasis === 'cardinal' || c.selected || !isOccludedByLandscape(c.dir))
       : visible
     return layoutSkyLabels(unblocked, view, fovDeg, aspect, allowBelowHorizon)
-  }, [labelCandidates, view, fovDeg, aspect, allowBelowHorizon, groundReveal, isOccludedByLandscape])
+  }, [labelCandidates, view, fovDeg, aspect, allowBelowHorizon, groundReveal, isOccludedByLandscape, showAllConstellations])
 
   const selectionRing = useMemo((): {
     dir: [number, number, number]
@@ -1064,6 +1131,7 @@ export function SkyPlanetariumScene(props: Props) {
               landscapePack={landscapePack}
               landscapeTex={landscapeTex}
               landscapeLoaded={landscapeLoaded}
+              showAllConstellations={showAllConstellations}
               hipCatalog={hipCatalog}
               onViewChange={setView}
               view={view}
@@ -1098,6 +1166,23 @@ export function SkyPlanetariumScene(props: Props) {
           fovDeg={fovDeg}
           aspect={aspect}
         />
+
+        {groundReveal > 0.55 ? (
+          // Đang nhìn xuyên mặt đất: nói rõ mình đang thấy gì và cho một đường quay lại nhanh.
+          <div className="pointer-events-none absolute inset-x-0 top-[7.2rem] z-30 flex justify-center px-3 sm:top-[5.4rem]">
+            <div className="pointer-events-auto flex items-center gap-3 rounded-full border border-white/10 bg-slate-950/75 py-1.5 pl-4 pr-1.5 text-xs text-slate-200 shadow-lg backdrop-blur-md">
+              <span>Đang nhìn xuyên mặt đất — sao ở đây chưa mọc</span>
+              <button
+                type="button"
+                onClick={() => setView((v) => ({ ...v, viewAltRad: 0.35 }))}
+                className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 font-medium text-white transition hover:bg-white/20"
+              >
+                <ArrowUp className="h-3.5 w-3.5" />
+                Nhìn lên trời
+              </button>
+            </div>
+          </div>
+        ) : null}
 
         <div className="absolute right-2 top-1/2 z-30 flex -translate-y-1/2 flex-col items-center gap-1 rounded-2xl border border-white/10 bg-black/55 p-1 backdrop-blur-md sm:right-3">
           <button
@@ -1135,6 +1220,16 @@ export function SkyPlanetariumScene(props: Props) {
             <Crosshair className="h-4 w-4" />
           </button>
           <span className="my-0.5 h-px w-6 bg-white/10" aria-hidden />
+          <button
+            type="button"
+            onClick={toggleShowAllConstellations}
+            aria-pressed={showAllConstellations}
+            className={`flex h-9 w-9 items-center justify-center rounded-xl transition hover:bg-white/10 ${showAllConstellations ? 'bg-sky-400/20 text-sky-200' : 'text-slate-200'}`}
+            aria-label={showAllConstellations ? 'Ẩn các chòm sao khác' : 'Hiện mọi chòm sao'}
+            title={showAllConstellations ? 'Ẩn các chòm sao khác' : 'Hiện mọi chòm sao'}
+          >
+            <Waypoints className="h-4 w-4" />
+          </button>
           <div className="relative">
             <button
               type="button"
