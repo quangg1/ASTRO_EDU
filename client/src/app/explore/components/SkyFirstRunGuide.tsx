@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Hand, MousePointerClick, Telescope, X } from 'lucide-react'
+import { useHideCosmoWhile } from '@/features/agent/cosmoVisibility'
 
 const STORAGE_KEY = 'cosmo-sky-guide-v1-done'
 
@@ -44,6 +45,8 @@ export function SkyFirstRunGuide() {
       /* bỏ qua */
     }
   }
+
+  useHideCosmoWhile(open, 'sky-guide')
 
   if (!open) return null
   const current = STEPS[step]

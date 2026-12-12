@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { useCosmoVisibilityStore } from '../cosmoVisibility'
 import clsx from 'clsx'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
@@ -88,6 +89,8 @@ function CosmoAssistantInner() {
   const pageAgent = pageAgentStore ?? pageAgentReact
   const { mode, course, requestAgentOpen, setRequestAgentOpen } = useTutorContextStore()
   const [open, setOpen] = useState(false)
+  // Hướng dẫn / story tour / sổ thám hiểm đang mở → tạm ẩn robot (khung chat đang mở thì giữ nguyên).
+  const hiddenByOverlay = useCosmoVisibilityStore((s) => s.hiddenBy.length > 0)
   const [pos, setPos] = useState({ x: 0, y: 0 })
   const [dragging, setDragging] = useState(false)
   const dragStart = useRef({ x: 0, y: 0, px: 0, py: 0 })
@@ -424,7 +427,7 @@ function CosmoAssistantInner() {
     </div>
   )
 
-  const fab = quizLocked ? null : (
+  const fab = quizLocked || (hiddenByOverlay && !open) ? null : (
     <div className="cosmo-assistant-portal pointer-events-none fixed inset-0 z-[1001]">
       <div
         className={clsx(

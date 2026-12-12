@@ -20,6 +20,7 @@ import {
   resolveStoryUnlockEntityId,
   useShowcaseCatalogGen,
 } from '@/features/content3d/showcase/public'
+import { useHideCosmoWhile } from '@/features/agent/cosmoVisibility'
 
 type TabId = 'solar' | 'sky' | 'story' | 'history'
 
@@ -114,6 +115,7 @@ function Progress({ value, max, tone = 'sky' }: { value: number; max: number; to
 export function ExplorePassportOverlay({ open, summary, loggedIn, userDisplayName, onClose, onNavigate }: Props) {
   const [tab, setTab] = useState<TabId>('solar')
   const catalogGen = useShowcaseCatalogGen()
+  useHideCosmoWhile(open, 'passport')
 
   const model = useMemo(() => {
     const ids = (kind: string, prefix: string) =>

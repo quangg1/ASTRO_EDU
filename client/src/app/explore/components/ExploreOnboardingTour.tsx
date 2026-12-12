@@ -10,6 +10,7 @@ import {
   type ExploreTourStep,
 } from '../lib/exploreTourSteps'
 import { markExploreTourCompleted } from '../lib/exploreTourPrefs'
+import { useHideCosmoWhile } from '@/features/agent/cosmoVisibility'
 
 type Props = {
   open: boolean
@@ -203,6 +204,7 @@ function TourCard({
 }
 
 export function ExploreOnboardingTour({ open, onClose, context, onRequestShowcase }: Props) {
+  useHideCosmoWhile(open, 'explore-guide')
   const [stepIndex, setStepIndex] = useState(0)
   const [spotlight, setSpotlight] = useState<SpotlightRect | null>(null)
 

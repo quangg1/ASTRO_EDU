@@ -393,31 +393,15 @@ export function ExploreShowcaseOverlay(props: Props) {
             </button>
           </div>
           <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none]">
-            {(user || effectiveLessonLinks.length > 0) && (
-              <div
-                data-explore-tour="explore-progress-strip"
-                className="flex items-center gap-2"
-              >
-                {user ? (
-                  <span className="inline-flex h-8 items-center rounded-full border border-cyan-300/30 bg-cyan-400/10 px-3 font-mono text-[11px] tabular-nums text-cyan-100 backdrop-blur-md">
-                    {gemBalance} Gem
-                  </span>
-                ) : null}
-                {effectiveLessonLinks.length > 0 ? (
-                  <span className="inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-full border border-emerald-300/30 bg-emerald-400/10 px-3 text-[12px] font-medium text-emerald-100 backdrop-blur-md">
-                    Tiến độ {bridgeVisitedLessonsForEntity}/{effectiveLessonLinks.length}
-                  </span>
-                ) : null}
-              </div>
-            )}
             {!tourOpen && onOpenTour ? (
               <button
                 type="button"
                 onClick={onOpenTour}
-                className={HUD_BTN}
+                className={`${HUD_BTN} !px-2`}
+                aria-label="Hướng dẫn"
+                title="Hướng dẫn"
               >
-                <HelpCircle className="h-3.5 w-3.5 text-ds-accent" aria-hidden />
-                <span className="hidden sm:inline">Hướng dẫn</span>
+                <HelpCircle className="h-4 w-4 text-ds-accent" aria-hidden />
               </button>
             ) : null}
             <button

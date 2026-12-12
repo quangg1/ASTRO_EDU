@@ -93,6 +93,24 @@ export const STORY_ENTITY_FACTS: Record<string, StoryEntityFacts> = {
       { label: 'Kết thúc', value: 'Lao vào khí quyển Sao Mộc' },
     ],
   },
+  'sc-juno': {
+    nameVi: 'Tàu Juno',
+    kind: 'Tàu quỹ đạo',
+    facts: [
+      { label: 'Phóng', value: '2011' },
+      { label: 'Bay quanh Sao Mộc', value: 'Từ 2016' },
+      { label: 'Quỹ đạo', value: 'Cực, qua sát đỉnh mây' },
+    ],
+  },
+  'sc-mro': {
+    nameVi: 'Tàu MRO',
+    kind: 'Tàu quỹ đạo Sao Hỏa',
+    facts: [
+      { label: 'Phóng', value: '2005' },
+      { label: 'Bay quanh Sao Hỏa', value: 'Từ 2006' },
+      { label: 'Camera HiRISE', value: 'Thấy vật ~1 m trên mặt đất' },
+    ],
+  },
   'moon-ganymede': {
     nameVi: 'Ganymede',
     kind: 'Vệ tinh của Sao Mộc',

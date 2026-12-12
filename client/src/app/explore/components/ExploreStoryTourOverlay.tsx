@@ -26,6 +26,7 @@ import {
 } from '@/features/content3d/showcase/public'
 import { resolvePassportEntityLabel } from '@/features/explore/public'
 import { getStaticAssetUrl } from '@/lib/apiConfig'
+import { useHideCosmoWhile } from '@/features/agent/cosmoVisibility'
 
 type Props = {
   story: ShowcaseStoryCampaign
@@ -66,6 +67,7 @@ export function ExploreStoryTourOverlay({
   const [playing, setPlaying] = useState(true)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const finishedReported = useRef(false)
+  useHideCosmoWhile(true, 'story-tour')
   const orbitById = useMemo(
     () => new Map(orbitEntities.map((e) => [String(e.id || '').trim(), e] as const)),
     [orbitEntities],
