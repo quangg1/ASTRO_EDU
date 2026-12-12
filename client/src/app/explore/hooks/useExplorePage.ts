@@ -165,12 +165,14 @@ export function useExplorePage() {
         return
       }
       if (id === mode.skyActiveTargetId) {
-        mode.setSkySceneHighlightId(null)
+        // Đang đánh dấu một sao trong chòm → về lại chòm; không thì chạm lại lần nữa = bỏ chọn.
+        if (mode.skySceneHighlightId) mode.setSkySceneHighlightId(null)
+        else viewNav.clearSkyTarget()
         return
       }
       viewNav.selectSkyTarget(id)
     },
-    [mode.skyActiveTargetId, viewNav],
+    [mode.skyActiveTargetId, mode.skySceneHighlightId, viewNav],
   )
 
   const bridge = useExploreLearningBridge({

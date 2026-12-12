@@ -32,8 +32,12 @@ export const EXPLORE_SOLAR_ONLY_PARAMS = [
 /** Tham số chỉ dùng cho view sky — xóa khi vào solar. */
 export const EXPLORE_SKY_ONLY_PARAMS = ['target', 'lat', 'lon', 'time', 'site', 'tz'] as const
 
+/** Bầu trời không chọn gì (nhìn tự do) — giữ được trên URL: `?view=sky&target=none`. */
+export const SKY_FREE_LOOK_TARGET_ID = 'none'
+
 export function normalizeSkyTargetId(raw: string | null | undefined): string {
   const t = String(raw || '').trim()
+  if (t === SKY_FREE_LOOK_TARGET_ID) return SKY_FREE_LOOK_TARGET_ID
   if (!t) return DEFAULT_WESTERN_SKY_TARGET_ID
   // Toàn cảnh Hệ Mặt Trời không có mục tiêu tương ứng trên bầu trời.
   if (isSolarOverviewEntityId(t)) return DEFAULT_WESTERN_SKY_TARGET_ID

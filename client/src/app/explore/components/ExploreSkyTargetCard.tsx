@@ -31,6 +31,8 @@ type Props = {
   onClearHighlight?: () => void
   /** Danh mục đã tải xong (hoặc đã bỏ cuộc) — không có `target` nghĩa là đối tượng không có trên bầu trời. */
   catalogReady?: boolean
+  /** Bỏ chọn (nhìn tự do). */
+  onClose?: () => void
 }
 
 function firstSentence(s: string): string {
@@ -55,6 +57,7 @@ export function ExploreSkyTargetCard({
   onOpenCatalog,
   onOpenLocation,
   onShowEvening,
+  onClose,
 }: Props) {
   const [collapsed, setCollapsed] = useState(false)
   const names = target ? skyTargetDisplayNames(target) : { primary: fallbackLabel, secondary: null }
@@ -116,6 +119,17 @@ export function ExploreSkyTargetCard({
         >
           {collapsed ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
         </button>
+        {onClose ? (
+          <button
+            type="button"
+            onClick={onClose}
+            className="mt-0.5 shrink-0 rounded-lg p-1 text-slate-400 transition hover:bg-white/5 hover:text-white"
+            aria-label="Bỏ chọn (Esc)"
+            title="Bỏ chọn — nhìn tự do (Esc)"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        ) : null}
       </div>
 
       <p className="flex items-center gap-2 px-3.5 text-xs text-slate-200">

@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ChevronDown, Cloud, Compass, GraduationCap, MapPin, Sparkles, Sun, Telescope } from 'lucide-react'
 import {
   countSkyHudEvents,
@@ -14,6 +14,7 @@ import {
   resolveSolarEntityIdForTarget,
   skyLocationDisplayName,
   timeZoneOffsetMinutes,
+  SKY_FREE_LOOK_TARGET_ID,
 } from '@/features/explore/public'
 import type { ExplorePageModel } from '../hooks/useExplorePage'
 import { ExploreViewToggle } from './ExploreViewToggle'
@@ -70,6 +71,7 @@ type Props = Pick<
   | 'skyWeatherLoading'
   | 'skySceneHighlightId'
   | 'clearSkySceneHighlight'
+  | 'clearSkyTarget'
 >
 
 type HudTab = 'none' | 'objects' | 'learn' | 'events'
@@ -116,6 +118,7 @@ export function ExploreSkyOverlay(props: Props) {
     skyWeatherLoading,
     skySceneHighlightId,
     clearSkySceneHighlight,
+    clearSkyTarget,
   } = props
   const highlightStar = useHighlightedStar(skySceneHighlightId, observer)
 
@@ -124,7 +127,23 @@ export function ExploreSkyOverlay(props: Props) {
   const sunSky = computeSunSkyState(observer)
   const showWeatherClouds = showScreenWeatherLayers(sunSky)
   const daylight = sunSky.altDeg > 0
+  const freeLook = skyActiveTargetId === SKY_FREE_LOOK_TARGET_ID
   const label = getSkyTargetLabel(activeSkyTarget, skyActiveTargetId)
+
+  // Esc: đang đánh dấu sao → bỏ đánh dấu; còn lại → bỏ chọn (nhìn tự do). Không cướp Esc của ô nhập liệu.
+  useEffect(() => {
+    if (freeLook) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return
+      const el = e.target as HTMLElement | null
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return
+      if (document.querySelector('[role="dialog"]')) return
+      if (skySceneHighlightId) clearSkySceneHighlight()
+      else clearSkyTarget()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [freeLook, skySceneHighlightId, clearSkySceneHighlight, clearSkyTarget])
   const solarId = resolveSolarEntityIdForTarget(activeSkyTarget)
   const placeLabel = skyLocationDisplayName(skyLocation) || locationLabel
   const visibility = useSkyTargetVisibility(skyActiveTargetId, activeSkyTarget, observer, ephemerisBodies)
@@ -185,23 +204,36 @@ export function ExploreSkyOverlay(props: Props) {
         </div>
       </div>
 
-      <ExploreSkyTargetCard
-        target={activeSkyTarget}
-        highlightStar={highlightStar}
-        catalogReady={westernCultureReady || westernCultureFailed}
-        onClearHighlight={clearSkySceneHighlight}
-        targetId={skyActiveTargetId}
-        fallbackLabel={label}
-        observer={observer}
-        info={visibility}
-        daylight={daylight}
-        placeLabel={placeLabel}
-        learnOpen={hudTab === 'learn'}
-        onOpenLearn={() => setHudTab('learn')}
-        onOpenCatalog={() => setHudTab('objects')}
-        onOpenLocation={() => setLocationOpen(true)}
-        onShowEvening={() => setSkyTimePreset('evening')}
-      />
+      {freeLook ? (
+        <section
+          aria-label="Nhìn tự do"
+          className="pointer-events-auto fixed left-2 right-2 top-[6.4rem] z-[22] rounded-2xl border border-white/10 bg-[#060a14]/75 px-3.5 py-3 text-xs text-slate-300 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-md sm:left-4 sm:right-auto sm:top-[4.6rem] sm:w-[20.5rem]"
+        >
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-300/80">Nhìn tự do</p>
+          <p className="mt-1 leading-relaxed">
+            Chạm vào một chòm sao, ngôi sao hoặc hành tinh để xem thông tin. Chạm lại lần nữa hoặc bấm Esc để bỏ chọn.
+          </p>
+        </section>
+      ) : (
+        <ExploreSkyTargetCard
+          target={activeSkyTarget}
+          highlightStar={highlightStar}
+          catalogReady={westernCultureReady || westernCultureFailed}
+          onClearHighlight={clearSkySceneHighlight}
+          onClose={clearSkyTarget}
+          targetId={skyActiveTargetId}
+          fallbackLabel={label}
+          observer={observer}
+          info={visibility}
+          daylight={daylight}
+          placeLabel={placeLabel}
+          learnOpen={hudTab === 'learn'}
+          onOpenLearn={() => setHudTab('learn')}
+          onOpenCatalog={() => setHudTab('objects')}
+          onOpenLocation={() => setLocationOpen(true)}
+          onShowEvening={() => setSkyTimePreset('evening')}
+        />
+      )}
 
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[24] pb-[calc(4.5rem+env(safe-area-inset-bottom))] pt-20 md:pb-3">
         <div

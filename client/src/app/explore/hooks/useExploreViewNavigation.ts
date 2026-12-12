@@ -15,6 +15,7 @@ import {
   skyTimeForPreset,
   type SkyTimePreset,
   normalizeSkyTargetId,
+  SKY_FREE_LOOK_TARGET_ID,
   resolveObserverTimeZoneFromParams,
   resolveSkyLocationFromParams,
   resolveSkyTimePreset,
@@ -97,6 +98,13 @@ export function useExploreViewNavigation({
     },
     [replaceExploreUrl, setSkyActiveTargetId, setSkySceneHighlightId],
   )
+
+  /** Bỏ chọn: nhìn tự do, không ghim chòm / sao / hành tinh nào. */
+  const clearSkyTarget = useCallback(() => {
+    setSkySceneHighlightId(null)
+    setSkyActiveTargetId(SKY_FREE_LOOK_TARGET_ID)
+    replaceExploreUrl(buildExploreHref({ view: 'sky', targetId: SKY_FREE_LOOK_TARGET_ID }))
+  }, [replaceExploreUrl, setSkyActiveTargetId, setSkySceneHighlightId])
 
   const pickSkySceneObject = useCallback(
     (pickedId: string) => {
@@ -209,6 +217,7 @@ export function useExploreViewNavigation({
   return {
     navigateExploreView,
     selectSkyTarget,
+    clearSkyTarget,
     pickSkySceneObject,
     openSkyForEntity,
     openSolarForTarget,

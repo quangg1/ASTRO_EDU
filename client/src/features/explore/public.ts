@@ -11,6 +11,7 @@ export {
   buildExploreHref,
   mergeExplorePreservedParams,
   normalizeSkyTargetId,
+  SKY_FREE_LOOK_TARGET_ID,
   EXPLORE_SOLAR_ONLY_PARAMS,
   EXPLORE_SKY_ONLY_PARAMS,
   EXPLORE_SOLAR_OVERVIEW_ENTITY_ID,
