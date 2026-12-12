@@ -11,6 +11,8 @@ import { STEREO_PROJECT_FN, STEREO_UNIFORMS } from './stereographicGlsl'
 
 type Props = {
   position: [number, number, number]
+  /** Hướng tới Mặt Trời (vector đơn vị trong cảnh) — phần sáng của trăng quay về phía này. */
+  sunDir: [number, number, number]
   moonAltDeg: number
   sunAltDeg: number
   moonPhase: MoonIllumination
@@ -21,6 +23,7 @@ type Props = {
 /** Mặt Trăng ban đêm — trên thiên cầu, xoay theo hướng nhìn (như sao). */
 export function WorldMoonDisk({
   position,
+  sunDir,
   moonAltDeg,
   sunAltDeg,
   moonPhase,
@@ -39,7 +42,7 @@ export function WorldMoonDisk({
       uSize: { value: size },
       uAnchor: { value: new THREE.Vector3(...position) },
       uPhaseFrac: { value: moonPhase.phaseFraction },
-      uPhaseAngle: { value: (moonPhase.phaseAngleDeg * Math.PI) / 180 },
+      uSunDir: { value: new THREE.Vector3(...sunDir) },
       uViewFromWorld: { value: new THREE.Matrix3() },
       uTanHalfFov: { value: 1 },
       uMaxTheta: { value: Math.PI },
@@ -61,7 +64,7 @@ export function WorldMoonDisk({
     mat.uniforms.uOpacity.value = opacity
     mat.uniforms.uSize.value = size
     mat.uniforms.uPhaseFrac.value = moonPhase.phaseFraction
-    mat.uniforms.uPhaseAngle.value = (moonPhase.phaseAngleDeg * Math.PI) / 180
+    mat.uniforms.uSunDir.value.set(sunDir[0], sunDir[1], sunDir[2])
   })
 
   if (!shouldShowMoonDisk(sunAltDeg, moonAltDeg) || opacity < 0.04) return null
@@ -91,8 +94,10 @@ export function WorldMoonDisk({
           ${STEREO_UNIFORMS}
           ${STEREO_PROJECT_FN}
           uniform vec3 uAnchor;
+          uniform vec3 uSunDir;
           uniform float uSize;
           varying vec2 vUv;
+          varying vec2 vSunScreen;
           void main() {
             vUv = uv;
             vec2 ndcCenter = stereographicNdc(uAnchor);
@@ -100,16 +105,23 @@ export function WorldMoonDisk({
               gl_Position = vec4(0.0, 0.0, 2.0, 1.0);
               return;
             }
+            // Hướng Mặt Trời trên màn hình tại vị trí trăng: đi một bước nhỏ trên thiên cầu về phía Mặt Trời.
+            vec3 m = normalize(uAnchor);
+            vec3 toward = uSunDir - dot(uSunDir, m) * m;
+            vec3 stepDir = normalize(m + 0.03 * normalize(toward + vec3(1e-6)));
+            vec2 d = (stereographicNdc(stepDir * length(uAnchor)) - ndcCenter) * vec2(uAspect, 1.0);
+            vSunScreen = length(d) > 1e-6 ? normalize(d) : vec2(1.0, 0.0);
             float s = uSize * 0.0035;
-            vec2 corner = ndcCenter + (uv - 0.5) * 2.0 * s;
+            // Chia trục x cho uAspect: đĩa trăng tròn trên mọi khung hình (trước đây bị kéo dẹt thành elip).
+            vec2 corner = ndcCenter + (uv - 0.5) * 2.0 * s * vec2(1.0 / uAspect, 1.0);
             gl_Position = vec4(corner, 0.0, 1.0);
           }
         `}
         fragmentShader={/* glsl */ `
           uniform float uOpacity;
           uniform float uPhaseFrac;
-          uniform float uPhaseAngle;
           varying vec2 vUv;
+          varying vec2 vSunScreen;
           float hash(vec2 p) {
             return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
           }
@@ -117,9 +129,9 @@ export function WorldMoonDisk({
             vec2 p = (vUv - 0.5) * 2.0;
             float r = length(p);
             if (r > 1.0) discard;
-            float ca = cos(uPhaseAngle);
-            float sa = sin(uPhaseAngle);
-            vec2 pr = vec2(p.x * ca - p.y * sa, p.x * sa + p.y * ca);
+            // Xoay để trục +x chỉ về phía Mặt Trời → phần sáng luôn quay về Mặt Trời.
+            vec2 sd = normalize(vSunScreen);
+            vec2 pr = vec2(p.x * sd.x + p.y * sd.y, -p.x * sd.y + p.y * sd.x);
             float f = clamp(uPhaseFrac, 0.0, 1.0);
             float lit = 0.0;
             if (f <= 0.02) lit = 0.0;
@@ -135,7 +147,8 @@ export function WorldMoonDisk({
             }
             float n = hash(p * 9.0) * 0.06;
             vec3 col = mix(vec3(0.03, 0.035, 0.05), vec3(0.9, 0.89, 0.84) * (0.94 + n), lit);
-            float a = smoothstep(1.0, 0.88, r) * uOpacity * mix(0.15, 1.0, lit + 0.05);
+            // Phần tối chỉ mờ nhẹ (ánh Trái Đất) — trước đây đục quá, thành mảng elip đen che sao.
+            float a = smoothstep(1.0, 0.88, r) * uOpacity * mix(0.06, 1.0, lit);
             gl_FragColor = vec4(col, a);
           }
         `}

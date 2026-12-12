@@ -55,14 +55,17 @@ export function resolveSkyTargetSceneDirection(
   const id = String(targetId || '').trim()
   if (!id) return null
 
-  const fromTarget = ctx.targets.find((t) => t.id === id)
-  if (fromTarget) {
-    return equatorialToSceneVector(fromTarget.raDeg, fromTarget.decDeg, ctx.observer)
-  }
-
+  // Mặt Trăng / hành tinh di chuyển trên nền sao → luôn lấy vị trí thật lúc đang xem (lịch thiên văn).
+  // Trước đây ưu tiên tọa độ cố định trong dữ liệu mục tiêu → chọn Mặt Trăng (hay bấm "Xem trên bầu trời"
+  // ở một sự kiện) thì camera quay tới chỗ trống / xuống đất.
   const body = ctx.ephemerisBodies.find((b) => b.id === id)
   if (body) {
     return equatorialToSceneVector(body.raDeg, body.decDeg, ctx.observer)
+  }
+
+  const fromTarget = ctx.targets.find((t) => t.id === id)
+  if (fromTarget) {
+    return equatorialToSceneVector(fromTarget.raDeg, fromTarget.decDeg, ctx.observer)
   }
 
   for (const star of ctx.catalogLabeled) {

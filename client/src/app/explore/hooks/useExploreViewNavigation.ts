@@ -1,5 +1,6 @@
 'use client'
 
+import { useSkyEventStore } from '@/components/3d/sky/skyEventStore'
 import { useCallback } from 'react'
 import type { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { useAuthStore } from '@/features/auth/public'
@@ -90,6 +91,7 @@ export function useExploreViewNavigation({
     (targetId: string) => {
       const id = String(targetId || '').trim()
       if (!id) return
+      useSkyEventStore.getState().setEvent(null)
       setSkySceneHighlightId(null)
       setSkyActiveTargetId(id)
       markPassportSkyTarget(useAuthStore.getState().user?.id ?? null, id)
@@ -101,6 +103,7 @@ export function useExploreViewNavigation({
 
   /** Bỏ chọn: nhìn tự do, không ghim chòm / sao / hành tinh nào. */
   const clearSkyTarget = useCallback(() => {
+    useSkyEventStore.getState().setEvent(null)
     setSkySceneHighlightId(null)
     setSkyActiveTargetId(SKY_FREE_LOOK_TARGET_ID)
     replaceExploreUrl(buildExploreHref({ view: 'sky', targetId: SKY_FREE_LOOK_TARGET_ID }))
@@ -170,7 +173,8 @@ export function useExploreViewNavigation({
     (event: Pick<
       AstronomyCalendarEvent,
       'exploreTarget' | 'exploreView' | 'peakAt' | 'startAt' | 'lessonHref'
-    >) => {
+    > &
+      Partial<Pick<AstronomyCalendarEvent, 'id' | 'titleVi' | 'type' | 'observing'>>) => {
       if (event.lessonHref && !event.exploreTarget) {
         router.push(event.lessonHref)
         return
@@ -181,8 +185,31 @@ export function useExploreViewNavigation({
         return
       }
 
-      const peakRaw = event.peakAt || event.startAt
+      // Giờ ngắm đẹp nhất tại nơi quan sát (API đã tính: điểm phát xạ cao, trời tối) — không phải giờ cực đại
+      // (cực đại có thể rơi lúc điểm phát xạ còn sát chân trời → bấm vào chẳng thấy gì).
+      const obs = event.observing ?? null
+      const visual = (obs?.visual ?? null) as
+        | { at?: string | null; radiantRaDeg?: number; radiantDecDeg?: number; zhr?: number }
+        | null
+      const peakRaw = obs?.best?.at || visual?.at || event.peakAt || event.startAt
       const peakAt = peakRaw ? new Date(peakRaw) : null
+
+      useSkyEventStore.getState().setEvent(
+        event.titleVi
+          ? {
+              id: event.id ?? event.titleVi,
+              titleVi: event.titleVi,
+              type: event.type ?? 'other',
+              atIso: peakAt ? peakAt.toISOString() : null,
+              bestLabelVi: obs?.best?.labelVi ?? null,
+              directionVi: obs?.direction?.labelVi ?? null,
+              howToWatchVi: obs?.howToWatchVi ?? null,
+              radiantRaDeg: typeof visual?.radiantRaDeg === 'number' ? visual.radiantRaDeg : undefined,
+              radiantDecDeg: typeof visual?.radiantDecDeg === 'number' ? visual.radiantDecDeg : undefined,
+              zhr: typeof visual?.zhr === 'number' ? visual.zhr : undefined,
+            }
+          : null,
+      )
 
       const next = new URLSearchParams(searchParams.toString())
       next.set('view', 'sky')

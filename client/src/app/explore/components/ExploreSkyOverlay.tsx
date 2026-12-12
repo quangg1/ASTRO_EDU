@@ -31,6 +31,7 @@ import { ExploreSkyTargetCard } from './ExploreSkyTargetCard'
 import { useHighlightedStar } from '../hooks/useHighlightedStar'
 import { ExploreSkyWelcome } from './ExploreSkyWelcome'
 import { ExploreSkyTonightPanel } from './ExploreSkyTonightPanel'
+import { ExploreSkyEventBanner } from './ExploreSkyEventBanner'
 
 type Props = Pick<
   ExplorePageModel,
@@ -211,6 +212,7 @@ export function ExploreSkyOverlay(props: Props) {
       </div>
 
       <SkyFirstRunGuide />
+      <ExploreSkyEventBanner observer={observer} />
 
       {freeLook ? (
         <section

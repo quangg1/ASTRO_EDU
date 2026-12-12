@@ -1,3 +1,4 @@
+import { CONSTELLATION_NAME_VI } from '../data/constellationGuideVi'
 import type { ExploreView } from './exploreTargets'
 import {
   DEFAULT_WESTERN_SKY_TARGET_ID,
@@ -48,12 +49,17 @@ export function normalizeSkyTargetId(raw: string | null | undefined): string {
   if (t.startsWith('constellation-')) {
     return resolveWesternConstellationTargetId(t) ?? DEFAULT_WESTERN_SKY_TARGET_ID
   }
-  if (t.startsWith('planet-') || t.startsWith('star-hip-')) {
+  if (t.startsWith('planet-') || t.startsWith('star-hip-') || t.startsWith('dso-')) {
     return t
   }
   const planet = `planet-${t}`
   if (['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'].includes(t)) {
     return planet
+  }
+  // Lịch thiên văn dùng tên chòm trần ("gemini", "ursa-minor", "bootes" — điểm phát xạ mưa sao băng).
+  const slug = t.toLowerCase().replace(/[\s_]+/g, '-')
+  if (CONSTELLATION_NAME_VI[slug]) {
+    return resolveWesternConstellationTargetId(`constellation-western-${slug}`) ?? `constellation-western-${slug}`
   }
   return t
 }

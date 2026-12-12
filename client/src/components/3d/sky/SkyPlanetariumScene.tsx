@@ -95,6 +95,8 @@ import {
 import { SkyLabelsOverlay } from './SkyLabelsOverlay'
 import { useSkyOcclusionStore } from './skyOcclusionStore'
 import { deviceOrientationSupported, useDeviceSkyPointing } from './useDeviceSkyPointing'
+import { SkyMeteorShower } from './SkyMeteorShower'
+import { useSkyEventStore } from './skyEventStore'
 import { layoutSkyLabels, type LabelCandidate } from './skyLabelLayout'
 
 import { SKY_RENDER_ORDER } from './skyLayers'
@@ -591,10 +593,12 @@ function FisheyeSky({
 
       {starrySky ? (() => {
         const moon = solarBillboards.find((b) => b.id === 'planet-moon')
+        const sun = solarBillboards.find((b) => b.id === 'planet-sun')
         if (!moon?.aboveHorizon) return null
         return (
           <WorldMoonDisk
             position={moon.pos}
+            sunDir={sun?.dir ?? [0, -1, 0]}
             moonAltDeg={moon.altDeg}
             sunAltDeg={sunSky.altDeg}
             moonPhase={moonPhase}
@@ -724,6 +728,7 @@ export function SkyPlanetariumScene(props: Props) {
   const [canPoint, setCanPoint] = useState(false)
   useEffect(() => setCanPoint(deviceOrientationSupported()), [])
   const pointing = useDeviceSkyPointing(setView)
+  const skyEvent = useSkyEventStore((s) => s.event)
 
   const discRef = useRef<HTMLDivElement>(null)
   const [aspect, setAspect] = useState(1)
@@ -842,13 +847,22 @@ export function SkyPlanetariumScene(props: Props) {
     [onSkySceneProp],
   )
   const focusSnapKeyRef = useRef<string | null>(null)
+  // Đồng hồ nhảy cóc (bấm sự kiện, đổi Sáng/Chiều/Tối) → căn lại mục tiêu theo giờ mới.
+  // Đồng hồ chạy đều từng giây thì không (tránh giật góc nhìn khi đang lướt).
+  const lastAtRef = useRef(props.observer.at.getTime())
+  const [timeJumpNonce, setTimeJumpNonce] = useState(0)
+  useEffect(() => {
+    const t = props.observer.at.getTime()
+    if (Math.abs(t - lastAtRef.current) > 5 * 60_000) setTimeJumpNonce((n) => n + 1)
+    lastAtRef.current = t
+  }, [props.observer.at])
 
   useEffect(() => {
     if (!focusTargetId) {
       focusSnapKeyRef.current = null
       return
     }
-    const snapKey = `${focusTargetId}|${observerFocusKey}|${recenterNonce}`
+    const snapKey = `${focusTargetId}|${observerFocusKey}|${recenterNonce}|${timeJumpNonce}`
     if (focusSnapKeyRef.current === snapKey) return
     if (inPlacePickRef.current === focusTargetId) {
       inPlacePickRef.current = null
@@ -866,7 +880,7 @@ export function SkyPlanetariumScene(props: Props) {
 
     focusSnapKeyRef.current = snapKey
     setView(skyViewStateFromSceneDirection(dir))
-  }, [focusTargetId, observerFocusKey, recenterNonce, props.targets, props.ephemerisBodies, catalogLabeled, props.observer])
+  }, [focusTargetId, observerFocusKey, recenterNonce, timeJumpNonce, props.targets, props.ephemerisBodies, catalogLabeled, props.observer])
 
   const labelCandidates = useMemo((): LabelCandidate[] => {
     const active = focusTargetId
@@ -1247,6 +1261,19 @@ export function SkyPlanetariumScene(props: Props) {
           </StereographicProvider>
 
         </Canvas>
+
+        {skyEvent?.radiantRaDeg != null && skyEvent.radiantDecDeg != null ? (
+          <SkyMeteorShower
+            radiantRaDeg={skyEvent.radiantRaDeg}
+            radiantDecDeg={skyEvent.radiantDecDeg}
+            observer={props.observer}
+            view={view}
+            fovDeg={fovDeg}
+            aspect={aspect}
+            nightVisibility={starVis}
+            isOccluded={isOccludedByLandscape ?? undefined}
+          />
+        ) : null}
 
         <SkyLabelsOverlay
           labels={screenLabels}

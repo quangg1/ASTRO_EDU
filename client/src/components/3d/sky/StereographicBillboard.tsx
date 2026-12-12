@@ -95,7 +95,8 @@ export function StereographicBillboard({
               return;
             }
             float s = uSize * 0.0035;
-            vec2 corner = ndcCenter + (uv - 0.5) * 2.0 * s;
+            // NDC: trục x bị kéo theo tỉ lệ khung hình → chia cho uAspect để quầng sáng tròn, không thành elip.
+            vec2 corner = ndcCenter + (uv - 0.5) * 2.0 * s * vec2(1.0 / uAspect, 1.0);
             gl_Position = vec4(corner, 0.0, 1.0);
           }
         `}
