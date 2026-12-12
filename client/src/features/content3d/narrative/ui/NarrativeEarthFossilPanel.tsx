@@ -1,8 +1,8 @@
 'use client'
 
 import { clsx } from 'clsx'
-import { Search, Sparkles } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { Search, Sparkles, X } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
 import { getPhylumColor, getPhylumInfo, useSceneCommandStore } from '@/features/content3d/earth/public'
 import type { Fossil } from '@/features/content3d/earth/lib/earthHistoryTypes'
 import { DetailShell, SectionTitle } from '@/features/content3d/narrative/ui/narrativeDetailShared'
@@ -32,6 +32,8 @@ export function NarrativeEarthFossilPanel() {
     setFocusedFossil,
     setFossilDetailOpen,
     phylumMetadata,
+    focusedFossil,
+    exitFossilFocus,
   } = useSceneCommandStore()
 
   const phyla = useMemo(() => {
@@ -53,7 +55,17 @@ export function NarrativeEarthFossilPanel() {
     })
   }, [fossils, activePhylum, query])
 
-  const preview = filtered.slice(0, 24)
+  // Cuộn tới đâu tải thêm tới đó (trước đây dừng cứng ở 24 mẫu).
+  const PAGE = 40
+  const [limit, setLimit] = useState(PAGE)
+  useEffect(() => setLimit(PAGE), [activePhylum, query, fossils])
+  const preview = filtered.slice(0, limit)
+  const onListScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const el = e.currentTarget
+    if (limit < filtered.length && el.scrollTop + el.clientHeight > el.scrollHeight - 240) {
+      setLimit((l) => Math.min(filtered.length, l + PAGE))
+    }
+  }
 
   const flyToFossil = (f: Fossil) => {
     const coords = fossilCoords(f)
@@ -67,7 +79,7 @@ export function NarrativeEarthFossilPanel() {
   const flyToPhylum = (phylum: string) => {
     if (activePhylum === phylum) {
       setActivePhylum(null)
-      setFlyToTarget(null)
+      exitFossilFocus()
       return
     }
     setActivePhylum(phylum)
@@ -130,7 +142,28 @@ export function NarrativeEarthFossilPanel() {
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
+      {focusedFossil || activePhylum ? (
+        <div className="flex shrink-0 items-center gap-2 border-b border-ds-border bg-emerald-500/[0.07] px-4 py-2">
+          <p className="min-w-0 flex-1 truncate text-[11.5px] text-slate-200">
+            Đang xem{' '}
+            <em className="font-medium text-emerald-200">
+              {focusedFossil?.name ?? (activePhylum ? getPhylumInfo(activePhylum, phylumMetadata).nameVi || activePhylum : '')}
+            </em>
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setActivePhylum(null)
+              exitFossilFocus()
+            }}
+            className="flex shrink-0 items-center gap-1 rounded-lg border border-white/15 px-2 py-1 text-[11px] text-slate-100 transition hover:bg-white/10"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden /> Thoát
+          </button>
+        </div>
+      ) : null}
+
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3" onScroll={onListScroll}>
         {fossilsLoading ? (
           <p className="text-[11px] text-ds-subtle">Đang tải hóa thạch thời kỳ…</p>
         ) : !fossilStats || fossilStats.total <= 0 ? (
@@ -209,9 +242,15 @@ export function NarrativeEarthFossilPanel() {
               })}
             </ul>
             {filtered.length > preview.length ? (
-              <p className="mt-2 text-[10px] text-ds-subtle">
-                +{filtered.length - preview.length} mẫu — thu hẹp tìm kiếm để xem thêm.
-              </p>
+              <button
+                type="button"
+                onClick={() => setLimit((l) => Math.min(filtered.length, l + PAGE))}
+                className="mt-2 w-full rounded-lg border border-white/10 py-1.5 text-[11px] text-ds-muted transition hover:bg-white/5"
+              >
+                Xem thêm · còn {(filtered.length - preview.length).toLocaleString('vi-VN')} mẫu
+              </button>
+            ) : filtered.length > PAGE ? (
+              <p className="mt-2 text-center text-[10px] text-ds-subtle">Đã hiện hết {filtered.length.toLocaleString('vi-VN')} mẫu</p>
             ) : null}
           </>
         )}

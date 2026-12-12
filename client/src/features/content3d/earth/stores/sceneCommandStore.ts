@@ -28,6 +28,10 @@ interface SceneCommandState {
   focusedFossil: Fossil | null
   fossilDetailOpen: boolean
   earthRotationPaused: boolean
+  /** Tăng → camera bay về nhìn toàn cầu (tâm xoay về tâm Trái Đất). */
+  globeRecenterNonce: number
+  /** Thoát khỏi hóa thạch / ngành đang xem: bỏ chọn, quay lại nhìn toàn cầu, Trái Đất tự quay lại. */
+  exitFossilFocus: () => void
   setFossils: (fossils: Fossil[]) => void
   setFossilStats: (stats: FossilStats | null) => void
   setFossilsLoading: (loading: boolean) => void
@@ -61,6 +65,15 @@ export const useSceneCommandStore = create<SceneCommandState>((set) => ({
   focusedFossil: null,
   fossilDetailOpen: false,
   earthRotationPaused: false,
+  globeRecenterNonce: 0,
+  exitFossilFocus: () =>
+    set((s) => ({
+      flyToTarget: null,
+      focusedFossil: null,
+      fossilDetailOpen: false,
+      earthRotationPaused: false,
+      globeRecenterNonce: s.globeRecenterNonce + 1,
+    })),
   setFossils: (fossils) => set({ fossils }),
   setFossilStats: (fossilStats) => set({ fossilStats }),
   setFossilsLoading: (fossilsLoading) => set({ fossilsLoading }),

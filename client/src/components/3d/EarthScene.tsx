@@ -240,6 +240,22 @@ function FlyToController({
   const prevFlyMode = useRef<string | null>(null)
   /** Phylum flight đã “đậu” → không lerp nữa để OrbitControls nhận zoom/pan/xoay tay. */
   const phylumFlightComplete = useRef(false)
+  const flyRef = useRef(flyToTarget)
+  flyRef.current = flyToTarget
+
+  // Người dùng kéo/zoom giữa chừng → dừng bay ngay, không giằng co với tay người dùng.
+  useEffect(() => {
+    const controls = controlsRef.current
+    if (!controls) return
+    const onStart = () => {
+      const t = flyRef.current
+      if (!t) return
+      if (t.mode === 'phylum') phylumFlightComplete.current = true
+      else setFlyToTarget(null)
+    }
+    controls.addEventListener('start', onStart)
+    return () => controls.removeEventListener('start', onStart)
+  }, [controlsRef, setFlyToTarget])
 
   useEffect(() => {
     phylumFlightComplete.current = false
@@ -313,6 +329,8 @@ const STAGE_VIEW_MAX_DIST = 34
 const STAGE_TRANSITION_SEC = 1.2
 /** Biên độ “lùi ra rồi trở lại” — cảm giác du hành thời gian, không gây chóng mặt. */
 const STAGE_TRANSITION_PULL = 0.16
+/** "Xem toàn Trái Đất" sau khi thoát hóa thạch — cả quả cầu nằm gọn giữa màn hình. */
+const GLOBE_OVERVIEW_DIST = 24
 
 /**
  * Chuyển giai đoạn: camera lùi nhẹ rồi trở lại, đồng thời đưa orbit target về tâm Trái Đất và
@@ -320,10 +338,12 @@ const STAGE_TRANSITION_PULL = 0.16
  */
 function StageTransitionCamera({
   stageKey,
+  overviewNonce = 0,
   controlsRef,
   suspended,
 }: {
   stageKey: string
+  overviewNonce?: number
   controlsRef: React.RefObject<OrbitControlsImpl | null>
   suspended: boolean
 }) {
@@ -352,6 +372,16 @@ function StageTransitionCamera({
     const toDist = Math.min(STAGE_VIEW_MAX_DIST, Math.max(STAGE_VIEW_MIN_DIST, camera.position.length()))
     anim.current = { t: 0, fromDist, toDist, fromTarget: controls.target.clone() }
   }, [stageKey, camera, controlsRef])
+
+  const prevOverview = useRef(overviewNonce)
+  useEffect(() => {
+    if (prevOverview.current === overviewNonce) return
+    prevOverview.current = overviewNonce
+    const controls = controlsRef.current
+    if (!controls) return
+    const fromDist = camera.position.distanceTo(controls.target)
+    anim.current = { t: 0, fromDist, toDist: GLOBE_OVERVIEW_DIST, fromTarget: controls.target.clone() }
+  }, [overviewNonce, camera, controlsRef])
 
   useEffect(() => {
     const controls = controlsRef.current
@@ -404,6 +434,7 @@ function Scene({
     setFlyToTarget,
     clearAllGlobeFossilUi,
     loadPhylumMetadata,
+    globeRecenterNonce,
   } = useSceneCommandStore()
 
   const stage = overrideStage ?? currentStage
@@ -477,6 +508,7 @@ function Scene({
       />
       <StageTransitionCamera
         stageKey={`${stage.id}:${stage.time}`}
+        overviewNonce={globeRecenterNonce}
         controlsRef={controlsRef}
         suspended={renderFlyToTarget != null}
       />

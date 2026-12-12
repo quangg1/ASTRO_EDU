@@ -164,6 +164,43 @@ function FirstVisitHint({ isEarth, narrow, onClose }: { isEarth: boolean; narrow
  * - Màn hẹp (≤900px): quả cầu phía trên; tấm dưới có tab thu gọn được; dòng thời gian dưới cùng.
  * Trái Đất: đây là lối vào duy nhất cho lịch sử 4,6 tỷ năm (link `?stage=` cũ được chuyển về đây).
  */
+/** Đang zoom vào một hóa thạch / một ngành → luôn có lối thoát rõ ràng (nút + phím Esc). */
+function FossilFocusExitChip() {
+  const focusedFossil = useSceneCommandStore((s) => s.focusedFossil)
+  const flyToTarget = useSceneCommandStore((s) => s.flyToTarget)
+  const exitFossilFocus = useSceneCommandStore((s) => s.exitFossilFocus)
+  const active = Boolean(focusedFossil || flyToTarget)
+  useEffect(() => {
+    if (!active) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      const el = e.target as HTMLElement | null
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) return
+      exitFossilFocus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [active, exitFossilFocus])
+  if (!active) return null
+  const name = focusedFossil?.name || flyToTarget?.fossil?.name
+  const label = name ? name : flyToTarget?.mode === 'phylum' ? 'một ngành hóa thạch' : 'hóa thạch'
+  return (
+    <button
+      type="button"
+      onClick={exitFossilFocus}
+      className="pointer-events-auto absolute left-1/2 top-1 z-20 flex max-w-[92%] -translate-x-1/2 items-center gap-2 rounded-full border border-emerald-300/35 bg-black/70 py-1.5 pl-3 pr-1.5 text-[12.5px] text-slate-100 shadow-lg backdrop-blur-md transition hover:border-emerald-300/70"
+    >
+      <span className="truncate">
+        Đang xem <em className="font-medium text-emerald-200">{label}</em>
+      </span>
+      <span className="flex shrink-0 items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[12px] font-medium text-white">
+        <X className="h-3.5 w-3.5" aria-hidden /> Xem toàn Trái Đất
+        <kbd className="ml-1 hidden rounded border border-white/20 px-1 font-mono text-[10px] text-slate-300 sm:inline">Esc</kbd>
+      </span>
+    </button>
+  )
+}
+
 export function ExplorePlanetHistoryOverlay({
   planetHistoryLabel,
   planetHistoryLessonLinks,
@@ -259,7 +296,10 @@ export function ExplorePlanetHistoryOverlay({
     return (
       <div className={clsx('explore-deep-history-shell explore-deep-history-shell--sheet', isEarth && 'explore-deep-history-shell--earth')}>
         {header}
-        <div className="explore-deep-history-stage flex items-end">{hint}</div>
+        <div className="explore-deep-history-stage relative flex items-end">
+          {isEarth ? <FossilFocusExitChip /> : null}
+          {hint}
+        </div>
         <div className="explore-deep-history-sheet flex min-h-0 flex-col gap-1.5">
           <div role="tablist" aria-label="Thông tin giai đoạn" className="flex gap-1 overflow-x-auto rounded-xl border border-white/10 bg-black/60 p-1 backdrop-blur-md [scrollbar-width:none]">
             {tabs.map((t) => {
@@ -322,7 +362,10 @@ export function ExplorePlanetHistoryOverlay({
       </div>
 
       {/* Giữa: quả cầu (canvas phía sau) — chỉ đặt gợi ý lần đầu ở mép dưới. */}
-      <div className="explore-deep-history-stage flex items-end justify-center pb-2">{hint}</div>
+      <div className="explore-deep-history-stage relative flex items-end justify-center pb-2">
+        {isEarth ? <FossilFocusExitChip /> : null}
+        {hint}
+      </div>
 
       <div className="explore-deep-history-detail-right">
         <div className="flex h-full min-h-0 items-start gap-2">
