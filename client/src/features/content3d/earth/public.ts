@@ -69,3 +69,14 @@ export { FossilDetailDock, FossilDetailOverlay } from './ui/FossilDetailOverlay'
 export { Controls } from './ui/Controls'
 export { FeaturedOrganisms } from './ui/FeaturedOrganisms'
 export * from './lib/iconicOrganisms'
+
+export {
+  FOSSIL_GROUPS,
+  FOSSIL_GROUP_ORDER,
+  fossilGroupOf,
+  isMeaningfulPaleoRegion,
+  type FossilGroupId,
+  type FossilGroupInfo,
+} from './lib/fossilGroups'
+export { FOSSIL_HIGHLIGHTS, fossilHighlightsForStage, fossilHighlightsForTime, fossilDriftKm, type FossilHighlight } from './data/fossilHighlights'
+export { useFossilHighlightStore } from './stores/fossilHighlightStore'

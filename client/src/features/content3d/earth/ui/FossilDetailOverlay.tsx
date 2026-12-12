@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import { useSceneCommandStore } from '@/features/content3d/earth/stores/sceneCommandStore'
 import { getPhylumColor, getPhylumInfo, phylumNameVi } from '@/features/content3d/earth/lib/fossilPhyla'
+import { isMeaningfulPaleoRegion } from '@/features/content3d/earth/lib/fossilGroups'
 import { fossilEnvironmentVi } from '@/features/content3d/earth/lib/fossilLabelsVi'
 import { geoUnitNameViFromEn } from '@/features/content3d/earth/lib/geologicTimeScale'
 import type { Fossil } from '@/types'
@@ -47,8 +48,8 @@ function fossilDetailRows(f: Fossil) {
       <Row label="Môi trường sống" value={fossilEnvironmentVi(f.environment)} />
       <Row label="Vị trí lúc sinh vật sống" value={paleoCoords} />
       <Row label="Nơi tìm thấy (ngày nay)" value={presentCoords} />
-      <Row label="Vùng cổ địa lý" value={f.paleoRegionName && f.paleoRegionName !== 'Không xác định' ? f.paleoRegionName : undefined} />
-      <Row label="Mảng kiến tạo (mã)" value={f.geoplate != null ? String(f.geoplate) : undefined} />
+      {/* "Mang 307" chỉ là mã mảng kiến tạo sinh tự động — không hiện cho người học. */}
+      <Row label="Vùng cổ địa lý" value={isMeaningfulPaleoRegion(f.paleoRegionName) ? f.paleoRegionName : undefined} />
     </>
   )
 }

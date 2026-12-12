@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { clsx } from 'clsx'
 import { ArrowLeft, BookOpen, ChevronsRight, CircleHelp, Gem, Leaf, Wind, X } from 'lucide-react'
 import { useAuthStore } from '@/features/auth/public'
-import { FossilDetailDock, useSceneCommandStore } from '@/features/content3d/earth/public'
+import { FOSSIL_HIGHLIGHTS, FossilDetailDock, useFossilHighlightStore, useSceneCommandStore } from '@/features/content3d/earth/public'
 import {
   NarrativeBeatDetailLeft,
   NarrativeBeatDetailRight,
@@ -169,6 +169,7 @@ function FossilFocusExitChip() {
   const focusedFossil = useSceneCommandStore((s) => s.focusedFossil)
   const flyToTarget = useSceneCommandStore((s) => s.flyToTarget)
   const exitFossilFocus = useSceneCommandStore((s) => s.exitFossilFocus)
+  const highlightId = useFossilHighlightStore((s) => s.selectedId)
   const active = Boolean(focusedFossil || flyToTarget)
   useEffect(() => {
     if (!active) return
@@ -182,7 +183,8 @@ function FossilFocusExitChip() {
     return () => window.removeEventListener('keydown', onKey)
   }, [active, exitFossilFocus])
   if (!active) return null
-  const name = focusedFossil?.name || flyToTarget?.fossil?.name
+  const highlightName = highlightId ? FOSSIL_HIGHLIGHTS.find((h) => h.id === highlightId)?.nameVi : null
+  const name = highlightName || focusedFossil?.name || flyToTarget?.fossil?.name
   const label = name ? name : flyToTarget?.mode === 'phylum' ? 'một ngành hóa thạch' : 'hóa thạch'
   return (
     <button

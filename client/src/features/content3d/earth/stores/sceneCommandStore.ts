@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { useFossilHighlightStore } from './fossilHighlightStore'
 import type { Fossil, FossilStats } from '@/types'
 import type { PhylumInfoFromApi } from '@/features/content3d/earth/api/earthApi'
 
@@ -66,14 +67,17 @@ export const useSceneCommandStore = create<SceneCommandState>((set) => ({
   fossilDetailOpen: false,
   earthRotationPaused: false,
   globeRecenterNonce: 0,
-  exitFossilFocus: () =>
+  exitFossilFocus: () => {
+    // Thoát (nút / Esc) cũng đóng hóa thạch nổi bật và đường dịch chuyển.
+    useFossilHighlightStore.getState().select(null)
     set((s) => ({
       flyToTarget: null,
       focusedFossil: null,
       fossilDetailOpen: false,
       earthRotationPaused: false,
       globeRecenterNonce: s.globeRecenterNonce + 1,
-    })),
+    }))
+  },
   setFossils: (fossils) => set({ fossils }),
   setFossilStats: (fossilStats) => set({ fossilStats }),
   setFossilsLoading: (fossilsLoading) => set({ fossilsLoading }),

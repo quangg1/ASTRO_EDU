@@ -89,7 +89,14 @@ export async function fetchFossilsForStage(
   if (!range) return { fossils: [], total: 0 }
   const { maxMa, minMa } = range
   if (maxMa < minMa) return { fossils: [], total: 0 }
-  return fetchFossilsByTime(maxMa, minMa, 2000)
+  const res = await fetchFossilsByTime(maxMa, minMa, 2000)
+  // API trả mẫu có khoảng tuổi *chạm* tới giai đoạn → loại mẫu mà tuổi giữa nằm ngoài (vd. 157,9 triệu năm
+  // của kỷ Jura lọt vào kỷ Phấn Trắng).
+  const fossils = res.fossils.filter((f) => {
+    const mid = (Number(f.maxMa) + Number(f.minMa)) / 2
+    return !Number.isFinite(mid) || (mid <= maxMa && mid >= minMa)
+  })
+  return { ...res, fossils }
 }
 
 // Metadata phylum (nameVi, description, color) từ MongoDB — dùng cho UI và sau này admin.

@@ -200,8 +200,9 @@ const PaleoEarth = React.forwardRef<THREE.Mesh, { stageTime: number; stage: Eart
         map={map}
         color="#eaeaea"
         emissiveMap={map}
-        emissive={new THREE.Color(0x1a1a22)}
-        emissiveIntensity={0.26}
+        // Phía đêm vẫn thấy lục địa cổ (trước đây gần như đen kịt — nhìn vào là "chẳng thấy gì").
+        emissive={new THREE.Color(0x5a5a66)}
+        emissiveIntensity={0.42}
         metalness={0.08}
         roughness={0.68}
       />

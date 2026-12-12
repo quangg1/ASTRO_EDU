@@ -10,6 +10,8 @@ import { EARTH_SCENE_PRESET } from './scenePresets'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import { Earth, globeSurfaceRaycast } from './Earth'
 import { FossilPoints } from './FossilPoints'
+import { FossilDensityLayer } from './FossilDensityLayer'
+import { FossilHighlightPins } from './FossilHighlightPins'
 import { GeoLabels } from './GeoLabels'
 import { Moon } from './Moon'
 import { StageHotspots } from './StageHotspots'
@@ -148,6 +150,8 @@ const EarthWithFossils = React.forwardRef<
     stage: EarthStage
     fossilsOverride?: Fossil[] | null
     showFossils: boolean
+    /** Ghim hóa thạch nổi bật — chỉ khi quả cầu tương tác (Khám phá / Lịch sử sâu), không ở bài học nhúng. */
+    showHighlights?: boolean
     showPlaceLabels: boolean
     earthRotationPaused: boolean
     flyToTarget: {
@@ -168,6 +172,7 @@ const EarthWithFossils = React.forwardRef<
     stage,
     fossilsOverride,
     showFossils,
+    showHighlights = false,
     showPlaceLabels,
     earthRotationPaused,
     flyToTarget,
@@ -188,13 +193,17 @@ const EarthWithFossils = React.forwardRef<
 
   const canShowPlaceLabels = stage.time <= 23
   const showFossilsForStage = fossilsOverride != null ? true : showFossils
+  const storeFossils = useSceneCommandStore((s) => s.fossils)
+  const densityFossils = fossilsOverride ?? storeFossils
   const showPhylumLine = flyToTarget?.mode === 'phylum' && (flyToTarget.phylumFossils?.length ?? 0) > 0
 
   return (
     <group ref={setRef}>
       <Earth stage={stage} effectTags={effectTags} />
       <GlobeBackdropPickSurface />
+      {showFossilsForStage && <FossilDensityLayer fossils={densityFossils} />}
       {showFossilsForStage && <FossilPoints fossilsOverride={fossilsOverride} />}
+      {showHighlights ? <FossilHighlightPins stageTimeMa={stage.time} /> : null}
       {showPhylumLine && flyToTarget.phylumFossils && (
         <PhylumOutlineLine fossils={flyToTarget.phylumFossils} />
       )}
@@ -478,6 +487,7 @@ function Scene({
         ref={earthGroupRef}
         stage={stage}
         fossilsOverride={fossils}
+        showHighlights={storeDrivenGlobe}
         showFossils={showFossils}
         showPlaceLabels={showPlaceLabels}
         earthRotationPaused={earthRotationPaused}

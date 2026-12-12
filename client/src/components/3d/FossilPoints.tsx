@@ -4,8 +4,7 @@ import { useMemo, useRef, useState, useEffect } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { useCursor } from '@react-three/drei'
 import * as THREE from 'three'
-import { useSceneCommandStore } from '@/features/content3d/earth/public'
-import { getPhylumColor } from '@/features/content3d/earth/lib/fossilPhyla'
+import { FOSSIL_GROUPS, fossilGroupOf, useFossilHighlightStore, useSceneCommandStore } from '@/features/content3d/earth/public'
 import type { Fossil } from '@/types'
 
 const EARTH_RADIUS = 5
@@ -16,8 +15,8 @@ const FOSSIL_ALTITUDE = 0.22
  * Chấm chỉ hiện khi zoom đủ gần (khoảng cách camera ↔ orbit target).
  * Xa hơn → ẩn hoàn toàn và không pick — tránh “không thấy gì mà bấm vẫn trúng”.
  */
-const FOSSIL_ZOOM_DIST_FULL = 13.2
-const FOSSIL_ZOOM_DIST_HIDDEN = 21.5
+export const FOSSIL_ZOOM_DIST_FULL = 13.2
+export const FOSSIL_ZOOM_DIST_HIDDEN = 21.5
 /**
  * Kích thước chấm theo pixel màn hình — `sizeAttenuation={false}` để zoom sát
  * không làm chấm phình khổng lồ (đúng chỗ “hết đất zoom” trước đây).
@@ -82,7 +81,7 @@ export function FossilPoints({ fossilsOverride }: FossilPointsProps = {}) {
   const fossils = useSceneCommandStore((s) =>
     fossilsOverride !== undefined && fossilsOverride !== null ? fossilsOverride : s.fossils,
   )
-  const phylumMetadata = useSceneCommandStore((s) => s.phylumMetadata)
+  const groupFilter = useFossilHighlightStore((s) => s.group)
   const setFocusedFossil = useSceneCommandStore((s) => s.setFocusedFossil)
   const setFossilDetailOpen = useSceneCommandStore((s) => s.setFossilDetailOpen)
   const setFlyToTarget = useSceneCommandStore((s) => s.setFlyToTarget)
@@ -107,12 +106,14 @@ export function FossilPoints({ fossilsOverride }: FossilPointsProps = {}) {
       const lng = fossil.paleolng ?? fossil.lng
       const lat = fossil.paleolat ?? fossil.lat
       if (lng == null || lat == null) return
+      // Ngành chưa xác định → bỏ; đang lọc một nhóm → chỉ nhóm đó.
+      const group = fossilGroupOf(fossil.phylum, fossil.class)
+      if (group === 'unknown' || (groupFilter && group !== groupFilter)) return
 
       const position = latLngToVector3(lat, lng, r)
       pos.push(position.x, position.y, position.z)
 
-      const colorHex = getPhylumColor(fossil.phylum, phylumMetadata)
-      const color = new THREE.Color(colorHex)
+      const color = new THREE.Color(FOSSIL_GROUPS[group].color)
       col.push(color.r, color.g, color.b)
       ordered.push(fossil)
     })
@@ -122,7 +123,7 @@ export function FossilPoints({ fossilsOverride }: FossilPointsProps = {}) {
       colors: new Float32Array(col),
       pickableFossils: ordered,
     }
-  }, [fossils, phylumMetadata])
+  }, [fossils, groupFilter])
 
   const pickableRef = useRef(pickableFossils)
   pickableRef.current = pickableFossils
