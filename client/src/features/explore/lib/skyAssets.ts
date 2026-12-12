@@ -60,3 +60,27 @@ export function getSkyWesternIllustrationUrl(file: string | undefined): string |
   const name = file.split('/').pop() ?? file
   return getSkyAssetUrl(`${SKY_WESTERN_CULTURE_BASE_PATH}${name}`)
 }
+
+/**
+ * Tải JSON của bầu trời bền hơn: CDN → CDN phá đệm (`?cors=1`, cache: reload) → cùng server (`public/sky`).
+ * Lý do: nếu trình duyệt từng lưu bản đệm KHÔNG có header CORS (file từng tải không qua fetch/CORS),
+ * fetch sau bị chặn mãi → danh mục kẹt "Không tải được". Mỗi đường lỗi đều ghi cảnh báo console.
+ */
+export async function fetchSkyJson<T = unknown>(path: string): Promise<T | null> {
+  const cdn = getSkyAssetUrl(path)
+  const attempts: Array<{ url: string; init?: RequestInit }> = [{ url: cdn }]
+  if (/^https?:\/\//i.test(cdn)) {
+    attempts.push({ url: `${cdn}${cdn.includes('?') ? '&' : '?'}cors=1`, init: { cache: 'reload', mode: 'cors' } })
+  }
+  if (cdn !== path) attempts.push({ url: path })
+  for (const { url, init } of attempts) {
+    try {
+      const res = await fetch(url, init)
+      if (res.ok) return (await res.json()) as T
+      console.warn(`[sky] ${url} → HTTP ${res.status}`)
+    } catch (err) {
+      console.warn(`[sky] ${url} → ${err instanceof Error ? err.message : String(err)}`)
+    }
+  }
+  return null
+}

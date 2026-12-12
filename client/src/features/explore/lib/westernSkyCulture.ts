@@ -2,7 +2,7 @@ import type { SkyExploreTarget, SkyStarNode } from './exploreTargets'
 import { raDecToUnitVector } from './exploreTargets'
 import type { HipCatalogEntry } from './hipBrightCatalogCache'
 
-import { getSkyWesternIllustrationUrl, getSkyWesternIndexUrl } from './skyAssets'
+import { fetchSkyJson, getSkyWesternIllustrationUrl, SKY_WESTERN_INDEX_PATH } from './skyAssets'
 
 const ZODIAC_SLUGS = new Set([
   'aries',
@@ -65,9 +65,7 @@ export function resolveWesternImageUrl(file: string | undefined): string | undef
 
 export function fetchWesternSkyCulture(): Promise<WesternSkyCultureIndex | null> {
   if (!culturePromise) {
-    culturePromise = fetch(getSkyWesternIndexUrl())
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null)
+    culturePromise = fetchSkyJson<WesternSkyCultureIndex>(SKY_WESTERN_INDEX_PATH)
       .then((data) => {
         if (!data) culturePromise = null // lỗi tạm thời → lần sau tải lại
         return data

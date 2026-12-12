@@ -1,7 +1,7 @@
 import type { CatalogStar } from '@/features/explore/data/starCatalog'
 import type { HipBrightRecord } from '@/features/explore/hooks/useHipBrightCatalog'
 import { hipCatalogRaToDeg } from '@/features/explore/lib/hipRa'
-import { getSkyHipBrightUrl } from '@/features/explore/lib/skyAssets'
+import { fetchSkyJson, SKY_HIP_BRIGHT_PATH } from '@/features/explore/lib/skyAssets'
 import {
   includeInStarPointCloud,
   magLimitForPollution,
@@ -43,9 +43,8 @@ function mapRecords(rows: HipBrightRecord[]): CatalogStar[] {
 
 export function preloadHipBrightCatalog(): void {
   if (catalogPromise) return
-  catalogPromise = fetch(getSkyHipBrightUrl())
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data: HipBrightRecord[] | { stars: HipBrightRecord[] } | null) => {
+  catalogPromise = fetchSkyJson<HipBrightRecord[] | { stars: HipBrightRecord[] }>(SKY_HIP_BRIGHT_PATH)
+    .then((data) => {
       if (!data) return null
       const rows = Array.isArray(data) ? data : data.stars
       if (!rows?.length) return null
@@ -81,9 +80,8 @@ export function getHipCatalogIndexSync(): Map<number, HipCatalogEntry> | null {
 
 export function preloadHipCatalogIndex(): void {
   if (hipIndexPromise) return
-  hipIndexPromise = fetch(getSkyHipBrightUrl())
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data: HipBrightRecord[] | { stars: HipBrightRecord[] } | null) => {
+  hipIndexPromise = fetchSkyJson<HipBrightRecord[] | { stars: HipBrightRecord[] }>(SKY_HIP_BRIGHT_PATH)
+    .then((data) => {
       if (!data) return null
       const rows = Array.isArray(data) ? data : data.stars
       if (!rows?.length) return null
