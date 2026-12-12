@@ -1,5 +1,9 @@
 """
-Cấu hình chuỗi LLM (OpenAI-compatible): OpenRouter → LM Studio → Groq.
+Cấu hình chuỗi LLM (OpenAI-compatible): Neon AI Gateway → OpenRouter → LM Studio → Groq.
+
+Neon AI Gateway (https://neon.com/docs/ai-gateway): một token cho mọi model (Gemini, GPT, Claude…),
+`neon env pull` ghi NEON_AI_GATEWAY_BASE_URL (host trơn, không path) + NEON_AI_GATEWAY_TOKEN vào .env.
+Chọn model bằng NEON_AI_MODELS (CSV, thử lần lượt), mặc định gemini-3-flash rồi gpt-5-mini.
 Thử lần lượt khi hết credit, rate limit, hoặc lỗi kết nối.
 
 Mỗi provider có thể khai báo nhiều key/model trong env (CSV), ví dụ:
@@ -204,7 +208,30 @@ def _groq_providers(has_image: bool) -> list[LlmProvider]:
     ]
 
 
+def _neon_gateway_providers(has_image: bool) -> list[LlmProvider]:
+    """Neon AI Gateway — endpoint hợp nhất /v1/chat/completions (OpenAI-compatible, giữ role system)."""
+    token = os.environ.get("NEON_AI_GATEWAY_TOKEN", "").strip()
+    host = os.environ.get("NEON_AI_GATEWAY_BASE_URL", "").strip().rstrip("/")
+    if not token or not host:
+        return []
+    var = "NEON_AI_VLM_MODELS" if has_image else "NEON_AI_MODELS"
+    models = _parse_csv(os.environ.get(var, "")) or _parse_csv(os.environ.get("NEON_AI_MODELS", ""))
+    if not models:
+        models = ["gemini-3-flash", "gpt-5-mini"]
+    return [
+        LlmProvider(
+            label=_slot_label("Neon AI Gateway", i, len(models)),
+            base_url=f"{host}/v1",
+            model=model,
+            api_key=token,
+            merge_system_into_user=False,
+        )
+        for i, model in enumerate(models)
+    ]
+
+
 _BUILDERS = {
+    "neon": _neon_gateway_providers,
     "openrouter": _openrouter_providers,
     "lmstudio": _lmstudio_providers,
     "lm_studio": _lmstudio_providers,
@@ -216,6 +243,8 @@ def default_provider_order() -> str:
     explicit = os.environ.get("LLM_PROVIDER_ORDER", "").strip()
     if explicit:
         return explicit
+    if os.environ.get("NEON_AI_GATEWAY_TOKEN", "").strip():
+        return "neon,openrouter,groq,lmstudio"
     if _has_any_api_key("OPENROUTER_API_KEY", "OPENROUTER_API_KEYS"):
         return "openrouter,lmstudio,groq"
     if _has_any_api_key("GROQ_API_KEY", "GROQ_API_KEYS"):

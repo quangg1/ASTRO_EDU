@@ -29,7 +29,37 @@ const { getCachedContext } = require('./contextCache');
 const { assertAgentNotQuizLocked } = require('../lib/agentQuizLock');
 const { AppError } = require('../../../shared/errors');
 const { resolveAgentFastPath } = require('./agentFastPath');
-const { cacheAgentResponse } = require('./agentResponseCache');
+const { cacheAgentResponse, cacheScopeFromSession } = require('./agentResponseCache');
+const { isRagDbConfigured } = require('../rag/ragDb');
+const {
+  hybridSearch,
+  buildRetrievalQuery,
+  formatRagContext,
+  ragSourcesForClient,
+} = require('../rag/ragSearch');
+
+const RAG_SEARCH_TIMEOUT_MS = Number(process.env.AGENT_RAG_SEARCH_TIMEOUT_MS || 4000);
+
+/** RAG lai trên Neon Postgres — lỗi/chậm thì bỏ qua, không chặn câu trả lời. */
+async function retrieveForTurn(messages, sessionContext, lessonId) {
+  if (!isRagDbConfigured()) return [];
+  const q = buildRetrievalQuery(messages, sessionContext);
+  if (!q) return [];
+  let timer;
+  try {
+    return await Promise.race([
+      hybridSearch(q, { limit: 5, boostSourceId: lessonId || null }),
+      new Promise((resolve) => {
+        timer = setTimeout(() => resolve([]), RAG_SEARCH_TIMEOUT_MS);
+      }),
+    ]);
+  } catch (e) {
+    console.warn('[agent] rag search failed:', e.message);
+    return [];
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 const STREAM_WORDS_PER_CHUNK = 3;
 const STREAM_CHUNK_DELAY_MS = 18;
@@ -262,6 +292,14 @@ async function runMessagePipeline(req, res) {
     agentContext?.lessonId ||
     null;
 
+  // Truy xuất một lần cho cả lượt (trước đây Python embed lại câu hỏi ở mỗi bước ReAct).
+  const ragHits = await retrieveForTurn(trimResult.messages, sessionContext, ragLessonId);
+  const ragSources = ragSourcesForClient(ragHits);
+  if (ragHits.length && aiMapping.agent_state) {
+    aiMapping.agent_state.rag_context = formatRagContext(ragHits);
+    aiMapping.agent_state.rag_sources = ragSources;
+  }
+
   const aiBodyBase = {
     messages: trimResult.messages,
     context: aiMapping.context,
@@ -423,7 +461,7 @@ async function runMessagePipeline(req, res) {
     void cacheAgentResponse({
       query: userMessage,
       answer: content,
-      surface: sessionContext?.surface || 'general',
+      surface: cacheScopeFromSession(sessionContext),
     }).catch(() => {});
   }
 
@@ -461,6 +499,7 @@ async function runMessagePipeline(req, res) {
     }
     if (rawToolCalls.length) writeSse(res, 'tool_calls', { tool_calls: rawToolCalls });
     if (tool_results.length) writeSse(res, 'tool_results', { tool_results });
+    if (ragSources.length) writeSse(res, 'sources', { sources: ragSources });
     writeSse(res, 'done', {
       ok: true,
       quotaRemaining: sessionMeta.quotaRemaining,
@@ -476,6 +515,7 @@ async function runMessagePipeline(req, res) {
     message: { role: 'assistant', content },
     tool_calls: rawToolCalls,
     tool_results,
+    sources: ragSources,
   });
 }
 

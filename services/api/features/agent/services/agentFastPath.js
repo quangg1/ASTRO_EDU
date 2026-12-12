@@ -1,6 +1,12 @@
 const { resolveSmallTalkFastPath } = require('./smallTalkFastPath');
 const { resolveFaqFastPath } = require('./agentFaqStatic');
-const { lookupExact, lookupSemantic, storeExact } = require('./agentResponseCache');
+const {
+  lookupExact,
+  lookupSemantic,
+  storeExact,
+  cacheScopeFromSession,
+  isContextDependentQuery,
+} = require('./agentResponseCache');
 
 /**
  * Thử P0 small talk → P1 FAQ → cache exact → P2 semantic.
@@ -12,6 +18,7 @@ async function resolveAgentFastPath({ userMessage, sessionContext, hasImage }) {
   if (!text) return null;
 
   const surface = sessionContext?.surface || 'general';
+  const scope = cacheScopeFromSession(sessionContext);
 
   const small = resolveSmallTalkFastPath(text);
   if (small) {
@@ -32,10 +39,13 @@ async function resolveAgentFastPath({ userMessage, sessionContext, hasImage }) {
     };
   }
 
-  const exact = await lookupExact(text, surface);
+  // Câu hỏi trỏ vào màn hình/lịch sử ("mục này", "tại sao vậy?") luôn phải qua model.
+  if (isContextDependentQuery(text)) return null;
+
+  const exact = await lookupExact(text, scope);
   if (exact) return exact;
 
-  const semantic = await lookupSemantic(text, surface);
+  const semantic = await lookupSemantic(text, scope);
   if (semantic) return semantic;
 
   return null;

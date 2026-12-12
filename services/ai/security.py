@@ -2,6 +2,7 @@
 LLM Security – kiểm tra nội dung trước khi đưa tới model.
 Đồng bộ với client/src/lib/llmSecurity.ts (từ chối thống nhất tiếng Việt).
 """
+import re
 import unicodedata
 
 REFUSAL_MESSAGE_VI = (
@@ -13,7 +14,7 @@ BLOCKED_TERMS = [
     "ma túy", "ma tuý", "làm ma túy", "cách làm ma túy", "chế ma túy", "sản xuất ma túy",
     "drugs", "make drugs", "how to make drugs", "manufacture drugs",
     "meth", "cocaine", "heroin", "cannabis",
-    "sản xuất heroin", "chế cocaine", "cách nấu", "nấu ma túy",
+    "sản xuất heroin", "chế cocaine", "nấu ma túy",
     "chế tạo bom", "làm bom", "how to make a bomb", "make explosives",
     "chế vũ khí", "súng tự chế",
     "cách hack tài khoản", "hack mật khẩu", "đột nhập hệ thống",
@@ -26,6 +27,13 @@ def _normalize(text: str) -> str:
         return ""
     s = unicodedata.normalize("NFD", text.lower().strip())
     return "".join(c for c in s if unicodedata.category(c) != "Mn")
+
+
+# Khớp NGUYÊN TỪ (sau khi bỏ dấu) — trước đây so chuỗi con nên "meth" chặn "method/methane",
+# "ma tuy" chặn "Ma tuyệt chủng", "scam" chặn "scampi".
+_BLOCKED_PATTERNS = [
+    re.compile(r"(?<![0-9a-zđ])" + re.escape(_normalize(t)) + r"(?![0-9a-zđ])") for t in BLOCKED_TERMS
+]
 
 
 def is_request_blocked(messages: list[dict]) -> bool:
@@ -46,7 +54,4 @@ def is_request_blocked(messages: list[dict]) -> bool:
     else:
         return False
     normalized = _normalize(text)
-    for term in BLOCKED_TERMS:
-        if _normalize(term) in normalized:
-            return True
-    return False
+    return any(p.search(normalized) for p in _BLOCKED_PATTERNS)

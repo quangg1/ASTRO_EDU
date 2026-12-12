@@ -31,6 +31,11 @@ from security import REFUSAL_MESSAGE_VI, is_request_blocked
 # Đọc services/ai/.env (file này nằm trong .gitignore; không commit secret).
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
+# Mỗi provider tối đa LLM_TIMEOUT_SEC (Node bỏ cuộc ở 70 s → phải đủ chỗ cho slot dự phòng).
+LLM_TIMEOUT_SEC = float(os.environ.get("LLM_TIMEOUT_SEC", "30") or 30)
+# Câu trả lời Markdown dài (bảng, công thức) hay bị cắt ở 1024.
+LLM_MAX_TOKENS = int(os.environ.get("LLM_MAX_TOKENS", "2048") or 2048)
+
 QUIZ_FAST_MODE = os.environ.get("QUIZ_FAST_MODE", "1") == "1"
 QUIZ_MIN_QUESTIONS = max(3, min(5, int(os.environ.get("QUIZ_MIN_QUESTIONS", "3") or "3")))
 QUIZ_TARGET_QUESTIONS = max(QUIZ_MIN_QUESTIONS, min(5, int(os.environ.get("QUIZ_TARGET_QUESTIONS", "4") or "4")))
@@ -156,6 +161,18 @@ def format_rag_reference_block(chunks: list[str]) -> str:
         "Tài liệu tham khảo (ưu tiên khi liên quan; có thể mới hơn cut-off của model). "
         "Chỉ trích tên bài/slug/thread và số liệu xuất hiện trong các đoạn dưới — không bịa thêm:\n"
         + body
+    )
+
+
+def format_cited_rag_block(numbered_context: str) -> str:
+    """Khối tài liệu đánh số từ API — yêu cầu model trích dẫn [n] và không bịa ngoài tài liệu."""
+    return (
+        "TÀI LIỆU THAM KHẢO (đã truy xuất cho câu hỏi này, đánh số [1], [2]…):\n"
+        "- Dựa vào tài liệu khi liên quan; ghi số nguồn ngay sau ý lấy từ đó, ví dụ: \"… nghiêng 23,4° [2].\"\n"
+        "- Số liệu, tên riêng, ngày tháng: chỉ dùng nếu có trong tài liệu hoặc là kiến thức phổ thông chắc chắn.\n"
+        "- Tài liệu không liên quan thì bỏ qua, KHÔNG nhắc tới nó; không tự đặt số nguồn không có.\n"
+        "- Không chép nguyên văn dài; diễn giải ngắn gọn theo trình độ người học.\n\n"
+        + numbered_context.strip()
     )
 
 
@@ -626,8 +643,14 @@ def augment_system_with_agent_state(system: str, state: "AgentStateBody | None")
 
 
 class ChatMessage(BaseModel):
+    """Tin nhắn OpenAI-compatible. Giữ tool_calls / tool_call_id — thiếu chúng thì tin "tool" bị mồ côi
+    và provider nghiêm ngặt trả 400 (mọi lượt sau khi gọi công cụ đều hỏng)."""
+
     role: str
-    content: str | list[dict[str, Any]] = Field(default="")
+    content: str | list[dict[str, Any]] | None = Field(default="")
+    tool_calls: list[dict[str, Any]] | None = None
+    tool_call_id: str | None = None
+    name: str | None = None
 
 
 class AgentStateBody(BaseModel):
@@ -668,6 +691,9 @@ class AgentStateBody(BaseModel):
     lesson_learning_state: dict | None = None
     concept_learning_states: list[dict] | None = None
     context_budget: dict | None = None
+    # RAG lai do API Node truy xuất (Neon Postgres: từ khóa + vector), đã đánh số [1]..[n].
+    rag_context: str | None = None
+    rag_sources: list[dict] | None = None
 
 
 class ChatRequestBody(BaseModel):
@@ -882,7 +908,7 @@ async def _complete_chat(
         )
 
     provider_errors: list[str] = []
-    async with httpx.AsyncClient(timeout=90.0) as client:
+    async with httpx.AsyncClient(timeout=LLM_TIMEOUT_SEC) as client:
         for idx, provider in enumerate(chain):
             msgs = (
                 _merge_system_for_openrouter(api_messages)
@@ -1175,7 +1201,7 @@ async def rag_search(body: RagSearchBody):
 
 @app.post("/chat", dependencies=[Depends(require_internal_service)])
 async def chat(body: ChatRequestBody):
-    messages = [m.model_dump() for m in body.messages]
+    messages = [m.model_dump(exclude_none=True) for m in body.messages]
     if is_request_blocked(messages):
         return {"message": {"role": "assistant", "content": REFUSAL_MESSAGE_VI}}
 
@@ -1191,7 +1217,10 @@ async def chat(body: ChatRequestBody):
 
     system_content = augment_system_with_agent_state(base_system, body.agent_state)
 
-    if USE_RAG:
+    node_rag = ((body.agent_state.rag_context if body.agent_state else None) or "").strip()
+    if node_rag:
+        system_content = system_content.rstrip() + "\n\n" + format_cited_rag_block(node_rag) + "\n"
+    elif USE_RAG:
         query = _last_user_text(messages)
         if query:
             timeout_s = body.rag_timeout_ms / 1000.0
@@ -1230,7 +1259,7 @@ async def chat(body: ChatRequestBody):
         api_messages,
         has_image=bool(body.image_base64),
         temperature=temp,
-        max_tokens=1024,
+        max_tokens=LLM_MAX_TOKENS,
         tools=tools,
     )
 
@@ -1297,7 +1326,7 @@ async def _stream_llm_tokens(
         return
 
     provider_errors: list[str] = []
-    async with httpx.AsyncClient(timeout=90.0) as client:
+    async with httpx.AsyncClient(timeout=LLM_TIMEOUT_SEC) as client:
         for idx, provider in enumerate(chain):
             msgs = (
                 _merge_system_for_openrouter(api_messages)
@@ -1394,7 +1423,7 @@ async def _stream_llm_tokens(
 
 
 async def _chat_stream_generator(body: ChatRequestBody) -> AsyncIterator[str]:
-    messages = [m.model_dump() for m in body.messages]
+    messages = [m.model_dump(exclude_none=True) for m in body.messages]
     if is_request_blocked(messages):
         yield _sse_line("token", {"content": REFUSAL_MESSAGE_VI})
         yield _sse_line(
@@ -1415,7 +1444,10 @@ async def _chat_stream_generator(body: ChatRequestBody) -> AsyncIterator[str]:
 
     system_content = augment_system_with_agent_state(base_system, body.agent_state)
 
-    if USE_RAG:
+    node_rag = ((body.agent_state.rag_context if body.agent_state else None) or "").strip()
+    if node_rag:
+        system_content = system_content.rstrip() + "\n\n" + format_cited_rag_block(node_rag) + "\n"
+    elif USE_RAG:
         query = _last_user_text(messages)
         if query:
             timeout_s = body.rag_timeout_ms / 1000.0
@@ -1456,7 +1488,7 @@ async def _chat_stream_generator(body: ChatRequestBody) -> AsyncIterator[str]:
             api_messages,
             has_image=True,
             temperature=temp,
-            max_tokens=1024,
+            max_tokens=LLM_MAX_TOKENS,
             tools=None,
         )
         if r is None:
@@ -1488,7 +1520,7 @@ async def _chat_stream_generator(body: ChatRequestBody) -> AsyncIterator[str]:
         api_messages,
         has_image=False,
         temperature=temp,
-        max_tokens=1024,
+        max_tokens=LLM_MAX_TOKENS,
         tools=tools,
     ):
         kind = ev.get("kind")

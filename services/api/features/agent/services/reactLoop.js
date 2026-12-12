@@ -16,13 +16,17 @@ async function chargeLlmQuota(quotaMeter) {
  */
 function appendToolTurn(workingMessages, assistantContent, toolCalls, toolResults) {
   const next = [...workingMessages];
-  const calls = Array.isArray(toolCalls) ? toolCalls : [];
+  // Gán id một lần cho mỗi lời gọi — tin assistant và tin tool phải dùng CÙNG id, nếu không provider trả 400.
+  const calls = (Array.isArray(toolCalls) ? toolCalls : []).map((c, i) => ({
+    ...c,
+    id: c.id || `call_${Date.now().toString(36)}_${i}`,
+  }));
   if (calls.length) {
     next.push({
       role: 'assistant',
       content: assistantContent || '',
       tool_calls: calls.map((c) => ({
-        id: c.id || `call_${Date.now()}`,
+        id: c.id,
         type: 'function',
         function: {
           name: c.name,
@@ -41,7 +45,7 @@ function appendToolTurn(workingMessages, assistantContent, toolCalls, toolResult
       };
       next.push({
         role: 'tool',
-        tool_call_id: tr.id || calls.find((c) => c.name === tr.name)?.id,
+        tool_call_id: (tr.id && calls.some((c) => c.id === tr.id) ? tr.id : null) || calls.find((c) => c.name === tr.name)?.id || calls[0].id,
         content: JSON.stringify(payload).slice(0, 8000),
       });
     }

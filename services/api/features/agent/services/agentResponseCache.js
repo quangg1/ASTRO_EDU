@@ -19,7 +19,33 @@ const memoryExact = new Map();
 
 function cacheScope(surface) {
   const s = String(surface || 'general').trim() || 'general';
-  return s.slice(0, 40);
+  return s.slice(0, 120);
+}
+
+/**
+ * Phạm vi cache = bề mặt + đối tượng đang xem (bài / mục / hành tinh / giai đoạn / mục tiêu bầu trời).
+ * Trước đây chỉ theo surface → "giải thích mục này" của bài A bị trả cho bài B (và người khác).
+ */
+function cacheScopeFromSession(sessionContext) {
+  const sc = sessionContext || {};
+  const parts = [
+    sc.surface || 'general',
+    sc.lessonId || sc.courseSlug || '',
+    sc.activeSectionId || '',
+    sc.entityId || sc.planet || '',
+    sc.narrativeBeatId != null ? `beat${sc.narrativeBeatId}` : '',
+    sc.focusedFossilId || '',
+    sc.skyContext?.targetId || sc.skyContext?.activeTargetId || '',
+  ];
+  return parts.map((p) => String(p).replace(/[|:]/g, '_').slice(0, 40)).join('|');
+}
+
+/** Câu hỏi chỉ trỏ ("này", "đó", "ở đây"…) phụ thuộc màn hình/lịch sử → không lấy và không lưu cache. */
+const DEICTIC_RE =
+  /(^|[\s,.;!?(])(này|nay|đó|kia|ấy|vậy|tiếp|đây)(?=$|[\s,.;!?)])|(^|\s)thế\s*\??\s*$|ở trên|bên trên|vừa rồi|còn gì|ý bạn|như trên/i;
+function isContextDependentQuery(text) {
+  const t = String(text || '').trim();
+  return t.length < 12 || DEICTIC_RE.test(t);
 }
 
 function cosine(a, b) {
@@ -229,6 +255,7 @@ async function storeSemantic(query, answer, surface) {
  */
 async function cacheAgentResponse({ query, answer, surface }) {
   if (!CACHE_ENABLED || !query || !answer) return null;
+  if (isContextDependentQuery(query)) return null;
   const exact = await lookupExact(query, surface);
   if (exact) return exact.cacheEntryId;
   return storeSemantic(query, answer, surface);
@@ -277,6 +304,8 @@ async function recordCacheFeedback(entryId, rating) {
 }
 
 module.exports = {
+  cacheScopeFromSession,
+  isContextDependentQuery,
   lookupExact,
   lookupSemantic,
   storeExact,

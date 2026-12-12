@@ -100,8 +100,15 @@ services:
         value: "1"
       - key: USE_AGENT_TOOLS
         value: "1"
+      # Neon AI Gateway trước (gemini-3-flash → gpt-5-mini), OpenRouter/Groq chỉ dự phòng.
       - key: LLM_PROVIDER_ORDER
-        value: openrouter,groq
+        value: neon,openrouter,groq
+      - key: NEON_AI_MODELS
+        value: gemini-3-flash,gpt-5-mini
+      - key: NEON_AI_GATEWAY_BASE_URL
+        sync: false
+      - key: NEON_AI_GATEWAY_TOKEN
+        sync: false
       - key: EMBED_TIMEOUT_SEC
         value: "120"
       - key: OPENROUTER_BASE_URL
