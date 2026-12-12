@@ -67,7 +67,14 @@ export function ExploreStoryTourPicker({
                     <p className="text-[10px] uppercase tracking-[0.14em] text-white/40">
                       {story.targetPlanetName}
                     </p>
-                    <h3 className="mt-0.5 text-sm font-semibold text-white">{story.title}</h3>
+                    <h3 className="mt-0.5 flex items-center gap-2 text-sm font-semibold text-white">
+                      {story.title}
+                      {story.starterFree ? (
+                        <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-emerald-300 ring-1 ring-emerald-300/30">
+                          Miễn phí
+                        </span>
+                      ) : null}
+                    </h3>
                     <p className="mt-1 text-[11px] text-white/55">{story.detail}</p>
                   </div>
                   {!story.hasWaypoints ? (

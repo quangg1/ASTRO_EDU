@@ -37,6 +37,7 @@ import {
 } from '@/features/rewards/public'
 import { DashboardForYouPanel, DashboardOnboardingWelcome } from '@/features/onboarding/public'
 import { MoonPhaseDisc, useTonightAstronomyCalendar } from '@/features/astronomy-calendar/public'
+import { passportRank, useExplorePassport } from '@/features/explore/public'
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -352,6 +353,7 @@ export default function DashboardOverviewPage() {
               ))}
             </div>
           </div>
+          <PassportCard userId={userId} />
           {user && doneCount > 0 ? <DashboardForYouPanel secondaryOnly /> : null}
         </div>
       </section>
@@ -550,6 +552,45 @@ function TierTile({ tier, signedIn }: { tier: LearnerTierProgress | null; signed
           </p>
         </>
       )}
+    </Link>
+  )
+}
+
+function PassportCard({ userId }: { userId: string | null }) {
+  const { summary } = useExplorePassport(userId ?? undefined)
+  // Sổ đọc từ localStorage → chỉ hiện số sau khi mount, tránh lệch hydration (server luôn 0).
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  const counts = mounted ? summary.counts : { total: 0, discovery: 0, sky: 0, story: 0 }
+  const { rank, next, progressPct } = passportRank(counts.total)
+  const rows = [
+    { label: 'Hệ Mặt Trời', value: counts.discovery },
+    { label: 'Bầu trời', value: counts.sky },
+    { label: 'Story tour', value: counts.story },
+  ]
+  return (
+    <Link href="/explore?view=solar&passport=1" className={cn(panel, 'group block p-5 transition hover:border-white/15')}>
+      <div className="flex items-center justify-between">
+        <Eyebrow>Sổ thám hiểm</Eyebrow>
+        <ArrowRight className="h-4 w-4 text-ds-subtle transition group-hover:translate-x-0.5 group-hover:text-ds-text" />
+      </div>
+      <div className="mt-2 flex items-baseline justify-between gap-2">
+        <p className="font-heading text-lg font-semibold text-ds-text">{rank.name}</p>
+        <p className="text-xs tabular-nums text-ds-subtle">
+          {next ? `${counts.total}/${next.min} dấu` : `${counts.total} dấu`}
+        </p>
+      </div>
+      <div className="mt-2">
+        <Bar pct={progressPct} tone="amber" />
+      </div>
+      <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
+        {rows.map((r) => (
+          <div key={r.label} className="rounded-lg bg-white/[0.03] py-1.5">
+            <dt className="text-[10px] text-ds-subtle">{r.label}</dt>
+            <dd className="font-heading text-base font-semibold tabular-nums text-ds-text">{r.value}</dd>
+          </div>
+        ))}
+      </dl>
     </Link>
   )
 }

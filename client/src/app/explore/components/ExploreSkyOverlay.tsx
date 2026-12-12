@@ -24,6 +24,7 @@ import { useSkyTargetVisibility } from '../hooks/useSkyTargetVisibility'
 import { ExploreSkyHudClock } from './ExploreSkyHudClock'
 import { ExploreSkyLearnPanel } from './ExploreSkyLearnPanel'
 import { useSkyOcclusionStore } from '@/components/3d/sky/skyOcclusionStore'
+import { SkyFirstRunGuide } from './SkyFirstRunGuide'
 import { ExploreSkyCatalogSheet } from './ExploreSkyCatalogSheet'
 import { ExploreSkyLocationPicker, BortleBadge } from './ExploreSkyLocationPicker'
 import { ExploreSkyTargetCard } from './ExploreSkyTargetCard'
@@ -205,6 +206,8 @@ export function ExploreSkyOverlay(props: Props) {
           />
         </div>
       </div>
+
+      <SkyFirstRunGuide />
 
       {freeLook ? (
         <section

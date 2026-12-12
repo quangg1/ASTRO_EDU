@@ -253,7 +253,13 @@ function LoginPageContent() {
                 }}
               >
                 <Info className="size-4 shrink-0 mt-0.5 text-ds-accent" strokeWidth={1.6} aria-hidden />
-                <p>{viText.auth.legacyAccountNotice}</p>
+                {/* Chỉ người dùng cũ cần đọc — thu gọn để người mới không bị rối. */}
+                <details className="group">
+                  <summary className="cursor-pointer list-none font-medium text-ds-text marker:hidden">
+                    Từng có tài khoản email trước đây?
+                  </summary>
+                  <p className="mt-1.5">{viText.auth.legacyAccountNotice}</p>
+                </details>
               </div>
 
               <div className="lg:hidden text-center">

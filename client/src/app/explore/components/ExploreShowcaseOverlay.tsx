@@ -162,6 +162,10 @@ export function ExploreShowcaseOverlay(props: Props) {
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null)
   const [storyPickerOpen, setStoryPickerOpen] = useState(false)
   const [passportOpen, setPassportOpen] = useState(false)
+  // `?passport=1` (vd. từ dashboard) → mở Sổ thám hiểm ngay khi vào.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('passport') === '1') setPassportOpen(true)
+  }, [])
   // Số trong Sổ thám hiểm đọc từ localStorage → chỉ hiện sau khi mount, tránh lệch hydration (server luôn 0).
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])

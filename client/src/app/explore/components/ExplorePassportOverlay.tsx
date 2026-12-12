@@ -11,6 +11,7 @@ import {
   resolvePassportEntityLabel,
   resolvePassportStampVisual,
   WESTERN_CONSTELLATION_BRIDGE_MAP,
+  passportRank,
 } from '@/features/explore/public'
 import {
   NASA_SHOWCASE_ITEMS,
@@ -75,15 +76,6 @@ const ZODIAC_SLUGS = [
   'capricornus',
   'aquarius',
   'pisces',
-]
-
-/** Hạng theo tổng số dấu đã có. */
-const RANKS = [
-  { min: 0, name: 'Tân binh' },
-  { min: 5, name: 'Nhà thám hiểm' },
-  { min: 15, name: 'Hoa tiêu vũ trụ' },
-  { min: 35, name: 'Nhà du hành' },
-  { min: 70, name: 'Huyền thoại thiên hà' },
 ]
 
 function entityNameVi(id: string): string {
@@ -192,9 +184,7 @@ export function ExplorePassportOverlay({ open, summary, loggedIn, userDisplayNam
     }
 
     const total = summary.counts.total
-    const rankIndex = RANKS.reduce((acc, r, i) => (total >= r.min ? i : acc), 0)
-    const rank = RANKS[rankIndex]
-    const nextRank = RANKS[rankIndex + 1] ?? null
+    const { rank, next: nextRank } = passportRank(total)
 
     return {
       discovered,

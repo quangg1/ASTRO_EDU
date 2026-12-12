@@ -33,11 +33,13 @@ function ExplorePageInner() {
   const narrativeSites = usePlanetNarrativeStore((s) => s.sites)
   const earthStage = useEarthHistoryStore((s) => s.currentStage)
 
+  // Hướng dẫn này chỉ vào các nút của Hệ Mặt Trời — màn Bầu trời có hướng dẫn riêng (SkyFirstRunGuide).
   useEffect(() => {
+    if (explore.exploreView === 'sky') return
     if (shouldAutoOpenExploreTour(landing.fromOnboarding, landing.tour)) {
       setTourOpen(true)
     }
-  }, [landing.fromOnboarding, landing.tour])
+  }, [landing.fromOnboarding, landing.tour, explore.exploreView])
 
   const tourContext = useMemo(
     (): ExploreTourContext => ({

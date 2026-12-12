@@ -149,3 +149,6 @@ export { SkyHudSheet } from './ui/SkyHudSheet'
 
 /** 88 chòm sao phương Tây (mã mục tiêu bầu trời) — dùng cho bộ sưu tập Sổ thám hiểm. */
 export { WESTERN_CONSTELLATION_BRIDGE_MAP } from './data/westernConstellationBridge.generated'
+
+export { useExplorePassport } from './hooks/useExplorePassport'
+export { passportRank, PASSPORT_RANKS, type PassportRank } from './lib/passportRank'

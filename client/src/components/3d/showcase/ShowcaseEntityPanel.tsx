@@ -253,7 +253,7 @@ export function ShowcaseEntityPanel({
           </button>
         </div>
         <h2 className="mt-2 font-display text-[1.9rem] font-semibold uppercase leading-[1.05] tracking-[-0.02em] text-ds-text [text-shadow:0_0_32px_color-mix(in_srgb,var(--color-accent)_35%,transparent)]">
-          {item?.displayName || t('explore.showcaseNoneSelected')}
+          {item?.displayName || (subtitle ? 'Đang tải…' : t('explore.showcaseNoneSelected'))}
         </h2>
         {subtitle ? <p className="mt-1.5 line-clamp-2 text-[14px] leading-relaxed text-ds-muted">{subtitle}</p> : null}
       </header>

@@ -12,6 +12,8 @@ import {
   entityNeedsOrbitUnlock,
   filterShowcaseOrbitsForUser,
   ORBIT_COST_GEM,
+  FREE_STARTER_STORY_IDS,
+  useShowcaseCatalogGen,
   resolveStoryUnlockEntityId,
   STORY_COST_GEM,
   type NasaStory,
@@ -24,6 +26,8 @@ export type ShowcaseStoryViewModel = ShowcaseStoryCampaign & {
   unlockEntityId: string
   storyUnlocked: boolean
   storyCost: number
+  /** Tour khai vị miễn phí cho mọi người. */
+  starterFree: boolean
   hasWaypoints: boolean
 }
 
@@ -60,12 +64,14 @@ function toStoryViewModel(
   costMap: Map<string, { story: number; orbit: number }>,
 ): ShowcaseStoryViewModel {
   const unlockEntityId = resolveStoryUnlockEntityId(story)
-  const unlocked = unlockMap.get(unlockEntityId)?.story === true
+  const starterFree = FREE_STARTER_STORY_IDS.includes(story.id)
+  const unlocked = starterFree || unlockMap.get(unlockEntityId)?.story === true
   return {
     ...story,
     unlockEntityId,
     storyUnlocked: unlocked,
     storyCost: unlocked ? 0 : (costMap.get(unlockEntityId)?.story ?? STORY_COST_GEM),
+    starterFree,
     hasWaypoints: Array.isArray(story.waypoints) && story.waypoints.length > 0,
   }
 }
@@ -93,12 +99,15 @@ export function useExploreShowcaseGamification(userId: string | undefined) {
     void refresh()
   }, [refresh])
 
+  const catalogGen = useShowcaseCatalogGen()
   const unlockMap = useMemo(() => buildUnlockMap(catalogRows), [catalogRows])
   const costMap = useMemo(() => buildCostMap(catalogRows), [catalogRows])
 
   const storyViewModels = useMemo(
     () => NASA_SHOWCASE_STORIES.map((s) => toStoryViewModel(s, unlockMap, costMap)),
-    [unlockMap, costMap],
+    // catalogGen: danh mục story nạp sau từ API — khách không có dữ liệu mở khóa nào kích hoạt tính lại.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [unlockMap, costMap, catalogGen],
   )
 
   const filterOrbits = useCallback(

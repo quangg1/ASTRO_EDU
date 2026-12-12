@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T13:26:30.029Z",
+  "generatedAt": "2026-12-12T13:49:07.757Z",
   "routes": [
     {
       "route": "/admin/astronomy-calendar",
@@ -2688,11 +2688,12 @@
     {
       "route": "/dashboard",
       "page": "src/app/dashboard/page.tsx",
-      "lineCount": 556,
+      "lineCount": 597,
       "hasTrace": false,
       "features": [
         "astronomy-calendar",
         "auth",
+        "explore",
         "learning-path",
         "onboarding",
         "rewards"
@@ -2700,6 +2701,7 @@
       "entryPoints": [
         "@/features/astronomy-calendar/public",
         "@/features/auth/public",
+        "@/features/explore/public",
         "@/features/learning-path/public",
         "@/features/onboarding/public",
         "@/features/rewards/public"
@@ -2711,6 +2713,9 @@
         "src/features/auth/api/teacherApplicationMediaApi.ts",
         "src/features/auth/api/teacherApplicationsApi.ts",
         "src/features/auth/api/teacherProfileApi.ts",
+        "src/features/explore/api/explorePassportApi.ts",
+        "src/features/explore/api/skyTargetsApi.ts",
+        "src/features/explore/api/skyTargetsEditorApi.ts",
         "src/features/learning-path/api/learningPathApi.ts",
         "src/features/onboarding/api/onboardingApi.ts",
         "src/features/rewards/api/avatarDecorationApi.ts",
@@ -2740,6 +2745,8 @@
         "/editor",
         "/editor/generate-quiz",
         "/events/",
+        "/explore/passport",
+        "/explore/sky-targets",
         "/gems",
         "/gems/shop/bootstrap",
         "/gems/shop/catalog",
@@ -2768,6 +2775,8 @@
         "/api/admin",
         "/api/astronomy-calendar",
         "/api/concepts",
+        "/api/explore/passport",
+        "/api/explore/sky-targets",
         "/api/gems",
         "/api/learning-path",
         "/api/onboarding",
@@ -2777,6 +2786,7 @@
         "admin",
         "astronomy-calendar",
         "concepts",
+        "content3d",
         "learning-path",
         "onboarding",
         "rewards"
@@ -3074,7 +3084,7 @@
     {
       "route": "/login",
       "page": "src/app/login/page.tsx",
-      "lineCount": 292,
+      "lineCount": 298,
       "hasTrace": false,
       "features": [
         "auth"

@@ -23,5 +23,8 @@ export type ShowcaseStoryCampaign = {
 }
 
 export const DEFAULT_STORY_WAYPOINT_SEC = 8
+
+/** Story tour "khai vị": ai cũng xem được, không cần đăng nhập hay Gem — để người mới thử trải nghiệm. */
+export const FREE_STARTER_STORY_IDS: readonly string[] = ['story-mars']
 export const STORY_COST_GEM = 40
 export const ORBIT_COST_GEM = 55
