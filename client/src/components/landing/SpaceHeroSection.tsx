@@ -37,14 +37,12 @@ export function SpaceHeroSection() {
   const copyY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 40])
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0.2])
 
-  const rise = (delay: number) =>
-    reduce
-      ? { initial: false as const }
-      : {
-          initial: { opacity: 0, y: 18, filter: 'blur(6px)' },
-          animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
-          transition: { delay, duration: 0.8, ease: EASE },
-        }
+  // Luôn có animate (kể cả khi giảm chuyển động) — nếu không, chữ kẹt ở opacity 0 do server vẽ sẵn.
+  const rise = (delay: number) => ({
+    initial: { opacity: 0, y: 18, filter: 'blur(6px)' },
+    animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+    transition: reduce ? { duration: 0.25 } : { delay, duration: 0.8, ease: EASE },
+  })
 
   return (
     <section
@@ -112,7 +110,7 @@ export function SpaceHeroSection() {
         {/* Visual: hệ Mặt Trời trong quả cầu kính + vành quỹ đạo HUD */}
         <motion.div
           style={{ y: visualY }}
-          initial={reduce ? false : { opacity: 0, scale: 0.92 }}
+          initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.15, duration: 1.2, ease: EASE }}
           className="relative mx-auto w-full max-w-[560px]"
@@ -165,7 +163,7 @@ export function SpaceHeroSection() {
       {/* Dải số liệu */}
       <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 pb-14 sm:px-8 lg:-mt-16">
         <motion.dl
-          initial={reduce ? false : { opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.8, ease: EASE }}
           className="ds-glass grid grid-cols-2 divide-white/[0.06] overflow-hidden rounded-ds-panel sm:grid-cols-4 sm:divide-x"

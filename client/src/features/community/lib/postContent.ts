@@ -69,6 +69,9 @@ export function plainTextExcerpt(raw: string | undefined | null, max = 220): str
     t = t.replace(/<[^>]+>/g, ' ')
   }
   t = t.replace(/\s+/g, ' ').trim()
+  // Tin APOD được cào cả trang (menu, nút lưu trữ…) — phần nội dung thật bắt đầu sau "Explanation:".
+  const apod = t.search(/\bExplanation:\s*/)
+  if (apod >= 0) t = t.slice(apod).replace(/^Explanation:\s*/, '').replace(/\s*Tomorrow's picture:.*$/, '')
   if (t.length <= max) return t
   return `${t.slice(0, max).trim()}…`
 }

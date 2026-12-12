@@ -7,6 +7,7 @@ import { CoursesSection } from '@/components/landing/CoursesSection'
 import { LandingAudienceSection } from '@/components/landing/LandingAudienceSection'
 import { CTASection } from '@/components/landing/CTASection'
 import { LandingFooter } from '@/components/landing/LandingFooter'
+import { LandingMotionConfig } from '@/components/landing/LandingMotionConfig'
 import { fetchPublicCoursesServer, fetchLearningPathModulesServer } from '@/lib/server/coursesServer'
 import { FEATURE_COURSES } from '@/lib/featureFlags'
 
@@ -18,6 +19,7 @@ export default async function HomePage() {
   ])
   return (
     <main className="min-h-screen space-premium relative isolate" style={{ background: 'var(--sp-bg)' }}>
+      <LandingMotionConfig>
       <LandingPageChrome />
       <SpaceHeroSection />
       <LandingFeaturesSection />
@@ -31,6 +33,7 @@ export default async function HomePage() {
       <LandingAudienceSection />
       <CTASection />
       <LandingFooter />
+      </LandingMotionConfig>
     </main>
   )
 }

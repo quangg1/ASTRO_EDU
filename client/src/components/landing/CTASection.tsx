@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowRight, Sparkles, Telescope } from 'lucide-react'
 import { ButtonLink, CosmicBackdrop } from '@/design-system'
 import { useAuthStore } from '@/features/auth/public'
@@ -8,7 +8,6 @@ import { FEATURE_COURSES } from '@/lib/featureFlags'
 
 export function CTASection() {
   const { user, checked } = useAuthStore()
-  const reduce = useReducedMotion()
   const isLoggedIn = checked && !!user
   const primaryHref = isLoggedIn ? (FEATURE_COURSES ? '/my-courses' : '/tutorial') : '/register'
   const primaryLabel = isLoggedIn ? 'Tiếp tục học' : 'Đăng ký miễn phí'
@@ -24,7 +23,7 @@ export function CTASection() {
     <section className="relative overflow-hidden bg-ds-base py-24 md:py-32">
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8">
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 30, scale: 0.98 }}
+          initial={{ opacity: 0, y: 30, scale: 0.98 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}

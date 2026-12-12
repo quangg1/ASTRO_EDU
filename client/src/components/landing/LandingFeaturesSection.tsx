@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import Link from 'next/link'
 import type { MouseEvent } from 'react'
 import type { LucideIcon } from 'lucide-react'
@@ -103,7 +103,6 @@ function trackSpotlight(e: MouseEvent<HTMLElement>) {
 }
 
 export function LandingFeaturesSection() {
-  const reduce = useReducedMotion()
   return (
     <section
       id="features"
@@ -128,7 +127,7 @@ export function LandingFeaturesSection() {
 
         <motion.div
           className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
-          initial={reduce ? false : 'hidden'}
+          initial='hidden'
           whileInView="show"
           viewport={{ once: true, margin: '-80px' }}
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}

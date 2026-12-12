@@ -6,6 +6,7 @@ import { AppHeader } from '@/components/ui/AppHeader'
 import { AppShell } from '@/components/layout/AppShell'
 import { useLayoutChrome } from '@/components/layout/LayoutChromeContext'
 import { PromoCampaignBar } from '@/features/promotions/public'
+import { FEATURE_COURSES } from '@/lib/featureFlags'
 import { OnboardingRedirect } from '@/features/onboarding/ui/OnboardingRedirect'
 
 export function AppChrome({ children }: { children: React.ReactNode }) {
@@ -30,7 +31,8 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
           <AppHeader />
         </Suspense>
       ) : null}
-      {options.showHeader && !immersive ? <PromoCampaignBar /> : null}
+      {/* Mã giảm giá chỉ áp dụng cho khóa học trả phí — Khóa học đang tắt thì không quảng cáo. */}
+      {FEATURE_COURSES && options.showHeader && !immersive ? <PromoCampaignBar /> : null}
       <AppShell showMobileNav={options.showMobileNav} showStarfield={options.showStarfield}>
         <div className={options.showHeader && promoBarVisible && !immersive ? 'pt-11' : undefined}>
           <OnboardingRedirect>{children}</OnboardingRedirect>
