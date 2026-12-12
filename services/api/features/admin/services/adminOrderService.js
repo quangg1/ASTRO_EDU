@@ -7,6 +7,7 @@ const { getUsdToVndRate } = require('../../../shared/money/revenueVnd');
 const { runOrderMaintenance, pendingExpiresAt } = require('../../payment/lib/orderMaintenance');
 const { resolveOrderKind } = require('../../payment/lib/serializeUserOrder');
 const { AppError } = require('../../../shared/errors');
+const { escapeRegex } = require('../../../shared/escapeRegex');
 const { recordAdminAction } = require('../lib/recordAdminAction');
 
 function serializeAdminOrder(order, userById, cohortById = new Map()) {
@@ -89,11 +90,8 @@ async function buildOrderListFilter({ status, q, courseSlug, from, to }) {
 
   const trimmed = String(q || '').trim();
   if (trimmed) {
-    const or = [
-      { txnRef: new RegExp(trimmed, 'i') },
-      { transactionId: new RegExp(trimmed, 'i') },
-      { courseSlug: new RegExp(trimmed, 'i') },
-    ];
+    const rx = new RegExp(escapeRegex(trimmed), 'i');
+    const or = [{ txnRef: rx }, { transactionId: rx }, { courseSlug: rx }];
     const userIds = await resolveOrderSearchUserIds(trimmed);
     if (userIds?.length) or.push({ userId: { $in: userIds } });
     filter.$or = or;

@@ -97,7 +97,7 @@ function ImageBlockEditor({
         </div>
       ) : (
         <UploadBtn
-          accept="image/*,.gif,.webp,.svg,.png,.jpg,.jpeg"
+          accept="image/png,image/jpeg,image/gif,image/webp,.gif,.webp,.png,.jpg,.jpeg"
           onUrl={(u) => { update({ imageUrl: u }); setUrlInput(u); setImgError(false) }}
           label="Choose file to upload"
           uploadContext={uploadContext}

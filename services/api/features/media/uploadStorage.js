@@ -9,6 +9,40 @@ const MEDIA_CDN_URL =
 
 const UPLOAD_DIR = path.join(__dirname, '../../../uploads');
 
+/**
+ * Content-Type suy từ phần mở rộng đã được kiểm tra — không tin `file.mimetype` do client
+ * gửi (vd. ảnh khai là text/html sẽ thành trang HTML chạy được trên CDN). SVG cố ý vắng
+ * mặt: SVG có thể chứa script.
+ */
+const CONTENT_TYPE_BY_EXT = {
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.glb': 'model/gltf-binary',
+  '.gltf': 'model/gltf+json',
+  '.bin': 'application/octet-stream',
+  '.json': 'application/json',
+  '.lottie': 'application/zip',
+  '.pdf': 'application/pdf',
+  '.doc': 'application/msword',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.zip': 'application/zip',
+};
+
+/** Tài liệu luôn tải xuống thay vì mở inline trên origin lưu trữ. */
+const ATTACHMENT_EXTS = new Set(['.pdf', '.doc', '.docx', '.zip']);
+
+function uploadContentHeaders(storageKey) {
+  const ext = path.extname(String(storageKey || '')).toLowerCase();
+  const contentType = CONTENT_TYPE_BY_EXT[ext];
+  if (!contentType) return null;
+  return { contentType, attachment: ATTACHMENT_EXTS.has(ext) };
+}
+
 function safeFilename(originalName) {
   const ext = path.extname(originalName) || '';
   const base = path.basename(originalName, ext).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 60);
@@ -48,6 +82,14 @@ async function persistUploadedFile(file, storageKey) {
     throw e;
   }
 
+  const headers = uploadContentHeaders(storageKey);
+  if (!headers) {
+    const e = new Error('Định dạng tệp không được hỗ trợ');
+    e.status = 400;
+    e.code = 'MEDIA_INVALID_FILE';
+    throw e;
+  }
+
   if (s3Client && S3_BUCKET) {
     const { PutObjectCommand } = require('@aws-sdk/client-s3');
     const body = file.buffer || (file.path ? fs.readFileSync(file.path) : null);
@@ -61,7 +103,8 @@ async function persistUploadedFile(file, storageKey) {
         Bucket: S3_BUCKET,
         Key: storageKey,
         Body: body,
-        ContentType: file.mimetype || 'application/octet-stream',
+        ContentType: headers.contentType,
+        ...(headers.attachment ? { ContentDisposition: 'attachment' } : {}),
       }),
     );
     const base = (MEDIA_CDN_URL || '').replace(/\/$/, '');
@@ -144,6 +187,7 @@ function readStorageBuffer(storageKey) {
 
 module.exports = {
   persistUploadedFile,
+  uploadContentHeaders,
   getMulterStorage,
   safeFilename,
   hasS3: Boolean(s3Client && S3_BUCKET),

@@ -24,6 +24,14 @@ function discountSourceOf(quote, selected) {
   return 'none';
 }
 
+/**
+ * Cổng "demo" hoàn tất đơn mà không thu tiền thật — chỉ bật khi cấu hình rõ ràng
+ * `PAYMENT_DEMO_CONFIRM=1` và không chạy production.
+ */
+function isDemoConfirmEnabled() {
+  return process.env.PAYMENT_DEMO_CONFIRM === '1' && process.env.NODE_ENV !== 'production';
+}
+
 function expiresAtMs(order) {
   return order.expiresAt
     ? new Date(order.expiresAt).getTime()
@@ -127,6 +135,16 @@ async function confirmCheckout({ userId, txnRef, paymentMethod }) {
   const order = await orderRepository.findDocByTxnRefForUser(txnRef, userId);
   if (!order) throw new AppError(404, 'ORDER_NOT_FOUND', 'Không tìm thấy đơn hàng');
 
+  // Đơn có số tiền phải trả không được hoàn tất qua đường demo khi chưa bật cờ.
+  // Đơn 0đ (đã giảm toàn bộ) không thu tiền nên vẫn xác nhận được.
+  if (Number(order.amount) > 0 && !isDemoConfirmEnabled()) {
+    throw new AppError(
+      403,
+      'DEMO_CONFIRM_DISABLED',
+      'Thanh toán trực tuyến chưa được bật. Vui lòng liên hệ quản trị viên.',
+    );
+  }
+
   // Bấm xác nhận hai lần không được tính tiền hai lần.
   if (order.status === 'completed') {
     return {
@@ -175,4 +193,4 @@ async function listOrders(userId) {
   return enrichOrdersForUser(await orderRepository.listVisibleForUser(userId));
 }
 
-module.exports = { createCheckout, confirmCheckout, getOrderStatus, listOrders };
+module.exports = { createCheckout, confirmCheckout, getOrderStatus, listOrders, isDemoConfirmEnabled };

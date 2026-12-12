@@ -9,6 +9,7 @@ const { maybeRewardCommunityPost } = require('./communityGemService');
 const { mapMyVotes } = require('./voteService');
 const { enrichPostsWithAuthors } = require('../../users/publicProfileService');
 const presenter = require('../presenters/communityPresenter');
+const { sanitizeDiscussionHtml } = require('../lib/sanitizeHtml');
 
 /** Forum lớp học bị chặn ở đây, nên mọi đường vào đều đi qua hàm này. */
 async function loadAccessibleForum(slug, viewer) {
@@ -50,12 +51,15 @@ async function createForumPost({ slug, viewer, input }) {
     throw AppError.badRequest('Không thể đăng bài vào kênh tin tổng hợp');
   }
 
+  const content = sanitizeDiscussionHtml(input.content);
+  if (!content) throw AppError.badRequest('Nội dung bài viết trống');
+
   const post = await postRepository.create({
     forumId: forum._id,
     authorId: viewer.userId,
     authorName: viewer.displayName,
     title: input.title,
-    content: input.content,
+    content,
     courseId: input.courseId,
     courseSlug: input.courseSlug,
     lessonSlug: input.lessonSlug,
@@ -67,7 +71,7 @@ async function createForumPost({ slug, viewer, input }) {
     tags: mergePostTags({
       explicitTags: input.tags,
       title: input.title,
-      content: input.content,
+      content,
     }),
   });
 

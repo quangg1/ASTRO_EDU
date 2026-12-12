@@ -1,4 +1,22 @@
 const { isNewsForum } = require('../constants/forumCatalog');
+const { sanitizeDiscussionHtml, sanitizeLessonHtml } = require('../../../shared/sanitizeRichHtml');
+
+/**
+ * Làm sạch lại thân bài khi trả về — dữ liệu cũ lưu trước khi có allowlist cũng an toàn.
+ * Tin crawl (đã escape khi tạo) dùng allowlist rộng để giữ class định dạng như `news-credit`.
+ */
+function sanitizePostBody(post) {
+  if (!post || typeof post.content !== 'string') return post;
+  const content = post.isCrawled
+    ? sanitizeLessonHtml(post.content)
+    : sanitizeDiscussionHtml(post.content, Number.MAX_SAFE_INTEGER);
+  return { ...post, content };
+}
+
+function sanitizeCommentBody(comment) {
+  if (!comment || typeof comment.content !== 'string') return comment;
+  return { ...comment, content: sanitizeDiscussionHtml(comment.content, Number.MAX_SAFE_INTEGER) };
+}
 
 function forumDetail(forum) {
   return { ...forum, isNews: isNewsForum(forum) };
@@ -26,4 +44,4 @@ function withForumMeta(posts, forums) {
   });
 }
 
-module.exports = { forumDetail, withMyVotes, withForumMeta };
+module.exports = { forumDetail, withMyVotes, withForumMeta, sanitizePostBody, sanitizeCommentBody };

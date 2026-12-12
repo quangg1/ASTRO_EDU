@@ -1,4 +1,5 @@
 const { BaseRepository } = require('../../../../shared/db/BaseRepository');
+const { escapeRegex } = require('../../../../shared/escapeRegex');
 const EarthHistory = require('../models/EarthHistory');
 const Fossil = require('../models/Fossil');
 const PhylumMetadata = require('../models/PhylumMetadata');
@@ -171,7 +172,8 @@ class FossilRepository extends BaseRepository {
 
   searchByName(pattern, timeFilter, limit) {
     return this.findMany(
-      { 'taxonomy.acceptedName': { $regex: pattern, $options: 'i' }, ...timeFilter },
+      // Chuỗi người dùng nhập: khớp theo chữ, không để thành regex (ReDoS / lỗi cú pháp).
+      { 'taxonomy.acceptedName': { $regex: escapeRegex(pattern), $options: 'i' }, ...timeFilter },
       { projection: FOSSIL_SEARCH_FIELDS, limit },
     );
   }

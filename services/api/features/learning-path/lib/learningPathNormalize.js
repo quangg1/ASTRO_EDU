@@ -1,6 +1,7 @@
 const { coerceLessonSections } = require('../../../shared/schemas/lessonSectionSchema');
 const { normalizeQuizList } = require('../../../shared/quizQuestion');
 const { normalizeSceneContext } = require('../../../shared/schemas/sceneContextSchema');
+const { sanitizeLessonHtml, sanitizeLessonSections } = require('../../../shared/sanitizeRichHtml');
 
 /** Recall quiz của một bài tối đa 5 câu; 0 câu nghĩa là bài chưa gắn quiz. */
 const RECALL_QUIZ_LIMITS = { maxCount: 5, minCount: 0 };
@@ -44,9 +45,10 @@ function normalizeModules(modules) {
   const normalizeLesson = (lesson) => {
     const { sections, dropped } = coerceLessonSections(lesson?.sections);
     invalidSectionCount += dropped;
-    return {
+    const lessonOut = {
       ...lesson,
-      sections,
+      // Thân bài được render qua innerHTML ở client — làm sạch ngay khi lưu.
+      sections: sanitizeLessonSections(sections),
       conceptIds: uniqueIds(lesson?.conceptIds),
       conceptAnchors: normalizeConceptAnchors(lesson),
       recallQuiz: normalizeQuizList(
@@ -56,6 +58,8 @@ function normalizeModules(modules) {
       ),
       sceneContext: normalizeSceneContext(lesson?.sceneContext),
     };
+    if (typeof lessonOut.body === 'string') lessonOut.body = sanitizeLessonHtml(lessonOut.body);
+    return lessonOut;
   };
 
   const out = modules.map((mod) => ({

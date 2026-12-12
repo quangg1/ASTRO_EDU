@@ -51,7 +51,7 @@ const anchorService = require('./features/anchors/services/anchorService');
 const { startAstronomyReminderScheduler } = require('./features/astronomy-calendar/jobs/reminderScheduler');
 const { ensurePublishedSeed } = require('./features/astronomy-calendar/services/astronomyCalendarService');
 const { attachNotificationWebSocket, WS_PATH } = require('./features/notifications/ws/attachNotificationWs');
-const { isMailConfigured, getMailTransport, getSmtpPublicConfig, verifySmtpConnection } = require('./shared/mailer');
+const { isMailConfigured, getMailTransport, verifySmtpConnection } = require('./shared/mailer');
 const { hasS3 } = require('./features/media/uploadStorage');
 
 const env = validateApiEnv();
@@ -106,29 +106,14 @@ app.use('/api/astronomy-calendar', astronomyCalendarRouter);
 app.use(mediaRouter); // POST /upload, GET /files/*
 app.use(errorMiddleware);
 
-app.get('/health', async (req, res) => {
-  const smtpConfigured = isMailConfigured();
-  const mailTransport = getMailTransport();
-  let smtp = {
-    configured: smtpConfigured,
-    transport: mailTransport,
-    ...(getSmtpPublicConfig() || {}),
-  };
-  if (req.query.verifySmtp === '1' && smtpConfigured) {
-    const verified = await verifySmtpConnection();
-    smtp = {
-      ...smtp,
-      verified: verified.ok,
-      error: verified.error || null,
-      transport: verified.transport || mailTransport,
-    };
-  }
+// Health công khai (Render health check): không lộ host SMTP và không cho người ngoài
+// kích hoạt kết nối SMTP. Trạng thái chi tiết nằm ở trang hệ thống của admin.
+app.get('/health', (_req, res) => {
   res.json({
     status: 'OK',
     service: 'api',
     timestamp: new Date().toISOString(),
-    smtpConfigured,
-    smtp,
+    smtpConfigured: isMailConfigured(),
     s3UploadConfigured: hasS3,
   });
 });
@@ -166,7 +151,7 @@ async function start() {
   }
 
   const server = http.createServer(app);
-  attachNotificationWebSocket(server);
+  attachNotificationWebSocket(server, { allowedOrigin: corsOrigin });
   startNewsCrawlScheduler({ info: (msg, meta) => console.log(msg, meta || ''), error: (msg, meta) => console.error(msg, meta || '') });
   startOrderMaintenanceScheduler({ info: (msg, meta) => console.log(msg, meta || ''), error: (msg, meta) => console.error(msg, meta || '') });
   startAstronomyReminderScheduler();

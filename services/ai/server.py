@@ -3,6 +3,7 @@ AI Service – Python: RAG, security, hội thoại đa phương thức (text + 
 LLM: Groq Cloud (OpenAI-compatible). Chạy: uvicorn server:app --host 0.0.0.0 --port 5005
 """
 import asyncio
+import hmac
 import json
 import os
 import time
@@ -741,15 +742,25 @@ app = FastAPI(title="Galaxies AI", version="1.0.0")
 _knowledge_lock = asyncio.Lock()
 
 
+def _secret_matches(got: str | None, expected: str) -> bool:
+    """So sánh hằng thời gian (tránh dò bí mật qua thời gian phản hồi)."""
+    if not got:
+        return False
+    return hmac.compare_digest(got.encode("utf-8"), expected.encode("utf-8"))
+
+
 def require_internal_service(
     x_internal_secret: str | None = Header(None, alias="X-Internal-Secret"),
 ) -> None:
-    """Chỉ unified API (hoặc script nội bộ) gọi LLM — khớp INTERNAL_API_SECRET."""
+    """Chỉ unified API (hoặc script nội bộ) gọi LLM — khớp INTERNAL_API_SECRET.
+
+    Fail closed: chưa cấu hình INTERNAL_API_SECRET thì từ chối mọi lời gọi (503).
+    """
     expected = os.environ.get("INTERNAL_API_SECRET", "").strip()
     if not expected:
-        return
+        raise HTTPException(status_code=503, detail="Dịch vụ AI chưa cấu hình INTERNAL_API_SECRET")
     got = (x_internal_secret or "").strip()
-    if not got or got != expected:
+    if not _secret_matches(got, expected):
         raise HTTPException(status_code=401, detail="Thiếu hoặc sai INTERNAL_API_SECRET")
 
 
@@ -757,16 +768,19 @@ def require_knowledge_admin(
     authorization: str | None = Header(None),
     x_knowledge_token: str | None = Header(None, alias="X-Knowledge-Token"),
 ) -> None:
-    """Khi set KNOWLEDGE_ADMIN_TOKEN, mọi thao tác ghi index bắt buộc kèm Bearer hoặc X-Knowledge-Token."""
+    """Mọi thao tác ghi index bắt buộc kèm Bearer hoặc X-Knowledge-Token khớp KNOWLEDGE_ADMIN_TOKEN.
+
+    Fail closed: chưa cấu hình KNOWLEDGE_ADMIN_TOKEN thì từ chối (503).
+    """
     expected = os.environ.get("KNOWLEDGE_ADMIN_TOKEN", "").strip()
     if not expected:
-        return
+        raise HTTPException(status_code=503, detail="Chưa cấu hình KNOWLEDGE_ADMIN_TOKEN — thao tác quản trị tri thức bị khóa")
     got: str | None = None
     if authorization and authorization.lower().startswith("bearer "):
         got = authorization[7:].strip()
     if x_knowledge_token:
         got = x_knowledge_token.strip()
-    if not got or got != expected:
+    if not _secret_matches(got, expected):
         raise HTTPException(status_code=403, detail="Thiếu hoặc sai KNOWLEDGE_ADMIN_TOKEN")
 
 

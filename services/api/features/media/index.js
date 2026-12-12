@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
 const { authMiddleware, requireRole } = require('../../shared/jwtAuth');
-const { persistUploadedFile, getMulterStorage } = require('./uploadStorage');
+const { persistUploadedFile, getMulterStorage, uploadContentHeaders } = require('./uploadStorage');
 const { buildMediaStorageKey, extFromFile } = require('./mediaStorageKeys');
 const { detectAssignmentMime } = require('../courses/lib/assignmentMime');
 const { slugifyCategory } = require('../rewards/lib/decorationSlugs');
@@ -15,7 +15,8 @@ if (!fs.existsSync(UPLOAD_DIR)) {
 }
 
 const fileFilter = (_req, file, cb) => {
-  const allowed = /\.(jpg|jpeg|png|gif|webp|svg|mp4|webm|pdf|glb|gltf|bin|lottie|json)$/i;
+  // Không nhận SVG: SVG có thể chứa script và chạy được khi mở trực tiếp.
+  const allowed = /\.(jpg|jpeg|png|gif|webp|mp4|webm|pdf|glb|gltf|bin|lottie|json)$/i;
   cb(null, allowed.test(path.extname(file.originalname)));
 };
 
@@ -343,6 +344,22 @@ router.post(
   },
 );
 
-router.use('/files', express.static(UPLOAD_DIR));
+// Tệp local: cùng chính sách Content-Type/Disposition như S3; tệp cũ ngoài allowlist (vd. .svg)
+// bị ép tải xuống thay vì render trên origin API.
+router.use(
+  '/files',
+  express.static(UPLOAD_DIR, {
+    setHeaders(res, filePath) {
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      const headers = uploadContentHeaders(filePath);
+      if (!headers) {
+        res.setHeader('Content-Type', 'application/octet-stream');
+        res.setHeader('Content-Disposition', 'attachment');
+      } else if (headers.attachment) {
+        res.setHeader('Content-Disposition', 'attachment');
+      }
+    },
+  }),
+);
 
 module.exports = router;

@@ -48,6 +48,16 @@ async function listAdminUsers({ q = '', role, accountStatus, page = 1, limit = 5
   };
 }
 
+/** Thao tác chạm tới tài khoản admin chỉ dành cho admin toàn quyền. */
+async function assertActorIsFullAdmin(actorUserId, message) {
+  const actor = actorUserId
+    ? await userReporting.findUserByIdLean(actorUserId, 'role adminScopes')
+    : null;
+  if (!actor || actor.role !== 'admin' || !isFullAdmin(actor)) {
+    throw new AppError(403, 'FULL_ADMIN_REQUIRED', message);
+  }
+}
+
 async function updateAdminUserRole({ actorUserId, targetUserId, role }) {
   if (!ROLES.includes(role)) {
     throw new AppError(400, 'INVALID_ROLE', 'Vai trò không hợp lệ. Chọn: student, teacher, moderator, admin');
@@ -56,10 +66,27 @@ async function updateAdminUserRole({ actorUserId, targetUserId, role }) {
     throw new AppError(400, 'SELF_DEMOTION_FORBIDDEN', 'Admin không được tự hạ quyền của chính mình');
   }
 
-  const update =
-    role === 'admin'
-      ? { $set: { role } }
-      : { $set: { role }, $unset: { adminScopes: 1 } };
+  const target = await userReporting.findUserByIdLean(targetUserId, 'role');
+  if (!target) {
+    throw new AppError(404, 'USER_NOT_FOUND', 'Không tìm thấy người dùng');
+  }
+  const wasAdmin = target.role === 'admin';
+  // Cấp/thu quyền admin hoặc đổi vai trò của một admin là leo thang đặc quyền:
+  // admin chỉ có phạm vi con (vd. `users`) không được làm.
+  if (role === 'admin' || wasAdmin) {
+    await assertActorIsFullAdmin(actorUserId, 'Chỉ admin toàn quyền mới được cấp hoặc thu hồi vai trò quản trị viên');
+  }
+
+  let update;
+  if (role !== 'admin') {
+    update = { $set: { role }, $unset: { adminScopes: 1 } };
+  } else if (wasAdmin) {
+    // Đã là admin: giữ nguyên phạm vi hiện có, không âm thầm nới thành toàn quyền.
+    update = { $set: { role } };
+  } else {
+    // Người gọi chắc chắn là admin toàn quyền (đã kiểm tra ở trên).
+    update = { $set: { role, adminScopes: [] } };
+  }
 
   const user = await userReporting.findUserByIdAndUpdate(targetUserId, update);
 
@@ -162,6 +189,14 @@ async function updateAdminUserStatus({ actorUserId, targetUserId, accountStatus,
           },
         };
 
+  const target = await userReporting.findUserByIdLean(targetUserId, 'role');
+  if (!target) {
+    throw new AppError(404, 'USER_NOT_FOUND', 'Không tìm thấy người dùng');
+  }
+  if (target.role === 'admin') {
+    await assertActorIsFullAdmin(actorUserId, 'Chỉ admin toàn quyền mới được đổi trạng thái tài khoản quản trị viên');
+  }
+
   const user = await userReporting.findUserByIdAndUpdate(targetUserId, update);
 
   if (!user) {
@@ -210,6 +245,7 @@ async function deleteAdminUserPermanently({ actorUserId, targetUserId, confirmEm
   }
 
   if (user.role === 'admin') {
+    await assertActorIsFullAdmin(actorUserId, 'Chỉ admin toàn quyền mới được xóa tài khoản quản trị viên');
     const adminCount = await userReporting.countAdmins();
     if (adminCount <= 1) {
       throw new AppError(400, 'LAST_ADMIN', 'Không thể xóa admin cuối cùng của hệ thống.');

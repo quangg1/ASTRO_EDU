@@ -1,4 +1,9 @@
 const { normalizeSceneContext } = require('../../../shared/schemas/sceneContextSchema');
+const {
+  sanitizeLessonHtml,
+  sanitizeLessonSections,
+  safeMediaUrl,
+} = require('../../../shared/sanitizeRichHtml');
 
 const MATERIAL_KINDS = ['pdf', 'slides', 'link', 'video'];
 const LESSON_TYPES = ['text', 'visualization', 'quiz', 'assignment', 'live_session'];
@@ -43,14 +48,15 @@ function normalizeLessons(lessons) {
     visualizationId: lesson?.visualizationId || null,
     stageTime: toNumberOrNull(lesson?.stageTime),
     sceneContext: normalizeSceneContext(lesson?.sceneContext),
-    videoUrl: lesson?.videoUrl || null,
-    coverImage: lesson?.coverImage || null,
+    videoUrl: safeMediaUrl(lesson?.videoUrl) || null,
+    coverImage: safeMediaUrl(lesson?.coverImage) || null,
     galleryImages: toArray(lesson?.galleryImages),
     week: toNumberOrNull(lesson?.week),
     moduleId: lesson?.moduleId || null,
-    content: lesson?.content || '',
+    // `content`/`sections` được render qua innerHTML ở client — làm sạch ngay khi lưu.
+    content: sanitizeLessonHtml(lesson?.content || ''),
     learningGoals: toArray(lesson?.learningGoals),
-    sections: toArray(lesson?.sections),
+    sections: sanitizeLessonSections(toArray(lesson?.sections)),
     quizQuestions: toArray(lesson?.quizQuestions),
     resourceLinks: toArray(lesson?.resourceLinks),
     sourcePdf: lesson?.sourcePdf || null,

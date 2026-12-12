@@ -51,7 +51,6 @@ function applyPlatformSecurity(app) {
   app.use('/auth/register', authSignupLimiter);
   app.use('/auth/register/resend-verification', authSignupLimiter);
   app.use('/auth/register/verify-email', authVerifyEmailLimiter);
-  app.use('/auth/firebase', authCredentialLimiter);
 
   app.use('/upload', uploadLimiter);
   // Agent chat limit gắn trên POST /message trong features/agent (không chặn prefetch/snapshot/coach).

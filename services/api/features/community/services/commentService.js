@@ -6,6 +6,7 @@ const { applyVote } = require('./voteService');
 const { canAccessModToolsOrAdminOverride } = require('../lib/moderationAccess');
 const { isNewsForum } = require('../constants/forumCatalog');
 const { enrichCommentsWithAuthors } = require('../../users/publicProfileService');
+const presenter = require('../presenters/communityPresenter');
 const {
   canMarkCommentHelpful,
   maybeRewardHelpfulAnswer,
@@ -93,7 +94,7 @@ async function markCommentHelpful({ commentId, viewer }) {
 
   const updated = await commentRepository.markHelpful(comment._id, viewer.userId);
   const [enriched] = await enrichCommentsWithAuthors([updated]);
-  return { comment: enriched, gemReward };
+  return { comment: presenter.sanitizeCommentBody(enriched), gemReward };
 }
 
 module.exports = { voteComment, markCommentHelpful };

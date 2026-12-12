@@ -65,7 +65,7 @@ pip install -r requirements.txt
 | `RAG_INCLUDE_SEED` | 1 | Khi rebuild, có gộp đoạn seed mặc định (1/0) |
 | `RAG_CHUNK_MAX_CHARS` | 720 | Độ dài tối đa mỗi chunk khi cắt Markdown |
 | `EMBED_CONCURRENCY` | 4 | Số request embed song song khi rebuild |
-| `KNOWLEDGE_ADMIN_TOKEN` | *(trống)* | Nếu set, các `POST /knowledge/*` (trừ khi chỉ đọc) cần `Authorization: Bearer …` hoặc header `X-Knowledge-Token` |
+| `KNOWLEDGE_ADMIN_TOKEN` | *(trống)* | Bắt buộc cho các `POST /knowledge/*` (trừ khi chỉ đọc): gửi `Authorization: Bearer …` hoặc header `X-Knowledge-Token`. Để trống = các thao tác này trả 503 |
 | `USE_AGENT_TOOLS` | 1 | Bật gửi `tools` tới LLM (0 = tắt, chỉ còn fallback `[ACTION:…]` phía course) |
 
 ### Cấu hình OpenRouter + fallback LM Studio (khuyến nghị)

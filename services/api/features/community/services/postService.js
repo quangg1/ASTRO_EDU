@@ -45,8 +45,8 @@ async function getPostDetail({ postId, viewer }) {
     publicVisibilityFilter(viewer.role, viewer.doc),
   );
 
-  const [enrichedPost] = await enrichPostsWithAuthors([post]);
-  let comments = await enrichCommentsWithAuthors(rawComments);
+  const [enrichedPost] = (await enrichPostsWithAuthors([post])).map(presenter.sanitizePostBody);
+  let comments = (await enrichCommentsWithAuthors(rawComments)).map(presenter.sanitizeCommentBody);
   let myVote = null;
 
   if (viewer.userId) {
@@ -97,7 +97,7 @@ async function addComment({ postId, viewer, content: rawContent, parentId }) {
   notifyAboutComment({ post, parent, viewer, content });
 
   const [enriched] = await enrichCommentsWithAuthors([comment.toObject()]);
-  return enriched;
+  return presenter.sanitizeCommentBody(enriched);
 }
 
 /**
