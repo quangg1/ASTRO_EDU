@@ -14,6 +14,10 @@ export type SkyLabel = {
   forceShow?: boolean
   /** Độ cao thực (°) — ẩn nhãn khi alt < 0. */
   altDeg?: number
+  /** Bấm nhãn → chọn đối tượng này. */
+  pickId?: string
+  /** Nhãn hướng (Bắc/Đông…) — bấm để quay mặt về hướng đó. */
+  faceAzDeg?: number
 }
 
 type Props = {
@@ -26,6 +30,8 @@ type Props = {
   allowBelowHorizon?: boolean
   /** 1 = đêm, 0 = ban ngày — ẩn nhãn sao khi trời sáng. */
   nightVisibility?: number
+  onPick?: (id: string) => void
+  onFaceAzimuth?: (azDeg: number) => void
 }
 
 export function SkyLabelsOverlay({
@@ -35,6 +41,8 @@ export function SkyLabelsOverlay({
   aspect = 1,
   allowBelowHorizon = false,
   nightVisibility = 1,
+  onPick,
+  onFaceAzimuth,
 }: Props) {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -60,7 +68,18 @@ export function SkyLabelsOverlay({
         return (
           <span
             key={lb.id}
-            className={
+            role={lb.pickId || lb.faceAzDeg != null ? 'button' : undefined}
+            tabIndex={lb.pickId || lb.faceAzDeg != null ? -1 : undefined}
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={
+              lb.pickId && onPick
+                ? () => onPick(lb.pickId!)
+                : lb.faceAzDeg != null && onFaceAzimuth
+                  ? () => onFaceAzimuth(lb.faceAzDeg!)
+                  : undefined
+            }
+            title={lb.faceAzDeg != null ? `Quay về hướng ${lb.text}` : undefined}
+            className={(lb.pickId || lb.faceAzDeg != null ? 'pointer-events-auto cursor-pointer select-none hover:brightness-125 ' : '') + (
               isCardinal
                 ? 'absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-black/45 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-rose-300 drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]'
                 : lb.emphasis === 'constellation'
@@ -68,7 +87,7 @@ export function SkyLabelsOverlay({
                   : selected
                   ? 'absolute -translate-x-1/2 whitespace-nowrap text-[11px] font-semibold tracking-tight text-amber-50 drop-shadow-[0_1px_4px_rgba(0,0,0,1)]'
                   : 'absolute -translate-x-1/2 whitespace-nowrap text-[10px] font-medium text-white/90'
-            }
+            )}
             style={{
               left: `${p.leftPct}%`,
               top: `${p.topPct}%`,

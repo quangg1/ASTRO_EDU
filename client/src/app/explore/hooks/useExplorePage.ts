@@ -149,8 +149,14 @@ export function useExplorePage() {
     (pickedId: string) => {
       const id = String(pickedId || '').trim()
       if (!id) return
-      if (isConstellationTargetId(mode.skyActiveTargetId)) {
-        if (id.startsWith('star-hip-')) viewNav.pickSkySceneObject(id)
+      // Sao lẻ: đánh dấu sao, giữ chòm đang xem. Hành tinh / chòm khác: chuyển sang đối tượng đó.
+      // (Trước đây đang ghim chòm thì bấm hành tinh / chòm khác bị bỏ qua — "bấm không được".)
+      if (id.startsWith('star-hip-') && isConstellationTargetId(mode.skyActiveTargetId)) {
+        viewNav.pickSkySceneObject(id)
+        return
+      }
+      if (id === mode.skyActiveTargetId) {
+        mode.setSkySceneHighlightId(null)
         return
       }
       viewNav.selectSkyTarget(id)
@@ -231,6 +237,7 @@ export function useExplorePage() {
     ...viewNav,
     handleSkyScenePick,
     skySceneHighlightId: mode.skySceneHighlightId,
+    clearSkySceneHighlight: () => mode.setSkySceneHighlightId(null),
     ...catalog,
     ...planet,
     ...bridge,

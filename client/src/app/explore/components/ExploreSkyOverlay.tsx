@@ -25,6 +25,7 @@ import { ExploreSkyLearnPanel } from './ExploreSkyLearnPanel'
 import { ExploreSkyCatalogSheet } from './ExploreSkyCatalogSheet'
 import { ExploreSkyLocationPicker, BortleBadge } from './ExploreSkyLocationPicker'
 import { ExploreSkyTargetCard } from './ExploreSkyTargetCard'
+import { useHighlightedStar } from '../hooks/useHighlightedStar'
 import { ExploreSkyWelcome } from './ExploreSkyWelcome'
 
 type Props = Pick<
@@ -65,6 +66,8 @@ type Props = Pick<
   | 'setSkyTimePreset'
   | 'skyWeather'
   | 'skyWeatherLoading'
+  | 'skySceneHighlightId'
+  | 'clearSkySceneHighlight'
 >
 
 type HudTab = 'none' | 'objects' | 'learn' | 'events'
@@ -107,7 +110,10 @@ export function ExploreSkyOverlay(props: Props) {
     setSkyTimePreset,
     skyWeather,
     skyWeatherLoading,
+    skySceneHighlightId,
+    clearSkySceneHighlight,
   } = props
+  const highlightStar = useHighlightedStar(skySceneHighlightId, observer)
 
   const [hudTab, setHudTab] = useState<HudTab>('none')
   const [locationOpen, setLocationOpen] = useState(false)
@@ -177,6 +183,8 @@ export function ExploreSkyOverlay(props: Props) {
 
       <ExploreSkyTargetCard
         target={activeSkyTarget}
+        highlightStar={highlightStar}
+        onClearHighlight={clearSkySceneHighlight}
         targetId={skyActiveTargetId}
         fallbackLabel={label}
         observer={observer}

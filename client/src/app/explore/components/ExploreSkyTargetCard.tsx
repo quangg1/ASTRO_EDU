@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { BookOpen, ChevronDown, ChevronUp, Compass, MoonStar, Sun } from 'lucide-react'
+import { BookOpen, ChevronDown, ChevronUp, Compass, MoonStar, Star, Sun, X } from 'lucide-react'
 import {
   describeVisibilityVi,
   getConstellationGuideVi,
@@ -10,6 +10,7 @@ import {
   type SkyObserver,
 } from '@/features/explore/public'
 import type { SkyTargetVisibilityInfo } from '../hooks/useSkyTargetVisibility'
+import type { HighlightedStarInfo } from '../hooks/useHighlightedStar'
 
 type Props = {
   target: SkyExploreTarget | null
@@ -25,6 +26,9 @@ type Props = {
   onOpenCatalog: () => void
   onOpenLocation: () => void
   onShowEvening: () => void
+  /** Sao đang được chọn trên bầu trời (bấm chấm sao / tên sao). */
+  highlightStar?: HighlightedStarInfo | null
+  onClearHighlight?: () => void
 }
 
 function firstSentence(s: string): string {
@@ -35,6 +39,8 @@ function firstSentence(s: string): string {
 /** “Mình đang nhìn gì?” — thẻ mục tiêu đang chọn + trạng thái nhìn thấy tại nơi quan sát. */
 export function ExploreSkyTargetCard({
   target,
+  highlightStar = null,
+  onClearHighlight,
   targetId,
   fallbackLabel,
   observer,
@@ -119,6 +125,33 @@ export function ExploreSkyTargetCard({
           {status}
         </span>
       </p>
+
+      {highlightStar ? (
+        <div className="mx-3.5 mt-2.5 flex items-start gap-2 rounded-xl border border-sky-300/25 bg-sky-400/[0.07] px-2.5 py-2">
+          <Star className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-200" aria-hidden />
+          <div className="min-w-0 flex-1 text-[12px] leading-snug">
+            <p className="font-semibold text-slate-50">
+              {highlightStar.nameVi ? `${highlightStar.nameVi} (${highlightStar.name})` : highlightStar.name}
+            </p>
+            <p className="mt-0.5 text-[11px] text-slate-400">
+              Cấp sáng {highlightStar.mag.toLocaleString('vi-VN', { maximumFractionDigits: 2 })} ·{' '}
+              {highlightStar.altDeg > 0
+                ? `cao ${Math.round(highlightStar.altDeg)}° trên chân trời`
+                : 'đang dưới chân trời'}
+            </p>
+          </div>
+          {onClearHighlight ? (
+            <button
+              type="button"
+              onClick={onClearHighlight}
+              className="rounded-full p-1 text-slate-400 transition hover:bg-white/10 hover:text-slate-100"
+              aria-label="Bỏ chọn sao"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
       {!collapsed ? (
         <>

@@ -54,6 +54,7 @@ export type ExploreSkySlice = {
   exploreView: ExploreView
   skyActiveTargetId: string
   skySceneHighlightId: string | null
+  clearSkySceneHighlight: () => void
   skyTargets: SkyExploreTarget[]
   activeSkyTarget: SkyExploreTarget | null
   constellationTargets: SkyExploreTarget[]

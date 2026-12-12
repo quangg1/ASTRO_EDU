@@ -4,7 +4,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { Canvas, useThree } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 
 import * as THREE from 'three'
 
@@ -89,8 +89,9 @@ import { layoutSkyLabels, type LabelCandidate } from './skyLabelLayout'
 import { SKY_RENDER_ORDER } from './skyLayers'
 
 import {
-  applyViewDrag,
+  clampViewAltRad,
   DEFAULT_SKY_VIEW,
+  wrapViewAzRad,
   viewNadirLookAmount,
   type SkyViewState,
 } from './skyViewState'
@@ -173,7 +174,12 @@ function FisheyeSky({
   fovDeg,
   starfield,
   labeled,
+  onFovChange,
+  allowPickBelow,
 }: Props & {
+  onFovChange: (fovDeg: number) => void
+  allowPickBelow: boolean
+
 
   hipCatalog: ReturnType<typeof useHipBrightCatalog>['stars']
 
@@ -288,87 +294,142 @@ function FisheyeSky({
 
 
 
+  // ── Điều khiển: "nắm bầu trời mà kéo" (bầu trời đi theo ngón tay), tốc độ theo FOV, quán tính,
+  //    chụm 2 ngón để zoom, pointer capture (kéo ra ngoài khung vẫn giữ), chạm nhẹ để chọn.
+  const fovRef = useRef(fovDeg)
+  fovRef.current = fovDeg
+  const pickRef = useRef({ pickCandidates, allowPickBelow, onSkyScenePick, onFovChange })
+  pickRef.current = { pickCandidates, allowPickBelow, onSkyScenePick, onFovChange }
+  const inertiaRef = useRef({ az: 0, alt: 0, active: false })
+
   useEffect(() => {
-
     const el = gl.domElement
+    el.style.cursor = 'grab'
+    const pointers = new Map<number, { x: number; y: number }>()
+    let downAt = { x: 0, y: 0, t: 0 }
+    let moved = false
+    let pinch: { dist: number; fov: number } | null = null
+    let lastMove = { t: 0 }
 
-    const onDown = (ev: PointerEvent) => {
-
-      const d = dragRef.current
-      d.active = true
-      d.moved = false
-      d.x = ev.clientX
-      d.y = ev.clientY
-      d.view = viewRef.current
+    const radPerPx = () => (4 * Math.tan((fovRef.current * Math.PI) / 180 / 4)) / Math.max(el.clientHeight, 1)
+    const pinchDist = () => {
+      const [a, b] = [...pointers.values()]
+      return Math.hypot(a.x - b.x, a.y - b.y)
     }
 
-    const onUp = (ev: PointerEvent) => {
-
-      const d = dragRef.current
-
-      const wasDrag = d.moved
-
-      d.active = false
-      if (wasDrag) return
-
-      const picked = pickNearestSkyObject(
-
-        ev.clientX,
-
-        ev.clientY,
-
-        el.getBoundingClientRect(),
-
-        viewRef.current,
-
-        pickCandidates,
-
-        fovDeg,
-
-      )
-
-      if (picked) onSkyScenePick(picked)
-
+    const onDown = (ev: PointerEvent) => {
+      if (ev.button !== 0 && ev.pointerType === 'mouse') return
+      try {
+        el.setPointerCapture?.(ev.pointerId)
+      } catch {
+        // một số trình duyệt / con trỏ ảo không cho capture — vẫn kéo được trong khung
+      }
+      pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY })
+      inertiaRef.current = { az: 0, alt: 0, active: false }
+      if (pointers.size === 1) {
+        downAt = { x: ev.clientX, y: ev.clientY, t: performance.now() }
+        moved = false
+        lastMove = { t: performance.now() }
+        el.style.cursor = 'grabbing'
+      } else if (pointers.size === 2) {
+        pinch = { dist: pinchDist(), fov: fovRef.current }
+        moved = true
+      }
     }
 
     const onMove = (ev: PointerEvent) => {
+      const prev = pointers.get(ev.pointerId)
+      if (!prev) return
+      const cur = { x: ev.clientX, y: ev.clientY }
+      pointers.set(ev.pointerId, cur)
 
-      const d = dragRef.current
+      if (pinch && pointers.size >= 2) {
+        const d = pinchDist()
+        if (d > 0) pickRef.current.onFovChange(pinch.fov * (pinch.dist / d))
+        return
+      }
+      if (pointers.size !== 1) return
+      if (!moved && Math.hypot(cur.x - downAt.x, cur.y - downAt.y) > 5) moved = true
+      if (!moved) return
 
-      if (!d.active) return
+      const dx = cur.x - prev.x
+      const dy = cur.y - prev.y
+      const k = radPerPx()
+      const v = viewRef.current
+      // Nhìn càng cao, một đoạn kéo ngang quét càng nhiều phương vị.
+      const dAz = (dx * k) / Math.max(0.25, Math.cos(v.viewAltRad))
+      const dAlt = dy * k
+      const next = {
+        viewAzRad: wrapViewAzRad(v.viewAzRad - dAz),
+        viewAltRad: clampViewAltRad(v.viewAltRad + dAlt),
+      }
+      viewRef.current = next
+      onViewChange(next)
 
-      if (Math.hypot(ev.clientX - d.x, ev.clientY - d.y) > 4) d.moved = true
+      const now = performance.now()
+      const dt = Math.max(1, now - lastMove.t) / 1000
+      lastMove = { t: now }
+      const a = 0.35
+      const inr = inertiaRef.current
+      inertiaRef.current = { az: inr.az * (1 - a) + (-dAz / dt) * a, alt: inr.alt * (1 - a) + (dAlt / dt) * a, active: false }
+    }
 
-      const dx = ev.clientX - d.x
-      const dy = ev.clientY - d.y
-      d.x = ev.clientX
-      d.y = ev.clientY
-      d.view = applyViewDrag(d.view, dx, dy)
-      onViewChange(d.view)
+    const onUp = (ev: PointerEvent) => {
+      if (!pointers.has(ev.pointerId)) return
+      pointers.delete(ev.pointerId)
+      try {
+        el.releasePointerCapture?.(ev.pointerId)
+      } catch {
+        // bỏ qua
+      }
+      if (pointers.size < 2) pinch = null
+      if (pointers.size > 0) return
+      el.style.cursor = 'grab'
 
+      if (!moved) {
+        const { pickCandidates: cands, allowPickBelow: below, onSkyScenePick: pick } = pickRef.current
+        const picked = pickNearestSkyObject(ev.clientX, ev.clientY, el.getBoundingClientRect(), viewRef.current, cands, fovRef.current, below)
+        if (picked) pick(picked)
+        return
+      }
+      // Thả tay khi còn đang lướt → quán tính; dừng hẳn trước khi thả → không trôi.
+      const idle = performance.now() - lastMove.t
+      const inr = inertiaRef.current
+      inertiaRef.current = idle < 80 ? { ...inr, active: true } : { az: 0, alt: 0, active: false }
+    }
+
+    const onCancel = (ev: PointerEvent) => {
+      pointers.delete(ev.pointerId)
+      if (pointers.size < 2) pinch = null
+      if (pointers.size === 0) el.style.cursor = 'grab'
     }
 
     el.addEventListener('pointerdown', onDown)
-
-    el.addEventListener('pointerup', onUp)
-
-    el.addEventListener('pointerleave', onUp)
-
     el.addEventListener('pointermove', onMove)
-
+    el.addEventListener('pointerup', onUp)
+    el.addEventListener('pointercancel', onCancel)
     return () => {
-
       el.removeEventListener('pointerdown', onDown)
-
-      el.removeEventListener('pointerup', onUp)
-
-      el.removeEventListener('pointerleave', onUp)
-
       el.removeEventListener('pointermove', onMove)
-
+      el.removeEventListener('pointerup', onUp)
+      el.removeEventListener('pointercancel', onCancel)
     }
+  }, [gl.domElement, onViewChange])
 
-  }, [gl.domElement, onViewChange, onSkyScenePick, pickCandidates, fovDeg])
+  useFrame((_, delta) => {
+    const inr = inertiaRef.current
+    if (!inr.active) return
+    const dt = Math.min(delta, 0.05)
+    const v = viewRef.current
+    const next = {
+      viewAzRad: wrapViewAzRad(v.viewAzRad + inr.az * dt),
+      viewAltRad: clampViewAltRad(v.viewAltRad + inr.alt * dt),
+    }
+    const decay = Math.exp(-dt * 4.5)
+    inertiaRef.current = { az: inr.az * decay, alt: inr.alt * decay, active: Math.hypot(inr.az, inr.alt) * decay > 0.01 }
+    viewRef.current = next
+    onViewChange(next)
+  })
 
 
 
@@ -572,70 +633,57 @@ export function SkyPlanetariumScene(props: Props) {
 
 
   const pickCandidates = useMemo((): SkyPickCandidate[] => {
-
-    const eph = new Map(props.ephemerisBodies.map((b) => [b.id, b]))
-
     const out: SkyPickCandidate[] = []
-
-
-
-    for (const t of props.targets) {
-      if (t.kind === 'body') continue
-      const dir = equatorialToSceneVector(t.raDeg, t.decDeg, props.observer)
-      const mag = t.mag ?? 2
-      out.push({ id: t.id, dir, hitRadiusPct: 2.8 })
-      if (mag > 2.5 && !isAboveHorizon(t.raDeg, t.decDeg, props.observer)) continue
+    const seen = new Set<string>()
+    const push = (c: SkyPickCandidate) => {
+      if (seen.has(c.id)) return
+      seen.add(c.id)
+      out.push(c)
     }
 
     const sunBody = props.ephemerisBodies.find((b) => b.id === 'planet-sun')
     const moonBody = props.ephemerisBodies.find((b) => b.id === 'planet-moon')
-    const sunAlt = sunBody
-      ? equatorialToHorizontal(sunBody.raDeg, sunBody.decDeg, props.observer).altDeg
-      : -90
-    const moonAlt = moonBody
-      ? equatorialToHorizontal(moonBody.raDeg, moonBody.decDeg, props.observer).altDeg
-      : -90
+    const sunAlt = sunBody ? equatorialToHorizontal(sunBody.raDeg, sunBody.decDeg, props.observer).altDeg : -90
+    const moonAlt = moonBody ? equatorialToHorizontal(moonBody.raDeg, moonBody.decDeg, props.observer).altDeg : -90
 
+    // Hành tinh / Mặt Trăng — vùng chạm rộng hơn.
     for (const b of props.ephemerisBodies) {
-      const dir = equatorialToSceneVector(b.raDeg, b.decDeg, props.observer)
-      if (!isAboveHorizon(b.raDeg, b.decDeg, props.observer)) continue
-      const mag = SOLAR_VISUAL_MAG[b.id] ?? 0
       if (b.id === 'planet-sun') continue
+      const dir = equatorialToSceneVector(b.raDeg, b.decDeg, props.observer)
       if (b.id === 'planet-moon') {
-        if (useStarryWorldSky(sunSky) && shouldShowMoonDisk(sunAlt, moonAlt)) {
-          out.push({ id: b.id, dir, hitRadiusPct: 4.2 })
-        }
+        if (useStarryWorldSky(sunSky) && shouldShowMoonDisk(sunAlt, moonAlt)) push({ id: b.id, dir, hitRadiusPx: 30, mag: -11 })
         continue
       }
-      if (mag > 4) continue
-      out.push({ id: b.id, dir, hitRadiusPct: 3.8 })
+      const mag = SOLAR_VISUAL_MAG[b.id] ?? 0
+      if (mag > 6) continue
+      push({ id: b.id, dir, hitRadiusPx: 24, mag })
     }
 
-
-
-    for (const s of catalogLabeled) {
-
-      if (!s.name && s.mag > 1.8) continue
-
-      if (s.mag > 2.8) continue
-
-      out.push({
-
-        id: catalogEntryTargetId(s.id),
-
-        dir: s.dir,
-
-        hitRadiusPct: s.mag < 1.2 ? 3 : 2.2,
-
+    // Sao của chòm đang ghim (kể cả sao mờ có nhãn trong chòm).
+    const pinned = props.constellationTargetId ? props.targets.find((t) => t.id === props.constellationTargetId) : null
+    for (const node of pinned?.starNodes ?? []) {
+      push({
+        id: catalogEntryTargetId(node.id),
+        dir: equatorialToSceneVector(node.raDeg, node.decDeg, props.observer),
+        hitRadiusPx: 20,
+        mag: node.mag,
       })
-
     }
 
+    // Mọi sao có tên (đúng những sao có thể hiện nhãn) + sao rất sáng.
+    for (const s of catalogLabeled) {
+      if (!s.name && s.mag > 1.8) continue
+      push({ id: catalogEntryTargetId(s.id), dir: s.dir, hitRadiusPx: s.mag < 1.5 ? 22 : 18, mag: s.mag })
+    }
 
+    // Tâm chòm sao — vùng chạm rộng, ưu tiên thấp (sao/hành tinh gần hơn sẽ thắng).
+    for (const t of props.targets) {
+      if (t.kind === 'body') continue
+      push({ id: t.id, dir: equatorialToSceneVector(t.raDeg, t.decDeg, props.observer), hitRadiusPx: 40, mag: 6 })
+    }
 
     return out
-
-  }, [props.targets, props.observer, props.ephemerisBodies, catalogLabeled, sunSky])
+  }, [props.targets, props.observer, props.ephemerisBodies, catalogLabeled, sunSky, props.constellationTargetId])
 
 
 
@@ -697,6 +745,7 @@ export function SkyPlanetariumScene(props: Props) {
         const proper = isProperStarName(name)
         out.push({
           id: `lbl-${node.id}`,
+          pickId: mappedId,
           text: name,
           dir,
           emphasis: 'star',
@@ -720,6 +769,7 @@ export function SkyPlanetariumScene(props: Props) {
       const altDeg = Math.asin(Math.min(1, Math.max(-1, s.dir[1]))) * (180 / Math.PI)
       out.push({
         id: `lbl-${s.id}`,
+        pickId: id,
         text: s.name,
         dir: s.dir,
         emphasis: 'star',
@@ -753,6 +803,7 @@ export function SkyPlanetariumScene(props: Props) {
         b.id === 'planet-sun' ? 'Mặt Trời' : b.id === 'planet-moon' ? 'Mặt Trăng' : b.label
       out.push({
         id: `lbl-${b.id}`,
+        pickId: b.id,
         text: label,
         dir,
         emphasis: 'body',
@@ -769,6 +820,7 @@ export function SkyPlanetariumScene(props: Props) {
         const hor = equatorialToHorizontal(t.raDeg, t.decDeg, props.observer)
         out.push({
           id: `lbl-${constellationId}`,
+          pickId: constellationId,
           text: skyTargetDisplayNames(t).primary,
           dir: equatorialToSceneVector(t.raDeg, t.decDeg, props.observer),
           emphasis: 'constellation',
@@ -787,6 +839,7 @@ export function SkyPlanetariumScene(props: Props) {
       if (hor.altDeg > -4) continue
       out.push({
         id: `lbl-below-${t.id}`,
+        pickId: t.id,
         text: skyTargetDisplayNames(t).primary,
         dir: equatorialToSceneVector(t.raDeg, t.decDeg, props.observer),
         emphasis: 'constellation',
@@ -809,6 +862,7 @@ export function SkyPlanetariumScene(props: Props) {
     for (const c of CARDINALS) {
       out.push({
         id: `lbl-cardinal-${c.id}`,
+        faceAzDeg: c.azDeg,
         text: c.text,
         dir: horizontalToUnitVector(0, (c.azDeg * Math.PI) / 180),
         emphasis: 'cardinal',
@@ -883,6 +937,27 @@ export function SkyPlanetariumScene(props: Props) {
 
 
 
+  // Bàn phím: ←→↑↓ xoay (bước theo FOV), +/− phóng to/thu nhỏ. Bỏ qua khi đang gõ chữ.
+  useEffect(() => {
+    const onKey = (ev: KeyboardEvent) => {
+      const t = ev.target as HTMLElement | null
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return
+      const step = ((fovDeg / 72) * 4 * Math.PI) / 180
+      let handled = true
+      if (ev.key === 'ArrowLeft') setView((v) => ({ ...v, viewAzRad: wrapViewAzRad(v.viewAzRad - step) }))
+      else if (ev.key === 'ArrowRight') setView((v) => ({ ...v, viewAzRad: wrapViewAzRad(v.viewAzRad + step) }))
+      else if (ev.key === 'ArrowUp') setView((v) => ({ ...v, viewAltRad: clampViewAltRad(v.viewAltRad + step) }))
+      else if (ev.key === 'ArrowDown') setView((v) => ({ ...v, viewAltRad: clampViewAltRad(v.viewAltRad - step) }))
+      else if (ev.key === '+' || ev.key === '=') setFovDeg((d) => clampFovDeg(d * 0.85))
+      else if (ev.key === '-' || ev.key === '_') setFovDeg((d) => clampFovDeg(d / 0.85))
+      else handled = false
+      if (handled) ev.preventDefault()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [fovDeg])
+
   useEffect(() => {
     const el = discRef.current
     if (!el) return
@@ -935,6 +1010,8 @@ export function SkyPlanetariumScene(props: Props) {
               fovDeg={fovDeg}
               starfield={starfield}
               labeled={catalogLabeled}
+              onFovChange={(d) => setFovDeg(clampFovDeg(d))}
+              allowPickBelow={groundReveal > 0.3}
             />
           </StereographicProvider>
 
@@ -942,6 +1019,8 @@ export function SkyPlanetariumScene(props: Props) {
 
         <SkyLabelsOverlay
           labels={screenLabels}
+          onPick={props.onSkyScenePick}
+          onFaceAzimuth={(azDeg) => setView((v) => ({ viewAzRad: wrapViewAzRad((azDeg * Math.PI) / 180), viewAltRad: Math.max(v.viewAltRad, 0.35) }))}
           view={view}
           fovDeg={fovDeg}
           aspect={aspect}
