@@ -18,13 +18,13 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 | `/admin/users/[id]` | 233 | admin, auth, payment | /api/admin, /api/notifications, /api/payments | — |
 | `/admin/users` | 300 | admin, auth | /api/admin, /api/notifications | — |
 | `/apply-teacher` | 248 | auth | /api/admin | — |
-| `/auth/callback` | 53 | auth | /api/admin | — |
+| `/auth/callback` | 90 | auth | /api/admin | — |
 | `/calendar` | 19 | astronomy-calendar | /api/astronomy-calendar | — |
-| `/community/[slug]` | 1026 | auth, community, onboarding | /api/admin, /api/comments, /api/community, /api/forums, /api/news, /api/onboarding, /api/posts | MISSING |
-| `/community` | 308 | community | /api/comments, /api/community, /api/forums, /api/news, /api/posts | — |
-| `/community/post/[id]` | 382 | auth, community, graph | /api/admin, /api/comments, /api/community, /api/forums, /api/graph, /api/news, /api/posts | — |
-| `/community/search` | 148 | community | /api/comments, /api/community, /api/forums, /api/news, /api/posts | — |
-| `/community/tags/[tag]` | 52 | community | /api/comments, /api/community, /api/forums, /api/news, /api/posts | — |
+| `/community/[slug]` | 176 | auth, community, onboarding | /api/admin, /api/comments, /api/community, /api/forums, /api/news, /api/onboarding, /api/posts | — |
+| `/community` | 313 | auth, community | /api/admin, /api/comments, /api/community, /api/forums, /api/news, /api/posts | — |
+| `/community/post/[id]` | 389 | auth, community, graph, users | /api/admin, /api/comments, /api/community, /api/forums, /api/graph, /api/news, /api/posts, /api/users | — |
+| `/community/search` | 207 | auth, community | /api/admin, /api/comments, /api/community, /api/forums, /api/news, /api/posts | — |
+| `/community/tags/[tag]` | 102 | auth, community | /api/admin, /api/comments, /api/community, /api/forums, /api/news, /api/posts | — |
 | `/cosmos` | 157 | onboarding | /api/onboarding | — |
 | `/courses/[slug]/assignment/[lessonSlug]` | 18 | courses | /api/courses, /api/tutorials | — |
 | `/courses/[slug]/checkout` | 52 | courses, payment | /api/admin, /api/courses, /api/payments, /api/tutorials | — |
@@ -40,11 +40,11 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 | `/dashboard` | 544 | astronomy-calendar, auth, learning-path, onboarding, rewards | /api/admin, /api/astronomy-calendar, /api/concepts, /api/gems, /api/learning-path, /api/onboarding, /api/showcase | MISSING |
 | `/dashboard/saved` | 10 | saved | /api/users | — |
 | `/explore` | 20 | — | — | yes |
-| `/forgot-password` | 89 | auth | /api/admin | — |
+| `/forgot-password` | 253 | auth | /api/admin | — |
 | `/gem-shop` | 397 | auth, rewards | /api/admin, /api/gems, /api/showcase | — |
 | `/gem` | 599 | auth, content3d/showcase, learning-path, rewards | /api/admin, /api/concepts, /api/explore/contextual-quiz, /api/explore/learning-links, /api/gems, /api/learning-path, /api/showcase, /api/showcase-catalog, /api/showcase-entities, /api/showcase-orbits | MISSING |
 | `/gem/tiers` | 296 | rewards, users | /api/gems, /api/showcase, /api/users | — |
-| `/login` | 446 | auth | /api/admin | MISSING |
+| `/login` | 292 | auth | /api/admin | — |
 | `/messages/[conversationId]` | 168 | auth, messages, users | /api/admin, /api/messages, /api/users | — |
 | `/messages` | 120 | auth, messages, users | /api/admin, /api/messages, /api/users | — |
 | `/my-courses` | 6 | courses | /api/courses, /api/tutorials | yes |
@@ -54,8 +54,8 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 | `/` | 40 | — | — | — |
 | `/payment/return` | 77 | — | — | — |
 | `/profile` | 751 | auth, rewards, users | /api/admin, /api/gems, /api/showcase, /api/users | MISSING |
-| `/register` | 315 | auth | /api/admin | — |
-| `/reset-password` | 124 | auth | /api/admin | — |
+| `/register` | 266 | auth | /api/admin | — |
+| `/reset-password` | 149 | auth | /api/admin | — |
 | `/search` | 731 | community, courses | /api/comments, /api/community, /api/courses, /api/forums, /api/news, /api/posts, /api/tutorials | MISSING |
 | `/studio/[slug]/cohorts` | 62 | auth, courses | /api/admin, /api/courses, /api/tutorials | — |
 | `/studio/[slug]` | 927 | auth, content3d/showcase, courses | /api/admin, /api/courses, /api/explore/contextual-quiz, /api/explore/learning-links, /api/showcase-catalog, /api/showcase-entities, /api/showcase-orbits, /api/tutorials | MISSING |
@@ -81,7 +81,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 - **page:** `src/app/admin/astronomy-calendar/page.tsx` (34 lines)
 - **features:** `astronomy-calendar`, `auth`
 - **entry:** `@/features/astronomy-calendar/public`, `@/features/auth/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/astronomy-calendar`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/astronomy-calendar`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/check-in`, `/cv-reviewed`
 - **backend:** `/api/admin` (admin), `/api/astronomy-calendar` (astronomy-calendar)
 
 ### `/admin/audit`
@@ -180,15 +180,15 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 - **page:** `src/app/apply-teacher/page.tsx` (248 lines)
 - **features:** `auth`
 - **entry:** `@/features/auth/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/cv-reviewed`, `/upload/avatar`, `/upload/teacher-application-certificate`
 - **backend:** `/api/admin` (admin)
 
 ### `/auth/callback`
 
-- **page:** `src/app/auth/callback/page.tsx` (53 lines)
+- **page:** `src/app/auth/callback/page.tsx` (90 lines)
 - **features:** `auth`
 - **entry:** `@/features/auth/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/cv-reviewed`, `/upload/avatar`, `/upload/teacher-application-certificate`
 - **backend:** `/api/admin` (admin)
 
 ### `/calendar`
@@ -201,44 +201,43 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 ### `/community/[slug]`
 
-- **page:** `src/app/community/[slug]/page.tsx` (1026 lines)
+- **page:** `src/app/community/[slug]/page.tsx` (176 lines)
 - **features:** `auth`, `community`, `onboarding`
 - **entry:** `@/features/auth/public`, `@/features/community/public`, `@/features/onboarding/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/comments`, `/comments/`, `/community/mod/comments/`
 - **backend:** `/api/admin` (admin), `/api/comments` (community), `/api/community` (community), `/api/forums` (community), `/api/news` (community), `/api/onboarding` (onboarding), `/api/posts` (community)
-- **TRACE:** MISSING (required for pages ≥400 LOC)
 
 ### `/community`
 
-- **page:** `src/app/community/page.tsx` (308 lines)
-- **features:** `community`
-- **entry:** `@/features/community/public`
-- **api paths (sampled):** `/comments`, `/comments/`, `/community/mod/comments/`, `/community/mod/posts/`, `/community/mod/queue`, `/community/mod/reports`, `/community/mod/reports/`, `/community/mod/warn`, `/community/search`, `/community/tags`, `/community/tags/`, `/forums`
-- **backend:** `/api/comments` (community), `/api/community` (community), `/api/forums` (community), `/api/news` (community), `/api/posts` (community)
+- **page:** `src/app/community/page.tsx` (313 lines)
+- **features:** `auth`, `community`
+- **entry:** `@/features/auth/public`, `@/features/community/public`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/comments`, `/comments/`, `/community/mod/comments/`
+- **backend:** `/api/admin` (admin), `/api/comments` (community), `/api/community` (community), `/api/forums` (community), `/api/news` (community), `/api/posts` (community)
 
 ### `/community/post/[id]`
 
-- **page:** `src/app/community/post/[id]/page.tsx` (382 lines)
-- **features:** `auth`, `community`, `graph`
-- **entry:** `@/features/auth/public`, `@/features/community/public`, `@/features/graph/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
-- **backend:** `/api/admin` (admin), `/api/comments` (community), `/api/community` (community), `/api/forums` (community), `/api/graph` (graph), `/api/news` (community), `/api/posts` (community)
+- **page:** `src/app/community/post/[id]/page.tsx` (389 lines)
+- **features:** `auth`, `community`, `graph`, `users`
+- **entry:** `@/features/auth/public`, `@/features/community/public`, `@/features/graph/public`, `@/features/users/public`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/comments`, `/comments/`, `/community/mod/comments/`
+- **backend:** `/api/admin` (admin), `/api/comments` (community), `/api/community` (community), `/api/forums` (community), `/api/graph` (graph), `/api/news` (community), `/api/posts` (community), `/api/users` (users)
 
 ### `/community/search`
 
-- **page:** `src/app/community/search/page.tsx` (148 lines)
-- **features:** `community`
-- **entry:** `@/features/community/public`
-- **api paths (sampled):** `/comments`, `/comments/`, `/community/mod/comments/`, `/community/mod/posts/`, `/community/mod/queue`, `/community/mod/reports`, `/community/mod/reports/`, `/community/mod/warn`, `/community/search`, `/community/tags`, `/community/tags/`, `/forums`
-- **backend:** `/api/comments` (community), `/api/community` (community), `/api/forums` (community), `/api/news` (community), `/api/posts` (community)
+- **page:** `src/app/community/search/page.tsx` (207 lines)
+- **features:** `auth`, `community`
+- **entry:** `@/features/auth/public`, `@/features/community/public`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/comments`, `/comments/`, `/community/mod/comments/`
+- **backend:** `/api/admin` (admin), `/api/comments` (community), `/api/community` (community), `/api/forums` (community), `/api/news` (community), `/api/posts` (community)
 
 ### `/community/tags/[tag]`
 
-- **page:** `src/app/community/tags/[tag]/page.tsx` (52 lines)
-- **features:** `community`
-- **entry:** `@/features/community/public`
-- **api paths (sampled):** `/comments`, `/comments/`, `/community/mod/comments/`, `/community/mod/posts/`, `/community/mod/queue`, `/community/mod/reports`, `/community/mod/reports/`, `/community/mod/warn`, `/community/search`, `/community/tags`, `/community/tags/`, `/forums`
-- **backend:** `/api/comments` (community), `/api/community` (community), `/api/forums` (community), `/api/news` (community), `/api/posts` (community)
+- **page:** `src/app/community/tags/[tag]/page.tsx` (102 lines)
+- **features:** `auth`, `community`
+- **entry:** `@/features/auth/public`, `@/features/community/public`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/comments`, `/comments/`, `/community/mod/comments/`
+- **backend:** `/api/admin` (admin), `/api/comments` (community), `/api/community` (community), `/api/forums` (community), `/api/news` (community), `/api/posts` (community)
 
 ### `/cosmos`
 
@@ -334,7 +333,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 - **page:** `src/app/dashboard/moderate/page.tsx` (414 lines)
 - **features:** `auth`
 - **entry:** `@/features/auth/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/cv-reviewed`, `/upload/avatar`, `/upload/teacher-application-certificate`
 - **backend:** `/api/admin` (admin)
 - **TRACE:** MISSING (required for pages ≥400 LOC)
 
@@ -343,7 +342,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 - **page:** `src/app/dashboard/page.tsx` (544 lines)
 - **features:** `astronomy-calendar`, `auth`, `learning-path`, `onboarding`, `rewards`
 - **entry:** `@/features/astronomy-calendar/public`, `@/features/auth/public`, `@/features/learning-path/public`, `@/features/onboarding/public`, `@/features/rewards/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/astronomy-calendar`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/astronomy-calendar`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/catalog`, `/check-in`
 - **backend:** `/api/admin` (admin), `/api/astronomy-calendar` (astronomy-calendar), `/api/concepts` (concepts), `/api/gems` (rewards), `/api/learning-path` (learning-path), `/api/onboarding` (onboarding), `/api/showcase` (rewards)
 - **TRACE:** MISSING (required for pages ≥400 LOC)
 
@@ -364,10 +363,10 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 ### `/forgot-password`
 
-- **page:** `src/app/forgot-password/page.tsx` (89 lines)
+- **page:** `src/app/forgot-password/page.tsx` (253 lines)
 - **features:** `auth`
 - **entry:** `@/features/auth/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/cv-reviewed`, `/upload/avatar`, `/upload/teacher-application-certificate`
 - **backend:** `/api/admin` (admin)
 
 ### `/gem-shop`
@@ -375,7 +374,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 - **page:** `src/app/gem-shop/page.tsx` (397 lines)
 - **features:** `auth`, `rewards`
 - **entry:** `@/features/auth/public`, `@/features/rewards/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/catalog`, `/cv-reviewed`, `/decorations/catalog`
 - **backend:** `/api/admin` (admin), `/api/gems` (rewards), `/api/showcase` (rewards)
 
 ### `/gem`
@@ -383,7 +382,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 - **page:** `src/app/gem/page.tsx` (599 lines)
 - **features:** `auth`, `content3d/showcase`, `learning-path`, `rewards`
 - **entry:** `@/features/auth/public`, `@/features/content3d/showcase/public`, `@/features/learning-path/public`, `@/features/rewards/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/catalog`, `/concepts`, `/cv-reviewed`
 - **backend:** `/api/admin` (admin), `/api/concepts` (concepts), `/api/explore/contextual-quiz` (content3d), `/api/explore/learning-links` (content3d), `/api/gems` (rewards), `/api/learning-path` (learning-path), `/api/showcase` (rewards), `/api/showcase-catalog` (content3d), `/api/showcase-entities` (content3d), `/api/showcase-orbits` (content3d)
 - **TRACE:** MISSING (required for pages ≥400 LOC)
 
@@ -397,19 +396,18 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 ### `/login`
 
-- **page:** `src/app/login/page.tsx` (446 lines)
+- **page:** `src/app/login/page.tsx` (292 lines)
 - **features:** `auth`
 - **entry:** `@/features/auth/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/cv-reviewed`, `/upload/avatar`, `/upload/teacher-application-certificate`
 - **backend:** `/api/admin` (admin)
-- **TRACE:** MISSING (required for pages ≥400 LOC)
 
 ### `/messages/[conversationId]`
 
 - **page:** `src/app/messages/[conversationId]/page.tsx` (168 lines)
 - **features:** `auth`, `messages`, `users`
 - **entry:** `@/features/auth/public`, `@/features/messages/public`, `@/features/users/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/conversations`, `/conversations/`, `/cv-reviewed`
 - **backend:** `/api/admin` (admin), `/api/messages` (messages), `/api/users` (users)
 
 ### `/messages`
@@ -417,7 +415,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 - **page:** `src/app/messages/page.tsx` (120 lines)
 - **features:** `auth`, `messages`, `users`
 - **entry:** `@/features/auth/public`, `@/features/messages/public`, `@/features/users/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/conversations`, `/conversations/`, `/cv-reviewed`
 - **backend:** `/api/admin` (admin), `/api/messages` (messages), `/api/users` (users)
 
 ### `/my-courses`
@@ -442,7 +440,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 - **page:** `src/app/notifications/page.tsx` (135 lines)
 - **features:** `auth`, `notifications`
 - **entry:** `@/features/auth/public`, `@/features/notifications/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/cv-reviewed`, `/notifications`, `/notifications/`
 - **backend:** `/api/admin` (admin), `/api/notifications` (notifications)
 
 ### `/onboarding`
@@ -470,24 +468,24 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 - **page:** `src/app/profile/page.tsx` (751 lines)
 - **features:** `auth`, `rewards`, `users`
 - **entry:** `@/features/auth/public`, `@/features/rewards/public`, `@/features/users/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/catalog`, `/cv-reviewed`, `/decorations/catalog`
 - **backend:** `/api/admin` (admin), `/api/gems` (rewards), `/api/showcase` (rewards), `/api/users` (users)
 - **TRACE:** MISSING (required for pages ≥400 LOC)
 
 ### `/register`
 
-- **page:** `src/app/register/page.tsx` (315 lines)
+- **page:** `src/app/register/page.tsx` (266 lines)
 - **features:** `auth`
 - **entry:** `@/features/auth/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/cv-reviewed`, `/upload/avatar`, `/upload/teacher-application-certificate`
 - **backend:** `/api/admin` (admin)
 
 ### `/reset-password`
 
-- **page:** `src/app/reset-password/page.tsx` (124 lines)
+- **page:** `src/app/reset-password/page.tsx` (149 lines)
 - **features:** `auth`
 - **entry:** `@/features/auth/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/cv-reviewed`, `/upload/avatar`, `/upload/teacher-application-certificate`
 - **backend:** `/api/admin` (admin)
 
 ### `/search`
@@ -504,7 +502,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 - **page:** `src/app/studio/[slug]/cohorts/page.tsx` (62 lines)
 - **features:** `auth`, `courses`
 - **entry:** `@/features/auth/public`, `@/features/courses/public`
-- **api paths (sampled):** `/analytics`, `/announcements`, `/announcements/`, `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/assignment/`, `/attempts`, `/attempts/`, `/attempts/active`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`
+- **api paths (sampled):** `/analytics`, `/announcements`, `/announcements/`, `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/assignment/`, `/attempts`, `/attempts/`, `/attempts/active`, `/auth/change-password`, `/auth/logout`, `/auth/me`
 - **backend:** `/api/admin` (admin), `/api/courses` (courses), `/api/tutorials` (courses)
 
 ### `/studio/[slug]`
@@ -512,7 +510,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 - **page:** `src/app/studio/[slug]/page.tsx` (927 lines)
 - **features:** `auth`, `content3d/showcase`, `courses`
 - **entry:** `@/features/auth/public`, `@/features/content3d/showcase/public`, `@/features/courses/public`
-- **api paths (sampled):** `/analytics`, `/announcements`, `/announcements/`, `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/assignment/`, `/attempts`, `/attempts/`, `/attempts/active`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`
+- **api paths (sampled):** `/analytics`, `/announcements`, `/announcements/`, `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/assignment/`, `/attempts`, `/attempts/`, `/attempts/active`, `/auth/change-password`, `/auth/logout`, `/auth/me`
 - **backend:** `/api/admin` (admin), `/api/courses` (courses), `/api/explore/contextual-quiz` (content3d), `/api/explore/learning-links` (content3d), `/api/showcase-catalog` (content3d), `/api/showcase-entities` (content3d), `/api/showcase-orbits` (content3d), `/api/tutorials` (courses)
 - **TRACE:** MISSING (required for pages ≥400 LOC)
 
@@ -521,7 +519,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 - **page:** `src/app/studio/astronomy-calendar/page.tsx` (40 lines)
 - **features:** `astronomy-calendar`, `auth`
 - **entry:** `@/features/astronomy-calendar/public`, `@/features/auth/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/astronomy-calendar`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/astronomy-calendar`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/check-in`, `/cv-reviewed`
 - **backend:** `/api/admin` (admin), `/api/astronomy-calendar` (astronomy-calendar)
 
 ### `/studio/concepts`
@@ -555,7 +553,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 - **page:** `src/app/studio/page.tsx` (771 lines)
 - **features:** `auth`, `courses`
 - **entry:** `@/features/auth/public`, `@/features/courses/public`
-- **api paths (sampled):** `/analytics`, `/announcements`, `/announcements/`, `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/assignment/`, `/attempts`, `/attempts/`, `/attempts/active`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`
+- **api paths (sampled):** `/analytics`, `/announcements`, `/announcements/`, `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/assignment/`, `/attempts`, `/attempts/`, `/attempts/active`, `/auth/change-password`, `/auth/logout`, `/auth/me`
 - **backend:** `/api/admin` (admin), `/api/courses` (courses), `/api/tutorials` (courses)
 - **TRACE:** MISSING (required for pages ≥400 LOC)
 
@@ -573,7 +571,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 - **page:** `src/app/studio/sky-targets/page.tsx` (541 lines)
 - **features:** `auth`, `content3d/showcase`, `explore`, `learning-path`
 - **entry:** `@/features/auth/public`, `@/features/content3d/showcase/public`, `@/features/explore/public`, `@/features/learning-path/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/concepts`, `/cv-reviewed`, `/editor`
 - **backend:** `/api/admin` (admin), `/api/concepts` (concepts), `/api/explore/contextual-quiz` (content3d), `/api/explore/learning-links` (content3d), `/api/explore/passport` (content3d), `/api/explore/sky-targets` (content3d), `/api/learning-path` (learning-path), `/api/showcase-catalog` (content3d), `/api/showcase-entities` (content3d), `/api/showcase-orbits` (content3d)
 - **TRACE:** MISSING (required for pages ≥400 LOC)
 
@@ -628,6 +626,6 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 - **page:** `src/app/users/[id]/page.tsx` (326 lines)
 - **features:** `auth`, `messages`, `rewards`, `users`
 - **entry:** `@/features/auth/public`, `@/features/messages/public`, `@/features/rewards/public`, `@/features/users/public`
-- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/firebase`, `/auth/forgot-password`, `/auth/login`, `/auth/logout`, `/auth/me`, `/auth/register`, `/auth/register/resend-verification`, `/auth/register/verify-email`, `/auth/reset-password`
+- **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/catalog`, `/conversations`, `/conversations/`
 - **backend:** `/api/admin` (admin), `/api/gems` (rewards), `/api/messages` (messages), `/api/showcase` (rewards), `/api/users` (users)
 

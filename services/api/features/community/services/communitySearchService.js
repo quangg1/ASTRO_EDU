@@ -1,7 +1,7 @@
 const forumRepository = require('../repositories/forumRepository');
 const postRepository = require('../repositories/postRepository');
 const { isNewsForum } = require('../constants/forumCatalog');
-const { buildGlobalSearchFilter, normalizeQueryString } = require('../lib/postListQuery');
+const { buildGlobalSearchFilter, normalizeQueryString, normalizeTopic } = require('../lib/postListQuery');
 const { enrichPostsWithAuthors } = require('../../users/publicProfileService');
 const presenter = require('../presenters/communityPresenter');
 
@@ -20,6 +20,7 @@ async function searchCommunityPosts({
   forumSlug,
   tag,
   category,
+  topic,
   sort = 'newest',
   page = 1,
   limit = 20,
@@ -37,9 +38,10 @@ async function searchCommunityPosts({
   const qStr = normalizeQueryString(q);
   const tagNorm = typeof tag === 'string' ? tag.trim().toLowerCase() : '';
   const cat = typeof category === 'string' ? category.trim() : '';
+  const topicKey = normalizeTopic(topic);
 
   // Tìm kiếm không tiêu chí sẽ quét cả collection — bắt client gửi ít nhất một.
-  if (!qStr && !tagNorm && !cat) {
+  if (!qStr && !tagNorm && !cat && !topicKey) {
     return { data: [], total: 0, page, limit, needsQuery: true };
   }
 
@@ -50,6 +52,7 @@ async function searchCommunityPosts({
     q,
     tag,
     category,
+    topic: topicKey,
     viewerRole,
     viewerDoc,
   });

@@ -1,6 +1,7 @@
 const forumRepository = require('../repositories/forumRepository');
 const postRepository = require('../repositories/postRepository');
 const { buildForumPostFilter } = require('../lib/postListQuery');
+const { NEWS_TOPICS } = require('../constants/newsTopics');
 
 const EMPTY_HINT = 'Chưa có tin thiên văn. Chạy: npm run crawl-news';
 
@@ -14,6 +15,20 @@ async function listNewsCategories() {
   if (!forum) return [];
   const categories = await postRepository.listRssCategories(forum._id);
   return categories.filter(Boolean).sort((a, b) => a.localeCompare(b, 'en'));
+}
+
+/**
+ * Chủ đề tin (nhãn tiếng Việt) kèm số bài — theo thứ tự cố định của taxonomy,
+ * bỏ chủ đề chưa có bài.
+ */
+async function listNewsTopics() {
+  const forum = await forumRepository.findNewsForum();
+  if (!forum) return [];
+  const counts = await postRepository.countNewsTopics(forum._id);
+  const byKey = new Map(counts.map((c) => [c.key, c.count]));
+  return NEWS_TOPICS.map((t) => ({ key: t.key, label: t.label, count: byKey.get(t.key) || 0 })).filter(
+    (t) => t.count > 0,
+  );
 }
 
 async function listNews({ query }) {
@@ -31,4 +46,4 @@ async function listNews({ query }) {
   return { data, total, page, limit };
 }
 
-module.exports = { listNewsCategories, listNews };
+module.exports = { listNewsCategories, listNewsTopics, listNews };

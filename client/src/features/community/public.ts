@@ -12,6 +12,7 @@ export {
   fetchForumPosts,
   fetchNews,
   fetchNewsCategories,
+  fetchNewsTopics,
   fetchPopularTags,
   searchCommunityPosts,
   fetchPostsByTag,
@@ -30,6 +31,7 @@ export type {
   Comment,
   CommunityTagCount,
   CommunityGemReward,
+  NewsTopicCount,
 } from './api/communityApi'
 
 export {
@@ -60,7 +62,20 @@ export {
   newsPostHref,
   newsPostOpensNewTab,
   plainTextExcerpt,
+  apodExplanationFromContent,
 } from './lib/postContent'
+export {
+  hasViSummary,
+  newsTitle,
+  newsSummary,
+  newsDate,
+  formatRelativeVi,
+  formatDateVi,
+  readingLabel,
+  sourceLabel,
+} from './lib/newsDisplay'
+export { NEWS_TOPICS, newsTopicMeta, isNewsTopicKey } from './lib/newsTopics'
+export type { NewsTopicKey, NewsTopicMeta } from './lib/newsTopics'
 export {
   recordPostDetailView,
   recordPostSourceOpen,
@@ -83,13 +98,22 @@ export type { ReportReason, ModerationQueueItem } from './api/moderationApi'
 // UI lives in `./ui/*`. Only re-export leaves that do not import this barrel.
 export { CommunityAskButton } from './ui/learning/CommunityAskButton'
 export { LessonRelatedQuestions } from './ui/learning/LessonRelatedQuestions'
-export { NewsTopicChips } from './ui/NewsTopicChips'
 export { PostMarkdown } from './ui/PostMarkdown'
-export { NewsHeroSlider } from './ui/NewsHeroSlider'
 export { NewsHotRow } from './ui/NewsHotRow'
 export { NewsCardLink } from './ui/NewsCardLink'
+export { NewsCard } from './ui/news/NewsCard'
+export { NewsHero } from './ui/news/NewsHero'
+export { NewsTopicFilter } from './ui/news/NewsTopicFilter'
+export { NewsArticle } from './ui/news/NewsArticle'
+export { AiSummaryBadge, NewsSourceBadge, NewsTopicBadge, NewsImage } from './ui/news/NewsBits'
 export { CommunitySearchBar } from './ui/shared/CommunitySearchBar'
 export { PostSortBar } from './ui/shared/PostSortBar'
 export { DiscussionPostList } from './ui/discussion/DiscussionPostList'
+export { PostVoteRail } from './ui/discussion/PostVoteRail'
+export { PostLearningContextChip } from './ui/learning/PostLearningContextChip'
+export { NewsForumView } from './ui/news/NewsForumView'
+export { DiscussionForumView } from './ui/discussion/DiscussionForumView'
+export { TagChips } from './ui/shared/TagChips'
+export { ReportContentButton } from './ui/moderation/ReportContentButton'
 export { CommentThread } from './ui/comments/CommentThread'
 export { ModerationQueuePanel } from './ui/moderation/ModerationQueuePanel'

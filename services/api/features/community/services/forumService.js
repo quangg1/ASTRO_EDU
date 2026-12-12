@@ -32,7 +32,7 @@ async function listForumPosts({ slug, viewer, query }) {
   const filter = buildForumPostFilter(forum, query, viewer.role, viewer.doc);
 
   const [posts, total] = await Promise.all([
-    postRepository.listPage(filter, { sort, skip: (page - 1) * limit, limit }),
+    postRepository.listPage(filter, { sort, skip: (page - 1) * limit, limit, news: isNewsForum(forum) }),
     postRepository.count(filter),
   ]);
 

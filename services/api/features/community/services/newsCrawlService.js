@@ -1,5 +1,15 @@
 /**
- * Crawl tin thiên văn từ RSS — dùng chung cho script CLI và scheduler API.
+ * Crawl tin thiên văn từ RSS — dùng chung cho script CLI, dry-run và scheduler API.
+ *
+ * Luồng:
+ *  1. Đọc mọi feed (constants/newsSources hoặc env CRAWL_RSS_FEEDS), mỗi feed lấy tối đa
+ *     N tin mới nhất chưa có trong DB; APOD trích riêng (tiêu đề, ảnh/video, Explanation, credit).
+ *  2. Chống trùng giữa các feed: URL chuẩn hóa + khóa tiêu đề.
+ *  3. Bổ sung từ trang gốc (og:image nếu thiếu, văn bản để ước lượng phút đọc + làm đầu vào tóm tắt).
+ *  4. Lớp tiếng Việt (tiêu đề + tóm tắt + chủ đề) theo lô; lỗi → giữ tiếng Anh, pass sau thử lại.
+ *  5. Ghi DB, rồi chạy pass bù tiếng Việt cho tin cũ.
+ *
+ * Bước 1–4 không đụng DB khi truyền `isKnown` giả (xem scripts/news-dry-run.js).
  */
 
 const { JSDOM } = require('jsdom');
@@ -8,49 +18,86 @@ const Parser = require('rss-parser');
 
 const fetchFn = globalThis.fetch || require('node-fetch');
 
-const Forum = require('../models/Forum');
-const Post = require('../models/Post');
+const forumRepository = require('../repositories/forumRepository');
+const postRepository = require('../repositories/postRepository');
 const { ensureNewsForumRecord } = require('./forumBootstrapService');
+const {
+  DEFAULT_FEEDS,
+  NEWS_SOURCES,
+  describeFeedSource,
+  isApodLink,
+  resolveFeedUrls,
+} = require('../constants/newsSources');
+const { guessTopicsFromText } = require('../constants/newsTopics');
+const {
+  htmlToText,
+  textToParagraphHtml,
+  canonicalizeUrl,
+  titleDedupeKey,
+  cleanSourceTitle,
+  countWords,
+  readingMinutesFromWords,
+  isLikelyJunkNews,
+  extractApodItem,
+  apodContentHtml,
+  clipText,
+  decodeEntities,
+} = require('../lib/newsExtract');
+const {
+  summarizeArticlesVi,
+  localizePendingNews,
+  isNewsLocalizationEnabled,
+} = require('./newsLocalizationService');
 
-const DEFAULT_FEEDS = ['https://www.nasa.gov/rss/dyn/breaking_news.rss'];
-
-const MAX_CONTENT_LEN = 500000;
 /** User-Agent trình duyệt thật — một số site trả nội dung rỗng cho bot rõ ràng */
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
+const FEED_TIMEOUT_MS = 25000;
+const PAGE_TIMEOUT_MS = 20000;
+const MAX_PAGE_HTML = 1_500_000;
+const SUMMARY_INPUT_CHARS = 2400;
+
 const BAD_IMAGE_SUBSTRINGS = [
-  'facebook.com',
-  'fbcdn.net',
-  'fb.com',
-  'pixel',
-  '1x1',
-  'spacer',
-  'placeholder',
-  'default-avatar',
-  'gravatar',
-  '/widgets/',
-  'tracking',
-  'doubleclick',
-  'google-analytics',
-  'data:image/svg',
-  'spinner',
-  'loader',
+  'facebook.com', 'fbcdn.net', 'fb.com', 'pixel', '1x1', 'spacer', 'placeholder', 'default-avatar',
+  'gravatar', '/widgets/', 'tracking', 'doubleclick', 'google-analytics', 'data:image/svg', 'spinner',
+  'loader', 'logo',
 ];
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
+function envInt(name, fallback, min, max) {
+  const n = parseInt(process.env[name] ?? '', 10);
+  if (Number.isNaN(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
+function envBool(name, fallback) {
+  const v = String(process.env[name] ?? '').trim().toLowerCase();
+  if (!v) return fallback;
+  return v !== 'false' && v !== '0' && v !== 'no';
+}
+
 function isBadImageUrl(url) {
   if (!url || typeof url !== 'string') return true;
   const u = url.trim().toLowerCase();
   if (!u.startsWith('http')) return true;
-  if (BAD_IMAGE_SUBSTRINGS.some((s) => u.includes(s))) return true;
-  return false;
+  return BAD_IMAGE_SUBSTRINGS.some((s) => u.includes(s));
 }
 
-/** og:image + gợi ý kích thước; bỏ favicon/icon nhỏ */
+function matchMeta(html, attr, name) {
+  const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`<meta[^>]+${attr}=["']${esc}["'][^>]+content=["']([^"']+)["']`, 'i');
+  const m = html.match(re);
+  if (m) return m[1];
+  const re2 = new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+${attr}=["']${esc}["']`, 'i');
+  const m2 = html.match(re2);
+  return m2 ? m2[1] : null;
+}
+
+/** og:image (bỏ ảnh nhỏ < 200px — thường là icon). */
 function extractPrimaryOgImage(html) {
   if (!html) return null;
   const url =
@@ -59,32 +106,15 @@ function extractPrimaryOgImage(html) {
     matchMeta(html, 'name', 'twitter:image') ||
     matchMeta(html, 'name', 'twitter:image:src');
   if (!url || isBadImageUrl(url)) return null;
-
-  const w =
-    matchMeta(html, 'property', 'og:image:width') || matchMeta(html, 'name', 'twitter:image:width');
+  const w = matchMeta(html, 'property', 'og:image:width') || matchMeta(html, 'name', 'twitter:image:width');
   if (w) {
     const n = parseInt(w, 10);
     if (!Number.isNaN(n) && n > 0 && n < 200) return null;
   }
-  return url.trim();
+  return decodeEntities(url.trim());
 }
 
-function matchMeta(html, attr, name) {
-  const re = new RegExp(
-    `<meta[^>]+${attr}=["']${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["'][^>]+content=["']([^"']+)["']`,
-    'i'
-  );
-  const m = html.match(re);
-  if (m) return m[1];
-  const re2 = new RegExp(
-    `<meta[^>]+content=["']([^"']+)["'][^>]+${attr}=["']${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`,
-    'i'
-  );
-  const m2 = html.match(re2);
-  return m2 ? m2[1] : null;
-}
-
-function collectImgSrcsFromHtml(fragmentHtml, limit = 30) {
+function collectImgSrcsFromHtml(fragmentHtml, limit = 8) {
   if (!fragmentHtml) return [];
   const out = [];
   const imgRe = /<img\b[^>]*>/gi;
@@ -92,62 +122,17 @@ function collectImgSrcsFromHtml(fragmentHtml, limit = 30) {
   while ((m = imgRe.exec(fragmentHtml)) !== null && out.length < limit) {
     const tag = m[0];
     if (/\bwidth=["']?1["']?/i.test(tag) && /\bheight=["']?1["']?/i.test(tag)) continue;
-
-    let src = tag.match(/\bsrc=["']([^"']+)["']/i)?.[1];
-    if (!src) src = tag.match(/\bdata-src=["']([^"']+)["']/i)?.[1];
-    if (!src) src = tag.match(/\bdata-lazy-src=["']([^"']+)["']/i)?.[1];
+    let src =
+      tag.match(/\bsrc=["']([^"']+)["']/i)?.[1] ||
+      tag.match(/\bdata-src=["']([^"']+)["']/i)?.[1] ||
+      tag.match(/\bdata-lazy-src=["']([^"']+)["']/i)?.[1];
     if (!src) {
       const ss = tag.match(/\bsrcset=["']([^"']+)["']/i)?.[1];
       if (ss) src = ss.split(',')[0].trim().split(/\s+/)[0];
     }
-    if (src && !isBadImageUrl(src)) out.push(src.trim());
+    if (src && !isBadImageUrl(src)) out.push(decodeEntities(src.trim()));
   }
   return out;
-}
-
-/** Ảnh minh họa thật (NASA dùng wp-content/uploads) — ưu tiên trước og khi og là card/icon lỗi */
-function pickImageUrl({ pageHtml, articleHtml, rssHtml }) {
-  const fromArticle = collectImgSrcsFromHtml(articleHtml);
-  const wpUpload = fromArticle.find((u) => /wp-content\/uploads\//i.test(u));
-  if (wpUpload) return wpUpload;
-
-  const og = extractPrimaryOgImage(pageHtml);
-  if (og) return og;
-
-  for (const src of fromArticle) {
-    return src;
-  }
-  for (const src of collectImgSrcsFromHtml(rssHtml)) {
-    return src;
-  }
-
-  const fallbackOg = (() => {
-    const h = pageHtml;
-    if (!h) return null;
-    const m =
-      h.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) ||
-      h.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i);
-    return m ? m[1].trim() : null;
-  })();
-  if (fallbackOg && !isBadImageUrl(fallbackOg)) return fallbackOg;
-
-  return null;
-}
-
-function stripHtmlToText(html) {
-  if (!html) return '';
-  return String(html)
-    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, ' ')
-    .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function clipContent(html) {
-  if (!html) return '';
-  if (html.length <= MAX_CONTENT_LEN) return html;
-  return `${html.slice(0, MAX_CONTENT_LEN)}\n\n<!-- truncated -->`;
 }
 
 function rssItemHtml(item) {
@@ -155,25 +140,20 @@ function rssItemHtml(item) {
   if (typeof enc === 'string' && enc.trim()) return enc;
   if (item.content) {
     if (typeof item.content === 'string') return item.content;
-    if (item.content && typeof item.content === 'object' && item.content.$value) return item.content.$value;
-    if (item.content && typeof item.content === 'object' && item.content._) return item.content._;
+    if (typeof item.content === 'object' && (item.content.$value || item.content._)) {
+      return item.content.$value || item.content._;
+    }
   }
   return item.summary || item.description || '';
 }
 
-/** Tóm tắt thuần text từ item RSS (không tải trang). */
-function rssPlainExcerpt(item) {
-  const rssHtml = rssItemHtml(item);
-  let text = stripHtmlToText(rssHtml);
-  if (!text || text.length < 20) {
-    text = stripHtmlToText(item.summary || item.description || '');
-  }
-  text = text.replace(/\s+/g, ' ').trim();
-  if (text.length > 650) text = `${text.slice(0, 647).trim()}…`;
-  return text;
+/** Đoạn mô tả ngắn của item (description/summary ưu tiên hơn full content:encoded). */
+function rssShortText(item) {
+  const short = htmlToText(item.description || item.summary || item.contentSnippet || '');
+  if (short.length >= 40) return short;
+  return htmlToText(rssItemHtml(item));
 }
 
-/** Chuẩn hóa danh sách category từ RSS (string | object | array). */
 function normalizeCategoryList(raw) {
   if (raw == null) return [];
   const list = Array.isArray(raw) ? raw : [raw];
@@ -188,18 +168,16 @@ function normalizeCategoryList(raw) {
   return out;
 }
 
-/** Metadata từ item RSS — dùng filter trong app (category, tags…). */
 function rssItemCategories(item) {
-  const fromCat = normalizeCategoryList(item.categories);
   const fromDc = item.dcSubject ?? item['dc:subject'];
-  const dcList = normalizeCategoryList(
-    Array.isArray(fromDc) ? fromDc : fromDc != null ? [fromDc] : []
-  );
-  const merged = [...fromCat, ...dcList];
+  const merged = [
+    ...normalizeCategoryList(item.categories),
+    ...normalizeCategoryList(Array.isArray(fromDc) ? fromDc : fromDc != null ? [fromDc] : []),
+  ];
   return [...new Set(merged)].slice(0, 30);
 }
 
-/** Ảnh minh họa từ feed (enclosure, media:*, <img> trong RSS). */
+/** Ảnh từ feed (enclosure, media:*, <img> trong RSS) + credit nếu feed có. */
 function rssExtractImage(item, rssHtml) {
   if (item.enclosure && item.enclosure.url) {
     const t = (item.enclosure.type || '').toLowerCase();
@@ -209,516 +187,397 @@ function rssExtractImage(item, rssHtml) {
       !isBadImageUrl(u) &&
       (t.startsWith('image/') || /\.(jpe?g|png|gif|webp|avif)(\?|$)/i.test(u))
     ) {
-      return u;
+      return { url: u, credit: null };
     }
   }
-  const thumb = item['media:thumbnail'] || item.mediaThumbnail;
-  if (thumb) {
-    const u =
-      typeof thumb === 'string'
-        ? thumb
-        : thumb.$?.url || thumb.url || thumb['@']?.url;
-    if (u && !isBadImageUrl(String(u))) return String(u).trim();
-  }
-  const mc = item['media:content'] || item.mediaContent;
+  const mc = item.mediaContent;
   const mediaArr = Array.isArray(mc) ? mc : mc ? [mc] : [];
   for (const m of mediaArr) {
     const u = m && (m.$?.url || m.url);
-    const typ = ((m && (m.$?.type || m.type)) || '').toLowerCase();
-    if (u && !isBadImageUrl(String(u)) && (typ.startsWith('image/') || !typ)) return String(u).trim();
-  }
-  const fromHtml = collectImgSrcsFromHtml(rssHtml, 8)[0];
-  if (fromHtml) return fromHtml;
-  return null;
-}
-
-/** Chỉ lấy og:image từ đầu HTML (không Readability). */
-async function fetchOgImageOnly(pageUrl) {
-  const page = await fetchPageHtml(pageUrl);
-  if (!page.ok || !page.html) return null;
-  const html = page.html.length > 200000 ? page.html.slice(0, 200000) : page.html;
-  return extractPrimaryOgImage(html);
-}
-
-function articleBodyFromNode(node, best) {
-  if (!node || typeof node !== 'object') return best;
-  if (Array.isArray(node)) {
-    for (const x of node) best = articleBodyFromNode(x, best);
-    return best;
-  }
-  const types = [].concat(node['@type'] || []);
-  const ok = types.some((t) =>
-    /Article|NewsArticle|BlogPosting|WebPage|ScientificArticle|ScholarlyArticle/i.test(String(t))
-  );
-  if (ok) {
-    let ab = node.articleBody;
-    if (Array.isArray(ab)) {
-      ab = ab.filter((x) => typeof x === 'string').join('\n\n');
-    }
-    if (typeof ab === 'string' && ab.length > best.length) {
-      best = ab;
-    } else if (typeof node.description === 'string' && node.description.length > best.length && node.description.length > 350) {
-      best = node.description;
+    const typ = ((m && (m.$?.type || m.type || m.$?.medium)) || '').toLowerCase();
+    if (u && !isBadImageUrl(String(u)) && (typ.startsWith('image') || !typ)) {
+      const credit = Array.isArray(m['media:credit']) ? String(m['media:credit'][0]?._ || m['media:credit'][0] || '') : null;
+      return { url: String(u).trim(), credit: credit ? credit.slice(0, 200) : null };
     }
   }
-  if (node.mainEntity) best = articleBodyFromNode(node.mainEntity, best);
-  if (node['@graph']) best = articleBodyFromNode(node['@graph'], best);
-  return best;
-}
-
-/** Trích articleBody từ JSON-LD (NewsArticle, Article, WebPage + mainEntity...) */
-function extractArticleBodyFromJsonLd(html) {
-  if (!html) return null;
-  const re = /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
-  let m;
-  let best = '';
-  while ((m = re.exec(html)) !== null) {
-    const raw = m[1].trim();
-    try {
-      const data = JSON.parse(raw);
-      best = articleBodyFromNode(data, best);
-    } catch {
-      /* skip invalid JSON */
-    }
+  const thumb = item.mediaThumbnail;
+  if (thumb) {
+    const u = typeof thumb === 'string' ? thumb : thumb.$?.url || thumb.url;
+    if (u && !isBadImageUrl(String(u))) return { url: String(u).trim(), credit: null };
   }
-  return best.length > 80 ? best : null;
-}
-
-function wrapPlainArticleBodyAsHtml(text) {
-  const t = text.replace(/\r\n/g, '\n').trim();
-  if (!t) return '';
-  if (/<[a-z][\s\S]*>/i.test(t)) {
-    return t.startsWith('<') ? t : `<div>${t}</div>`;
-  }
-  const paras = t.split(/\n\n+/).map((p) => p.trim()).filter(Boolean);
-  return paras.map((p) => `<p>${escapeHtmlMinimal(p)}</p>`).join('\n');
-}
-
-function escapeHtmlMinimal(s) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-/**
- * Chỉ giữ nội dung thân bài + ảnh minh họa: bỏ social, footer, @handle, list icon mạng xã hội.
- */
-function stripNonArticleChrome(html) {
-  if (!html || !String(html).trim()) return html;
-  try {
-    const dom = new JSDOM(`<!DOCTYPE html><body><div id="galaxies-article-root">${html}</div></body></html>`);
-    const root = dom.window.document.getElementById('galaxies-article-root');
-    if (!root) return html;
-
-    const removeSelectors = [
-      'aside',
-      'footer',
-      'nav',
-      '.sharedaddy',
-      '.social-share',
-      '.post-share',
-      '.social-icons',
-      '.social-links',
-      '[class*="wp-block-social"]',
-      '[class*="SocialLinks"]',
-      '[class*="addtoany"]',
-      '[class*="newsletter"]',
-      '[class*="subscribe-box"]',
-      '[aria-label="Social media"]',
-      '[class*="follow-us"]',
-      '[class*="follow_us"]',
-    ];
-    removeSelectors.forEach((sel) => {
-      try {
-        root.querySelectorAll(sel).forEach((el) => el.remove());
-      } catch {
-        /* ignore invalid selector */
-      }
-    });
-
-    root.querySelectorAll('iframe').forEach((el) => {
-      const s = (el.getAttribute('src') || '').toLowerCase();
-      if (
-        s.includes('facebook.com') ||
-        s.includes('twitter.com') ||
-        s.includes('instagram.com') ||
-        s.includes('platform.twitter.com')
-      ) {
-        const fig = el.closest('figure');
-        if (fig) fig.remove();
-        else el.remove();
-      }
-    });
-
-    root.querySelectorAll('ul, ol').forEach((list) => {
-      const links = list.querySelectorAll('a[href]');
-      if (links.length < 2) return;
-      let onlySocial = true;
-      for (const a of links) {
-        const h = (a.getAttribute('href') || '').toLowerCase();
-        if (
-          !/facebook\.com|fb\.com|twitter\.com|x\.com|instagram\.com|linkedin\.com|threads\.net/i.test(h)
-        ) {
-          onlySocial = false;
-          break;
-        }
-      }
-      if (onlySocial) list.remove();
-    });
-
-    root.querySelectorAll('p, div, li').forEach((el) => {
-      const t = (el.textContent || '').trim();
-      if (!t) return;
-      if (/^@[\w.]+\s*$/i.test(t)) el.remove();
-      if (/^(follow|follow us)\s+(on|our)\s+/i.test(t) && t.length < 140) el.remove();
-    });
-
-    root.querySelectorAll('img').forEach((img) => {
-      const src = (img.getAttribute('src') || '').toLowerCase();
-      const cls = (img.getAttribute('class') || '').toLowerCase();
-      if (
-        src.includes('/footer') ||
-        src.includes('sprite') ||
-        src.includes('site-footer') ||
-        src.includes('brand-logo') ||
-        cls.includes('social') ||
-        cls.includes('emoji')
-      ) {
-        const fig = img.closest('figure');
-        if (fig && stripHtmlToText(fig.textContent || '').length < 80) fig.remove();
-        else img.remove();
-      }
-    });
-
-    return root.innerHTML;
-  } catch {
-    return html;
-  }
-}
-
-function sanitizeArticleHtml(html) {
-  if (!html) return '';
-  let h = stripNonArticleChrome(html);
-  h = h.replace(/<iframe[^>]*>[\s\S]*?<\/iframe>/gi, '');
-  h = h.replace(/<object[^>]*>[\s\S]*?<\/object>/gi, '');
-  h = h.replace(/<p[^>]*>\s*@[\w.]+\s*<\/p>/gi, '');
-  h = h.replace(/<figure[^>]*class="[^"]*wp-block-embed[^"]*"[^>]*>[\s\S]*?<\/figure>/gi, '');
-  h = dedupeCreditParagraphs(h);
-  h = dedupeSameCreditLine(h);
-  return h.trim();
-}
-
-/** Hai dòng Credit / Image credit giống hệt liền nhau → một dòng */
-function dedupeSameCreditLine(html) {
-  return html.replace(
-    /(<p[^>]*>\s*(?:Image credit:|Credit:)[^<]+<\/p>)\s*\1/gi,
-    '$1'
-  );
-}
-
-function dedupeCreditParagraphs(html) {
-  return html.replace(
-    /(<p[^>]*>\s*(?:<[^>]+>\s*)*(?:Credit:|Image credit:|Ảnh:)[^<]{0,200}<\/p>\s*){2,}/gi,
-    (block) => {
-      const first = block.match(/<p[^>]*>[\s\S]*?<\/p>/i);
-      return first ? first[0] : block;
-    }
-  );
+  const fromHtml = collectImgSrcsFromHtml(rssHtml, 4)[0];
+  return fromHtml ? { url: fromHtml, credit: null } : { url: null, credit: null };
 }
 
 async function fetchPageHtml(url) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 35000);
+  const timer = setTimeout(() => ctrl.abort(), PAGE_TIMEOUT_MS);
   try {
     const res = await fetchFn(url, {
       signal: ctrl.signal,
       redirect: 'follow',
       headers: {
         'User-Agent': UA,
-        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
         'Accept-Language': 'en-US,en;q=0.9',
-        'Cache-Control': 'no-cache',
       },
     });
-    clearTimeout(timer);
-    if (!res.ok) return { ok: false, html: null, status: res.status };
+    if (!res.ok) return null;
     const html = await res.text();
-    return { ok: true, html, finalUrl: res.url || url };
-  } catch (e) {
-    clearTimeout(timer);
-    return { ok: false, html: null, error: e.message };
-  }
-}
-
-function readabilityFromHtml(html, pageUrl) {
-  try {
-    const dom = new JSDOM(html, { url: pageUrl });
-    const reader = new Readability(dom.window.document);
-    const art = reader.parse();
-    if (!art || !art.content) return null;
-    const textLen = stripHtmlToText(art.content).length;
-    return { title: art.title || '', content: art.content, textLen };
+    return html.length > MAX_PAGE_HTML ? html.slice(0, MAX_PAGE_HTML) : html;
   } catch {
     return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
-/**
- * NASA / WordPress: Readability trên toàn trang dễ lấy nhầm sidebar (author, date, social).
- * Chạy Readability trên `.entry-content` / `article` hoặc lấy innerHTML khối main.
- */
-function readWordPressMainArticle(html, pageUrl) {
+/** Văn bản thân bài (Readability) — chỉ để ước lượng phút đọc và làm đầu vào tóm tắt, không lưu. */
+function readableTextFromHtml(html, pageUrl) {
   try {
     const dom = new JSDOM(html, { url: pageUrl });
-    const doc = dom.window.document;
-    const selectors = [
-      'article .entry-content',
-      '.entry-content',
-      'article .article-body',
-      '.article-body',
-      '.post-content',
-      'article .post-content',
-      'main article .entry-content',
-      'main .entry-content',
-      '[role="main"] .entry-content',
-      'main article',
-      '[role="main"] article',
-      'article',
-    ];
-    for (const sel of selectors) {
-      const el = doc.querySelector(sel);
-      if (!el) continue;
-      const inner = el.innerHTML || '';
-      const tl = stripHtmlToText(inner).length;
-      if (tl < 200) continue;
-
-      const wrapped = `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><div id="readability-page-1">${inner}</div></body></html>`;
-      const subDom = new JSDOM(wrapped, { url: pageUrl });
-      const reader = new Readability(subDom.window.document);
-      const parsed = reader.parse();
-      const pLen = parsed ? stripHtmlToText(parsed.content).length : 0;
-      if (parsed && parsed.content && pLen > 120) {
-        return { content: parsed.content, textLen: pLen };
-      }
-      if (tl > 450) {
-        return { content: `<div class="crawled-wp-main">${inner}</div>`, textLen: tl };
-      }
-    }
+    const art = new Readability(dom.window.document).parse();
+    return art?.textContent ? art.textContent.replace(/\s+/g, ' ').trim() : '';
   } catch {
-    /* ignore */
+    return '';
   }
-  return null;
 }
 
-/**
- * Chọn nội dung dài nhất: JSON-LD > khối WP main > Readability full page > RSS.
- */
-function pickBestArticleHtml(rssHtml, readabilityArt, jsonLdPlain, wpMainArt) {
-  const candidates = [];
-
-  if (jsonLdPlain) {
-    const html = wrapPlainArticleBodyAsHtml(jsonLdPlain);
-    const len = stripHtmlToText(html).length;
-    if (len > 60) candidates.push({ html, len, source: 'jsonld' });
-  }
-
-  if (wpMainArt && wpMainArt.content) {
-    const len = wpMainArt.textLen || stripHtmlToText(wpMainArt.content).length;
-    candidates.push({ html: wpMainArt.content, len, source: 'wp-main' });
-  }
-
-  if (readabilityArt && readabilityArt.content) {
-    const len = readabilityArt.textLen || stripHtmlToText(readabilityArt.content).length;
-    candidates.push({ html: readabilityArt.content, len, source: 'readability' });
-  }
-
-  if (rssHtml) {
-    const len = stripHtmlToText(rssHtml).length;
-    candidates.push({ html: rssHtml, len, source: 'rss' });
-  }
-
-  if (candidates.length === 0) return { html: '', source: 'none' };
-
-  candidates.sort((a, b) => b.len - a.len);
-  const best = candidates[0];
-  return { html: sanitizeArticleHtml(best.html), source: best.source };
-}
-
-async function runNewsCrawl(options = {}) {
-  const fetchFull =
-    options.fetchFull ??
-    String(process.env.CRAWL_FETCH_FULL || 'false').toLowerCase() === 'true';
-  const fetchOgIfMissing =
-    options.fetchOgIfMissing ??
-    String(process.env.CRAWL_FETCH_OG_IMAGE || 'true').toLowerCase() !== 'false';
-  const maxItems = Math.min(
-    200,
-    Math.max(1, parseInt(options.maxItems ?? process.env.CRAWL_MAX_ITEMS ?? '25', 10) || 25),
-  );
-  const delayMs = Math.max(
-    0,
-    parseInt(options.delayMs ?? process.env.CRAWL_DELAY_MS ?? '900', 10) || 0,
-  );
-
-  const feedUrls = options.feedUrls
-    ? options.feedUrls
-    : process.env.CRAWL_RSS_FEEDS
-      ? process.env.CRAWL_RSS_FEEDS.split(',')
-          .map((s) => s.trim())
-          .filter(Boolean)
-      : DEFAULT_FEEDS;
-
-  const log = options.logger?.info ? (msg) => options.logger.info(msg) : (msg) => console.log(msg);
-
-  const forum = await ensureNewsForumRecord();
-  const parser = new Parser({
+function createParser() {
+  return new Parser({
+    timeout: FEED_TIMEOUT_MS,
+    headers: { 'User-Agent': UA, Accept: 'application/rss+xml, application/xml;q=0.9, */*;q=0.8' },
     customFields: {
       item: [
         ['media:content', 'mediaContent', { keepArray: true }],
         ['media:thumbnail', 'mediaThumbnail'],
         ['dc:subject', 'dcSubject'],
+        ['apod:explanation', 'apodExplanation'],
+        ['apod:hdurl', 'apodHdurl'],
+        ['apod:credit', 'apodCredit'],
+        ['apod:copyright', 'apodCopyright'],
+        ['apod:alt', 'apodAlt'],
       ],
     },
   });
+}
 
-  let created = 0;
-  let skipped = 0;
-  let errors = 0;
+function parsePublishedAt(item) {
+  const raw = item.isoDate || item.pubDate;
+  const d = raw ? new Date(raw) : null;
+  return d && !Number.isNaN(d.getTime()) ? d : new Date();
+}
 
-  outer: for (const feedUrl of feedUrls) {
+const APOD_SOURCE = NEWS_SOURCES.find((s) => s.id === 'apod');
+
+/**
+ * Item RSS → ứng viên tin (chưa ghi DB). null nếu không hợp lệ / rác.
+ * @param {object} item  item rss-parser
+ * @param {{ id, name, logoUrl, kind }} source
+ */
+function buildCandidate(item, source) {
+  const link = String(item.link || item.guid || '').trim();
+  if (!/^https?:\/\//i.test(link)) return null;
+  const rawTitle = cleanSourceTitle(item.title || '');
+  if (!rawTitle) return null;
+  if (isLikelyJunkNews({ title: rawTitle, link })) return null;
+
+  const publishedAt = parsePublishedAt(item);
+  const rssCategories = rssItemCategories(item);
+  const apod = source.kind === 'apod' || isApodLink(link);
+  const src = apod && source.kind !== 'apod' && APOD_SOURCE
+    ? { id: APOD_SOURCE.id, name: APOD_SOURCE.name, logoUrl: APOD_SOURCE.logoUrl, kind: 'apod' }
+    : source;
+
+  const base = {
+    link,
+    canonicalUrl: canonicalizeUrl(link),
+    dedupeKey: titleDedupeKey(rawTitle),
+    title: rawTitle.slice(0, 500),
+    sourceId: src.id,
+    sourceName: src.name,
+    sourceLogoUrl: src.logoUrl || null,
+    publishedAt,
+    rssCategories,
+    isApod: apod,
+  };
+
+  if (apod) {
+    const a = extractApodItem(item);
+    if (!a.explanation || a.explanation.length < 60) return null;
+    const words = countWords(a.explanation);
+    return {
+      ...base,
+      title: (a.title || rawTitle).slice(0, 500),
+      contentHtml: apodContentHtml(a),
+      fullText: a.explanation,
+      imageUrl: a.imageUrl,
+      imageAlt: a.imageAlt,
+      imageCredit: a.credit,
+      videoUrl: a.videoUrl,
+      mediaType: a.mediaType,
+      readingMinutes: readingMinutesFromWords(words) || 1,
+      rssCategories: rssCategories.length ? rssCategories : ['APOD'],
+      // APOD: đoạn giải thích là toàn bộ bài — đọc trọn trong app.
+      isExternalArticle: false,
+      needsPage: false,
+    };
+  }
+
+  const rssHtml = rssItemHtml(item);
+  const shortText = rssShortText(item);
+  if (shortText.length < 25) return null;
+  const fullRssText = htmlToText(rssHtml);
+  const fullWords = countWords(fullRssText);
+  const image = rssExtractImage(item, rssHtml);
+
+  return {
+    ...base,
+    contentHtml: textToParagraphHtml(clipText(shortText, 650)),
+    fullText: fullWords > countWords(shortText) ? fullRssText : shortText,
+    imageUrl: image.url,
+    imageAlt: null,
+    imageCredit: image.credit,
+    videoUrl: null,
+    mediaType: 'image',
+    // RSS có full text (JPL, Space.com) → ước lượng ngay; không thì lấy từ trang gốc.
+    readingMinutes: fullWords >= 150 ? readingMinutesFromWords(fullWords) : null,
+    isExternalArticle: true,
+    needsPage: !image.url || fullWords < 150,
+  };
+}
+
+/** Bổ sung từ trang gốc: og:image nếu thiếu, văn bản đầy đủ (phút đọc + đầu vào tóm tắt). */
+async function enrichFromPage(candidate) {
+  const html = await fetchPageHtml(candidate.link);
+  if (!html) return candidate;
+  const next = { ...candidate };
+  if (!next.imageUrl) next.imageUrl = extractPrimaryOgImage(html);
+  const text = readableTextFromHtml(html, candidate.link);
+  const words = countWords(text);
+  if (words > countWords(next.fullText)) {
+    next.fullText = text;
+    next.readingMinutes = readingMinutesFromWords(words);
+  }
+  return next;
+}
+
+function candidateKeys(c) {
+  return [c.link, c.canonicalUrl, c.dedupeKey].filter(Boolean);
+}
+
+/**
+ * Đọc các feed → danh sách ứng viên mới (đã chống trùng, đã bổ sung trang gốc).
+ * @param {{
+ *   feedUrls?: string[], perFeed?: number, maxItems?: number, fetchPageMeta?: boolean, delayMs?: number,
+ *   isKnown?: (keys: { urls: string[], canonicalUrls: string[], dedupeKeys: string[] }) => Promise<Set<string>>,
+ *   log?: (msg: string) => void,
+ * }} options
+ */
+async function collectNewsCandidates(options = {}) {
+  const feedUrls = options.feedUrls?.length ? options.feedUrls : resolveFeedUrls();
+  const perFeedDefault = options.perFeed ?? envInt('CRAWL_MAX_PER_FEED', 4, 1, 30);
+  const maxItems = options.maxItems ?? envInt('CRAWL_MAX_ITEMS', 25, 1, 200);
+  const fetchPageMeta = options.fetchPageMeta ?? envBool('CRAWL_FETCH_PAGE_META', envBool('CRAWL_FETCH_OG_IMAGE', true));
+  const delayMs = options.delayMs ?? envInt('CRAWL_DELAY_MS', 900, 0, 10000);
+  const isKnown = options.isKnown || (async () => new Set());
+  const log = options.log || ((m) => console.log(m));
+
+  const parser = createParser();
+  const seen = new Set();
+  const picked = [];
+  const feedErrors = [];
+
+  for (const feedUrl of feedUrls) {
     let feed;
     try {
       feed = await parser.parseURL(feedUrl);
     } catch (e) {
-      console.error(`Lỗi đọc feed ${feedUrl}:`, e.message);
-      errors += 1;
+      feedErrors.push({ feedUrl, error: e.message });
+      log(`Lỗi đọc feed ${feedUrl}: ${e.message}`);
       continue;
     }
+    const source = describeFeedSource(feedUrl, feed.title);
+    const perFeed = options.perFeed ?? source.perFeed ?? perFeedDefault;
 
-    const sourceLabel = (feed.title || '').trim() || new URL(feedUrl).hostname;
+    const items = [...(feed.items || [])].sort((a, b) => parsePublishedAt(b) - parsePublishedAt(a));
+    const built = items
+      .slice(0, perFeed * 4)
+      .map((item) => buildCandidate(item, source))
+      .filter(Boolean);
+    if (!built.length) continue;
 
-    for (const item of feed.items || []) {
-      if (created >= maxItems) break outer;
+    const known = await isKnown({
+      urls: built.map((c) => c.link),
+      canonicalUrls: built.map((c) => c.canonicalUrl).filter(Boolean),
+      dedupeKeys: built.map((c) => c.dedupeKey).filter(Boolean),
+    });
 
-      const link = item.link || item.guid;
-      if (!link || !/^https?:\/\//i.test(String(link))) continue;
+    let taken = 0;
+    for (const c of built) {
+      if (taken >= perFeed) break;
+      const keys = candidateKeys(c);
+      if (keys.some((k) => known.has(k) || seen.has(k))) continue;
+      keys.forEach((k) => seen.add(k));
+      picked.push(c);
+      taken += 1;
+    }
+  }
 
-      const dup = await Post.findOne({ sourceUrl: link }).lean();
-      if (dup) {
+  picked.sort((a, b) => b.publishedAt - a.publishedAt);
+  const selected = picked.slice(0, maxItems);
+
+  const enriched = [];
+  for (const c of selected) {
+    if (fetchPageMeta && c.needsPage) {
+      if (delayMs) await sleep(delayMs);
+      enriched.push(await enrichFromPage(c));
+    } else {
+      enriched.push(c);
+    }
+  }
+
+  for (const c of enriched) {
+    c.topics = guessTopicsFromText(`${c.title} ${clipText(c.fullText, 1500)} ${c.rssCategories.join(' ')}`);
+  }
+
+  return { candidates: enriched, feedErrors };
+}
+
+/**
+ * Lớp tiếng Việt cho ứng viên (không DB). Gắn titleVi/summaryVi/topics vào từng ứng viên;
+ * bài lỗi giữ nguyên (viStatus null → pass DB sau thử lại).
+ */
+async function localizeCandidates(candidates) {
+  if (!candidates.length || !isNewsLocalizationEnabled()) return { localized: 0, provider: null, errors: [] };
+  const articles = candidates.map((c, i) => ({
+    id: String(i + 1),
+    title: c.title,
+    text: clipText(c.fullText, SUMMARY_INPUT_CHARS),
+    sourceName: c.sourceName,
+  }));
+  const { results, provider, errors } = await summarizeArticlesVi(articles);
+  let localized = 0;
+  candidates.forEach((c, i) => {
+    const vi = results.get(String(i + 1));
+    if (!vi) return;
+    c.titleVi = vi.titleVi;
+    c.summaryVi = vi.summaryVi;
+    if (vi.topics.length) c.topics = vi.topics;
+    c.viStatus = 'done';
+    c.viProvider = provider;
+    localized += 1;
+  });
+  return { localized, provider, errors };
+}
+
+function candidateToPost(c, forumId) {
+  const hasVi = c.viStatus === 'done';
+  return {
+    forumId,
+    authorId: 'system-crawler',
+    authorName: 'Tổng hợp',
+    title: c.title,
+    content: c.contentHtml,
+    sourceUrl: c.link,
+    sourceName: c.sourceName,
+    sourceId: c.sourceId,
+    sourceLogoUrl: c.sourceLogoUrl,
+    canonicalUrl: c.canonicalUrl || null,
+    dedupeKey: c.dedupeKey || null,
+    publishedAt: c.publishedAt,
+    imageUrl: c.imageUrl || null,
+    imageAlt: c.imageAlt || null,
+    imageCredit: c.imageCredit || null,
+    videoUrl: c.videoUrl || null,
+    mediaType: c.mediaType || null,
+    readingMinutes: c.readingMinutes || null,
+    isCrawled: true,
+    isExternalArticle: c.isExternalArticle,
+    rssCategories: c.rssCategories,
+    topics: c.topics || [],
+    titleVi: hasVi ? c.titleVi : null,
+    summaryVi: hasVi ? c.summaryVi : null,
+    viStatus: hasVi ? 'done' : null,
+    viAttempts: hasVi ? 1 : 0,
+    viProvider: hasVi ? c.viProvider : null,
+    viGeneratedAt: hasVi ? new Date() : null,
+  };
+}
+
+function indexForSearch(post) {
+  setImmediate(() => {
+    const { appendCommunityPostChunk } = require('../../agent/services/ragIndexService');
+    const merged = post.titleVi
+      ? { ...post, title: `${post.titleVi} (${post.title})`, content: `<p>${post.summaryVi || ''}</p>${post.content || ''}` }
+      : post;
+    appendCommunityPostChunk(merged).catch((e) => {
+      console.warn('[ragIndex] news crawl index:', e.message);
+    });
+  });
+}
+
+async function runNewsCrawl(options = {}) {
+  const log = options.logger?.info ? (msg) => options.logger.info(msg) : (msg) => console.log(msg);
+  const forum = await ensureNewsForumRecord();
+
+  const { candidates, feedErrors } = await collectNewsCandidates({
+    ...options,
+    log,
+    isKnown: (keys) => postRepository.findExistingNewsKeys(keys),
+  });
+
+  const vi = await localizeCandidates(candidates);
+
+  let created = 0;
+  let skipped = 0;
+  let errors = feedErrors.length;
+  for (const c of candidates) {
+    try {
+      const doc = await postRepository.create(candidateToPost(c, forum._id));
+      const postObj = doc.toObject ? doc.toObject() : doc;
+      indexForSearch(postObj);
+      await forumRepository.incrementPostCount(forum._id, 1);
+      created += 1;
+      log(`[${c.sourceId}]${c.viStatus === 'done' ? '[vi]' : ''} ${c.title.slice(0, 72)}${c.title.length > 72 ? '…' : ''}`);
+    } catch (e) {
+      if (e.code === 11000) {
         skipped += 1;
-        continue;
-      }
-
-      const title = (item.title || 'Không tiêu đề').slice(0, 500);
-      const rssHtml = rssItemHtml(item);
-      const rssCategories = rssItemCategories(item);
-      const pubRaw = item.pubDate || item.isoDate;
-      const publishedAt = pubRaw ? new Date(pubRaw) : new Date();
-
-      let contentHtml = '';
-      let contentSource = 'rss';
-      let imageUrl = null;
-      let isExternalArticle = false;
-
-      if (!fetchFull) {
-        const excerpt = rssPlainExcerpt(item);
-        const textLen = excerpt.length;
-        if (textLen < 25) {
-          console.warn(`Bỏ qua (tóm tắt quá ngắn): ${link}`);
-          skipped += 1;
-          continue;
-        }
-        contentHtml = wrapPlainArticleBodyAsHtml(excerpt);
-        contentSource = 'rss-structured';
-        imageUrl = rssExtractImage(item, rssHtml);
-        if (!imageUrl && fetchOgIfMissing) {
-          if (delayMs) await sleep(delayMs);
-          imageUrl = await fetchOgImageOnly(link);
-        }
-        isExternalArticle = true;
       } else {
-        contentHtml = rssHtml;
-        imageUrl = pickImageUrl({ pageHtml: rssHtml, articleHtml: rssHtml, rssHtml });
-
-        if (delayMs) await sleep(delayMs);
-        const page = await fetchPageHtml(link);
-        if (page.ok && page.html) {
-          const jsonLdBody = extractArticleBodyFromJsonLd(page.html);
-          const art = readabilityFromHtml(page.html, link);
-          const wpMain = readWordPressMainArticle(page.html, link);
-          const picked = pickBestArticleHtml(rssHtml, art, jsonLdBody, wpMain);
-          contentHtml = picked.html;
-          contentSource = picked.source;
-
-          imageUrl = pickImageUrl({
-            pageHtml: page.html,
-            articleHtml: contentHtml,
-            rssHtml,
-          });
-        } else {
-          const picked = pickBestArticleHtml(rssHtml, readabilityFromHtml(rssHtml, link), null, null);
-          contentHtml = picked.html;
-          contentSource = picked.source;
-        }
-        isExternalArticle = false;
-      }
-
-      const textLen = stripHtmlToText(contentHtml).length;
-      if (textLen < 40) {
-        console.warn(`Bỏ qua (quá ngắn): ${link}`);
-        skipped += 1;
-        continue;
-      }
-
-      try {
-        const createdPost = await Post.create({
-          forumId: forum._id,
-          authorId: 'system-crawler',
-          authorName: 'Tổng hợp',
-          title,
-          content: clipContent(contentHtml),
-          sourceUrl: link,
-          sourceName: sourceLabel,
-          publishedAt,
-          imageUrl: imageUrl || null,
-          isCrawled: true,
-          isExternalArticle,
-          rssCategories,
-        });
-        setImmediate(() => {
-          const { appendCommunityPostChunk } = require('../../agent/services/ragIndexService');
-          const postObj = createdPost.toObject ? createdPost.toObject() : createdPost;
-          appendCommunityPostChunk(postObj).catch((e) => {
-            console.warn('[ragIndex] news crawl index:', e.message);
-          });
-        });
-        await Forum.findByIdAndUpdate(forum._id, { $inc: { postCount: 1 } });
-        created += 1;
-        const tag = isExternalArticle
-          ? '[link-out]'
-          : contentSource === 'jsonld'
-            ? '[jsonld]'
-            : contentSource === 'wp-main'
-              ? '[wp]'
-              : contentSource === 'readability'
-                ? '[read]'
-                : '[rss]';
-        log(`${tag} ${title.slice(0, 72)}${title.length > 72 ? '…' : ''}`);
-      } catch (e) {
-        if (e.code === 11000) {
-          skipped += 1;
-        } else {
-          console.error('Lỗi ghi DB:', e.message, link);
-          errors += 1;
-        }
+        console.error('Lỗi ghi DB:', e.message, c.link);
+        errors += 1;
       }
     }
   }
 
-  const summary = { created, skipped, errors, ranAt: new Date().toISOString() };
-  log(`News crawl xong: tạo mới=${created}, bỏ qua/trùng=${skipped}, lỗi=${errors}`);
+  // Bù tiếng Việt cho tin cũ / tin lần này lỗi model (idempotent, có giới hạn mỗi lần chạy).
+  let backfill = null;
+  if (options.localizeBacklog !== false) {
+    try {
+      backfill = await localizePendingNews({ logger: options.logger });
+    } catch (e) {
+      backfill = { error: e.message };
+    }
+  }
+
+  const summary = {
+    created,
+    skipped,
+    errors,
+    localized: vi.localized,
+    provider: vi.provider,
+    backfill,
+    ranAt: new Date().toISOString(),
+  };
+  log(`News crawl xong: tạo mới=${created}, trùng=${skipped}, lỗi=${errors}, tiếng Việt=${vi.localized}`);
   return summary;
 }
 
 module.exports = {
   runNewsCrawl,
+  collectNewsCandidates,
+  localizeCandidates,
+  buildCandidate,
+  candidateToPost,
   DEFAULT_FEEDS,
 };

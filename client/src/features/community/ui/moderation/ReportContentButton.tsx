@@ -5,7 +5,7 @@ import {
   REPORT_REASON_LABELS,
   submitCommunityReport,
   type ReportReason,
-} from '@/features/community/public'
+} from '@/features/community/api/moderationApi'
 
 type Props = {
   targetType: 'post' | 'comment'

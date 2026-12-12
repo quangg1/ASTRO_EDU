@@ -63,6 +63,57 @@ class PostRepository extends BaseRepository {
     });
   }
 
+  /** Đếm tin theo chủ đề (khóa newsTopics) — chỉ tin crawl, không ẩn. */
+  async countNewsTopics(forumId) {
+    const rows = await this.aggregate([
+      { $match: { forumId, isCrawled: true, isHidden: { $ne: true }, topics: { $exists: true, $ne: [] } } },
+      { $unwind: '$topics' },
+      { $group: { _id: '$topics', count: { $sum: 1 } } },
+    ]);
+    return rows.map((row) => ({ key: row._id, count: row.count }));
+  }
+
+  /**
+   * Khóa đã có trong DB (sourceUrl / canonicalUrl / dedupeKey) — chống trùng giữa
+   * các feed. Trả Set chứa mọi giá trị khớp để người gọi tra nhanh.
+   */
+  async findExistingNewsKeys({ urls = [], canonicalUrls = [], dedupeKeys = [] }) {
+    const or = [];
+    if (urls.length) or.push({ sourceUrl: { $in: urls } });
+    if (canonicalUrls.length) or.push({ canonicalUrl: { $in: canonicalUrls } });
+    if (dedupeKeys.length) or.push({ dedupeKey: { $in: dedupeKeys } });
+    if (!or.length) return new Set();
+    const rows = await this.findMany(
+      { $or: or },
+      { projection: 'sourceUrl canonicalUrl dedupeKey', limit: 2000 },
+    );
+    const out = new Set();
+    for (const row of rows) {
+      if (row.sourceUrl) out.add(row.sourceUrl);
+      if (row.canonicalUrl) out.add(row.canonicalUrl);
+      if (row.dedupeKey) out.add(row.dedupeKey);
+    }
+    return out;
+  }
+
+  /** Tin crawl chưa có lớp tiếng Việt (chưa thử hoặc thất bại < maxAttempts), mới nhất trước. */
+  listNewsNeedingLocalization({ limit = 20, maxAttempts = 3 } = {}) {
+    return this.findMany(
+      {
+        isCrawled: true,
+        isHidden: { $ne: true },
+        viStatus: { $ne: 'done' },
+        viAttempts: { $not: { $gte: maxAttempts } },
+      },
+      {
+        sort: { publishedAt: -1, createdAt: -1 },
+        limit,
+        projection:
+          '_id title content sourceName sourceUrl sourceLogoUrl rssCategories topics viAttempts tags contextTitle isCrawled isExternalArticle publishedAt',
+      },
+    );
+  }
+
   async countTagUsage(forumIds, limit) {
     const rows = await this.aggregate([
       { $match: { forumId: { $in: forumIds }, tags: { $exists: true, $ne: [] } } },

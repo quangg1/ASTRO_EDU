@@ -7,6 +7,7 @@ const community = require('../controllers/communityController');
 const router = express.Router();
 
 router.get('/categories', optionalAuth, community.newsCategories);
+router.get('/topics', optionalAuth, community.newsTopics);
 router.get('/', optionalAuth, validate({ query: schema.newsQuery }), community.listNews);
 
 module.exports = router;

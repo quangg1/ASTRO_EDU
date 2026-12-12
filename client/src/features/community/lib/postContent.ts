@@ -42,36 +42,65 @@ export function postThumbnailUrl(
   return firstImageSrcFromHtml(content)
 }
 
-/** Tin RSS dạng link-out: href tới bài gốc hoặc trang chi tiết trong app. */
+/**
+ * Mọi thẻ tin mở trang chi tiết trong app (tiêu đề + tóm tắt tiếng Việt, nguồn,
+ * nút "Đọc bản gốc") — không đẩy người học thẳng sang trang tiếng Anh.
+ */
 export function newsPostHref(p: {
   _id: string
   sourceUrl?: string | null
   isExternalArticle?: boolean
 }): string {
-  if (p.isExternalArticle && p.sourceUrl) return p.sourceUrl
   return `/community/post/${p._id}`
 }
 
-export function newsPostOpensNewTab(p: {
+/** Giữ cho tương thích: thẻ tin không còn mở tab mới (bài gốc mở từ trang chi tiết). */
+export function newsPostOpensNewTab(_p: {
   sourceUrl?: string | null
   isExternalArticle?: boolean
 }): boolean {
-  return Boolean(p.isExternalArticle && p.sourceUrl)
+  return false
+}
+
+function htmlToPlain(raw: string): string {
+  let t = raw.trim()
+  if (looksLikeHtml(t)) {
+    t = t.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, ' ')
+    t = t.replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, ' ')
+    t = t.replace(/<\/?(a|span|em|strong|b|i)\b[^>]*>/gi, '')
+    t = t.replace(/<[^>]+>/g, ' ')
+  }
+  return t
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, ' ')
+    .replace(/ +([.,;:!?)])/g, '$1')
+    .trim()
+}
+
+/**
+ * Bài APOD cũ được cào cả trang (menu, nút lưu trữ…) — phần nội dung thật nằm sau
+ * "Explanation:" và trước "Tomorrow's picture:". Trả null nếu không phải dạng đó.
+ * (Tin crawl mới đã được trích đúng ở server; đây là fallback cho dữ liệu cũ.)
+ */
+export function apodExplanationFromContent(raw: string | undefined | null): string | null {
+  if (!raw?.trim()) return null
+  const t = htmlToPlain(raw)
+  const apod = t.search(/\bExplanation:\s*/)
+  if (apod < 0) return null
+  return t
+    .slice(apod)
+    .replace(/^Explanation:\s*/, '')
+    .replace(/\s*(Tomorrow's picture:|Watch:|Follow APOD).*$/i, '')
+    .trim()
 }
 
 /** Đoạn xem trước trên card: bỏ thẻ HTML (tin crawl) rồi cắt độ dài. */
 export function plainTextExcerpt(raw: string | undefined | null, max = 220): string {
   if (!raw?.trim()) return ''
-  let t = raw.trim()
-  if (looksLikeHtml(t)) {
-    t = t.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, ' ')
-    t = t.replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, ' ')
-    t = t.replace(/<[^>]+>/g, ' ')
-  }
-  t = t.replace(/\s+/g, ' ').trim()
-  // Tin APOD được cào cả trang (menu, nút lưu trữ…) — phần nội dung thật bắt đầu sau "Explanation:".
-  const apod = t.search(/\bExplanation:\s*/)
-  if (apod >= 0) t = t.slice(apod).replace(/^Explanation:\s*/, '').replace(/\s*Tomorrow's picture:.*$/, '')
+  const t = apodExplanationFromContent(raw) ?? htmlToPlain(raw)
   if (t.length <= max) return t
   return `${t.slice(0, max).trim()}…`
 }

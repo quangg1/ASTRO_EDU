@@ -4,13 +4,14 @@ const news = require('../services/newsService');
 
 module.exports = asyncController({
   async search(req, res) {
-    const { q, scope, forumSlug, tag, category, sort, page, limit } = req.valid.query;
+    const { q, scope, forumSlug, tag, category, topic, sort, page, limit } = req.valid.query;
     const result = await search.searchCommunityPosts({
       q,
       scope,
       forumSlug,
       tag,
       category,
+      topic,
       sort,
       page,
       limit,
@@ -34,6 +35,10 @@ module.exports = asyncController({
 
   async newsCategories(_req, res) {
     return ok(res, { data: await news.listNewsCategories() });
+  },
+
+  async newsTopics(_req, res) {
+    return ok(res, { data: await news.listNewsTopics() });
   },
 
   async listNews(req, res) {

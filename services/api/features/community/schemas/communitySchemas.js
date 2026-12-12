@@ -42,6 +42,7 @@ const forumPostsQuery = z.object({
   sort,
   q: optionalText(200),
   category: optionalText(100),
+  topic: optionalText(40),
   tag: optionalText(40),
   courseSlug: optionalText(160),
   lessonSlug: optionalText(160),
@@ -55,6 +56,7 @@ const newsQuery = z.object({
   sort,
   q: optionalText(200),
   category: optionalText(100),
+  topic: optionalText(40),
 });
 
 const searchQuery = z.object({
@@ -66,6 +68,7 @@ const searchQuery = z.object({
   forumSlug: optionalText(160),
   tag: optionalText(40),
   category: optionalText(100),
+  topic: optionalText(40),
 });
 
 const tagsQuery = z.object({

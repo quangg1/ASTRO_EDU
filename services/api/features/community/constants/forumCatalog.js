@@ -6,7 +6,7 @@ const DISCUSSION_FORUMS = [
   {
     slug: 'hoi-dap-hoc-tap',
     title: 'Hỏi đáp học tập',
-    description: 'Câu hỏi về bài học, lộ trình, quiz và khóa học trên Galaxies.',
+    description: 'Câu hỏi về bài học, lộ trình, quiz và khóa học trên CosmoLearn.',
     icon: '📚',
     order: 10,
     allowTags: true,
@@ -42,7 +42,7 @@ const DISCUSSION_FORUMS = [
   {
     slug: 'phan-hoi-ung-dung',
     title: 'Phản hồi ứng dụng',
-    description: 'Báo lỗi, góp ý tính năng và trải nghiệm sử dụng Galaxies.',
+    description: 'Báo lỗi, góp ý tính năng và trải nghiệm sử dụng CosmoLearn.',
     icon: '💡',
     order: 50,
     allowTags: true,

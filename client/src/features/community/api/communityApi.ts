@@ -58,6 +58,20 @@ export interface Post {
   isExternalArticle?: boolean
   /** Từ RSS &lt;category&gt; — filter theo metadata */
   rssCategories?: string[]
+  /** Tin crawl: id + logo nguồn (favicon), phút đọc bài gốc, media APOD */
+  sourceId?: string | null
+  sourceLogoUrl?: string | null
+  readingMinutes?: number | null
+  mediaType?: 'image' | 'video' | null
+  videoUrl?: string | null
+  imageCredit?: string | null
+  imageAlt?: string | null
+  /** Lớp tiếng Việt tự động ("Tóm tắt tự động") — title/content vẫn là bản gốc */
+  titleVi?: string | null
+  summaryVi?: string | null
+  viStatus?: 'done' | 'failed' | null
+  /** Khóa chủ đề tin (planets, stars, galaxies…) — xem lib/newsTopics */
+  topics?: string[]
   voteCount: number
   myVote?: number | null
   commentCount: number
@@ -116,6 +130,8 @@ export async function fetchForumPosts(
     sort?: 'newest' | 'top' | 'hot'
     /** Khớp một giá trị trong rssCategories (tin crawl) */
     category?: string
+    /** Khóa chủ đề tin (planets, stars…) */
+    topic?: string
     /** Tìm tiêu đề (+ nội dung với thảo luận), tối thiểu 2 ký tự */
     q?: string
     /** Hashtag (thảo luận) */
@@ -131,6 +147,7 @@ export async function fetchForumPosts(
   if (opts?.limit) params.set('limit', String(opts.limit))
   if (opts?.sort) params.set('sort', opts.sort)
   if (opts?.category) params.set('category', opts.category)
+  if (opts?.topic) params.set('topic', opts.topic)
   if (opts?.q) params.set('q', opts.q)
   if (opts?.tag) params.set('tag', opts.tag)
   if (opts?.courseSlug) params.set('courseSlug', opts.courseSlug)
@@ -148,6 +165,8 @@ export async function fetchNews(opts?: {
   page?: number
   limit?: number
   category?: string
+  /** Khóa chủ đề tin (planets, stars…) */
+  topic?: string
   q?: string
   /** newest | hot (lượt xem) | top (vote) */
   sort?: 'newest' | 'hot' | 'top'
@@ -156,6 +175,7 @@ export async function fetchNews(opts?: {
   if (opts?.page) params.set('page', String(opts.page))
   if (opts?.limit) params.set('limit', String(opts.limit))
   if (opts?.category) params.set('category', opts.category)
+  if (opts?.topic) params.set('topic', opts.topic)
   if (opts?.q) params.set('q', opts.q)
   if (opts?.sort && opts.sort !== 'newest') params.set('sort', opts.sort)
   const q = params.toString()
@@ -170,6 +190,24 @@ export async function fetchNewsCategories(): Promise<string[]> {
   const res = await fetch(`${COMMUNITY_BASE}/news/categories`, apiFetchInit({ headers: authHeaders() }))
   const json = await res.json()
   if (json.success && Array.isArray(json.data)) return json.data
+  return []
+}
+
+export interface NewsTopicCount {
+  key: string
+  label: string
+  count: number
+}
+
+/** Chủ đề tin (nhãn tiếng Việt) kèm số bài — chỉ chủ đề đã có tin. */
+export async function fetchNewsTopics(): Promise<NewsTopicCount[]> {
+  try {
+    const res = await fetch(`${COMMUNITY_BASE}/news/topics`, apiFetchInit({ headers: authHeaders() }))
+    const json = await res.json()
+    if (json.success && Array.isArray(json.data)) return json.data
+  } catch {
+    /* API cũ chưa có /news/topics — coi như chưa có chủ đề */
+  }
   return []
 }
 
@@ -191,6 +229,7 @@ export async function searchCommunityPosts(opts: {
   forumSlug?: string
   tag?: string
   category?: string
+  topic?: string
   sort?: 'newest' | 'hot' | 'top'
   page?: number
   limit?: number
@@ -201,6 +240,7 @@ export async function searchCommunityPosts(opts: {
   if (opts.forumSlug) params.set('forumSlug', opts.forumSlug)
   if (opts.tag) params.set('tag', opts.tag)
   if (opts.category) params.set('category', opts.category)
+  if (opts.topic) params.set('topic', opts.topic)
   if (opts.sort) params.set('sort', opts.sort)
   if (opts.page) params.set('page', String(opts.page))
   if (opts.limit) params.set('limit', String(opts.limit))

@@ -2,37 +2,20 @@
 
 import Link from 'next/link'
 import type { Post } from '@/features/community/api/communityApi'
-import { newsPostHref, newsPostOpensNewTab } from '@/features/community/lib/postContent'
-import { recordPostSourceOpen } from '@/features/community/lib/postEngagement'
+import { newsPostHref } from '@/features/community/lib/postContent'
 
 type Props = {
-  post: Post
+  post: Pick<Post, '_id' | 'sourceUrl' | 'isExternalArticle'>
   className?: string
   style?: React.CSSProperties
   children: React.ReactNode
+  'aria-label'?: string
 }
 
-/** Tin link-out: mở sourceUrl trong tab mới; còn lại: trang chi tiết trong app. */
-export function NewsCardLink({ post, className, style, children }: Props) {
-  const href = newsPostHref(post)
-  if (newsPostOpensNewTab(post)) {
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={className}
-        style={style}
-        onClick={() => {
-          void recordPostSourceOpen(post._id)
-        }}
-      >
-        {children}
-      </a>
-    )
-  }
+/** Thẻ tin → trang chi tiết trong app (tóm tắt tiếng Việt + "Đọc bản gốc"). */
+export function NewsCardLink({ post, className, style, children, ...rest }: Props) {
   return (
-    <Link href={href} className={className} style={style}>
+    <Link href={newsPostHref(post)} className={className} style={style} aria-label={rest['aria-label']}>
       {children}
     </Link>
   )

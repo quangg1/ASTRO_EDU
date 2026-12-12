@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import type { CommunityTagCount } from '@/features/community/public'
+import type { CommunityTagCount } from '@/features/community/api/communityApi'
 import { useT } from '@/i18n/public'
 
 type Props = {
