@@ -8,7 +8,7 @@ import {
 } from '@/features/onboarding/public'
 import { loadEduJourneyContext, type EduJourneyContext } from '@/lib/eduJourney'
 import { useLearningPath } from './useLearningPath'
-import { useLessonEntityIndex } from '@/features/content3d/showcase/public'
+import { useLessonEntityIndex } from '@/features/content3d/showcase/lite'
 import {
   loadLastLearningPathLessonId,
   loadLessonCompletion,

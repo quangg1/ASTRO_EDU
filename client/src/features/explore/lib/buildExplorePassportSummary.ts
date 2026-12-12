@@ -2,7 +2,7 @@ import {
   loadDiscoveryMap,
   NASA_SHOWCASE_ITEMS,
   NASA_SHOWCASE_STORIES,
-} from '@/features/content3d/showcase/public'
+} from '@/features/content3d/showcase/lite'
 import { buildExploreHref } from '@/features/explore/lib/exploreViewUrl'
 import { getSkyTargetLabel, isConstellationTargetId, isSkyOnlyTarget } from '@/features/explore/lib/exploreTargets'
 import { SKY_EXPLORE_SEED } from '@/features/explore/data/skyExploreSeed'

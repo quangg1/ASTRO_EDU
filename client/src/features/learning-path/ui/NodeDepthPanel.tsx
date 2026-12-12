@@ -18,7 +18,7 @@ import {
   type LessonVisited3DMap,
 } from '@/features/learning-path/public'
 import { useAuthStore } from '@/features/auth/public'
-import { suggestExploreTargetsForLesson, useLessonEntityIndex } from '@/features/content3d/showcase/public'
+import { suggestExploreTargetsForLesson, useLessonEntityIndex } from '@/features/content3d/showcase/lite'
 import { useSavedItems } from '@/features/saved/public'
 import { useT } from '@/i18n/public'
 

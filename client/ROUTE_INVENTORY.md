@@ -381,7 +381,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 - **page:** `src/app/gem/page.tsx` (599 lines)
 - **features:** `auth`, `content3d/showcase`, `learning-path`, `rewards`
-- **entry:** `@/features/auth/public`, `@/features/content3d/showcase/public`, `@/features/learning-path/public`, `@/features/rewards/public`
+- **entry:** `@/features/auth/public`, `@/features/content3d/showcase/lite`, `@/features/learning-path/public`, `@/features/rewards/public`
 - **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/catalog`, `/concepts`, `/cv-reviewed`
 - **backend:** `/api/admin` (admin), `/api/concepts` (concepts), `/api/explore/contextual-quiz` (content3d), `/api/explore/learning-links` (content3d), `/api/gems` (rewards), `/api/learning-path` (learning-path), `/api/showcase` (rewards), `/api/showcase-catalog` (content3d), `/api/showcase-entities` (content3d), `/api/showcase-orbits` (content3d)
 - **TRACE:** MISSING (required for pages ≥400 LOC)

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { useAuthStore } from '@/features/auth/public'
-import { fetchOnboardingStatus } from '@/features/onboarding/public'
+import { fetchOnboardingStatus } from '../api/onboardingApi'
 import { hasOnboardingCompletedClient, clearOnboardingCompletedClient } from '@/features/onboarding/lib/onboardingCompletionGate'
 
 const PUBLIC_PREFIXES = ['/login', '/register', '/auth', '/onboarding']

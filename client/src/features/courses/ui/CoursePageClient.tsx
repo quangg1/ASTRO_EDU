@@ -16,7 +16,7 @@ import {
 } from '@/features/courses/api/coursesApi'
 import { hasCourseLearnerAccess } from '@/features/courses/lib/courseLearnerAccess'
 import { SaveLessonButton } from '@/features/saved/public'
-import { exploreTargetsForSceneContext } from '@/features/content3d/showcase/public'
+import { exploreTargetsForSceneContext } from '@/features/content3d/showcase/lite'
 import {
   earthHistoryData,
   FeaturedOrganisms,

@@ -16,7 +16,7 @@ import {
   type LearnerTierProgress,
 } from '@/features/rewards/public'
 import { fetchPublicLearningPath } from '@/features/learning-path/public'
-import { fetchPublicShowcaseCatalogBundle } from '@/features/content3d/showcase/public'
+import { fetchPublicShowcaseCatalogBundle } from '@/features/content3d/showcase/lite'
 import { useLiveClock } from '@/hooks/useLiveClock'
 import { getLessonById, type LearningModule } from '@/data/learningPathCurriculum'
 

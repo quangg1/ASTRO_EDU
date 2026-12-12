@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T11:37:00.111Z",
+  "generatedAt": "2026-12-12T12:10:57.603Z",
   "routes": [
     {
       "route": "/admin/astronomy-calendar",
@@ -2938,7 +2938,7 @@
       ],
       "entryPoints": [
         "@/features/auth/public",
-        "@/features/content3d/showcase/public",
+        "@/features/content3d/showcase/lite",
         "@/features/learning-path/public",
         "@/features/rewards/public"
       ],
@@ -2948,11 +2948,6 @@
         "src/features/auth/api/teacherApplicationMediaApi.ts",
         "src/features/auth/api/teacherApplicationsApi.ts",
         "src/features/auth/api/teacherProfileApi.ts",
-        "src/features/content3d/showcase/api/entityLearningLinksApi.ts",
-        "src/features/content3d/showcase/api/exploreContextualQuizApi.ts",
-        "src/features/content3d/showcase/api/showcaseCatalogApi.ts",
-        "src/features/content3d/showcase/api/showcaseEntitiesApi.ts",
-        "src/features/content3d/showcase/api/showcaseOrbitsApi.ts",
         "src/features/learning-path/api/learningPathApi.ts",
         "src/features/rewards/api/avatarDecorationApi.ts",
         "src/features/rewards/api/gemShopPublicApi.ts",

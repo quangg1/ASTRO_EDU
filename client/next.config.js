@@ -57,6 +57,8 @@ function resolveApiProxyOrigin() {
 const nextConfig = {
 
   reactStrictMode: true,
+  // Cho phép build production song song với `next dev` (đo bundle): NEXT_DIST_DIR=.next-prod
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   transpilePackages: ['@galaxies/contracts', 'three'],
 
   async redirects() {

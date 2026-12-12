@@ -1,8 +1,8 @@
 import { getLessonById, type LearningModule } from '@/features/learning-path/data/learningPathCurriculum'
 import type { EduJourneyContext } from '@/lib/eduJourney'
 import type { OnboardingIntentId } from '@/features/onboarding/public'
-import { suggestExploreTargetsForLesson } from '@/features/content3d/showcase/public'
-import type { LessonEntityIndex } from '@/features/content3d/showcase/public'
+import { suggestExploreTargetsForLesson } from '@/features/content3d/showcase/lite'
+import type { LessonEntityIndex } from '@/features/content3d/showcase/lite'
 import {
   buildLearningJourneyGuardrail,
   type JourneyGuardrailRecommendation,

@@ -1,6 +1,10 @@
 {
   "name": "earth-history-simulator",
   "version": "1.0.0",
+  "sideEffects": [
+    "*.css",
+    "**/*.css"
+  ],
   "private": true,
   "engines": {
     "node": ">=20 <23"

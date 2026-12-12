@@ -1,4 +1,4 @@
-import * as THREE from 'three'
+import type * as THREE from 'three'
 import { create } from 'zustand'
 import type { RefObject } from 'react'
 import type { ShowcaseCameraSpherical } from '@/features/content3d/showcase/types'

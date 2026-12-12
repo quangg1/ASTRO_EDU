@@ -3,16 +3,16 @@ import { Suspense } from 'react'
 import { Be_Vietnam_Pro, JetBrains_Mono, Source_Serif_4, Space_Grotesk, Unbounded } from 'next/font/google'
 import './globals.css'
 import { getStaticAssetUrl } from '@/lib/apiConfig'
-import { AuthProvider } from '@/features/auth/public'
+import { AuthProvider } from '@/features/auth/AuthProviderEntry'
 import { AppChrome } from '@/components/layout/AppChrome'
-import { CosmoAssistantWidget, CosmoConceptQuizHost } from '@/features/agent/public'
+import { CosmoAssistantWidgetLazy, CosmoConceptQuizHostLazy } from '@/features/agent/rootWidgets'
 import { ErrorBoundaryWrap } from '@/components/system/ErrorBoundaryWrap'
 import { Analytics } from '@/components/system/Analytics'
 import { ChunkLoadRecovery } from '@/components/system/ChunkLoadRecovery'
 import { RuntimePublicConfigScript } from '@/components/system/RuntimePublicConfigScript'
 import { LayoutChromeProvider } from '@/components/layout/LayoutChromeContext'
-import { ShowcaseCatalogProvider } from '@/features/content3d/showcase/public'
-import { ToastProvider } from '@/design-system'
+import { ShowcaseCatalogProvider } from '@/features/content3d/showcase/CatalogProviderEntry'
+import { ToastProvider } from '@/design-system/primitives/Toast'
 import { LocaleProvider } from '@/i18n/public'
 
 /**
@@ -100,8 +100,8 @@ export default function RootLayout({
                 <ErrorBoundaryWrap>
                   <AppChrome>{children}</AppChrome>
                   <Suspense fallback={null}>
-                    <CosmoAssistantWidget />
-                    <CosmoConceptQuizHost />
+                    <CosmoAssistantWidgetLazy />
+                    <CosmoConceptQuizHostLazy />
                   </Suspense>
                 </ErrorBoundaryWrap>
               </ToastProvider>
