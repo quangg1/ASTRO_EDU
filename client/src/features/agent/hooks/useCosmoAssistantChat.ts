@@ -57,6 +57,7 @@ export function useCosmoAssistantChat({
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [sessionId, setSessionId] = useState<string | undefined>()
+  const [dailyQuestionsRemaining, setDailyQuestionsRemaining] = useState<number | null>(null)
   const [fallbackChips, setFallbackChips] = useState<AgentChip[]>([])
   const [depthBanner, setDepthBanner] = useState<{ depth: DepthLevel; reason: string } | null>(null)
   const [relatedLessons, setRelatedLessons] = useState<
@@ -284,6 +285,7 @@ export function useCosmoAssistantChat({
 
         if (!res.success) {
           setMessages((m) => m.filter((msg) => msg.id !== assistantId))
+          if (res.code === 'AGENT_DAILY_LIMIT') setDailyQuestionsRemaining(0)
           if (res.code === 'AGENT_QUIZ_LOCKED') {
             setError('Trợ lý AI tắt trong lúc làm kiểm tra. Đóng bài kiểm tra để tiếp tục.')
           } else {
@@ -292,6 +294,9 @@ export function useCosmoAssistantChat({
           return false
         }
 
+        if (typeof res.session?.dailyQuestionsRemaining === 'number') {
+          setDailyQuestionsRemaining(res.session.dailyQuestionsRemaining)
+        }
         if (res.session?.sessionId) {
           setSessionId(res.session.sessionId)
           window.dispatchEvent(
@@ -510,6 +515,7 @@ export function useCosmoAssistantChat({
     error,
     setError,
     sessionId,
+    dailyQuestionsRemaining,
     fallbackChips,
     depthBanner,
     setDepthBanner,

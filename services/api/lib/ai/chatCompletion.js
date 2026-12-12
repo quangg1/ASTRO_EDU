@@ -175,4 +175,7 @@ async function runWithFallback(systemPrompt, userPrompt, output = 'object', opts
 module.exports = {
   runWithFallback,
   isNeonGatewayConfigured,
+  neonGatewayConfig,
+  neonModels,
+  neonReasoningEffort,
 };

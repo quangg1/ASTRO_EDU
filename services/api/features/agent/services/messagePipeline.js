@@ -248,6 +248,7 @@ async function runMessagePipeline(req, res) {
           trialExpired: tier === 'trial_expired',
           quotaRemaining: quotaMeter.getRemaining(),
           quotaTurnUsed: quotaMeter.getTurnConsumed(),
+          dailyQuestionsRemaining: quotaMeter.getDailyQuestionsRemaining(),
           allowedTools: toolsForTier(effectiveTier),
           guestSessionId: tier === 'guest' ? guestSessionId : undefined,
         },
@@ -319,6 +320,7 @@ async function runMessagePipeline(req, res) {
     trialExpired: tier === 'trial_expired',
     quotaRemaining: quotaMeter.getRemaining(),
     quotaTurnUsed: quotaMeter.getTurnConsumed(),
+    dailyQuestionsRemaining: quotaMeter.getDailyQuestionsRemaining(),
     allowedTools,
     guestSessionId: tier === 'guest' ? guestSessionId : undefined,
   };
@@ -419,6 +421,8 @@ async function runMessagePipeline(req, res) {
   const tLlmTtftMs = firstTokenAt ? firstTokenAt - tBeforeAi : null;
 
   if (turn.error) {
+    // Không có câu trả lời thật thì không tính vào lượt hỏi trong ngày.
+    await quotaMeter?.refundDailyQuestion?.();
     const fallback = buildFallbackResponse(sessionContext);
     logTurnMetrics(
       {

@@ -77,6 +77,19 @@ services:
           type: web
           name: galaxies-ai
           envVarKey: RENDER_EXTERNAL_URL
+      # Trợ lý gọi thẳng Neon AI Gateway khi galaxies-ai không chạy (hoặc luôn, với AGENT_AI_MODE=direct).
+      - key: AGENT_AI_MODE
+        value: auto
+      - key: AGENT_DAILY_QUESTION_LIMIT
+        value: "10"
+      - key: NEON_AI_MODELS
+        value: kimi-k3-1-pro-fast,gemini-3-flash
+      - key: NEON_AI_REASONING_EFFORT
+        value: low
+      - key: NEON_AI_GATEWAY_BASE_URL
+        sync: false
+      - key: NEON_AI_GATEWAY_TOKEN
+        sync: false
 
   - type: web
     name: galaxies-ai

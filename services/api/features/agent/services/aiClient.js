@@ -1,4 +1,24 @@
 const { internalServiceHeaders } = require('../../../shared/internalServiceAuth');
+const { directGatewayChat, isDirectGatewayAvailable } = require('./gatewayDirectChat');
+
+/**
+ * AGENT_AI_MODE=direct: bỏ qua dịch vụ Python, luôn gọi thẳng Neon AI Gateway.
+ * Mặc định (auto): thử dịch vụ Python trước; lỗi / không với tới thì gọi thẳng gateway.
+ */
+const AGENT_AI_MODE = String(process.env.AGENT_AI_MODE || 'auto').trim().toLowerCase();
+/** Sau một lần dịch vụ Python lỗi, đi thẳng gateway trong khoảng này thay vì chờ lại. */
+const PYTHON_COOLDOWN_MS = 60_000;
+let pythonDownUntil = 0;
+
+function preferDirect() {
+  if (!isDirectGatewayAvailable()) return false;
+  return AGENT_AI_MODE === 'direct' || Date.now() < pythonDownUntil;
+}
+
+function markPythonDown(error) {
+  pythonDownUntil = Date.now() + PYTHON_COOLDOWN_MS;
+  console.warn('[agent] AI service unavailable, using direct gateway:', error);
+}
 
 const AI_SERVICE_URL = (
   process.env.AI_SERVICE_URL || 'http://127.0.0.1:5005'
@@ -20,7 +40,7 @@ const CHAT_TIMEOUT_MS = 70000;
  * @param {object} body
  * @returns {Promise<{ message?: { role: string, content: string }, tool_calls?: unknown[], error?: string, rag_ms?: number }>}
  */
-async function callAiChat(body) {
+async function callPythonChat(body) {
   if (!AI_SERVICE_URL) {
     return { error: 'AI_SERVICE_URL not configured' };
   }
@@ -171,7 +191,7 @@ function mapContextForAi(
  * @param {{ onToken?: (chunk: string) => void }} handlers
  * @returns {Promise<{ message?: { role: string, content: string }, tool_calls?: unknown[], error?: string, rag_ms?: number }>}
  */
-async function callAiChatStream(body, handlers = {}) {
+async function callPythonChatStream(body, handlers = {}) {
   if (!AI_SERVICE_URL) {
     return { error: 'AI_SERVICE_URL not configured' };
   }
@@ -251,6 +271,42 @@ async function callAiChatStream(body, handlers = {}) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+/**
+ * @param {object} body
+ * @returns {Promise<{ message?: { role: string, content: string }, tool_calls?: unknown[], error?: string, rag_ms?: number }>}
+ */
+async function callAiChat(body) {
+  if (preferDirect()) return directGatewayChat(body);
+  const res = await callPythonChat(body);
+  if (res.error && isDirectGatewayAvailable()) {
+    markPythonDown(res.error);
+    return directGatewayChat(body);
+  }
+  return res;
+}
+
+/**
+ * @param {object} body
+ * @param {{ onToken?: (chunk: string) => void }} handlers
+ */
+async function callAiChatStream(body, handlers = {}) {
+  if (preferDirect()) return directGatewayChat(body, handlers);
+  let emitted = false;
+  const res = await callPythonChatStream(body, {
+    ...handlers,
+    onToken: (chunk) => {
+      emitted = true;
+      handlers.onToken?.(chunk);
+    },
+  });
+  // Chỉ chuyển đường khi người học chưa thấy chữ nào — tránh câu trả lời bị lặp.
+  if (res.error && !emitted && isDirectGatewayAvailable()) {
+    markPythonDown(res.error);
+    return directGatewayChat(body, handlers);
+  }
+  return res;
 }
 
 module.exports = {

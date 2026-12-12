@@ -31,3 +31,28 @@ test('incrUnits rejects when over budget', async () => {
 test('guest budget matches constant', () => {
   assert.equal(GUEST_DEMO_BUDGET, 6);
 });
+
+test('logged-in learners get 10 questions per day, refund on fallback, teachers exempt', async () => {
+  const {
+    initAgentQuotaForMessage,
+    DAILY_QUESTION_LIMIT,
+  } = require('../features/agent/services/agentQuota');
+  assert.equal(DAILY_QUESTION_LIMIT, 10);
+  const userId = `daily-${Date.now()}-${Math.random()}`;
+  let last;
+  for (let i = 0; i < 10; i += 1) {
+    last = await initAgentQuotaForMessage('lp_free', userId, null);
+  }
+  assert.equal(last.getDailyQuestionsRemaining(), 0);
+  await assert.rejects(
+    () => initAgentQuotaForMessage('lp_free', userId, null),
+    (e) => e.code === 'AGENT_DAILY_LIMIT' && e.status === 429 && /10 câu hỏi/.test(e.message),
+  );
+  // Lượt cuối không có câu trả lời thật → hoàn lại, hỏi được thêm một câu.
+  await last.refundDailyQuestion();
+  const again = await initAgentQuotaForMessage('lp_free', userId, null);
+  assert.equal(again.getDailyQuestionsRemaining(), 0);
+
+  const teacher = await initAgentQuotaForMessage('teacher', `t-${userId}`, null);
+  assert.equal(teacher.getDailyQuestionsRemaining(), null);
+});

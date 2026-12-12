@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useTutorContextStore } from '@/features/courses/public'
 import { useAuthStore } from '@/features/auth/public'
-import { getAiChatUrl } from '../lib/aiChatUrl'
+import { postAgentMessage } from '../api/agentApi'
 import {
   AgentChips,
   AgentSuggestionsRail,
@@ -264,22 +264,19 @@ function CosmoAssistantInner() {
     setGuestMessages(next)
     setGuestLoading(true)
     try {
-      const res = await fetch(getAiChatUrl(), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          messages: next.slice(-10).map((m) => ({ role: m.role, content: m.content })),
-          context: 'general',
-        }),
+      // Khách đi cùng pipeline của API (phiên demo, RAG, hạn mức riêng) thay vì gọi thẳng dịch vụ Python.
+      const res = await postAgentMessage({
+        messages: next.slice(-10).map((m) => ({ role: m.role, content: m.content })),
+        sessionContext,
+        stream: false,
       })
-      const data = await res.json()
-      if (!res.ok) {
-        setGuestError(typeof data.error === 'string' ? data.error : 'Lỗi kết nối')
+      if (!res.success) {
+        setGuestError(res.error || 'Lỗi kết nối')
         return
       }
       setGuestMessages((m) => [
         ...m,
-        { id: `a-${Date.now()}`, role: 'assistant', content: data.message?.content ?? '' },
+        { id: `a-${Date.now()}`, role: 'assistant', content: res.message?.content ?? '' },
       ])
     } catch {
       setGuestError('Trợ lý AI tạm thời không khả dụng.')
@@ -789,6 +786,13 @@ function CosmoAssistantInner() {
                           <p className="animate-pulse text-xs text-ds-subtle">Đang suy nghĩ…</p>
                         )}
                       {error && <p className="text-xs text-red-300">{error}</p>}
+                      {canUseAI && chat.dailyQuestionsRemaining != null && !error ? (
+                        <p className="text-[11px] text-ds-subtle">
+                          {chat.dailyQuestionsRemaining > 0
+                            ? `Còn ${chat.dailyQuestionsRemaining} câu hỏi hôm nay`
+                            : 'Đã hết lượt hỏi hôm nay — làm mới lúc 0h'}
+                        </p>
+                      ) : null}
                       <div ref={listEndRef} />
                     </div>
                   </div>

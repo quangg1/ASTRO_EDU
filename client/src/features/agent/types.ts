@@ -226,6 +226,8 @@ export type AgentMessageResponse = {
     quotaRemaining?: number | null
     /** Đơn vị quota đã trừ trong lượt tin nhắn này */
     quotaTurnUsed?: number | null
+    /** Câu hỏi còn lại hôm nay (null: khách hoặc không giới hạn) */
+    dailyQuestionsRemaining?: number | null
     guestSessionId?: string
     trialExpired?: boolean
     allowedTools?: string[]

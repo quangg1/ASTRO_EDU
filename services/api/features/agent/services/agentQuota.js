@@ -1,5 +1,11 @@
 const { AppError } = require('../../../shared/errors');
 const { getRedisClient } = require('../../../shared/redisClient');
+const { calendarDayKeyVi } = require('../../../shared/calendarDayKey');
+
+/** Số câu hỏi tối đa mỗi ngày (giờ Việt Nam) cho tài khoản đã đăng nhập. */
+const DAILY_QUESTION_LIMIT = Number(process.env.AGENT_DAILY_QUESTION_LIMIT) || 10;
+/** Hạng không bị giới hạn theo ngày (giáo viên soạn bài cần hỏi nhiều). */
+const DAILY_LIMIT_EXEMPT_TIERS = new Set(['teacher']);
 
 /** Ngân sách đơn vị quota / giờ (không còn = số tin nhắn). */
 const TIER_HOURLY_BUDGET = {
@@ -35,6 +41,14 @@ function quotaExceeded(max, used) {
     429,
     'AGENT_QUOTA_EXCEEDED',
     `Đã hết quota trợ lý trong kỳ này (đã dùng ${used}/${max} đơn vị). Mỗi tin nhắn, lần gọi AI, tìm kiếm nội dung và quiz concept đều trừ quota.`,
+  );
+}
+
+function dailyLimitExceeded(max) {
+  return new AppError(
+    429,
+    'AGENT_DAILY_LIMIT',
+    `Bạn đã dùng hết ${max} câu hỏi với Cosmo hôm nay. Lượt hỏi được làm mới lúc 0h (giờ Việt Nam) — trong lúc chờ, bạn vẫn học và khám phá bình thường.`,
   );
 }
 
@@ -78,10 +92,27 @@ async function incrUnits(kind, id, cost, max, ttlSec) {
     return { remaining: max - used, used, backend: 'none' };
   }
   const rk =
-    kind === 'guest' ? `agent:guest:units:${id}` : `agent:units:hour:${id}`;
+    kind === 'guest'
+      ? `agent:guest:units:${id}`
+      : kind === 'day'
+        ? `agent:questions:day:${id}`
+        : `agent:units:hour:${id}`;
   const redisResult = await redisIncrUnits(rk, cost, max, ttlSec);
   if (redisResult) return redisResult;
   return memoryIncr(kind, id, cost, max, ttlSec);
+}
+
+/** Hoàn một đơn vị (không xuống dưới 0). */
+async function refundUnit(kind, id) {
+  const rk = kind === 'day' ? `agent:questions:day:${id}` : `agent:units:hour:${id}`;
+  const redis = await getRedisClient();
+  if (redis) {
+    const v = await redis.decr(rk);
+    if (v < 0) await redis.set(rk, '0', { KEEPTTL: true });
+    return;
+  }
+  const entry = memoryBuckets.get(memoryKey(kind, id));
+  if (entry) entry.used = Math.max(0, entry.used - 1);
 }
 
 class AgentQuotaMeter {
@@ -127,6 +158,22 @@ class AgentQuotaMeter {
     return this.lastRemaining;
   }
 
+  /** Câu hỏi hôm nay còn lại (null với khách / hạng không giới hạn). */
+  getDailyQuestionsRemaining() {
+    return this.dailyRemaining ?? null;
+  }
+
+  /** Trả lại lượt hỏi của ngày khi lượt này không có câu trả lời thật (AI lỗi → dự phòng). */
+  async refundDailyQuestion() {
+    if (!this.dailyId || this.dailyRefunded) return;
+    this.dailyRefunded = true;
+    try {
+      await refundUnit('day', this.dailyId);
+    } catch {
+      /* hoàn lượt là phụ — không làm hỏng phản hồi */
+    }
+  }
+
   getTurnConsumed() {
     return this.turnConsumed;
   }
@@ -165,8 +212,27 @@ async function createAgentQuotaMeter(tier, userId, guestSessionId) {
 /**
  * Khởi tạo meter và trừ chi phí tin nhắn đầu vào.
  */
+const DAILY_TTL_SEC = 26 * 3600;
+
+/** Trừ một lượt hỏi trong ngày; ném 429 AGENT_DAILY_LIMIT khi đã hết. */
+async function consumeDailyQuestion(userId, max = DAILY_QUESTION_LIMIT) {
+  const id = `${userId}:${calendarDayKeyVi()}`;
+  try {
+    const result = await incrUnits('day', id, 1, max, DAILY_TTL_SEC);
+    return { id, remaining: result.remaining };
+  } catch (e) {
+    if (e instanceof AppError && e.code === 'AGENT_QUOTA_EXCEEDED') throw dailyLimitExceeded(max);
+    throw e;
+  }
+}
+
 async function initAgentQuotaForMessage(tier, userId, guestSessionId) {
   const meter = await createAgentQuotaMeter(tier, userId, guestSessionId);
+  if (tier !== 'guest' && userId && !DAILY_LIMIT_EXEMPT_TIERS.has(tier)) {
+    const daily = await consumeDailyQuestion(userId);
+    meter.dailyId = daily.id;
+    meter.dailyRemaining = daily.remaining;
+  }
   await meter.consume(QUOTA_COST.user_message, 'user_message');
   return meter;
 }
@@ -185,4 +251,6 @@ module.exports = {
   toolQuotaCost,
   TIER_HOURLY_BUDGET,
   GUEST_DEMO_BUDGET,
+  DAILY_QUESTION_LIMIT,
+  consumeDailyQuestion,
 };
