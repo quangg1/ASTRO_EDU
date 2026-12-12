@@ -74,6 +74,7 @@ import { SkySelectionRingOverlay } from './SkySelectionRingOverlay'
 import { LandscapePlane } from './LandscapePlane'
 
 import { StereographicLineSegments } from './StereographicLineSegments'
+import { BelowHorizonGuides, NADIR_DIR } from './BelowHorizonGuides'
 
 import { preloadHipBrightCatalog } from '@/features/explore/lib/hipBrightCatalogCache'
 import {
@@ -413,6 +414,8 @@ function FisheyeSky({
         />
       ) : null}
 
+      <BelowHorizonGuides targets={targets} observer={observer} radius={R * 0.999} reveal={viewNadirLookAmount(view)} />
+
       <StereographicStarfield
         geometry={starfield}
         fovDeg={fovDeg}
@@ -709,6 +712,8 @@ export function SkyPlanetariumScene(props: Props) {
     for (const s of catalogLabeled) {
       if (constellationStarIds.has(s.id)) continue
       if (!s.name) continue
+      // Chỉ tên riêng (Sirius, Rigel…); ký hiệu kiểu "35Lam Tau" làm rối khung nhìn rộng.
+      if (!isProperStarName(s.name) && catalogEntryTargetId(s.id) !== active && s.id !== active) continue
       const id = catalogEntryTargetId(s.id)
       const isActive = id === active || s.id === active
       const altDeg = Math.asin(Math.min(1, Math.max(-1, s.dir[1]))) * (180 / Math.PI)
@@ -773,6 +778,32 @@ export function SkyPlanetariumScene(props: Props) {
       }
     }
 
+    // Chòm sao đang lặn — chỉ hiện khi nhìn xuyên đất (lọc theo allowBelowHorizon khi dàn nhãn).
+    for (const t of props.targets) {
+      if (t.id === constellationId || !t.starNodes?.length) continue
+      const hor = equatorialToHorizontal(t.raDeg, t.decDeg, props.observer)
+      if (hor.altDeg > -4) continue
+      out.push({
+        id: `lbl-below-${t.id}`,
+        text: skyTargetDisplayNames(t).primary,
+        dir: equatorialToSceneVector(t.raDeg, t.decDeg, props.observer),
+        emphasis: 'constellation',
+        altDeg: hor.altDeg,
+        priority: 110,
+        selected: false,
+      })
+    }
+    out.push({
+      id: 'lbl-nadir',
+      text: 'Thiên để',
+      dir: NADIR_DIR,
+      emphasis: 'cardinal',
+      altDeg: -90,
+      priority: 290,
+      selected: false,
+      forceShow: true,
+    })
+
     for (const c of CARDINALS) {
       out.push({
         id: `lbl-cardinal-${c.id}`,
@@ -803,7 +834,8 @@ export function SkyPlanetariumScene(props: Props) {
    * Chỉ lộ sao/chòm dưới chân trời khi người dùng ghim chòm (landscape đã mờ).
    * Không ghim → không dán nhãn lên ảnh đất.
    */
-  const allowBelowHorizon = !!props.constellationTargetId
+  const groundReveal = viewNadirLookAmount(view)
+  const allowBelowHorizon = !!props.constellationTargetId || groundReveal > 0.3
 
   const screenLabels = useMemo(
     () => layoutSkyLabels(labelCandidates, view, fovDeg, aspect, allowBelowHorizon),

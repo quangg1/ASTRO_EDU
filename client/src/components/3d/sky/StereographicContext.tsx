@@ -22,16 +22,23 @@ export function useStereographicUniforms(): StereographicUniforms {
   return ctx
 }
 
-export function buildStereographicUniforms(view: SkyViewState, fovDeg: number): StereographicUniforms {
-  const maxTheta = ((fovDeg * 0.5) * Math.PI) / 180
+/** Góc lệch tối đa khỏi tâm nhìn còn nằm trong khung (tới góc màn hình), giới hạn < 180°. */
+export function stereoMaxThetaForFrame(fovDeg: number, aspect: number): number {
+  const tanHalf = Math.tan((fovDeg * Math.PI) / 180 / 4)
+  const cornerR = Math.hypot(Math.max(aspect, 1e-3), 1) * 1.08
+  return Math.min(2 * Math.atan(tanHalf * cornerR), Math.PI * 0.985)
+}
+
+export function buildStereographicUniforms(view: SkyViewState, fovDeg: number, aspect = 1): StereographicUniforms {
+  const halfFov = ((fovDeg * 0.5) * Math.PI) / 180
   const worldFromView = viewRotationMatrix3(view)
   const viewFromWorld = worldFromView.clone().transpose()
   return {
     viewFromWorld,
     worldFromView,
-    tanHalfFov: Math.tan(maxTheta * 0.5),
-    maxTheta,
-    aspect: 1,
+    tanHalfFov: Math.tan(halfFov * 0.5),
+    maxTheta: stereoMaxThetaForFrame(fovDeg, aspect),
+    aspect,
   }
 }
 
@@ -46,7 +53,7 @@ export function StereographicProvider({ view, fovDeg, children }: Props) {
   const { camera, size } = useThree()
   const aspect = size.width / Math.max(size.height, 1)
   const uniforms = useMemo(
-    () => ({ ...buildStereographicUniforms(view, fovDeg), aspect }),
+    () => buildStereographicUniforms(view, fovDeg, aspect),
     [view.viewAzRad, view.viewAltRad, fovDeg, aspect],
   )
 

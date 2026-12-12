@@ -47,7 +47,6 @@ export function SkyAtmospherePlane({ sun }: Props) {
 
           void main() {
             float r = stereoRadius(vNdc);
-            if (r > 1.0) discard;
 
             vec3 w = worldDirFromNdc(vNdc);
             float alt = asin(clamp(w.y, -1.0, 1.0));

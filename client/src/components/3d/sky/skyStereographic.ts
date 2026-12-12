@@ -13,7 +13,8 @@ export function unitDirInStereoFov(
   view: SkyViewState,
   fovDeg: number,
 ): boolean {
-  const maxTheta = ((fovDeg * 0.5) * Math.PI) / 180
+  // Khung phủ kín màn hình: chấp nhận tới góc màn hình rộng (~21:9); shader cắt chính xác.
+  const maxTheta = Math.min(2 * Math.atan(Math.tan((fovDeg * Math.PI) / 180 / 4) * 2.75), Math.PI * 0.985)
   const worldFromView = viewRotationMatrix3(view, _viewFromWorld)
   const viewFromWorld = worldFromView.clone().transpose()
   _v.set(dir[0], dir[1], dir[2]).normalize()

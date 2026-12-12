@@ -30,7 +30,7 @@ export function StereographicBackdrop() {
           void main() {
             vec2 p = vec2(vNdc.x * uAspect, vNdc.y);
             float r = length(p);
-            if (r <= 0.98) discard;
+            if (r >= 0.0) discard; // phủ kín màn hình — không còn vùng ngoài đĩa
             gl_FragColor = vec4(0.02, 0.03, 0.05, 1.0);
           }
         `,

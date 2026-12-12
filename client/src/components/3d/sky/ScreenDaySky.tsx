@@ -47,12 +47,11 @@ export function ScreenDaySky({ sun, view }: Props) {
           }
 
           float discEdgeFade(vec2 clipNdc) {
-            float r = stereoRadius(clipNdc);
-            return 1.0 - smoothstep(0.96, 1.0, r);
+            return 1.0;
           }
 
           void main() {
-            if (stereoRadius(vNdc) > 1.0) discard;
+            // phủ kín màn hình — không cắt đĩa
             float elev = screenElev(vNdc);
             if (elev <= 0.0) discard;
 

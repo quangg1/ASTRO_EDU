@@ -45,7 +45,9 @@ export function WorldMoonDisk({
       uMaxTheta: { value: Math.PI },
       uAspect: { value: 1 },
     }),
-    [opacity, size, position, moonPhase.phaseFraction, moonPhase.phaseAngleDeg],
+    // Bộ uniform cố định: three.js giữ tham chiếu bộ cũ khi object đổi → giá trị cập nhật trong useFrame.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
   )
 
   useFrame(() => {
@@ -57,6 +59,9 @@ export function WorldMoonDisk({
     mat.uniforms.uAspect.value = stereo.aspect
     mat.uniforms.uAnchor.value.set(position[0], position[1], position[2])
     mat.uniforms.uOpacity.value = opacity
+    mat.uniforms.uSize.value = size
+    mat.uniforms.uPhaseFrac.value = moonPhase.phaseFraction
+    mat.uniforms.uPhaseAngle.value = (moonPhase.phaseAngleDeg * Math.PI) / 180
   })
 
   if (!shouldShowMoonDisk(sunAltDeg, moonAltDeg) || opacity < 0.04) return null

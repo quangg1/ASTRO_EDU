@@ -83,12 +83,15 @@ export function viewRotationMatrix3(view: SkyViewState, out = _mat3): THREE.Matr
  * Độ đục landscape: 1 khi nhìn lên (view ban đầu), 0 khi kéo xuống tới nadir (Stellarium).
  * Chỉ mờ sau khi tầm nhìn xuống dưới chân trời (viewAltRad < 0).
  */
+/** Bắt đầu mờ ngay khi tâm nhìn xuống dưới chân trời, trong suốt hẳn ở ~−55°. */
+const LANDSCAPE_FADE_START_RAD = -0.05
+const LANDSCAPE_FADE_END_RAD = -0.96
+
 export function viewLandscapeOpacity(view: SkyViewState): number {
   const alt = view.viewAltRad
-  const nadirRad = SKY_VIEW_ALT_MIN
-  if (alt >= 0) return 1
-  if (alt <= nadirRad) return 0
-  const t = (alt - nadirRad) / -nadirRad
+  if (alt >= LANDSCAPE_FADE_START_RAD) return 1
+  if (alt <= LANDSCAPE_FADE_END_RAD) return 0
+  const t = (alt - LANDSCAPE_FADE_END_RAD) / (LANDSCAPE_FADE_START_RAD - LANDSCAPE_FADE_END_RAD)
   return smoothstep01(t)
 }
 

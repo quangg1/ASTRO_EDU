@@ -41,12 +41,17 @@ export function StereographicBillboard({
       uMaxTheta: { value: Math.PI },
       uAspect: { value: 1 },
     }),
-    [map, color, opacity, size, position],
+    // Bộ uniform cố định: three.js giữ tham chiếu bộ cũ khi object đổi → giá trị cập nhật trong useFrame.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
   )
 
   useFrame(() => {
     const mat = matRef.current
     if (!mat) return
+    ;(mat.uniforms.uColor.value as THREE.Color).set(color)
+    mat.uniforms.uOpacity.value = opacity
+    mat.uniforms.uSize.value = size
     mat.uniforms.uViewFromWorld.value.copy(stereo.viewFromWorld)
     mat.uniforms.uTanHalfFov.value = stereo.tanHalfFov
     mat.uniforms.uMaxTheta.value = stereo.maxTheta

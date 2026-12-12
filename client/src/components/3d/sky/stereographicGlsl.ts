@@ -1,4 +1,8 @@
-/** GLSL stereographic — tâm nhìn +Y; uAspect = width/height để đĩa tròn trên màn hình. */
+/**
+ * GLSL stereographic (mắt cá) — tâm nhìn +Y; uAspect = width/height.
+ * FOV là góc theo chiều dọc; theo chiều ngang và ở góc màn hình phép chiếu tự mở rộng → phủ kín khung,
+ * không còn đĩa tròn với hai bên đen.
+ */
 
 export const STEREO_UNIFORMS = /* glsl */ `
 uniform mat3 uViewFromWorld;
@@ -47,9 +51,9 @@ vec3 worldDirFromNdc(vec2 clipNdc) {
   return normalize(uWorldFromView * viewDirFromNdc(clipNdc));
 }
 
+/** Phủ kín màn hình (không còn đĩa tròn) — giữ hàm để shader cũ vẫn biên dịch. */
 float discEdgeFade(vec2 clipNdc) {
-  float r = stereoRadius(clipNdc);
-  return 1.0 - smoothstep(0.96, 1.0, r);
+  return 1.0;
 }
 `
 
@@ -66,8 +70,9 @@ vec2 stereographicNdc(vec3 worldPos) {
   return clipFromStereo(vec2(t * cos(phi), t * sin(phi)));
 }
 
+/** Trong khung màn hình (có lề nhỏ cho sprite sao / billboard sát mép). */
 bool stereographicVisible(vec2 clipNdc) {
-  return stereoRadius(clipNdc) <= 1.0;
+  return abs(clipNdc.x) <= 1.08 && abs(clipNdc.y) <= 1.08;
 }
 `
 

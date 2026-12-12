@@ -83,7 +83,8 @@ export function layoutSkyLabels(
 
     const maxMag = maxLabelMagForFov(fovDeg, c.emphasis)
     if (c.mag != null && c.mag > maxMag && c.emphasis !== 'constellation') continue
-    if (altDeg != null && altDeg < 8 && c.emphasis !== 'body' && !c.forceShow) continue
+    // Sát chân trời (0–8°) dễ đè lên cây/nhà → bỏ; phía dưới chân trời đã được lọc bằng allowBelowHorizon.
+    if (altDeg != null && altDeg >= 0 && altDeg < 8 && c.emphasis !== 'body' && !c.forceShow) continue
 
     const p = stereographicScreenPercent(c.dir, view, fovDeg, aspect)
     if (!p) continue

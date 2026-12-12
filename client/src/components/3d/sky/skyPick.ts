@@ -29,7 +29,8 @@ export function pickNearestSkyObject(
   const clipY = (clientY - cy) / halfH
   const px = clipX * aspect
   const py = clipY
-  if (px * px + py * py > 1) return null
+  void px
+  void py
 
   const clickLeftPct = 50 + clipX * 50
   const clickTopPct = 50 + clipY * 50

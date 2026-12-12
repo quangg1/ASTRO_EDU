@@ -77,7 +77,7 @@ export function SkyCloudLayer({ cloudCoverPct, isDay, view }: Props) {
           }
 
           void main() {
-            if (stereoRadius(vNdc) > 1.0) discard;
+            // phủ kín màn hình — không cắt đĩa
             float elev = screenElev(vNdc);
             if (elev <= 0.0) discard;
 

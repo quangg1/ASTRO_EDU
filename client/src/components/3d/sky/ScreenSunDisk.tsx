@@ -53,7 +53,7 @@ export function ScreenSunDisk({ sun, cloudCoverPct = 0, active, onClick }: Props
           varying vec2 vNdc;
 
           void main() {
-            if (stereoRadius(vNdc) > 1.0) discard;
+            // phủ kín màn hình — không cắt đĩa
             vec2 p = stereoPlane(vNdc - uCenter) / uSize;
             float r = length(p);
             if (r > 1.15) discard;

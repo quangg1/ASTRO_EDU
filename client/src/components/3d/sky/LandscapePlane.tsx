@@ -25,7 +25,7 @@ type Props = {
   constellationActive?: boolean
 }
 
-/** Panorama alt-az: đục khi nhìn lên; trong suốt dần chỉ khi kéo xuống dưới chân trời (Stellarium). */
+/** Panorama alt-az: đục khi nhìn ngang/lên; nhìn xuống thì mờ dần tới trong suốt, lộ bầu trời dưới chân. */
 export function LandscapePlane({ texture, pack, view, sun, constellationActive = false }: Props) {
   const { gl } = useThree()
   const azRot = (pack.angleRotateZDeg * Math.PI) / 180
@@ -76,7 +76,6 @@ export function LandscapePlane({ texture, pack, view, sun, constellationActive =
 
           void main() {
             float r = stereoRadius(vNdc);
-            if (r > 1.0) discard;
 
             vec3 w = worldDirFromNdc(vNdc);
             float alt = asin(clamp(w.y, -1.0, 1.0));
@@ -88,7 +87,10 @@ export function LandscapePlane({ texture, pack, view, sun, constellationActive =
 
             vec4 tex = texture2D(uMap, vec2(u, v));
             float alpha = tex.a * discEdgeFade(vNdc) * uGroundOpacity;
-            if (alpha < 0.003) discard;
+            // Dưới chân trời luôn còn một lớp màu đất rất nhẹ — biết mình đang "nhìn xuyên đất".
+            float below = 1.0 - smoothstep(-0.004, 0.006, alt);
+            float tintA = below * 0.14 * (1.0 - uGroundOpacity);
+            if (alpha + tintA < 0.003) discard;
             float dim = 0.5 + 0.5 * uGroundOpacity;
             float dayBoost = mix(0.32, 2.85, uDay);
             float dayLift = mix(0.0, 0.14, uDay);
@@ -96,7 +98,10 @@ export function LandscapePlane({ texture, pack, view, sun, constellationActive =
             rgb = mix(rgb, pow(max(rgb, vec3(0.0)), vec3(0.82)), uDay * 0.65);
             rgb *= mix(vec3(0.5, 0.53, 0.68), vec3(1.04, 1.06, 1.1), uDay);
             rgb *= mix(0.38, 1.0, 1.0 - uNightVis);
-            gl_FragColor = vec4(rgb, alpha);
+            vec3 tint = mix(vec3(0.20, 0.13, 0.08), vec3(0.42, 0.33, 0.24), uDay);
+            float outA = alpha + tintA * (1.0 - alpha);
+            vec3 outRgb = (rgb * alpha + tint * tintA * (1.0 - alpha)) / max(outA, 1e-4);
+            gl_FragColor = vec4(outRgb, outA);
           }
         `,
       }),

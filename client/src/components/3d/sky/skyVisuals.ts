@@ -107,10 +107,10 @@ export function useSkyDomeTexture() {
 
 /** Zoom sâu nhất (~28°) — đủ gần để đọc tên sao mờ trong chòm sao. */
 export const SKY_FOV_MIN_DEG = 28
-/** Stellarium Web thường ~185°; stereographic an toàn tới ~150°. */
-export const SKY_FOV_MAX_DEG = 150
-/** Mặc định hơi zoom (~86°) — Ngân Hà rõ ngay lần đầu mở; vẫn zoom ra tới 150°. */
-export const SKY_FOV_DEFAULT_DEG = 86
+/** FOV theo chiều dọc; khung phủ kín màn hình nên chiều ngang còn rộng hơn nhiều (mắt cá). */
+export const SKY_FOV_MAX_DEG = 165
+/** Mặc định ~72° dọc (≈ 120°+ ngang trên màn rộng) — Ngân Hà rõ ngay lần đầu mở; zoom ra tới 165°. */
+export const SKY_FOV_DEFAULT_DEG = 72
 
 function configureLandscapeTexture(tex: THREE.Texture) {
   tex.format = THREE.RGBAFormat
