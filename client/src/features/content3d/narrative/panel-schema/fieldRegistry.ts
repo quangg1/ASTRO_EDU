@@ -87,6 +87,39 @@ export const NARRATIVE_FIELD_REGISTRY: Record<string, NarrativeFieldRegistryEntr
     hideWhenEmpty: true,
   },
 
+  // Nội dung mở rộng (panel trái). Danh sách sinh vật / bằng chứng / câu hỏi là mảng —
+  // sửa trong dữ liệu (earthHistoryData hoặc JSON beat), không qua ô nhập đơn.
+  'panel.guideVi.scene.landscapeVi': {
+    path: 'panel.guideVi.scene.landscapeVi',
+    kind: 'textarea',
+    defaultLabelVi: 'Nếu bạn đứng ở đó — cảnh quan',
+    hideWhenEmpty: true,
+  },
+  'panel.guideVi.scene.skyVi': {
+    path: 'panel.guideVi.scene.skyVi',
+    kind: 'textarea',
+    defaultLabelVi: 'Nếu bạn đứng ở đó — bầu trời',
+    hideWhenEmpty: true,
+  },
+  'panel.guideVi.scene.temperatureVi': {
+    path: 'panel.guideVi.scene.temperatureVi',
+    kind: 'textarea',
+    defaultLabelVi: 'Nếu bạn đứng ở đó — nhiệt độ',
+    hideWhenEmpty: true,
+  },
+  'panel.guideVi.scene.dayLengthVi': {
+    path: 'panel.guideVi.scene.dayLengthVi',
+    kind: 'textarea',
+    defaultLabelVi: 'Nếu bạn đứng ở đó — độ dài ngày',
+    hideWhenEmpty: true,
+  },
+  'panel.guideVi.continentsClimateVi': {
+    path: 'panel.guideVi.continentsClimateVi',
+    kind: 'textarea',
+    defaultLabelVi: 'Lục địa & khí hậu',
+    hideWhenEmpty: true,
+  },
+
   'environment.confidence': {
     path: 'environment.confidence',
     kind: 'select',

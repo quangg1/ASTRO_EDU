@@ -52,6 +52,18 @@ export const EARTH_PANEL_SCHEMA: NarrativePanelSchema = {
       ],
     },
     {
+      id: 'stage-guide',
+      titleVi: 'Nội dung mở rộng (panel trái)',
+      placement: 'panel-copy',
+      fields: [
+        slot('panel.guideVi.scene.landscapeVi', 'Nếu bạn đứng ở đó — cảnh quan', { rows: 3, colSpan: 2 }),
+        slot('panel.guideVi.scene.skyVi', 'Bầu trời', { rows: 2 }),
+        slot('panel.guideVi.scene.temperatureVi', 'Nhiệt độ', { rows: 2 }),
+        slot('panel.guideVi.scene.dayLengthVi', 'Độ dài ngày', { rows: 2 }),
+        slot('panel.guideVi.continentsClimateVi', 'Lục địa & khí hậu', { rows: 3, colSpan: 2 }),
+      ],
+    },
+    {
       id: 'atmosphere',
       titleVi: 'Khí quyển & khí hậu (badge)',
       placement: 'environment',

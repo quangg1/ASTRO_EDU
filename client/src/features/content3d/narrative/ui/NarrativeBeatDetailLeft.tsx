@@ -3,6 +3,7 @@
 import { clsx } from 'clsx'
 import { ChevronsLeft } from 'lucide-react'
 import { FeaturedOrganisms } from '@/features/content3d/earth/ui/FeaturedOrganisms'
+import { getIconicOrganismsForStage, getStageById } from '@/features/content3d/earth/public'
 import { usePlanetNarrativeStore } from '@/features/content3d/narrative/stores/planetNarrativeStore'
 import { formatGeologicLabelVi } from '@/features/content3d/narrative/lib/geologicTimeVi'
 import { EarthBeatChangesSection } from '@/features/content3d/narrative/ui/EarthBeatChangesSection'
@@ -15,6 +16,7 @@ import {
   VOL_VI,
   WATER_VI,
 } from '@/features/content3d/narrative/ui/narrativeDetailShared'
+import { StageGuideSections, StageSceneCard } from '@/features/content3d/narrative/ui/StageGuideSections'
 
 const EARTH_ENTITY_ID = 'planet-earth'
 
@@ -36,6 +38,27 @@ export function NarrativeBeatDetailLeft({
   if (!showInfoPanel) return null
 
   const geoLabel = formatGeologicLabelVi(beat.environment)
+  // Beat từ DB có thể chưa có nội dung mở rộng — lấy từ dữ liệu tĩnh theo id (Trái Đất).
+  const guide = beat.panel.guideVi ?? (isEarth ? getStageById(beat.id)?.guide : undefined)
+  const hasGuideOrganisms = (guide?.organisms?.length ?? 0) > 0
+  const iconicCount = isEarth ? getIconicOrganismsForStage(beat.id).length : 0
+  const featured =
+    isEarth && iconicCount > 0 ? (
+      hasGuideOrganisms ? (
+        <details className="mt-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-2.5 py-1.5">
+          <summary className="cursor-pointer select-none text-[11.5px] text-ds-muted hover:text-slate-200">
+            Thẻ sinh vật &amp; mô hình 3D ({iconicCount})
+          </summary>
+          <div className="mt-2">
+            <FeaturedOrganisms stageId={beat.id} variant="compact" />
+          </div>
+        </details>
+      ) : (
+        <div className="mt-4 border-t border-ds-border pt-3">
+          <FeaturedOrganisms stageId={beat.id} variant="compact" />
+        </div>
+      )
+    ) : null
 
   return (
     <DetailShell accent={accent}>
@@ -82,6 +105,7 @@ export function NarrativeBeatDetailLeft({
         {isEarth ? (
           <>
             <p className="text-[14.5px] leading-[1.7] text-slate-200">{beat.panel.descriptionVi}</p>
+            <StageSceneCard scene={guide?.scene} accent={accent} />
             <div className="mt-4">
               <EarthBeatChangesSection beat={beat} prevBeat={prevBeat} accent={accent} />
             </div>
@@ -121,9 +145,12 @@ export function NarrativeBeatDetailLeft({
         ) : null}
 
         {isEarth ? (
-          <div className="mt-4 border-t border-ds-border pt-3">
-            <FeaturedOrganisms stageId={beat.id} variant="compact" />
-          </div>
+          <StageGuideSections guide={guide} accent={accent} organismsExtra={featured} />
+        ) : guide ? (
+          <>
+            <StageSceneCard scene={guide.scene} accent={accent} />
+            <StageGuideSections guide={guide} accent={accent} />
+          </>
         ) : null}
       </div>
     </DetailShell>

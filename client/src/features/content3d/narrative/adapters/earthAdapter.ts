@@ -48,6 +48,7 @@ export function earthStageToBeat(stage: EarthStage, order: number): NarrativeBea
     environmentNoteVi: tel.environmentNoteVi,
     pressureCitationVi: '',
     surfaceTempNoteVi: '',
+    ...(stage.guide ? { guideVi: stage.guide } : {}),
   }
 
   return {
@@ -117,6 +118,7 @@ export function beatToEarthStage(beat: NarrativeBeat): EarthStage {
     isExtinction: beat.flags.isExtinction,
     description: beat.panel.descriptionVi,
     icon: beat.icon,
+    ...(beat.panel.guideVi ? { guide: beat.panel.guideVi } : {}),
     majorEvents: beat.majorEvents.map((ev) => ({
       name: ev.title,
       description: ev.summary,

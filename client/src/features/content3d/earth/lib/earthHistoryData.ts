@@ -1,5 +1,6 @@
 import { EarthStage } from '@/types'
 import { dayLengthForEarthStage } from './earthStageTelemetry'
+import { EARTH_STAGE_GUIDES } from './earthStageGuides'
 
 const earthHistoryStages: EarthStage[] = [
   {
@@ -16,7 +17,11 @@ const earthHistoryStages: EarthStage[] = [
     earthColor: '#8B4513',
     hasDebris: true,
     description: 'Mặt Trời vừa bật sáng giữa một đĩa bụi và khí. Hạt bụi dính vào nhau thành đá, đá thành các “phôi hành tinh” — Trái Đất lớn dần bằng cách hút các mảnh vụn quanh quỹ đạo của nó.',
-    icon: '🌫️'
+    icon: '🌫️',
+    majorEvents: [
+      { name: 'Vật chất rắn đầu tiên của Hệ Mặt Trời (~4,567 tỷ năm)', description: 'Các hạt giàu canxi–nhôm ngưng tụ từ khí nóng quanh Mặt Trời — “giờ 0” để tính tuổi Hệ Mặt Trời.' },
+      { name: 'Trái Đất bồi tụ', type: 'impact', description: 'Phôi hành tinh va chạm và sáp nhập; Trái Đất đạt gần kích thước hiện nay sau khoảng vài chục triệu năm.' },
+    ],
   },
   {
     id: 1,
@@ -36,6 +41,7 @@ const earthHistoryStages: EarthStage[] = [
     icon: '💥',
     majorEvents: [
       { name: 'Va chạm khổng lồ tạo Mặt Trăng', type: 'impact', description: 'Giả thuyết được ủng hộ rộng rãi nhất về nguồn gốc Mặt Trăng: thành phần đồng vị của đá Mặt Trăng gần như giống hệt manti Trái Đất.' },
+      { name: 'Mặt Trăng kết tụ từ vành mảnh vụn', type: 'impact', description: 'Mảnh vụn quanh Trái Đất kết lại rất nhanh thành Mặt Trăng; ban đầu nó ở rất gần rồi bị thủy triều đẩy ra xa dần.' },
     ],
   },
   {
@@ -52,7 +58,11 @@ const earthHistoryStages: EarthStage[] = [
     moonDistance: 8,
     earthColor: '#FF6347',
     description: 'Sau va chạm, bề mặt là một biển đá nóng chảy sâu hàng trăm km. Khí thoát ra từ magma — hơi nước, CO₂, nitơ — tạo nên bầu khí quyển đầu tiên, hoàn toàn chưa có oxy tự do.',
-    icon: '🌋'
+    icon: '🌋',
+    majorEvents: [
+      { name: 'Hình thành lõi sắt – niken', type: 'tectonic', description: 'Kim loại nặng chìm về tâm trong vài chục triệu năm đầu; lõi về sau sinh ra từ trường che chắn gió Mặt Trời.' },
+      { name: 'Khí quyển đầu tiên thoát ra từ magma', type: 'volcanic', description: 'Hơi nước, CO₂ và nitơ thoát khỏi đá nóng chảy — bầu khí quyển sinh ra từ chính lòng hành tinh, chưa có oxy tự do.' },
+    ],
   },
   {
     id: 3,
@@ -72,6 +82,7 @@ const earthHistoryStages: EarthStage[] = [
     icon: '🪨',
     majorEvents: [
       { name: 'Zircon Jack Hills (~4,4 tỷ năm)', type: 'tectonic', description: 'Vật liệu Trái Đất cổ nhất còn sót lại; đồng vị oxy trong zircon cho thấy đá đã từng tiếp xúc với nước lỏng.' },
+      { name: 'Gneiss Acasta (~4,0 tỷ năm)', type: 'tectonic', description: 'Khối đá nguyên vẹn cổ nhất được biết, ở miền bắc Canada.' },
     ],
   },
   {
@@ -89,7 +100,11 @@ const earthHistoryStages: EarthStage[] = [
     earthColor: '#4A4A4A',
     hasMeteorites: true,
     description: 'Mẫu đá Apollo cho thấy Mặt Trăng — và chắc chắn cả Trái Đất — hứng nhiều va chạm lớn khoảng 4,1–3,8 tỷ năm trước. Một phần nước và chất hữu cơ có thể đến từ tiểu hành tinh, sao chổi. Đợt bắn phá này có thực sự là một “đỉnh” ngắn hay không vẫn đang được tranh luận.',
-    icon: '☄️'
+    icon: '☄️',
+    majorEvents: [
+      { name: 'Bồn va chạm Imbrium trên Mặt Trăng (~3,9 tỷ năm)', type: 'impact', description: 'Một trong những bồn va chạm lớn và trẻ nhất trên Mặt Trăng; dung nham về sau lấp đầy thành “biển” Mưa (Mare Imbrium) nhìn thấy bằng mắt thường.' },
+      { name: 'Nước và chất hữu cơ từ không gian', type: 'impact', description: 'Thiên thạch chondrit cacbon chứa nước và phân tử hữu cơ như axit amin — có thể góp thêm “nguyên liệu” cho sự sống.' },
+    ],
   },
   {
     id: 5,
@@ -106,7 +121,11 @@ const earthHistoryStages: EarthStage[] = [
     earthColor: '#1E3A5F',
     atmosphereColor: '#8B4513',
     description: 'Đại dương phủ gần như toàn cầu, chỉ có vài đảo núi lửa và mảnh lục địa nhỏ. Nước biển giàu sắt hòa tan; khí quyển giàu CO₂, có thể có metan. Sự sống vi sinh có lẽ đã bắt đầu quanh các miệng phun thủy nhiệt — nhưng bằng chứng cổ hơn 3,5 tỷ năm vẫn còn tranh luận.',
-    icon: '🌊'
+    icon: '🌊',
+    majorEvents: [
+      { name: 'Đá trầm tích Isua (Greenland, ~3,7–3,8 tỷ năm)', type: 'tectonic', description: 'Dung nham gối và thành hệ sắt dải — bằng chứng sớm cho đại dương nước lỏng.' },
+      { name: 'Nguồn gốc sự sống (thời điểm còn tranh luận)', type: 'biological', description: 'Các giả thuyết hàng đầu đặt nơi sự sống bắt đầu ở miệng phun thủy nhiệt dưới đáy biển hoặc ở ao suối nóng trên đất liền.' },
+    ],
   },
   {
     id: 6,
@@ -126,6 +145,7 @@ const earthHistoryStages: EarthStage[] = [
     icon: '🦠',
     majorEvents: [
       { name: 'Stromatolite Dresser (Pilbara)', type: 'biological', description: 'Cấu trúc nhiều lớp do vi sinh vật tạo ra, ~3,48 tỷ năm — đến nay vẫn còn stromatolite sống ở vịnh Shark Bay (Úc).' },
+      { name: 'Lõi lục địa đầu tiên: craton Pilbara và Kaapvaal', type: 'tectonic', description: 'Những khối lục địa cổ ở Úc và Nam Phi còn tồn tại đến nay, lưu giữ đá hơn 3 tỷ năm tuổi.' },
     ],
   },
   {
@@ -147,6 +167,7 @@ const earthHistoryStages: EarthStage[] = [
     majorEvents: [
       { name: 'Oxy tích tụ trong khí quyển', type: 'climate', description: 'Đá “đỏ” (sắt bị oxy hóa) bắt đầu xuất hiện trên đất liền; các tín hiệu đồng vị lưu huỳnh đặc trưng cho khí quyển không oxy biến mất.' },
       { name: 'Băng hà Huronian (~2,4–2,1 tỷ năm)', type: 'climate', description: 'Một trong những đợt băng hà sớm và kéo dài nhất lịch sử.' },
+      { name: 'Tế bào nhân thực xuất hiện (~1,6 tỷ năm)', type: 'evolution', description: 'Hóa thạch chắc chắn sớm nhất của tế bào có nhân — tổ tiên xa của tảo, nấm, thực vật và động vật — có tuổi khoảng 1,6 tỷ năm, muộn hơn mốc này khá lâu.' },
     ],
   },
   {
@@ -352,6 +373,7 @@ const earthHistoryStages: EarthStage[] = [
     icon: '🦖',
     majorEvents: [
       { name: 'Thực vật có hoa lan rộng', type: 'evolution', description: 'Cây có hoa nhanh chóng chiếm ưu thế, đồng tiến hóa với ong và bướm.' },
+      { name: 'Biển nông tràn lục địa', type: 'climate', description: 'Mực nước biển cao hơn nay hàng trăm mét; một biển nội lục có lúc chia Bắc Mỹ làm hai.' },
     ],
   },
   {
@@ -421,7 +443,12 @@ const earthHistoryStages: EarthStage[] = [
     earthColor: '#2E8B57',
     atmosphereColor: '#87CEEB',
     description: 'Khí hậu nguội và khô dần; đồng cỏ mở rộng kéo theo thú ăn cỏ chạy nhanh như ngựa, linh dương. Băng hà Nam Cực đã hình thành từ trước. Ở châu Phi, dòng dõi dẫn tới loài người tách khỏi tổ tiên chung với tinh tinh khoảng 7–6 triệu năm trước, không lâu sau mốc này.',
-    icon: '🦁'
+    icon: '🦁',
+    majorEvents: [
+      { name: 'Khủng hoảng mặn Messinian (~5,96–5,33 triệu năm)', type: 'climate', description: 'Địa Trung Hải bị cô lập và bốc hơi gần cạn, để lại lớp muối dày; sau đó nước Đại Tây Dương tràn qua eo Gibraltar làm đầy lại.' },
+      { name: 'Dòng dõi loài người tách khỏi tinh tinh (~7–6 triệu năm)', type: 'evolution', description: 'Hóa thạch hominin sớm như Sahelanthropus (Chad) cho thấy tổ tiên ta bắt đầu đi riêng một nhánh ở châu Phi.' },
+      { name: 'Eo đất Panama khép lại (~3 triệu năm)', type: 'tectonic', description: 'Nối Bắc Mỹ với Nam Mỹ, mở ra cuộc trao đổi động vật lớn giữa hai châu lục và thay đổi dòng hải lưu.' },
+    ],
   },
   {
     id: 20,
@@ -444,6 +471,7 @@ const earthHistoryStages: EarthStage[] = [
     icon: '🦣',
     majorEvents: [
       { name: 'Cực đại băng hà cuối (~26–19 nghìn năm)', type: 'climate', description: 'Nhiệt độ trung bình toàn cầu thấp hơn nay khoảng 6 °C.' },
+      { name: 'Cầu đất Bering và Sundaland lộ ra', type: 'climate', description: 'Nước biển hạ khoảng 120 m nối châu Á với châu Mỹ, nối Đông Dương với các đảo Sumatra, Java, Borneo — mở đường cho người và động vật di cư.' },
     ],
   },
   {
@@ -468,14 +496,19 @@ const earthHistoryStages: EarthStage[] = [
     icon: '🌍',
     majorEvents: [
       { name: 'Biến đổi khí hậu do con người', type: 'climate', description: 'Đốt nhiên liệu hóa thạch — chính là carbon được chôn vùi từ kỷ Than Đá — đang làm Trái Đất ấm lên.' },
+      { name: 'Nông nghiệp ra đời (từ ~11.000 năm trước)', type: 'biological', description: 'Con người thuần hóa cây trồng và vật nuôi độc lập ở nhiều nơi — Lưỡi liềm Màu mỡ, Trung Quốc (lúa, kê), châu Mỹ, New Guinea — mở đầu văn minh.' },
     ],
   }
 ]
 
-/** dayLength đồng bộ từ earthStageTelemetry — một nguồn cho timeline + Studio. */
+/**
+ * dayLength đồng bộ từ earthStageTelemetry — một nguồn cho timeline + Studio.
+ * guide (nội dung mở rộng panel trái) lấy từ earthStageGuides theo id.
+ */
 export const earthHistoryData: EarthStage[] = earthHistoryStages.map((stage) => ({
   ...stage,
   dayLength: dayLengthForEarthStage(stage.id),
+  guide: stage.guide ?? EARTH_STAGE_GUIDES[stage.id],
 }))
 
 export const getStageByTime = (time: number): EarthStage | undefined => {

@@ -30,6 +30,36 @@ export interface NarrativeBeatVisual {
   cloudTextureUrl?: string
 }
 
+/** “Nếu bạn đứng ở đó” — mô tả cảm quan; mọi trường tuỳ chọn. */
+export interface NarrativeBeatScene {
+  landscapeVi?: string
+  skyVi?: string
+  temperatureVi?: string
+  dayLengthVi?: string
+}
+
+/** Một sinh vật tiêu biểu của giai đoạn. */
+export interface NarrativeStageOrganism {
+  /** Tên khoa học (in nghiêng khi hiển thị), vd. `Tiktaalik roseae`. */
+  scientificName: string
+  nameVi: string
+  descriptionVi: string
+}
+
+/**
+ * Nội dung mở rộng cho panel trái (học sinh/sinh viên). Tất cả tuỳ chọn —
+ * beat thiếu trường nào thì panel bỏ qua mục đó.
+ */
+export interface NarrativeBeatGuide {
+  scene?: NarrativeBeatScene
+  /** 3–5 mục; bỏ trống ở giai đoạn chưa có sự sống. */
+  organisms?: NarrativeStageOrganism[]
+  continentsClimateVi?: string
+  /** Bằng chứng: các nhà khoa học biết điều này nhờ đâu (mỗi mục một ý). */
+  evidenceVi?: string[]
+  reflectionQuestionsVi?: string[]
+}
+
 /** Copy hiển thị panel phải / dock. */
 export interface NarrativeBeatPanel {
   descriptionVi: string
@@ -37,6 +67,7 @@ export interface NarrativeBeatPanel {
   environmentNoteVi: string
   pressureCitationVi: string
   surfaceTempNoteVi: string
+  guideVi?: NarrativeBeatGuide
 }
 
 /** Badge & số liệu môi trường (panel + một phần 3D). */

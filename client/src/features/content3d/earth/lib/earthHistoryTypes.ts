@@ -3,6 +3,11 @@
 // the entire narrative wrapper was an unused abstraction layer on top of the
 // (single) Earth History dataset. See ARCHITECTURE_AUDIT Drift 3.6.E.
 
+import type { NarrativeBeatGuide } from '@/features/content3d/narrative/types'
+
+/** Nội dung mở rộng của một giai đoạn — cùng kiểu với `NarrativeBeatPanel.guideVi`. */
+export type EarthStageGuide = NarrativeBeatGuide
+
 export interface MajorEvent {
   name: string
   nameEn?: string
@@ -80,6 +85,8 @@ export interface EarthStage {
   icon: string
 
   majorEvents?: MajorEvent[]
+  /** Nội dung mở rộng cho panel (cảnh quan, sinh vật, bằng chứng…) — tuỳ chọn. */
+  guide?: EarthStageGuide
   life?: LifeInfo
   climate?: ClimateInfo
   continental?: ContinentalInfo
