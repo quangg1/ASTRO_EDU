@@ -27,6 +27,9 @@ type Props = {
   onSelect: (id: string) => void
   /** Chòm sao chưa tải (catalog HIP / CDN). */
   loadingConstellations?: boolean
+  /** Đã thử lại mà vẫn không tải được — hiện nút thử lại thay vì "Đang tải…" vô hạn. */
+  constellationsFailed?: boolean
+  onRetryConstellations?: () => void
 }
 
 const FILTERS: Array<{ id: Filter; label: string }> = [
@@ -60,6 +63,8 @@ export function ExploreSkyCatalogSheet({
   ephemerisBodies,
   onSelect,
   loadingConstellations,
+  constellationsFailed,
+  onRetryConstellations,
 }: Props) {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<Filter>('featured')
@@ -192,7 +197,20 @@ export function ExploreSkyCatalogSheet({
             </p>
           ) : null}
 
-          {loadingConstellations && !rows.length ? (
+          {constellationsFailed && !rows.length ? (
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-amber-300/20 bg-amber-400/[0.06] px-3 py-2.5 text-xs text-amber-100/90">
+              <span>Không tải được dữ liệu 88 chòm sao (mạng chập chờn?).</span>
+              {onRetryConstellations ? (
+                <button
+                  type="button"
+                  onClick={onRetryConstellations}
+                  className="shrink-0 rounded-full border border-amber-200/30 px-3 py-1 font-medium text-amber-50 hover:bg-amber-200/10"
+                >
+                  Thử lại
+                </button>
+              ) : null}
+            </div>
+          ) : loadingConstellations && !rows.length ? (
             <p className="px-1 py-3 text-xs text-slate-500">Đang tải 88 chòm sao…</p>
           ) : list.length ? (
             <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">

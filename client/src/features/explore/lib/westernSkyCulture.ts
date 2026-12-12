@@ -68,6 +68,10 @@ export function fetchWesternSkyCulture(): Promise<WesternSkyCultureIndex | null>
     culturePromise = fetch(getSkyWesternIndexUrl())
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null)
+      .then((data) => {
+        if (!data) culturePromise = null // lỗi tạm thời → lần sau tải lại
+        return data
+      })
   }
   return culturePromise
 }

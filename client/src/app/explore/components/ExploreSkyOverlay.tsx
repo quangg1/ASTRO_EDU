@@ -62,6 +62,8 @@ type Props = Pick<
   | 'setSkyLocation'
   | 'ephemerisBodies'
   | 'westernCultureReady'
+  | 'westernCultureFailed'
+  | 'retryWesternCulture'
   | 'skyTimePreset'
   | 'setSkyTimePreset'
   | 'skyWeather'
@@ -106,6 +108,8 @@ export function ExploreSkyOverlay(props: Props) {
     setSkyLocation,
     ephemerisBodies,
     westernCultureReady,
+    westernCultureFailed,
+    retryWesternCulture,
     skyTimePreset,
     setSkyTimePreset,
     skyWeather,
@@ -184,6 +188,7 @@ export function ExploreSkyOverlay(props: Props) {
       <ExploreSkyTargetCard
         target={activeSkyTarget}
         highlightStar={highlightStar}
+        catalogReady={westernCultureReady || westernCultureFailed}
         onClearHighlight={clearSkySceneHighlight}
         targetId={skyActiveTargetId}
         fallbackLabel={label}
@@ -221,7 +226,9 @@ export function ExploreSkyOverlay(props: Props) {
           activeId={skyActiveTargetId}
           observer={observer}
           ephemerisBodies={ephemerisBodies}
-          loadingConstellations={!westernCultureReady}
+          loadingConstellations={!westernCultureReady && !westernCultureFailed}
+          constellationsFailed={westernCultureFailed}
+          onRetryConstellations={retryWesternCulture}
           onSelect={(id) => {
             selectSkyTarget(id)
             setHudTab('none')

@@ -60,6 +60,9 @@ export type ExploreSkySlice = {
   constellationTargets: SkyExploreTarget[]
   bodyTargets: SkyExploreTarget[]
   skyDataSource: 'api' | 'bundled' | 'loading'
+  westernCultureReady: boolean
+  westernCultureFailed: boolean
+  retryWesternCulture: () => void
   navigateExploreView: (view: ExploreView, targetId?: string | null) => void
   selectSkyTarget: (targetId: string) => void
   handleSkyScenePick: (pickedId: string) => void

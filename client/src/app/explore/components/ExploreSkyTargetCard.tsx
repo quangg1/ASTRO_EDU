@@ -29,6 +29,8 @@ type Props = {
   /** Sao đang được chọn trên bầu trời (bấm chấm sao / tên sao). */
   highlightStar?: HighlightedStarInfo | null
   onClearHighlight?: () => void
+  /** Danh mục đã tải xong (hoặc đã bỏ cuộc) — không có `target` nghĩa là đối tượng không có trên bầu trời. */
+  catalogReady?: boolean
 }
 
 function firstSentence(s: string): string {
@@ -41,6 +43,7 @@ export function ExploreSkyTargetCard({
   target,
   highlightStar = null,
   onClearHighlight,
+  catalogReady = true,
   targetId,
   fallbackLabel,
   observer,
@@ -70,7 +73,13 @@ export function ExploreSkyTargetCard({
         : 'Thiên thể'
 
   const v = info?.visibility
-  const status = v ? describeVisibilityVi(v, observer) : target ? 'Đang tính vị trí…' : 'Đang tải dữ liệu chòm sao…'
+  const status = v
+    ? describeVisibilityVi(v, observer)
+    : target
+      ? 'Đang tính vị trí…'
+      : catalogReady
+        ? 'Chưa có trên bản đồ bầu trời — chọn đối tượng khác trong Danh mục'
+        : 'Đang tải dữ liệu chòm sao…'
   const dot = !v
     ? 'bg-slate-500'
     : v.kind === 'never'

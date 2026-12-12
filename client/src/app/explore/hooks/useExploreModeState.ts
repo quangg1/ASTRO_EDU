@@ -106,7 +106,8 @@ export function useExploreModeState() {
     if (!hasSolarNoise && !targetMismatch && searchParams.get('view') === 'sky') return
     router.replace(
       mergeExplorePreservedParams(
-        buildExploreHref({ view: 'sky', targetId: skyActiveTargetId }),
+        // Mã cần chuẩn hoá (moon-luna → planet-moon): dùng mã đã chuẩn hoá, không phải state cũ (Lạp Hộ mặc định).
+        buildExploreHref({ view: 'sky', targetId: targetMismatch ? normalized : skyActiveTargetId }),
         searchParams,
       ),
       { scroll: false },

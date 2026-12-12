@@ -92,6 +92,11 @@ export function preloadHipCatalogIndex(): void {
       return map
     })
     .catch(() => null)
+    .then((map) => {
+      // Lỗi mạng / CDN tạm thời: không giữ `null` cả phiên (trước đây danh mục kẹt "Đang tải…" mãi).
+      if (!map) hipIndexPromise = null
+      return map
+    })
 }
 
 export function fetchHipCatalogIndex(): Promise<Map<number, HipCatalogEntry> | null> {

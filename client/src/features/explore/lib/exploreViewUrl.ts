@@ -25,6 +25,9 @@ export function normalizeSkyTargetId(raw: string | null | undefined): string {
   const t = String(raw || '').trim()
   if (!t) return DEFAULT_WESTERN_SKY_TARGET_ID
   if (t === 'earth') return 'planet-earth'
+  // Mã thiên thể bên Khám phá 3D (moon-luna) ≠ mã bầu trời (planet-moon) — trước đây thẻ kẹt "Đang tải…".
+  if (t === 'moon-luna' || t === 'moon' || t === 'luna' || t === 'moon-moon') return 'planet-moon'
+  if (t === 'sun' || t === 'star-sun') return 'planet-sun'
   if (t.startsWith('constellation-')) {
     return resolveWesternConstellationTargetId(t) ?? DEFAULT_WESTERN_SKY_TARGET_ID
   }

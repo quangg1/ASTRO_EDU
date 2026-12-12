@@ -34,6 +34,8 @@ export function useExploreSkyCatalog(skyActiveTargetId: string) {
   const [westernTargets, setWesternTargets] = useState<SkyExploreTarget[]>([])
   const [dataSource, setDataSource] = useState<'api' | 'bundled' | 'loading'>('loading')
   const [cultureReady, setCultureReady] = useState(false)
+  const [cultureFailed, setCultureFailed] = useState(false)
+  const [cultureAttempt, setCultureAttempt] = useState(0)
 
   useEffect(() => {
     let cancelled = false
@@ -48,24 +50,35 @@ export function useExploreSkyCatalog(skyActiveTargetId: string) {
     }
   }, [])
 
+  /** 88 chòm sao phương Tây: chỉ số sao HIP + skyculture. Thử lại 3 lần (1 s, 3 s, 8 s) rồi báo lỗi. */
   useEffect(() => {
     let cancelled = false
-    preloadHipCatalogIndex()
-    const sync = getHipCatalogIndexSync()
-    const load = (map: Map<number, HipCatalogEntry> | null) => {
-      if (cancelled || !map?.size) return
-      void loadWesternExploreTargets(map).then((targets) => {
-        if (cancelled) return
+    let timer: ReturnType<typeof setTimeout> | null = null
+    const DELAYS = [1000, 3000, 8000]
+    setCultureFailed(false)
+
+    const attempt = async (n: number) => {
+      preloadHipCatalogIndex()
+      const map = getHipCatalogIndexSync() ?? (await fetchHipCatalogIndex())
+      const targets = map?.size ? await loadWesternExploreTargets(map).catch(() => []) : []
+      if (cancelled) return
+      if (targets.length) {
         setWesternTargets(targets)
         setCultureReady(true)
-      })
+        return
+      }
+      if (n < DELAYS.length) {
+        timer = setTimeout(() => void attempt(n + 1), DELAYS[n])
+        return
+      }
+      setCultureFailed(true)
     }
-    if (sync?.size) load(sync)
-    else void fetchHipCatalogIndex().then(load)
+    void attempt(0)
     return () => {
       cancelled = true
+      if (timer) clearTimeout(timer)
     }
-  }, [])
+  }, [cultureAttempt])
 
   const skyTargets = useMemo(() => {
     const merged = mergeSkyTargets(baseTargets, westernTargets)
@@ -91,5 +104,7 @@ export function useExploreSkyCatalog(skyActiveTargetId: string) {
     bodyTargets,
     skyDataSource: dataSource,
     westernCultureReady: cultureReady,
+    westernCultureFailed: cultureFailed,
+    retryWesternCulture: () => setCultureAttempt((n) => n + 1),
   }
 }
