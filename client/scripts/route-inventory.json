@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T11:41:30.368Z",
+  "generatedAt": "2026-12-12T08:46:40.499Z",
   "routes": [
     {
       "route": "/admin/astronomy-calendar",
@@ -3489,7 +3489,7 @@
     {
       "route": "/",
       "page": "src/app/page.tsx",
-      "lineCount": 37,
+      "lineCount": 40,
       "hasTrace": false,
       "features": [],
       "entryPoints": [],
@@ -4443,7 +4443,7 @@
     {
       "route": "/tutorial/[moduleId]/[nodeId]/[lessonId]",
       "page": "src/app/tutorial/[moduleId]/[nodeId]/[lessonId]/page.tsx",
-      "lineCount": 35,
+      "lineCount": 36,
       "hasTrace": false,
       "features": [
         "learning-path"

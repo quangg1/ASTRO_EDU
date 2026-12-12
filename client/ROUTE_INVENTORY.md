@@ -51,7 +51,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 | `/my-orders` | 12 | payment | /api/admin, /api/payments | — |
 | `/notifications` | 135 | auth, notifications | /api/admin, /api/notifications | — |
 | `/onboarding` | 6 | onboarding | /api/onboarding | — |
-| `/` | 37 | — | — | — |
+| `/` | 40 | — | — | — |
 | `/payment/return` | 77 | — | — | — |
 | `/profile` | 751 | auth, rewards, users | /api/admin, /api/gems, /api/showcase, /api/users | MISSING |
 | `/register` | 315 | auth | /api/admin | — |
@@ -455,7 +455,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 ### `/`
 
-- **page:** `src/app/page.tsx` (37 lines)
+- **page:** `src/app/page.tsx` (40 lines)
 - **features:** —
 - **entry:** —
 
