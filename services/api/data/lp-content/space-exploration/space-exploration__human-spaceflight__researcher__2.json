@@ -1,0 +1,185 @@
+{
+  "id": "space-exploration__human-spaceflight__researcher__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Sáu người, 520 ngày, một chiếc hộp 550 m³",
+      "html": "<p>Sáu người đàn ông sống khép kín 520 ngày — nhiệm vụ kết thúc tháng 11/2011 — trong cơ sở mô phỏng Mars-500 của Viện Vấn đề Y sinh học (IBMP) Nga. Máy đo gia tốc đeo cổ tay ghi lại 4,396 triệu phút dữ liệu. Một thành viên có chu kỳ thức–ngủ trung bình 24,98 giờ, dài hơn ngày Trái Đất gần một giờ, nên giấc ngủ của anh trượt dần khỏi nhịp cả nhóm. Bốn trong sáu người gặp ít nhất một rối loạn về giấc ngủ, sự tỉnh táo hoặc nhịp thức–ngủ.</p><p>Động cơ và lá chắn nhiệt có thể thử trên mặt đất; phi hành đoàn thì khó “chuẩn hóa” hơn nhiều. Bài này đi từ bản đồ rủi ro của NASA tới ba bài toán định lượng — nhịp sinh học, thiếu ngủ tích lũy, hiệu suất nhận thức — và chỉ ra chỗ dữ liệu còn mỏng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Các rủi ro yếu tố con người mà Chương trình Nghiên cứu Con người (HRP) của NASA theo dõi, và các cơ sở mô phỏng (Mars-500, HERA, CHAPEA) đang kiểm tra chúng ra sao.",
+        "Tính độ lệch nhịp sinh học theo chu kỳ thức–ngủ và theo độ dài một sol trên Sao Hỏa, từ số liệu Mars-500.",
+        "Mô hình “giờ thức dư” cho thiếu ngủ mạn tính, và vì sao không được ngoại suy tuyến tính cho chuyến bay nhiều tháng.",
+        "Đọc dữ liệu hiệu suất nhận thức của 25 phi hành gia ISS: cái đã thấy, cái chưa chứng minh được."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bản đồ rủi ro và các cơ sở mô phỏng",
+      "html": "<p>Nhóm Human Factors and Behavioral Performance (HFBP) của NASA liệt kê năm rủi ro: thay đổi hành vi và rối loạn tâm thần, làm việc nhóm không đủ tốt, ngủ không đủ và lịch thất thường, hỗ trợ vận hành hệ thống không đủ, và chấn thương do tải động khi hạ cánh. Bài này xoay quanh rủi ro thứ ba vì nó đo được bằng thiết bị đeo. NASA nêu tiếng ồn, nhiệt độ, rung và ánh sáng là các yếu tố cản trở giấc ngủ; xáo trộn nhịp sinh học cộng thiếu ngủ gây mệt mỏi và lỗi thao tác. Môi trường vi trọng lực — lực hấp dẫn vẫn tác dụng nhưng phi hành gia rơi tự do — còn thêm các thay đổi sinh lý đã nêu ở bài về hiệu ứng vi trọng lực.</p><p>Không cơ sở nào tái hiện trọn chuyến Sao Hỏa, nên mỗi cái trả lời một phần câu hỏi:</p><ul><li><strong>Mars-500</strong> (3 người Nga, 2 người châu Âu theo ESA, 1 người Trung Quốc): 520 ngày, cơ sở 550 m³, độ trễ liên lạc mô phỏng từ 8 đến 736 giây (khoảng 12,3 phút) giữa ngày 54 và 470. Không có vi trọng lực hay bức xạ.</li><li><strong>HERA</strong> (NASA, Houston): tối đa 45 ngày, 4 người, môi trường 650 ft².</li><li><strong>CHAPEA</strong> (NASA): 4 người, môi trường 1.700 ft², mô phỏng 378 ngày. Đợt 1 chạy từ 25/6/2023 đến 6/7/2024; đợt 2 bắt đầu 19/10/2025, dự kiến kết thúc 31/10/2026 theo trang NASA.</li></ul><p>Một chiều lớn nhất giữa Trái Đất và Sao Hỏa là khoảng 22,3 phút (1.339 giây), nên trễ 736 giây của Mars-500 chỉ bằng khoảng 55% mức tối đa thật.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Khoang ngủ của phi hành gia trên ISS",
+      "imageUrl": "https://images-assets.nasa.gov/image/iss054e022260/iss054e022260~medium.jpg",
+      "caption": "Bên trong khoang ngủ (crew quarters) của phi hành gia trên Trạm Vũ trụ Quốc tế, ngày 17/1/2018. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ngủ trên quỹ đạo: lịch 8,5 giờ, thực tế khoảng 6 giờ",
+      "html": "<p>Barger và cộng sự (Lancet Neurology, 2014) theo dõi 64 phi hành gia trên 80 chuyến tàu con thoi và 21 phi hành gia trên ISS: hơn 4.000 đêm trên Trái Đất và hơn 4.200 đêm trong không gian. NASA xếp lịch 8,5 giờ ngủ mỗi đêm, nhưng trung bình chỉ ngủ 5,96 giờ trên tàu con thoi và 6,09 giờ trên ISS; ba tháng trước chuyến bay, khi huấn luyện, họ đã ngủ dưới 6,5 giờ. Khoảng ba phần tư phi hành đoàn ISS từng dùng thuốc ngủ ít nhất một lần; trên tàu con thoi là 78%, và thuốc được dùng trong 52% số đêm.</p><p>Nguyên nhân thì chưa rõ. Báo cáo bằng chứng của HRP (Flynn-Evans và cộng sự, 2016, trên NASA NTRS) cho biết chưa phân định được ngủ ít do điều kiện bay hay do quá tải công việc, và chưa có nghiên cứu nào báo cáo có hệ thống về khác biệt cá nhân. Cần phân biệt “đã quan sát được ngủ ít” với “đã chứng minh ngủ ít làm giảm hiệu suất khi bay”: ý sau chủ yếu dựa trên thí nghiệm mặt đất.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Nhịp sinh học: tính độ trượt pha",
+      "html": "<p>Đồng hồ sinh học người không có chu kỳ đúng 24 giờ; Basner và cộng sự trích giá trị trung bình khoảng 24,18 giờ, và tín hiệu ánh sáng kéo nó về ngày 24 giờ. Trong Mars-500, ánh sáng phi hành đoàn nhận lúc thức giảm 25,6% xuyên suốt nhiệm vụ (trung bình từ 104,8 lx xuống 78,0 lx). Thành viên “b” có chu kỳ thức–ngủ dao động từ 24,72 đến 25,06 giờ, trung bình 24,98 giờ; giờ ngủ của anh trễ trung bình 3 giờ 22 phút so với trước nhiệm vụ. Tác giả liên hệ với việc anh thức khuya và tiếp xúc ánh sáng vào lúc có thể làm trễ pha, chứ không khẳng định đó là chu kỳ nội sinh của anh.</p><p>Ký hiệu: T<sub>sw</sub> là chu kỳ thức–ngủ quan sát được, T<sub>d</sub> = 24 giờ là ngày đồng hồ, T<sub>sol</sub> là độ dài sol, δ là độ trượt pha mỗi chu kỳ.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Độ trượt pha thức–ngủ trong Mars-500 và nhu cầu dịch pha theo sol",
+      "latex": "\\begin{gathered} \\delta = T_{sw}-T_{d} = 24{,}98-24 = 0{,}98\\ \\mathrm{h} \\approx 59\\ \\mathrm{min} \\ \\text{per cycle} \\\\ M=\\dfrac{T_{d}}{\\delta}=\\dfrac{24}{0{,}98}\\approx 24{,}5\\ \\text{cycles},\\quad t = M\\,T_{sw}\\approx 24{,}5\\times 24{,}98\\ \\mathrm{h}\\approx 612\\ \\mathrm{h}\\approx 25{,}5\\ \\mathrm{d} \\\\ T_{sol}-T_{d}=24{,}6597-24=0{,}6597\\ \\mathrm{h}\\approx 39{,}6\\ \\mathrm{min} \\\\ \\Delta_{\\mathrm{light}} = T_{sol}-24{,}18 = 0{,}48\\ \\mathrm{h}\\approx 29\\ \\mathrm{min\\ per\\ sol} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc phép tính",
+      "html": "<p>Dòng đầu: mỗi chu kỳ 24,98 giờ, giờ ngủ trễ thêm 0,98 giờ (khoảng 59 phút) so với đồng hồ treo tường. Dòng hai: cần khoảng 24,5 chu kỳ để tích đủ 24 giờ trễ, tức khoảng 25,5 ngày. Đây là suy ra từ giá trị trung bình; chu kỳ thật biến thiên.</p><p>Hai dòng sau áp dụng cho ngày Sao Hỏa. Theo <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">NASA Mars Fact Sheet</a>, một sol dài 24,6597 giờ, hơn ngày Trái Đất 39,6 phút. Nếu đồng hồ sinh học trung bình chạy 24,18 giờ thì để bám sol, ánh sáng phải làm trễ nó khoảng 0,48 giờ (29 phút) mỗi sol — gấp hơn hai lần mức 0,18 giờ (khoảng 11 phút) phải kéo sớm lại mỗi ngày Trái Đất. Đây là giá trị trung bình dân số; từng người còn tùy cường độ và thời điểm chiếu sáng.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Thiếu ngủ mạn tính: mô hình giờ thức dư",
+      "html": "<p>Van Dongen và cộng sự (Sleep, 2003) cho 48 người khỏe mạnh (21–38 tuổi) ngủ 4, 6 hoặc 8 giờ mỗi đêm trong 14 ngày, và so với nhóm thức trắng 3 đêm. Giới hạn ngủ còn 4 hoặc 6 giờ gây suy giảm nhận thức tích lũy theo liều trên mọi bài kiểm tra, tương đương tới 2 đêm thức trắng, trong khi cảm giác buồn ngủ tự báo cáo gần như không tăng thêm sau ngày đầu: người trong cuộc không nhận ra mình kém đi. Số lần mất tập trung (lapses) tăng gần tuyến tính theo tổng thời gian thức vượt quá ngưỡng 15,84 giờ (sai số chuẩn 0,73 giờ).</p><p>Dưới đây là cách áp dụng tối giản của ngưỡng đó: mỗi ngày cộng thêm (giờ thức − 15,84). Đây là phép tính minh họa của chúng tôi, không phải mô hình đầy đủ của bài báo. Ký hiệu: s là số giờ nằm giường mỗi đêm, W₀ = 15,84 giờ, n là số ngày.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Giờ thức dư tích lũy sau n = 14 ngày (tính tối giản theo ngưỡng 15,84 giờ)",
+      "latex": "\\begin{gathered} W_{\\mathrm{extra}}(n)=n\\,\\left(24-s-W_{0}\\right),\\quad W_{0}=15{,}84\\ \\mathrm{h} \\\\ s=8\\ \\mathrm{h}:\\ 14\\times 0{,}16\\approx 2{,}2\\ \\mathrm{h} \\\\ s=6\\ \\mathrm{h}:\\ 14\\times(18-15{,}84)=14\\times 2{,}16\\approx 30{,}2\\ \\mathrm{h} \\\\ s=4\\ \\mathrm{h}:\\ 14\\times(20-15{,}84)=14\\times 4{,}16\\approx 58{,}2\\ \\mathrm{h} \\end{gathered}"
+    },
+    {
+      "type": "slider",
+      "title": "Giờ thức dư tích lũy sau 14 ngày (giờ), với x là số giờ ngủ mỗi đêm — phép tính tối giản theo ngưỡng 15,84 giờ",
+      "sliderMin": 4,
+      "sliderMax": 8,
+      "sliderStep": 0.25,
+      "sliderFormula": "14*(8.16-x)",
+      "sliderLabel": "Giờ ngủ mỗi đêm",
+      "sliderUnit": "giờ"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Vì sao không ngoại suy cho ISS",
+      "html": "<p>Cộng dồn tối giản cho 30 giờ thức dư sau hai tuần ngủ 6 giờ — cỡ 1,3 đêm thức trắng, cùng bậc với “tới 2 đêm” của bài báo. Nhưng nếu bê nguyên sang ISS với mức ngủ 6,09 giờ (thức 17,9 giờ/ngày, dư 2,07 giờ/ngày), sau 180 ngày ta được 2,07 × 180 ≈ 373 giờ, hơn năm lần mức của 3 đêm thức trắng (khoảng 72 giờ thức dư). Con số vô lý đó cho thấy mô hình không dùng được ở đây: nó chỉ khớp cho 14 ngày; “thời lượng ngủ” của Barger khác thời gian nằm giường; có thể có bù trừ bằng ngủ ngắn, caffeine hay thuốc; độ nhạy từng người khác nhau. Các điểm này là giả thuyết cần kiểm tra, chưa phải lời giải thích đã xác minh.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Hiệu suất nhận thức của phi hành gia ISS",
+      "html": "<p>Dev và cộng sự (Frontiers in Physiology, 2024) phân tích 25 phi hành gia (33–61 tuổi, 32% nữ) trên các chuyến ISS khoảng 6 tháng bằng Cognition Battery gồm 10 bài kiểm tra — từ trí nhớ làm việc, tốc độ xử lý (DSST), chấp nhận rủi ro (BART) tới chú ý duy trì (PVT) — ở năm giai đoạn: trước bay, đầu bay, cuối bay, đầu và cuối sau bay.</p><p>Không có xu hướng suy giảm tốc độ có hệ thống; độ chính xác tổng hợp giảm nhẹ nhưng không phép so sánh cặp nào có ý nghĩa và hiệu ứng không đáng kể. Có thay đổi cục bộ: DSST chậm đi (Δz khoảng 0,7–0,8), tốc độ trí nhớ làm việc chậm đi ở mọi giai đoạn sau (Δz 0,81–1,23), và vết chậm ở DSST còn thấy ngay sau chuyến bay (Δz 0,74). 11,8% điểm số trong và sau bay thấp hơn hoặc bằng −1,5 độ lệch chuẩn. Hạn chế do tác giả nêu: mẫu nhỏ, hiệu chỉnh luyện tập có thể chưa đủ, và đợt “đầu bay” diễn ra khoảng 29 ngày sau phóng nên bỏ lỡ giai đoạn chuyển tiếp cấp tính. Phân tích thăm dò không thấy liên hệ rõ giữa hiệu suất và giờ ngủ.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Tỷ lệ điểm ≤ −1,5 độ lệch chuẩn trong bay và sau bay (% lượt đo) — Dev và cộng sự 2024",
+      "caption": "Nguồn: Dev và cộng sự (2024), Frontiers in Physiology 15:1451269 — 25 phi hành gia, chuyến ISS khoảng 6 tháng.",
+      "chartData": [
+        {
+          "x": "Tất cả bài",
+          "y": 11.8
+        },
+        {
+          "x": "PVT",
+          "y": 13.6
+        },
+        {
+          "x": "DSST",
+          "y": 16.7
+        },
+        {
+          "x": "Trí nhớ làm việc",
+          "y": 18.7
+        },
+        {
+          "x": "BART",
+          "y": 19.2
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ tính số: Mars-500 giữ cân bằng 24 giờ",
+      "html": "<p>Số liệu Mars-500 cho phép kiểm tra một phép cộng. Giữa quý cuối và quý đầu (mỗi quý 130 ngày), mỗi người thức hoạt động ít hơn 1,12 giờ/ngày, ngủ nhiều hơn 0,59 giờ/ngày (trung bình từ 7,12 lên 7,71 giờ) và nghỉ lúc thức nhiều hơn 0,54 giờ/ngày. Tổng: −1,12 + 0,59 + 0,54 = +0,01 giờ ≈ 0, khớp ràng buộc 24 giờ mỗi ngày. Thời gian hoạt động “biến mất” được chia gần đều cho ngủ và nằm nghỉ — tác giả gọi là giảm vận động (hypokinesis).</p><p>Hai lưu ý. Một, mức ngủ trung bình 7,39 giờ/ngày là giá trị chưa hiệu chỉnh; sau hiệu chỉnh −26,4 phút theo kiểm chứng thiết bị, ước tính còn 6,95 giờ. Hai, khác biệt giữa người lớn hơn khác biệt trung bình: một thành viên hoạt động nhiều mà vẫn ngủ đủ, còn người khác ngủ ít nhất và có tỷ lệ lỗi PVT-B cao nhất. Vì vậy đo từng người quan trọng hơn con số trung bình.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn của bằng chứng và hướng đi hiện nay",
+      "html": "<p>Đã xác lập: phi hành đoàn ngủ ít hơn lịch, thiếu ngủ mạn tính trên mặt đất gây suy giảm nhận thức tích lũy, và nhóm cô lập dài có thể rối loạn nhịp thức–ngủ. Còn mở: các hiệu ứng ấy ảnh hưởng thế nào tới hiệu suất nhiệm vụ thật; chưa có dữ liệu cho hành trình trên 12 tháng cùng bức xạ và khoảng cách.</p><p>Mars-500 chỉ có 6 nam giới; HERA quá ngắn; CHAPEA chỉ 4 người. Tác giả Mars-500 đề xuất thử chiếu sáng đúng thời điểm và tập luyện có lịch để giữ nhịp sinh học, và tìm dấu hiệu sinh học nhận diện người dễ tổn thương — đó là hướng đi, chưa phải giải pháp đã kiểm chứng.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Phi hành gia ISS ngủ đủ 8 giờ như trong lịch.” Không đúng: lịch dành 8,5 giờ, nhưng thời lượng ngủ trung bình ghi được chỉ khoảng 6,1 giờ. “Mô phỏng cô lập giống hệt chuyến đi thật.” Không: Mars-500 không có vi trọng lực hay bức xạ, và độ trễ liên lạc tối đa của nó (736 giây) nhỏ hơn mức tối đa thật (khoảng 1.339 giây). “Không thấy suy giảm có hệ thống nghĩa là không có vấn đề.” Cũng không: nghiên cứu 25 phi hành gia ghi nhận chậm đi ở một số bài kiểm tra, và mẫu nhỏ."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Trạm Vũ trụ Quốc tế (ISS) và quan sát quỹ đạo: trạm bay với tốc độ khoảng 7,7 km/s và hoàn thành một vòng chỉ trong chừng 90 phút, nên mỗi vòng có một chu kỳ sáng–tối rất ngắn. Hãy tưởng tượng bạn phải giữ nhịp ngủ 24 giờ trong khi cửa sổ liên tục đổi sáng tối, rồi so với một cơ sở mô phỏng kín như Mars-500."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "HRP theo dõi năm rủi ro yếu tố con người; giấc ngủ và nhịp sinh học đo được bằng thiết bị đeo.",
+        "Mars-500 (520 ngày, 6 người): 4 trong 6 người gặp rối loạn; chu kỳ thức–ngủ 24,98 giờ nghĩa là trượt khoảng 59 phút mỗi chu kỳ, đủ một vòng đồng hồ sau khoảng 25,5 ngày.",
+        "Phi hành đoàn ISS ngủ trung bình 6,09 giờ so với lịch 8,5 giờ; ngủ ≤ 6 giờ/đêm trong 14 ngày trên mặt đất gây suy giảm nhận thức tương đương tới 2 đêm thức trắng, nhưng không ngoại suy tuyến tính cho nhiều tháng.",
+        "25 phi hành gia ISS 6 tháng: không suy giảm hệ thống, song có chậm đi ở DSST và trí nhớ làm việc.",
+        "Mẫu nhỏ, mô phỏng thiếu vi trọng lực/bức xạ và khác biệt cá nhân lớn là giới hạn chính của bằng chứng."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Basner và cộng sự (2013), PNAS — Mars 520-d mission simulation reveals protracted crew hypokinesis and alterations of sleep duration and timing: <a href=\"https://www.med.upenn.edu/uep/assets/user-content/documents/PNAS2013Basner1212646110withSupportingAppendix.pdf\">https://www.med.upenn.edu/uep/assets/user-content/documents/PNAS2013Basner1212646110withSupportingAppendix.pdf</a></li><li>Barger và cộng sự (2014), Lancet Neurology — Prevalence of sleep deficiency and use of hypnotic drugs in astronauts: <a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4188436/\">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4188436/</a></li><li>Van Dongen và cộng sự (2003), Sleep — The cumulative cost of additional wakefulness: <a href=\"https://pubmed.ncbi.nlm.nih.gov/12683469/\">https://pubmed.ncbi.nlm.nih.gov/12683469/</a></li><li>Dev và cộng sự (2024), Frontiers in Physiology — Cognitive performance in ISS astronauts on 6-month missions: <a href=\"https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1451269/full\">https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1451269/full</a></li><li>NASA HRP — HFBP Risks: <a href=\"https://www.nasa.gov/hrp/human-factors-and-behavioral-performance/hfbp-risks/\">https://www.nasa.gov/hrp/human-factors-and-behavioral-performance/hfbp-risks/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Basner và cộng sự (2013), PNAS — Mars 520-d mission simulation",
+      "url": "https://www.med.upenn.edu/uep/assets/user-content/documents/PNAS2013Basner1212646110withSupportingAppendix.pdf"
+    },
+    {
+      "label": "Barger và cộng sự (2014), Lancet Neurology — Prevalence of sleep deficiency and use of hypnotic drugs in astronauts",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4188436/"
+    },
+    {
+      "label": "Van Dongen và cộng sự (2003), Sleep — The cumulative cost of additional wakefulness",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12683469/"
+    },
+    {
+      "label": "Dev và cộng sự (2024), Frontiers in Physiology — Cognitive performance in ISS astronauts",
+      "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1451269/full"
+    },
+    {
+      "label": "NASA HRP — HFBP Risks",
+      "url": "https://www.nasa.gov/hrp/human-factors-and-behavioral-performance/hfbp-risks/"
+    }
+  ],
+  "reviewedAt": "2026-12-12",
+  "wordCount": 2258
+}

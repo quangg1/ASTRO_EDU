@@ -1,0 +1,146 @@
+{
+  "id": "space-exploration__future-exploration__researcher__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một phi hành đoàn không thể “tiệt trùng”",
+      "html": "<p>Điều IX của Hiệp ước Không gian Vũ trụ 1967 yêu cầu các quốc gia thăm dò thiên thể sao cho tránh “ô nhiễm có hại”. Nhưng cơ thể một người trưởng thành chuẩn (70 kg) chứa khoảng <strong>3,8 × 10¹³</strong> tế bào vi khuẩn, nặng cỡ 0,2 kg (Sender, Fuchs và Milo, 2016), trong khi giới hạn COSPAR cho một tàu đổ bộ Sao Hỏa thông thường là <strong>3 × 10⁵ bào tử</strong> trên toàn tàu. Hai con số chênh nhau cỡ một trăm triệu lần.</p><p>Vì vậy, định cư Sao Hỏa không chỉ là bài toán kỹ thuật: nó đặt các giá trị cạnh tranh lên bàn, từ khoa học tìm sự sống <strong>ngoài Trái Đất</strong> (extraterrestrial) đến khát vọng mở rộng của loài người. Bài này không đưa đáp án; nó tách phần <em>đã xác lập</em> (chính sách, số liệu) khỏi phần <em>là quan điểm</em>, rồi dùng vài phép tính để thấy các lập trường va nhau ở đâu.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phân biệt chính sách bảo vệ hành tinh của COSPAR (hạng mục, giới hạn bào tử, “Vùng đặc biệt”) với nghĩa vụ điều ước và với lập luận đạo đức.",
+        "Ước tính định lượng quy mô ô nhiễm: tỉ số vi sinh vật của con người so với giới hạn bào tử, và mô hình xác suất P = 1 − (1 − p)ᴺ.",
+        "Trình bày công bằng bốn lập trường: ưu tiên bảo vệ hành tinh, ủng hộ định cư, công bằng và di sản thực dân, quyền tài nguyên.",
+        "Nhận ra đâu là điều chưa biết (bất đồng về dữ liệu) và đâu là khác biệt giá trị."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bảo vệ hành tinh: COSPAR nói gì",
+      "html": "<p>COSPAR (Ủy ban Nghiên cứu Không gian) là tổ chức khoa học quốc tế. Chính sách bảo vệ hành tinh của nó viện dẫn Điều IX làm cơ sở, với hai mục tiêu: không làm hỏng việc nghiên cứu sự sống ngoài Trái Đất có thể có, và bảo vệ Trái Đất khỏi vật chất mang về. Đây là khuyến nghị đồng thuận khoa học, được các cơ quan quốc gia như NASA áp dụng.</p><p>Mỗi cặp “thiên thể – loại sứ mệnh” thuộc một trong năm hạng mục. Với Sao Hỏa: bay ngang và quỹ đạo là <strong>Hạng III</strong>, đổ bộ là <strong>Hạng IV</strong>, mang mẫu về là <strong>Hạng V</strong> (“mang về có hạn chế”). Hạng IV chia ba:</p><ul><li><strong>IVa</strong>: tàu không tìm sự sống hiện tại; trần 3 × 10⁵ bào tử và trung bình 300 bào tử/m².</li><li><strong>IVb</strong>: tàu tìm sự sống hiện tại; ngoài IVa, toàn bộ hệ đổ bộ phải đạt khoảng 30 bào tử (hoặc khử trùng hệ lấy mẫu tới mức đó).</li><li><strong>IVc</strong>: tàu tới một “Vùng đặc biệt” (Special Region), kể cả khi không tìm sự sống; cũng áp mức 30 bào tử cho phần tiếp xúc.</li></ul><p>“Bào tử” là vi sinh vật hiếu khí sống sót sau khi sốc nhiệt 80 °C trong 15 phút và mọc được trên thạch TSA, tức một phép đo quy ước. <strong>Vùng đặc biệt</strong> là nơi vi sinh vật Trái Đất có thể sinh sôi, hoặc nơi có khả năng cao tồn tại sự sống Sao Hỏa hiện tại; rãnh xói (gullies), hang ngầm và lớp sâu hơn 5 m được coi là Vùng đặc biệt cho tới khi chứng minh ngược lại.</p><p>Với sứ mệnh có người (mục 9.3): mục tiêu bảo vệ không được nới lỏng chỉ vì có người; không thể chạy mọi hoạt động trong hệ kín; phi hành gia tất yếu tiếp xúc vật chất Sao Hỏa; và không hoạt động nào được làm nhiễm Vùng đặc biệt.</p><p><strong>Lưu ý phiên bản.</strong> Số liệu trên lấy từ bản được COSPAR Bureau (ban điều hành) phê duyệt ngày 3/6/2021. COSPAR đã tái cấu trúc chính sách năm 2024 và công bố bản mới trong <em>Space Research Today</em> tháng 1/2026; tôi chưa đối chiếu từng số với bản 2026, nên hãy kiểm tra trước khi trích dẫn.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Lấy mẫu kiểm tra độ sạch sinh học của tàu Europa Clipper",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA26440/PIA26440~medium.jpg",
+      "caption": "Kỹ sư bảo vệ hành tinh lấy mẫu trên tàu Europa Clipper trong phòng sạch tại JPL, ngày 20/3/2024, để kiểm tra độ sạch sinh học. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ba con số: người, bào tử và xác suất",
+      "html": "<p>Gọi N<sub>ng</sub> ≈ 3,8 × 10¹³ là số tế bào vi khuẩn trong một người (độ bất định khoảng 25% theo Sender và cộng sự), N<sub>IVa</sub> = 3 × 10⁵ bào tử là trần Hạng IVa, và N<sub>IVc</sub> = 30 bào tử là mức Hạng IVb/IVc. Một phi hành đoàn bốn người mang cỡ 1,5 × 10¹⁴ tế bào. Tỉ số nằm ở khối công thức dưới đây.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Tỉ số vi sinh vật của một người so với giới hạn bào tử",
+      "latex": "\\begin{gathered} \\dfrac{N_{\\mathrm{ng}}}{N_{\\mathrm{IVa}}}=\\dfrac{3{,}8\\times10^{13}}{3\\times10^{5}}\\approx 1{,}3\\times10^{8} \\\\ \\dfrac{N_{\\mathrm{ng}}}{N_{\\mathrm{IVc}}}=\\dfrac{3{,}8\\times10^{13}}{30}\\approx 1{,}3\\times10^{12} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc phép so sánh cho đúng",
+      "html": "<p>Đây chỉ là so sánh độ lớn, không phải quy đổi sòng phẳng: phần lớn vi khuẩn trong người là vi khuẩn đường ruột kỵ khí, không phải bào tử, và hầu như toàn bộ nằm bên trong cơ thể. Nhưng chênh lệch tám đến mười hai bậc cho thấy cách làm của robot (làm sạch, khử trùng, niêm kín) không sao chép được cho con người. Vì thế chính sách chuyển sang theo dõi vi sinh liên tục, khử trùng khoang chuyển, cách ly, thay vì một ngưỡng số cứng cho phi hành đoàn.</p><p>Để đo “rủi ro ô nhiễm” cần mô hình xác suất. Giả sử N sinh vật tiến vào một Vùng đặc biệt, mỗi sinh vật độc lập có xác suất p sống và sinh sôi. Xác suất có ít nhất một ổ sinh sôi là P<sub>c</sub> = 1 − (1 − p)ᴺ, và P<sub>c</sub> ≈ Np khi Np ≪ 1.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Xác suất ô nhiễm và xác suất tối đa trên mỗi sinh vật",
+      "latex": "\\begin{gathered} P_{c}=1-(1-p)^{N}\\approx Np \\quad (Np\\ll 1) \\\\ p_{\\max}=\\dfrac{P_{c,\\max}}{N}=\\dfrac{10^{-4}}{3\\times10^{5}}\\approx 3{,}3\\times10^{-10} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ có lời giải: ngân sách rủi ro 10⁻⁴",
+      "html": "<p>Văn bản COSPAR dùng ngưỡng 10⁻⁴ ở hai chỗ: xác suất bộ phận tên lửa phóng đâm xuống Sao Hỏa trong 50 năm không quá 10⁻⁴, và xác suất làm nhiễm đại dương dưới băng của Europa hay Enceladus không quá 10⁻⁴ mỗi sứ mệnh. Tôi mượn 10⁻⁴ làm <em>ngân sách minh hoạ</em> cho Sao Hỏa (không phải yêu cầu chính thức của Hạng IVa). Với N = 3 × 10⁵ bào tử, mỗi bào tử chỉ được có p<sub>max</sub> = 10⁻⁴ ÷ (3 × 10⁵) ≈ 3,3 × 10⁻¹⁰.</p><p>Thay bằng một con người, N = 3,8 × 10¹³ (giả sử toàn bộ đều có thể thoát ra, một cận trên phi thực tế): p<sub>max</sub> = 10⁻⁴ ÷ 3,8 × 10¹³ ≈ 2,6 × 10⁻¹⁸. Nếu chuỗi “thoát khỏi hệ thống, tới Vùng đặc biệt, sống sót, sinh sôi” gồm bốn bước độc lập cùng hệ số lọc q thì q⁴ = 2,6 × 10⁻¹⁸, suy ra q ≈ 4,0 × 10⁻⁵: mỗi bước phải loại khoảng 99,996% sinh vật, mà bốn hệ số ấy chưa ai đo chắc cho Sao Hỏa. Thanh trượt dưới đây cho thấy xác suất tăng nhanh theo p khi N cố định bằng trần Hạng IVa.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "P_c = 1 − (1 − p)^N với N = 300.000 bào tử; x là p tính theo đơn vị 10⁻⁷ (f(x) là xác suất có ít nhất một ổ sinh sôi, từ 0 đến 1)",
+      "sliderMin": 0,
+      "sliderMax": 40,
+      "sliderStep": 1,
+      "sliderFormula": "1 - Math.pow(1 - x*Math.pow(10,-7), 300000)",
+      "sliderLabel": "p (đơn vị 10⁻⁷, x = 1 ứng với p = 10⁻⁷)",
+      "sliderUnit": "xác suất"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bốn lập trường, trình bày công bằng",
+      "html": "<p>Các lập trường dưới đây không loại trừ nhau hoàn toàn, và mỗi bên đều có điểm mạnh lẫn điểm bị chất vấn. Tôi không chọn bên nào.</p><h4>1. Ưu tiên bảo vệ hành tinh và khoa học</h4><p>Sao Hỏa có thể là nơi hiếm hoi ta tìm được sự sống độc lập với Trái Đất; làm nhiễm Vùng đặc biệt có thể làm mất vĩnh viễn khả năng phân biệt “sự sống bản địa” với “sự sống ta mang tới”. COSPAR viết rằng năng lực của con người chỉ đóng góp cho thăm dò sinh học thiên văn nếu ô nhiễm do con người được kiểm soát và hiểu rõ. Nhà khoa học hành tinh Lucianne Walkowicz (không thuộc ban đánh giá của NASA 2019) cho rằng với phân loại hiện hành, Sao Hỏa thực tế loại trừ sứ mệnh có người, và lo “còn nhiều chỗ để sai sót”. Bị chất vấn: mức bảo vệ cao làm tăng chi phí và độ trễ, trong khi chính tri thức về Sao Hỏa là thứ ta đang thiếu.</p><h4>2. Lập luận ủng hộ định cư</h4><p>Lập luận thường gặp: loài chỉ sống trên một hành tinh dễ tổn thương trước tai biến toàn cầu, và mở rộng ra ngoài vừa tạo “bản sao lưu” vừa thúc đẩy công nghệ. Trong bài ở <em>New Space</em> năm 2017, Elon Musk đặt mục tiêu khoảng 200.000 USD mỗi người (so với ước tính 10 tỉ USD mỗi chuyến theo hệ thống thông thường), hơn 1.000 tàu, mỗi tàu từ 100 người, mỗi cửa sổ phóng, và 1 triệu người trong 50 đến 100 năm. Đó là mục tiêu công bố năm 2017, không phải kết quả: tới tháng 12/2026 chưa có người nào tới Sao Hỏa. Theo hướng thực dụng, ban đánh giá độc lập của NASA (chủ trì: Alan Stern, báo cáo 18/10/2019) cho rằng con người ở lâu đâu sẽ tất yếu làm nhiễm nơi đó, và đề nghị sau nghiên cứu thêm có thể xếp một số vùng Mặt Trăng, Sao Hỏa vào mức bảo vệ thấp hơn. Bị chất vấn: “bản sao lưu” chưa có bằng chứng về khả năng tự cung tự cấp, và việc nới lỏng bảo vệ có thể không đảo ngược.</p><h4>3. Công bằng và di sản thực dân</h4><p>Nhóm 12 tác giả (Tavares và cộng sự, arXiv 10/2020, nộp cho Khảo sát Thập niên về Khoa học Hành tinh) cho rằng cấu trúc thực dân định cư vẫn hiện diện trong các kế hoạch thám hiểm, kể cả khai thác tại chỗ (ISRU), và có thể bị mang sang thế giới khác; chính sách bảo vệ chưa xử lý đủ việc dùng tài nguyên tại chỗ và thiếu cơ chế cưỡng chế. Câu hỏi công bằng kèm theo: ai trả tiền, ai được đi, ai quyết định. Với mức 200.000 USD mỗi người, một triệu người là 2 × 10¹¹ USD (200 tỉ USD). Bị chất vấn: Sao Hỏa không có dân cư nên phép loại suy với thực dân trên Trái Đất có thể bị phản bác; các tác giả nhấn mạnh vấn đề là <em>khuôn mẫu</em> hành vi.</p><h4>4. Quyền tài nguyên</h4><p>Một phía cho rằng quyền khai thác và sở hữu thứ khai thác được là động lực cần thiết để tư nhân đầu tư; phía kia cho rằng tài nguyên thuộc về mọi người và lợi ích phải chia sẻ. Phần pháp lý (điều ước và Hiệp định Artemis nói gì) nằm ở bài kế tiếp về quản trị quốc tế. Ở đây chỉ cần nhớ đạo đức không tự động quy về luật hiện hành.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Hàng cứng của tàu Perseverance đã nằm trên Sao Hỏa",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA24333/PIA24333~medium.jpg",
+      "caption": "Ảnh HiRISE (tàu MRO) ngày 19/2/2021: rover Perseverance và các bộ phận hệ thống hạ cánh, gồm vệt hình chữ V do tầng hạ cánh đâm xuống, tấm chắn nhiệt và dù. Ảnh: NASA/JPL-Caltech/University of Arizona (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Điều chưa biết khiến các bên bất đồng",
+      "html": "<p>Nhiều tranh luận trông như xung đột giá trị nhưng thực ra bắt nguồn từ độ bất định về <em>sự kiện</em>. Ta chưa có bằng chứng xác nhận sự sống bản địa trên Sao Hỏa; chưa biết vi sinh vật Trái Đất có thể sinh sôi ở một Vùng đặc biệt cụ thể đến mức nào; chưa biết ô nhiễm lan trong gió bụi và dưới bề mặt ra sao. Nếu chứng minh được Vùng đặc biệt không thể sinh sôi, lập luận bảo vệ yếu đi; nếu phát hiện sự sống bản địa, nó mạnh lên rất nhiều. Cả hai trường hợp đều hợp với quy trình COSPAR nêu: vùng chưa được mô tả phải được robot khảo sát trước khi phi hành đoàn tới.</p><p>Còn lại là gánh nặng chứng minh: đòi “chứng minh vô hại rồi mới đi”, hay “chứng minh có hại mới phải dừng”. Cùng một số liệu cho hai kết luận ngược nhau; nhận ra điều đó giúp tách bất đồng về dữ liệu (giải bằng quan sát) khỏi bất đồng về giá trị.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "Thứ nhất, “tàu đi Sao Hỏa là vô trùng”: không, giới hạn COSPAR là giảm tải sinh học xuống 3 × 10⁵ bào tử (tàu đổ bộ thông thường) hoặc khoảng 30 bào tử (khi tìm sự sống hay vào Vùng đặc biệt), chứ không phải bằng không. Thứ hai, “COSPAR là luật, cấm người lên Sao Hỏa”: COSPAR là tổ chức khoa học đưa ra khuyến nghị; nghĩa vụ điều ước nằm ở Điều IX và các quốc gia tự áp dụng. Thứ ba, “khoa học sẽ trả lời có nên định cư hay không”: khoa học cho số liệu và rủi ro, còn cân nhắc giữa bảo vệ, mở rộng và công bằng là chọn lựa giá trị."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Sao Hỏa, xoay hành tinh và phóng to vùng cực rồi vùng xích đạo. Hãy hình dung nơi nào có băng hoặc nước ngầm (điều kiện cho sự sống sinh sôi) và có thể là Vùng đặc biệt, rồi so kích thước hành tinh với Trái Đất."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "COSPAR xếp Sao Hỏa vào Hạng III, IV (IVa/IVb/IVc) và V; IVa giới hạn 3 × 10⁵ bào tử và 300 bào tử/m², IVb/IVc khoảng 30 bào tử; đây là khuyến nghị khoa học dựa trên Điều IX.",
+        "Một người mang cỡ 3,8 × 10¹³ tế bào vi khuẩn, hơn 10⁸ lần trần IVa (so sánh độ lớn); sứ mệnh có người cần chiến lược khác robot.",
+        "Xác suất ô nhiễm P = 1 − (1 − p)ᴺ ≈ Np; với ngân sách minh hoạ 10⁻⁴ và N = 3 × 10⁵, mỗi bào tử chỉ được p ≲ 3,3 × 10⁻¹⁰; các hệ số thực cho Sao Hỏa chưa đo chắc.",
+        "Bốn lập trường: ưu tiên bảo vệ, ủng hộ định cư, công bằng và di sản thực dân, quyền tài nguyên; mục tiêu 2017 (200.000 USD mỗi người) chưa đạt.",
+        "Tách bất đồng về dữ liệu khỏi bất đồng về giá trị; khảo sát bằng robot trước khi con người tới là điểm chung."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>COSPAR — Policy on Planetary Protection (bản phê duyệt 3/6/2021): <a href=\"https://cosparhq.cnes.fr/assets/uploads/2021/07/PPPolicy_2021_3-June.pdf\">https://cosparhq.cnes.fr/assets/uploads/2021/07/PPPolicy_2021_3-June.pdf</a></li><li>Sender, Fuchs, Milo (2016), PLOS Biology — Revised estimates for the number of human and bacteria cells in the body: <a href=\"https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002533\">https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002533</a></li><li>Eos — Modern planetary protection rules recommended and welcomed (báo cáo PPIRB 10/2019): <a href=\"https://eos.org/articles/modern-planet-protection-rules-recommended-and-welcomed\">https://eos.org/articles/modern-planet-protection-rules-recommended-and-welcomed</a></li><li>Tavares và cộng sự (2020), arXiv — Ethical Exploration and the Role of Planetary Protection in Disrupting Colonial Practices: <a href=\"https://arxiv.org/abs/2010.08344\">https://arxiv.org/abs/2010.08344</a></li><li>Scientific American (2017) — Elon Musk publishes plans for colonizing Mars: <a href=\"https://www.scientificamerican.com/article/elon-musk-publishes-plans-for-colonizing-mars/\">https://www.scientificamerican.com/article/elon-musk-publishes-plans-for-colonizing-mars/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "COSPAR — Policy on Planetary Protection (bản phê duyệt 3/6/2021)",
+      "url": "https://cosparhq.cnes.fr/assets/uploads/2021/07/PPPolicy_2021_3-June.pdf"
+    },
+    {
+      "label": "Sender, Fuchs, Milo (2016), PLOS Biology — Revised estimates for the number of human and bacteria cells in the body",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002533"
+    },
+    {
+      "label": "Eos — Modern planetary protection rules recommended and welcomed (báo cáo PPIRB 10/2019)",
+      "url": "https://eos.org/articles/modern-planet-protection-rules-recommended-and-welcomed"
+    },
+    {
+      "label": "Tavares và cộng sự (2020), arXiv — Ethical Exploration and the Role of Planetary Protection in Disrupting Colonial Practices",
+      "url": "https://arxiv.org/abs/2010.08344"
+    },
+    {
+      "label": "Scientific American (2017) — Elon Musk publishes plans for colonizing Mars",
+      "url": "https://www.scientificamerican.com/article/elon-musk-publishes-plans-for-colonizing-mars/"
+    }
+  ],
+  "reviewedAt": "2026-12-12",
+  "wordCount": 2287
+}

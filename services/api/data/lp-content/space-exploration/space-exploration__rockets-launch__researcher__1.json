@@ -1,0 +1,215 @@
+{
+  "id": "space-exploration__rockets-launch__researcher__1",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cùng một vành đai, liều chênh nhau 60 lần",
+      "html": "<p>Trên đường tới Mặt Trăng, phi hành đoàn Apollo 11 nhận từ vùng bức xạ quanh Trái Đất chỉ khoảng <strong>0,005 rad</strong> ở chặng đi; phi hành đoàn Apollo 14 nhận tới <strong>0,33 rad</strong> ở chặng đi (bảng liều của NASA trong “Working on the Moon”). Hai chuyến cùng cắt qua một cấu trúc, vậy mà liều chênh nhau cỡ 60 lần. Lý do không nằm ở tấm che hay động cơ, mà ở <em>đường bay</em>: vành đai bức xạ không phải một lớp màn đồng đều, mà là vùng có cấu trúc rõ rệt, và việc cắt qua nó ở đâu, trong bao lâu, quyết định gần như toàn bộ liều.</p><p>Bài này đi vào chi tiết hơn các bài trước trong cụm: cấu trúc của <strong>vành đai Van Allen</strong> theo tham số L, vì sao hạt bị bẫy trong <strong>quyển từ</strong>, cách cộng liều dọc một quỹ đạo thật, và cách tính bề dày nhôm hay polyethylene cần để chặn từng loại hạt, kèm những giới hạn của các phép tính đó.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Vành đai bức xạ gồm những vùng nào (vành đai trong, khe, vành đai ngoài và “vành đai thứ ba” tạm thời), chứa hạt gì và nằm ở đâu theo tham số L.",
+        "Cách đổi L thành độ cao, ước lượng bán kính xoáy của hạt bị bẫy và hiểu vì sao hạt không thoát ra được.",
+        "Cách cộng liều qua vành đai với liều nền ngoài vành đai, kiểm chứng bằng số liệu Apollo.",
+        "Cách tính bề dày che chắn nhôm hay polyethylene theo quãng chạy của proton và electron, và khi nào phép tính đó đánh giá sai."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Cấu trúc: hai vành đai, một khe và vành đai thứ ba",
+      "html": "<p>Vành đai được phát hiện nhờ vệ tinh Explorer 1 (phóng ngày 31/1/1958) và mang tên James Van Allen, người dẫn đầu việc phân tích dữ liệu. NASA mô tả chúng là hai vòng đồng tâm gồm hạt năng lượng cao bao quanh Trái Đất: <strong>vành đai trong</strong> chủ yếu là proton, sinh ra khi tia vũ trụ va chạm với khí quyển; <strong>vành đai ngoài</strong> chủ yếu là electron năng lượng cao bị giữ trong quyển từ.</p><p>Các số đo hiện đại cho bức tranh định lượng hơn. Vành đai trong gồm proton năng lượng cỡ vài chục MeV, ở L dưới 2 (đo trên quỹ đạo thấp bằng thiết bị ARINA và VSPLESK). Vành đai ngoài, trước tháng 3/2013, trải từ L ≈ 3,5 đến khoảng 5,0 với electron cỡ MeV (kênh đo của Van Allen Probes phủ 1,8–6,95 MeV); các electron “hạt giống” 10–200 keV được gia tốc cục bộ nhờ tương tác sóng–hạt. Giữa hai vành đai là <strong>khe</strong> gần như trống.</p><p>Tàu đôi Van Allen Probes, phóng ngày 30/8/2012 vào quỹ đạo chuyển tiếp địa tĩnh, cho thấy bức tranh này còn động hơn nhiều. Chỉ vài ngày sau phóng chúng phát hiện một vành đai thứ ba tạm thời, tồn tại khoảng bốn tuần theo NASA trước khi một sóng xung kích liên hành tinh quét sạch nó. Một “vòng tích trữ” electron nhiều MeV quanh L ≈ 3 vẫn được giữ lại sau đó. Cũng trong dữ liệu này, electron nhiều MeV chưa bao giờ được thấy ở phía trong L ≈ 2,8 (± 0,1); nguyên nhân của “hàng rào” đó vẫn còn được thảo luận, trong đó có giả thuyết liên quan tới sóng vô tuyến tần số rất thấp do con người phát ra.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Hai vành đai Van Allen và vành đai thứ ba tạm thời",
+      "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001541/GSFC_20171208_Archive_e001541~small.jpg",
+      "caption": "Đồ hoạ minh hoạ của NASA: vùng bức xạ màu vàng, khoảng trống giữa các vành đai màu xanh lục; vành đai thứ ba chỉ xuất hiện đôi lúc. Ảnh: NASA/Van Allen Probes/Goddard Space Flight Center (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tham số L và độ cao của đường sức từ",
+      "html": "<p>Tham số L (McIlwain) gọi tên một “vỏ” đường sức từ bằng khoảng cách tại xích đạo tính theo bán kính Trái Đất R<sub>E</sub>. Trong gần đúng lưỡng cực, đường sức đi qua r = L R<sub>E</sub> trên xích đạo có phương trình r = L R<sub>E</sub> cos²λ (λ là vĩ độ từ), và cường độ từ trường ở xích đạo giảm theo L⁻³. Công thức tiện lợi vì hạt bị bẫy chuyển động dọc theo đường sức và gần như ở yên trên một vỏ L.</p><p>Hãy lấy từ trường lưỡng cực xích đạo bề mặt B<sub>0</sub> ≈ 0,31 gauss và R<sub>E</sub> = 6.371 km (đều là giá trị xấp xỉ chuẩn). Độ cao tại xích đạo là h = (L − 1) R<sub>E</sub>. Ví dụ, điểm viễn địa của Van Allen Probes ở khoảng 5,8 R<sub>E</sub> tính từ tâm Trái Đất, tức độ cao khoảng 4,8 × 6.371 ≈ 30.600 km: xa hơn cả vành đai ngoài.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Đổi L sang độ cao xích đạo",
+      "latex": "\\begin{gathered} r = L\\,R_E\\cos^2\\lambda,\\qquad B_{eq}(L)\\approx\\frac{B_0}{L^{3}},\\qquad h_{eq}(L) = (L-1)\\,R_E \\\\ L=1.16\\Rightarrow h\\approx 1\\,000\\ \\text{km};\\quad L=2\\Rightarrow h\\approx 6\\,400\\ \\text{km};\\quad L=3.5\\Rightarrow h\\approx 15\\,900\\ \\text{km};\\quad L=5\\Rightarrow h\\approx 25\\,500\\ \\text{km} \\end{gathered}"
+    },
+    {
+      "type": "slider",
+      "title": "Độ cao đường sức tại xích đạo h (km) theo tham số L",
+      "sliderMin": 1,
+      "sliderMax": 6,
+      "sliderStep": 0.1,
+      "sliderFormula": "(x - 1) * 6371",
+      "sliderLabel": "L (bán kính Trái Đất)",
+      "sliderUnit": "km"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao hạt bị bẫy: bán kính xoáy",
+      "html": "<p>Hạt mang điện trong từ trường quay quanh đường sức với <strong>bán kính xoáy</strong> r<sub>g</sub> = p/(eB), trong đó p là động lượng tương đối tính. Khi r<sub>g</sub> nhỏ hơn nhiều so với kích thước nơi từ trường biến thiên, hạt bị giữ theo đường sức, nảy qua lại giữa hai bán cầu và trôi quanh Trái Đất. Hãy kiểm tra bằng số: động lượng tính từ động năng T và năng lượng nghỉ mc² theo pc = √(T² + 2T·mc²).</p><p>Với proton 50 MeV ở L = 1,5 (B ≈ 9,1 μT): pc ≈ 310 MeV nên r<sub>g</sub> ≈ 114 km, rất nhỏ so với R<sub>E</sub>. Với electron 1 MeV ở L = 4,5 (B ≈ 0,34 μT): pc ≈ 1,42 MeV nên r<sub>g</sub> ≈ 14 km. Cả hai đều “xoáy nhỏ” theo thang Trái Đất, cho nên mô hình lưỡng cực với hạt bám đường sức là hợp lý; nó chỉ sụp đổ khi từ trường bị bóp méo trong bão từ.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Bán kính xoáy của proton 50 MeV và electron 1 MeV",
+      "latex": "\\begin{gathered} r_g = \\frac{p}{eB} = \\frac{\\sqrt{T^2+2T\\,mc^2}}{c\\,e\\,B}\\quad\\Rightarrow\\quad r_g\\,[\\text{m}] = \\frac{pc\\,[\\text{eV}]}{c\\,B\\,[\\text{T}]} \\\\ \\text{p},\\ T=50\\ \\text{MeV},\\ L=1.5:\\quad r_g = \\frac{3.10\\times10^{8}}{(3.00\\times10^{8})(9.1\\times10^{-6})}\\approx 1.1\\times10^{5}\\ \\text{m}\\approx 114\\ \\text{km} \\\\ \\text{e}^{-},\\ T=1\\ \\text{MeV},\\ L=4.5:\\quad r_g = \\frac{1.42\\times10^{6}}{(3.00\\times10^{8})(3.4\\times10^{-7})}\\approx 1.4\\times10^{4}\\ \\text{m}\\approx 14\\ \\text{km} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Xuyên qua vành đai: cộng liều dọc quỹ đạo",
+      "html": "<p>Liều hấp thụ đo bằng rad (1 rad = 0,01 Gy). Trên một chuyến bay, liều nhận được là tổng hai phần: liều tích lũy khi qua vành đai (nhanh, mạnh, phụ thuộc đường bay) cộng liều nền của tia vũ trụ thiên hà ngoài vành đai (chậm, gần như đều theo thời gian). NASA ghi nhận rằng ở mọi chuyến Apollo, phi hành đoàn thoát khỏi vành đai trong khoảng mười giờ sau phóng.</p><p>Số liệu trang “Working on the Moon” (theo Bailey, NASA SP-368) cho liều da trung bình của phi hành đoàn từng chuyến, biểu đồ dưới đây. Trang này viết rằng phần lớn mỗi liều đến từ việc đi qua vành đai; ví dụ tính ngay bên dưới cho thấy tỉ lệ đó thay đổi mạnh theo đường bay. Cũng theo trang này, tốc độ liều ngoài vành đai chỉ khoảng 1,2–1,8 mrad/giờ.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Liều da trung bình của phi hành đoàn Apollo (rad) — NASA, theo Bailey (SP-368)",
+      "caption": "Nguồn: NASA, “Working on the Moon” (Apollo Lunar Surface Journal), liều da theo Bailey, NASA SP-368; Apollo 14 có số đo thiết bị cá nhân không khớp 1,14 rad.",
+      "chartData": [
+        {
+          "x": "Apollo 8",
+          "y": 0.16
+        },
+        {
+          "x": "Apollo 10",
+          "y": 0.48
+        },
+        {
+          "x": "Apollo 11",
+          "y": 0.18
+        },
+        {
+          "x": "Apollo 12",
+          "y": 0.58
+        },
+        {
+          "x": "Apollo 13",
+          "y": 0.24
+        },
+        {
+          "x": "Apollo 14",
+          "y": 1.14
+        },
+        {
+          "x": "Apollo 15",
+          "y": 0.3
+        },
+        {
+          "x": "Apollo 16",
+          "y": 0.51
+        },
+        {
+          "x": "Apollo 17",
+          "y": 0.55
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ có lời giải: dựng lại liều Apollo 12",
+      "html": "<p>Với Apollo 12, trang NASA liệt kê liều qua vành đai là 0,01 rad ở chặng đi và 0,31 rad ở chặng về (đường về cắt qua vành đai rất dài), tức 0,32 rad. Thời gian giữa lần đọc đầu và cuối ngoài vành đai là 207,6 giờ với tốc độ liều 1,35 mrad/giờ, cho 207,6 × 1,35 ≈ 280 mrad = 0,28 rad. Cộng lại: 0,32 + 0,28 ≈ <strong>0,60 rad</strong>, khớp 0,58 rad của Bailey trong khoảng 4%. Phần vành đai chiếm khoảng 53% tổng liều.</p><p>Làm tương tự với Apollo 11: vành đai chỉ 0,005 rad, còn 148,5 giờ × 1,35 mrad/giờ ≈ 0,20 rad; tổng khoảng 0,21 rad, so với 0,18 rad của Bailey. Lần này vành đai chiếm chưa tới 3% tổng liều. Với Apollo 14, phép cộng (0,33 + 0,01 + 181,6 × 1,38 × 10⁻³) cho khoảng 0,59 rad, khớp các số đọc thiết bị cá nhân 0,63–0,64 rad và không khớp 1,14 rad; chính trang NASA cũng nói các số đọc đó “không nhất quán” với 1,14 rad, nên số này nên xem là chưa chắc chắn.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Cộng liều: vành đai + nền ngoài vành đai",
+      "latex": "\\begin{gathered} D_{tot} = D_{out} + D_{in} + \\dot D_{bg}\\,t_{bg} \\\\ \\text{Apollo 12}:\\ 0.01 + 0.31 + (1.35\\times10^{-3}\\ \\text{rad/h})(207.6\\ \\text{h}) \\approx 0.32 + 0.28 = 0.60\\ \\text{rad} \\\\ \\text{Apollo 11}:\\ 0.005 + (1.35\\times10^{-3}\\ \\text{rad/h})(148.5\\ \\text{h}) \\approx 0.005 + 0.20 = 0.21\\ \\text{rad} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Che chắn: quãng chạy của proton và electron",
+      "html": "<p>Muốn biết một lớp vỏ chặn được hạt nào, người ta dùng <strong>quãng chạy CSDA</strong> (gần đúng làm chậm liên tục), tính bằng g/cm² nên so sánh được các vật liệu; bề dày thật t = quãng chạy ÷ khối lượng riêng ρ. Dữ liệu của NIST (PSTAR cho proton, ESTAR cho electron) với ρ(nhôm) = 2,699 g/cm³ và ρ(polyethylene) = 0,94 g/cm³ cho kết quả như sau.</p><ul><li>Proton 30 MeV: nhôm 1,180 g/cm² (4,4 mm); polyethylene 0,824 g/cm² (8,8 mm).</li><li>Proton 50 MeV: nhôm 2,928 g/cm² (10,8 mm); polyethylene 2,081 g/cm² (22,1 mm).</li><li>Proton 100 MeV: nhôm 10,01 g/cm² (37 mm); polyethylene 7,242 g/cm² (77 mm).</li><li>Electron 1 MeV: nhôm 0,555 g/cm² (2,05 mm); polyethylene 0,416 g/cm² (4,4 mm).</li><li>Electron 5 MeV: nhôm 3,09 g/cm² (11,5 mm); polyethylene 2,46 g/cm² (26 mm).</li></ul><p>Hai nhận xét. Thứ nhất, theo <em>khối lượng trên đơn vị diện tích</em>, polyethylene nhẹ hơn: để dừng proton 50 MeV cần 2,081 g/cm² thay vì 2,928 g/cm², tiết kiệm khoảng 29% (hydro đóng góp nhiều electron trên mỗi đơn vị khối lượng, nên làm hạt mất năng lượng hiệu quả hơn); nhưng nó dày hơn gấp đôi theo mm. Thứ hai, electron nhanh va vào vật liệu nặng sinh ra tia X hãm: tỉ lệ năng lượng chuyển thành bức xạ hãm cho electron 1 MeV là 0,76% ở nhôm và chỉ 0,26% ở polyethylene; ở 5 MeV là 3,7% so với 1,4%. Vì vậy che electron bằng vật liệu nhẹ rồi mới đến lớp nặng là cách làm điển hình.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Bề dày che chắn từ quãng chạy",
+      "latex": "\\begin{gathered} t = \\frac{R_{CSDA}}{\\rho},\\qquad R_{CSDA}\\ [\\text{g/cm}^2],\\ \\rho\\ [\\text{g/cm}^3] \\\\ \\text{e}^{-},\\ 1\\ \\text{MeV}:\\ t_{Al}=\\frac{0.5546}{2.699}\\ \\text{cm}\\approx 2.05\\ \\text{mm} \\\\ \\text{p},\\ 50\\ \\text{MeV}:\\ t_{Al}=\\frac{2.928}{2.699}\\ \\text{cm}\\approx 10.8\\ \\text{mm},\\qquad t_{PE}=\\frac{2.081}{0.94}\\ \\text{cm}\\approx 22.1\\ \\text{mm} \\\\ R_{Al}(E)\\approx 2.928\\left(\\frac{E}{50\\ \\text{MeV}}\\right)^{1.77}\\ \\text{g/cm}^2\\quad(10\\text{–}200\\ \\text{MeV}) \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Thử với thanh trượt",
+      "html": "<p>Quãng chạy proton trong nhôm tăng gần như theo E<sup>1,77</sup>: lập luật lũy thừa đi qua điểm 2,928 g/cm² ở 50 MeV sẽ lệch dưới khoảng 2,5% so với bảng NIST trong khoảng 10–200 MeV. Kéo thanh trượt dưới đây để xem bề dày nhôm (mm) tương ứng; đặt 50 rồi 100 để thấy nhân đôi năng lượng làm bề dày tăng khoảng 3,4 lần.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Bề dày nhôm (mm) chặn hoàn toàn proton theo năng lượng, gần đúng luật lũy thừa với dữ liệu NIST PSTAR",
+      "sliderMin": 10,
+      "sliderMax": 200,
+      "sliderStep": 5,
+      "sliderFormula": "10.848 * Math.pow(x / 50, 1.77)",
+      "sliderLabel": "Năng lượng proton (MeV)",
+      "sliderUnit": "mm Al"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn của phép tính và hướng nghiên cứu hiện nay",
+      "html": "<p>Quãng chạy CSDA mô tả hạt sơ cấp dừng lại, nhưng bỏ qua phản ứng hạt nhân. Với proton trên vài chục MeV và nhất là tia vũ trụ thiên hà, vật che tạo ra neutron và hạt nhẹ thứ cấp. Báo cáo NASA/TP-2013-217983 nêu rằng ở không gian sâu, thêm nhôm hay polyethylene không giảm đáng kể liều tia vũ trụ thiên hà (che chắn hiệu quả hơn nhiều với hạt Mặt Trời); trong không gian tự do, 20 g/cm² đầu tiên giảm liều tương đương khoảng 45–65% và liều hiệu dụng 25–35%, nhưng với nhôm có cực tiểu quanh 45 g/cm² và không có lợi ích đáng kể hơn nữa. Trên bề mặt Sao Hỏa, liều tương đương tăng 63% khi nhôm dày tới 100 g/cm², trong khi polyethylene giảm hơn một nửa; tác giả cũng lưu ý cực tiểu của liều hiệu dụng có thể chỉ là sai số của mã vận chuyển.</p><p>Về bản thân vành đai, nó thay đổi theo chu kỳ Mặt Trời: ở L = 1,16, dòng proton 30–100 MeV đo bởi ARINA trong cực đại Mặt Trời thấp hơn 5–7 lần so với cực tiểu. Phát hiện vành đai thứ ba và “hàng rào” L ≈ 2,8 cho thấy các mô hình tĩnh luôn cần độ bất định đi kèm; liều tính ở trên chỉ là số trung bình cho một đường bay cụ thể và một thời điểm cụ thể.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Vành đai Van Allen là một lớp vật chất dày đặc.” Không đúng: đó là vùng cực loãng, nguy hiểm vì các hạt có năng lượng cao, không phải vì mật độ. “Đi qua vành đai là chắc chắn nguy hiểm tới tính mạng.” Dữ liệu Apollo cho thấy liều da trung bình cả chuyến chỉ từ 0,16 đến 1,14 rad và phụ thuộc mạnh vào đường bay, nhưng không phải bằng không. “Càng dày, càng nặng thì che càng tốt.” Với tia vũ trụ, thêm nhôm quá khoảng 45 g/cm² không còn lợi và có thể làm liều tương đương tăng lại do hạt thứ cấp; theo khối lượng, vật liệu giàu hydro như polyethylene dừng proton hiệu quả hơn."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Trái Đất, thu nhỏ camera cho tới khi Trái Đất trở thành hình cầu nhỏ và hãy tưởng tượng vùng bức xạ dạng bánh vòng quanh xích đạo từ: vành đai trong cách bề mặt khoảng một đến vài nghìn km, vành đai ngoài ở xa hơn vài lần bán kính Trái Đất. So sánh với quỹ đạo thấp cỡ 400 km của Trạm Vũ trụ Quốc tế để thấy vì sao tàu Apollo phải xuyên qua vùng này, còn trạm chỉ chạm tới rìa vành đai trong ở vùng dị thường Nam Đại Tây Dương."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Vành đai Van Allen gồm vành đai trong (proton cỡ vài chục MeV, L dưới 2), khe, vành đai ngoài (electron cỡ MeV, L ≈ 3,5–5) và đôi khi một vành đai thứ ba tạm thời; độ cao xích đạo h = (L − 1) R_E.",
+        "Hạt bị bẫy vì bán kính xoáy nhỏ so với Trái Đất (≈ 114 km cho proton 50 MeV ở L = 1,5; ≈ 14 km cho electron 1 MeV ở L = 4,5).",
+        "Liều chuyến bay = liều qua vành đai + tốc độ liều nền × thời gian; ở Apollo 12 vành đai chiếm khoảng 53% liều, ở Apollo 11 chưa tới 3%.",
+        "Bề dày che chắn tính từ quãng chạy: nhôm cần 2,05 mm cho electron 1 MeV và 10,8 mm cho proton 50 MeV; polyethylene nhẹ hơn ~29% theo khối lượng nhưng dày hơn.",
+        "Phép tính CSDA bỏ qua hạt thứ cấp, nên với tia vũ trụ phải dùng mã vận chuyển; vành đai biến đổi theo hoạt động Mặt Trời nên luôn cần độ bất định."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Aleksandrin và cs. — Spatial distribution of high-energy protons in the inner radiation belt (arXiv:1612.09497): <a href=\"https://arxiv.org/abs/1612.09497\">https://arxiv.org/abs/1612.09497</a></li><li>Wave–particle interaction effects in the Van Allen belts (bài tổng quan, PMC): <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8550337/\">https://pmc.ncbi.nlm.nih.gov/articles/PMC8550337/</a></li><li>NASA — Apollo Lunar Surface Journal, Working on the Moon: Radiation: <a href=\"https://www.nasa.gov/wp-content/uploads/static/history/alsj/WOTM/WOTM-Radiation.html\">https://www.nasa.gov/wp-content/uploads/static/history/alsj/WOTM/WOTM-Radiation.html</a></li><li>NIST — PSTAR/ESTAR Stopping-Power and Range Tables: <a href=\"https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html\">https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html</a></li><li>NASA/TP-2013-217983 — Radiation Shielding Optimization on Mars: <a href=\"https://spaceradiation.larc.nasa.gov/nasapapers/NASA-TP-2013-217983.pdf\">https://spaceradiation.larc.nasa.gov/nasapapers/NASA-TP-2013-217983.pdf</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Aleksandrin và cs. — Spatial distribution of high-energy protons in the inner radiation belt (arXiv:1612.09497)",
+      "url": "https://arxiv.org/abs/1612.09497"
+    },
+    {
+      "label": "Wave–particle interaction effects in the Van Allen belts (bài tổng quan, PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8550337/"
+    },
+    {
+      "label": "NASA — Apollo Lunar Surface Journal, Working on the Moon: Radiation",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/WOTM/WOTM-Radiation.html"
+    },
+    {
+      "label": "NIST — PSTAR/ESTAR Stopping-Power and Range Tables",
+      "url": "https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html"
+    },
+    {
+      "label": "NASA/TP-2013-217983 — Radiation Shielding Optimization on Mars",
+      "url": "https://spaceradiation.larc.nasa.gov/nasapapers/NASA-TP-2013-217983.pdf"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 2293
+}

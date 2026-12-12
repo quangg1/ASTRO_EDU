@@ -1,0 +1,202 @@
+{
+  "id": "space-exploration__rockets-launch__researcher__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Một tàu 1,2 tấn, 416 kg xenon và 11,5 km/s",
+      "html": "<p>Ngày 27/9/2007, tên lửa Delta II đưa tàu Dawn nặng 1.218 kg vào quỹ đạo thoát khỏi Trái Đất. Đến tháng 6/2018, sau khoảng 51.250 giờ vận hành, hệ đẩy ion của nó đã tiêu thụ chừng 416 kg xenon và cộng thêm gần <strong>11,5 km/s</strong> vào vận tốc con tàu, mức mà tài liệu của NASA gọi là kỷ lục cho một hệ đẩy trên tàu. Trong khi đó, tại mỗi thời điểm lực đẩy chỉ cỡ chín mươi mili-niutơn, bằng trọng lượng của một vật nặng khoảng 9 gam.</p><p>Làm sao một lực yếu như vậy đưa được tàu tới Vesta rồi tới Ceres? Câu trả lời nằm ở một đại lượng mà bài trước về phương trình tên lửa chỉ mới chạm tới: <strong>xung lực riêng</strong> Isp. Bài này đo bằng số xem động cơ ion và động cơ nhiệt hạt nhân khác động cơ hoá học ở đâu, kể cả những đánh đổi mà Isp cao phải trả.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Quan hệ giữa lực đẩy, lưu lượng khối lượng, vận tốc xả, Isp và hiệu suất, và cách động cơ ion gia tốc xenon bằng điện trường.",
+        "Dùng phương trình Tsiolkovsky để so sánh lượng nhiên liệu cần cho cùng một Δv ở các mức Isp khác nhau (hoá học, nhiệt hạt nhân, ion).",
+        "Dựng lại Isp hiệu dụng của Dawn từ số liệu bay thật và kiểm tra nó có nằm trong dải thiết kế hay không.",
+        "Hiểu vì sao Isp cao đi kèm lực đẩy thấp, giới hạn công suất, và hiện trạng động cơ nhiệt hạt nhân đến cuối năm 2026."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Xung lực riêng: đổi nhiên liệu lấy vận tốc",
+      "html": "<p>Mọi động cơ phản lực đều theo <strong>định luật 3 Newton về chuyển động</strong>: đẩy khối lượng ra phía sau với vận tốc xả v<sub>e</sub> và lưu lượng ṁ (kg/s), thì tàu nhận lực đẩy F = ṁ v<sub>e</sub>. Isp định nghĩa là v<sub>e</sub> chia cho g₀ = 9,80665 m/s², đo bằng giây. Isp càng cao thì mỗi kilôgam nhiên liệu cộng nhiều Δv hơn.</p><ul><li>Hoá học tiên tiến: cỡ 450 s. NASA mô tả nhiệt hạt nhân thế hệ đầu, trên 900 s, là “gần gấp đôi” mức này.</li><li>Nhiệt hạt nhân thế hệ đầu (khái niệm): trên 900 s.</li><li>Động cơ ion NSTAR (Deep Space 1, Dawn): 1.950 s ở 0,49 kW đến 3.280 s ở 2,31 kW.</li><li>Động cơ ion NEXT: tối đa 4.220 s, hiệu suất thruster tối đa 70%, lực đẩy 25–235 mN. NASA nói vận tốc xả của loại này gấp hơn mười lần động cơ hoá học.</li></ul><p>Từ định nghĩa, công suất dòng phụt là P<sub>jet</sub> = ½ ṁ v<sub>e</sub>² = ½ F v<sub>e</sub>. Nếu hiệu suất chuyển điện thành dòng phụt là η thì F = 2ηP/v<sub>e</sub>: với công suất cho trước, lực đẩy tỉ lệ nghịch với vận tốc xả. Đây là đánh đổi cơ bản của động cơ điện.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Động cơ ion xenon thử trong buồng chân không",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA04238/PIA04238~medium.jpg",
+      "caption": "Nguyên mẫu động cơ ion xenon cùng loại với động cơ của Deep Space 1, chụp qua cửa sổ buồng chân không tại JPL; ánh sáng xanh nhạt phát ra từ các nguyên tử mang điện bay ra. Theo ghi chú của NASA, ion phụt ra ở trên 110.000 km/h với lực đẩy chỉ 90 mN. Ảnh: NASA/JPL (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 60
+    },
+    {
+      "type": "math",
+      "title": "Lực đẩy, Isp, hiệu suất: kiểm tra với NSTAR ở 2,31 kW",
+      "latex": "\\begin{gathered} F=\\dot m\\,v_e,\\qquad I_{sp}=\\frac{v_e}{g_0},\\qquad P_{jet}=\\tfrac12\\dot m\\,v_e^{2}=\\tfrac12 F\\,v_e,\\qquad \\eta=\\frac{P_{jet}}{P_{in}}\\ \\Rightarrow\\ F=\\frac{2\\eta P_{in}}{v_e} \\\\ v_e = 3280\\times 9.80665 \\approx 32\\,170\\ \\text{m/s},\\quad \\dot m=\\frac{F}{v_e}=\\frac{0.092}{32\\,170}\\approx 2.86\\ \\text{mg/s} \\\\ P_{jet}=\\tfrac12(0.092)(32\\,170)\\approx 1\\,480\\ \\text{W},\\quad \\eta=\\frac{1\\,480}{2\\,310}\\approx 0.64 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ion được gia tốc thế nào",
+      "html": "<p>Động cơ ion ion hoá nguyên tử xenon, rồi dùng điện trường giữa hai lưới để đẩy các <strong>ion</strong> mang điện dương ra ngoài; một thiết bị trung hoà phun electron để chùm không tích điện và tàu không bị tích điện ngược. Điện thế lưới của NSTAR là khoảng 1.100 V ở mức công suất cao. Một ion Xe⁺ (khối lượng 131,29 u) đi qua 1.100 V thu năng lượng qV, vận tốc lý tưởng v = √(2qV/m). Kết quả khoảng 40,2 km/s, tương ứng Isp lý tưởng ≈ 4.100 s; vận tốc hiệu dụng theo bảng thông số 32,2 km/s, bằng khoảng 80% giá trị đó. Phần hụt thường được giải thích bởi việc không phải xenon nào cũng được ion hoá (một phần thoát ra như khí trung hoà, chậm) và chùm tia loe nhẹ nên không phải ion nào cũng bay đúng dọc trục.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Vận tốc lý tưởng của ion Xe⁺ qua 1.100 V",
+      "latex": "\\begin{gathered} v=\\sqrt{\\frac{2qV}{m_{Xe}}}=\\sqrt{\\frac{2(1.602\\times10^{-19})(1100)}{2.180\\times10^{-25}}}\\approx 4.02\\times10^{4}\\ \\text{m/s} \\\\ \\frac{v_e}{v}=\\frac{32.2}{40.2}\\approx 0.80 \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Isp đổi theo công suất: bảng điều tiết NSTAR",
+      "html": "<p>Động cơ ion có thể điều tiết. Báo cáo NASA/CR-1999-209162 liệt kê yêu cầu hiệu năng của thruster NSTAR ở năm mức công suất đầu vào 0,49; 1,00; 1,48; 2,06 và 2,31 kW. Lực đẩy tương ứng 19,5; 40; 58; 83 và 92 mN, hiệu suất 0,38 đến 0,64. Isp (giây) thay đổi như biểu đồ dưới đây: lưu ý đơn vị trục tung là giây, trục hoành là công suất điện vào thruster tính bằng kW.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "line",
+      "title": "Isp (s) của thruster NSTAR theo công suất đầu vào (kW) — NASA/CR-1999-209162, yêu cầu thiết kế",
+      "caption": "Nguồn: Bond và Christensen, NSTAR Ion Thrusters and Power Processors, NASA/CR-1999-209162, bảng yêu cầu điều tiết hiệu năng.",
+      "chartData": [
+        {
+          "x": 0.49,
+          "y": 1950
+        },
+        {
+          "x": 1,
+          "y": 2700
+        },
+        {
+          "x": 1.48,
+          "y": 3180
+        },
+        {
+          "x": 2.06,
+          "y": 3190
+        },
+        {
+          "x": 2.31,
+          "y": 3280
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Phương trình Tsiolkovsky với các Isp khác nhau",
+      "html": "<p>Với Δv = v<sub>e</sub> ln(m₀/m<sub>f</sub>), khối lượng nhiên liệu cần cho một Δv cho trước và khối lượng khô m<sub>f</sub> là m<sub>p</sub> = m<sub>f</sub>(e^(Δv/v<sub>e</sub>) − 1). Hãy lấy Δv = 11 km/s (cỡ mức Dawn đã làm) và m<sub>f</sub> = 1.000 kg. Với Isp 450 s (v<sub>e</sub> = 4,41 km/s), tỉ số khối lượng là e^2,49 ≈ 12,1: cần khoảng 11.100 kg nhiên liệu, tức 92% khối lượng ban đầu. Với 900 s (nhiệt hạt nhân) tỉ số còn 3,48: nhiên liệu khoảng 2.480 kg. Với Isp hiệu dụng 2.800 s (ion, giống Dawn) tỉ số chỉ 1,49: nhiên liệu khoảng 490 kg. Ở 4.220 s (NEXT) là khoảng 304 kg.</p><p>Ngược lại, tăng Isp từ 450 lên 900 s đã giảm nhiên liệu đi gần 4,5 lần, nhưng tăng thêm từ 2.800 lên 4.220 s chỉ tiết kiệm thêm khoảng 190 kg trong ví dụ này. Đó là quy luật lợi suất giảm dần của hàm mũ.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Nhiên liệu cần cho Δv = 11 km/s và khối lượng khô 1.000 kg",
+      "latex": "\\begin{gathered} m_p=m_f\\left(e^{\\Delta v/(I_{sp}g_0)}-1\\right),\\qquad \\frac{m_p}{m_0}=1-e^{-\\Delta v/(I_{sp}g_0)} \\\\ 450\\ \\text{s}:\\ m_p\\approx 11\\,090\\ \\text{kg}\\ (91.7\\%);\\qquad 900\\ \\text{s}:\\ m_p\\approx 2\\,480\\ \\text{kg}\\ (71.2\\%) \\\\ 2800\\ \\text{s}:\\ m_p\\approx 490\\ \\text{kg}\\ (33.0\\%);\\qquad 4220\\ \\text{s}:\\ m_p\\approx 304\\ \\text{kg}\\ (23.3\\%) \\end{gathered}"
+    },
+    {
+      "type": "slider",
+      "title": "Phần trăm khối lượng ban đầu là nhiên liệu để đạt Δv = 11 km/s, theo Isp",
+      "sliderMin": 200,
+      "sliderMax": 4500,
+      "sliderStep": 50,
+      "sliderFormula": "100 * (1 - Math.pow(2.718281828459045, -11000 / (x * 9.80665)))",
+      "sliderLabel": "Isp (s)",
+      "sliderUnit": "%"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ví dụ có lời giải: Isp hiệu dụng của Dawn",
+      "html": "<p>Số liệu bay của Dawn (đến tháng 6/2018): khối lượng 1.218 kg lúc rời Trái Đất, 416 kg xenon đã dùng, Δv do hệ ion tạo ra gần 11,5 km/s (chưa tính 2,6 km/s mà lực hấp dẫn Sao Hỏa cộng thêm vào tháng 2/2009). Bỏ qua phần hydrazine đã dùng, khối lượng cuối là 1.218 − 416 = 802 kg; ln(1.218/802) ≈ 0,418. Từ Δv = v<sub>e</sub> ln(m₀/m<sub>f</sub>) suy ra v<sub>e</sub> ≈ 11.500/0,418 ≈ 27,5 km/s, tức Isp hiệu dụng ≈ <strong>2.800 s</strong>. Con số này nằm giữa 1.950 và 3.280 s của NSTAR, đúng như mong đợi cho một động cơ vừa chạy hết công suất ở gần Mặt Trời vừa phải hạ công suất khi ra xa.</p><p>Kiểm tra thêm. Tổng xung lượng là v<sub>e</sub> × 416 kg ≈ 1,14 × 10⁷ N·s; chia cho 51.250 giờ (≈ 1,85 × 10⁸ s) được lực đẩy trung bình khoảng 62 mN, thấp hơn mức 92 mN tối đa như hợp lý khi đã có lúc động cơ chạy công suất thấp. Gia tốc trung bình là 11.500 m/s ÷ 1,85 × 10⁸ s ≈ 6,2 × 10⁻⁵ m/s²: để tăng từ 0 lên 100 km/h tàu cần khoảng 5 ngày. Với 5,85 năm thực sự bật máy, đó là lý do chuyến đi mất nhiều năm.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Isp hiệu dụng của Dawn từ số liệu NASA",
+      "latex": "\\begin{gathered} m_f=1218-416=802\\ \\text{kg},\\qquad \\ln\\frac{1218}{802}\\approx 0.418 \\\\ v_e=\\frac{\\Delta v}{\\ln(m_0/m_f)}=\\frac{11\\,500}{0.418}\\approx 27\\,500\\ \\text{m/s},\\qquad I_{sp,eff}=\\frac{v_e}{g_0}\\approx 2\\,800\\ \\text{s} \\\\ \\bar F\\approx\\frac{v_e\\,m_{Xe}}{t}=\\frac{(27\\,500)(416)}{1.85\\times10^{8}}\\approx 0.062\\ \\text{N} \\end{gathered}"
+    },
+    {
+      "type": "slider",
+      "title": "Δv (km/s) cho tỉ số khối lượng của Dawn (1.218/802 kg), theo Isp",
+      "sliderMin": 300,
+      "sliderMax": 3500,
+      "sliderStep": 50,
+      "sliderFormula": "x * 9.80665 * Math.log(1218 / 802) / 1000",
+      "sliderLabel": "Isp (s)",
+      "sliderUnit": "km/s"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Động cơ nhiệt hạt nhân: cùng tên lửa, nhiệt khác nguồn",
+      "html": "<p>Động cơ nhiệt hạt nhân (NTP) không đốt nhiên liệu. Lò phản ứng nung hiđrô lỏng rồi cho giãn qua vòi phun. Vận tốc xả tỉ lệ với căn bậc hai của T/M (nhiệt độ chia khối lượng phân tử): với cùng nhiệt độ, hiđrô M ≈ 2 so với hơi nước M ≈ 18 cho vận tốc xả gấp √(18/2) = 3 lần. Hiđrô vì thế là chất đẩy lý tưởng cho NTP. Báo cáo của NASA (Houts và cs., 2017) nêu một hệ NTP thế hệ đầu có thể cho lực đẩy cao ở Isp trên 900 s, khoảng gấp đôi động cơ hoá học tiên tiến; chương trình Rover/NERVA đã thử nghiệm mặt đất từ thập niên 1960 nhưng chưa có bản nào bay.</p><p>So với động cơ ion, NTP có hai đặc điểm trái ngược. Isp thấp hơn nhiều (900 so với khoảng 3.000 s), nhưng lực đẩy cao hơn rất nhiều, nên Δv đạt được trong thời gian ngắn, phù hợp tàu có người cần rút ngắn thời gian bay (báo cáo nêu lợi ích về thời gian hành trình, khối lượng tải và cửa sổ phóng rộng hơn cho các chuyến đi Sao Hỏa). Về hiện trạng: NASA và DARPA từng hợp tác trong dự án DRACO để bay thử một động cơ NTP, nhưng DARPA đã huỷ dự án (tin ngày 2/7/2025) và nêu lý do chi phí phóng giảm cùng phân tích mới; theo những nguồn đã dẫn, đến nay chưa có động cơ NTP nào bay trong không gian.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn: công suất và lực đẩy thấp",
+      "html": "<p>Động cơ ion không thể phóng một tàu từ mặt đất, vì lực đẩy cỡ chín mươi mili-niutơn nhỏ hơn rất xa trọng lượng của tàu; nó chỉ hiệu quả khi đã ở trong không gian và có thể đẩy liên tục hàng năm. Năng lượng cho nó đến từ tấm pin Mặt Trời, nên công suất giảm theo 1/r² khi tàu ra xa. Hãy kéo thanh trượt để xem còn bao nhiêu phần trăm so với ở 1 AU. Ở cỡ 2,5 AU (khoảng nơi Dawn hoạt động trong vành đai tiểu hành tinh chính) chỉ còn 16%, nên động cơ phải hạ xuống mức công suất và Isp thấp hơn, đúng như bảng điều tiết trên.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Công suất Mặt Trời còn lại (% so với 1 AU) theo khoảng cách tới Mặt Trời",
+      "sliderMin": 1,
+      "sliderMax": 3.5,
+      "sliderStep": 0.1,
+      "sliderFormula": "100 / Math.pow(x, 2)",
+      "sliderLabel": "Khoảng cách r (AU)",
+      "sliderUnit": "%"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“Động cơ ion mạnh hơn động cơ tên lửa.” Không đúng: lực đẩy NSTAR chỉ tối đa 92 mN, nó chỉ tiết kiệm nhiên liệu hơn, không mạnh hơn. “Dawn kết thúc vì hết xenon.” Không đúng: kế hoạch nhiệm vụ mở rộng của NASA ghi rõ dữ liệu khoa học tiếp tục cho tới khi cạn hiđrazin, chất dùng để giữ hướng tàu, và thông cáo của JPL ngày 1/11/2018 xác nhận chính hiđrazin đã hết. “Isp càng cao thì càng tốt.” Không hẳn: ở công suất cho trước, Isp cao nghĩa là lực đẩy thấp và thời gian đẩy dài, còn phần lợi nhiên liệu giảm dần (từ 2.800 lên 4.220 s chỉ tiết kiệm thêm cỡ 190 kg trong ví dụ trên)."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Dawn, rồi chuyển sang Deep Space 1. Hãy tìm vị trí Vesta và Ceres trong vành đai tiểu hành tinh giữa Sao Hỏa và Sao Mộc, rồi tưởng tượng tàu phải bay xa tới đó từ quỹ đạo Trái Đất. So sánh với bài trước: chuyến đi Hohmann chỉ là nửa elip sau vài lần đốt ngắn, còn Dawn phải đẩy liên tục hàng năm, nên quỹ đạo của nó dài hơn nhiều và phải ghé Sao Hỏa để mượn thêm 2,6 km/s."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Isp = v_e/g₀; lực đẩy F = ṁ v_e; ở công suất cho trước F = 2ηP/v_e, nên Isp cao đi kèm lực đẩy thấp.",
+        "Ở cùng Δv = 11 km/s và khối lượng khô 1.000 kg, cần khoảng 11.090 kg nhiên liệu với Isp 450 s, 2.480 kg với 900 s và 490 kg với 2.800 s.",
+        "Từ số liệu bay (1.218 kg, 416 kg xenon, 11,5 km/s), Isp hiệu dụng của Dawn ≈ 2.800 s, nằm trong dải NSTAR 1.950–3.280 s.",
+        "NTP cho Isp ≈ 900 s với lực đẩy lớn nhưng chưa bay; DARPA đã huỷ DRACO (tin ngày 2/7/2025). Động cơ ion bị giới hạn bởi công suất Mặt Trời và không thể phóng từ mặt đất."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>NASA NTRS — In-Flight Operation of the Dawn Ion Propulsion System Through Completion of the Final Orbit Around Dwarf Planet Ceres: <a href=\"https://ntrs.nasa.gov/citations/20210008613\">https://ntrs.nasa.gov/citations/20210008613</a></li><li>NASA/CR-1999-209162 — NSTAR Ion Thrusters and Power Processors: <a href=\"https://ntrs.nasa.gov/citations/20000003023\">https://ntrs.nasa.gov/citations/20000003023</a></li><li>NASA NTRS — Low-Enriched Uranium Nuclear Thermal Propulsion Systems (Houts và cs., 2017): <a href=\"https://ntrs.nasa.gov/citations/20170001462\">https://ntrs.nasa.gov/citations/20170001462</a></li><li>NASA Glenn — NEXT-C Fact Sheet: <a href=\"https://www1.grc.nasa.gov/wp-content/uploads/NEXT-C_FactSheet_11_1_21_rev4.pdf\">https://www1.grc.nasa.gov/wp-content/uploads/NEXT-C_FactSheet_11_1_21_rev4.pdf</a></li><li>SpaceNews — DARPA says decreasing launch costs, new analysis led it to cancel DRACO nuclear propulsion project: <a href=\"https://spacenews.com/darpa-says-decreasing-launch-costs-new-analysis-led-it-to-cancel-draco-nuclear-propulsion-project/\">https://spacenews.com/darpa-says-decreasing-launch-costs-new-analysis-led-it-to-cancel-draco-nuclear-propulsion-project/</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA NTRS — In-Flight Operation of the Dawn Ion Propulsion System Through Completion of the Final Orbit Around Dwarf Planet Ceres",
+      "url": "https://ntrs.nasa.gov/citations/20210008613"
+    },
+    {
+      "label": "NASA/CR-1999-209162 — NSTAR Ion Thrusters and Power Processors",
+      "url": "https://ntrs.nasa.gov/citations/20000003023"
+    },
+    {
+      "label": "NASA NTRS — Low-Enriched Uranium Nuclear Thermal Propulsion Systems (Houts và cs., 2017)",
+      "url": "https://ntrs.nasa.gov/citations/20170001462"
+    },
+    {
+      "label": "NASA Glenn — NEXT-C Fact Sheet",
+      "url": "https://www1.grc.nasa.gov/wp-content/uploads/NEXT-C_FactSheet_11_1_21_rev4.pdf"
+    },
+    {
+      "label": "SpaceNews — DARPA says decreasing launch costs, new analysis led it to cancel DRACO nuclear propulsion project",
+      "url": "https://spacenews.com/darpa-says-decreasing-launch-costs-new-analysis-led-it-to-cancel-draco-nuclear-propulsion-project/"
+    }
+  ],
+  "reviewedAt": "2026-12-11",
+  "wordCount": 1897
+}

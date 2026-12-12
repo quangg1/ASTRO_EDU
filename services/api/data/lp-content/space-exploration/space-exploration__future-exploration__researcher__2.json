@@ -1,0 +1,167 @@
+{
+  "id": "space-exploration__future-exploration__researcher__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Luật viết năm 1967, bầu trời của năm 2026",
+      "html": "<p>Theo mô hình MASTER của ESA, tại mốc 1/2/2026 có khoảng <strong>68.450</strong> vật thể lớn hơn 10 cm trên quỹ đạo (cỡ 11.300 là tải trọng đang hoạt động), <strong>1,5 triệu</strong> mảnh vụn từ 1 đến 10 cm và <strong>230 triệu</strong> mảnh từ 1 mm đến 1 cm. Khung pháp lý cơ bản cho tất cả chúng vẫn là Hiệp ước Không gian Vũ trụ, ký năm 1967, thời chưa có chòm <strong>vệ tinh</strong> (satellite) thương mại nào.</p><p>Bài này tách ba tầng: điều ước (ràng buộc về pháp lý), cam kết chính trị và văn bản mềm, và vật lý quỹ đạo (xác suất va chạm, ngưỡng dây chuyền Kessler). Số liệu về trạng thái pháp lý và quỹ đạo ghi rõ ngày nguồn.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Điều ước nào ràng buộc và nói gì (Hiệp ước Không gian Vũ trụ 1967, các điều ước kèm theo), và Hiệp định Artemis khác chúng ở điểm nào.",
+        "Vai trò của UNOOSA và COPUOS, cùng giới hạn của văn bản mềm.",
+        "Số liệu rác vũ trụ theo báo cáo của ESA năm 2026.",
+        "Tự tính xác suất va chạm P = 1 − e^(−nAvt) và ngưỡng dây chuyền Kessler N_c theo mô hình giản lược."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tầng 1: điều ước đã xác lập",
+      "html": "<p><strong>Hiệp ước Không gian Vũ trụ (OST) 1967</strong> là nền tảng. Các điều khoản chính, theo văn bản đăng trên trang của UNOOSA:</p><ul><li>Điều I: thăm dò và sử dụng vì lợi ích của mọi quốc gia, là “lãnh địa của toàn nhân loại”.</li><li>Điều II: không gian, kể cả Mặt Trăng và thiên thể, không thể bị quốc gia chiếm làm của riêng bằng tuyên bố chủ quyền, sử dụng, chiếm đóng hay cách nào khác.</li><li>Điều IV: cấm đặt vũ khí hạt nhân và vũ khí huỷ diệt hàng loạt trên quỹ đạo, thiên thể hay trong không gian.</li><li>Điều VI: quốc gia chịu trách nhiệm quốc tế cho hoạt động quốc gia, kể cả của thực thể phi chính phủ, vốn phải được quốc gia cho phép và giám sát liên tục.</li><li>Điều VII và VIII: quốc gia phóng hay thuê phóng chịu trách nhiệm bồi thường thiệt hại; quốc gia đăng ký vật thể giữ quyền tài phán và kiểm soát, và quyền sở hữu không mất khi vật thể ở ngoài không gian.</li><li>Điều IX: hợp tác, quan tâm thích đáng tới lợi ích các bên khác, tránh ô nhiễm có hại thiên thể, và tham vấn trước hoạt động có thể gây nhiễu có hại.</li></ul><p>Bốn điều ước kèm theo là Hiệp định Cứu hộ (1968), Công ước Trách nhiệm (1972), Công ước Đăng ký (1975) và Hiệp định Mặt Trăng (1979). UNOOSA là cơ quan biên soạn và phát hành hằng năm bảng trạng thái tham gia của các điều ước này.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Số bên tham gia (UNOOSA, tính đến 1/1/2025)",
+      "html": "<p>Biểu đồ dưới dùng bảng trạng thái của UNOOSA (A/AC.105/C.2/2025/CRP.9/Corr.1, được liên kết từ trang Treaty Status): OST có 116 bên, Hiệp định Cứu hộ 100, Công ước Trách nhiệm 100, Công ước Đăng ký 76, Hiệp định Mặt Trăng 17. Trang đó còn liệt kê hai gia nhập OST sau mốc này là Latvia (23/5/2025) và Malaysia (21/10/2025), nên tổng OST hiện ít nhất khoảng 118 (tôi tự cộng, chưa thấy bảng tổng mới). Kết luận: gần như mọi quốc gia có hoạt động vũ trụ thuộc OST, còn Hiệp định Mặt Trăng chỉ có thiểu số tham gia.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Số bên tham gia các điều ước vũ trụ của LHQ (tính đến 1/1/2025) — UNOOSA",
+      "caption": "Nguồn: UNOOSA, Status of International Agreements relating to activities in outer space as at 1 January 2025 (A/AC.105/C.2/2025/CRP.9/Corr.1). Mỗi cột là số quốc gia phê chuẩn, gia nhập hoặc kế thừa.",
+      "chartData": [
+        {
+          "x": "OST 1967",
+          "y": 116
+        },
+        {
+          "x": "Cứu hộ 1968",
+          "y": 100
+        },
+        {
+          "x": "Trách nhiệm 1972",
+          "y": 100
+        },
+        {
+          "x": "Đăng ký 1975",
+          "y": 76
+        },
+        {
+          "x": "Mặt Trăng 1979",
+          "y": 17
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Tầng 2: Hiệp định Artemis và văn bản mềm",
+      "html": "<p><strong>Hiệp định Artemis</strong> do NASA phối hợp với Bộ Ngoại giao Mỹ khởi xướng năm 2020 cùng bảy nước ký ban đầu (ngày 13/10/2020). Theo trang NASA, Việt Nam là nước thứ <strong>78</strong> ký, ngày 28/10/2026 (số này tăng đều nên hãy kiểm tra lại). Theo chính văn, Hiệp định là một <em>cam kết chính trị</em>, áp dụng cho hoạt động dân sự của các cơ quan vũ trụ dân sự, và nhiều nguyên tắc nhằm triển khai nghĩa vụ vốn có trong OST. Ba điều khoản đáng chú ý:</p><ul><li>Mục 10 (tài nguyên): các bên khẳng định khai thác tài nguyên không tự nó cấu thành chiếm hữu quốc gia theo Điều II OST, và cam kết thông báo Tổng Thư ký LHQ về hoạt động khai thác.</li><li>Mục 11 (tránh xung đột): “vùng an toàn” là khu vực thông báo và phối hợp để tránh nhiễu có hại; vùng này tạm thời, kết thúc khi hoạt động chấm dứt, và phải tôn trọng nguyên tắc tự do tiếp cận.</li><li>Mục 12 (rác): các bên cam kết lập kế hoạch giảm thiểu rác, gồm thụ động hoá và xử lý tàu cuối sứ mệnh.</li></ul><p>Chính văn cũng dẫn Hướng dẫn Bền vững Dài hạn của COPUOS năm 2019 (COPUOS là Ủy ban LHQ về Sử dụng Hòa bình Không gian Vũ trụ) và nói các bên dự định dùng kinh nghiệm để đóng góp vào nỗ lực đa phương về luật tài nguyên, kể cả tại COPUOS. Hướng dẫn kiểu này là <em>văn bản mềm</em>: khuyến nghị, không tự ràng buộc.</p><p>Cần phân biệt <strong>thực tế pháp lý</strong> với <strong>quan điểm</strong>. Việc Mục 10 khẳng định khai thác không phải chiếm hữu là cách diễn giải Điều II của các bên ký, không phải phán quyết quốc tế. Phía ủng hộ coi đó là làm rõ để tư nhân yên tâm đầu tư; phía phê phán cho rằng nó chưa giải quyết câu hỏi chia sẻ lợi ích theo tinh thần Điều I. Câu hỏi này còn mở.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Dấu va chạm của mảnh vụn trên linh kiện Hubble mang về",
+      "imageUrl": "https://images-assets.nasa.gov/image/jsc2010e054445/jsc2010e054445~medium.jpg",
+      "caption": "Thành viên Văn phòng Chương trình Mảnh vụn Quỹ đạo và Cơ sở Va chạm Siêu tốc của NASA ghi lại các hố va chạm trên máy ảnh WFPC-2 của Hubble được đưa về, kiểm tra năm 2009. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Rác vũ trụ: số liệu và các vụ việc",
+      "html": "<p>Báo cáo Môi trường Không gian 2026 của ESA (công bố 14/9/2026, dữ liệu hết năm 2025) ghi nhận hơn 300 lần phóng và 4.000 tải trọng mới trong năm 2025. Trung bình hai thập niên qua có 9,8 vụ vỡ vụn không cố ý mỗi năm. Rủi ro tập trung quanh độ cao trung bình khoảng 850 km, và 96% chỉ số rủi ro gắn với vật thể không hoạt động, nhiều nhất là các tầng tên lửa đã dùng. Chuẩn giảm thiểu của ESA (2023) rút thời hạn thải bỏ ở LEO từ 25 xuống 5 năm và đòi xác suất va chạm tích luỹ với vật lớn hơn 1 cm tới khi rơi dưới 10⁻³; chuẩn này chỉ ràng buộc dự án của ESA.</p><p>Báo cáo liệt kê các vụ vỡ vụn lớn: Fengyun-1C (11/1/2007, 958 kg, ở khoảng 843 đến 863 km); Cosmos-2251 và Iridium 33 (10/2/2009, khoảng 776 đến 791 km); Cosmos-1408 (15/11/2021, 2.180 kg, khoảng 465 đến 490 km, gắn với một vụ thử tên lửa chống vệ tinh).</p><p>ESA nêu rằng nếu ngoại suy hành vi hiện nay, có thể xảy ra chuỗi va chạm trong thế kỷ tới, và ngay cả khi ngừng phóng, va chạm giữa các mảnh đã có vẫn làm quần thể LEO tăng. Ý tưởng này do Donald Kessler đề xuất năm 1978.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Xác suất va chạm trong mô hình vỏ cầu đồng đều",
+      "latex": "\\begin{gathered} P=1-\\mathrm{e}^{-nAvt}\\approx nAvt \\quad (nAvt\\ll 1) \\\\ n=\\dfrac{N}{V},\\qquad V=\\dfrac{4\\pi}{3}\\left[(R+h_2)^{3}-(R+h_1)^{3}\\right] \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ có lời giải: một vệ tinh 10 m² trong vỏ cầu LEO",
+      "html": "<p>n là mật độ (vật/km³), A là tiết diện (km²), v là tốc độ tương đối, t là thời gian. Giả định (bậc độ lớn): gán toàn bộ vật thể của ESA vào lớp vỏ 200 đến 2.000 km (R = 6.371 km), v = 10 km/s, A = 10 m² = 10⁻⁵ km². Thể tích V = (4π/3)[(8.371)³ − (6.571)³] ≈ 1,27 × 10¹² km³.</p><p><strong>Vật lớn hơn 10 cm:</strong> n = 68.450 ÷ 1,27 × 10¹² ≈ 5,4 × 10⁻⁸ vật/km³. Trong một năm (3,156 × 10⁷ s): nAvt = 5,4 × 10⁻⁸ × 10⁻⁵ × 10 × 3,156 × 10⁷ ≈ 1,7 × 10⁻⁴.</p><p><strong>Vật lớn hơn 1 cm</strong> (68.450 + 1,5 triệu ≈ 1,57 × 10⁶): n ≈ 1,24 × 10⁻⁶ vật/km³, cho nAvt ≈ 3,9 × 10⁻³ mỗi năm, tức khoảng 1,9% sau 5 năm. Để đạt chuẩn ESA (≤ 10⁻³ trong 5 năm) thì mật độ cục bộ phải thấp hơn trung bình vỏ cầu khoảng 20 lần (n ≤ 10⁻³ ÷ (10⁻⁵ × 10 × 1,58 × 10⁸) ≈ 6,3 × 10⁻⁸), một gợi ý vì sao quỹ đạo thấp được ưu tiên. Hạn chế: mật độ thực không đều theo độ cao (rủi ro dồn quanh 850 km), v chỉ là giả định, và không phải vật thể nào cũng ở LEO, nên đây chỉ là ước lượng bậc độ lớn.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Ngưỡng dây chuyền Kessler (mô hình giản lược một lớp vỏ)",
+      "latex": "\\begin{gathered} \\dfrac{dN}{dt}=\\dfrac{f\\,\\sigma v}{2V}N^{2}-\\dfrac{N}{\\tau} \\\\ N_{c}=\\dfrac{2V}{f\\,\\sigma v\\,\\tau} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc mô hình và thử với thanh trượt",
+      "html": "<p>N là số vật thể trong lớp vỏ thể tích V. Số cặp là N²/2, mỗi cặp va chạm với tốc độ σv/V (σ là tiết diện va chạm của cặp). Mỗi va chạm tạo f vật thể mới đủ lớn để tiếp tục gây va chạm (bỏ qua việc mất hai vật mẹ). Vật thể mất đi do lực cản khí quyển hay thải bỏ với thời gian đặc trưng τ. Khi N lớn hơn N<sub>c</sub> thì số mới sinh vượt số mất đi và quần thể tự tăng. Đó là tinh thần của mô hình Kessler và Cour-Palais (1978), dù phương trình ở đây là bản giản lược của tôi.</p><p>Ví dụ với lớp vỏ 750 đến 850 km: V ≈ 6,46 × 10¹⁰ km³; chọn <em>giả định minh hoạ</em> σ = 1 m² = 10⁻⁶ km², v = 10 km/s, f = 100. Với τ = 25 năm (7,9 × 10⁸ s): N<sub>c</sub> = 2 × 6,46 × 10¹⁰ ÷ (100 × 10⁻⁶ × 10 × 7,9 × 10⁸) ≈ 1,6 × 10⁵. Với τ = 5 năm, N<sub>c</sub> ≈ 8,2 × 10⁵; với τ = 500 năm, N<sub>c</sub> ≈ 8,2 × 10³. Vì N<sub>c</sub> tỉ lệ nghịch với τ, rút ngắn thời gian tồn tại 5 lần (như chuyển từ quy tắc 25 sang 5 năm) nâng ngưỡng lên 5 lần, nhưng chỉ cho phần quần thể mà ta thải bỏ được. Thanh trượt cho N<sub>c</sub> theo τ.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "N_c = 2V/(fσvτ) với V = 6,46×10¹⁰ km³, f = 100, σ = 1 m², v = 10 km/s; x là τ (năm), f(x) là số vật thể ngưỡng N_c",
+      "sliderMin": 5,
+      "sliderMax": 1000,
+      "sliderStep": 5,
+      "sliderFormula": "2*6.46*Math.pow(10,10)/(100*Math.pow(10,-6)*10*x*3.156*Math.pow(10,7))",
+      "sliderLabel": "τ, thời gian tồn tại đặc trưng",
+      "sliderUnit": "năm"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khoảng trống quản trị",
+      "html": "<p>Ba khoảng trống tiêu biểu, đều là phân tích dựa trên các văn bản đã nêu:</p><ul><li><strong>Ràng buộc yếu về rác.</strong> Chuẩn 5 năm của ESA chỉ ràng buộc dự án ESA; Hiệp định Artemis cam kết lập kế hoạch giảm thiểu nhưng không đặt con số. Tuân thủ phụ thuộc luật và giấy phép quốc gia (Điều VI OST).</li><li><strong>Truy trách nhiệm.</strong> Điều VII OST quy định quốc gia phóng chịu trách nhiệm bồi thường. Với mảnh vụn không xác định được nguồn gốc, việc chỉ ra “vật nào gây hại” và ai phải chịu rất khó.</li><li><strong>Tốc độ chênh nhau.</strong> Báo cáo ESA cho thấy quần thể thay đổi theo năm, trong khi điều ước mất nhiều thập niên. Thoả thuận nhóm nhỏ như Hiệp định Artemis nhanh hơn nhưng chỉ ràng buộc chính trị và phạm vi hẹp hơn.</li></ul><p>Không bên nào ở đây “đúng” tuyệt đối: thoả thuận đa phương có tính chính danh cao hơn, thoả thuận nhóm nhỏ nhanh hơn.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "Thứ nhất, “không gian là vùng vô chủ, ai làm gì cũng được”: không, OST cấm chiếm hữu quốc gia (Điều II), buộc quốc gia chịu trách nhiệm cho cả hoạt động tư nhân (Điều VI) và bồi thường thiệt hại (Điều VII). Thứ hai, “Hiệp định Artemis là điều ước quốc tế hay luật chung”: chính văn ghi là cam kết chính trị cho hoạt động dân sự của các bên ký, không thay thế OST. Thứ ba, “Kessler syndrome là vụ nổ dây chuyền chặn quỹ đạo ngay lập tức”: đó là quá trình tăng dần theo thập niên, và ESA nói tới nguy cơ chuỗi va chạm trong thế kỷ tới."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "OST 1967 (116 bên tại 1/1/2025, ít nhất khoảng 118 sau các gia nhập 2025) là nền tảng ràng buộc: không chiếm hữu, trách nhiệm quốc gia, bồi thường, tránh ô nhiễm có hại; Hiệp định Mặt Trăng chỉ có 17 bên.",
+        "Hiệp định Artemis (78 bên ký đến 28/10/2026) là cam kết chính trị cho hoạt động dân sự, diễn giải Điều II theo hướng khai thác không tự là chiếm hữu; diễn giải này còn tranh luận.",
+        "Hướng dẫn của COPUOS và chuẩn của ESA là văn bản mềm hay chỉ ràng buộc nội bộ, nên giảm thiểu rác phụ thuộc thực thi quốc gia.",
+        "ESA (MASTER, 1/2/2026): 68.450 vật lớn hơn 10 cm, 1,5 triệu vật 1 đến 10 cm; mô hình vỏ cầu cho xác suất va chạm cỡ 10⁻⁴ mỗi năm với vệ tinh 10 m² và vật lớn hơn 10 cm.",
+        "Ngưỡng Kessler N_c ∝ 1/τ trong mô hình giản lược; tham số minh hoạ cần kiểm chứng bằng mô hình đầy đủ."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>UNOOSA — Treaty on Principles Governing the Activities of States in the Exploration and Use of Outer Space (văn bản OST): <a href=\"https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html\">https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html</a></li><li>UNOOSA — Treaty status và thông báo lưu chiểu mới nhất: <a href=\"https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/status/index.html\">https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/status/index.html</a></li><li>NASA — The Artemis Accords (chính văn, ký 13/10/2020): <a href=\"https://www.nasa.gov/wp-content/uploads/2022/11/artemis-accords-signed-13oct2020.pdf\">https://www.nasa.gov/wp-content/uploads/2022/11/artemis-accords-signed-13oct2020.pdf</a></li><li>NASA — Artemis Accords (trang tổng quan, số bên ký): <a href=\"https://www.nasa.gov/artemis-accords/\">https://www.nasa.gov/artemis-accords/</a></li><li>ESA — Space Environment Report 2026: <a href=\"https://www.sdo.esoc.esa.int/environment_report/Space_Environment_Report_I10R1_20260908.pdf\">https://www.sdo.esoc.esa.int/environment_report/Space_Environment_Report_I10R1_20260908.pdf</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "UNOOSA — Treaty on Principles Governing the Activities of States in the Exploration and Use of Outer Space (văn bản OST)",
+      "url": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html"
+    },
+    {
+      "label": "UNOOSA — Treaty status và thông báo lưu chiểu mới nhất",
+      "url": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/status/index.html"
+    },
+    {
+      "label": "NASA — The Artemis Accords (chính văn, ký 13/10/2020)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2022/11/artemis-accords-signed-13oct2020.pdf"
+    },
+    {
+      "label": "NASA — Artemis Accords (trang tổng quan, số bên ký)",
+      "url": "https://www.nasa.gov/artemis-accords/"
+    },
+    {
+      "label": "ESA — Space Environment Report 2026",
+      "url": "https://www.sdo.esoc.esa.int/environment_report/Space_Environment_Report_I10R1_20260908.pdf"
+    }
+  ],
+  "reviewedAt": "2026-12-12",
+  "wordCount": 2131
+}

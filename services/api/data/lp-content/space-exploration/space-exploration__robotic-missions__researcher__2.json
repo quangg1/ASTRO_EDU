@@ -1,0 +1,175 @@
+{
+  "id": "space-exploration__robotic-missions__researcher__2",
+  "sections": [
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Khi thuật toán tìm đường bỏ cuộc",
+      "html": "<p>Từ sol 1096 đến sol 1159 (20/3–24/5/2024), Perseverance đi vào địa hình quá phức tạp mà bộ tự lái AutoNav, với các tham số đã chạy tốt suốt ba năm, không tìm nổi đường: nhiều ngày kết thúc bằng lỗi “NO PATH”. Đội điều hành quay về cách cũ: các nhà lập kế hoạch rover chỉ cho xe đi tới đâu họ còn nhìn thấy an toàn trong ảnh. Kết quả: 35 lần lái trung bình 42,89 m/sol, so với 129,59 m/sol của toàn bộ 143 lần lái AutoNav, tức khoảng một phần ba.</p><p>Con số đó gói gọn giá trị của lập kế hoạch bằng AI trên rover. Bài này không nhắc lại phép chia quãng đường cho tốc độ ánh sáng đã có ở bài về trễ tín hiệu; nó đi vào bên trong: ENav tìm và kiểm tra đường ra sao, bộ lập lịch trên xe sắp xếp hoạt động và năng lượng thế nào, và các phép tính cho biết khi nào việc đó đáng giá.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Bạn sẽ học được",
+      "bullets": [
+        "Phân biệt lập kế hoạch (làm gì), lập lịch (khi nào, với tài nguyên nào) và thực thi, cùng ba tầng quyết định của Perseverance.",
+        "ENav sinh 1.694 đường đi ứng viên và dùng phép kiểm tra an toàn ACE tốn kém ra sao; tính ngân sách thời gian trên bộ xử lý RAD750.",
+        "Bộ lập lịch “ưu tiên trước, không quay lui” và cách ước lượng lợi ích của việc hoàn thành sớm.",
+        "Đọc số liệu quãng đường mỗi sol, và những giới hạn khiến tự chủ chưa thay được người."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Ba tầng quyết định",
+      "html": "<p>Do liên lạc hạn chế, rover phải được giao việc cho một hoặc nhiều sol mỗi lần (một sol dài 24,6597 giờ theo NASA Mars Fact Sheet). Truyền thống, các hoạt động được xếp theo thời gian cố định và dùng thời lượng thận trọng. Một nghiên cứu về các chiến dịch của Curiosity cho thấy các chuỗi lệnh hoàn thành sớm hơn kế hoạch trung bình hơn 20%, để lại thời gian trống và tốn năng lượng giữ xe thức. Thời lượng được đặt dài để chuyện một hoạt động chạy quá giờ và kéo theo hủy hoạt động kế tiếp xảy ra ít hơn 1 trên 100 kế hoạch.</p><p>Vì vậy có ba tầng. Mặt đất chọn mục tiêu, điểm mốc và ràng buộc cho từng sol. Bộ lập lịch trên xe điều chỉnh thời điểm bắt đầu hoạt động theo năng lượng và nhiệt độ thực tế. Trong khi lái, ENav chọn từng đoạn đường. Trước Perseverance, ít tàu bay đã chạy lập kế hoạch tự động: Remote Agent bay khoảng 48 giờ trên Deep Space 1 (1999), còn Autonomous Sciencecraft trên Earth Observing One trở thành hệ thống vận hành chính hơn mười hai năm.</p>"
+    },
+    {
+      "type": "image",
+      "title": "Perseverance nhìn lại vệt bánh sau một chặng tự lái",
+      "imageUrl": "https://images-assets.nasa.gov/image/PIA24741/PIA24741~medium.jpg",
+      "caption": "Perseverance nhìn lại vệt bánh ngày 1/7/2021 (sol 130) sau khi tự lái 109 m, chặng tự lái dài nhất lúc đó. Ảnh chụp bằng Navcam. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+      "imageWidthPct": 70
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "ENav: cây đường đi và phép kiểm tra ACE",
+      "html": "<p>Sao Hỏa là một hành tinh dạng Trái Đất, bề mặt đá và cát với độ dốc, độ nhám thay đổi từng mét, nên rover phải dựng bản đồ địa hình ngay khi lái. Theo Abcouwer và cộng sự (2020), ENav là phần mềm dẫn đường nền trên bề mặt của Perseverance. Cây mặc định gồm 14 lựa chọn quay tại chỗ (kể cả không quay), tiếp theo 11 cung dài 3 m, rồi 11 cung nữa: 14 × 11 × 11 = 1.694 đường, nhìn trước khoảng 6 m. Chi phí cơ sở của một đường là tổng có trọng số của thời gian cơ động (phạt khi đổi hướng lái), các mẫu chi phí ô bản đồ dọc đường (độ nghiêng, độ nhám, thời gian vượt tối thiểu) và ước lượng chi phí tới đích từ thuật toán Dijkstra.</p><p>Các đường xếp hạng tốt nhất được đưa qua ACE (Approximate Clearance Evaluation). ACE tìm độ cao nhỏ nhất và lớn nhất dưới mỗi bánh, giới hạn tư thế xe, góc treo và khoảng hở bụng xe; nếu vượt giới hạn, chi phí là vô hạn. ACE an toàn nhưng đắt: ước tính 10–20 ms mỗi lần gọi trên RAD750.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Chi phí đường đi và ngân sách tính toán của ACE (ENav)",
+      "latex": "\\begin{gathered} C(p)=w_{t}\\,T(p)+w_{c}\\sum_{k}c(\\mathbf{x}_{k})+w_{g}\\,h_{\\mathrm{goal}}(p),\\quad C(p)=\\infty\\ \\text{if ACE fails} \\\\ N_{\\mathrm{paths}}=14\\times 11\\times 11=1694 \\\\ t_{\\mathrm{naive}}=N_{\\mathrm{ACE}}\\,t_{\\mathrm{ACE}}\\approx 22000\\times(0{,}010\\ \\text{to}\\ 0{,}020)\\ \\mathrm{s}=220\\ \\text{to}\\ 440\\ \\mathrm{s}\\approx 3{,}7\\ \\text{to}\\ 7{,}3\\ \\mathrm{min} \\\\ t_{\\mathrm{cycle}}=N_{\\mathrm{ACE}}\\,t_{\\mathrm{ACE}}:\\ 377\\times 0{,}012\\approx 4{,}5\\ \\mathrm{s},\\quad 90\\times 0{,}012\\approx 1{,}1\\ \\mathrm{s} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Đọc phép tính",
+      "html": "<p>T là thời gian cơ động, c là chi phí ô bản đồ tại điểm x<sub>k</sub> dọc đường, h<sub>goal</sub> là chi phí còn lại tới đích, w là các trọng số (bài báo không nêu giá trị). Dòng ba: nếu kiểm tra ACE mọi đường ở bước 25 cm, ACE bị gọi trên 22 nghìn lần, mất hơn 3 phút — chính xác hơn, 3,7 đến 7,3 phút khi nhân với 10–20 ms. Đó là lý do ENav chỉ chạy ACE cho các ứng viên tốt nhất theo thứ tự chi phí. Dòng bốn: mô phỏng của bài báo trung bình cần 377 lần ACE mỗi chu kỳ, ≈ 12 ms × 377 ≈ 4,5 giây; nếu chỉ còn 90 lần, ≈ 1,1 giây. Hiệu 3,4 giây mỗi chu kỳ là ước tính dựa trên thời gian RAD750, không phải đo thật trên phần cứng bay.</p><p>Bài báo coi “nghĩ quá lâu” (overthinking) là hơn 275 lần ACE mỗi chu kỳ, tương đương khoảng 3–4 giây. Để có thang so sánh: ở tốc độ tối đa 152 m/h (NASA), rover cần khoảng 71 giây để lăn hết một cung 3 m, nên ngân sách 3–4 giây chỉ chiếm vài phần trăm thời gian đó. Đây là phép so sánh thô; nó không mô tả đúng cách ENav xen kẽ tính toán với chuyển động.</p>"
+    },
+    {
+      "type": "slider",
+      "title": "Thời gian ACE cho mỗi chu kỳ (giây) nếu mỗi lần gọi mất 12 ms, với x là số lần gọi ACE",
+      "sliderMin": 50,
+      "sliderMax": 2000,
+      "sliderStep": 25,
+      "sliderFormula": "0.012*x",
+      "sliderLabel": "Số lần gọi ACE mỗi chu kỳ",
+      "sliderUnit": "lần"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Học máy hỗ trợ ENav: nghiên cứu, chưa phải bằng chứng bay",
+      "html": "<p>Abcouwer và cộng sự đề xuất hai heuristic xếp hạng đường trước khi chạy ACE. Một là tích chập gradient Sobel với hạt nhân dạng vành theo dấu chân xe; hai là mạng U-Net dự đoán, cho từng ô và 8 hướng cách nhau 45°, xác suất ACE trả chi phí vô hạn. Mạng được huấn luyện trên 12.000 cặp bản đồ độ cao–bản đồ ACE (9.500 huấn luyện, 2.500 kiểm định) với độ chính xác 97,8% và 95,3%. Đường cuối vẫn qua ACE thật.</p><p>Trong mô phỏng địa hình phức tạp (780 lần thử), ENav cơ sở thành công 69,9%, kém hiệu quả đường đi 25,4% và “nghĩ quá lâu” 20,0% số chu kỳ. Heuristic học được cho 72,5%, 20,4% và 7,1%; khi bỏ số lần ACE tối thiểu, nó cần khoảng 90 lần ACE thay vì 377, tức dưới một phần tư. Hạn chế cần nhớ: đây là mô phỏng trên phần cứng không phải máy bay, các tác giả nói so sánh thời gian đo thực không có ý nghĩa, và việc tiết kiệm tính theo số lần ACE. Tôi không xác nhận được phương pháp nào đã được triển khai trên Sao Hỏa.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Bộ lập lịch trên xe: ưu tiên trước, không quay lui",
+      "html": "<p>Gaines và cộng sự (2022) mô tả Onboard Planner của Mars 2020 là bộ lập lịch ưu tiên trước, không quay lui: xét từng hoạt động theo thứ tự ưu tiên, tìm các khoảng thời gian hợp lệ thỏa ràng buộc, kiểm tra yêu cầu nhiệt (làm nóng trước, giữ ấm) và năng lượng (lịch thức/ngủ), nếu đủ thì xếp và không bao giờ xét lại hoạt động đó. Nó phải nhẹ vì dùng chung máy tính bay, và nhờ thực thi linh hoạt nên không phải gọi lại lập lịch mỗi khi thời gian lệch đôi chút. Theo kế hoạch năm 2022, các pha sau gồm hoạt động “mở rộng” (lái tới khi hết thời gian hoặc năng lượng), nhóm lựa chọn và hoạt động tùy chọn.</p><p>Bài báo JPL năm 2025 của Verma và cộng sự cho biết chức năng này, gọi là Simple Planner, bắt đầu dùng từ sol 934 (10/2023), thay hẳn cơ chế Master-Submaster của Curiosity, và mọi hoạt động của nhóm điều hành robot từ đó đều do nó điều khiển. Trong năm đầu, khoảng 10% sản lượng của RTG được tiết kiệm nhờ giảm thời gian thức nhàn rỗi và sưởi ấm; khoảng một nửa được “nhận” thực tế, tức khoảng 5% sản lượng RTG, nhiều hơn gấp đôi năng lượng cho mọi hoạt động lái cùng giai đoạn. Ở các sol 942 và 947, khi hoạt động lấy mẫu gặp lỗi, nó giữ lại khoảng 1.000 Wh (gần 40% mức pin) mỗi kế hoạch và tránh được hai chu kỳ lập kế hoạch khôi phục.</p>"
+    },
+    {
+      "type": "math",
+      "title": "Lợi ích của việc hoàn thành sớm, và so sánh quãng đường mỗi sol",
+      "latex": "\\begin{gathered} \\Delta T \\approx \\varepsilon\\,D,\\quad \\varepsilon\\approx 0{,}2,\\quad \\Delta d = v_{\\mathrm{eff}}\\,\\Delta T \\\\ v_{\\mathrm{eff}}=\\dfrac{22332\\ \\mathrm{m}}{243{,}18\\ \\mathrm{h}}=91{,}83\\ \\mathrm{m\\,h^{-1}} \\\\ D=6\\ \\mathrm{h}:\\ \\Delta T=1{,}2\\ \\mathrm{h},\\quad \\Delta d=91{,}83\\times 1{,}2\\approx 110\\ \\mathrm{m} \\\\ \\dfrac{d_{\\mathrm{auto}}}{d_{\\mathrm{human}}}=\\dfrac{129{,}59}{42{,}89}\\approx 3{,}0,\\quad t_{\\mathrm{auto}}=\\dfrac{129{,}59}{91{,}83}\\approx 1{,}4\\ \\mathrm{h} \\end{gathered}"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Ví dụ có lời giải: từ thời gian rảnh đến mét đường",
+      "html": "<p>D là tổng thời lượng thận trọng của một kế hoạch (giả định minh họa 6 giờ), ε là tỷ lệ hoàn thành sớm (nghiên cứu Curiosity: hơn 20%), v<sub>eff</sub> là tốc độ hiệu dụng của chế độ AVOID ALL: 22.332 m trong 243,18 giờ, tức 91,83 m/h, thấp hơn tốc độ tối đa 152 m/h. Hoàn thành sớm 20% của 6 giờ cho 1,2 giờ trống; nếu dùng hết để lái, thêm khoảng 110 m. Thực tế nhỏ hơn: Simple Planner giúp thêm trung bình vài chục mét mỗi lần lái, tối đa 75 m, và nhờ đó thêm gần 800 m từ 10/2023 đến 9/2024, vì thời gian tiết kiệm không dành hết cho lái và năng lượng còn phải cân đối.</p><p>Dòng cuối của công thức: 129,59 ÷ 42,89 ≈ 3,0 lần; chia cho 91,83 m/h cho thấy một ngày AutoNav điển hình tương ứng khoảng 1,4 giờ lái. Chưa thể kết luận rằng AutoNav “luôn” gấp ba lần người: ở sol 1096–1159 chính AutoNav không tìm được đường. Để đi 1 km mất khoảng 1.000 ÷ 129,59 ≈ 7,7 sol theo mức trung bình AutoNav, hoặc 1.000 ÷ 42,89 ≈ 23 sol theo mức do người lên kế hoạch.</p>"
+    },
+    {
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Quãng đường trung bình mỗi sol (m/sol) theo từng giai đoạn — Verma và cộng sự 2025 (JPL)",
+      "caption": "Nguồn: Verma và cộng sự (2025), Robotic Operations During Perseverance's First Extended Mission, IEEE Aerospace Conference.",
+      "chartData": [
+        {
+          "x": "26 lần lái tới Emerald Lake (4,4 km)",
+          "y": 170
+        },
+        {
+          "x": "143 lần lái AutoNav",
+          "y": 129.59
+        },
+        {
+          "x": "9 lần lái tới Bright Angel",
+          "y": 124.8
+        },
+        {
+          "x": "35 lần lái do người lập kế hoạch (sol 1096–1159)",
+          "y": 42.89
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Vì sao độ trễ chưa phải toàn bộ câu chuyện",
+      "html": "<p>Độ trễ một chiều giữa Trái Đất và Sao Hỏa dao động từ khoảng 3,04 đến 22,32 phút (NASA Mars Fact Sheet), tức nhiều nhất chỉ khoảng 1,5% của một sol (22,32 ÷ 1.479,6 phút). Vì thế một vòng lập kế hoạch mỗi sol hoàn toàn khả thi. Cái không khả thi là điều khiển theo từng cung 3 m: khứ hồi từ 6,08 phút (365 giây) đến 44,64 phút (2.678 giây), trong khi chu kỳ ENav chỉ cỡ 3,5 giây. Vòng có người trong cuộc vì vậy chậm hơn khoảng 104 đến 765 lần. Giới hạn của chiến lược nằm ở số cửa sổ liên lạc, năng lượng mỗi sol và tốc độ ra quyết định, không chỉ ở khoảng cách.</p>"
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "main",
+      "title": "Giới hạn: tham số, kiểm chứng và giải thích được",
+      "html": "<p>Trong các đợt tinh chỉnh tham số, đội giảm khoảng hở yêu cầu dưới bụng xe từ 25 cm xuống 20 cm sau khi xác nhận biên 5 cm thừa, và nâng giới hạn nghiêng tối đa của AutoNav từ 16° lên 24° ở sol 1246, sau lần AutoNav đầu tiên leo dốc liên tục 20° (sol 1244). Với bảng trượt cục bộ, giới hạn trượt phản ứng của AutoNav, trước đây 60%, sẽ có thể lên tới 80%. Nghĩa là “an toàn” ở đây là một biên có thể điều chỉnh theo dữ liệu, kèm rủi ro, không phải hằng số vật lý.</p><p>Việc triển khai phần mềm cũng chậm: Global Localization chạy thử trên Sao Hỏa ở sol 859 (21/7/2023), nhưng bản phần mềm cập nhật cho nó chỉ được triển khai khoảng tám tháng sau vì kiểm chứng tích hợp và cập nhật công cụ mặt đất; JPL cũng phát triển hệ giải thích Crosscheck để người hiểu vì sao bộ lập lịch quyết định như vậy. Với tàu xa hơn, như Europa Lander khái niệm, độ bất định về năng lượng và thời gian còn lớn hơn, đòi hỏi lập kế hoạch theo xác suất và lợi ích.</p>"
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "warning",
+      "title": "Hiểu nhầm thường gặp",
+      "content": "“AI của rover là mạng nơ-ron tự học.” Phần dẫn đường của ENav là tìm kiếm trên cây đường đi cộng kiểm tra hình học xác định (ACE); học máy mới xuất hiện trong nghiên cứu mô phỏng. “Tự chủ nghĩa là không cần người.” Mặt đất vẫn chọn điểm mốc, ràng buộc và độ ưu tiên, và ở sol 1096–1159 người phải lái lại. “Chỉ vì trễ 22 phút nên cần tự chủ.” Độ trễ chỉ khoảng 1,5% một sol; điều quyết định là vòng ra quyết định có người chậm hơn chu kỳ ENav hàng trăm lần."
+    },
+    {
+      "type": "callout",
+      "calloutVariant": "tip",
+      "title": "Khám phá",
+      "content": "Mở Khám phá → Perseverance và Sao Hỏa. Xem khoảng cách giữa Trái Đất và Sao Hỏa thay đổi theo vị trí quỹ đạo, rồi tự tính: ở khoảng cách xa nhất, tín hiệu một chiều mất khoảng 22 phút. Sau đó thử ước lượng cần bao nhiêu sol để rover đi 1 km nếu mỗi sol đi 129,59 m (AutoNav) hoặc 42,89 m (người lập kế hoạch)."
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Tóm tắt",
+      "bullets": [
+        "Ba tầng quyết định: mặt đất chọn việc, bộ lập lịch trên xe chọn thời điểm, ENav chọn đường; mỗi tầng có độ trễ và rủi ro khác nhau.",
+        "ENav xét 1.694 đường ứng viên; ACE tốn 10–20 ms mỗi lần, nên phải chọn ít ứng viên (khoảng 377 lần ACE, ≈ 4,5 giây mỗi chu kỳ trong mô phỏng).",
+        "Bộ lập lịch ưu tiên trước, không quay lui, dùng thời gian và năng lượng dư; Simple Planner từ sol 934 đã tiết kiệm khoảng 10% sản lượng RTG năm đầu.",
+        "143 lần lái AutoNav trung bình 129,59 m/sol; 35 lần lái do người lên kế hoạch ở sol 1096–1159 trung bình 42,89 m/sol.",
+        "Học máy cho ENav mới ở mức nghiên cứu mô phỏng; tham số an toàn, kiểm chứng phần mềm và tính giải thích được vẫn là điểm nghẽn."
+      ]
+    },
+    {
+      "type": "richtext",
+      "sectionLevel": "sub",
+      "title": "Nguồn",
+      "html": "<ul><li>Abcouwer và cộng sự (2020) — Machine Learning Based Path Planning for Improved Rover Navigation, arXiv:2011.06022: <a href=\"https://arxiv.org/abs/2011.06022\">https://arxiv.org/abs/2011.06022</a></li><li>Gaines và cộng sự (2022) — Onboard Planning for the Mars 2020 Perseverance Rover, ASTRA/ESA: <a href=\"https://ai.jpl.nasa.gov/public/documents/papers/M2020-OBP-ASTRA-2022-Final.pdf\">https://ai.jpl.nasa.gov/public/documents/papers/M2020-OBP-ASTRA-2022-Final.pdf</a></li><li>Verma và cộng sự (2025) — Robotic Operations During Perseverance's First Extended Mission, IEEE Aerospace: <a href=\"https://www-robotics.jpl.nasa.gov/media/documents/2025_IEEE_Aero_RO_ops.pdf\">https://www-robotics.jpl.nasa.gov/media/documents/2025_IEEE_Aero_RO_ops.pdf</a></li><li>NASA Science — Perseverance Rover Components: <a href=\"https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/\">https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/</a></li><li>NASA Goddard (NSSDCA) — Mars Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li></ul>"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Abcouwer và cộng sự (2020) — Machine Learning Based Path Planning for Improved Rover Navigation, arXiv:2011.06022",
+      "url": "https://arxiv.org/abs/2011.06022"
+    },
+    {
+      "label": "Gaines và cộng sự (2022) — Onboard Planning for the Mars 2020 Perseverance Rover, ASTRA/ESA",
+      "url": "https://ai.jpl.nasa.gov/public/documents/papers/M2020-OBP-ASTRA-2022-Final.pdf"
+    },
+    {
+      "label": "Verma và cộng sự (2025) — Robotic Operations During Perseverance's First Extended Mission, IEEE Aerospace",
+      "url": "https://www-robotics.jpl.nasa.gov/media/documents/2025_IEEE_Aero_RO_ops.pdf"
+    },
+    {
+      "label": "NASA Science — Perseverance Rover Components",
+      "url": "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/"
+    },
+    {
+      "label": "NASA Goddard (NSSDCA) — Mars Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+    }
+  ],
+  "reviewedAt": "2026-12-12",
+  "wordCount": 2275
+}

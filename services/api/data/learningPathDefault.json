@@ -20096,27 +20096,191 @@
                   {
                     "type": "richtext",
                     "sectionLevel": "main",
-                    "title": "Radiation belts và shielding",
-                    "html": "<p><strong>Sâu · Radiation belts và shielding</strong></p>\n<p>Trong module <em>Khám phá không gian</em>, node <em>Tên lửa &amp; quỹ đạo</em>: Khám phá không gian kết hợp kỹ thuật, vật lý và dữ liệu — từ tàu không người lái đến định hướng con người tới Mặt Trăng và xa hơn.</p>\n<p>Bài này tập trung vào <strong>Radiation belts và shielding</strong>. Hãy đọc chậm, ghi lại khái niệm mới và thử liên hệ với Explore 3D nếu bài có gợi ý thực thể.</p>\n<p>Ở mức Sâu, bạn không cần thuộc mọi công thức — ưu tiên hiểu <em>vì sao</em> nhà khoa học tin vào mô hình và <em>quan sát nào</em> ủng hộ điều đó.</p>\n<h3>Điểm cần nhớ</h3>\n<ul><li>Nắm ý chính: Radiation belts và shielding.</li><li>Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.</li><li>Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.</li><li>Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình.</li></ul>"
-                  },
-                  {
-                    "type": "callout",
-                    "calloutVariant": "tip",
-                    "content": "Mẹo: ghi lại giả định mô hình và nguồn dữ liệu quan sát tương ứng."
+                    "title": "Cùng một vành đai, liều chênh nhau 60 lần",
+                    "html": "<p>Trên đường tới Mặt Trăng, phi hành đoàn Apollo 11 nhận từ vùng bức xạ quanh Trái Đất chỉ khoảng <strong>0,005 rad</strong> ở chặng đi; phi hành đoàn Apollo 14 nhận tới <strong>0,33 rad</strong> ở chặng đi (bảng liều của NASA trong “Working on the Moon”). Hai chuyến cùng cắt qua một cấu trúc, vậy mà liều chênh nhau cỡ 60 lần. Lý do không nằm ở tấm che hay động cơ, mà ở <em>đường bay</em>: vành đai bức xạ không phải một lớp màn đồng đều, mà là vùng có cấu trúc rõ rệt, và việc cắt qua nó ở đâu, trong bao lâu, quyết định gần như toàn bộ liều.</p><p>Bài này đi vào chi tiết hơn các bài trước trong cụm: cấu trúc của <strong>vành đai Van Allen</strong> theo tham số L, vì sao hạt bị bẫy trong <strong>quyển từ</strong>, cách cộng liều dọc một quỹ đạo thật, và cách tính bề dày nhôm hay polyethylene cần để chặn từng loại hạt, kèm những giới hạn của các phép tính đó.</p>"
                   },
                   {
                     "type": "richtext",
                     "sectionLevel": "sub",
-                    "title": "Tóm tắt nhanh",
+                    "title": "Bạn sẽ học được",
                     "bullets": [
-                      "Nắm ý chính: Radiation belts và shielding.",
-                      "Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.",
-                      "Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.",
-                      "Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình."
+                      "Vành đai bức xạ gồm những vùng nào (vành đai trong, khe, vành đai ngoài và “vành đai thứ ba” tạm thời), chứa hạt gì và nằm ở đâu theo tham số L.",
+                      "Cách đổi L thành độ cao, ước lượng bán kính xoáy của hạt bị bẫy và hiểu vì sao hạt không thoát ra được.",
+                      "Cách cộng liều qua vành đai với liều nền ngoài vành đai, kiểm chứng bằng số liệu Apollo.",
+                      "Cách tính bề dày che chắn nhôm hay polyethylene theo quãng chạy của proton và electron, và khi nào phép tính đó đánh giá sai."
                     ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Cấu trúc: hai vành đai, một khe và vành đai thứ ba",
+                    "html": "<p>Vành đai được phát hiện nhờ vệ tinh Explorer 1 (phóng ngày 31/1/1958) và mang tên James Van Allen, người dẫn đầu việc phân tích dữ liệu. NASA mô tả chúng là hai vòng đồng tâm gồm hạt năng lượng cao bao quanh Trái Đất: <strong>vành đai trong</strong> chủ yếu là proton, sinh ra khi tia vũ trụ va chạm với khí quyển; <strong>vành đai ngoài</strong> chủ yếu là electron năng lượng cao bị giữ trong quyển từ.</p><p>Các số đo hiện đại cho bức tranh định lượng hơn. Vành đai trong gồm proton năng lượng cỡ vài chục MeV, ở L dưới 2 (đo trên quỹ đạo thấp bằng thiết bị ARINA và VSPLESK). Vành đai ngoài, trước tháng 3/2013, trải từ L ≈ 3,5 đến khoảng 5,0 với electron cỡ MeV (kênh đo của Van Allen Probes phủ 1,8–6,95 MeV); các electron “hạt giống” 10–200 keV được gia tốc cục bộ nhờ tương tác sóng–hạt. Giữa hai vành đai là <strong>khe</strong> gần như trống.</p><p>Tàu đôi Van Allen Probes, phóng ngày 30/8/2012 vào quỹ đạo chuyển tiếp địa tĩnh, cho thấy bức tranh này còn động hơn nhiều. Chỉ vài ngày sau phóng chúng phát hiện một vành đai thứ ba tạm thời, tồn tại khoảng bốn tuần theo NASA trước khi một sóng xung kích liên hành tinh quét sạch nó. Một “vòng tích trữ” electron nhiều MeV quanh L ≈ 3 vẫn được giữ lại sau đó. Cũng trong dữ liệu này, electron nhiều MeV chưa bao giờ được thấy ở phía trong L ≈ 2,8 (± 0,1); nguyên nhân của “hàng rào” đó vẫn còn được thảo luận, trong đó có giả thuyết liên quan tới sóng vô tuyến tần số rất thấp do con người phát ra.</p>"
+                  },
+                  {
+                    "type": "image",
+                    "title": "Hai vành đai Van Allen và vành đai thứ ba tạm thời",
+                    "imageUrl": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001541/GSFC_20171208_Archive_e001541~small.jpg",
+                    "caption": "Đồ hoạ minh hoạ của NASA: vùng bức xạ màu vàng, khoảng trống giữa các vành đai màu xanh lục; vành đai thứ ba chỉ xuất hiện đôi lúc. Ảnh: NASA/Van Allen Probes/Goddard Space Flight Center (ảnh NASA, phạm vi công cộng).",
+                    "imageWidthPct": 60
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Tham số L và độ cao của đường sức từ",
+                    "html": "<p>Tham số L (McIlwain) gọi tên một “vỏ” đường sức từ bằng khoảng cách tại xích đạo tính theo bán kính Trái Đất R<sub>E</sub>. Trong gần đúng lưỡng cực, đường sức đi qua r = L R<sub>E</sub> trên xích đạo có phương trình r = L R<sub>E</sub> cos²λ (λ là vĩ độ từ), và cường độ từ trường ở xích đạo giảm theo L⁻³. Công thức tiện lợi vì hạt bị bẫy chuyển động dọc theo đường sức và gần như ở yên trên một vỏ L.</p><p>Hãy lấy từ trường lưỡng cực xích đạo bề mặt B<sub>0</sub> ≈ 0,31 gauss và R<sub>E</sub> = 6.371 km (đều là giá trị xấp xỉ chuẩn). Độ cao tại xích đạo là h = (L − 1) R<sub>E</sub>. Ví dụ, điểm viễn địa của Van Allen Probes ở khoảng 5,8 R<sub>E</sub> tính từ tâm Trái Đất, tức độ cao khoảng 4,8 × 6.371 ≈ 30.600 km: xa hơn cả vành đai ngoài.</p>"
+                  },
+                  {
+                    "type": "math",
+                    "title": "Đổi L sang độ cao xích đạo",
+                    "latex": "\\begin{gathered} r = L\\,R_E\\cos^2\\lambda,\\qquad B_{eq}(L)\\approx\\frac{B_0}{L^{3}},\\qquad h_{eq}(L) = (L-1)\\,R_E \\\\ L=1.16\\Rightarrow h\\approx 1\\,000\\ \\text{km};\\quad L=2\\Rightarrow h\\approx 6\\,400\\ \\text{km};\\quad L=3.5\\Rightarrow h\\approx 15\\,900\\ \\text{km};\\quad L=5\\Rightarrow h\\approx 25\\,500\\ \\text{km} \\end{gathered}"
+                  },
+                  {
+                    "type": "slider",
+                    "title": "Độ cao đường sức tại xích đạo h (km) theo tham số L",
+                    "sliderMin": 1,
+                    "sliderMax": 6,
+                    "sliderStep": 0.1,
+                    "sliderFormula": "(x - 1) * 6371",
+                    "sliderLabel": "L (bán kính Trái Đất)",
+                    "sliderUnit": "km"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Vì sao hạt bị bẫy: bán kính xoáy",
+                    "html": "<p>Hạt mang điện trong từ trường quay quanh đường sức với <strong>bán kính xoáy</strong> r<sub>g</sub> = p/(eB), trong đó p là động lượng tương đối tính. Khi r<sub>g</sub> nhỏ hơn nhiều so với kích thước nơi từ trường biến thiên, hạt bị giữ theo đường sức, nảy qua lại giữa hai bán cầu và trôi quanh Trái Đất. Hãy kiểm tra bằng số: động lượng tính từ động năng T và năng lượng nghỉ mc² theo pc = √(T² + 2T·mc²).</p><p>Với proton 50 MeV ở L = 1,5 (B ≈ 9,1 μT): pc ≈ 310 MeV nên r<sub>g</sub> ≈ 114 km, rất nhỏ so với R<sub>E</sub>. Với electron 1 MeV ở L = 4,5 (B ≈ 0,34 μT): pc ≈ 1,42 MeV nên r<sub>g</sub> ≈ 14 km. Cả hai đều “xoáy nhỏ” theo thang Trái Đất, cho nên mô hình lưỡng cực với hạt bám đường sức là hợp lý; nó chỉ sụp đổ khi từ trường bị bóp méo trong bão từ.</p>"
+                  },
+                  {
+                    "type": "math",
+                    "title": "Bán kính xoáy của proton 50 MeV và electron 1 MeV",
+                    "latex": "\\begin{gathered} r_g = \\frac{p}{eB} = \\frac{\\sqrt{T^2+2T\\,mc^2}}{c\\,e\\,B}\\quad\\Rightarrow\\quad r_g\\,[\\text{m}] = \\frac{pc\\,[\\text{eV}]}{c\\,B\\,[\\text{T}]} \\\\ \\text{p},\\ T=50\\ \\text{MeV},\\ L=1.5:\\quad r_g = \\frac{3.10\\times10^{8}}{(3.00\\times10^{8})(9.1\\times10^{-6})}\\approx 1.1\\times10^{5}\\ \\text{m}\\approx 114\\ \\text{km} \\\\ \\text{e}^{-},\\ T=1\\ \\text{MeV},\\ L=4.5:\\quad r_g = \\frac{1.42\\times10^{6}}{(3.00\\times10^{8})(3.4\\times10^{-7})}\\approx 1.4\\times10^{4}\\ \\text{m}\\approx 14\\ \\text{km} \\end{gathered}"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Xuyên qua vành đai: cộng liều dọc quỹ đạo",
+                    "html": "<p>Liều hấp thụ đo bằng rad (1 rad = 0,01 Gy). Trên một chuyến bay, liều nhận được là tổng hai phần: liều tích lũy khi qua vành đai (nhanh, mạnh, phụ thuộc đường bay) cộng liều nền của tia vũ trụ thiên hà ngoài vành đai (chậm, gần như đều theo thời gian). NASA ghi nhận rằng ở mọi chuyến Apollo, phi hành đoàn thoát khỏi vành đai trong khoảng mười giờ sau phóng.</p><p>Số liệu trang “Working on the Moon” (theo Bailey, NASA SP-368) cho liều da trung bình của phi hành đoàn từng chuyến, biểu đồ dưới đây. Trang này viết rằng phần lớn mỗi liều đến từ việc đi qua vành đai; ví dụ tính ngay bên dưới cho thấy tỉ lệ đó thay đổi mạnh theo đường bay. Cũng theo trang này, tốc độ liều ngoài vành đai chỉ khoảng 1,2–1,8 mrad/giờ.</p>"
+                  },
+                  {
+                    "type": "chart",
+                    "chartType": "bar",
+                    "title": "Liều da trung bình của phi hành đoàn Apollo (rad) — NASA, theo Bailey (SP-368)",
+                    "caption": "Nguồn: NASA, “Working on the Moon” (Apollo Lunar Surface Journal), liều da theo Bailey, NASA SP-368; Apollo 14 có số đo thiết bị cá nhân không khớp 1,14 rad.",
+                    "chartData": [
+                      {
+                        "x": "Apollo 8",
+                        "y": 0.16
+                      },
+                      {
+                        "x": "Apollo 10",
+                        "y": 0.48
+                      },
+                      {
+                        "x": "Apollo 11",
+                        "y": 0.18
+                      },
+                      {
+                        "x": "Apollo 12",
+                        "y": 0.58
+                      },
+                      {
+                        "x": "Apollo 13",
+                        "y": 0.24
+                      },
+                      {
+                        "x": "Apollo 14",
+                        "y": 1.14
+                      },
+                      {
+                        "x": "Apollo 15",
+                        "y": 0.3
+                      },
+                      {
+                        "x": "Apollo 16",
+                        "y": 0.51
+                      },
+                      {
+                        "x": "Apollo 17",
+                        "y": 0.55
+                      }
+                    ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Ví dụ có lời giải: dựng lại liều Apollo 12",
+                    "html": "<p>Với Apollo 12, trang NASA liệt kê liều qua vành đai là 0,01 rad ở chặng đi và 0,31 rad ở chặng về (đường về cắt qua vành đai rất dài), tức 0,32 rad. Thời gian giữa lần đọc đầu và cuối ngoài vành đai là 207,6 giờ với tốc độ liều 1,35 mrad/giờ, cho 207,6 × 1,35 ≈ 280 mrad = 0,28 rad. Cộng lại: 0,32 + 0,28 ≈ <strong>0,60 rad</strong>, khớp 0,58 rad của Bailey trong khoảng 4%. Phần vành đai chiếm khoảng 53% tổng liều.</p><p>Làm tương tự với Apollo 11: vành đai chỉ 0,005 rad, còn 148,5 giờ × 1,35 mrad/giờ ≈ 0,20 rad; tổng khoảng 0,21 rad, so với 0,18 rad của Bailey. Lần này vành đai chiếm chưa tới 3% tổng liều. Với Apollo 14, phép cộng (0,33 + 0,01 + 181,6 × 1,38 × 10⁻³) cho khoảng 0,59 rad, khớp các số đọc thiết bị cá nhân 0,63–0,64 rad và không khớp 1,14 rad; chính trang NASA cũng nói các số đọc đó “không nhất quán” với 1,14 rad, nên số này nên xem là chưa chắc chắn.</p>"
+                  },
+                  {
+                    "type": "math",
+                    "title": "Cộng liều: vành đai + nền ngoài vành đai",
+                    "latex": "\\begin{gathered} D_{tot} = D_{out} + D_{in} + \\dot D_{bg}\\,t_{bg} \\\\ \\text{Apollo 12}:\\ 0.01 + 0.31 + (1.35\\times10^{-3}\\ \\text{rad/h})(207.6\\ \\text{h}) \\approx 0.32 + 0.28 = 0.60\\ \\text{rad} \\\\ \\text{Apollo 11}:\\ 0.005 + (1.35\\times10^{-3}\\ \\text{rad/h})(148.5\\ \\text{h}) \\approx 0.005 + 0.20 = 0.21\\ \\text{rad} \\end{gathered}"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Che chắn: quãng chạy của proton và electron",
+                    "html": "<p>Muốn biết một lớp vỏ chặn được hạt nào, người ta dùng <strong>quãng chạy CSDA</strong> (gần đúng làm chậm liên tục), tính bằng g/cm² nên so sánh được các vật liệu; bề dày thật t = quãng chạy ÷ khối lượng riêng ρ. Dữ liệu của NIST (PSTAR cho proton, ESTAR cho electron) với ρ(nhôm) = 2,699 g/cm³ và ρ(polyethylene) = 0,94 g/cm³ cho kết quả như sau.</p><ul><li>Proton 30 MeV: nhôm 1,180 g/cm² (4,4 mm); polyethylene 0,824 g/cm² (8,8 mm).</li><li>Proton 50 MeV: nhôm 2,928 g/cm² (10,8 mm); polyethylene 2,081 g/cm² (22,1 mm).</li><li>Proton 100 MeV: nhôm 10,01 g/cm² (37 mm); polyethylene 7,242 g/cm² (77 mm).</li><li>Electron 1 MeV: nhôm 0,555 g/cm² (2,05 mm); polyethylene 0,416 g/cm² (4,4 mm).</li><li>Electron 5 MeV: nhôm 3,09 g/cm² (11,5 mm); polyethylene 2,46 g/cm² (26 mm).</li></ul><p>Hai nhận xét. Thứ nhất, theo <em>khối lượng trên đơn vị diện tích</em>, polyethylene nhẹ hơn: để dừng proton 50 MeV cần 2,081 g/cm² thay vì 2,928 g/cm², tiết kiệm khoảng 29% (hydro đóng góp nhiều electron trên mỗi đơn vị khối lượng, nên làm hạt mất năng lượng hiệu quả hơn); nhưng nó dày hơn gấp đôi theo mm. Thứ hai, electron nhanh va vào vật liệu nặng sinh ra tia X hãm: tỉ lệ năng lượng chuyển thành bức xạ hãm cho electron 1 MeV là 0,76% ở nhôm và chỉ 0,26% ở polyethylene; ở 5 MeV là 3,7% so với 1,4%. Vì vậy che electron bằng vật liệu nhẹ rồi mới đến lớp nặng là cách làm điển hình.</p>"
+                  },
+                  {
+                    "type": "math",
+                    "title": "Bề dày che chắn từ quãng chạy",
+                    "latex": "\\begin{gathered} t = \\frac{R_{CSDA}}{\\rho},\\qquad R_{CSDA}\\ [\\text{g/cm}^2],\\ \\rho\\ [\\text{g/cm}^3] \\\\ \\text{e}^{-},\\ 1\\ \\text{MeV}:\\ t_{Al}=\\frac{0.5546}{2.699}\\ \\text{cm}\\approx 2.05\\ \\text{mm} \\\\ \\text{p},\\ 50\\ \\text{MeV}:\\ t_{Al}=\\frac{2.928}{2.699}\\ \\text{cm}\\approx 10.8\\ \\text{mm},\\qquad t_{PE}=\\frac{2.081}{0.94}\\ \\text{cm}\\approx 22.1\\ \\text{mm} \\\\ R_{Al}(E)\\approx 2.928\\left(\\frac{E}{50\\ \\text{MeV}}\\right)^{1.77}\\ \\text{g/cm}^2\\quad(10\\text{–}200\\ \\text{MeV}) \\end{gathered}"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Thử với thanh trượt",
+                    "html": "<p>Quãng chạy proton trong nhôm tăng gần như theo E<sup>1,77</sup>: lập luật lũy thừa đi qua điểm 2,928 g/cm² ở 50 MeV sẽ lệch dưới khoảng 2,5% so với bảng NIST trong khoảng 10–200 MeV. Kéo thanh trượt dưới đây để xem bề dày nhôm (mm) tương ứng; đặt 50 rồi 100 để thấy nhân đôi năng lượng làm bề dày tăng khoảng 3,4 lần.</p>"
+                  },
+                  {
+                    "type": "slider",
+                    "title": "Bề dày nhôm (mm) chặn hoàn toàn proton theo năng lượng, gần đúng luật lũy thừa với dữ liệu NIST PSTAR",
+                    "sliderMin": 10,
+                    "sliderMax": 200,
+                    "sliderStep": 5,
+                    "sliderFormula": "10.848 * Math.pow(x / 50, 1.77)",
+                    "sliderLabel": "Năng lượng proton (MeV)",
+                    "sliderUnit": "mm Al"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Giới hạn của phép tính và hướng nghiên cứu hiện nay",
+                    "html": "<p>Quãng chạy CSDA mô tả hạt sơ cấp dừng lại, nhưng bỏ qua phản ứng hạt nhân. Với proton trên vài chục MeV và nhất là tia vũ trụ thiên hà, vật che tạo ra neutron và hạt nhẹ thứ cấp. Báo cáo NASA/TP-2013-217983 nêu rằng ở không gian sâu, thêm nhôm hay polyethylene không giảm đáng kể liều tia vũ trụ thiên hà (che chắn hiệu quả hơn nhiều với hạt Mặt Trời); trong không gian tự do, 20 g/cm² đầu tiên giảm liều tương đương khoảng 45–65% và liều hiệu dụng 25–35%, nhưng với nhôm có cực tiểu quanh 45 g/cm² và không có lợi ích đáng kể hơn nữa. Trên bề mặt Sao Hỏa, liều tương đương tăng 63% khi nhôm dày tới 100 g/cm², trong khi polyethylene giảm hơn một nửa; tác giả cũng lưu ý cực tiểu của liều hiệu dụng có thể chỉ là sai số của mã vận chuyển.</p><p>Về bản thân vành đai, nó thay đổi theo chu kỳ Mặt Trời: ở L = 1,16, dòng proton 30–100 MeV đo bởi ARINA trong cực đại Mặt Trời thấp hơn 5–7 lần so với cực tiểu. Phát hiện vành đai thứ ba và “hàng rào” L ≈ 2,8 cho thấy các mô hình tĩnh luôn cần độ bất định đi kèm; liều tính ở trên chỉ là số trung bình cho một đường bay cụ thể và một thời điểm cụ thể.</p>"
+                  },
+                  {
+                    "type": "callout",
+                    "calloutVariant": "warning",
+                    "title": "Hiểu nhầm thường gặp",
+                    "content": "“Vành đai Van Allen là một lớp vật chất dày đặc.” Không đúng: đó là vùng cực loãng, nguy hiểm vì các hạt có năng lượng cao, không phải vì mật độ. “Đi qua vành đai là chắc chắn nguy hiểm tới tính mạng.” Dữ liệu Apollo cho thấy liều da trung bình cả chuyến chỉ từ 0,16 đến 1,14 rad và phụ thuộc mạnh vào đường bay, nhưng không phải bằng không. “Càng dày, càng nặng thì che càng tốt.” Với tia vũ trụ, thêm nhôm quá khoảng 45 g/cm² không còn lợi và có thể làm liều tương đương tăng lại do hạt thứ cấp; theo khối lượng, vật liệu giàu hydro như polyethylene dừng proton hiệu quả hơn."
+                  },
+                  {
+                    "type": "callout",
+                    "calloutVariant": "tip",
+                    "title": "Khám phá",
+                    "content": "Mở Khám phá → Trái Đất, thu nhỏ camera cho tới khi Trái Đất trở thành hình cầu nhỏ và hãy tưởng tượng vùng bức xạ dạng bánh vòng quanh xích đạo từ: vành đai trong cách bề mặt khoảng một đến vài nghìn km, vành đai ngoài ở xa hơn vài lần bán kính Trái Đất. So sánh với quỹ đạo thấp cỡ 400 km của Trạm Vũ trụ Quốc tế để thấy vì sao tàu Apollo phải xuyên qua vùng này, còn trạm chỉ chạm tới rìa vành đai trong ở vùng dị thường Nam Đại Tây Dương."
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Tóm tắt",
+                    "bullets": [
+                      "Vành đai Van Allen gồm vành đai trong (proton cỡ vài chục MeV, L dưới 2), khe, vành đai ngoài (electron cỡ MeV, L ≈ 3,5–5) và đôi khi một vành đai thứ ba tạm thời; độ cao xích đạo h = (L − 1) R_E.",
+                      "Hạt bị bẫy vì bán kính xoáy nhỏ so với Trái Đất (≈ 114 km cho proton 50 MeV ở L = 1,5; ≈ 14 km cho electron 1 MeV ở L = 4,5).",
+                      "Liều chuyến bay = liều qua vành đai + tốc độ liều nền × thời gian; ở Apollo 12 vành đai chiếm khoảng 53% liều, ở Apollo 11 chưa tới 3%.",
+                      "Bề dày che chắn tính từ quãng chạy: nhôm cần 2,05 mm cho electron 1 MeV và 10,8 mm cho proton 50 MeV; polyethylene nhẹ hơn ~29% theo khối lượng nhưng dày hơn.",
+                      "Phép tính CSDA bỏ qua hạt thứ cấp, nên với tia vũ trụ phải dùng mã vận chuyển; vành đai biến đổi theo hoạt động Mặt Trời nên luôn cần độ bất định."
+                    ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Nguồn",
+                    "html": "<ul><li>Aleksandrin và cs. — Spatial distribution of high-energy protons in the inner radiation belt (arXiv:1612.09497): <a href=\"https://arxiv.org/abs/1612.09497\">https://arxiv.org/abs/1612.09497</a></li><li>Wave–particle interaction effects in the Van Allen belts (bài tổng quan, PMC): <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8550337/\">https://pmc.ncbi.nlm.nih.gov/articles/PMC8550337/</a></li><li>NASA — Apollo Lunar Surface Journal, Working on the Moon: Radiation: <a href=\"https://www.nasa.gov/wp-content/uploads/static/history/alsj/WOTM/WOTM-Radiation.html\">https://www.nasa.gov/wp-content/uploads/static/history/alsj/WOTM/WOTM-Radiation.html</a></li><li>NIST — PSTAR/ESTAR Stopping-Power and Range Tables: <a href=\"https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html\">https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html</a></li><li>NASA/TP-2013-217983 — Radiation Shielding Optimization on Mars: <a href=\"https://spaceradiation.larc.nasa.gov/nasapapers/NASA-TP-2013-217983.pdf\">https://spaceradiation.larc.nasa.gov/nasapapers/NASA-TP-2013-217983.pdf</a></li></ul>"
                   }
                 ],
-                "body": "<p><strong>Sâu · Radiation belts và shielding</strong></p>\n<p>Trong module <em>Khám phá không gian</em>, node <em>Tên lửa &amp; quỹ đạo</em>: Khám phá không gian kết hợp kỹ thuật, vật lý và dữ liệu — từ tàu không người lái đến định hướng con người tới Mặt Trăng và xa hơn.</p>\n<p>Bài này tập trung vào <strong>Radiation belts và shielding</strong>. Hãy đọc chậm, ghi lại khái niệm mới và thử liên hệ với Explore 3D nếu bài có gợi ý thực thể.</p>\n<p>Ở mức Sâu, bạn không cần thuộc mọi công thức — ưu tiên hiểu <em>vì sao</em> nhà khoa học tin vào mô hình và <em>quan sát nào</em> ủng hộ điều đó.</p>\n<h3>Điểm cần nhớ</h3>\n<ul><li>Nắm ý chính: Radiation belts và shielding.</li><li>Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.</li><li>Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.</li><li>Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình.</li></ul>",
+                "body": "<h3>Cùng một vành đai, liều chênh nhau 60 lần</h3>\n<p>Trên đường tới Mặt Trăng, phi hành đoàn Apollo 11 nhận từ vùng bức xạ quanh Trái Đất chỉ khoảng <strong>0,005 rad</strong> ở chặng đi; phi hành đoàn Apollo 14 nhận tới <strong>0,33 rad</strong> ở chặng đi (bảng liều của NASA trong “Working on the Moon”). Hai chuyến cùng cắt qua một cấu trúc, vậy mà liều chênh nhau cỡ 60 lần. Lý do không nằm ở tấm che hay động cơ, mà ở <em>đường bay</em>: vành đai bức xạ không phải một lớp màn đồng đều, mà là vùng có cấu trúc rõ rệt, và việc cắt qua nó ở đâu, trong bao lâu, quyết định gần như toàn bộ liều.</p><p>Bài này đi vào chi tiết hơn các bài trước trong cụm: cấu trúc của <strong>vành đai Van Allen</strong> theo tham số L, vì sao hạt bị bẫy trong <strong>quyển từ</strong>, cách cộng liều dọc một quỹ đạo thật, và cách tính bề dày nhôm hay polyethylene cần để chặn từng loại hạt, kèm những giới hạn của các phép tính đó.</p>\n<h3>Bạn sẽ học được</h3>\n<ul><li>Vành đai bức xạ gồm những vùng nào (vành đai trong, khe, vành đai ngoài và “vành đai thứ ba” tạm thời), chứa hạt gì và nằm ở đâu theo tham số L.</li><li>Cách đổi L thành độ cao, ước lượng bán kính xoáy của hạt bị bẫy và hiểu vì sao hạt không thoát ra được.</li><li>Cách cộng liều qua vành đai với liều nền ngoài vành đai, kiểm chứng bằng số liệu Apollo.</li><li>Cách tính bề dày che chắn nhôm hay polyethylene theo quãng chạy của proton và electron, và khi nào phép tính đó đánh giá sai.</li></ul>\n<h3>Cấu trúc: hai vành đai, một khe và vành đai thứ ba</h3>\n<p>Vành đai được phát hiện nhờ vệ tinh Explorer 1 (phóng ngày 31/1/1958) và mang tên James Van Allen, người dẫn đầu việc phân tích dữ liệu. NASA mô tả chúng là hai vòng đồng tâm gồm hạt năng lượng cao bao quanh Trái Đất: <strong>vành đai trong</strong> chủ yếu là proton, sinh ra khi tia vũ trụ va chạm với khí quyển; <strong>vành đai ngoài</strong> chủ yếu là electron năng lượng cao bị giữ trong quyển từ.</p><p>Các số đo hiện đại cho bức tranh định lượng hơn. Vành đai trong gồm proton năng lượng cỡ vài chục MeV, ở L dưới 2 (đo trên quỹ đạo thấp bằng thiết bị ARINA và VSPLESK). Vành đai ngoài, trước tháng 3/2013, trải từ L ≈ 3,5 đến khoảng 5,0 với electron cỡ MeV (kênh đo của Van Allen Probes phủ 1,8–6,95 MeV); các electron “hạt giống” 10–200 keV được gia tốc cục bộ nhờ tương tác sóng–hạt. Giữa hai vành đai là <strong>khe</strong> gần như trống.</p><p>Tàu đôi Van Allen Probes, phóng ngày 30/8/2012 vào quỹ đạo chuyển tiếp địa tĩnh, cho thấy bức tranh này còn động hơn nhiều. Chỉ vài ngày sau phóng chúng phát hiện một vành đai thứ ba tạm thời, tồn tại khoảng bốn tuần theo NASA trước khi một sóng xung kích liên hành tinh quét sạch nó. Một “vòng tích trữ” electron nhiều MeV quanh L ≈ 3 vẫn được giữ lại sau đó. Cũng trong dữ liệu này, electron nhiều MeV chưa bao giờ được thấy ở phía trong L ≈ 2,8 (± 0,1); nguyên nhân của “hàng rào” đó vẫn còn được thảo luận, trong đó có giả thuyết liên quan tới sóng vô tuyến tần số rất thấp do con người phát ra.</p>\n<h3>Tham số L và độ cao của đường sức từ</h3>\n<p>Tham số L (McIlwain) gọi tên một “vỏ” đường sức từ bằng khoảng cách tại xích đạo tính theo bán kính Trái Đất R<sub>E</sub>. Trong gần đúng lưỡng cực, đường sức đi qua r = L R<sub>E</sub> trên xích đạo có phương trình r = L R<sub>E</sub> cos²λ (λ là vĩ độ từ), và cường độ từ trường ở xích đạo giảm theo L⁻³. Công thức tiện lợi vì hạt bị bẫy chuyển động dọc theo đường sức và gần như ở yên trên một vỏ L.</p><p>Hãy lấy từ trường lưỡng cực xích đạo bề mặt B<sub>0</sub> ≈ 0,31 gauss và R<sub>E</sub> = 6.371 km (đều là giá trị xấp xỉ chuẩn). Độ cao tại xích đạo là h = (L − 1) R<sub>E</sub>. Ví dụ, điểm viễn địa của Van Allen Probes ở khoảng 5,8 R<sub>E</sub> tính từ tâm Trái Đất, tức độ cao khoảng 4,8 × 6.371 ≈ 30.600 km: xa hơn cả vành đai ngoài.</p>\n<h3>Vì sao hạt bị bẫy: bán kính xoáy</h3>\n<p>Hạt mang điện trong từ trường quay quanh đường sức với <strong>bán kính xoáy</strong> r<sub>g</sub> = p/(eB), trong đó p là động lượng tương đối tính. Khi r<sub>g</sub> nhỏ hơn nhiều so với kích thước nơi từ trường biến thiên, hạt bị giữ theo đường sức, nảy qua lại giữa hai bán cầu và trôi quanh Trái Đất. Hãy kiểm tra bằng số: động lượng tính từ động năng T và năng lượng nghỉ mc² theo pc = √(T² + 2T·mc²).</p><p>Với proton 50 MeV ở L = 1,5 (B ≈ 9,1 μT): pc ≈ 310 MeV nên r<sub>g</sub> ≈ 114 km, rất nhỏ so với R<sub>E</sub>. Với electron 1 MeV ở L = 4,5 (B ≈ 0,34 μT): pc ≈ 1,42 MeV nên r<sub>g</sub> ≈ 14 km. Cả hai đều “xoáy nhỏ” theo thang Trái Đất, cho nên mô hình lưỡng cực với hạt bám đường sức là hợp lý; nó chỉ sụp đổ khi từ trường bị bóp méo trong bão từ.</p>\n<h3>Xuyên qua vành đai: cộng liều dọc quỹ đạo</h3>\n<p>Liều hấp thụ đo bằng rad (1 rad = 0,01 Gy). Trên một chuyến bay, liều nhận được là tổng hai phần: liều tích lũy khi qua vành đai (nhanh, mạnh, phụ thuộc đường bay) cộng liều nền của tia vũ trụ thiên hà ngoài vành đai (chậm, gần như đều theo thời gian). NASA ghi nhận rằng ở mọi chuyến Apollo, phi hành đoàn thoát khỏi vành đai trong khoảng mười giờ sau phóng.</p><p>Số liệu trang “Working on the Moon” (theo Bailey, NASA SP-368) cho liều da trung bình của phi hành đoàn từng chuyến, biểu đồ dưới đây. Trang này viết rằng phần lớn mỗi liều đến từ việc đi qua vành đai; ví dụ tính ngay bên dưới cho thấy tỉ lệ đó thay đổi mạnh theo đường bay. Cũng theo trang này, tốc độ liều ngoài vành đai chỉ khoảng 1,2–1,8 mrad/giờ.</p>\n<h3>Ví dụ có lời giải: dựng lại liều Apollo 12</h3>\n<p>Với Apollo 12, trang NASA liệt kê liều qua vành đai là 0,01 rad ở chặng đi và 0,31 rad ở chặng về (đường về cắt qua vành đai rất dài), tức 0,32 rad. Thời gian giữa lần đọc đầu và cuối ngoài vành đai là 207,6 giờ với tốc độ liều 1,35 mrad/giờ, cho 207,6 × 1,35 ≈ 280 mrad = 0,28 rad. Cộng lại: 0,32 + 0,28 ≈ <strong>0,60 rad</strong>, khớp 0,58 rad của Bailey trong khoảng 4%. Phần vành đai chiếm khoảng 53% tổng liều.</p><p>Làm tương tự với Apollo 11: vành đai chỉ 0,005 rad, còn 148,5 giờ × 1,35 mrad/giờ ≈ 0,20 rad; tổng khoảng 0,21 rad, so với 0,18 rad của Bailey. Lần này vành đai chiếm chưa tới 3% tổng liều. Với Apollo 14, phép cộng (0,33 + 0,01 + 181,6 × 1,38 × 10⁻³) cho khoảng 0,59 rad, khớp các số đọc thiết bị cá nhân 0,63–0,64 rad và không khớp 1,14 rad; chính trang NASA cũng nói các số đọc đó “không nhất quán” với 1,14 rad, nên số này nên xem là chưa chắc chắn.</p>\n<h3>Che chắn: quãng chạy của proton và electron</h3>\n<p>Muốn biết một lớp vỏ chặn được hạt nào, người ta dùng <strong>quãng chạy CSDA</strong> (gần đúng làm chậm liên tục), tính bằng g/cm² nên so sánh được các vật liệu; bề dày thật t = quãng chạy ÷ khối lượng riêng ρ. Dữ liệu của NIST (PSTAR cho proton, ESTAR cho electron) với ρ(nhôm) = 2,699 g/cm³ và ρ(polyethylene) = 0,94 g/cm³ cho kết quả như sau.</p><ul><li>Proton 30 MeV: nhôm 1,180 g/cm² (4,4 mm); polyethylene 0,824 g/cm² (8,8 mm).</li><li>Proton 50 MeV: nhôm 2,928 g/cm² (10,8 mm); polyethylene 2,081 g/cm² (22,1 mm).</li><li>Proton 100 MeV: nhôm 10,01 g/cm² (37 mm); polyethylene 7,242 g/cm² (77 mm).</li><li>Electron 1 MeV: nhôm 0,555 g/cm² (2,05 mm); polyethylene 0,416 g/cm² (4,4 mm).</li><li>Electron 5 MeV: nhôm 3,09 g/cm² (11,5 mm); polyethylene 2,46 g/cm² (26 mm).</li></ul><p>Hai nhận xét. Thứ nhất, theo <em>khối lượng trên đơn vị diện tích</em>, polyethylene nhẹ hơn: để dừng proton 50 MeV cần 2,081 g/cm² thay vì 2,928 g/cm², tiết kiệm khoảng 29% (hydro đóng góp nhiều electron trên mỗi đơn vị khối lượng, nên làm hạt mất năng lượng hiệu quả hơn); nhưng nó dày hơn gấp đôi theo mm. Thứ hai, electron nhanh va vào vật liệu nặng sinh ra tia X hãm: tỉ lệ năng lượng chuyển thành bức xạ hãm cho electron 1 MeV là 0,76% ở nhôm và chỉ 0,26% ở polyethylene; ở 5 MeV là 3,7% so với 1,4%. Vì vậy che electron bằng vật liệu nhẹ rồi mới đến lớp nặng là cách làm điển hình.</p>\n<h3>Thử với thanh trượt</h3>\n<p>Quãng chạy proton trong nhôm tăng gần như theo E<sup>1,77</sup>: lập luật lũy thừa đi qua điểm 2,928 g/cm² ở 50 MeV sẽ lệch dưới khoảng 2,5% so với bảng NIST trong khoảng 10–200 MeV. Kéo thanh trượt dưới đây để xem bề dày nhôm (mm) tương ứng; đặt 50 rồi 100 để thấy nhân đôi năng lượng làm bề dày tăng khoảng 3,4 lần.</p>\n<h3>Giới hạn của phép tính và hướng nghiên cứu hiện nay</h3>\n<p>Quãng chạy CSDA mô tả hạt sơ cấp dừng lại, nhưng bỏ qua phản ứng hạt nhân. Với proton trên vài chục MeV và nhất là tia vũ trụ thiên hà, vật che tạo ra neutron và hạt nhẹ thứ cấp. Báo cáo NASA/TP-2013-217983 nêu rằng ở không gian sâu, thêm nhôm hay polyethylene không giảm đáng kể liều tia vũ trụ thiên hà (che chắn hiệu quả hơn nhiều với hạt Mặt Trời); trong không gian tự do, 20 g/cm² đầu tiên giảm liều tương đương khoảng 45–65% và liều hiệu dụng 25–35%, nhưng với nhôm có cực tiểu quanh 45 g/cm² và không có lợi ích đáng kể hơn nữa. Trên bề mặt Sao Hỏa, liều tương đương tăng 63% khi nhôm dày tới 100 g/cm², trong khi polyethylene giảm hơn một nửa; tác giả cũng lưu ý cực tiểu của liều hiệu dụng có thể chỉ là sai số của mã vận chuyển.</p><p>Về bản thân vành đai, nó thay đổi theo chu kỳ Mặt Trời: ở L = 1,16, dòng proton 30–100 MeV đo bởi ARINA trong cực đại Mặt Trời thấp hơn 5–7 lần so với cực tiểu. Phát hiện vành đai thứ ba và “hàng rào” L ≈ 2,8 cho thấy các mô hình tĩnh luôn cần độ bất định đi kèm; liều tính ở trên chỉ là số trung bình cho một đường bay cụ thể và một thời điểm cụ thể.</p>\n<blockquote><strong>Hiểu nhầm thường gặp</strong> “Vành đai Van Allen là một lớp vật chất dày đặc.” Không đúng: đó là vùng cực loãng, nguy hiểm vì các hạt có năng lượng cao, không phải vì mật độ. “Đi qua vành đai là chắc chắn nguy hiểm tới tính mạng.” Dữ liệu Apollo cho thấy liều da trung bình cả chuyến chỉ từ 0,16 đến 1,14 rad và phụ thuộc mạnh vào đường bay, nhưng không phải bằng không. “Càng dày, càng nặng thì che càng tốt.” Với tia vũ trụ, thêm nhôm quá khoảng 45 g/cm² không còn lợi và có thể làm liều tương đương tăng lại do hạt thứ cấp; theo khối lượng, vật liệu giàu hydro như polyethylene dừng proton hiệu quả hơn.</blockquote>\n<blockquote><strong>Khám phá</strong> Mở Khám phá → Trái Đất, thu nhỏ camera cho tới khi Trái Đất trở thành hình cầu nhỏ và hãy tưởng tượng vùng bức xạ dạng bánh vòng quanh xích đạo từ: vành đai trong cách bề mặt khoảng một đến vài nghìn km, vành đai ngoài ở xa hơn vài lần bán kính Trái Đất. So sánh với quỹ đạo thấp cỡ 400 km của Trạm Vũ trụ Quốc tế để thấy vì sao tàu Apollo phải xuyên qua vùng này, còn trạm chỉ chạm tới rìa vành đai trong ở vùng dị thường Nam Đại Tây Dương.</blockquote>\n<h3>Tóm tắt</h3>\n<ul><li>Vành đai Van Allen gồm vành đai trong (proton cỡ vài chục MeV, L dưới 2), khe, vành đai ngoài (electron cỡ MeV, L ≈ 3,5–5) và đôi khi một vành đai thứ ba tạm thời; độ cao xích đạo h = (L − 1) R_E.</li><li>Hạt bị bẫy vì bán kính xoáy nhỏ so với Trái Đất (≈ 114 km cho proton 50 MeV ở L = 1,5; ≈ 14 km cho electron 1 MeV ở L = 4,5).</li><li>Liều chuyến bay = liều qua vành đai + tốc độ liều nền × thời gian; ở Apollo 12 vành đai chiếm khoảng 53% liều, ở Apollo 11 chưa tới 3%.</li><li>Bề dày che chắn tính từ quãng chạy: nhôm cần 2,05 mm cho electron 1 MeV và 10,8 mm cho proton 50 MeV; polyethylene nhẹ hơn ~29% theo khối lượng nhưng dày hơn.</li><li>Phép tính CSDA bỏ qua hạt thứ cấp, nên với tia vũ trụ phải dùng mã vận chuyển; vành đai biến đổi theo hoạt động Mặt Trời nên luôn cần độ bất định.</li></ul>\n<h3>Nguồn</h3>\n<ul><li>Aleksandrin và cs. — Spatial distribution of high-energy protons in the inner radiation belt (arXiv:1612.09497): <a href=\"https://arxiv.org/abs/1612.09497\">https://arxiv.org/abs/1612.09497</a></li><li>Wave–particle interaction effects in the Van Allen belts (bài tổng quan, PMC): <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8550337/\">https://pmc.ncbi.nlm.nih.gov/articles/PMC8550337/</a></li><li>NASA — Apollo Lunar Surface Journal, Working on the Moon: Radiation: <a href=\"https://www.nasa.gov/wp-content/uploads/static/history/alsj/WOTM/WOTM-Radiation.html\">https://www.nasa.gov/wp-content/uploads/static/history/alsj/WOTM/WOTM-Radiation.html</a></li><li>NIST — PSTAR/ESTAR Stopping-Power and Range Tables: <a href=\"https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html\">https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html</a></li><li>NASA/TP-2013-217983 — Radiation Shielding Optimization on Mars: <a href=\"https://spaceradiation.larc.nasa.gov/nasapapers/NASA-TP-2013-217983.pdf\">https://spaceradiation.larc.nasa.gov/nasapapers/NASA-TP-2013-217983.pdf</a></li></ul>",
                 "sceneContext": {
                   "primaryEntityId": "planet-earth",
                   "entityIds": [
@@ -20136,27 +20300,178 @@
                   {
                     "type": "richtext",
                     "sectionLevel": "main",
-                    "title": "In-space propulsion (ion, nuclear)",
-                    "html": "<p><strong>Sâu · In-space propulsion (ion, nuclear)</strong></p>\n<p>Trong module <em>Khám phá không gian</em>, node <em>Tên lửa &amp; quỹ đạo</em>: Khám phá không gian kết hợp kỹ thuật, vật lý và dữ liệu — từ tàu không người lái đến định hướng con người tới Mặt Trăng và xa hơn.</p>\n<p>Bài này tập trung vào <strong>In-space propulsion (ion, nuclear)</strong>. Hãy đọc chậm, ghi lại khái niệm mới và thử liên hệ với Explore 3D nếu bài có gợi ý thực thể.</p>\n<p>Ở mức Sâu, bạn không cần thuộc mọi công thức — ưu tiên hiểu <em>vì sao</em> nhà khoa học tin vào mô hình và <em>quan sát nào</em> ủng hộ điều đó.</p>\n<h3>Điểm cần nhớ</h3>\n<ul><li>Nắm ý chính: In-space propulsion (ion, nuclear).</li><li>Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.</li><li>Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.</li><li>Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình.</li></ul>"
-                  },
-                  {
-                    "type": "callout",
-                    "calloutVariant": "tip",
-                    "content": "Mẹo: ghi lại giả định mô hình và nguồn dữ liệu quan sát tương ứng."
+                    "title": "Một tàu 1,2 tấn, 416 kg xenon và 11,5 km/s",
+                    "html": "<p>Ngày 27/9/2007, tên lửa Delta II đưa tàu Dawn nặng 1.218 kg vào quỹ đạo thoát khỏi Trái Đất. Đến tháng 6/2018, sau khoảng 51.250 giờ vận hành, hệ đẩy ion của nó đã tiêu thụ chừng 416 kg xenon và cộng thêm gần <strong>11,5 km/s</strong> vào vận tốc con tàu, mức mà tài liệu của NASA gọi là kỷ lục cho một hệ đẩy trên tàu. Trong khi đó, tại mỗi thời điểm lực đẩy chỉ cỡ chín mươi mili-niutơn, bằng trọng lượng của một vật nặng khoảng 9 gam.</p><p>Làm sao một lực yếu như vậy đưa được tàu tới Vesta rồi tới Ceres? Câu trả lời nằm ở một đại lượng mà bài trước về phương trình tên lửa chỉ mới chạm tới: <strong>xung lực riêng</strong> Isp. Bài này đo bằng số xem động cơ ion và động cơ nhiệt hạt nhân khác động cơ hoá học ở đâu, kể cả những đánh đổi mà Isp cao phải trả.</p>"
                   },
                   {
                     "type": "richtext",
                     "sectionLevel": "sub",
-                    "title": "Tóm tắt nhanh",
+                    "title": "Bạn sẽ học được",
                     "bullets": [
-                      "Nắm ý chính: In-space propulsion (ion, nuclear).",
-                      "Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.",
-                      "Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.",
-                      "Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình."
+                      "Quan hệ giữa lực đẩy, lưu lượng khối lượng, vận tốc xả, Isp và hiệu suất, và cách động cơ ion gia tốc xenon bằng điện trường.",
+                      "Dùng phương trình Tsiolkovsky để so sánh lượng nhiên liệu cần cho cùng một Δv ở các mức Isp khác nhau (hoá học, nhiệt hạt nhân, ion).",
+                      "Dựng lại Isp hiệu dụng của Dawn từ số liệu bay thật và kiểm tra nó có nằm trong dải thiết kế hay không.",
+                      "Hiểu vì sao Isp cao đi kèm lực đẩy thấp, giới hạn công suất, và hiện trạng động cơ nhiệt hạt nhân đến cuối năm 2026."
                     ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Xung lực riêng: đổi nhiên liệu lấy vận tốc",
+                    "html": "<p>Mọi động cơ phản lực đều theo <strong>định luật 3 Newton về chuyển động</strong>: đẩy khối lượng ra phía sau với vận tốc xả v<sub>e</sub> và lưu lượng ṁ (kg/s), thì tàu nhận lực đẩy F = ṁ v<sub>e</sub>. Isp định nghĩa là v<sub>e</sub> chia cho g₀ = 9,80665 m/s², đo bằng giây. Isp càng cao thì mỗi kilôgam nhiên liệu cộng nhiều Δv hơn.</p><ul><li>Hoá học tiên tiến: cỡ 450 s. NASA mô tả nhiệt hạt nhân thế hệ đầu, trên 900 s, là “gần gấp đôi” mức này.</li><li>Nhiệt hạt nhân thế hệ đầu (khái niệm): trên 900 s.</li><li>Động cơ ion NSTAR (Deep Space 1, Dawn): 1.950 s ở 0,49 kW đến 3.280 s ở 2,31 kW.</li><li>Động cơ ion NEXT: tối đa 4.220 s, hiệu suất thruster tối đa 70%, lực đẩy 25–235 mN. NASA nói vận tốc xả của loại này gấp hơn mười lần động cơ hoá học.</li></ul><p>Từ định nghĩa, công suất dòng phụt là P<sub>jet</sub> = ½ ṁ v<sub>e</sub>² = ½ F v<sub>e</sub>. Nếu hiệu suất chuyển điện thành dòng phụt là η thì F = 2ηP/v<sub>e</sub>: với công suất cho trước, lực đẩy tỉ lệ nghịch với vận tốc xả. Đây là đánh đổi cơ bản của động cơ điện.</p>"
+                  },
+                  {
+                    "type": "image",
+                    "title": "Động cơ ion xenon thử trong buồng chân không",
+                    "imageUrl": "https://images-assets.nasa.gov/image/PIA04238/PIA04238~medium.jpg",
+                    "caption": "Nguyên mẫu động cơ ion xenon cùng loại với động cơ của Deep Space 1, chụp qua cửa sổ buồng chân không tại JPL; ánh sáng xanh nhạt phát ra từ các nguyên tử mang điện bay ra. Theo ghi chú của NASA, ion phụt ra ở trên 110.000 km/h với lực đẩy chỉ 90 mN. Ảnh: NASA/JPL (ảnh NASA, phạm vi công cộng).",
+                    "imageWidthPct": 60
+                  },
+                  {
+                    "type": "math",
+                    "title": "Lực đẩy, Isp, hiệu suất: kiểm tra với NSTAR ở 2,31 kW",
+                    "latex": "\\begin{gathered} F=\\dot m\\,v_e,\\qquad I_{sp}=\\frac{v_e}{g_0},\\qquad P_{jet}=\\tfrac12\\dot m\\,v_e^{2}=\\tfrac12 F\\,v_e,\\qquad \\eta=\\frac{P_{jet}}{P_{in}}\\ \\Rightarrow\\ F=\\frac{2\\eta P_{in}}{v_e} \\\\ v_e = 3280\\times 9.80665 \\approx 32\\,170\\ \\text{m/s},\\quad \\dot m=\\frac{F}{v_e}=\\frac{0.092}{32\\,170}\\approx 2.86\\ \\text{mg/s} \\\\ P_{jet}=\\tfrac12(0.092)(32\\,170)\\approx 1\\,480\\ \\text{W},\\quad \\eta=\\frac{1\\,480}{2\\,310}\\approx 0.64 \\end{gathered}"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Ion được gia tốc thế nào",
+                    "html": "<p>Động cơ ion ion hoá nguyên tử xenon, rồi dùng điện trường giữa hai lưới để đẩy các <strong>ion</strong> mang điện dương ra ngoài; một thiết bị trung hoà phun electron để chùm không tích điện và tàu không bị tích điện ngược. Điện thế lưới của NSTAR là khoảng 1.100 V ở mức công suất cao. Một ion Xe⁺ (khối lượng 131,29 u) đi qua 1.100 V thu năng lượng qV, vận tốc lý tưởng v = √(2qV/m). Kết quả khoảng 40,2 km/s, tương ứng Isp lý tưởng ≈ 4.100 s; vận tốc hiệu dụng theo bảng thông số 32,2 km/s, bằng khoảng 80% giá trị đó. Phần hụt thường được giải thích bởi việc không phải xenon nào cũng được ion hoá (một phần thoát ra như khí trung hoà, chậm) và chùm tia loe nhẹ nên không phải ion nào cũng bay đúng dọc trục.</p>"
+                  },
+                  {
+                    "type": "math",
+                    "title": "Vận tốc lý tưởng của ion Xe⁺ qua 1.100 V",
+                    "latex": "\\begin{gathered} v=\\sqrt{\\frac{2qV}{m_{Xe}}}=\\sqrt{\\frac{2(1.602\\times10^{-19})(1100)}{2.180\\times10^{-25}}}\\approx 4.02\\times10^{4}\\ \\text{m/s} \\\\ \\frac{v_e}{v}=\\frac{32.2}{40.2}\\approx 0.80 \\end{gathered}"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Isp đổi theo công suất: bảng điều tiết NSTAR",
+                    "html": "<p>Động cơ ion có thể điều tiết. Báo cáo NASA/CR-1999-209162 liệt kê yêu cầu hiệu năng của thruster NSTAR ở năm mức công suất đầu vào 0,49; 1,00; 1,48; 2,06 và 2,31 kW. Lực đẩy tương ứng 19,5; 40; 58; 83 và 92 mN, hiệu suất 0,38 đến 0,64. Isp (giây) thay đổi như biểu đồ dưới đây: lưu ý đơn vị trục tung là giây, trục hoành là công suất điện vào thruster tính bằng kW.</p>"
+                  },
+                  {
+                    "type": "chart",
+                    "chartType": "line",
+                    "title": "Isp (s) của thruster NSTAR theo công suất đầu vào (kW) — NASA/CR-1999-209162, yêu cầu thiết kế",
+                    "caption": "Nguồn: Bond và Christensen, NSTAR Ion Thrusters and Power Processors, NASA/CR-1999-209162, bảng yêu cầu điều tiết hiệu năng.",
+                    "chartData": [
+                      {
+                        "x": 0.49,
+                        "y": 1950
+                      },
+                      {
+                        "x": 1,
+                        "y": 2700
+                      },
+                      {
+                        "x": 1.48,
+                        "y": 3180
+                      },
+                      {
+                        "x": 2.06,
+                        "y": 3190
+                      },
+                      {
+                        "x": 2.31,
+                        "y": 3280
+                      }
+                    ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Phương trình Tsiolkovsky với các Isp khác nhau",
+                    "html": "<p>Với Δv = v<sub>e</sub> ln(m₀/m<sub>f</sub>), khối lượng nhiên liệu cần cho một Δv cho trước và khối lượng khô m<sub>f</sub> là m<sub>p</sub> = m<sub>f</sub>(e^(Δv/v<sub>e</sub>) − 1). Hãy lấy Δv = 11 km/s (cỡ mức Dawn đã làm) và m<sub>f</sub> = 1.000 kg. Với Isp 450 s (v<sub>e</sub> = 4,41 km/s), tỉ số khối lượng là e^2,49 ≈ 12,1: cần khoảng 11.100 kg nhiên liệu, tức 92% khối lượng ban đầu. Với 900 s (nhiệt hạt nhân) tỉ số còn 3,48: nhiên liệu khoảng 2.480 kg. Với Isp hiệu dụng 2.800 s (ion, giống Dawn) tỉ số chỉ 1,49: nhiên liệu khoảng 490 kg. Ở 4.220 s (NEXT) là khoảng 304 kg.</p><p>Ngược lại, tăng Isp từ 450 lên 900 s đã giảm nhiên liệu đi gần 4,5 lần, nhưng tăng thêm từ 2.800 lên 4.220 s chỉ tiết kiệm thêm khoảng 190 kg trong ví dụ này. Đó là quy luật lợi suất giảm dần của hàm mũ.</p>"
+                  },
+                  {
+                    "type": "math",
+                    "title": "Nhiên liệu cần cho Δv = 11 km/s và khối lượng khô 1.000 kg",
+                    "latex": "\\begin{gathered} m_p=m_f\\left(e^{\\Delta v/(I_{sp}g_0)}-1\\right),\\qquad \\frac{m_p}{m_0}=1-e^{-\\Delta v/(I_{sp}g_0)} \\\\ 450\\ \\text{s}:\\ m_p\\approx 11\\,090\\ \\text{kg}\\ (91.7\\%);\\qquad 900\\ \\text{s}:\\ m_p\\approx 2\\,480\\ \\text{kg}\\ (71.2\\%) \\\\ 2800\\ \\text{s}:\\ m_p\\approx 490\\ \\text{kg}\\ (33.0\\%);\\qquad 4220\\ \\text{s}:\\ m_p\\approx 304\\ \\text{kg}\\ (23.3\\%) \\end{gathered}"
+                  },
+                  {
+                    "type": "slider",
+                    "title": "Phần trăm khối lượng ban đầu là nhiên liệu để đạt Δv = 11 km/s, theo Isp",
+                    "sliderMin": 200,
+                    "sliderMax": 4500,
+                    "sliderStep": 50,
+                    "sliderFormula": "100 * (1 - Math.pow(2.718281828459045, -11000 / (x * 9.80665)))",
+                    "sliderLabel": "Isp (s)",
+                    "sliderUnit": "%"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Ví dụ có lời giải: Isp hiệu dụng của Dawn",
+                    "html": "<p>Số liệu bay của Dawn (đến tháng 6/2018): khối lượng 1.218 kg lúc rời Trái Đất, 416 kg xenon đã dùng, Δv do hệ ion tạo ra gần 11,5 km/s (chưa tính 2,6 km/s mà lực hấp dẫn Sao Hỏa cộng thêm vào tháng 2/2009). Bỏ qua phần hydrazine đã dùng, khối lượng cuối là 1.218 − 416 = 802 kg; ln(1.218/802) ≈ 0,418. Từ Δv = v<sub>e</sub> ln(m₀/m<sub>f</sub>) suy ra v<sub>e</sub> ≈ 11.500/0,418 ≈ 27,5 km/s, tức Isp hiệu dụng ≈ <strong>2.800 s</strong>. Con số này nằm giữa 1.950 và 3.280 s của NSTAR, đúng như mong đợi cho một động cơ vừa chạy hết công suất ở gần Mặt Trời vừa phải hạ công suất khi ra xa.</p><p>Kiểm tra thêm. Tổng xung lượng là v<sub>e</sub> × 416 kg ≈ 1,14 × 10⁷ N·s; chia cho 51.250 giờ (≈ 1,85 × 10⁸ s) được lực đẩy trung bình khoảng 62 mN, thấp hơn mức 92 mN tối đa như hợp lý khi đã có lúc động cơ chạy công suất thấp. Gia tốc trung bình là 11.500 m/s ÷ 1,85 × 10⁸ s ≈ 6,2 × 10⁻⁵ m/s²: để tăng từ 0 lên 100 km/h tàu cần khoảng 5 ngày. Với 5,85 năm thực sự bật máy, đó là lý do chuyến đi mất nhiều năm.</p>"
+                  },
+                  {
+                    "type": "math",
+                    "title": "Isp hiệu dụng của Dawn từ số liệu NASA",
+                    "latex": "\\begin{gathered} m_f=1218-416=802\\ \\text{kg},\\qquad \\ln\\frac{1218}{802}\\approx 0.418 \\\\ v_e=\\frac{\\Delta v}{\\ln(m_0/m_f)}=\\frac{11\\,500}{0.418}\\approx 27\\,500\\ \\text{m/s},\\qquad I_{sp,eff}=\\frac{v_e}{g_0}\\approx 2\\,800\\ \\text{s} \\\\ \\bar F\\approx\\frac{v_e\\,m_{Xe}}{t}=\\frac{(27\\,500)(416)}{1.85\\times10^{8}}\\approx 0.062\\ \\text{N} \\end{gathered}"
+                  },
+                  {
+                    "type": "slider",
+                    "title": "Δv (km/s) cho tỉ số khối lượng của Dawn (1.218/802 kg), theo Isp",
+                    "sliderMin": 300,
+                    "sliderMax": 3500,
+                    "sliderStep": 50,
+                    "sliderFormula": "x * 9.80665 * Math.log(1218 / 802) / 1000",
+                    "sliderLabel": "Isp (s)",
+                    "sliderUnit": "km/s"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Động cơ nhiệt hạt nhân: cùng tên lửa, nhiệt khác nguồn",
+                    "html": "<p>Động cơ nhiệt hạt nhân (NTP) không đốt nhiên liệu. Lò phản ứng nung hiđrô lỏng rồi cho giãn qua vòi phun. Vận tốc xả tỉ lệ với căn bậc hai của T/M (nhiệt độ chia khối lượng phân tử): với cùng nhiệt độ, hiđrô M ≈ 2 so với hơi nước M ≈ 18 cho vận tốc xả gấp √(18/2) = 3 lần. Hiđrô vì thế là chất đẩy lý tưởng cho NTP. Báo cáo của NASA (Houts và cs., 2017) nêu một hệ NTP thế hệ đầu có thể cho lực đẩy cao ở Isp trên 900 s, khoảng gấp đôi động cơ hoá học tiên tiến; chương trình Rover/NERVA đã thử nghiệm mặt đất từ thập niên 1960 nhưng chưa có bản nào bay.</p><p>So với động cơ ion, NTP có hai đặc điểm trái ngược. Isp thấp hơn nhiều (900 so với khoảng 3.000 s), nhưng lực đẩy cao hơn rất nhiều, nên Δv đạt được trong thời gian ngắn, phù hợp tàu có người cần rút ngắn thời gian bay (báo cáo nêu lợi ích về thời gian hành trình, khối lượng tải và cửa sổ phóng rộng hơn cho các chuyến đi Sao Hỏa). Về hiện trạng: NASA và DARPA từng hợp tác trong dự án DRACO để bay thử một động cơ NTP, nhưng DARPA đã huỷ dự án (tin ngày 2/7/2025) và nêu lý do chi phí phóng giảm cùng phân tích mới; theo những nguồn đã dẫn, đến nay chưa có động cơ NTP nào bay trong không gian.</p>"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Giới hạn: công suất và lực đẩy thấp",
+                    "html": "<p>Động cơ ion không thể phóng một tàu từ mặt đất, vì lực đẩy cỡ chín mươi mili-niutơn nhỏ hơn rất xa trọng lượng của tàu; nó chỉ hiệu quả khi đã ở trong không gian và có thể đẩy liên tục hàng năm. Năng lượng cho nó đến từ tấm pin Mặt Trời, nên công suất giảm theo 1/r² khi tàu ra xa. Hãy kéo thanh trượt để xem còn bao nhiêu phần trăm so với ở 1 AU. Ở cỡ 2,5 AU (khoảng nơi Dawn hoạt động trong vành đai tiểu hành tinh chính) chỉ còn 16%, nên động cơ phải hạ xuống mức công suất và Isp thấp hơn, đúng như bảng điều tiết trên.</p>"
+                  },
+                  {
+                    "type": "slider",
+                    "title": "Công suất Mặt Trời còn lại (% so với 1 AU) theo khoảng cách tới Mặt Trời",
+                    "sliderMin": 1,
+                    "sliderMax": 3.5,
+                    "sliderStep": 0.1,
+                    "sliderFormula": "100 / Math.pow(x, 2)",
+                    "sliderLabel": "Khoảng cách r (AU)",
+                    "sliderUnit": "%"
+                  },
+                  {
+                    "type": "callout",
+                    "calloutVariant": "warning",
+                    "title": "Hiểu nhầm thường gặp",
+                    "content": "“Động cơ ion mạnh hơn động cơ tên lửa.” Không đúng: lực đẩy NSTAR chỉ tối đa 92 mN, nó chỉ tiết kiệm nhiên liệu hơn, không mạnh hơn. “Dawn kết thúc vì hết xenon.” Không đúng: kế hoạch nhiệm vụ mở rộng của NASA ghi rõ dữ liệu khoa học tiếp tục cho tới khi cạn hiđrazin, chất dùng để giữ hướng tàu, và thông cáo của JPL ngày 1/11/2018 xác nhận chính hiđrazin đã hết. “Isp càng cao thì càng tốt.” Không hẳn: ở công suất cho trước, Isp cao nghĩa là lực đẩy thấp và thời gian đẩy dài, còn phần lợi nhiên liệu giảm dần (từ 2.800 lên 4.220 s chỉ tiết kiệm thêm cỡ 190 kg trong ví dụ trên)."
+                  },
+                  {
+                    "type": "callout",
+                    "calloutVariant": "tip",
+                    "title": "Khám phá",
+                    "content": "Mở Khám phá → Dawn, rồi chuyển sang Deep Space 1. Hãy tìm vị trí Vesta và Ceres trong vành đai tiểu hành tinh giữa Sao Hỏa và Sao Mộc, rồi tưởng tượng tàu phải bay xa tới đó từ quỹ đạo Trái Đất. So sánh với bài trước: chuyến đi Hohmann chỉ là nửa elip sau vài lần đốt ngắn, còn Dawn phải đẩy liên tục hàng năm, nên quỹ đạo của nó dài hơn nhiều và phải ghé Sao Hỏa để mượn thêm 2,6 km/s."
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Tóm tắt",
+                    "bullets": [
+                      "Isp = v_e/g₀; lực đẩy F = ṁ v_e; ở công suất cho trước F = 2ηP/v_e, nên Isp cao đi kèm lực đẩy thấp.",
+                      "Ở cùng Δv = 11 km/s và khối lượng khô 1.000 kg, cần khoảng 11.090 kg nhiên liệu với Isp 450 s, 2.480 kg với 900 s và 490 kg với 2.800 s.",
+                      "Từ số liệu bay (1.218 kg, 416 kg xenon, 11,5 km/s), Isp hiệu dụng của Dawn ≈ 2.800 s, nằm trong dải NSTAR 1.950–3.280 s.",
+                      "NTP cho Isp ≈ 900 s với lực đẩy lớn nhưng chưa bay; DARPA đã huỷ DRACO (tin ngày 2/7/2025). Động cơ ion bị giới hạn bởi công suất Mặt Trời và không thể phóng từ mặt đất."
+                    ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Nguồn",
+                    "html": "<ul><li>NASA NTRS — In-Flight Operation of the Dawn Ion Propulsion System Through Completion of the Final Orbit Around Dwarf Planet Ceres: <a href=\"https://ntrs.nasa.gov/citations/20210008613\">https://ntrs.nasa.gov/citations/20210008613</a></li><li>NASA/CR-1999-209162 — NSTAR Ion Thrusters and Power Processors: <a href=\"https://ntrs.nasa.gov/citations/20000003023\">https://ntrs.nasa.gov/citations/20000003023</a></li><li>NASA NTRS — Low-Enriched Uranium Nuclear Thermal Propulsion Systems (Houts và cs., 2017): <a href=\"https://ntrs.nasa.gov/citations/20170001462\">https://ntrs.nasa.gov/citations/20170001462</a></li><li>NASA Glenn — NEXT-C Fact Sheet: <a href=\"https://www1.grc.nasa.gov/wp-content/uploads/NEXT-C_FactSheet_11_1_21_rev4.pdf\">https://www1.grc.nasa.gov/wp-content/uploads/NEXT-C_FactSheet_11_1_21_rev4.pdf</a></li><li>SpaceNews — DARPA says decreasing launch costs, new analysis led it to cancel DRACO nuclear propulsion project: <a href=\"https://spacenews.com/darpa-says-decreasing-launch-costs-new-analysis-led-it-to-cancel-draco-nuclear-propulsion-project/\">https://spacenews.com/darpa-says-decreasing-launch-costs-new-analysis-led-it-to-cancel-draco-nuclear-propulsion-project/</a></li></ul>"
                   }
                 ],
-                "body": "<p><strong>Sâu · In-space propulsion (ion, nuclear)</strong></p>\n<p>Trong module <em>Khám phá không gian</em>, node <em>Tên lửa &amp; quỹ đạo</em>: Khám phá không gian kết hợp kỹ thuật, vật lý và dữ liệu — từ tàu không người lái đến định hướng con người tới Mặt Trăng và xa hơn.</p>\n<p>Bài này tập trung vào <strong>In-space propulsion (ion, nuclear)</strong>. Hãy đọc chậm, ghi lại khái niệm mới và thử liên hệ với Explore 3D nếu bài có gợi ý thực thể.</p>\n<p>Ở mức Sâu, bạn không cần thuộc mọi công thức — ưu tiên hiểu <em>vì sao</em> nhà khoa học tin vào mô hình và <em>quan sát nào</em> ủng hộ điều đó.</p>\n<h3>Điểm cần nhớ</h3>\n<ul><li>Nắm ý chính: In-space propulsion (ion, nuclear).</li><li>Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.</li><li>Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.</li><li>Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình.</li></ul>",
+                "body": "<h3>Một tàu 1,2 tấn, 416 kg xenon và 11,5 km/s</h3>\n<p>Ngày 27/9/2007, tên lửa Delta II đưa tàu Dawn nặng 1.218 kg vào quỹ đạo thoát khỏi Trái Đất. Đến tháng 6/2018, sau khoảng 51.250 giờ vận hành, hệ đẩy ion của nó đã tiêu thụ chừng 416 kg xenon và cộng thêm gần <strong>11,5 km/s</strong> vào vận tốc con tàu, mức mà tài liệu của NASA gọi là kỷ lục cho một hệ đẩy trên tàu. Trong khi đó, tại mỗi thời điểm lực đẩy chỉ cỡ chín mươi mili-niutơn, bằng trọng lượng của một vật nặng khoảng 9 gam.</p><p>Làm sao một lực yếu như vậy đưa được tàu tới Vesta rồi tới Ceres? Câu trả lời nằm ở một đại lượng mà bài trước về phương trình tên lửa chỉ mới chạm tới: <strong>xung lực riêng</strong> Isp. Bài này đo bằng số xem động cơ ion và động cơ nhiệt hạt nhân khác động cơ hoá học ở đâu, kể cả những đánh đổi mà Isp cao phải trả.</p>\n<h3>Bạn sẽ học được</h3>\n<ul><li>Quan hệ giữa lực đẩy, lưu lượng khối lượng, vận tốc xả, Isp và hiệu suất, và cách động cơ ion gia tốc xenon bằng điện trường.</li><li>Dùng phương trình Tsiolkovsky để so sánh lượng nhiên liệu cần cho cùng một Δv ở các mức Isp khác nhau (hoá học, nhiệt hạt nhân, ion).</li><li>Dựng lại Isp hiệu dụng của Dawn từ số liệu bay thật và kiểm tra nó có nằm trong dải thiết kế hay không.</li><li>Hiểu vì sao Isp cao đi kèm lực đẩy thấp, giới hạn công suất, và hiện trạng động cơ nhiệt hạt nhân đến cuối năm 2026.</li></ul>\n<h3>Xung lực riêng: đổi nhiên liệu lấy vận tốc</h3>\n<p>Mọi động cơ phản lực đều theo <strong>định luật 3 Newton về chuyển động</strong>: đẩy khối lượng ra phía sau với vận tốc xả v<sub>e</sub> và lưu lượng ṁ (kg/s), thì tàu nhận lực đẩy F = ṁ v<sub>e</sub>. Isp định nghĩa là v<sub>e</sub> chia cho g₀ = 9,80665 m/s², đo bằng giây. Isp càng cao thì mỗi kilôgam nhiên liệu cộng nhiều Δv hơn.</p><ul><li>Hoá học tiên tiến: cỡ 450 s. NASA mô tả nhiệt hạt nhân thế hệ đầu, trên 900 s, là “gần gấp đôi” mức này.</li><li>Nhiệt hạt nhân thế hệ đầu (khái niệm): trên 900 s.</li><li>Động cơ ion NSTAR (Deep Space 1, Dawn): 1.950 s ở 0,49 kW đến 3.280 s ở 2,31 kW.</li><li>Động cơ ion NEXT: tối đa 4.220 s, hiệu suất thruster tối đa 70%, lực đẩy 25–235 mN. NASA nói vận tốc xả của loại này gấp hơn mười lần động cơ hoá học.</li></ul><p>Từ định nghĩa, công suất dòng phụt là P<sub>jet</sub> = ½ ṁ v<sub>e</sub>² = ½ F v<sub>e</sub>. Nếu hiệu suất chuyển điện thành dòng phụt là η thì F = 2ηP/v<sub>e</sub>: với công suất cho trước, lực đẩy tỉ lệ nghịch với vận tốc xả. Đây là đánh đổi cơ bản của động cơ điện.</p>\n<h3>Ion được gia tốc thế nào</h3>\n<p>Động cơ ion ion hoá nguyên tử xenon, rồi dùng điện trường giữa hai lưới để đẩy các <strong>ion</strong> mang điện dương ra ngoài; một thiết bị trung hoà phun electron để chùm không tích điện và tàu không bị tích điện ngược. Điện thế lưới của NSTAR là khoảng 1.100 V ở mức công suất cao. Một ion Xe⁺ (khối lượng 131,29 u) đi qua 1.100 V thu năng lượng qV, vận tốc lý tưởng v = √(2qV/m). Kết quả khoảng 40,2 km/s, tương ứng Isp lý tưởng ≈ 4.100 s; vận tốc hiệu dụng theo bảng thông số 32,2 km/s, bằng khoảng 80% giá trị đó. Phần hụt thường được giải thích bởi việc không phải xenon nào cũng được ion hoá (một phần thoát ra như khí trung hoà, chậm) và chùm tia loe nhẹ nên không phải ion nào cũng bay đúng dọc trục.</p>\n<h3>Isp đổi theo công suất: bảng điều tiết NSTAR</h3>\n<p>Động cơ ion có thể điều tiết. Báo cáo NASA/CR-1999-209162 liệt kê yêu cầu hiệu năng của thruster NSTAR ở năm mức công suất đầu vào 0,49; 1,00; 1,48; 2,06 và 2,31 kW. Lực đẩy tương ứng 19,5; 40; 58; 83 và 92 mN, hiệu suất 0,38 đến 0,64. Isp (giây) thay đổi như biểu đồ dưới đây: lưu ý đơn vị trục tung là giây, trục hoành là công suất điện vào thruster tính bằng kW.</p>\n<h3>Phương trình Tsiolkovsky với các Isp khác nhau</h3>\n<p>Với Δv = v<sub>e</sub> ln(m₀/m<sub>f</sub>), khối lượng nhiên liệu cần cho một Δv cho trước và khối lượng khô m<sub>f</sub> là m<sub>p</sub> = m<sub>f</sub>(e^(Δv/v<sub>e</sub>) − 1). Hãy lấy Δv = 11 km/s (cỡ mức Dawn đã làm) và m<sub>f</sub> = 1.000 kg. Với Isp 450 s (v<sub>e</sub> = 4,41 km/s), tỉ số khối lượng là e^2,49 ≈ 12,1: cần khoảng 11.100 kg nhiên liệu, tức 92% khối lượng ban đầu. Với 900 s (nhiệt hạt nhân) tỉ số còn 3,48: nhiên liệu khoảng 2.480 kg. Với Isp hiệu dụng 2.800 s (ion, giống Dawn) tỉ số chỉ 1,49: nhiên liệu khoảng 490 kg. Ở 4.220 s (NEXT) là khoảng 304 kg.</p><p>Ngược lại, tăng Isp từ 450 lên 900 s đã giảm nhiên liệu đi gần 4,5 lần, nhưng tăng thêm từ 2.800 lên 4.220 s chỉ tiết kiệm thêm khoảng 190 kg trong ví dụ này. Đó là quy luật lợi suất giảm dần của hàm mũ.</p>\n<h3>Ví dụ có lời giải: Isp hiệu dụng của Dawn</h3>\n<p>Số liệu bay của Dawn (đến tháng 6/2018): khối lượng 1.218 kg lúc rời Trái Đất, 416 kg xenon đã dùng, Δv do hệ ion tạo ra gần 11,5 km/s (chưa tính 2,6 km/s mà lực hấp dẫn Sao Hỏa cộng thêm vào tháng 2/2009). Bỏ qua phần hydrazine đã dùng, khối lượng cuối là 1.218 − 416 = 802 kg; ln(1.218/802) ≈ 0,418. Từ Δv = v<sub>e</sub> ln(m₀/m<sub>f</sub>) suy ra v<sub>e</sub> ≈ 11.500/0,418 ≈ 27,5 km/s, tức Isp hiệu dụng ≈ <strong>2.800 s</strong>. Con số này nằm giữa 1.950 và 3.280 s của NSTAR, đúng như mong đợi cho một động cơ vừa chạy hết công suất ở gần Mặt Trời vừa phải hạ công suất khi ra xa.</p><p>Kiểm tra thêm. Tổng xung lượng là v<sub>e</sub> × 416 kg ≈ 1,14 × 10⁷ N·s; chia cho 51.250 giờ (≈ 1,85 × 10⁸ s) được lực đẩy trung bình khoảng 62 mN, thấp hơn mức 92 mN tối đa như hợp lý khi đã có lúc động cơ chạy công suất thấp. Gia tốc trung bình là 11.500 m/s ÷ 1,85 × 10⁸ s ≈ 6,2 × 10⁻⁵ m/s²: để tăng từ 0 lên 100 km/h tàu cần khoảng 5 ngày. Với 5,85 năm thực sự bật máy, đó là lý do chuyến đi mất nhiều năm.</p>\n<h3>Động cơ nhiệt hạt nhân: cùng tên lửa, nhiệt khác nguồn</h3>\n<p>Động cơ nhiệt hạt nhân (NTP) không đốt nhiên liệu. Lò phản ứng nung hiđrô lỏng rồi cho giãn qua vòi phun. Vận tốc xả tỉ lệ với căn bậc hai của T/M (nhiệt độ chia khối lượng phân tử): với cùng nhiệt độ, hiđrô M ≈ 2 so với hơi nước M ≈ 18 cho vận tốc xả gấp √(18/2) = 3 lần. Hiđrô vì thế là chất đẩy lý tưởng cho NTP. Báo cáo của NASA (Houts và cs., 2017) nêu một hệ NTP thế hệ đầu có thể cho lực đẩy cao ở Isp trên 900 s, khoảng gấp đôi động cơ hoá học tiên tiến; chương trình Rover/NERVA đã thử nghiệm mặt đất từ thập niên 1960 nhưng chưa có bản nào bay.</p><p>So với động cơ ion, NTP có hai đặc điểm trái ngược. Isp thấp hơn nhiều (900 so với khoảng 3.000 s), nhưng lực đẩy cao hơn rất nhiều, nên Δv đạt được trong thời gian ngắn, phù hợp tàu có người cần rút ngắn thời gian bay (báo cáo nêu lợi ích về thời gian hành trình, khối lượng tải và cửa sổ phóng rộng hơn cho các chuyến đi Sao Hỏa). Về hiện trạng: NASA và DARPA từng hợp tác trong dự án DRACO để bay thử một động cơ NTP, nhưng DARPA đã huỷ dự án (tin ngày 2/7/2025) và nêu lý do chi phí phóng giảm cùng phân tích mới; theo những nguồn đã dẫn, đến nay chưa có động cơ NTP nào bay trong không gian.</p>\n<h3>Giới hạn: công suất và lực đẩy thấp</h3>\n<p>Động cơ ion không thể phóng một tàu từ mặt đất, vì lực đẩy cỡ chín mươi mili-niutơn nhỏ hơn rất xa trọng lượng của tàu; nó chỉ hiệu quả khi đã ở trong không gian và có thể đẩy liên tục hàng năm. Năng lượng cho nó đến từ tấm pin Mặt Trời, nên công suất giảm theo 1/r² khi tàu ra xa. Hãy kéo thanh trượt để xem còn bao nhiêu phần trăm so với ở 1 AU. Ở cỡ 2,5 AU (khoảng nơi Dawn hoạt động trong vành đai tiểu hành tinh chính) chỉ còn 16%, nên động cơ phải hạ xuống mức công suất và Isp thấp hơn, đúng như bảng điều tiết trên.</p>\n<blockquote><strong>Hiểu nhầm thường gặp</strong> “Động cơ ion mạnh hơn động cơ tên lửa.” Không đúng: lực đẩy NSTAR chỉ tối đa 92 mN, nó chỉ tiết kiệm nhiên liệu hơn, không mạnh hơn. “Dawn kết thúc vì hết xenon.” Không đúng: kế hoạch nhiệm vụ mở rộng của NASA ghi rõ dữ liệu khoa học tiếp tục cho tới khi cạn hiđrazin, chất dùng để giữ hướng tàu, và thông cáo của JPL ngày 1/11/2018 xác nhận chính hiđrazin đã hết. “Isp càng cao thì càng tốt.” Không hẳn: ở công suất cho trước, Isp cao nghĩa là lực đẩy thấp và thời gian đẩy dài, còn phần lợi nhiên liệu giảm dần (từ 2.800 lên 4.220 s chỉ tiết kiệm thêm cỡ 190 kg trong ví dụ trên).</blockquote>\n<blockquote><strong>Khám phá</strong> Mở Khám phá → Dawn, rồi chuyển sang Deep Space 1. Hãy tìm vị trí Vesta và Ceres trong vành đai tiểu hành tinh giữa Sao Hỏa và Sao Mộc, rồi tưởng tượng tàu phải bay xa tới đó từ quỹ đạo Trái Đất. So sánh với bài trước: chuyến đi Hohmann chỉ là nửa elip sau vài lần đốt ngắn, còn Dawn phải đẩy liên tục hàng năm, nên quỹ đạo của nó dài hơn nhiều và phải ghé Sao Hỏa để mượn thêm 2,6 km/s.</blockquote>\n<h3>Tóm tắt</h3>\n<ul><li>Isp = v_e/g₀; lực đẩy F = ṁ v_e; ở công suất cho trước F = 2ηP/v_e, nên Isp cao đi kèm lực đẩy thấp.</li><li>Ở cùng Δv = 11 km/s và khối lượng khô 1.000 kg, cần khoảng 11.090 kg nhiên liệu với Isp 450 s, 2.480 kg với 900 s và 490 kg với 2.800 s.</li><li>Từ số liệu bay (1.218 kg, 416 kg xenon, 11,5 km/s), Isp hiệu dụng của Dawn ≈ 2.800 s, nằm trong dải NSTAR 1.950–3.280 s.</li><li>NTP cho Isp ≈ 900 s với lực đẩy lớn nhưng chưa bay; DARPA đã huỷ DRACO (tin ngày 2/7/2025). Động cơ ion bị giới hạn bởi công suất Mặt Trời và không thể phóng từ mặt đất.</li></ul>\n<h3>Nguồn</h3>\n<ul><li>NASA NTRS — In-Flight Operation of the Dawn Ion Propulsion System Through Completion of the Final Orbit Around Dwarf Planet Ceres: <a href=\"https://ntrs.nasa.gov/citations/20210008613\">https://ntrs.nasa.gov/citations/20210008613</a></li><li>NASA/CR-1999-209162 — NSTAR Ion Thrusters and Power Processors: <a href=\"https://ntrs.nasa.gov/citations/20000003023\">https://ntrs.nasa.gov/citations/20000003023</a></li><li>NASA NTRS — Low-Enriched Uranium Nuclear Thermal Propulsion Systems (Houts và cs., 2017): <a href=\"https://ntrs.nasa.gov/citations/20170001462\">https://ntrs.nasa.gov/citations/20170001462</a></li><li>NASA Glenn — NEXT-C Fact Sheet: <a href=\"https://www1.grc.nasa.gov/wp-content/uploads/NEXT-C_FactSheet_11_1_21_rev4.pdf\">https://www1.grc.nasa.gov/wp-content/uploads/NEXT-C_FactSheet_11_1_21_rev4.pdf</a></li><li>SpaceNews — DARPA says decreasing launch costs, new analysis led it to cancel DRACO nuclear propulsion project: <a href=\"https://spacenews.com/darpa-says-decreasing-launch-costs-new-analysis-led-it-to-cancel-draco-nuclear-propulsion-project/\">https://spacenews.com/darpa-says-decreasing-launch-costs-new-analysis-led-it-to-cancel-draco-nuclear-propulsion-project/</a></li></ul>",
                 "sceneContext": {
                   "primaryEntityId": "sc-dawn",
                   "entityIds": [
@@ -21359,27 +21674,151 @@
                   {
                     "type": "richtext",
                     "sectionLevel": "main",
-                    "title": "AI planning for rovers",
-                    "html": "<p><strong>Sâu · AI planning for rovers</strong></p>\n<p>Trong module <em>Khám phá không gian</em>, node <em>Tàu robot</em>: Khám phá không gian kết hợp kỹ thuật, vật lý và dữ liệu — từ tàu không người lái đến định hướng con người tới Mặt Trăng và xa hơn.</p>\n<p>Bài này tập trung vào <strong>AI planning for rovers</strong>. Hãy đọc chậm, ghi lại khái niệm mới và thử liên hệ với Explore 3D nếu bài có gợi ý thực thể.</p>\n<p>Ở mức Sâu, bạn không cần thuộc mọi công thức — ưu tiên hiểu <em>vì sao</em> nhà khoa học tin vào mô hình và <em>quan sát nào</em> ủng hộ điều đó.</p>\n<h3>Điểm cần nhớ</h3>\n<ul><li>Nắm ý chính: AI planning for rovers.</li><li>Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.</li><li>Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.</li><li>Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình.</li></ul>"
-                  },
-                  {
-                    "type": "callout",
-                    "calloutVariant": "tip",
-                    "content": "Mẹo: ghi lại giả định mô hình và nguồn dữ liệu quan sát tương ứng."
+                    "title": "Khi thuật toán tìm đường bỏ cuộc",
+                    "html": "<p>Từ sol 1096 đến sol 1159 (20/3–24/5/2024), Perseverance đi vào địa hình quá phức tạp mà bộ tự lái AutoNav, với các tham số đã chạy tốt suốt ba năm, không tìm nổi đường: nhiều ngày kết thúc bằng lỗi “NO PATH”. Đội điều hành quay về cách cũ: các nhà lập kế hoạch rover chỉ cho xe đi tới đâu họ còn nhìn thấy an toàn trong ảnh. Kết quả: 35 lần lái trung bình 42,89 m/sol, so với 129,59 m/sol của toàn bộ 143 lần lái AutoNav, tức khoảng một phần ba.</p><p>Con số đó gói gọn giá trị của lập kế hoạch bằng AI trên rover. Bài này không nhắc lại phép chia quãng đường cho tốc độ ánh sáng đã có ở bài về trễ tín hiệu; nó đi vào bên trong: ENav tìm và kiểm tra đường ra sao, bộ lập lịch trên xe sắp xếp hoạt động và năng lượng thế nào, và các phép tính cho biết khi nào việc đó đáng giá.</p>"
                   },
                   {
                     "type": "richtext",
                     "sectionLevel": "sub",
-                    "title": "Tóm tắt nhanh",
+                    "title": "Bạn sẽ học được",
                     "bullets": [
-                      "Nắm ý chính: AI planning for rovers.",
-                      "Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.",
-                      "Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.",
-                      "Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình."
+                      "Phân biệt lập kế hoạch (làm gì), lập lịch (khi nào, với tài nguyên nào) và thực thi, cùng ba tầng quyết định của Perseverance.",
+                      "ENav sinh 1.694 đường đi ứng viên và dùng phép kiểm tra an toàn ACE tốn kém ra sao; tính ngân sách thời gian trên bộ xử lý RAD750.",
+                      "Bộ lập lịch “ưu tiên trước, không quay lui” và cách ước lượng lợi ích của việc hoàn thành sớm.",
+                      "Đọc số liệu quãng đường mỗi sol, và những giới hạn khiến tự chủ chưa thay được người."
                     ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Ba tầng quyết định",
+                    "html": "<p>Do liên lạc hạn chế, rover phải được giao việc cho một hoặc nhiều sol mỗi lần (một sol dài 24,6597 giờ theo NASA Mars Fact Sheet). Truyền thống, các hoạt động được xếp theo thời gian cố định và dùng thời lượng thận trọng. Một nghiên cứu về các chiến dịch của Curiosity cho thấy các chuỗi lệnh hoàn thành sớm hơn kế hoạch trung bình hơn 20%, để lại thời gian trống và tốn năng lượng giữ xe thức. Thời lượng được đặt dài để chuyện một hoạt động chạy quá giờ và kéo theo hủy hoạt động kế tiếp xảy ra ít hơn 1 trên 100 kế hoạch.</p><p>Vì vậy có ba tầng. Mặt đất chọn mục tiêu, điểm mốc và ràng buộc cho từng sol. Bộ lập lịch trên xe điều chỉnh thời điểm bắt đầu hoạt động theo năng lượng và nhiệt độ thực tế. Trong khi lái, ENav chọn từng đoạn đường. Trước Perseverance, ít tàu bay đã chạy lập kế hoạch tự động: Remote Agent bay khoảng 48 giờ trên Deep Space 1 (1999), còn Autonomous Sciencecraft trên Earth Observing One trở thành hệ thống vận hành chính hơn mười hai năm.</p>"
+                  },
+                  {
+                    "type": "image",
+                    "title": "Perseverance nhìn lại vệt bánh sau một chặng tự lái",
+                    "imageUrl": "https://images-assets.nasa.gov/image/PIA24741/PIA24741~medium.jpg",
+                    "caption": "Perseverance nhìn lại vệt bánh ngày 1/7/2021 (sol 130) sau khi tự lái 109 m, chặng tự lái dài nhất lúc đó. Ảnh chụp bằng Navcam. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+                    "imageWidthPct": 70
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "ENav: cây đường đi và phép kiểm tra ACE",
+                    "html": "<p>Sao Hỏa là một hành tinh dạng Trái Đất, bề mặt đá và cát với độ dốc, độ nhám thay đổi từng mét, nên rover phải dựng bản đồ địa hình ngay khi lái. Theo Abcouwer và cộng sự (2020), ENav là phần mềm dẫn đường nền trên bề mặt của Perseverance. Cây mặc định gồm 14 lựa chọn quay tại chỗ (kể cả không quay), tiếp theo 11 cung dài 3 m, rồi 11 cung nữa: 14 × 11 × 11 = 1.694 đường, nhìn trước khoảng 6 m. Chi phí cơ sở của một đường là tổng có trọng số của thời gian cơ động (phạt khi đổi hướng lái), các mẫu chi phí ô bản đồ dọc đường (độ nghiêng, độ nhám, thời gian vượt tối thiểu) và ước lượng chi phí tới đích từ thuật toán Dijkstra.</p><p>Các đường xếp hạng tốt nhất được đưa qua ACE (Approximate Clearance Evaluation). ACE tìm độ cao nhỏ nhất và lớn nhất dưới mỗi bánh, giới hạn tư thế xe, góc treo và khoảng hở bụng xe; nếu vượt giới hạn, chi phí là vô hạn. ACE an toàn nhưng đắt: ước tính 10–20 ms mỗi lần gọi trên RAD750.</p>"
+                  },
+                  {
+                    "type": "math",
+                    "title": "Chi phí đường đi và ngân sách tính toán của ACE (ENav)",
+                    "latex": "\\begin{gathered} C(p)=w_{t}\\,T(p)+w_{c}\\sum_{k}c(\\mathbf{x}_{k})+w_{g}\\,h_{\\mathrm{goal}}(p),\\quad C(p)=\\infty\\ \\text{if ACE fails} \\\\ N_{\\mathrm{paths}}=14\\times 11\\times 11=1694 \\\\ t_{\\mathrm{naive}}=N_{\\mathrm{ACE}}\\,t_{\\mathrm{ACE}}\\approx 22000\\times(0{,}010\\ \\text{to}\\ 0{,}020)\\ \\mathrm{s}=220\\ \\text{to}\\ 440\\ \\mathrm{s}\\approx 3{,}7\\ \\text{to}\\ 7{,}3\\ \\mathrm{min} \\\\ t_{\\mathrm{cycle}}=N_{\\mathrm{ACE}}\\,t_{\\mathrm{ACE}}:\\ 377\\times 0{,}012\\approx 4{,}5\\ \\mathrm{s},\\quad 90\\times 0{,}012\\approx 1{,}1\\ \\mathrm{s} \\end{gathered}"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Đọc phép tính",
+                    "html": "<p>T là thời gian cơ động, c là chi phí ô bản đồ tại điểm x<sub>k</sub> dọc đường, h<sub>goal</sub> là chi phí còn lại tới đích, w là các trọng số (bài báo không nêu giá trị). Dòng ba: nếu kiểm tra ACE mọi đường ở bước 25 cm, ACE bị gọi trên 22 nghìn lần, mất hơn 3 phút — chính xác hơn, 3,7 đến 7,3 phút khi nhân với 10–20 ms. Đó là lý do ENav chỉ chạy ACE cho các ứng viên tốt nhất theo thứ tự chi phí. Dòng bốn: mô phỏng của bài báo trung bình cần 377 lần ACE mỗi chu kỳ, ≈ 12 ms × 377 ≈ 4,5 giây; nếu chỉ còn 90 lần, ≈ 1,1 giây. Hiệu 3,4 giây mỗi chu kỳ là ước tính dựa trên thời gian RAD750, không phải đo thật trên phần cứng bay.</p><p>Bài báo coi “nghĩ quá lâu” (overthinking) là hơn 275 lần ACE mỗi chu kỳ, tương đương khoảng 3–4 giây. Để có thang so sánh: ở tốc độ tối đa 152 m/h (NASA), rover cần khoảng 71 giây để lăn hết một cung 3 m, nên ngân sách 3–4 giây chỉ chiếm vài phần trăm thời gian đó. Đây là phép so sánh thô; nó không mô tả đúng cách ENav xen kẽ tính toán với chuyển động.</p>"
+                  },
+                  {
+                    "type": "slider",
+                    "title": "Thời gian ACE cho mỗi chu kỳ (giây) nếu mỗi lần gọi mất 12 ms, với x là số lần gọi ACE",
+                    "sliderMin": 50,
+                    "sliderMax": 2000,
+                    "sliderStep": 25,
+                    "sliderFormula": "0.012*x",
+                    "sliderLabel": "Số lần gọi ACE mỗi chu kỳ",
+                    "sliderUnit": "lần"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Học máy hỗ trợ ENav: nghiên cứu, chưa phải bằng chứng bay",
+                    "html": "<p>Abcouwer và cộng sự đề xuất hai heuristic xếp hạng đường trước khi chạy ACE. Một là tích chập gradient Sobel với hạt nhân dạng vành theo dấu chân xe; hai là mạng U-Net dự đoán, cho từng ô và 8 hướng cách nhau 45°, xác suất ACE trả chi phí vô hạn. Mạng được huấn luyện trên 12.000 cặp bản đồ độ cao–bản đồ ACE (9.500 huấn luyện, 2.500 kiểm định) với độ chính xác 97,8% và 95,3%. Đường cuối vẫn qua ACE thật.</p><p>Trong mô phỏng địa hình phức tạp (780 lần thử), ENav cơ sở thành công 69,9%, kém hiệu quả đường đi 25,4% và “nghĩ quá lâu” 20,0% số chu kỳ. Heuristic học được cho 72,5%, 20,4% và 7,1%; khi bỏ số lần ACE tối thiểu, nó cần khoảng 90 lần ACE thay vì 377, tức dưới một phần tư. Hạn chế cần nhớ: đây là mô phỏng trên phần cứng không phải máy bay, các tác giả nói so sánh thời gian đo thực không có ý nghĩa, và việc tiết kiệm tính theo số lần ACE. Tôi không xác nhận được phương pháp nào đã được triển khai trên Sao Hỏa.</p>"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Bộ lập lịch trên xe: ưu tiên trước, không quay lui",
+                    "html": "<p>Gaines và cộng sự (2022) mô tả Onboard Planner của Mars 2020 là bộ lập lịch ưu tiên trước, không quay lui: xét từng hoạt động theo thứ tự ưu tiên, tìm các khoảng thời gian hợp lệ thỏa ràng buộc, kiểm tra yêu cầu nhiệt (làm nóng trước, giữ ấm) và năng lượng (lịch thức/ngủ), nếu đủ thì xếp và không bao giờ xét lại hoạt động đó. Nó phải nhẹ vì dùng chung máy tính bay, và nhờ thực thi linh hoạt nên không phải gọi lại lập lịch mỗi khi thời gian lệch đôi chút. Theo kế hoạch năm 2022, các pha sau gồm hoạt động “mở rộng” (lái tới khi hết thời gian hoặc năng lượng), nhóm lựa chọn và hoạt động tùy chọn.</p><p>Bài báo JPL năm 2025 của Verma và cộng sự cho biết chức năng này, gọi là Simple Planner, bắt đầu dùng từ sol 934 (10/2023), thay hẳn cơ chế Master-Submaster của Curiosity, và mọi hoạt động của nhóm điều hành robot từ đó đều do nó điều khiển. Trong năm đầu, khoảng 10% sản lượng của RTG được tiết kiệm nhờ giảm thời gian thức nhàn rỗi và sưởi ấm; khoảng một nửa được “nhận” thực tế, tức khoảng 5% sản lượng RTG, nhiều hơn gấp đôi năng lượng cho mọi hoạt động lái cùng giai đoạn. Ở các sol 942 và 947, khi hoạt động lấy mẫu gặp lỗi, nó giữ lại khoảng 1.000 Wh (gần 40% mức pin) mỗi kế hoạch và tránh được hai chu kỳ lập kế hoạch khôi phục.</p>"
+                  },
+                  {
+                    "type": "math",
+                    "title": "Lợi ích của việc hoàn thành sớm, và so sánh quãng đường mỗi sol",
+                    "latex": "\\begin{gathered} \\Delta T \\approx \\varepsilon\\,D,\\quad \\varepsilon\\approx 0{,}2,\\quad \\Delta d = v_{\\mathrm{eff}}\\,\\Delta T \\\\ v_{\\mathrm{eff}}=\\dfrac{22332\\ \\mathrm{m}}{243{,}18\\ \\mathrm{h}}=91{,}83\\ \\mathrm{m\\,h^{-1}} \\\\ D=6\\ \\mathrm{h}:\\ \\Delta T=1{,}2\\ \\mathrm{h},\\quad \\Delta d=91{,}83\\times 1{,}2\\approx 110\\ \\mathrm{m} \\\\ \\dfrac{d_{\\mathrm{auto}}}{d_{\\mathrm{human}}}=\\dfrac{129{,}59}{42{,}89}\\approx 3{,}0,\\quad t_{\\mathrm{auto}}=\\dfrac{129{,}59}{91{,}83}\\approx 1{,}4\\ \\mathrm{h} \\end{gathered}"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Ví dụ có lời giải: từ thời gian rảnh đến mét đường",
+                    "html": "<p>D là tổng thời lượng thận trọng của một kế hoạch (giả định minh họa 6 giờ), ε là tỷ lệ hoàn thành sớm (nghiên cứu Curiosity: hơn 20%), v<sub>eff</sub> là tốc độ hiệu dụng của chế độ AVOID ALL: 22.332 m trong 243,18 giờ, tức 91,83 m/h, thấp hơn tốc độ tối đa 152 m/h. Hoàn thành sớm 20% của 6 giờ cho 1,2 giờ trống; nếu dùng hết để lái, thêm khoảng 110 m. Thực tế nhỏ hơn: Simple Planner giúp thêm trung bình vài chục mét mỗi lần lái, tối đa 75 m, và nhờ đó thêm gần 800 m từ 10/2023 đến 9/2024, vì thời gian tiết kiệm không dành hết cho lái và năng lượng còn phải cân đối.</p><p>Dòng cuối của công thức: 129,59 ÷ 42,89 ≈ 3,0 lần; chia cho 91,83 m/h cho thấy một ngày AutoNav điển hình tương ứng khoảng 1,4 giờ lái. Chưa thể kết luận rằng AutoNav “luôn” gấp ba lần người: ở sol 1096–1159 chính AutoNav không tìm được đường. Để đi 1 km mất khoảng 1.000 ÷ 129,59 ≈ 7,7 sol theo mức trung bình AutoNav, hoặc 1.000 ÷ 42,89 ≈ 23 sol theo mức do người lên kế hoạch.</p>"
+                  },
+                  {
+                    "type": "chart",
+                    "chartType": "bar",
+                    "title": "Quãng đường trung bình mỗi sol (m/sol) theo từng giai đoạn — Verma và cộng sự 2025 (JPL)",
+                    "caption": "Nguồn: Verma và cộng sự (2025), Robotic Operations During Perseverance's First Extended Mission, IEEE Aerospace Conference.",
+                    "chartData": [
+                      {
+                        "x": "26 lần lái tới Emerald Lake (4,4 km)",
+                        "y": 170
+                      },
+                      {
+                        "x": "143 lần lái AutoNav",
+                        "y": 129.59
+                      },
+                      {
+                        "x": "9 lần lái tới Bright Angel",
+                        "y": 124.8
+                      },
+                      {
+                        "x": "35 lần lái do người lập kế hoạch (sol 1096–1159)",
+                        "y": 42.89
+                      }
+                    ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Vì sao độ trễ chưa phải toàn bộ câu chuyện",
+                    "html": "<p>Độ trễ một chiều giữa Trái Đất và Sao Hỏa dao động từ khoảng 3,04 đến 22,32 phút (NASA Mars Fact Sheet), tức nhiều nhất chỉ khoảng 1,5% của một sol (22,32 ÷ 1.479,6 phút). Vì thế một vòng lập kế hoạch mỗi sol hoàn toàn khả thi. Cái không khả thi là điều khiển theo từng cung 3 m: khứ hồi từ 6,08 phút (365 giây) đến 44,64 phút (2.678 giây), trong khi chu kỳ ENav chỉ cỡ 3,5 giây. Vòng có người trong cuộc vì vậy chậm hơn khoảng 104 đến 765 lần. Giới hạn của chiến lược nằm ở số cửa sổ liên lạc, năng lượng mỗi sol và tốc độ ra quyết định, không chỉ ở khoảng cách.</p>"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Giới hạn: tham số, kiểm chứng và giải thích được",
+                    "html": "<p>Trong các đợt tinh chỉnh tham số, đội giảm khoảng hở yêu cầu dưới bụng xe từ 25 cm xuống 20 cm sau khi xác nhận biên 5 cm thừa, và nâng giới hạn nghiêng tối đa của AutoNav từ 16° lên 24° ở sol 1246, sau lần AutoNav đầu tiên leo dốc liên tục 20° (sol 1244). Với bảng trượt cục bộ, giới hạn trượt phản ứng của AutoNav, trước đây 60%, sẽ có thể lên tới 80%. Nghĩa là “an toàn” ở đây là một biên có thể điều chỉnh theo dữ liệu, kèm rủi ro, không phải hằng số vật lý.</p><p>Việc triển khai phần mềm cũng chậm: Global Localization chạy thử trên Sao Hỏa ở sol 859 (21/7/2023), nhưng bản phần mềm cập nhật cho nó chỉ được triển khai khoảng tám tháng sau vì kiểm chứng tích hợp và cập nhật công cụ mặt đất; JPL cũng phát triển hệ giải thích Crosscheck để người hiểu vì sao bộ lập lịch quyết định như vậy. Với tàu xa hơn, như Europa Lander khái niệm, độ bất định về năng lượng và thời gian còn lớn hơn, đòi hỏi lập kế hoạch theo xác suất và lợi ích.</p>"
+                  },
+                  {
+                    "type": "callout",
+                    "calloutVariant": "warning",
+                    "title": "Hiểu nhầm thường gặp",
+                    "content": "“AI của rover là mạng nơ-ron tự học.” Phần dẫn đường của ENav là tìm kiếm trên cây đường đi cộng kiểm tra hình học xác định (ACE); học máy mới xuất hiện trong nghiên cứu mô phỏng. “Tự chủ nghĩa là không cần người.” Mặt đất vẫn chọn điểm mốc, ràng buộc và độ ưu tiên, và ở sol 1096–1159 người phải lái lại. “Chỉ vì trễ 22 phút nên cần tự chủ.” Độ trễ chỉ khoảng 1,5% một sol; điều quyết định là vòng ra quyết định có người chậm hơn chu kỳ ENav hàng trăm lần."
+                  },
+                  {
+                    "type": "callout",
+                    "calloutVariant": "tip",
+                    "title": "Khám phá",
+                    "content": "Mở Khám phá → Perseverance và Sao Hỏa. Xem khoảng cách giữa Trái Đất và Sao Hỏa thay đổi theo vị trí quỹ đạo, rồi tự tính: ở khoảng cách xa nhất, tín hiệu một chiều mất khoảng 22 phút. Sau đó thử ước lượng cần bao nhiêu sol để rover đi 1 km nếu mỗi sol đi 129,59 m (AutoNav) hoặc 42,89 m (người lập kế hoạch)."
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Tóm tắt",
+                    "bullets": [
+                      "Ba tầng quyết định: mặt đất chọn việc, bộ lập lịch trên xe chọn thời điểm, ENav chọn đường; mỗi tầng có độ trễ và rủi ro khác nhau.",
+                      "ENav xét 1.694 đường ứng viên; ACE tốn 10–20 ms mỗi lần, nên phải chọn ít ứng viên (khoảng 377 lần ACE, ≈ 4,5 giây mỗi chu kỳ trong mô phỏng).",
+                      "Bộ lập lịch ưu tiên trước, không quay lui, dùng thời gian và năng lượng dư; Simple Planner từ sol 934 đã tiết kiệm khoảng 10% sản lượng RTG năm đầu.",
+                      "143 lần lái AutoNav trung bình 129,59 m/sol; 35 lần lái do người lên kế hoạch ở sol 1096–1159 trung bình 42,89 m/sol.",
+                      "Học máy cho ENav mới ở mức nghiên cứu mô phỏng; tham số an toàn, kiểm chứng phần mềm và tính giải thích được vẫn là điểm nghẽn."
+                    ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Nguồn",
+                    "html": "<ul><li>Abcouwer và cộng sự (2020) — Machine Learning Based Path Planning for Improved Rover Navigation, arXiv:2011.06022: <a href=\"https://arxiv.org/abs/2011.06022\">https://arxiv.org/abs/2011.06022</a></li><li>Gaines và cộng sự (2022) — Onboard Planning for the Mars 2020 Perseverance Rover, ASTRA/ESA: <a href=\"https://ai.jpl.nasa.gov/public/documents/papers/M2020-OBP-ASTRA-2022-Final.pdf\">https://ai.jpl.nasa.gov/public/documents/papers/M2020-OBP-ASTRA-2022-Final.pdf</a></li><li>Verma và cộng sự (2025) — Robotic Operations During Perseverance's First Extended Mission, IEEE Aerospace: <a href=\"https://www-robotics.jpl.nasa.gov/media/documents/2025_IEEE_Aero_RO_ops.pdf\">https://www-robotics.jpl.nasa.gov/media/documents/2025_IEEE_Aero_RO_ops.pdf</a></li><li>NASA Science — Perseverance Rover Components: <a href=\"https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/\">https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/</a></li><li>NASA Goddard (NSSDCA) — Mars Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li></ul>"
                   }
                 ],
-                "body": "<p><strong>Sâu · AI planning for rovers</strong></p>\n<p>Trong module <em>Khám phá không gian</em>, node <em>Tàu robot</em>: Khám phá không gian kết hợp kỹ thuật, vật lý và dữ liệu — từ tàu không người lái đến định hướng con người tới Mặt Trăng và xa hơn.</p>\n<p>Bài này tập trung vào <strong>AI planning for rovers</strong>. Hãy đọc chậm, ghi lại khái niệm mới và thử liên hệ với Explore 3D nếu bài có gợi ý thực thể.</p>\n<p>Ở mức Sâu, bạn không cần thuộc mọi công thức — ưu tiên hiểu <em>vì sao</em> nhà khoa học tin vào mô hình và <em>quan sát nào</em> ủng hộ điều đó.</p>\n<h3>Điểm cần nhớ</h3>\n<ul><li>Nắm ý chính: AI planning for rovers.</li><li>Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.</li><li>Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.</li><li>Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình.</li></ul>",
+                "body": "<h3>Khi thuật toán tìm đường bỏ cuộc</h3>\n<p>Từ sol 1096 đến sol 1159 (20/3–24/5/2024), Perseverance đi vào địa hình quá phức tạp mà bộ tự lái AutoNav, với các tham số đã chạy tốt suốt ba năm, không tìm nổi đường: nhiều ngày kết thúc bằng lỗi “NO PATH”. Đội điều hành quay về cách cũ: các nhà lập kế hoạch rover chỉ cho xe đi tới đâu họ còn nhìn thấy an toàn trong ảnh. Kết quả: 35 lần lái trung bình 42,89 m/sol, so với 129,59 m/sol của toàn bộ 143 lần lái AutoNav, tức khoảng một phần ba.</p><p>Con số đó gói gọn giá trị của lập kế hoạch bằng AI trên rover. Bài này không nhắc lại phép chia quãng đường cho tốc độ ánh sáng đã có ở bài về trễ tín hiệu; nó đi vào bên trong: ENav tìm và kiểm tra đường ra sao, bộ lập lịch trên xe sắp xếp hoạt động và năng lượng thế nào, và các phép tính cho biết khi nào việc đó đáng giá.</p>\n<h3>Bạn sẽ học được</h3>\n<ul><li>Phân biệt lập kế hoạch (làm gì), lập lịch (khi nào, với tài nguyên nào) và thực thi, cùng ba tầng quyết định của Perseverance.</li><li>ENav sinh 1.694 đường đi ứng viên và dùng phép kiểm tra an toàn ACE tốn kém ra sao; tính ngân sách thời gian trên bộ xử lý RAD750.</li><li>Bộ lập lịch “ưu tiên trước, không quay lui” và cách ước lượng lợi ích của việc hoàn thành sớm.</li><li>Đọc số liệu quãng đường mỗi sol, và những giới hạn khiến tự chủ chưa thay được người.</li></ul>\n<h3>Ba tầng quyết định</h3>\n<p>Do liên lạc hạn chế, rover phải được giao việc cho một hoặc nhiều sol mỗi lần (một sol dài 24,6597 giờ theo NASA Mars Fact Sheet). Truyền thống, các hoạt động được xếp theo thời gian cố định và dùng thời lượng thận trọng. Một nghiên cứu về các chiến dịch của Curiosity cho thấy các chuỗi lệnh hoàn thành sớm hơn kế hoạch trung bình hơn 20%, để lại thời gian trống và tốn năng lượng giữ xe thức. Thời lượng được đặt dài để chuyện một hoạt động chạy quá giờ và kéo theo hủy hoạt động kế tiếp xảy ra ít hơn 1 trên 100 kế hoạch.</p><p>Vì vậy có ba tầng. Mặt đất chọn mục tiêu, điểm mốc và ràng buộc cho từng sol. Bộ lập lịch trên xe điều chỉnh thời điểm bắt đầu hoạt động theo năng lượng và nhiệt độ thực tế. Trong khi lái, ENav chọn từng đoạn đường. Trước Perseverance, ít tàu bay đã chạy lập kế hoạch tự động: Remote Agent bay khoảng 48 giờ trên Deep Space 1 (1999), còn Autonomous Sciencecraft trên Earth Observing One trở thành hệ thống vận hành chính hơn mười hai năm.</p>\n<h3>ENav: cây đường đi và phép kiểm tra ACE</h3>\n<p>Sao Hỏa là một hành tinh dạng Trái Đất, bề mặt đá và cát với độ dốc, độ nhám thay đổi từng mét, nên rover phải dựng bản đồ địa hình ngay khi lái. Theo Abcouwer và cộng sự (2020), ENav là phần mềm dẫn đường nền trên bề mặt của Perseverance. Cây mặc định gồm 14 lựa chọn quay tại chỗ (kể cả không quay), tiếp theo 11 cung dài 3 m, rồi 11 cung nữa: 14 × 11 × 11 = 1.694 đường, nhìn trước khoảng 6 m. Chi phí cơ sở của một đường là tổng có trọng số của thời gian cơ động (phạt khi đổi hướng lái), các mẫu chi phí ô bản đồ dọc đường (độ nghiêng, độ nhám, thời gian vượt tối thiểu) và ước lượng chi phí tới đích từ thuật toán Dijkstra.</p><p>Các đường xếp hạng tốt nhất được đưa qua ACE (Approximate Clearance Evaluation). ACE tìm độ cao nhỏ nhất và lớn nhất dưới mỗi bánh, giới hạn tư thế xe, góc treo và khoảng hở bụng xe; nếu vượt giới hạn, chi phí là vô hạn. ACE an toàn nhưng đắt: ước tính 10–20 ms mỗi lần gọi trên RAD750.</p>\n<h3>Đọc phép tính</h3>\n<p>T là thời gian cơ động, c là chi phí ô bản đồ tại điểm x<sub>k</sub> dọc đường, h<sub>goal</sub> là chi phí còn lại tới đích, w là các trọng số (bài báo không nêu giá trị). Dòng ba: nếu kiểm tra ACE mọi đường ở bước 25 cm, ACE bị gọi trên 22 nghìn lần, mất hơn 3 phút — chính xác hơn, 3,7 đến 7,3 phút khi nhân với 10–20 ms. Đó là lý do ENav chỉ chạy ACE cho các ứng viên tốt nhất theo thứ tự chi phí. Dòng bốn: mô phỏng của bài báo trung bình cần 377 lần ACE mỗi chu kỳ, ≈ 12 ms × 377 ≈ 4,5 giây; nếu chỉ còn 90 lần, ≈ 1,1 giây. Hiệu 3,4 giây mỗi chu kỳ là ước tính dựa trên thời gian RAD750, không phải đo thật trên phần cứng bay.</p><p>Bài báo coi “nghĩ quá lâu” (overthinking) là hơn 275 lần ACE mỗi chu kỳ, tương đương khoảng 3–4 giây. Để có thang so sánh: ở tốc độ tối đa 152 m/h (NASA), rover cần khoảng 71 giây để lăn hết một cung 3 m, nên ngân sách 3–4 giây chỉ chiếm vài phần trăm thời gian đó. Đây là phép so sánh thô; nó không mô tả đúng cách ENav xen kẽ tính toán với chuyển động.</p>\n<h3>Học máy hỗ trợ ENav: nghiên cứu, chưa phải bằng chứng bay</h3>\n<p>Abcouwer và cộng sự đề xuất hai heuristic xếp hạng đường trước khi chạy ACE. Một là tích chập gradient Sobel với hạt nhân dạng vành theo dấu chân xe; hai là mạng U-Net dự đoán, cho từng ô và 8 hướng cách nhau 45°, xác suất ACE trả chi phí vô hạn. Mạng được huấn luyện trên 12.000 cặp bản đồ độ cao–bản đồ ACE (9.500 huấn luyện, 2.500 kiểm định) với độ chính xác 97,8% và 95,3%. Đường cuối vẫn qua ACE thật.</p><p>Trong mô phỏng địa hình phức tạp (780 lần thử), ENav cơ sở thành công 69,9%, kém hiệu quả đường đi 25,4% và “nghĩ quá lâu” 20,0% số chu kỳ. Heuristic học được cho 72,5%, 20,4% và 7,1%; khi bỏ số lần ACE tối thiểu, nó cần khoảng 90 lần ACE thay vì 377, tức dưới một phần tư. Hạn chế cần nhớ: đây là mô phỏng trên phần cứng không phải máy bay, các tác giả nói so sánh thời gian đo thực không có ý nghĩa, và việc tiết kiệm tính theo số lần ACE. Tôi không xác nhận được phương pháp nào đã được triển khai trên Sao Hỏa.</p>\n<h3>Bộ lập lịch trên xe: ưu tiên trước, không quay lui</h3>\n<p>Gaines và cộng sự (2022) mô tả Onboard Planner của Mars 2020 là bộ lập lịch ưu tiên trước, không quay lui: xét từng hoạt động theo thứ tự ưu tiên, tìm các khoảng thời gian hợp lệ thỏa ràng buộc, kiểm tra yêu cầu nhiệt (làm nóng trước, giữ ấm) và năng lượng (lịch thức/ngủ), nếu đủ thì xếp và không bao giờ xét lại hoạt động đó. Nó phải nhẹ vì dùng chung máy tính bay, và nhờ thực thi linh hoạt nên không phải gọi lại lập lịch mỗi khi thời gian lệch đôi chút. Theo kế hoạch năm 2022, các pha sau gồm hoạt động “mở rộng” (lái tới khi hết thời gian hoặc năng lượng), nhóm lựa chọn và hoạt động tùy chọn.</p><p>Bài báo JPL năm 2025 của Verma và cộng sự cho biết chức năng này, gọi là Simple Planner, bắt đầu dùng từ sol 934 (10/2023), thay hẳn cơ chế Master-Submaster của Curiosity, và mọi hoạt động của nhóm điều hành robot từ đó đều do nó điều khiển. Trong năm đầu, khoảng 10% sản lượng của RTG được tiết kiệm nhờ giảm thời gian thức nhàn rỗi và sưởi ấm; khoảng một nửa được “nhận” thực tế, tức khoảng 5% sản lượng RTG, nhiều hơn gấp đôi năng lượng cho mọi hoạt động lái cùng giai đoạn. Ở các sol 942 và 947, khi hoạt động lấy mẫu gặp lỗi, nó giữ lại khoảng 1.000 Wh (gần 40% mức pin) mỗi kế hoạch và tránh được hai chu kỳ lập kế hoạch khôi phục.</p>\n<h3>Ví dụ có lời giải: từ thời gian rảnh đến mét đường</h3>\n<p>D là tổng thời lượng thận trọng của một kế hoạch (giả định minh họa 6 giờ), ε là tỷ lệ hoàn thành sớm (nghiên cứu Curiosity: hơn 20%), v<sub>eff</sub> là tốc độ hiệu dụng của chế độ AVOID ALL: 22.332 m trong 243,18 giờ, tức 91,83 m/h, thấp hơn tốc độ tối đa 152 m/h. Hoàn thành sớm 20% của 6 giờ cho 1,2 giờ trống; nếu dùng hết để lái, thêm khoảng 110 m. Thực tế nhỏ hơn: Simple Planner giúp thêm trung bình vài chục mét mỗi lần lái, tối đa 75 m, và nhờ đó thêm gần 800 m từ 10/2023 đến 9/2024, vì thời gian tiết kiệm không dành hết cho lái và năng lượng còn phải cân đối.</p><p>Dòng cuối của công thức: 129,59 ÷ 42,89 ≈ 3,0 lần; chia cho 91,83 m/h cho thấy một ngày AutoNav điển hình tương ứng khoảng 1,4 giờ lái. Chưa thể kết luận rằng AutoNav “luôn” gấp ba lần người: ở sol 1096–1159 chính AutoNav không tìm được đường. Để đi 1 km mất khoảng 1.000 ÷ 129,59 ≈ 7,7 sol theo mức trung bình AutoNav, hoặc 1.000 ÷ 42,89 ≈ 23 sol theo mức do người lên kế hoạch.</p>\n<h3>Vì sao độ trễ chưa phải toàn bộ câu chuyện</h3>\n<p>Độ trễ một chiều giữa Trái Đất và Sao Hỏa dao động từ khoảng 3,04 đến 22,32 phút (NASA Mars Fact Sheet), tức nhiều nhất chỉ khoảng 1,5% của một sol (22,32 ÷ 1.479,6 phút). Vì thế một vòng lập kế hoạch mỗi sol hoàn toàn khả thi. Cái không khả thi là điều khiển theo từng cung 3 m: khứ hồi từ 6,08 phút (365 giây) đến 44,64 phút (2.678 giây), trong khi chu kỳ ENav chỉ cỡ 3,5 giây. Vòng có người trong cuộc vì vậy chậm hơn khoảng 104 đến 765 lần. Giới hạn của chiến lược nằm ở số cửa sổ liên lạc, năng lượng mỗi sol và tốc độ ra quyết định, không chỉ ở khoảng cách.</p>\n<h3>Giới hạn: tham số, kiểm chứng và giải thích được</h3>\n<p>Trong các đợt tinh chỉnh tham số, đội giảm khoảng hở yêu cầu dưới bụng xe từ 25 cm xuống 20 cm sau khi xác nhận biên 5 cm thừa, và nâng giới hạn nghiêng tối đa của AutoNav từ 16° lên 24° ở sol 1246, sau lần AutoNav đầu tiên leo dốc liên tục 20° (sol 1244). Với bảng trượt cục bộ, giới hạn trượt phản ứng của AutoNav, trước đây 60%, sẽ có thể lên tới 80%. Nghĩa là “an toàn” ở đây là một biên có thể điều chỉnh theo dữ liệu, kèm rủi ro, không phải hằng số vật lý.</p><p>Việc triển khai phần mềm cũng chậm: Global Localization chạy thử trên Sao Hỏa ở sol 859 (21/7/2023), nhưng bản phần mềm cập nhật cho nó chỉ được triển khai khoảng tám tháng sau vì kiểm chứng tích hợp và cập nhật công cụ mặt đất; JPL cũng phát triển hệ giải thích Crosscheck để người hiểu vì sao bộ lập lịch quyết định như vậy. Với tàu xa hơn, như Europa Lander khái niệm, độ bất định về năng lượng và thời gian còn lớn hơn, đòi hỏi lập kế hoạch theo xác suất và lợi ích.</p>\n<blockquote><strong>Hiểu nhầm thường gặp</strong> “AI của rover là mạng nơ-ron tự học.” Phần dẫn đường của ENav là tìm kiếm trên cây đường đi cộng kiểm tra hình học xác định (ACE); học máy mới xuất hiện trong nghiên cứu mô phỏng. “Tự chủ nghĩa là không cần người.” Mặt đất vẫn chọn điểm mốc, ràng buộc và độ ưu tiên, và ở sol 1096–1159 người phải lái lại. “Chỉ vì trễ 22 phút nên cần tự chủ.” Độ trễ chỉ khoảng 1,5% một sol; điều quyết định là vòng ra quyết định có người chậm hơn chu kỳ ENav hàng trăm lần.</blockquote>\n<blockquote><strong>Khám phá</strong> Mở Khám phá → Perseverance và Sao Hỏa. Xem khoảng cách giữa Trái Đất và Sao Hỏa thay đổi theo vị trí quỹ đạo, rồi tự tính: ở khoảng cách xa nhất, tín hiệu một chiều mất khoảng 22 phút. Sau đó thử ước lượng cần bao nhiêu sol để rover đi 1 km nếu mỗi sol đi 129,59 m (AutoNav) hoặc 42,89 m (người lập kế hoạch).</blockquote>\n<h3>Tóm tắt</h3>\n<ul><li>Ba tầng quyết định: mặt đất chọn việc, bộ lập lịch trên xe chọn thời điểm, ENav chọn đường; mỗi tầng có độ trễ và rủi ro khác nhau.</li><li>ENav xét 1.694 đường ứng viên; ACE tốn 10–20 ms mỗi lần, nên phải chọn ít ứng viên (khoảng 377 lần ACE, ≈ 4,5 giây mỗi chu kỳ trong mô phỏng).</li><li>Bộ lập lịch ưu tiên trước, không quay lui, dùng thời gian và năng lượng dư; Simple Planner từ sol 934 đã tiết kiệm khoảng 10% sản lượng RTG năm đầu.</li><li>143 lần lái AutoNav trung bình 129,59 m/sol; 35 lần lái do người lên kế hoạch ở sol 1096–1159 trung bình 42,89 m/sol.</li><li>Học máy cho ENav mới ở mức nghiên cứu mô phỏng; tham số an toàn, kiểm chứng phần mềm và tính giải thích được vẫn là điểm nghẽn.</li></ul>\n<h3>Nguồn</h3>\n<ul><li>Abcouwer và cộng sự (2020) — Machine Learning Based Path Planning for Improved Rover Navigation, arXiv:2011.06022: <a href=\"https://arxiv.org/abs/2011.06022\">https://arxiv.org/abs/2011.06022</a></li><li>Gaines và cộng sự (2022) — Onboard Planning for the Mars 2020 Perseverance Rover, ASTRA/ESA: <a href=\"https://ai.jpl.nasa.gov/public/documents/papers/M2020-OBP-ASTRA-2022-Final.pdf\">https://ai.jpl.nasa.gov/public/documents/papers/M2020-OBP-ASTRA-2022-Final.pdf</a></li><li>Verma và cộng sự (2025) — Robotic Operations During Perseverance's First Extended Mission, IEEE Aerospace: <a href=\"https://www-robotics.jpl.nasa.gov/media/documents/2025_IEEE_Aero_RO_ops.pdf\">https://www-robotics.jpl.nasa.gov/media/documents/2025_IEEE_Aero_RO_ops.pdf</a></li><li>NASA Science — Perseverance Rover Components: <a href=\"https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/\">https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/</a></li><li>NASA Goddard (NSSDCA) — Mars Fact Sheet: <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html</a></li></ul>",
                 "sceneContext": {
                   "primaryEntityId": "sc-perseverance",
                   "entityIds": [
@@ -22455,27 +22894,161 @@
                   {
                     "type": "richtext",
                     "sectionLevel": "main",
-                    "title": "Human factors in long duration flight",
-                    "html": "<p><strong>Sâu · Human factors in long duration flight</strong></p>\n<p>Trong module <em>Khám phá không gian</em>, node <em>Bay người</em>: Khám phá không gian kết hợp kỹ thuật, vật lý và dữ liệu — từ tàu không người lái đến định hướng con người tới Mặt Trăng và xa hơn.</p>\n<p>Bài này tập trung vào <strong>Human factors in long duration flight</strong>. Hãy đọc chậm, ghi lại khái niệm mới và thử liên hệ với Explore 3D nếu bài có gợi ý thực thể.</p>\n<p>Ở mức Sâu, bạn không cần thuộc mọi công thức — ưu tiên hiểu <em>vì sao</em> nhà khoa học tin vào mô hình và <em>quan sát nào</em> ủng hộ điều đó.</p>\n<h3>Điểm cần nhớ</h3>\n<ul><li>Nắm ý chính: Human factors in long duration flight.</li><li>Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.</li><li>Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.</li><li>Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình.</li></ul>"
-                  },
-                  {
-                    "type": "callout",
-                    "calloutVariant": "tip",
-                    "content": "Mẹo: ghi lại giả định mô hình và nguồn dữ liệu quan sát tương ứng."
+                    "title": "Sáu người, 520 ngày, một chiếc hộp 550 m³",
+                    "html": "<p>Sáu người đàn ông sống khép kín 520 ngày — nhiệm vụ kết thúc tháng 11/2011 — trong cơ sở mô phỏng Mars-500 của Viện Vấn đề Y sinh học (IBMP) Nga. Máy đo gia tốc đeo cổ tay ghi lại 4,396 triệu phút dữ liệu. Một thành viên có chu kỳ thức–ngủ trung bình 24,98 giờ, dài hơn ngày Trái Đất gần một giờ, nên giấc ngủ của anh trượt dần khỏi nhịp cả nhóm. Bốn trong sáu người gặp ít nhất một rối loạn về giấc ngủ, sự tỉnh táo hoặc nhịp thức–ngủ.</p><p>Động cơ và lá chắn nhiệt có thể thử trên mặt đất; phi hành đoàn thì khó “chuẩn hóa” hơn nhiều. Bài này đi từ bản đồ rủi ro của NASA tới ba bài toán định lượng — nhịp sinh học, thiếu ngủ tích lũy, hiệu suất nhận thức — và chỉ ra chỗ dữ liệu còn mỏng.</p>"
                   },
                   {
                     "type": "richtext",
                     "sectionLevel": "sub",
-                    "title": "Tóm tắt nhanh",
+                    "title": "Bạn sẽ học được",
                     "bullets": [
-                      "Nắm ý chính: Human factors in long duration flight.",
-                      "Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.",
-                      "Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.",
-                      "Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình."
+                      "Các rủi ro yếu tố con người mà Chương trình Nghiên cứu Con người (HRP) của NASA theo dõi, và các cơ sở mô phỏng (Mars-500, HERA, CHAPEA) đang kiểm tra chúng ra sao.",
+                      "Tính độ lệch nhịp sinh học theo chu kỳ thức–ngủ và theo độ dài một sol trên Sao Hỏa, từ số liệu Mars-500.",
+                      "Mô hình “giờ thức dư” cho thiếu ngủ mạn tính, và vì sao không được ngoại suy tuyến tính cho chuyến bay nhiều tháng.",
+                      "Đọc dữ liệu hiệu suất nhận thức của 25 phi hành gia ISS: cái đã thấy, cái chưa chứng minh được."
                     ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Bản đồ rủi ro và các cơ sở mô phỏng",
+                    "html": "<p>Nhóm Human Factors and Behavioral Performance (HFBP) của NASA liệt kê năm rủi ro: thay đổi hành vi và rối loạn tâm thần, làm việc nhóm không đủ tốt, ngủ không đủ và lịch thất thường, hỗ trợ vận hành hệ thống không đủ, và chấn thương do tải động khi hạ cánh. Bài này xoay quanh rủi ro thứ ba vì nó đo được bằng thiết bị đeo. NASA nêu tiếng ồn, nhiệt độ, rung và ánh sáng là các yếu tố cản trở giấc ngủ; xáo trộn nhịp sinh học cộng thiếu ngủ gây mệt mỏi và lỗi thao tác. Môi trường vi trọng lực — lực hấp dẫn vẫn tác dụng nhưng phi hành gia rơi tự do — còn thêm các thay đổi sinh lý đã nêu ở bài về hiệu ứng vi trọng lực.</p><p>Không cơ sở nào tái hiện trọn chuyến Sao Hỏa, nên mỗi cái trả lời một phần câu hỏi:</p><ul><li><strong>Mars-500</strong> (3 người Nga, 2 người châu Âu theo ESA, 1 người Trung Quốc): 520 ngày, cơ sở 550 m³, độ trễ liên lạc mô phỏng từ 8 đến 736 giây (khoảng 12,3 phút) giữa ngày 54 và 470. Không có vi trọng lực hay bức xạ.</li><li><strong>HERA</strong> (NASA, Houston): tối đa 45 ngày, 4 người, môi trường 650 ft².</li><li><strong>CHAPEA</strong> (NASA): 4 người, môi trường 1.700 ft², mô phỏng 378 ngày. Đợt 1 chạy từ 25/6/2023 đến 6/7/2024; đợt 2 bắt đầu 19/10/2025, dự kiến kết thúc 31/10/2026 theo trang NASA.</li></ul><p>Một chiều lớn nhất giữa Trái Đất và Sao Hỏa là khoảng 22,3 phút (1.339 giây), nên trễ 736 giây của Mars-500 chỉ bằng khoảng 55% mức tối đa thật.</p>"
+                  },
+                  {
+                    "type": "image",
+                    "title": "Khoang ngủ của phi hành gia trên ISS",
+                    "imageUrl": "https://images-assets.nasa.gov/image/iss054e022260/iss054e022260~medium.jpg",
+                    "caption": "Bên trong khoang ngủ (crew quarters) của phi hành gia trên Trạm Vũ trụ Quốc tế, ngày 17/1/2018. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+                    "imageWidthPct": 60
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Ngủ trên quỹ đạo: lịch 8,5 giờ, thực tế khoảng 6 giờ",
+                    "html": "<p>Barger và cộng sự (Lancet Neurology, 2014) theo dõi 64 phi hành gia trên 80 chuyến tàu con thoi và 21 phi hành gia trên ISS: hơn 4.000 đêm trên Trái Đất và hơn 4.200 đêm trong không gian. NASA xếp lịch 8,5 giờ ngủ mỗi đêm, nhưng trung bình chỉ ngủ 5,96 giờ trên tàu con thoi và 6,09 giờ trên ISS; ba tháng trước chuyến bay, khi huấn luyện, họ đã ngủ dưới 6,5 giờ. Khoảng ba phần tư phi hành đoàn ISS từng dùng thuốc ngủ ít nhất một lần; trên tàu con thoi là 78%, và thuốc được dùng trong 52% số đêm.</p><p>Nguyên nhân thì chưa rõ. Báo cáo bằng chứng của HRP (Flynn-Evans và cộng sự, 2016, trên NASA NTRS) cho biết chưa phân định được ngủ ít do điều kiện bay hay do quá tải công việc, và chưa có nghiên cứu nào báo cáo có hệ thống về khác biệt cá nhân. Cần phân biệt “đã quan sát được ngủ ít” với “đã chứng minh ngủ ít làm giảm hiệu suất khi bay”: ý sau chủ yếu dựa trên thí nghiệm mặt đất.</p>"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Nhịp sinh học: tính độ trượt pha",
+                    "html": "<p>Đồng hồ sinh học người không có chu kỳ đúng 24 giờ; Basner và cộng sự trích giá trị trung bình khoảng 24,18 giờ, và tín hiệu ánh sáng kéo nó về ngày 24 giờ. Trong Mars-500, ánh sáng phi hành đoàn nhận lúc thức giảm 25,6% xuyên suốt nhiệm vụ (trung bình từ 104,8 lx xuống 78,0 lx). Thành viên “b” có chu kỳ thức–ngủ dao động từ 24,72 đến 25,06 giờ, trung bình 24,98 giờ; giờ ngủ của anh trễ trung bình 3 giờ 22 phút so với trước nhiệm vụ. Tác giả liên hệ với việc anh thức khuya và tiếp xúc ánh sáng vào lúc có thể làm trễ pha, chứ không khẳng định đó là chu kỳ nội sinh của anh.</p><p>Ký hiệu: T<sub>sw</sub> là chu kỳ thức–ngủ quan sát được, T<sub>d</sub> = 24 giờ là ngày đồng hồ, T<sub>sol</sub> là độ dài sol, δ là độ trượt pha mỗi chu kỳ.</p>"
+                  },
+                  {
+                    "type": "math",
+                    "title": "Độ trượt pha thức–ngủ trong Mars-500 và nhu cầu dịch pha theo sol",
+                    "latex": "\\begin{gathered} \\delta = T_{sw}-T_{d} = 24{,}98-24 = 0{,}98\\ \\mathrm{h} \\approx 59\\ \\mathrm{min} \\ \\text{per cycle} \\\\ M=\\dfrac{T_{d}}{\\delta}=\\dfrac{24}{0{,}98}\\approx 24{,}5\\ \\text{cycles},\\quad t = M\\,T_{sw}\\approx 24{,}5\\times 24{,}98\\ \\mathrm{h}\\approx 612\\ \\mathrm{h}\\approx 25{,}5\\ \\mathrm{d} \\\\ T_{sol}-T_{d}=24{,}6597-24=0{,}6597\\ \\mathrm{h}\\approx 39{,}6\\ \\mathrm{min} \\\\ \\Delta_{\\mathrm{light}} = T_{sol}-24{,}18 = 0{,}48\\ \\mathrm{h}\\approx 29\\ \\mathrm{min\\ per\\ sol} \\end{gathered}"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Đọc phép tính",
+                    "html": "<p>Dòng đầu: mỗi chu kỳ 24,98 giờ, giờ ngủ trễ thêm 0,98 giờ (khoảng 59 phút) so với đồng hồ treo tường. Dòng hai: cần khoảng 24,5 chu kỳ để tích đủ 24 giờ trễ, tức khoảng 25,5 ngày. Đây là suy ra từ giá trị trung bình; chu kỳ thật biến thiên.</p><p>Hai dòng sau áp dụng cho ngày Sao Hỏa. Theo <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">NASA Mars Fact Sheet</a>, một sol dài 24,6597 giờ, hơn ngày Trái Đất 39,6 phút. Nếu đồng hồ sinh học trung bình chạy 24,18 giờ thì để bám sol, ánh sáng phải làm trễ nó khoảng 0,48 giờ (29 phút) mỗi sol — gấp hơn hai lần mức 0,18 giờ (khoảng 11 phút) phải kéo sớm lại mỗi ngày Trái Đất. Đây là giá trị trung bình dân số; từng người còn tùy cường độ và thời điểm chiếu sáng.</p>"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Thiếu ngủ mạn tính: mô hình giờ thức dư",
+                    "html": "<p>Van Dongen và cộng sự (Sleep, 2003) cho 48 người khỏe mạnh (21–38 tuổi) ngủ 4, 6 hoặc 8 giờ mỗi đêm trong 14 ngày, và so với nhóm thức trắng 3 đêm. Giới hạn ngủ còn 4 hoặc 6 giờ gây suy giảm nhận thức tích lũy theo liều trên mọi bài kiểm tra, tương đương tới 2 đêm thức trắng, trong khi cảm giác buồn ngủ tự báo cáo gần như không tăng thêm sau ngày đầu: người trong cuộc không nhận ra mình kém đi. Số lần mất tập trung (lapses) tăng gần tuyến tính theo tổng thời gian thức vượt quá ngưỡng 15,84 giờ (sai số chuẩn 0,73 giờ).</p><p>Dưới đây là cách áp dụng tối giản của ngưỡng đó: mỗi ngày cộng thêm (giờ thức − 15,84). Đây là phép tính minh họa của chúng tôi, không phải mô hình đầy đủ của bài báo. Ký hiệu: s là số giờ nằm giường mỗi đêm, W₀ = 15,84 giờ, n là số ngày.</p>"
+                  },
+                  {
+                    "type": "math",
+                    "title": "Giờ thức dư tích lũy sau n = 14 ngày (tính tối giản theo ngưỡng 15,84 giờ)",
+                    "latex": "\\begin{gathered} W_{\\mathrm{extra}}(n)=n\\,\\left(24-s-W_{0}\\right),\\quad W_{0}=15{,}84\\ \\mathrm{h} \\\\ s=8\\ \\mathrm{h}:\\ 14\\times 0{,}16\\approx 2{,}2\\ \\mathrm{h} \\\\ s=6\\ \\mathrm{h}:\\ 14\\times(18-15{,}84)=14\\times 2{,}16\\approx 30{,}2\\ \\mathrm{h} \\\\ s=4\\ \\mathrm{h}:\\ 14\\times(20-15{,}84)=14\\times 4{,}16\\approx 58{,}2\\ \\mathrm{h} \\end{gathered}"
+                  },
+                  {
+                    "type": "slider",
+                    "title": "Giờ thức dư tích lũy sau 14 ngày (giờ), với x là số giờ ngủ mỗi đêm — phép tính tối giản theo ngưỡng 15,84 giờ",
+                    "sliderMin": 4,
+                    "sliderMax": 8,
+                    "sliderStep": 0.25,
+                    "sliderFormula": "14*(8.16-x)",
+                    "sliderLabel": "Giờ ngủ mỗi đêm",
+                    "sliderUnit": "giờ"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Vì sao không ngoại suy cho ISS",
+                    "html": "<p>Cộng dồn tối giản cho 30 giờ thức dư sau hai tuần ngủ 6 giờ — cỡ 1,3 đêm thức trắng, cùng bậc với “tới 2 đêm” của bài báo. Nhưng nếu bê nguyên sang ISS với mức ngủ 6,09 giờ (thức 17,9 giờ/ngày, dư 2,07 giờ/ngày), sau 180 ngày ta được 2,07 × 180 ≈ 373 giờ, hơn năm lần mức của 3 đêm thức trắng (khoảng 72 giờ thức dư). Con số vô lý đó cho thấy mô hình không dùng được ở đây: nó chỉ khớp cho 14 ngày; “thời lượng ngủ” của Barger khác thời gian nằm giường; có thể có bù trừ bằng ngủ ngắn, caffeine hay thuốc; độ nhạy từng người khác nhau. Các điểm này là giả thuyết cần kiểm tra, chưa phải lời giải thích đã xác minh.</p>"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Hiệu suất nhận thức của phi hành gia ISS",
+                    "html": "<p>Dev và cộng sự (Frontiers in Physiology, 2024) phân tích 25 phi hành gia (33–61 tuổi, 32% nữ) trên các chuyến ISS khoảng 6 tháng bằng Cognition Battery gồm 10 bài kiểm tra — từ trí nhớ làm việc, tốc độ xử lý (DSST), chấp nhận rủi ro (BART) tới chú ý duy trì (PVT) — ở năm giai đoạn: trước bay, đầu bay, cuối bay, đầu và cuối sau bay.</p><p>Không có xu hướng suy giảm tốc độ có hệ thống; độ chính xác tổng hợp giảm nhẹ nhưng không phép so sánh cặp nào có ý nghĩa và hiệu ứng không đáng kể. Có thay đổi cục bộ: DSST chậm đi (Δz khoảng 0,7–0,8), tốc độ trí nhớ làm việc chậm đi ở mọi giai đoạn sau (Δz 0,81–1,23), và vết chậm ở DSST còn thấy ngay sau chuyến bay (Δz 0,74). 11,8% điểm số trong và sau bay thấp hơn hoặc bằng −1,5 độ lệch chuẩn. Hạn chế do tác giả nêu: mẫu nhỏ, hiệu chỉnh luyện tập có thể chưa đủ, và đợt “đầu bay” diễn ra khoảng 29 ngày sau phóng nên bỏ lỡ giai đoạn chuyển tiếp cấp tính. Phân tích thăm dò không thấy liên hệ rõ giữa hiệu suất và giờ ngủ.</p>"
+                  },
+                  {
+                    "type": "chart",
+                    "chartType": "bar",
+                    "title": "Tỷ lệ điểm ≤ −1,5 độ lệch chuẩn trong bay và sau bay (% lượt đo) — Dev và cộng sự 2024",
+                    "caption": "Nguồn: Dev và cộng sự (2024), Frontiers in Physiology 15:1451269 — 25 phi hành gia, chuyến ISS khoảng 6 tháng.",
+                    "chartData": [
+                      {
+                        "x": "Tất cả bài",
+                        "y": 11.8
+                      },
+                      {
+                        "x": "PVT",
+                        "y": 13.6
+                      },
+                      {
+                        "x": "DSST",
+                        "y": 16.7
+                      },
+                      {
+                        "x": "Trí nhớ làm việc",
+                        "y": 18.7
+                      },
+                      {
+                        "x": "BART",
+                        "y": 19.2
+                      }
+                    ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Ví dụ tính số: Mars-500 giữ cân bằng 24 giờ",
+                    "html": "<p>Số liệu Mars-500 cho phép kiểm tra một phép cộng. Giữa quý cuối và quý đầu (mỗi quý 130 ngày), mỗi người thức hoạt động ít hơn 1,12 giờ/ngày, ngủ nhiều hơn 0,59 giờ/ngày (trung bình từ 7,12 lên 7,71 giờ) và nghỉ lúc thức nhiều hơn 0,54 giờ/ngày. Tổng: −1,12 + 0,59 + 0,54 = +0,01 giờ ≈ 0, khớp ràng buộc 24 giờ mỗi ngày. Thời gian hoạt động “biến mất” được chia gần đều cho ngủ và nằm nghỉ — tác giả gọi là giảm vận động (hypokinesis).</p><p>Hai lưu ý. Một, mức ngủ trung bình 7,39 giờ/ngày là giá trị chưa hiệu chỉnh; sau hiệu chỉnh −26,4 phút theo kiểm chứng thiết bị, ước tính còn 6,95 giờ. Hai, khác biệt giữa người lớn hơn khác biệt trung bình: một thành viên hoạt động nhiều mà vẫn ngủ đủ, còn người khác ngủ ít nhất và có tỷ lệ lỗi PVT-B cao nhất. Vì vậy đo từng người quan trọng hơn con số trung bình.</p>"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Giới hạn của bằng chứng và hướng đi hiện nay",
+                    "html": "<p>Đã xác lập: phi hành đoàn ngủ ít hơn lịch, thiếu ngủ mạn tính trên mặt đất gây suy giảm nhận thức tích lũy, và nhóm cô lập dài có thể rối loạn nhịp thức–ngủ. Còn mở: các hiệu ứng ấy ảnh hưởng thế nào tới hiệu suất nhiệm vụ thật; chưa có dữ liệu cho hành trình trên 12 tháng cùng bức xạ và khoảng cách.</p><p>Mars-500 chỉ có 6 nam giới; HERA quá ngắn; CHAPEA chỉ 4 người. Tác giả Mars-500 đề xuất thử chiếu sáng đúng thời điểm và tập luyện có lịch để giữ nhịp sinh học, và tìm dấu hiệu sinh học nhận diện người dễ tổn thương — đó là hướng đi, chưa phải giải pháp đã kiểm chứng.</p>"
+                  },
+                  {
+                    "type": "callout",
+                    "calloutVariant": "warning",
+                    "title": "Hiểu nhầm thường gặp",
+                    "content": "“Phi hành gia ISS ngủ đủ 8 giờ như trong lịch.” Không đúng: lịch dành 8,5 giờ, nhưng thời lượng ngủ trung bình ghi được chỉ khoảng 6,1 giờ. “Mô phỏng cô lập giống hệt chuyến đi thật.” Không: Mars-500 không có vi trọng lực hay bức xạ, và độ trễ liên lạc tối đa của nó (736 giây) nhỏ hơn mức tối đa thật (khoảng 1.339 giây). “Không thấy suy giảm có hệ thống nghĩa là không có vấn đề.” Cũng không: nghiên cứu 25 phi hành gia ghi nhận chậm đi ở một số bài kiểm tra, và mẫu nhỏ."
+                  },
+                  {
+                    "type": "callout",
+                    "calloutVariant": "tip",
+                    "title": "Khám phá",
+                    "content": "Mở Khám phá → Trạm Vũ trụ Quốc tế (ISS) và quan sát quỹ đạo: trạm bay với tốc độ khoảng 7,7 km/s và hoàn thành một vòng chỉ trong chừng 90 phút, nên mỗi vòng có một chu kỳ sáng–tối rất ngắn. Hãy tưởng tượng bạn phải giữ nhịp ngủ 24 giờ trong khi cửa sổ liên tục đổi sáng tối, rồi so với một cơ sở mô phỏng kín như Mars-500."
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Tóm tắt",
+                    "bullets": [
+                      "HRP theo dõi năm rủi ro yếu tố con người; giấc ngủ và nhịp sinh học đo được bằng thiết bị đeo.",
+                      "Mars-500 (520 ngày, 6 người): 4 trong 6 người gặp rối loạn; chu kỳ thức–ngủ 24,98 giờ nghĩa là trượt khoảng 59 phút mỗi chu kỳ, đủ một vòng đồng hồ sau khoảng 25,5 ngày.",
+                      "Phi hành đoàn ISS ngủ trung bình 6,09 giờ so với lịch 8,5 giờ; ngủ ≤ 6 giờ/đêm trong 14 ngày trên mặt đất gây suy giảm nhận thức tương đương tới 2 đêm thức trắng, nhưng không ngoại suy tuyến tính cho nhiều tháng.",
+                      "25 phi hành gia ISS 6 tháng: không suy giảm hệ thống, song có chậm đi ở DSST và trí nhớ làm việc.",
+                      "Mẫu nhỏ, mô phỏng thiếu vi trọng lực/bức xạ và khác biệt cá nhân lớn là giới hạn chính của bằng chứng."
+                    ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Nguồn",
+                    "html": "<ul><li>Basner và cộng sự (2013), PNAS — Mars 520-d mission simulation reveals protracted crew hypokinesis and alterations of sleep duration and timing: <a href=\"https://www.med.upenn.edu/uep/assets/user-content/documents/PNAS2013Basner1212646110withSupportingAppendix.pdf\">https://www.med.upenn.edu/uep/assets/user-content/documents/PNAS2013Basner1212646110withSupportingAppendix.pdf</a></li><li>Barger và cộng sự (2014), Lancet Neurology — Prevalence of sleep deficiency and use of hypnotic drugs in astronauts: <a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4188436/\">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4188436/</a></li><li>Van Dongen và cộng sự (2003), Sleep — The cumulative cost of additional wakefulness: <a href=\"https://pubmed.ncbi.nlm.nih.gov/12683469/\">https://pubmed.ncbi.nlm.nih.gov/12683469/</a></li><li>Dev và cộng sự (2024), Frontiers in Physiology — Cognitive performance in ISS astronauts on 6-month missions: <a href=\"https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1451269/full\">https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1451269/full</a></li><li>NASA HRP — HFBP Risks: <a href=\"https://www.nasa.gov/hrp/human-factors-and-behavioral-performance/hfbp-risks/\">https://www.nasa.gov/hrp/human-factors-and-behavioral-performance/hfbp-risks/</a></li></ul>"
                   }
                 ],
-                "body": "<p><strong>Sâu · Human factors in long duration flight</strong></p>\n<p>Trong module <em>Khám phá không gian</em>, node <em>Bay người</em>: Khám phá không gian kết hợp kỹ thuật, vật lý và dữ liệu — từ tàu không người lái đến định hướng con người tới Mặt Trăng và xa hơn.</p>\n<p>Bài này tập trung vào <strong>Human factors in long duration flight</strong>. Hãy đọc chậm, ghi lại khái niệm mới và thử liên hệ với Explore 3D nếu bài có gợi ý thực thể.</p>\n<p>Ở mức Sâu, bạn không cần thuộc mọi công thức — ưu tiên hiểu <em>vì sao</em> nhà khoa học tin vào mô hình và <em>quan sát nào</em> ủng hộ điều đó.</p>\n<h3>Điểm cần nhớ</h3>\n<ul><li>Nắm ý chính: Human factors in long duration flight.</li><li>Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.</li><li>Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.</li><li>Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình.</li></ul>",
+                "body": "<h3>Sáu người, 520 ngày, một chiếc hộp 550 m³</h3>\n<p>Sáu người đàn ông sống khép kín 520 ngày — nhiệm vụ kết thúc tháng 11/2011 — trong cơ sở mô phỏng Mars-500 của Viện Vấn đề Y sinh học (IBMP) Nga. Máy đo gia tốc đeo cổ tay ghi lại 4,396 triệu phút dữ liệu. Một thành viên có chu kỳ thức–ngủ trung bình 24,98 giờ, dài hơn ngày Trái Đất gần một giờ, nên giấc ngủ của anh trượt dần khỏi nhịp cả nhóm. Bốn trong sáu người gặp ít nhất một rối loạn về giấc ngủ, sự tỉnh táo hoặc nhịp thức–ngủ.</p><p>Động cơ và lá chắn nhiệt có thể thử trên mặt đất; phi hành đoàn thì khó “chuẩn hóa” hơn nhiều. Bài này đi từ bản đồ rủi ro của NASA tới ba bài toán định lượng — nhịp sinh học, thiếu ngủ tích lũy, hiệu suất nhận thức — và chỉ ra chỗ dữ liệu còn mỏng.</p>\n<h3>Bạn sẽ học được</h3>\n<ul><li>Các rủi ro yếu tố con người mà Chương trình Nghiên cứu Con người (HRP) của NASA theo dõi, và các cơ sở mô phỏng (Mars-500, HERA, CHAPEA) đang kiểm tra chúng ra sao.</li><li>Tính độ lệch nhịp sinh học theo chu kỳ thức–ngủ và theo độ dài một sol trên Sao Hỏa, từ số liệu Mars-500.</li><li>Mô hình “giờ thức dư” cho thiếu ngủ mạn tính, và vì sao không được ngoại suy tuyến tính cho chuyến bay nhiều tháng.</li><li>Đọc dữ liệu hiệu suất nhận thức của 25 phi hành gia ISS: cái đã thấy, cái chưa chứng minh được.</li></ul>\n<h3>Bản đồ rủi ro và các cơ sở mô phỏng</h3>\n<p>Nhóm Human Factors and Behavioral Performance (HFBP) của NASA liệt kê năm rủi ro: thay đổi hành vi và rối loạn tâm thần, làm việc nhóm không đủ tốt, ngủ không đủ và lịch thất thường, hỗ trợ vận hành hệ thống không đủ, và chấn thương do tải động khi hạ cánh. Bài này xoay quanh rủi ro thứ ba vì nó đo được bằng thiết bị đeo. NASA nêu tiếng ồn, nhiệt độ, rung và ánh sáng là các yếu tố cản trở giấc ngủ; xáo trộn nhịp sinh học cộng thiếu ngủ gây mệt mỏi và lỗi thao tác. Môi trường vi trọng lực — lực hấp dẫn vẫn tác dụng nhưng phi hành gia rơi tự do — còn thêm các thay đổi sinh lý đã nêu ở bài về hiệu ứng vi trọng lực.</p><p>Không cơ sở nào tái hiện trọn chuyến Sao Hỏa, nên mỗi cái trả lời một phần câu hỏi:</p><ul><li><strong>Mars-500</strong> (3 người Nga, 2 người châu Âu theo ESA, 1 người Trung Quốc): 520 ngày, cơ sở 550 m³, độ trễ liên lạc mô phỏng từ 8 đến 736 giây (khoảng 12,3 phút) giữa ngày 54 và 470. Không có vi trọng lực hay bức xạ.</li><li><strong>HERA</strong> (NASA, Houston): tối đa 45 ngày, 4 người, môi trường 650 ft².</li><li><strong>CHAPEA</strong> (NASA): 4 người, môi trường 1.700 ft², mô phỏng 378 ngày. Đợt 1 chạy từ 25/6/2023 đến 6/7/2024; đợt 2 bắt đầu 19/10/2025, dự kiến kết thúc 31/10/2026 theo trang NASA.</li></ul><p>Một chiều lớn nhất giữa Trái Đất và Sao Hỏa là khoảng 22,3 phút (1.339 giây), nên trễ 736 giây của Mars-500 chỉ bằng khoảng 55% mức tối đa thật.</p>\n<h3>Ngủ trên quỹ đạo: lịch 8,5 giờ, thực tế khoảng 6 giờ</h3>\n<p>Barger và cộng sự (Lancet Neurology, 2014) theo dõi 64 phi hành gia trên 80 chuyến tàu con thoi và 21 phi hành gia trên ISS: hơn 4.000 đêm trên Trái Đất và hơn 4.200 đêm trong không gian. NASA xếp lịch 8,5 giờ ngủ mỗi đêm, nhưng trung bình chỉ ngủ 5,96 giờ trên tàu con thoi và 6,09 giờ trên ISS; ba tháng trước chuyến bay, khi huấn luyện, họ đã ngủ dưới 6,5 giờ. Khoảng ba phần tư phi hành đoàn ISS từng dùng thuốc ngủ ít nhất một lần; trên tàu con thoi là 78%, và thuốc được dùng trong 52% số đêm.</p><p>Nguyên nhân thì chưa rõ. Báo cáo bằng chứng của HRP (Flynn-Evans và cộng sự, 2016, trên NASA NTRS) cho biết chưa phân định được ngủ ít do điều kiện bay hay do quá tải công việc, và chưa có nghiên cứu nào báo cáo có hệ thống về khác biệt cá nhân. Cần phân biệt “đã quan sát được ngủ ít” với “đã chứng minh ngủ ít làm giảm hiệu suất khi bay”: ý sau chủ yếu dựa trên thí nghiệm mặt đất.</p>\n<h3>Nhịp sinh học: tính độ trượt pha</h3>\n<p>Đồng hồ sinh học người không có chu kỳ đúng 24 giờ; Basner và cộng sự trích giá trị trung bình khoảng 24,18 giờ, và tín hiệu ánh sáng kéo nó về ngày 24 giờ. Trong Mars-500, ánh sáng phi hành đoàn nhận lúc thức giảm 25,6% xuyên suốt nhiệm vụ (trung bình từ 104,8 lx xuống 78,0 lx). Thành viên “b” có chu kỳ thức–ngủ dao động từ 24,72 đến 25,06 giờ, trung bình 24,98 giờ; giờ ngủ của anh trễ trung bình 3 giờ 22 phút so với trước nhiệm vụ. Tác giả liên hệ với việc anh thức khuya và tiếp xúc ánh sáng vào lúc có thể làm trễ pha, chứ không khẳng định đó là chu kỳ nội sinh của anh.</p><p>Ký hiệu: T<sub>sw</sub> là chu kỳ thức–ngủ quan sát được, T<sub>d</sub> = 24 giờ là ngày đồng hồ, T<sub>sol</sub> là độ dài sol, δ là độ trượt pha mỗi chu kỳ.</p>\n<h3>Đọc phép tính</h3>\n<p>Dòng đầu: mỗi chu kỳ 24,98 giờ, giờ ngủ trễ thêm 0,98 giờ (khoảng 59 phút) so với đồng hồ treo tường. Dòng hai: cần khoảng 24,5 chu kỳ để tích đủ 24 giờ trễ, tức khoảng 25,5 ngày. Đây là suy ra từ giá trị trung bình; chu kỳ thật biến thiên.</p><p>Hai dòng sau áp dụng cho ngày Sao Hỏa. Theo <a href=\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\">NASA Mars Fact Sheet</a>, một sol dài 24,6597 giờ, hơn ngày Trái Đất 39,6 phút. Nếu đồng hồ sinh học trung bình chạy 24,18 giờ thì để bám sol, ánh sáng phải làm trễ nó khoảng 0,48 giờ (29 phút) mỗi sol — gấp hơn hai lần mức 0,18 giờ (khoảng 11 phút) phải kéo sớm lại mỗi ngày Trái Đất. Đây là giá trị trung bình dân số; từng người còn tùy cường độ và thời điểm chiếu sáng.</p>\n<h3>Thiếu ngủ mạn tính: mô hình giờ thức dư</h3>\n<p>Van Dongen và cộng sự (Sleep, 2003) cho 48 người khỏe mạnh (21–38 tuổi) ngủ 4, 6 hoặc 8 giờ mỗi đêm trong 14 ngày, và so với nhóm thức trắng 3 đêm. Giới hạn ngủ còn 4 hoặc 6 giờ gây suy giảm nhận thức tích lũy theo liều trên mọi bài kiểm tra, tương đương tới 2 đêm thức trắng, trong khi cảm giác buồn ngủ tự báo cáo gần như không tăng thêm sau ngày đầu: người trong cuộc không nhận ra mình kém đi. Số lần mất tập trung (lapses) tăng gần tuyến tính theo tổng thời gian thức vượt quá ngưỡng 15,84 giờ (sai số chuẩn 0,73 giờ).</p><p>Dưới đây là cách áp dụng tối giản của ngưỡng đó: mỗi ngày cộng thêm (giờ thức − 15,84). Đây là phép tính minh họa của chúng tôi, không phải mô hình đầy đủ của bài báo. Ký hiệu: s là số giờ nằm giường mỗi đêm, W₀ = 15,84 giờ, n là số ngày.</p>\n<h3>Vì sao không ngoại suy cho ISS</h3>\n<p>Cộng dồn tối giản cho 30 giờ thức dư sau hai tuần ngủ 6 giờ — cỡ 1,3 đêm thức trắng, cùng bậc với “tới 2 đêm” của bài báo. Nhưng nếu bê nguyên sang ISS với mức ngủ 6,09 giờ (thức 17,9 giờ/ngày, dư 2,07 giờ/ngày), sau 180 ngày ta được 2,07 × 180 ≈ 373 giờ, hơn năm lần mức của 3 đêm thức trắng (khoảng 72 giờ thức dư). Con số vô lý đó cho thấy mô hình không dùng được ở đây: nó chỉ khớp cho 14 ngày; “thời lượng ngủ” của Barger khác thời gian nằm giường; có thể có bù trừ bằng ngủ ngắn, caffeine hay thuốc; độ nhạy từng người khác nhau. Các điểm này là giả thuyết cần kiểm tra, chưa phải lời giải thích đã xác minh.</p>\n<h3>Hiệu suất nhận thức của phi hành gia ISS</h3>\n<p>Dev và cộng sự (Frontiers in Physiology, 2024) phân tích 25 phi hành gia (33–61 tuổi, 32% nữ) trên các chuyến ISS khoảng 6 tháng bằng Cognition Battery gồm 10 bài kiểm tra — từ trí nhớ làm việc, tốc độ xử lý (DSST), chấp nhận rủi ro (BART) tới chú ý duy trì (PVT) — ở năm giai đoạn: trước bay, đầu bay, cuối bay, đầu và cuối sau bay.</p><p>Không có xu hướng suy giảm tốc độ có hệ thống; độ chính xác tổng hợp giảm nhẹ nhưng không phép so sánh cặp nào có ý nghĩa và hiệu ứng không đáng kể. Có thay đổi cục bộ: DSST chậm đi (Δz khoảng 0,7–0,8), tốc độ trí nhớ làm việc chậm đi ở mọi giai đoạn sau (Δz 0,81–1,23), và vết chậm ở DSST còn thấy ngay sau chuyến bay (Δz 0,74). 11,8% điểm số trong và sau bay thấp hơn hoặc bằng −1,5 độ lệch chuẩn. Hạn chế do tác giả nêu: mẫu nhỏ, hiệu chỉnh luyện tập có thể chưa đủ, và đợt “đầu bay” diễn ra khoảng 29 ngày sau phóng nên bỏ lỡ giai đoạn chuyển tiếp cấp tính. Phân tích thăm dò không thấy liên hệ rõ giữa hiệu suất và giờ ngủ.</p>\n<h3>Ví dụ tính số: Mars-500 giữ cân bằng 24 giờ</h3>\n<p>Số liệu Mars-500 cho phép kiểm tra một phép cộng. Giữa quý cuối và quý đầu (mỗi quý 130 ngày), mỗi người thức hoạt động ít hơn 1,12 giờ/ngày, ngủ nhiều hơn 0,59 giờ/ngày (trung bình từ 7,12 lên 7,71 giờ) và nghỉ lúc thức nhiều hơn 0,54 giờ/ngày. Tổng: −1,12 + 0,59 + 0,54 = +0,01 giờ ≈ 0, khớp ràng buộc 24 giờ mỗi ngày. Thời gian hoạt động “biến mất” được chia gần đều cho ngủ và nằm nghỉ — tác giả gọi là giảm vận động (hypokinesis).</p><p>Hai lưu ý. Một, mức ngủ trung bình 7,39 giờ/ngày là giá trị chưa hiệu chỉnh; sau hiệu chỉnh −26,4 phút theo kiểm chứng thiết bị, ước tính còn 6,95 giờ. Hai, khác biệt giữa người lớn hơn khác biệt trung bình: một thành viên hoạt động nhiều mà vẫn ngủ đủ, còn người khác ngủ ít nhất và có tỷ lệ lỗi PVT-B cao nhất. Vì vậy đo từng người quan trọng hơn con số trung bình.</p>\n<h3>Giới hạn của bằng chứng và hướng đi hiện nay</h3>\n<p>Đã xác lập: phi hành đoàn ngủ ít hơn lịch, thiếu ngủ mạn tính trên mặt đất gây suy giảm nhận thức tích lũy, và nhóm cô lập dài có thể rối loạn nhịp thức–ngủ. Còn mở: các hiệu ứng ấy ảnh hưởng thế nào tới hiệu suất nhiệm vụ thật; chưa có dữ liệu cho hành trình trên 12 tháng cùng bức xạ và khoảng cách.</p><p>Mars-500 chỉ có 6 nam giới; HERA quá ngắn; CHAPEA chỉ 4 người. Tác giả Mars-500 đề xuất thử chiếu sáng đúng thời điểm và tập luyện có lịch để giữ nhịp sinh học, và tìm dấu hiệu sinh học nhận diện người dễ tổn thương — đó là hướng đi, chưa phải giải pháp đã kiểm chứng.</p>\n<blockquote><strong>Hiểu nhầm thường gặp</strong> “Phi hành gia ISS ngủ đủ 8 giờ như trong lịch.” Không đúng: lịch dành 8,5 giờ, nhưng thời lượng ngủ trung bình ghi được chỉ khoảng 6,1 giờ. “Mô phỏng cô lập giống hệt chuyến đi thật.” Không: Mars-500 không có vi trọng lực hay bức xạ, và độ trễ liên lạc tối đa của nó (736 giây) nhỏ hơn mức tối đa thật (khoảng 1.339 giây). “Không thấy suy giảm có hệ thống nghĩa là không có vấn đề.” Cũng không: nghiên cứu 25 phi hành gia ghi nhận chậm đi ở một số bài kiểm tra, và mẫu nhỏ.</blockquote>\n<blockquote><strong>Khám phá</strong> Mở Khám phá → Trạm Vũ trụ Quốc tế (ISS) và quan sát quỹ đạo: trạm bay với tốc độ khoảng 7,7 km/s và hoàn thành một vòng chỉ trong chừng 90 phút, nên mỗi vòng có một chu kỳ sáng–tối rất ngắn. Hãy tưởng tượng bạn phải giữ nhịp ngủ 24 giờ trong khi cửa sổ liên tục đổi sáng tối, rồi so với một cơ sở mô phỏng kín như Mars-500.</blockquote>\n<h3>Tóm tắt</h3>\n<ul><li>HRP theo dõi năm rủi ro yếu tố con người; giấc ngủ và nhịp sinh học đo được bằng thiết bị đeo.</li><li>Mars-500 (520 ngày, 6 người): 4 trong 6 người gặp rối loạn; chu kỳ thức–ngủ 24,98 giờ nghĩa là trượt khoảng 59 phút mỗi chu kỳ, đủ một vòng đồng hồ sau khoảng 25,5 ngày.</li><li>Phi hành đoàn ISS ngủ trung bình 6,09 giờ so với lịch 8,5 giờ; ngủ ≤ 6 giờ/đêm trong 14 ngày trên mặt đất gây suy giảm nhận thức tương đương tới 2 đêm thức trắng, nhưng không ngoại suy tuyến tính cho nhiều tháng.</li><li>25 phi hành gia ISS 6 tháng: không suy giảm hệ thống, song có chậm đi ở DSST và trí nhớ làm việc.</li><li>Mẫu nhỏ, mô phỏng thiếu vi trọng lực/bức xạ và khác biệt cá nhân lớn là giới hạn chính của bằng chứng.</li></ul>\n<h3>Nguồn</h3>\n<ul><li>Basner và cộng sự (2013), PNAS — Mars 520-d mission simulation reveals protracted crew hypokinesis and alterations of sleep duration and timing: <a href=\"https://www.med.upenn.edu/uep/assets/user-content/documents/PNAS2013Basner1212646110withSupportingAppendix.pdf\">https://www.med.upenn.edu/uep/assets/user-content/documents/PNAS2013Basner1212646110withSupportingAppendix.pdf</a></li><li>Barger và cộng sự (2014), Lancet Neurology — Prevalence of sleep deficiency and use of hypnotic drugs in astronauts: <a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4188436/\">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4188436/</a></li><li>Van Dongen và cộng sự (2003), Sleep — The cumulative cost of additional wakefulness: <a href=\"https://pubmed.ncbi.nlm.nih.gov/12683469/\">https://pubmed.ncbi.nlm.nih.gov/12683469/</a></li><li>Dev và cộng sự (2024), Frontiers in Physiology — Cognitive performance in ISS astronauts on 6-month missions: <a href=\"https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1451269/full\">https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1451269/full</a></li><li>NASA HRP — HFBP Risks: <a href=\"https://www.nasa.gov/hrp/human-factors-and-behavioral-performance/hfbp-risks/\">https://www.nasa.gov/hrp/human-factors-and-behavioral-performance/hfbp-risks/</a></li></ul>",
                 "sceneContext": {
                   "primaryEntityId": "sc-iss",
                   "entityIds": [
@@ -24703,27 +25276,122 @@
                   {
                     "type": "richtext",
                     "sectionLevel": "main",
-                    "title": "Ethics of planetary settlement",
-                    "html": "<p><strong>Sâu · Ethics of planetary settlement</strong></p>\n<p>Trong module <em>Khám phá không gian</em>, node <em>Tương lai</em>: Khám phá không gian kết hợp kỹ thuật, vật lý và dữ liệu — từ tàu không người lái đến định hướng con người tới Mặt Trăng và xa hơn.</p>\n<p>Bài này tập trung vào <strong>Ethics of planetary settlement</strong>. Hãy đọc chậm, ghi lại khái niệm mới và thử liên hệ với Explore 3D nếu bài có gợi ý thực thể.</p>\n<p>Ở mức Sâu, bạn không cần thuộc mọi công thức — ưu tiên hiểu <em>vì sao</em> nhà khoa học tin vào mô hình và <em>quan sát nào</em> ủng hộ điều đó.</p>\n<h3>Điểm cần nhớ</h3>\n<ul><li>Nắm ý chính: Ethics of planetary settlement.</li><li>Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.</li><li>Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.</li><li>Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình.</li></ul>"
-                  },
-                  {
-                    "type": "callout",
-                    "calloutVariant": "tip",
-                    "content": "Mẹo: ghi lại giả định mô hình và nguồn dữ liệu quan sát tương ứng."
+                    "title": "Một phi hành đoàn không thể “tiệt trùng”",
+                    "html": "<p>Điều IX của Hiệp ước Không gian Vũ trụ 1967 yêu cầu các quốc gia thăm dò thiên thể sao cho tránh “ô nhiễm có hại”. Nhưng cơ thể một người trưởng thành chuẩn (70 kg) chứa khoảng <strong>3,8 × 10¹³</strong> tế bào vi khuẩn, nặng cỡ 0,2 kg (Sender, Fuchs và Milo, 2016), trong khi giới hạn COSPAR cho một tàu đổ bộ Sao Hỏa thông thường là <strong>3 × 10⁵ bào tử</strong> trên toàn tàu. Hai con số chênh nhau cỡ một trăm triệu lần.</p><p>Vì vậy, định cư Sao Hỏa không chỉ là bài toán kỹ thuật: nó đặt các giá trị cạnh tranh lên bàn, từ khoa học tìm sự sống <strong>ngoài Trái Đất</strong> (extraterrestrial) đến khát vọng mở rộng của loài người. Bài này không đưa đáp án; nó tách phần <em>đã xác lập</em> (chính sách, số liệu) khỏi phần <em>là quan điểm</em>, rồi dùng vài phép tính để thấy các lập trường va nhau ở đâu.</p>"
                   },
                   {
                     "type": "richtext",
                     "sectionLevel": "sub",
-                    "title": "Tóm tắt nhanh",
+                    "title": "Bạn sẽ học được",
                     "bullets": [
-                      "Nắm ý chính: Ethics of planetary settlement.",
-                      "Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.",
-                      "Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.",
-                      "Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình."
+                      "Phân biệt chính sách bảo vệ hành tinh của COSPAR (hạng mục, giới hạn bào tử, “Vùng đặc biệt”) với nghĩa vụ điều ước và với lập luận đạo đức.",
+                      "Ước tính định lượng quy mô ô nhiễm: tỉ số vi sinh vật của con người so với giới hạn bào tử, và mô hình xác suất P = 1 − (1 − p)ᴺ.",
+                      "Trình bày công bằng bốn lập trường: ưu tiên bảo vệ hành tinh, ủng hộ định cư, công bằng và di sản thực dân, quyền tài nguyên.",
+                      "Nhận ra đâu là điều chưa biết (bất đồng về dữ liệu) và đâu là khác biệt giá trị."
                     ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Bảo vệ hành tinh: COSPAR nói gì",
+                    "html": "<p>COSPAR (Ủy ban Nghiên cứu Không gian) là tổ chức khoa học quốc tế. Chính sách bảo vệ hành tinh của nó viện dẫn Điều IX làm cơ sở, với hai mục tiêu: không làm hỏng việc nghiên cứu sự sống ngoài Trái Đất có thể có, và bảo vệ Trái Đất khỏi vật chất mang về. Đây là khuyến nghị đồng thuận khoa học, được các cơ quan quốc gia như NASA áp dụng.</p><p>Mỗi cặp “thiên thể – loại sứ mệnh” thuộc một trong năm hạng mục. Với Sao Hỏa: bay ngang và quỹ đạo là <strong>Hạng III</strong>, đổ bộ là <strong>Hạng IV</strong>, mang mẫu về là <strong>Hạng V</strong> (“mang về có hạn chế”). Hạng IV chia ba:</p><ul><li><strong>IVa</strong>: tàu không tìm sự sống hiện tại; trần 3 × 10⁵ bào tử và trung bình 300 bào tử/m².</li><li><strong>IVb</strong>: tàu tìm sự sống hiện tại; ngoài IVa, toàn bộ hệ đổ bộ phải đạt khoảng 30 bào tử (hoặc khử trùng hệ lấy mẫu tới mức đó).</li><li><strong>IVc</strong>: tàu tới một “Vùng đặc biệt” (Special Region), kể cả khi không tìm sự sống; cũng áp mức 30 bào tử cho phần tiếp xúc.</li></ul><p>“Bào tử” là vi sinh vật hiếu khí sống sót sau khi sốc nhiệt 80 °C trong 15 phút và mọc được trên thạch TSA, tức một phép đo quy ước. <strong>Vùng đặc biệt</strong> là nơi vi sinh vật Trái Đất có thể sinh sôi, hoặc nơi có khả năng cao tồn tại sự sống Sao Hỏa hiện tại; rãnh xói (gullies), hang ngầm và lớp sâu hơn 5 m được coi là Vùng đặc biệt cho tới khi chứng minh ngược lại.</p><p>Với sứ mệnh có người (mục 9.3): mục tiêu bảo vệ không được nới lỏng chỉ vì có người; không thể chạy mọi hoạt động trong hệ kín; phi hành gia tất yếu tiếp xúc vật chất Sao Hỏa; và không hoạt động nào được làm nhiễm Vùng đặc biệt.</p><p><strong>Lưu ý phiên bản.</strong> Số liệu trên lấy từ bản được COSPAR Bureau (ban điều hành) phê duyệt ngày 3/6/2021. COSPAR đã tái cấu trúc chính sách năm 2024 và công bố bản mới trong <em>Space Research Today</em> tháng 1/2026; tôi chưa đối chiếu từng số với bản 2026, nên hãy kiểm tra trước khi trích dẫn.</p>"
+                  },
+                  {
+                    "type": "image",
+                    "title": "Lấy mẫu kiểm tra độ sạch sinh học của tàu Europa Clipper",
+                    "imageUrl": "https://images-assets.nasa.gov/image/PIA26440/PIA26440~medium.jpg",
+                    "caption": "Kỹ sư bảo vệ hành tinh lấy mẫu trên tàu Europa Clipper trong phòng sạch tại JPL, ngày 20/3/2024, để kiểm tra độ sạch sinh học. Ảnh: NASA/JPL-Caltech (ảnh NASA, phạm vi công cộng).",
+                    "imageWidthPct": 70
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Ba con số: người, bào tử và xác suất",
+                    "html": "<p>Gọi N<sub>ng</sub> ≈ 3,8 × 10¹³ là số tế bào vi khuẩn trong một người (độ bất định khoảng 25% theo Sender và cộng sự), N<sub>IVa</sub> = 3 × 10⁵ bào tử là trần Hạng IVa, và N<sub>IVc</sub> = 30 bào tử là mức Hạng IVb/IVc. Một phi hành đoàn bốn người mang cỡ 1,5 × 10¹⁴ tế bào. Tỉ số nằm ở khối công thức dưới đây.</p>"
+                  },
+                  {
+                    "type": "math",
+                    "title": "Tỉ số vi sinh vật của một người so với giới hạn bào tử",
+                    "latex": "\\begin{gathered} \\dfrac{N_{\\mathrm{ng}}}{N_{\\mathrm{IVa}}}=\\dfrac{3{,}8\\times10^{13}}{3\\times10^{5}}\\approx 1{,}3\\times10^{8} \\\\ \\dfrac{N_{\\mathrm{ng}}}{N_{\\mathrm{IVc}}}=\\dfrac{3{,}8\\times10^{13}}{30}\\approx 1{,}3\\times10^{12} \\end{gathered}"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Đọc phép so sánh cho đúng",
+                    "html": "<p>Đây chỉ là so sánh độ lớn, không phải quy đổi sòng phẳng: phần lớn vi khuẩn trong người là vi khuẩn đường ruột kỵ khí, không phải bào tử, và hầu như toàn bộ nằm bên trong cơ thể. Nhưng chênh lệch tám đến mười hai bậc cho thấy cách làm của robot (làm sạch, khử trùng, niêm kín) không sao chép được cho con người. Vì thế chính sách chuyển sang theo dõi vi sinh liên tục, khử trùng khoang chuyển, cách ly, thay vì một ngưỡng số cứng cho phi hành đoàn.</p><p>Để đo “rủi ro ô nhiễm” cần mô hình xác suất. Giả sử N sinh vật tiến vào một Vùng đặc biệt, mỗi sinh vật độc lập có xác suất p sống và sinh sôi. Xác suất có ít nhất một ổ sinh sôi là P<sub>c</sub> = 1 − (1 − p)ᴺ, và P<sub>c</sub> ≈ Np khi Np ≪ 1.</p>"
+                  },
+                  {
+                    "type": "math",
+                    "title": "Xác suất ô nhiễm và xác suất tối đa trên mỗi sinh vật",
+                    "latex": "\\begin{gathered} P_{c}=1-(1-p)^{N}\\approx Np \\quad (Np\\ll 1) \\\\ p_{\\max}=\\dfrac{P_{c,\\max}}{N}=\\dfrac{10^{-4}}{3\\times10^{5}}\\approx 3{,}3\\times10^{-10} \\end{gathered}"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Ví dụ có lời giải: ngân sách rủi ro 10⁻⁴",
+                    "html": "<p>Văn bản COSPAR dùng ngưỡng 10⁻⁴ ở hai chỗ: xác suất bộ phận tên lửa phóng đâm xuống Sao Hỏa trong 50 năm không quá 10⁻⁴, và xác suất làm nhiễm đại dương dưới băng của Europa hay Enceladus không quá 10⁻⁴ mỗi sứ mệnh. Tôi mượn 10⁻⁴ làm <em>ngân sách minh hoạ</em> cho Sao Hỏa (không phải yêu cầu chính thức của Hạng IVa). Với N = 3 × 10⁵ bào tử, mỗi bào tử chỉ được có p<sub>max</sub> = 10⁻⁴ ÷ (3 × 10⁵) ≈ 3,3 × 10⁻¹⁰.</p><p>Thay bằng một con người, N = 3,8 × 10¹³ (giả sử toàn bộ đều có thể thoát ra, một cận trên phi thực tế): p<sub>max</sub> = 10⁻⁴ ÷ 3,8 × 10¹³ ≈ 2,6 × 10⁻¹⁸. Nếu chuỗi “thoát khỏi hệ thống, tới Vùng đặc biệt, sống sót, sinh sôi” gồm bốn bước độc lập cùng hệ số lọc q thì q⁴ = 2,6 × 10⁻¹⁸, suy ra q ≈ 4,0 × 10⁻⁵: mỗi bước phải loại khoảng 99,996% sinh vật, mà bốn hệ số ấy chưa ai đo chắc cho Sao Hỏa. Thanh trượt dưới đây cho thấy xác suất tăng nhanh theo p khi N cố định bằng trần Hạng IVa.</p>"
+                  },
+                  {
+                    "type": "slider",
+                    "title": "P_c = 1 − (1 − p)^N với N = 300.000 bào tử; x là p tính theo đơn vị 10⁻⁷ (f(x) là xác suất có ít nhất một ổ sinh sôi, từ 0 đến 1)",
+                    "sliderMin": 0,
+                    "sliderMax": 40,
+                    "sliderStep": 1,
+                    "sliderFormula": "1 - Math.pow(1 - x*Math.pow(10,-7), 300000)",
+                    "sliderLabel": "p (đơn vị 10⁻⁷, x = 1 ứng với p = 10⁻⁷)",
+                    "sliderUnit": "xác suất"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Bốn lập trường, trình bày công bằng",
+                    "html": "<p>Các lập trường dưới đây không loại trừ nhau hoàn toàn, và mỗi bên đều có điểm mạnh lẫn điểm bị chất vấn. Tôi không chọn bên nào.</p><h4>1. Ưu tiên bảo vệ hành tinh và khoa học</h4><p>Sao Hỏa có thể là nơi hiếm hoi ta tìm được sự sống độc lập với Trái Đất; làm nhiễm Vùng đặc biệt có thể làm mất vĩnh viễn khả năng phân biệt “sự sống bản địa” với “sự sống ta mang tới”. COSPAR viết rằng năng lực của con người chỉ đóng góp cho thăm dò sinh học thiên văn nếu ô nhiễm do con người được kiểm soát và hiểu rõ. Nhà khoa học hành tinh Lucianne Walkowicz (không thuộc ban đánh giá của NASA 2019) cho rằng với phân loại hiện hành, Sao Hỏa thực tế loại trừ sứ mệnh có người, và lo “còn nhiều chỗ để sai sót”. Bị chất vấn: mức bảo vệ cao làm tăng chi phí và độ trễ, trong khi chính tri thức về Sao Hỏa là thứ ta đang thiếu.</p><h4>2. Lập luận ủng hộ định cư</h4><p>Lập luận thường gặp: loài chỉ sống trên một hành tinh dễ tổn thương trước tai biến toàn cầu, và mở rộng ra ngoài vừa tạo “bản sao lưu” vừa thúc đẩy công nghệ. Trong bài ở <em>New Space</em> năm 2017, Elon Musk đặt mục tiêu khoảng 200.000 USD mỗi người (so với ước tính 10 tỉ USD mỗi chuyến theo hệ thống thông thường), hơn 1.000 tàu, mỗi tàu từ 100 người, mỗi cửa sổ phóng, và 1 triệu người trong 50 đến 100 năm. Đó là mục tiêu công bố năm 2017, không phải kết quả: tới tháng 12/2026 chưa có người nào tới Sao Hỏa. Theo hướng thực dụng, ban đánh giá độc lập của NASA (chủ trì: Alan Stern, báo cáo 18/10/2019) cho rằng con người ở lâu đâu sẽ tất yếu làm nhiễm nơi đó, và đề nghị sau nghiên cứu thêm có thể xếp một số vùng Mặt Trăng, Sao Hỏa vào mức bảo vệ thấp hơn. Bị chất vấn: “bản sao lưu” chưa có bằng chứng về khả năng tự cung tự cấp, và việc nới lỏng bảo vệ có thể không đảo ngược.</p><h4>3. Công bằng và di sản thực dân</h4><p>Nhóm 12 tác giả (Tavares và cộng sự, arXiv 10/2020, nộp cho Khảo sát Thập niên về Khoa học Hành tinh) cho rằng cấu trúc thực dân định cư vẫn hiện diện trong các kế hoạch thám hiểm, kể cả khai thác tại chỗ (ISRU), và có thể bị mang sang thế giới khác; chính sách bảo vệ chưa xử lý đủ việc dùng tài nguyên tại chỗ và thiếu cơ chế cưỡng chế. Câu hỏi công bằng kèm theo: ai trả tiền, ai được đi, ai quyết định. Với mức 200.000 USD mỗi người, một triệu người là 2 × 10¹¹ USD (200 tỉ USD). Bị chất vấn: Sao Hỏa không có dân cư nên phép loại suy với thực dân trên Trái Đất có thể bị phản bác; các tác giả nhấn mạnh vấn đề là <em>khuôn mẫu</em> hành vi.</p><h4>4. Quyền tài nguyên</h4><p>Một phía cho rằng quyền khai thác và sở hữu thứ khai thác được là động lực cần thiết để tư nhân đầu tư; phía kia cho rằng tài nguyên thuộc về mọi người và lợi ích phải chia sẻ. Phần pháp lý (điều ước và Hiệp định Artemis nói gì) nằm ở bài kế tiếp về quản trị quốc tế. Ở đây chỉ cần nhớ đạo đức không tự động quy về luật hiện hành.</p>"
+                  },
+                  {
+                    "type": "image",
+                    "title": "Hàng cứng của tàu Perseverance đã nằm trên Sao Hỏa",
+                    "imageUrl": "https://images-assets.nasa.gov/image/PIA24333/PIA24333~medium.jpg",
+                    "caption": "Ảnh HiRISE (tàu MRO) ngày 19/2/2021: rover Perseverance và các bộ phận hệ thống hạ cánh, gồm vệt hình chữ V do tầng hạ cánh đâm xuống, tấm chắn nhiệt và dù. Ảnh: NASA/JPL-Caltech/University of Arizona (ảnh NASA, phạm vi công cộng).",
+                    "imageWidthPct": 70
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Điều chưa biết khiến các bên bất đồng",
+                    "html": "<p>Nhiều tranh luận trông như xung đột giá trị nhưng thực ra bắt nguồn từ độ bất định về <em>sự kiện</em>. Ta chưa có bằng chứng xác nhận sự sống bản địa trên Sao Hỏa; chưa biết vi sinh vật Trái Đất có thể sinh sôi ở một Vùng đặc biệt cụ thể đến mức nào; chưa biết ô nhiễm lan trong gió bụi và dưới bề mặt ra sao. Nếu chứng minh được Vùng đặc biệt không thể sinh sôi, lập luận bảo vệ yếu đi; nếu phát hiện sự sống bản địa, nó mạnh lên rất nhiều. Cả hai trường hợp đều hợp với quy trình COSPAR nêu: vùng chưa được mô tả phải được robot khảo sát trước khi phi hành đoàn tới.</p><p>Còn lại là gánh nặng chứng minh: đòi “chứng minh vô hại rồi mới đi”, hay “chứng minh có hại mới phải dừng”. Cùng một số liệu cho hai kết luận ngược nhau; nhận ra điều đó giúp tách bất đồng về dữ liệu (giải bằng quan sát) khỏi bất đồng về giá trị.</p>"
+                  },
+                  {
+                    "type": "callout",
+                    "calloutVariant": "warning",
+                    "title": "Hiểu nhầm thường gặp",
+                    "content": "Thứ nhất, “tàu đi Sao Hỏa là vô trùng”: không, giới hạn COSPAR là giảm tải sinh học xuống 3 × 10⁵ bào tử (tàu đổ bộ thông thường) hoặc khoảng 30 bào tử (khi tìm sự sống hay vào Vùng đặc biệt), chứ không phải bằng không. Thứ hai, “COSPAR là luật, cấm người lên Sao Hỏa”: COSPAR là tổ chức khoa học đưa ra khuyến nghị; nghĩa vụ điều ước nằm ở Điều IX và các quốc gia tự áp dụng. Thứ ba, “khoa học sẽ trả lời có nên định cư hay không”: khoa học cho số liệu và rủi ro, còn cân nhắc giữa bảo vệ, mở rộng và công bằng là chọn lựa giá trị."
+                  },
+                  {
+                    "type": "callout",
+                    "calloutVariant": "tip",
+                    "title": "Khám phá",
+                    "content": "Mở Khám phá → Sao Hỏa, xoay hành tinh và phóng to vùng cực rồi vùng xích đạo. Hãy hình dung nơi nào có băng hoặc nước ngầm (điều kiện cho sự sống sinh sôi) và có thể là Vùng đặc biệt, rồi so kích thước hành tinh với Trái Đất."
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Tóm tắt",
+                    "bullets": [
+                      "COSPAR xếp Sao Hỏa vào Hạng III, IV (IVa/IVb/IVc) và V; IVa giới hạn 3 × 10⁵ bào tử và 300 bào tử/m², IVb/IVc khoảng 30 bào tử; đây là khuyến nghị khoa học dựa trên Điều IX.",
+                      "Một người mang cỡ 3,8 × 10¹³ tế bào vi khuẩn, hơn 10⁸ lần trần IVa (so sánh độ lớn); sứ mệnh có người cần chiến lược khác robot.",
+                      "Xác suất ô nhiễm P = 1 − (1 − p)ᴺ ≈ Np; với ngân sách minh hoạ 10⁻⁴ và N = 3 × 10⁵, mỗi bào tử chỉ được p ≲ 3,3 × 10⁻¹⁰; các hệ số thực cho Sao Hỏa chưa đo chắc.",
+                      "Bốn lập trường: ưu tiên bảo vệ, ủng hộ định cư, công bằng và di sản thực dân, quyền tài nguyên; mục tiêu 2017 (200.000 USD mỗi người) chưa đạt.",
+                      "Tách bất đồng về dữ liệu khỏi bất đồng về giá trị; khảo sát bằng robot trước khi con người tới là điểm chung."
+                    ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Nguồn",
+                    "html": "<ul><li>COSPAR — Policy on Planetary Protection (bản phê duyệt 3/6/2021): <a href=\"https://cosparhq.cnes.fr/assets/uploads/2021/07/PPPolicy_2021_3-June.pdf\">https://cosparhq.cnes.fr/assets/uploads/2021/07/PPPolicy_2021_3-June.pdf</a></li><li>Sender, Fuchs, Milo (2016), PLOS Biology — Revised estimates for the number of human and bacteria cells in the body: <a href=\"https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002533\">https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002533</a></li><li>Eos — Modern planetary protection rules recommended and welcomed (báo cáo PPIRB 10/2019): <a href=\"https://eos.org/articles/modern-planet-protection-rules-recommended-and-welcomed\">https://eos.org/articles/modern-planet-protection-rules-recommended-and-welcomed</a></li><li>Tavares và cộng sự (2020), arXiv — Ethical Exploration and the Role of Planetary Protection in Disrupting Colonial Practices: <a href=\"https://arxiv.org/abs/2010.08344\">https://arxiv.org/abs/2010.08344</a></li><li>Scientific American (2017) — Elon Musk publishes plans for colonizing Mars: <a href=\"https://www.scientificamerican.com/article/elon-musk-publishes-plans-for-colonizing-mars/\">https://www.scientificamerican.com/article/elon-musk-publishes-plans-for-colonizing-mars/</a></li></ul>"
                   }
                 ],
-                "body": "<p><strong>Sâu · Ethics of planetary settlement</strong></p>\n<p>Trong module <em>Khám phá không gian</em>, node <em>Tương lai</em>: Khám phá không gian kết hợp kỹ thuật, vật lý và dữ liệu — từ tàu không người lái đến định hướng con người tới Mặt Trăng và xa hơn.</p>\n<p>Bài này tập trung vào <strong>Ethics of planetary settlement</strong>. Hãy đọc chậm, ghi lại khái niệm mới và thử liên hệ với Explore 3D nếu bài có gợi ý thực thể.</p>\n<p>Ở mức Sâu, bạn không cần thuộc mọi công thức — ưu tiên hiểu <em>vì sao</em> nhà khoa học tin vào mô hình và <em>quan sát nào</em> ủng hộ điều đó.</p>\n<h3>Điểm cần nhớ</h3>\n<ul><li>Nắm ý chính: Ethics of planetary settlement.</li><li>Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.</li><li>Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.</li><li>Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình.</li></ul>",
+                "body": "<h3>Một phi hành đoàn không thể “tiệt trùng”</h3>\n<p>Điều IX của Hiệp ước Không gian Vũ trụ 1967 yêu cầu các quốc gia thăm dò thiên thể sao cho tránh “ô nhiễm có hại”. Nhưng cơ thể một người trưởng thành chuẩn (70 kg) chứa khoảng <strong>3,8 × 10¹³</strong> tế bào vi khuẩn, nặng cỡ 0,2 kg (Sender, Fuchs và Milo, 2016), trong khi giới hạn COSPAR cho một tàu đổ bộ Sao Hỏa thông thường là <strong>3 × 10⁵ bào tử</strong> trên toàn tàu. Hai con số chênh nhau cỡ một trăm triệu lần.</p><p>Vì vậy, định cư Sao Hỏa không chỉ là bài toán kỹ thuật: nó đặt các giá trị cạnh tranh lên bàn, từ khoa học tìm sự sống <strong>ngoài Trái Đất</strong> (extraterrestrial) đến khát vọng mở rộng của loài người. Bài này không đưa đáp án; nó tách phần <em>đã xác lập</em> (chính sách, số liệu) khỏi phần <em>là quan điểm</em>, rồi dùng vài phép tính để thấy các lập trường va nhau ở đâu.</p>\n<h3>Bạn sẽ học được</h3>\n<ul><li>Phân biệt chính sách bảo vệ hành tinh của COSPAR (hạng mục, giới hạn bào tử, “Vùng đặc biệt”) với nghĩa vụ điều ước và với lập luận đạo đức.</li><li>Ước tính định lượng quy mô ô nhiễm: tỉ số vi sinh vật của con người so với giới hạn bào tử, và mô hình xác suất P = 1 − (1 − p)ᴺ.</li><li>Trình bày công bằng bốn lập trường: ưu tiên bảo vệ hành tinh, ủng hộ định cư, công bằng và di sản thực dân, quyền tài nguyên.</li><li>Nhận ra đâu là điều chưa biết (bất đồng về dữ liệu) và đâu là khác biệt giá trị.</li></ul>\n<h3>Bảo vệ hành tinh: COSPAR nói gì</h3>\n<p>COSPAR (Ủy ban Nghiên cứu Không gian) là tổ chức khoa học quốc tế. Chính sách bảo vệ hành tinh của nó viện dẫn Điều IX làm cơ sở, với hai mục tiêu: không làm hỏng việc nghiên cứu sự sống ngoài Trái Đất có thể có, và bảo vệ Trái Đất khỏi vật chất mang về. Đây là khuyến nghị đồng thuận khoa học, được các cơ quan quốc gia như NASA áp dụng.</p><p>Mỗi cặp “thiên thể – loại sứ mệnh” thuộc một trong năm hạng mục. Với Sao Hỏa: bay ngang và quỹ đạo là <strong>Hạng III</strong>, đổ bộ là <strong>Hạng IV</strong>, mang mẫu về là <strong>Hạng V</strong> (“mang về có hạn chế”). Hạng IV chia ba:</p><ul><li><strong>IVa</strong>: tàu không tìm sự sống hiện tại; trần 3 × 10⁵ bào tử và trung bình 300 bào tử/m².</li><li><strong>IVb</strong>: tàu tìm sự sống hiện tại; ngoài IVa, toàn bộ hệ đổ bộ phải đạt khoảng 30 bào tử (hoặc khử trùng hệ lấy mẫu tới mức đó).</li><li><strong>IVc</strong>: tàu tới một “Vùng đặc biệt” (Special Region), kể cả khi không tìm sự sống; cũng áp mức 30 bào tử cho phần tiếp xúc.</li></ul><p>“Bào tử” là vi sinh vật hiếu khí sống sót sau khi sốc nhiệt 80 °C trong 15 phút và mọc được trên thạch TSA, tức một phép đo quy ước. <strong>Vùng đặc biệt</strong> là nơi vi sinh vật Trái Đất có thể sinh sôi, hoặc nơi có khả năng cao tồn tại sự sống Sao Hỏa hiện tại; rãnh xói (gullies), hang ngầm và lớp sâu hơn 5 m được coi là Vùng đặc biệt cho tới khi chứng minh ngược lại.</p><p>Với sứ mệnh có người (mục 9.3): mục tiêu bảo vệ không được nới lỏng chỉ vì có người; không thể chạy mọi hoạt động trong hệ kín; phi hành gia tất yếu tiếp xúc vật chất Sao Hỏa; và không hoạt động nào được làm nhiễm Vùng đặc biệt.</p><p><strong>Lưu ý phiên bản.</strong> Số liệu trên lấy từ bản được COSPAR Bureau (ban điều hành) phê duyệt ngày 3/6/2021. COSPAR đã tái cấu trúc chính sách năm 2024 và công bố bản mới trong <em>Space Research Today</em> tháng 1/2026; tôi chưa đối chiếu từng số với bản 2026, nên hãy kiểm tra trước khi trích dẫn.</p>\n<h3>Ba con số: người, bào tử và xác suất</h3>\n<p>Gọi N<sub>ng</sub> ≈ 3,8 × 10¹³ là số tế bào vi khuẩn trong một người (độ bất định khoảng 25% theo Sender và cộng sự), N<sub>IVa</sub> = 3 × 10⁵ bào tử là trần Hạng IVa, và N<sub>IVc</sub> = 30 bào tử là mức Hạng IVb/IVc. Một phi hành đoàn bốn người mang cỡ 1,5 × 10¹⁴ tế bào. Tỉ số nằm ở khối công thức dưới đây.</p>\n<h3>Đọc phép so sánh cho đúng</h3>\n<p>Đây chỉ là so sánh độ lớn, không phải quy đổi sòng phẳng: phần lớn vi khuẩn trong người là vi khuẩn đường ruột kỵ khí, không phải bào tử, và hầu như toàn bộ nằm bên trong cơ thể. Nhưng chênh lệch tám đến mười hai bậc cho thấy cách làm của robot (làm sạch, khử trùng, niêm kín) không sao chép được cho con người. Vì thế chính sách chuyển sang theo dõi vi sinh liên tục, khử trùng khoang chuyển, cách ly, thay vì một ngưỡng số cứng cho phi hành đoàn.</p><p>Để đo “rủi ro ô nhiễm” cần mô hình xác suất. Giả sử N sinh vật tiến vào một Vùng đặc biệt, mỗi sinh vật độc lập có xác suất p sống và sinh sôi. Xác suất có ít nhất một ổ sinh sôi là P<sub>c</sub> = 1 − (1 − p)ᴺ, và P<sub>c</sub> ≈ Np khi Np ≪ 1.</p>\n<h3>Ví dụ có lời giải: ngân sách rủi ro 10⁻⁴</h3>\n<p>Văn bản COSPAR dùng ngưỡng 10⁻⁴ ở hai chỗ: xác suất bộ phận tên lửa phóng đâm xuống Sao Hỏa trong 50 năm không quá 10⁻⁴, và xác suất làm nhiễm đại dương dưới băng của Europa hay Enceladus không quá 10⁻⁴ mỗi sứ mệnh. Tôi mượn 10⁻⁴ làm <em>ngân sách minh hoạ</em> cho Sao Hỏa (không phải yêu cầu chính thức của Hạng IVa). Với N = 3 × 10⁵ bào tử, mỗi bào tử chỉ được có p<sub>max</sub> = 10⁻⁴ ÷ (3 × 10⁵) ≈ 3,3 × 10⁻¹⁰.</p><p>Thay bằng một con người, N = 3,8 × 10¹³ (giả sử toàn bộ đều có thể thoát ra, một cận trên phi thực tế): p<sub>max</sub> = 10⁻⁴ ÷ 3,8 × 10¹³ ≈ 2,6 × 10⁻¹⁸. Nếu chuỗi “thoát khỏi hệ thống, tới Vùng đặc biệt, sống sót, sinh sôi” gồm bốn bước độc lập cùng hệ số lọc q thì q⁴ = 2,6 × 10⁻¹⁸, suy ra q ≈ 4,0 × 10⁻⁵: mỗi bước phải loại khoảng 99,996% sinh vật, mà bốn hệ số ấy chưa ai đo chắc cho Sao Hỏa. Thanh trượt dưới đây cho thấy xác suất tăng nhanh theo p khi N cố định bằng trần Hạng IVa.</p>\n<h3>Bốn lập trường, trình bày công bằng</h3>\n<p>Các lập trường dưới đây không loại trừ nhau hoàn toàn, và mỗi bên đều có điểm mạnh lẫn điểm bị chất vấn. Tôi không chọn bên nào.</p><h4>1. Ưu tiên bảo vệ hành tinh và khoa học</h4><p>Sao Hỏa có thể là nơi hiếm hoi ta tìm được sự sống độc lập với Trái Đất; làm nhiễm Vùng đặc biệt có thể làm mất vĩnh viễn khả năng phân biệt “sự sống bản địa” với “sự sống ta mang tới”. COSPAR viết rằng năng lực của con người chỉ đóng góp cho thăm dò sinh học thiên văn nếu ô nhiễm do con người được kiểm soát và hiểu rõ. Nhà khoa học hành tinh Lucianne Walkowicz (không thuộc ban đánh giá của NASA 2019) cho rằng với phân loại hiện hành, Sao Hỏa thực tế loại trừ sứ mệnh có người, và lo “còn nhiều chỗ để sai sót”. Bị chất vấn: mức bảo vệ cao làm tăng chi phí và độ trễ, trong khi chính tri thức về Sao Hỏa là thứ ta đang thiếu.</p><h4>2. Lập luận ủng hộ định cư</h4><p>Lập luận thường gặp: loài chỉ sống trên một hành tinh dễ tổn thương trước tai biến toàn cầu, và mở rộng ra ngoài vừa tạo “bản sao lưu” vừa thúc đẩy công nghệ. Trong bài ở <em>New Space</em> năm 2017, Elon Musk đặt mục tiêu khoảng 200.000 USD mỗi người (so với ước tính 10 tỉ USD mỗi chuyến theo hệ thống thông thường), hơn 1.000 tàu, mỗi tàu từ 100 người, mỗi cửa sổ phóng, và 1 triệu người trong 50 đến 100 năm. Đó là mục tiêu công bố năm 2017, không phải kết quả: tới tháng 12/2026 chưa có người nào tới Sao Hỏa. Theo hướng thực dụng, ban đánh giá độc lập của NASA (chủ trì: Alan Stern, báo cáo 18/10/2019) cho rằng con người ở lâu đâu sẽ tất yếu làm nhiễm nơi đó, và đề nghị sau nghiên cứu thêm có thể xếp một số vùng Mặt Trăng, Sao Hỏa vào mức bảo vệ thấp hơn. Bị chất vấn: “bản sao lưu” chưa có bằng chứng về khả năng tự cung tự cấp, và việc nới lỏng bảo vệ có thể không đảo ngược.</p><h4>3. Công bằng và di sản thực dân</h4><p>Nhóm 12 tác giả (Tavares và cộng sự, arXiv 10/2020, nộp cho Khảo sát Thập niên về Khoa học Hành tinh) cho rằng cấu trúc thực dân định cư vẫn hiện diện trong các kế hoạch thám hiểm, kể cả khai thác tại chỗ (ISRU), và có thể bị mang sang thế giới khác; chính sách bảo vệ chưa xử lý đủ việc dùng tài nguyên tại chỗ và thiếu cơ chế cưỡng chế. Câu hỏi công bằng kèm theo: ai trả tiền, ai được đi, ai quyết định. Với mức 200.000 USD mỗi người, một triệu người là 2 × 10¹¹ USD (200 tỉ USD). Bị chất vấn: Sao Hỏa không có dân cư nên phép loại suy với thực dân trên Trái Đất có thể bị phản bác; các tác giả nhấn mạnh vấn đề là <em>khuôn mẫu</em> hành vi.</p><h4>4. Quyền tài nguyên</h4><p>Một phía cho rằng quyền khai thác và sở hữu thứ khai thác được là động lực cần thiết để tư nhân đầu tư; phía kia cho rằng tài nguyên thuộc về mọi người và lợi ích phải chia sẻ. Phần pháp lý (điều ước và Hiệp định Artemis nói gì) nằm ở bài kế tiếp về quản trị quốc tế. Ở đây chỉ cần nhớ đạo đức không tự động quy về luật hiện hành.</p>\n<h3>Điều chưa biết khiến các bên bất đồng</h3>\n<p>Nhiều tranh luận trông như xung đột giá trị nhưng thực ra bắt nguồn từ độ bất định về <em>sự kiện</em>. Ta chưa có bằng chứng xác nhận sự sống bản địa trên Sao Hỏa; chưa biết vi sinh vật Trái Đất có thể sinh sôi ở một Vùng đặc biệt cụ thể đến mức nào; chưa biết ô nhiễm lan trong gió bụi và dưới bề mặt ra sao. Nếu chứng minh được Vùng đặc biệt không thể sinh sôi, lập luận bảo vệ yếu đi; nếu phát hiện sự sống bản địa, nó mạnh lên rất nhiều. Cả hai trường hợp đều hợp với quy trình COSPAR nêu: vùng chưa được mô tả phải được robot khảo sát trước khi phi hành đoàn tới.</p><p>Còn lại là gánh nặng chứng minh: đòi “chứng minh vô hại rồi mới đi”, hay “chứng minh có hại mới phải dừng”. Cùng một số liệu cho hai kết luận ngược nhau; nhận ra điều đó giúp tách bất đồng về dữ liệu (giải bằng quan sát) khỏi bất đồng về giá trị.</p>\n<blockquote><strong>Hiểu nhầm thường gặp</strong> Thứ nhất, “tàu đi Sao Hỏa là vô trùng”: không, giới hạn COSPAR là giảm tải sinh học xuống 3 × 10⁵ bào tử (tàu đổ bộ thông thường) hoặc khoảng 30 bào tử (khi tìm sự sống hay vào Vùng đặc biệt), chứ không phải bằng không. Thứ hai, “COSPAR là luật, cấm người lên Sao Hỏa”: COSPAR là tổ chức khoa học đưa ra khuyến nghị; nghĩa vụ điều ước nằm ở Điều IX và các quốc gia tự áp dụng. Thứ ba, “khoa học sẽ trả lời có nên định cư hay không”: khoa học cho số liệu và rủi ro, còn cân nhắc giữa bảo vệ, mở rộng và công bằng là chọn lựa giá trị.</blockquote>\n<blockquote><strong>Khám phá</strong> Mở Khám phá → Sao Hỏa, xoay hành tinh và phóng to vùng cực rồi vùng xích đạo. Hãy hình dung nơi nào có băng hoặc nước ngầm (điều kiện cho sự sống sinh sôi) và có thể là Vùng đặc biệt, rồi so kích thước hành tinh với Trái Đất.</blockquote>\n<h3>Tóm tắt</h3>\n<ul><li>COSPAR xếp Sao Hỏa vào Hạng III, IV (IVa/IVb/IVc) và V; IVa giới hạn 3 × 10⁵ bào tử và 300 bào tử/m², IVb/IVc khoảng 30 bào tử; đây là khuyến nghị khoa học dựa trên Điều IX.</li><li>Một người mang cỡ 3,8 × 10¹³ tế bào vi khuẩn, hơn 10⁸ lần trần IVa (so sánh độ lớn); sứ mệnh có người cần chiến lược khác robot.</li><li>Xác suất ô nhiễm P = 1 − (1 − p)ᴺ ≈ Np; với ngân sách minh hoạ 10⁻⁴ và N = 3 × 10⁵, mỗi bào tử chỉ được p ≲ 3,3 × 10⁻¹⁰; các hệ số thực cho Sao Hỏa chưa đo chắc.</li><li>Bốn lập trường: ưu tiên bảo vệ, ủng hộ định cư, công bằng và di sản thực dân, quyền tài nguyên; mục tiêu 2017 (200.000 USD mỗi người) chưa đạt.</li><li>Tách bất đồng về dữ liệu khỏi bất đồng về giá trị; khảo sát bằng robot trước khi con người tới là điểm chung.</li></ul>\n<h3>Nguồn</h3>\n<ul><li>COSPAR — Policy on Planetary Protection (bản phê duyệt 3/6/2021): <a href=\"https://cosparhq.cnes.fr/assets/uploads/2021/07/PPPolicy_2021_3-June.pdf\">https://cosparhq.cnes.fr/assets/uploads/2021/07/PPPolicy_2021_3-June.pdf</a></li><li>Sender, Fuchs, Milo (2016), PLOS Biology — Revised estimates for the number of human and bacteria cells in the body: <a href=\"https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002533\">https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002533</a></li><li>Eos — Modern planetary protection rules recommended and welcomed (báo cáo PPIRB 10/2019): <a href=\"https://eos.org/articles/modern-planet-protection-rules-recommended-and-welcomed\">https://eos.org/articles/modern-planet-protection-rules-recommended-and-welcomed</a></li><li>Tavares và cộng sự (2020), arXiv — Ethical Exploration and the Role of Planetary Protection in Disrupting Colonial Practices: <a href=\"https://arxiv.org/abs/2010.08344\">https://arxiv.org/abs/2010.08344</a></li><li>Scientific American (2017) — Elon Musk publishes plans for colonizing Mars: <a href=\"https://www.scientificamerican.com/article/elon-musk-publishes-plans-for-colonizing-mars/\">https://www.scientificamerican.com/article/elon-musk-publishes-plans-for-colonizing-mars/</a></li></ul>",
                 "sceneContext": {
                   "primaryEntityId": "planet-mars",
                   "entityIds": [
@@ -24742,27 +25410,143 @@
                   {
                     "type": "richtext",
                     "sectionLevel": "main",
-                    "title": "International governance in space",
-                    "html": "<p><strong>Sâu · International governance in space</strong></p>\n<p>Trong module <em>Khám phá không gian</em>, node <em>Tương lai</em>: Khám phá không gian kết hợp kỹ thuật, vật lý và dữ liệu — từ tàu không người lái đến định hướng con người tới Mặt Trăng và xa hơn.</p>\n<p>Bài này tập trung vào <strong>International governance in space</strong>. Hãy đọc chậm, ghi lại khái niệm mới và thử liên hệ với Explore 3D nếu bài có gợi ý thực thể.</p>\n<p>Ở mức Sâu, bạn không cần thuộc mọi công thức — ưu tiên hiểu <em>vì sao</em> nhà khoa học tin vào mô hình và <em>quan sát nào</em> ủng hộ điều đó.</p>\n<h3>Điểm cần nhớ</h3>\n<ul><li>Nắm ý chính: International governance in space.</li><li>Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.</li><li>Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.</li><li>Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình.</li></ul>"
-                  },
-                  {
-                    "type": "callout",
-                    "calloutVariant": "tip",
-                    "content": "Mẹo: ghi lại giả định mô hình và nguồn dữ liệu quan sát tương ứng."
+                    "title": "Luật viết năm 1967, bầu trời của năm 2026",
+                    "html": "<p>Theo mô hình MASTER của ESA, tại mốc 1/2/2026 có khoảng <strong>68.450</strong> vật thể lớn hơn 10 cm trên quỹ đạo (cỡ 11.300 là tải trọng đang hoạt động), <strong>1,5 triệu</strong> mảnh vụn từ 1 đến 10 cm và <strong>230 triệu</strong> mảnh từ 1 mm đến 1 cm. Khung pháp lý cơ bản cho tất cả chúng vẫn là Hiệp ước Không gian Vũ trụ, ký năm 1967, thời chưa có chòm <strong>vệ tinh</strong> (satellite) thương mại nào.</p><p>Bài này tách ba tầng: điều ước (ràng buộc về pháp lý), cam kết chính trị và văn bản mềm, và vật lý quỹ đạo (xác suất va chạm, ngưỡng dây chuyền Kessler). Số liệu về trạng thái pháp lý và quỹ đạo ghi rõ ngày nguồn.</p>"
                   },
                   {
                     "type": "richtext",
                     "sectionLevel": "sub",
-                    "title": "Tóm tắt nhanh",
+                    "title": "Bạn sẽ học được",
                     "bullets": [
-                      "Nắm ý chính: International governance in space.",
-                      "Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.",
-                      "Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.",
-                      "Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình."
+                      "Điều ước nào ràng buộc và nói gì (Hiệp ước Không gian Vũ trụ 1967, các điều ước kèm theo), và Hiệp định Artemis khác chúng ở điểm nào.",
+                      "Vai trò của UNOOSA và COPUOS, cùng giới hạn của văn bản mềm.",
+                      "Số liệu rác vũ trụ theo báo cáo của ESA năm 2026.",
+                      "Tự tính xác suất va chạm P = 1 − e^(−nAvt) và ngưỡng dây chuyền Kessler N_c theo mô hình giản lược."
                     ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Tầng 1: điều ước đã xác lập",
+                    "html": "<p><strong>Hiệp ước Không gian Vũ trụ (OST) 1967</strong> là nền tảng. Các điều khoản chính, theo văn bản đăng trên trang của UNOOSA:</p><ul><li>Điều I: thăm dò và sử dụng vì lợi ích của mọi quốc gia, là “lãnh địa của toàn nhân loại”.</li><li>Điều II: không gian, kể cả Mặt Trăng và thiên thể, không thể bị quốc gia chiếm làm của riêng bằng tuyên bố chủ quyền, sử dụng, chiếm đóng hay cách nào khác.</li><li>Điều IV: cấm đặt vũ khí hạt nhân và vũ khí huỷ diệt hàng loạt trên quỹ đạo, thiên thể hay trong không gian.</li><li>Điều VI: quốc gia chịu trách nhiệm quốc tế cho hoạt động quốc gia, kể cả của thực thể phi chính phủ, vốn phải được quốc gia cho phép và giám sát liên tục.</li><li>Điều VII và VIII: quốc gia phóng hay thuê phóng chịu trách nhiệm bồi thường thiệt hại; quốc gia đăng ký vật thể giữ quyền tài phán và kiểm soát, và quyền sở hữu không mất khi vật thể ở ngoài không gian.</li><li>Điều IX: hợp tác, quan tâm thích đáng tới lợi ích các bên khác, tránh ô nhiễm có hại thiên thể, và tham vấn trước hoạt động có thể gây nhiễu có hại.</li></ul><p>Bốn điều ước kèm theo là Hiệp định Cứu hộ (1968), Công ước Trách nhiệm (1972), Công ước Đăng ký (1975) và Hiệp định Mặt Trăng (1979). UNOOSA là cơ quan biên soạn và phát hành hằng năm bảng trạng thái tham gia của các điều ước này.</p>"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Số bên tham gia (UNOOSA, tính đến 1/1/2025)",
+                    "html": "<p>Biểu đồ dưới dùng bảng trạng thái của UNOOSA (A/AC.105/C.2/2025/CRP.9/Corr.1, được liên kết từ trang Treaty Status): OST có 116 bên, Hiệp định Cứu hộ 100, Công ước Trách nhiệm 100, Công ước Đăng ký 76, Hiệp định Mặt Trăng 17. Trang đó còn liệt kê hai gia nhập OST sau mốc này là Latvia (23/5/2025) và Malaysia (21/10/2025), nên tổng OST hiện ít nhất khoảng 118 (tôi tự cộng, chưa thấy bảng tổng mới). Kết luận: gần như mọi quốc gia có hoạt động vũ trụ thuộc OST, còn Hiệp định Mặt Trăng chỉ có thiểu số tham gia.</p>"
+                  },
+                  {
+                    "type": "chart",
+                    "chartType": "bar",
+                    "title": "Số bên tham gia các điều ước vũ trụ của LHQ (tính đến 1/1/2025) — UNOOSA",
+                    "caption": "Nguồn: UNOOSA, Status of International Agreements relating to activities in outer space as at 1 January 2025 (A/AC.105/C.2/2025/CRP.9/Corr.1). Mỗi cột là số quốc gia phê chuẩn, gia nhập hoặc kế thừa.",
+                    "chartData": [
+                      {
+                        "x": "OST 1967",
+                        "y": 116
+                      },
+                      {
+                        "x": "Cứu hộ 1968",
+                        "y": 100
+                      },
+                      {
+                        "x": "Trách nhiệm 1972",
+                        "y": 100
+                      },
+                      {
+                        "x": "Đăng ký 1975",
+                        "y": 76
+                      },
+                      {
+                        "x": "Mặt Trăng 1979",
+                        "y": 17
+                      }
+                    ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Tầng 2: Hiệp định Artemis và văn bản mềm",
+                    "html": "<p><strong>Hiệp định Artemis</strong> do NASA phối hợp với Bộ Ngoại giao Mỹ khởi xướng năm 2020 cùng bảy nước ký ban đầu (ngày 13/10/2020). Theo trang NASA, Việt Nam là nước thứ <strong>78</strong> ký, ngày 28/10/2026 (số này tăng đều nên hãy kiểm tra lại). Theo chính văn, Hiệp định là một <em>cam kết chính trị</em>, áp dụng cho hoạt động dân sự của các cơ quan vũ trụ dân sự, và nhiều nguyên tắc nhằm triển khai nghĩa vụ vốn có trong OST. Ba điều khoản đáng chú ý:</p><ul><li>Mục 10 (tài nguyên): các bên khẳng định khai thác tài nguyên không tự nó cấu thành chiếm hữu quốc gia theo Điều II OST, và cam kết thông báo Tổng Thư ký LHQ về hoạt động khai thác.</li><li>Mục 11 (tránh xung đột): “vùng an toàn” là khu vực thông báo và phối hợp để tránh nhiễu có hại; vùng này tạm thời, kết thúc khi hoạt động chấm dứt, và phải tôn trọng nguyên tắc tự do tiếp cận.</li><li>Mục 12 (rác): các bên cam kết lập kế hoạch giảm thiểu rác, gồm thụ động hoá và xử lý tàu cuối sứ mệnh.</li></ul><p>Chính văn cũng dẫn Hướng dẫn Bền vững Dài hạn của COPUOS năm 2019 (COPUOS là Ủy ban LHQ về Sử dụng Hòa bình Không gian Vũ trụ) và nói các bên dự định dùng kinh nghiệm để đóng góp vào nỗ lực đa phương về luật tài nguyên, kể cả tại COPUOS. Hướng dẫn kiểu này là <em>văn bản mềm</em>: khuyến nghị, không tự ràng buộc.</p><p>Cần phân biệt <strong>thực tế pháp lý</strong> với <strong>quan điểm</strong>. Việc Mục 10 khẳng định khai thác không phải chiếm hữu là cách diễn giải Điều II của các bên ký, không phải phán quyết quốc tế. Phía ủng hộ coi đó là làm rõ để tư nhân yên tâm đầu tư; phía phê phán cho rằng nó chưa giải quyết câu hỏi chia sẻ lợi ích theo tinh thần Điều I. Câu hỏi này còn mở.</p>"
+                  },
+                  {
+                    "type": "image",
+                    "title": "Dấu va chạm của mảnh vụn trên linh kiện Hubble mang về",
+                    "imageUrl": "https://images-assets.nasa.gov/image/jsc2010e054445/jsc2010e054445~medium.jpg",
+                    "caption": "Thành viên Văn phòng Chương trình Mảnh vụn Quỹ đạo và Cơ sở Va chạm Siêu tốc của NASA ghi lại các hố va chạm trên máy ảnh WFPC-2 của Hubble được đưa về, kiểm tra năm 2009. Ảnh: NASA (ảnh NASA, phạm vi công cộng).",
+                    "imageWidthPct": 70
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Rác vũ trụ: số liệu và các vụ việc",
+                    "html": "<p>Báo cáo Môi trường Không gian 2026 của ESA (công bố 14/9/2026, dữ liệu hết năm 2025) ghi nhận hơn 300 lần phóng và 4.000 tải trọng mới trong năm 2025. Trung bình hai thập niên qua có 9,8 vụ vỡ vụn không cố ý mỗi năm. Rủi ro tập trung quanh độ cao trung bình khoảng 850 km, và 96% chỉ số rủi ro gắn với vật thể không hoạt động, nhiều nhất là các tầng tên lửa đã dùng. Chuẩn giảm thiểu của ESA (2023) rút thời hạn thải bỏ ở LEO từ 25 xuống 5 năm và đòi xác suất va chạm tích luỹ với vật lớn hơn 1 cm tới khi rơi dưới 10⁻³; chuẩn này chỉ ràng buộc dự án của ESA.</p><p>Báo cáo liệt kê các vụ vỡ vụn lớn: Fengyun-1C (11/1/2007, 958 kg, ở khoảng 843 đến 863 km); Cosmos-2251 và Iridium 33 (10/2/2009, khoảng 776 đến 791 km); Cosmos-1408 (15/11/2021, 2.180 kg, khoảng 465 đến 490 km, gắn với một vụ thử tên lửa chống vệ tinh).</p><p>ESA nêu rằng nếu ngoại suy hành vi hiện nay, có thể xảy ra chuỗi va chạm trong thế kỷ tới, và ngay cả khi ngừng phóng, va chạm giữa các mảnh đã có vẫn làm quần thể LEO tăng. Ý tưởng này do Donald Kessler đề xuất năm 1978.</p>"
+                  },
+                  {
+                    "type": "math",
+                    "title": "Xác suất va chạm trong mô hình vỏ cầu đồng đều",
+                    "latex": "\\begin{gathered} P=1-\\mathrm{e}^{-nAvt}\\approx nAvt \\quad (nAvt\\ll 1) \\\\ n=\\dfrac{N}{V},\\qquad V=\\dfrac{4\\pi}{3}\\left[(R+h_2)^{3}-(R+h_1)^{3}\\right] \\end{gathered}"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Ví dụ có lời giải: một vệ tinh 10 m² trong vỏ cầu LEO",
+                    "html": "<p>n là mật độ (vật/km³), A là tiết diện (km²), v là tốc độ tương đối, t là thời gian. Giả định (bậc độ lớn): gán toàn bộ vật thể của ESA vào lớp vỏ 200 đến 2.000 km (R = 6.371 km), v = 10 km/s, A = 10 m² = 10⁻⁵ km². Thể tích V = (4π/3)[(8.371)³ − (6.571)³] ≈ 1,27 × 10¹² km³.</p><p><strong>Vật lớn hơn 10 cm:</strong> n = 68.450 ÷ 1,27 × 10¹² ≈ 5,4 × 10⁻⁸ vật/km³. Trong một năm (3,156 × 10⁷ s): nAvt = 5,4 × 10⁻⁸ × 10⁻⁵ × 10 × 3,156 × 10⁷ ≈ 1,7 × 10⁻⁴.</p><p><strong>Vật lớn hơn 1 cm</strong> (68.450 + 1,5 triệu ≈ 1,57 × 10⁶): n ≈ 1,24 × 10⁻⁶ vật/km³, cho nAvt ≈ 3,9 × 10⁻³ mỗi năm, tức khoảng 1,9% sau 5 năm. Để đạt chuẩn ESA (≤ 10⁻³ trong 5 năm) thì mật độ cục bộ phải thấp hơn trung bình vỏ cầu khoảng 20 lần (n ≤ 10⁻³ ÷ (10⁻⁵ × 10 × 1,58 × 10⁸) ≈ 6,3 × 10⁻⁸), một gợi ý vì sao quỹ đạo thấp được ưu tiên. Hạn chế: mật độ thực không đều theo độ cao (rủi ro dồn quanh 850 km), v chỉ là giả định, và không phải vật thể nào cũng ở LEO, nên đây chỉ là ước lượng bậc độ lớn.</p>"
+                  },
+                  {
+                    "type": "math",
+                    "title": "Ngưỡng dây chuyền Kessler (mô hình giản lược một lớp vỏ)",
+                    "latex": "\\begin{gathered} \\dfrac{dN}{dt}=\\dfrac{f\\,\\sigma v}{2V}N^{2}-\\dfrac{N}{\\tau} \\\\ N_{c}=\\dfrac{2V}{f\\,\\sigma v\\,\\tau} \\end{gathered}"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Đọc mô hình và thử với thanh trượt",
+                    "html": "<p>N là số vật thể trong lớp vỏ thể tích V. Số cặp là N²/2, mỗi cặp va chạm với tốc độ σv/V (σ là tiết diện va chạm của cặp). Mỗi va chạm tạo f vật thể mới đủ lớn để tiếp tục gây va chạm (bỏ qua việc mất hai vật mẹ). Vật thể mất đi do lực cản khí quyển hay thải bỏ với thời gian đặc trưng τ. Khi N lớn hơn N<sub>c</sub> thì số mới sinh vượt số mất đi và quần thể tự tăng. Đó là tinh thần của mô hình Kessler và Cour-Palais (1978), dù phương trình ở đây là bản giản lược của tôi.</p><p>Ví dụ với lớp vỏ 750 đến 850 km: V ≈ 6,46 × 10¹⁰ km³; chọn <em>giả định minh hoạ</em> σ = 1 m² = 10⁻⁶ km², v = 10 km/s, f = 100. Với τ = 25 năm (7,9 × 10⁸ s): N<sub>c</sub> = 2 × 6,46 × 10¹⁰ ÷ (100 × 10⁻⁶ × 10 × 7,9 × 10⁸) ≈ 1,6 × 10⁵. Với τ = 5 năm, N<sub>c</sub> ≈ 8,2 × 10⁵; với τ = 500 năm, N<sub>c</sub> ≈ 8,2 × 10³. Vì N<sub>c</sub> tỉ lệ nghịch với τ, rút ngắn thời gian tồn tại 5 lần (như chuyển từ quy tắc 25 sang 5 năm) nâng ngưỡng lên 5 lần, nhưng chỉ cho phần quần thể mà ta thải bỏ được. Thanh trượt cho N<sub>c</sub> theo τ.</p>"
+                  },
+                  {
+                    "type": "slider",
+                    "title": "N_c = 2V/(fσvτ) với V = 6,46×10¹⁰ km³, f = 100, σ = 1 m², v = 10 km/s; x là τ (năm), f(x) là số vật thể ngưỡng N_c",
+                    "sliderMin": 5,
+                    "sliderMax": 1000,
+                    "sliderStep": 5,
+                    "sliderFormula": "2*6.46*Math.pow(10,10)/(100*Math.pow(10,-6)*10*x*3.156*Math.pow(10,7))",
+                    "sliderLabel": "τ, thời gian tồn tại đặc trưng",
+                    "sliderUnit": "năm"
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "main",
+                    "title": "Khoảng trống quản trị",
+                    "html": "<p>Ba khoảng trống tiêu biểu, đều là phân tích dựa trên các văn bản đã nêu:</p><ul><li><strong>Ràng buộc yếu về rác.</strong> Chuẩn 5 năm của ESA chỉ ràng buộc dự án ESA; Hiệp định Artemis cam kết lập kế hoạch giảm thiểu nhưng không đặt con số. Tuân thủ phụ thuộc luật và giấy phép quốc gia (Điều VI OST).</li><li><strong>Truy trách nhiệm.</strong> Điều VII OST quy định quốc gia phóng chịu trách nhiệm bồi thường. Với mảnh vụn không xác định được nguồn gốc, việc chỉ ra “vật nào gây hại” và ai phải chịu rất khó.</li><li><strong>Tốc độ chênh nhau.</strong> Báo cáo ESA cho thấy quần thể thay đổi theo năm, trong khi điều ước mất nhiều thập niên. Thoả thuận nhóm nhỏ như Hiệp định Artemis nhanh hơn nhưng chỉ ràng buộc chính trị và phạm vi hẹp hơn.</li></ul><p>Không bên nào ở đây “đúng” tuyệt đối: thoả thuận đa phương có tính chính danh cao hơn, thoả thuận nhóm nhỏ nhanh hơn.</p>"
+                  },
+                  {
+                    "type": "callout",
+                    "calloutVariant": "warning",
+                    "title": "Hiểu nhầm thường gặp",
+                    "content": "Thứ nhất, “không gian là vùng vô chủ, ai làm gì cũng được”: không, OST cấm chiếm hữu quốc gia (Điều II), buộc quốc gia chịu trách nhiệm cho cả hoạt động tư nhân (Điều VI) và bồi thường thiệt hại (Điều VII). Thứ hai, “Hiệp định Artemis là điều ước quốc tế hay luật chung”: chính văn ghi là cam kết chính trị cho hoạt động dân sự của các bên ký, không thay thế OST. Thứ ba, “Kessler syndrome là vụ nổ dây chuyền chặn quỹ đạo ngay lập tức”: đó là quá trình tăng dần theo thập niên, và ESA nói tới nguy cơ chuỗi va chạm trong thế kỷ tới."
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Tóm tắt",
+                    "bullets": [
+                      "OST 1967 (116 bên tại 1/1/2025, ít nhất khoảng 118 sau các gia nhập 2025) là nền tảng ràng buộc: không chiếm hữu, trách nhiệm quốc gia, bồi thường, tránh ô nhiễm có hại; Hiệp định Mặt Trăng chỉ có 17 bên.",
+                      "Hiệp định Artemis (78 bên ký đến 28/10/2026) là cam kết chính trị cho hoạt động dân sự, diễn giải Điều II theo hướng khai thác không tự là chiếm hữu; diễn giải này còn tranh luận.",
+                      "Hướng dẫn của COPUOS và chuẩn của ESA là văn bản mềm hay chỉ ràng buộc nội bộ, nên giảm thiểu rác phụ thuộc thực thi quốc gia.",
+                      "ESA (MASTER, 1/2/2026): 68.450 vật lớn hơn 10 cm, 1,5 triệu vật 1 đến 10 cm; mô hình vỏ cầu cho xác suất va chạm cỡ 10⁻⁴ mỗi năm với vệ tinh 10 m² và vật lớn hơn 10 cm.",
+                      "Ngưỡng Kessler N_c ∝ 1/τ trong mô hình giản lược; tham số minh hoạ cần kiểm chứng bằng mô hình đầy đủ."
+                    ]
+                  },
+                  {
+                    "type": "richtext",
+                    "sectionLevel": "sub",
+                    "title": "Nguồn",
+                    "html": "<ul><li>UNOOSA — Treaty on Principles Governing the Activities of States in the Exploration and Use of Outer Space (văn bản OST): <a href=\"https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html\">https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html</a></li><li>UNOOSA — Treaty status và thông báo lưu chiểu mới nhất: <a href=\"https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/status/index.html\">https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/status/index.html</a></li><li>NASA — The Artemis Accords (chính văn, ký 13/10/2020): <a href=\"https://www.nasa.gov/wp-content/uploads/2022/11/artemis-accords-signed-13oct2020.pdf\">https://www.nasa.gov/wp-content/uploads/2022/11/artemis-accords-signed-13oct2020.pdf</a></li><li>NASA — Artemis Accords (trang tổng quan, số bên ký): <a href=\"https://www.nasa.gov/artemis-accords/\">https://www.nasa.gov/artemis-accords/</a></li><li>ESA — Space Environment Report 2026: <a href=\"https://www.sdo.esoc.esa.int/environment_report/Space_Environment_Report_I10R1_20260908.pdf\">https://www.sdo.esoc.esa.int/environment_report/Space_Environment_Report_I10R1_20260908.pdf</a></li></ul>"
                   }
                 ],
-                "body": "<p><strong>Sâu · International governance in space</strong></p>\n<p>Trong module <em>Khám phá không gian</em>, node <em>Tương lai</em>: Khám phá không gian kết hợp kỹ thuật, vật lý và dữ liệu — từ tàu không người lái đến định hướng con người tới Mặt Trăng và xa hơn.</p>\n<p>Bài này tập trung vào <strong>International governance in space</strong>. Hãy đọc chậm, ghi lại khái niệm mới và thử liên hệ với Explore 3D nếu bài có gợi ý thực thể.</p>\n<p>Ở mức Sâu, bạn không cần thuộc mọi công thức — ưu tiên hiểu <em>vì sao</em> nhà khoa học tin vào mô hình và <em>quan sát nào</em> ủng hộ điều đó.</p>\n<h3>Điểm cần nhớ</h3>\n<ul><li>Nắm ý chính: International governance in space.</li><li>Liên hệ với quan sát thực tế hoặc mô hình vật lý ở mức Sâu.</li><li>Ghi chú câu hỏi bạn còn thắc mắc — dùng forum hoặc agent để đào sâu.</li><li>Đọc thêm paper/survey nếu muốn đi xa hơn lộ trình.</li></ul>"
+                "body": "<h3>Luật viết năm 1967, bầu trời của năm 2026</h3>\n<p>Theo mô hình MASTER của ESA, tại mốc 1/2/2026 có khoảng <strong>68.450</strong> vật thể lớn hơn 10 cm trên quỹ đạo (cỡ 11.300 là tải trọng đang hoạt động), <strong>1,5 triệu</strong> mảnh vụn từ 1 đến 10 cm và <strong>230 triệu</strong> mảnh từ 1 mm đến 1 cm. Khung pháp lý cơ bản cho tất cả chúng vẫn là Hiệp ước Không gian Vũ trụ, ký năm 1967, thời chưa có chòm <strong>vệ tinh</strong> (satellite) thương mại nào.</p><p>Bài này tách ba tầng: điều ước (ràng buộc về pháp lý), cam kết chính trị và văn bản mềm, và vật lý quỹ đạo (xác suất va chạm, ngưỡng dây chuyền Kessler). Số liệu về trạng thái pháp lý và quỹ đạo ghi rõ ngày nguồn.</p>\n<h3>Bạn sẽ học được</h3>\n<ul><li>Điều ước nào ràng buộc và nói gì (Hiệp ước Không gian Vũ trụ 1967, các điều ước kèm theo), và Hiệp định Artemis khác chúng ở điểm nào.</li><li>Vai trò của UNOOSA và COPUOS, cùng giới hạn của văn bản mềm.</li><li>Số liệu rác vũ trụ theo báo cáo của ESA năm 2026.</li><li>Tự tính xác suất va chạm P = 1 − e^(−nAvt) và ngưỡng dây chuyền Kessler N_c theo mô hình giản lược.</li></ul>\n<h3>Tầng 1: điều ước đã xác lập</h3>\n<p><strong>Hiệp ước Không gian Vũ trụ (OST) 1967</strong> là nền tảng. Các điều khoản chính, theo văn bản đăng trên trang của UNOOSA:</p><ul><li>Điều I: thăm dò và sử dụng vì lợi ích của mọi quốc gia, là “lãnh địa của toàn nhân loại”.</li><li>Điều II: không gian, kể cả Mặt Trăng và thiên thể, không thể bị quốc gia chiếm làm của riêng bằng tuyên bố chủ quyền, sử dụng, chiếm đóng hay cách nào khác.</li><li>Điều IV: cấm đặt vũ khí hạt nhân và vũ khí huỷ diệt hàng loạt trên quỹ đạo, thiên thể hay trong không gian.</li><li>Điều VI: quốc gia chịu trách nhiệm quốc tế cho hoạt động quốc gia, kể cả của thực thể phi chính phủ, vốn phải được quốc gia cho phép và giám sát liên tục.</li><li>Điều VII và VIII: quốc gia phóng hay thuê phóng chịu trách nhiệm bồi thường thiệt hại; quốc gia đăng ký vật thể giữ quyền tài phán và kiểm soát, và quyền sở hữu không mất khi vật thể ở ngoài không gian.</li><li>Điều IX: hợp tác, quan tâm thích đáng tới lợi ích các bên khác, tránh ô nhiễm có hại thiên thể, và tham vấn trước hoạt động có thể gây nhiễu có hại.</li></ul><p>Bốn điều ước kèm theo là Hiệp định Cứu hộ (1968), Công ước Trách nhiệm (1972), Công ước Đăng ký (1975) và Hiệp định Mặt Trăng (1979). UNOOSA là cơ quan biên soạn và phát hành hằng năm bảng trạng thái tham gia của các điều ước này.</p>\n<h3>Số bên tham gia (UNOOSA, tính đến 1/1/2025)</h3>\n<p>Biểu đồ dưới dùng bảng trạng thái của UNOOSA (A/AC.105/C.2/2025/CRP.9/Corr.1, được liên kết từ trang Treaty Status): OST có 116 bên, Hiệp định Cứu hộ 100, Công ước Trách nhiệm 100, Công ước Đăng ký 76, Hiệp định Mặt Trăng 17. Trang đó còn liệt kê hai gia nhập OST sau mốc này là Latvia (23/5/2025) và Malaysia (21/10/2025), nên tổng OST hiện ít nhất khoảng 118 (tôi tự cộng, chưa thấy bảng tổng mới). Kết luận: gần như mọi quốc gia có hoạt động vũ trụ thuộc OST, còn Hiệp định Mặt Trăng chỉ có thiểu số tham gia.</p>\n<h3>Tầng 2: Hiệp định Artemis và văn bản mềm</h3>\n<p><strong>Hiệp định Artemis</strong> do NASA phối hợp với Bộ Ngoại giao Mỹ khởi xướng năm 2020 cùng bảy nước ký ban đầu (ngày 13/10/2020). Theo trang NASA, Việt Nam là nước thứ <strong>78</strong> ký, ngày 28/10/2026 (số này tăng đều nên hãy kiểm tra lại). Theo chính văn, Hiệp định là một <em>cam kết chính trị</em>, áp dụng cho hoạt động dân sự của các cơ quan vũ trụ dân sự, và nhiều nguyên tắc nhằm triển khai nghĩa vụ vốn có trong OST. Ba điều khoản đáng chú ý:</p><ul><li>Mục 10 (tài nguyên): các bên khẳng định khai thác tài nguyên không tự nó cấu thành chiếm hữu quốc gia theo Điều II OST, và cam kết thông báo Tổng Thư ký LHQ về hoạt động khai thác.</li><li>Mục 11 (tránh xung đột): “vùng an toàn” là khu vực thông báo và phối hợp để tránh nhiễu có hại; vùng này tạm thời, kết thúc khi hoạt động chấm dứt, và phải tôn trọng nguyên tắc tự do tiếp cận.</li><li>Mục 12 (rác): các bên cam kết lập kế hoạch giảm thiểu rác, gồm thụ động hoá và xử lý tàu cuối sứ mệnh.</li></ul><p>Chính văn cũng dẫn Hướng dẫn Bền vững Dài hạn của COPUOS năm 2019 (COPUOS là Ủy ban LHQ về Sử dụng Hòa bình Không gian Vũ trụ) và nói các bên dự định dùng kinh nghiệm để đóng góp vào nỗ lực đa phương về luật tài nguyên, kể cả tại COPUOS. Hướng dẫn kiểu này là <em>văn bản mềm</em>: khuyến nghị, không tự ràng buộc.</p><p>Cần phân biệt <strong>thực tế pháp lý</strong> với <strong>quan điểm</strong>. Việc Mục 10 khẳng định khai thác không phải chiếm hữu là cách diễn giải Điều II của các bên ký, không phải phán quyết quốc tế. Phía ủng hộ coi đó là làm rõ để tư nhân yên tâm đầu tư; phía phê phán cho rằng nó chưa giải quyết câu hỏi chia sẻ lợi ích theo tinh thần Điều I. Câu hỏi này còn mở.</p>\n<h3>Rác vũ trụ: số liệu và các vụ việc</h3>\n<p>Báo cáo Môi trường Không gian 2026 của ESA (công bố 14/9/2026, dữ liệu hết năm 2025) ghi nhận hơn 300 lần phóng và 4.000 tải trọng mới trong năm 2025. Trung bình hai thập niên qua có 9,8 vụ vỡ vụn không cố ý mỗi năm. Rủi ro tập trung quanh độ cao trung bình khoảng 850 km, và 96% chỉ số rủi ro gắn với vật thể không hoạt động, nhiều nhất là các tầng tên lửa đã dùng. Chuẩn giảm thiểu của ESA (2023) rút thời hạn thải bỏ ở LEO từ 25 xuống 5 năm và đòi xác suất va chạm tích luỹ với vật lớn hơn 1 cm tới khi rơi dưới 10⁻³; chuẩn này chỉ ràng buộc dự án của ESA.</p><p>Báo cáo liệt kê các vụ vỡ vụn lớn: Fengyun-1C (11/1/2007, 958 kg, ở khoảng 843 đến 863 km); Cosmos-2251 và Iridium 33 (10/2/2009, khoảng 776 đến 791 km); Cosmos-1408 (15/11/2021, 2.180 kg, khoảng 465 đến 490 km, gắn với một vụ thử tên lửa chống vệ tinh).</p><p>ESA nêu rằng nếu ngoại suy hành vi hiện nay, có thể xảy ra chuỗi va chạm trong thế kỷ tới, và ngay cả khi ngừng phóng, va chạm giữa các mảnh đã có vẫn làm quần thể LEO tăng. Ý tưởng này do Donald Kessler đề xuất năm 1978.</p>\n<h3>Ví dụ có lời giải: một vệ tinh 10 m² trong vỏ cầu LEO</h3>\n<p>n là mật độ (vật/km³), A là tiết diện (km²), v là tốc độ tương đối, t là thời gian. Giả định (bậc độ lớn): gán toàn bộ vật thể của ESA vào lớp vỏ 200 đến 2.000 km (R = 6.371 km), v = 10 km/s, A = 10 m² = 10⁻⁵ km². Thể tích V = (4π/3)[(8.371)³ − (6.571)³] ≈ 1,27 × 10¹² km³.</p><p><strong>Vật lớn hơn 10 cm:</strong> n = 68.450 ÷ 1,27 × 10¹² ≈ 5,4 × 10⁻⁸ vật/km³. Trong một năm (3,156 × 10⁷ s): nAvt = 5,4 × 10⁻⁸ × 10⁻⁵ × 10 × 3,156 × 10⁷ ≈ 1,7 × 10⁻⁴.</p><p><strong>Vật lớn hơn 1 cm</strong> (68.450 + 1,5 triệu ≈ 1,57 × 10⁶): n ≈ 1,24 × 10⁻⁶ vật/km³, cho nAvt ≈ 3,9 × 10⁻³ mỗi năm, tức khoảng 1,9% sau 5 năm. Để đạt chuẩn ESA (≤ 10⁻³ trong 5 năm) thì mật độ cục bộ phải thấp hơn trung bình vỏ cầu khoảng 20 lần (n ≤ 10⁻³ ÷ (10⁻⁵ × 10 × 1,58 × 10⁸) ≈ 6,3 × 10⁻⁸), một gợi ý vì sao quỹ đạo thấp được ưu tiên. Hạn chế: mật độ thực không đều theo độ cao (rủi ro dồn quanh 850 km), v chỉ là giả định, và không phải vật thể nào cũng ở LEO, nên đây chỉ là ước lượng bậc độ lớn.</p>\n<h3>Đọc mô hình và thử với thanh trượt</h3>\n<p>N là số vật thể trong lớp vỏ thể tích V. Số cặp là N²/2, mỗi cặp va chạm với tốc độ σv/V (σ là tiết diện va chạm của cặp). Mỗi va chạm tạo f vật thể mới đủ lớn để tiếp tục gây va chạm (bỏ qua việc mất hai vật mẹ). Vật thể mất đi do lực cản khí quyển hay thải bỏ với thời gian đặc trưng τ. Khi N lớn hơn N<sub>c</sub> thì số mới sinh vượt số mất đi và quần thể tự tăng. Đó là tinh thần của mô hình Kessler và Cour-Palais (1978), dù phương trình ở đây là bản giản lược của tôi.</p><p>Ví dụ với lớp vỏ 750 đến 850 km: V ≈ 6,46 × 10¹⁰ km³; chọn <em>giả định minh hoạ</em> σ = 1 m² = 10⁻⁶ km², v = 10 km/s, f = 100. Với τ = 25 năm (7,9 × 10⁸ s): N<sub>c</sub> = 2 × 6,46 × 10¹⁰ ÷ (100 × 10⁻⁶ × 10 × 7,9 × 10⁸) ≈ 1,6 × 10⁵. Với τ = 5 năm, N<sub>c</sub> ≈ 8,2 × 10⁵; với τ = 500 năm, N<sub>c</sub> ≈ 8,2 × 10³. Vì N<sub>c</sub> tỉ lệ nghịch với τ, rút ngắn thời gian tồn tại 5 lần (như chuyển từ quy tắc 25 sang 5 năm) nâng ngưỡng lên 5 lần, nhưng chỉ cho phần quần thể mà ta thải bỏ được. Thanh trượt cho N<sub>c</sub> theo τ.</p>\n<h3>Khoảng trống quản trị</h3>\n<p>Ba khoảng trống tiêu biểu, đều là phân tích dựa trên các văn bản đã nêu:</p><ul><li><strong>Ràng buộc yếu về rác.</strong> Chuẩn 5 năm của ESA chỉ ràng buộc dự án ESA; Hiệp định Artemis cam kết lập kế hoạch giảm thiểu nhưng không đặt con số. Tuân thủ phụ thuộc luật và giấy phép quốc gia (Điều VI OST).</li><li><strong>Truy trách nhiệm.</strong> Điều VII OST quy định quốc gia phóng chịu trách nhiệm bồi thường. Với mảnh vụn không xác định được nguồn gốc, việc chỉ ra “vật nào gây hại” và ai phải chịu rất khó.</li><li><strong>Tốc độ chênh nhau.</strong> Báo cáo ESA cho thấy quần thể thay đổi theo năm, trong khi điều ước mất nhiều thập niên. Thoả thuận nhóm nhỏ như Hiệp định Artemis nhanh hơn nhưng chỉ ràng buộc chính trị và phạm vi hẹp hơn.</li></ul><p>Không bên nào ở đây “đúng” tuyệt đối: thoả thuận đa phương có tính chính danh cao hơn, thoả thuận nhóm nhỏ nhanh hơn.</p>\n<blockquote><strong>Hiểu nhầm thường gặp</strong> Thứ nhất, “không gian là vùng vô chủ, ai làm gì cũng được”: không, OST cấm chiếm hữu quốc gia (Điều II), buộc quốc gia chịu trách nhiệm cho cả hoạt động tư nhân (Điều VI) và bồi thường thiệt hại (Điều VII). Thứ hai, “Hiệp định Artemis là điều ước quốc tế hay luật chung”: chính văn ghi là cam kết chính trị cho hoạt động dân sự của các bên ký, không thay thế OST. Thứ ba, “Kessler syndrome là vụ nổ dây chuyền chặn quỹ đạo ngay lập tức”: đó là quá trình tăng dần theo thập niên, và ESA nói tới nguy cơ chuỗi va chạm trong thế kỷ tới.</blockquote>\n<h3>Tóm tắt</h3>\n<ul><li>OST 1967 (116 bên tại 1/1/2025, ít nhất khoảng 118 sau các gia nhập 2025) là nền tảng ràng buộc: không chiếm hữu, trách nhiệm quốc gia, bồi thường, tránh ô nhiễm có hại; Hiệp định Mặt Trăng chỉ có 17 bên.</li><li>Hiệp định Artemis (78 bên ký đến 28/10/2026) là cam kết chính trị cho hoạt động dân sự, diễn giải Điều II theo hướng khai thác không tự là chiếm hữu; diễn giải này còn tranh luận.</li><li>Hướng dẫn của COPUOS và chuẩn của ESA là văn bản mềm hay chỉ ràng buộc nội bộ, nên giảm thiểu rác phụ thuộc thực thi quốc gia.</li><li>ESA (MASTER, 1/2/2026): 68.450 vật lớn hơn 10 cm, 1,5 triệu vật 1 đến 10 cm; mô hình vỏ cầu cho xác suất va chạm cỡ 10⁻⁴ mỗi năm với vệ tinh 10 m² và vật lớn hơn 10 cm.</li><li>Ngưỡng Kessler N_c ∝ 1/τ trong mô hình giản lược; tham số minh hoạ cần kiểm chứng bằng mô hình đầy đủ.</li></ul>\n<h3>Nguồn</h3>\n<ul><li>UNOOSA — Treaty on Principles Governing the Activities of States in the Exploration and Use of Outer Space (văn bản OST): <a href=\"https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html\">https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html</a></li><li>UNOOSA — Treaty status và thông báo lưu chiểu mới nhất: <a href=\"https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/status/index.html\">https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/status/index.html</a></li><li>NASA — The Artemis Accords (chính văn, ký 13/10/2020): <a href=\"https://www.nasa.gov/wp-content/uploads/2022/11/artemis-accords-signed-13oct2020.pdf\">https://www.nasa.gov/wp-content/uploads/2022/11/artemis-accords-signed-13oct2020.pdf</a></li><li>NASA — Artemis Accords (trang tổng quan, số bên ký): <a href=\"https://www.nasa.gov/artemis-accords/\">https://www.nasa.gov/artemis-accords/</a></li><li>ESA — Space Environment Report 2026: <a href=\"https://www.sdo.esoc.esa.int/environment_report/Space_Environment_Report_I10R1_20260908.pdf\">https://www.sdo.esoc.esa.int/environment_report/Space_Environment_Report_I10R1_20260908.pdf</a></li></ul>"
               }
             ]
           },
