@@ -23,6 +23,7 @@ import { useExplorePanelLearning } from '../hooks/useExplorePanelLearning'
 import { useSkyTargetVisibility } from '../hooks/useSkyTargetVisibility'
 import { ExploreSkyHudClock } from './ExploreSkyHudClock'
 import { ExploreSkyLearnPanel } from './ExploreSkyLearnPanel'
+import { useSkyOcclusionStore } from '@/components/3d/sky/skyOcclusionStore'
 import { ExploreSkyCatalogSheet } from './ExploreSkyCatalogSheet'
 import { ExploreSkyLocationPicker, BortleBadge } from './ExploreSkyLocationPicker'
 import { ExploreSkyTargetCard } from './ExploreSkyTargetCard'
@@ -128,6 +129,7 @@ export function ExploreSkyOverlay(props: Props) {
   const showWeatherClouds = showScreenWeatherLayers(sunSky)
   const daylight = sunSky.altDeg > 0
   const freeLook = skyActiveTargetId === SKY_FREE_LOOK_TARGET_ID
+  const occlusion = useSkyOcclusionStore()
   const label = getSkyTargetLabel(activeSkyTarget, skyActiveTargetId)
 
   // Esc: đang đánh dấu sao → bỏ đánh dấu; còn lại → bỏ chọn (nhìn tự do). Không cướp Esc của ô nhập liệu.
@@ -221,6 +223,7 @@ export function ExploreSkyOverlay(props: Props) {
           catalogReady={westernCultureReady || westernCultureFailed}
           onClearHighlight={clearSkySceneHighlight}
           onClose={clearSkyTarget}
+        occludedFraction={occlusion.targetId === skyActiveTargetId ? occlusion.occludedFraction : 0}
           targetId={skyActiveTargetId}
           fallbackLabel={label}
           observer={observer}

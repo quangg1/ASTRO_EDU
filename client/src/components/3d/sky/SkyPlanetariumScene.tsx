@@ -93,6 +93,7 @@ import {
 } from '@/features/explore/lib/skyStarStyle'
 
 import { SkyLabelsOverlay } from './SkyLabelsOverlay'
+import { useSkyOcclusionStore } from './skyOcclusionStore'
 import { layoutSkyLabels, type LabelCandidate } from './skyLabelLayout'
 
 import { SKY_RENDER_ORDER } from './skyLayers'
@@ -190,8 +191,11 @@ function FisheyeSky({
   landscapeTex,
   landscapeLoaded,
   showAllConstellations,
+  activeConstellationOccluded,
 }: Props & {
   showAllConstellations: boolean
+  /** Chòm đang chọn bị vật cản che một phần → vẽ thêm lớp "xuyên vật cản" trên phong cảnh. */
+  activeConstellationOccluded: boolean
   onFovChange: (fovDeg: number) => void
   allowPickBelow: boolean
   atmosphereOff: boolean
@@ -544,6 +548,19 @@ function FisheyeSky({
           renderOrder={SKY_RENDER_ORDER.constellationLines}
         />
       ))}
+
+      {/* Chòm đang chọn nằm sau nhà / cây: vẽ thêm một lớp mờ trên phong cảnh để vẫn thấy hình chòm. */}
+      {activeConstellationOccluded
+        ? constellationLines.map(({ geom, constellationId }, idx) => (
+            <StereographicLineSegments
+              key={`xray-${constellationId}-${idx}`}
+              geometry={geom}
+              color="#ffd79a"
+              opacity={0.5}
+              renderOrder={SKY_RENDER_ORDER.landscape + 2}
+            />
+          ))
+        : null}
 
       {activeStar ? (() => {
         const altDeg = Math.asin(Math.min(1, Math.max(-1, activeStar.dir[1]))) * (180 / Math.PI)
@@ -998,6 +1015,23 @@ export function SkyPlanetariumScene(props: Props) {
   const groundReveal = viewNadirLookAmount(view)
   const allowBelowHorizon = !!props.constellationTargetId || groundReveal > 0.3
 
+  // Chòm đang chọn bị che bao nhiêu (trên các sao đang ở trên chân trời) — vẽ xuyên vật cản + báo cho thẻ.
+  const activeOccludedFraction = useMemo(() => {
+    const id = props.constellationTargetId
+    if (!id || !isOccludedByLandscape) return 0
+    const t = props.targets.find((x) => x.id === id)
+    const dirs = (t?.starNodes ?? [])
+      .map((n) => equatorialToSceneVector(n.raDeg, n.decDeg, props.observer))
+      .filter((d) => d[1] > 0)
+    if (!dirs.length) return 0
+    const hidden = dirs.filter((d) => isOccludedByLandscape(d)).length
+    return Math.round((hidden / dirs.length) * 10) / 10
+  }, [props.constellationTargetId, props.targets, props.observer, isOccludedByLandscape])
+  const setOcclusion = useSkyOcclusionStore((s) => s.setOcclusion)
+  useEffect(() => {
+    setOcclusion(props.constellationTargetId, activeOccludedFraction)
+  }, [props.constellationTargetId, activeOccludedFraction, setOcclusion])
+
   // Không chọn được sao / hành tinh nằm sau nhà, cây, núi (chạm vào đó là chạm vào vật cản).
   const pickableCandidates = useMemo(
     () => (isOccludedByLandscape ? pickCandidates.filter((c) => !isOccludedByLandscape(c.dir)) : pickCandidates),
@@ -1022,7 +1056,7 @@ export function SkyPlanetariumScene(props: Props) {
       : labelCandidates.filter((c) => c.altDeg == null || c.altDeg >= 0 || c.pinned || c.forceShow && c.altDeg > -1)
     // Nhãn của vật nằm sau nhà / cây / núi thì ẩn (trừ hướng Đông Tây Nam Bắc và đối tượng đang chọn).
     const unblocked = isOccludedByLandscape
-      ? visible.filter((c) => c.emphasis === 'cardinal' || c.selected || !isOccludedByLandscape(c.dir))
+      ? visible.filter((c) => c.emphasis === 'cardinal' || c.selected || c.pinned || c.forceShow || !isOccludedByLandscape(c.dir))
       : visible
     return layoutSkyLabels(unblocked, view, fovDeg, aspect, allowBelowHorizon)
   }, [labelCandidates, view, fovDeg, aspect, allowBelowHorizon, groundReveal, isOccludedByLandscape, showAllConstellations])
@@ -1132,6 +1166,7 @@ export function SkyPlanetariumScene(props: Props) {
               landscapeTex={landscapeTex}
               landscapeLoaded={landscapeLoaded}
               showAllConstellations={showAllConstellations}
+              activeConstellationOccluded={activeOccludedFraction > 0}
               hipCatalog={hipCatalog}
               onViewChange={setView}
               view={view}

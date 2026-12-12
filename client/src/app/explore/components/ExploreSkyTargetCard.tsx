@@ -1,13 +1,14 @@
 'use client'
 
 import { useState } from 'react'
-import { BookOpen, ChevronDown, ChevronUp, Compass, MoonStar, Star, Sun, X } from 'lucide-react'
+import { BookOpen, Building2, ChevronDown, ChevronUp, Compass, MoonStar, Star, Sun, X } from 'lucide-react'
 import {
   describeVisibilityVi,
   getConstellationGuideVi,
   skyTargetDisplayNames,
   type SkyExploreTarget,
   type SkyObserver,
+  formatSkyClockVi,
 } from '@/features/explore/public'
 import type { SkyTargetVisibilityInfo } from '../hooks/useSkyTargetVisibility'
 import type { HighlightedStarInfo } from '../hooks/useHighlightedStar'
@@ -33,6 +34,8 @@ type Props = {
   catalogReady?: boolean
   /** Bỏ chọn (nhìn tự do). */
   onClose?: () => void
+  /** Phần chòm (trên chân trời) đang bị nhà / cây / núi che (0–1). */
+  occludedFraction?: number
 }
 
 function firstSentence(s: string): string {
@@ -58,6 +61,7 @@ export function ExploreSkyTargetCard({
   onOpenLocation,
   onShowEvening,
   onClose,
+  occludedFraction = 0,
 }: Props) {
   const [collapsed, setCollapsed] = useState(false)
   const names = target ? skyTargetDisplayNames(target) : { primary: fallbackLabel, secondary: null }
@@ -173,6 +177,28 @@ export function ExploreSkyTargetCard({
               <X className="h-3.5 w-3.5" />
             </button>
           ) : null}
+        </div>
+      ) : null}
+
+      {!collapsed && v?.aboveHorizon && occludedFraction > 0 ? (
+        <div className="mx-3.5 mt-2.5 flex items-start gap-2 rounded-xl border border-orange-300/25 bg-orange-500/[0.08] px-2.5 py-2">
+          <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-200" aria-hidden />
+          <div className="min-w-0 text-[11px] leading-relaxed text-orange-50/90">
+            {occludedFraction >= 0.95 ? 'Đang bị nhà, cây che khuất' : `Bị nhà, cây che khoảng ${Math.round(occludedFraction * 100)}%`}{' '}
+            — hình chòm được vẽ màu cam xuyên vật cản để bạn biết nó ở đâu.
+            {v.transitAt && v.transitAt.getTime() > Date.now() && v.transitAltDeg > v.altDeg + 5 ? (
+              <span className="mt-0.5 block text-orange-100/80">
+                Lên cao nhất lúc {formatSkyClockVi(v.transitAt, observer)} (~{Math.round(v.transitAltDeg)}°), dễ thấy hơn.
+              </span>
+            ) : null}
+            <button
+              type="button"
+              onClick={onOpenLocation}
+              className="mt-1 block font-semibold text-orange-200 underline-offset-2 hover:underline"
+            >
+              Chọn nơi ngắm thoáng hơn
+            </button>
+          </div>
         </div>
       ) : null}
 
