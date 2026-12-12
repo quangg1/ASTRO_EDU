@@ -163,3 +163,16 @@ Bầu trời được tách thành trong suốt bằng `node scripts/build-sky-l
 
     aws s3 cp client/public/sky/landscapes/ s3://astro-edu-media/sky/landscapes/ --recursive \
       --content-type image/webp --cache-control "public, max-age=31536000, immutable"
+
+## Dải Ngân Hà (`/sky/milkyway.webp`)
+
+NASA/Goddard Space Flight Center Scientific Visualization Studio — *Deep Star Maps 2020*
+(svs.gsfc.nasa.gov/4851), file `milkyway_2020_4k.exr`, phạm vi công cộng. Chuyển đổi:
+
+    node scripts/build-sky-milkyway.mjs milkyway_2020_4k.exr public/sky/milkyway.webp
+
+Script lật ngang (RA tăng sang phải) và để cực Bắc ở đáy ảnh — đúng với `MilkyWayPlane`
+(v = 0,5 − Dec/π, TextureLoader flipY). Đồng bộ lên CDN:
+
+    aws s3 cp client/public/sky/milkyway.webp s3://astro-edu-media/sky/milkyway.webp \
+      --content-type image/webp --cache-control "public, max-age=31536000, immutable"

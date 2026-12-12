@@ -10,9 +10,10 @@ export const SKY_ASSET_PREFIX = '/sky' as const
 /** Stellarium pack: `bahia_de_cadiz/` — spherical PNG + transparent sky. */
 export const SKY_BAHIA_CADIZ_LANDSCAPE_PATH = '/sky/bahia_de_cadiz/bahia.png' as const
 
+/** NASA/Goddard SVS Deep Star Maps 2020 (milkyway_2020_4k, phạm vi công cộng) — xem scripts/build-sky-milkyway.mjs. */
 export const SKY_MILKYWAY_PATHS = [
-  '/sky/milkyway.png',
   '/sky/milkyway.webp',
+  '/sky/milkyway.png',
   '/sky/milkyway.jpg',
 ] as const
 
@@ -42,8 +43,10 @@ export function getSkyLandscapeUrls(path: string = SKY_BAHIA_CADIZ_LANDSCAPE_PAT
   return urls.filter((u, i) => u && urls.indexOf(u) === i)
 }
 
+/** CDN trước, rồi cùng server (`public/sky`) khi CDN chưa có file. */
 export function getSkyMilkywayUrls(): string[] {
-  return SKY_MILKYWAY_PATHS.map((p) => getSkyAssetUrl(p))
+  const urls = [getSkyAssetUrl(SKY_MILKYWAY_PATHS[0]), SKY_MILKYWAY_PATHS[0], ...SKY_MILKYWAY_PATHS.slice(1).map((p) => getSkyAssetUrl(p))]
+  return urls.filter((u, i) => urls.indexOf(u) === i)
 }
 
 export function getSkyHipBrightUrl(): string {
