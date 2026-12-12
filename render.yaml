@@ -100,11 +100,14 @@ services:
         value: "1"
       - key: USE_AGENT_TOOLS
         value: "1"
-      # Neon AI Gateway trước (gemini-3-flash → gpt-5-mini), OpenRouter/Groq chỉ dự phòng.
+      # Neon AI Gateway trước (Kimi K3.1 Pro Fast → Gemini 3 Flash), OpenRouter/Groq chỉ dự phòng.
       - key: LLM_PROVIDER_ORDER
         value: neon,openrouter,groq
       - key: NEON_AI_MODELS
-        value: gemini-3-flash,gpt-5-mini
+        value: kimi-k3-1-pro-fast,gemini-3-flash
+      # Model suy luận: không giới hạn thì "nghĩ" hết max_tokens, không còn chỗ trả lời.
+      - key: NEON_AI_REASONING_EFFORT
+        value: low
       - key: NEON_AI_GATEWAY_BASE_URL
         sync: false
       - key: NEON_AI_GATEWAY_TOKEN

@@ -922,6 +922,8 @@ async def _complete_chat(
                 "max_tokens": max_tokens,
                 "temperature": temperature,
             }
+            if provider.extra_body:
+                payload.update(provider.extra_body)
             if response_format:
                 payload["response_format"] = response_format
             if tools:
@@ -1340,6 +1342,8 @@ async def _stream_llm_tokens(
                 "max_tokens": max_tokens,
                 "temperature": temperature,
             }
+            if provider.extra_body:
+                payload.update(provider.extra_body)
             if tools:
                 payload["tools"] = tools
                 payload["tool_choice"] = "auto"

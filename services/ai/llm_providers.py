@@ -3,7 +3,7 @@ Cấu hình chuỗi LLM (OpenAI-compatible): Neon AI Gateway → OpenRouter → 
 
 Neon AI Gateway (https://neon.com/docs/ai-gateway): một token cho mọi model (Gemini, GPT, Claude…),
 `neon env pull` ghi NEON_AI_GATEWAY_BASE_URL (host trơn, không path) + NEON_AI_GATEWAY_TOKEN vào .env.
-Chọn model bằng NEON_AI_MODELS (CSV, thử lần lượt), mặc định gemini-3-flash rồi gpt-5-mini.
+Chọn model bằng NEON_AI_MODELS (CSV, thử lần lượt), mặc định kimi-k3-1-pro-fast rồi gemini-3-flash.
 Thử lần lượt khi hết credit, rate limit, hoặc lỗi kết nối.
 
 Mỗi provider có thể khai báo nhiều key/model trong env (CSV), ví dụ:
@@ -29,6 +29,8 @@ class LlmProvider:
     api_key: str
     merge_system_into_user: bool = False
     extra_headers: dict[str, str] = field(default_factory=dict)
+    # Tham số thêm vào body request (vd. reasoning_effort cho model suy luận).
+    extra_body: dict[str, Any] = field(default_factory=dict)
 
     @property
     def chat_completions_url(self) -> str:
@@ -217,7 +219,11 @@ def _neon_gateway_providers(has_image: bool) -> list[LlmProvider]:
     var = "NEON_AI_VLM_MODELS" if has_image else "NEON_AI_MODELS"
     models = _parse_csv(os.environ.get(var, "")) or _parse_csv(os.environ.get("NEON_AI_MODELS", ""))
     if not models:
-        models = ["gemini-3-flash", "gpt-5-mini"]
+        models = ["kimi-k3-1-pro-fast", "gemini-3-flash"]
+    # Model suy luận (Kimi K3.1, GPT-5…) mặc định "nghĩ" tới hết max_tokens rồi không còn chỗ trả lời
+    # → "low" (đo thực tế: 71 token suy luận, ~1,7 s). NEON_AI_REASONING_EFFORT=off để không gửi.
+    effort = os.environ.get("NEON_AI_REASONING_EFFORT", "low").strip().lower()
+    extra = {} if effort in ("", "off", "default") else {"reasoning_effort": effort}
     return [
         LlmProvider(
             label=_slot_label("Neon AI Gateway", i, len(models)),
@@ -225,6 +231,7 @@ def _neon_gateway_providers(has_image: bool) -> list[LlmProvider]:
             model=model,
             api_key=token,
             merge_system_into_user=False,
+            extra_body=dict(extra),
         )
         for i, model in enumerate(models)
     ]
