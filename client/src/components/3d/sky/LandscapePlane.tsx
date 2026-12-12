@@ -84,7 +84,9 @@ export function LandscapePlane({ texture, pack, view, sun, constellationActive =
 
             vec3 w = worldDirFromNdc(vNdc);
             float alt = asin(clamp(w.y, -1.0, 1.0));
-            if (alt > 0.012) discard;
+            // Phần trời của ảnh đã trong suốt (alpha) — để alpha quyết định, không xén theo độ cao.
+            // Xén cứng ở ~0,7° trước đây cắt phẳng ngọn cây/nhà (ảnh phố có vật cao tới ~34°).
+            if (alt > 1.05) discard;
 
             float az = atan(w.x, -w.z);
             float u = fract(az / (2.0 * PI) + 0.5 + uAzRot / (2.0 * PI));

@@ -8,27 +8,98 @@ import { MoonPhaseDisc } from '../visuals/MoonPhaseDisc'
 import { AgendaCompactRow } from './AgendaEventCard'
 
 const WEEKDAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'] as const
+/** Số làn thanh sự kiện hiện trong mỗi tuần; còn lại gộp thành "+N". */
+const MAX_LANES = 3
 
-function dayKey(year: number, month: number, day: number) {
-  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+const LEGEND_TYPES: AstronomyEventType[] = ['meteor_shower', 'lunar_eclipse', 'solar_eclipse', 'planet_highlight']
+
+function dayKeyOf(d: Date) {
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`
 }
 
-function daysInMonth(year: number, month: number) {
-  return new Date(Date.UTC(year, month, 0)).getUTCDate()
+/** Các tuần (T2 → CN) phủ trọn tháng, gồm cả ngày tháng trước/sau ở hai đầu. */
+function buildWeeks(year: number, month: number): string[][] {
+  const first = new Date(Date.UTC(year, month - 1, 1))
+  const lead = (first.getUTCDay() + 6) % 7
+  const total = new Date(Date.UTC(year, month, 0)).getUTCDate()
+  const weekCount = Math.ceil((lead + total) / 7)
+  const cur = new Date(Date.UTC(year, month - 1, 1 - lead))
+  const weeks: string[][] = []
+  for (let w = 0; w < weekCount; w += 1) {
+    const row: string[] = []
+    for (let d = 0; d < 7; d += 1) {
+      row.push(dayKeyOf(cur))
+      cur.setUTCDate(cur.getUTCDate() + 1)
+    }
+    weeks.push(row)
+  }
+  return weeks
 }
 
-/** Thứ của ngày 1 (0 = Thứ hai … 6 = Chủ nhật) — lịch Việt Nam bắt đầu từ Thứ hai. */
-function firstWeekdayMon(year: number, month: number) {
-  return (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7
+type Span = { event: AstronomyCalendarEvent; startKey: string; endKey: string; peakKey: string }
+
+type Segment = {
+  span: Span
+  startCol: number
+  endCol: number
+  lane: number
+  /** Đoạn đầu tiên của sự kiện trong tuần này (hiện tên đầy đủ). */
+  isHead: boolean
+  continuesLeft: boolean
+  continuesRight: boolean
 }
 
-function isActiveOn(event: AstronomyCalendarEvent, key: string): boolean {
-  const s = vnDayKey(event.startAt)
-  const e = vnDayKey(event.endAt)
-  return !!s && !!e && s <= key && key <= e
+function toSpan(ev: AstronomyCalendarEvent): Span | null {
+  const peakKey = vnDayKey(eventPeakIso(ev))
+  const startKey = vnDayKey(ev.startAt) || peakKey
+  const endKey = vnDayKey(ev.endAt) || peakKey
+  if (!startKey || !endKey || !peakKey) return null
+  return { event: ev, startKey, endKey: endKey < startKey ? startKey : endKey, peakKey }
 }
 
-const MARKER_TYPES: AstronomyEventType[] = ['meteor_shower', 'lunar_eclipse', 'solar_eclipse', 'planet_highlight', 'moon_phase']
+/** Xếp làn cho các đoạn trong một tuần: đoạn dài và bắt đầu sớm lên trước. */
+function layoutWeek(week: string[], spans: Span[]): { segments: Segment[]; hiddenByCol: number[] } {
+  const wStart = week[0]
+  const wEnd = week[6]
+  const raw = spans
+    .filter((s) => s.startKey <= wEnd && s.endKey >= wStart)
+    .map((s) => {
+      const startCol = Math.max(0, week.indexOf(s.startKey < wStart ? wStart : s.startKey))
+      const endKey = s.endKey > wEnd ? wEnd : s.endKey
+      const endCol = week.indexOf(endKey)
+      return { span: s, startCol, endCol: endCol < 0 ? 6 : endCol }
+    })
+    .sort((a, b) => a.startCol - b.startCol || b.endCol - b.startCol - (a.endCol - a.startCol))
+
+  const laneEnds: number[] = []
+  const segments: Segment[] = []
+  const hiddenByCol = Array(7).fill(0)
+  for (const r of raw) {
+    let lane = laneEnds.findIndex((end) => end < r.startCol)
+    if (lane === -1) {
+      lane = laneEnds.length
+      laneEnds.push(r.endCol)
+    } else {
+      laneEnds[lane] = r.endCol
+    }
+    if (lane >= MAX_LANES) {
+      for (let c = r.startCol; c <= r.endCol; c += 1) hiddenByCol[c] += 1
+      continue
+    }
+    segments.push({
+      ...r,
+      lane,
+      isHead: r.span.startKey >= wStart,
+      continuesLeft: r.span.startKey < wStart,
+      continuesRight: r.span.endKey > wEnd,
+    })
+  }
+  return { segments, hiddenByCol }
+}
+
+function shortTitle(ev: AstronomyCalendarEvent) {
+  return ev.titleVi.trim()
+}
 
 type Props = {
   year: number
@@ -42,8 +113,8 @@ type Props = {
 }
 
 /**
- * Lưới tháng (phụ): mỗi ngày hiện biểu tượng theo loại tại NGÀY ĐỈNH (không còn chip chữ bị cắt),
- * vạch màu mảnh cho những ngày sự kiện đang hoạt động. Chạm vào ngày → danh sách sự kiện bên dưới.
+ * Lịch tháng kiểu lịch quen thuộc: sự kiện nhiều ngày là thanh màu liền có tên và chấm
+ * sáng ở ngày đỉnh; sự kiện một ngày là chip; pha trăng nằm gọn ở góc ô.
  */
 export function MonthEventCalendar({
   year,
@@ -55,22 +126,29 @@ export function MonthEventCalendar({
   onSelectEvent,
   loading,
 }: Props) {
-  const total = daysInMonth(year, month)
-  const lead = firstWeekdayMon(year, month)
   const todayKey = vnDayKey(new Date())
+  const monthPrefix = `${year}-${String(month).padStart(2, '0')}`
+  const weeks = buildWeeks(year, month)
 
-  const peaksByDay = new Map<string, AstronomyCalendarEvent[]>()
+  const moonByDay = new Map<string, AstronomyCalendarEvent>()
+  const spans: Span[] = []
   for (const ev of events) {
-    const k = vnDayKey(eventPeakIso(ev))
-    if (!k) continue
-    if (!peaksByDay.has(k)) peaksByDay.set(k, [])
-    peaksByDay.get(k)!.push(ev)
+    if (ev.type === 'moon_phase') {
+      const k = vnDayKey(eventPeakIso(ev))
+      if (k) moonByDay.set(k, ev)
+      continue
+    }
+    const s = toSpan(ev)
+    if (s) spans.push(s)
   }
-  const multiDay = events.filter((ev) => ev.type !== 'moon_phase' && vnDayKey(ev.startAt) !== vnDayKey(ev.endAt))
 
   const selectedEvents = selectedDayKey
     ? events
-        .filter((ev) => vnDayKey(eventPeakIso(ev)) === selectedDayKey || (ev.type !== 'moon_phase' && isActiveOn(ev, selectedDayKey)))
+        .filter((ev) => {
+          if (ev.type === 'moon_phase') return vnDayKey(eventPeakIso(ev)) === selectedDayKey
+          const s = toSpan(ev)
+          return !!s && s.startKey <= selectedDayKey && selectedDayKey <= s.endKey
+        })
         .sort((a, b) => new Date(eventPeakIso(a)).getTime() - new Date(eventPeakIso(b)).getTime())
     : []
 
@@ -85,7 +163,7 @@ export function MonthEventCalendar({
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
-        <p className="text-base font-semibold text-ds-text sm:text-lg">{vnMonthLabel(year, month)}</p>
+        <p className="font-heading text-lg font-semibold text-ds-text sm:text-xl">{vnMonthLabel(year, month)}</p>
         <button
           type="button"
           onClick={() => onShiftMonth(1)}
@@ -96,89 +174,150 @@ export function MonthEventCalendar({
         </button>
       </div>
 
-      <div className="grid grid-cols-7 text-center">
-        {WEEKDAYS.map((d) => (
-          <div key={d} className={`pb-2 text-[11px] font-semibold uppercase tracking-wider ${d === 'CN' ? 'text-rose-300/80' : 'text-ds-subtle'}`}>
-            {d}
+      <div className="overflow-hidden rounded-xl border border-white/[0.06]">
+        <div className="grid grid-cols-7 border-b border-white/[0.06] bg-white/[0.02]">
+          {WEEKDAYS.map((d) => (
+            <div
+              key={d}
+              className={`py-2 text-center text-[11px] font-semibold uppercase tracking-wider ${d === 'CN' ? 'text-rose-300/80' : 'text-ds-subtle'}`}
+            >
+              {d}
+            </div>
+          ))}
+        </div>
+
+        {loading ? (
+          <div className="grid grid-cols-7">
+            {Array.from({ length: 35 }).map((_, i) => (
+              <div key={i} className="h-20 animate-pulse border-b border-r border-white/[0.04] bg-ds-elevated/20 sm:h-28" />
+            ))}
           </div>
-        ))}
+        ) : (
+          weeks.map((week) => {
+            const { segments, hiddenByCol } = layoutWeek(week, spans)
+            const laneCount = Math.min(MAX_LANES, segments.reduce((m, s) => Math.max(m, s.lane + 1), 0))
+            // Hàng tuần cao đều nhau dù tuần đó ít sự kiện.
+            const rowLanes = Math.max(2, laneCount)
+            return (
+              <div key={week[0]} className="relative border-b border-white/[0.05] last:border-b-0">
+                {/* Ô ngày (nền, bấm để chọn ngày) */}
+                <div className="grid grid-cols-7">
+                  {week.map((key, col) => {
+                    const inMonth = key.startsWith(monthPrefix)
+                    const isToday = key === todayKey
+                    const isSelected = key === selectedDayKey
+                    const moon = moonByDay.get(key)
+                    const dayNum = Number(key.slice(8, 10))
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => onSelectDay(key)}
+                        aria-pressed={isSelected}
+                        aria-label={`Ngày ${dayNum}/${Number(key.slice(5, 7))}`}
+                        className={`relative flex flex-col border-r border-white/[0.05] p-1 text-left transition last:border-r-0 sm:p-1.5 ${
+                          isSelected ? 'bg-ds-accent/[0.09]' : 'hover:bg-white/[0.03]'
+                        } ${inMonth ? '' : 'opacity-40'}`}
+                        style={{ minHeight: `calc(${1.9 + rowLanes * 1.45}rem + 0.9rem)` }}
+                      >
+                        <span className="flex items-start justify-between gap-1">
+                          <span
+                            className={`flex h-6 min-w-6 items-center justify-center rounded-full px-1 text-xs font-semibold tabular-nums sm:text-[13px] ${
+                              isToday
+                                ? 'bg-ds-accent text-slate-950'
+                                : col === 6
+                                  ? 'text-rose-300/80'
+                                  : 'text-ds-muted'
+                            }`}
+                          >
+                            {dayNum}
+                          </span>
+                          {moon?.observing?.visual?.kind === 'moon' ? (
+                            <span className="mt-0.5" title={`${moon.titleVi} — ${vnTime(eventPeakIso(moon))}`}>
+                              <MoonPhaseDisc phaseDeg={moon.observing.visual.phaseDeg} size={14} />
+                            </span>
+                          ) : null}
+                        </span>
+                        {hiddenByCol[col] ? (
+                          <span className="mt-auto text-[10px] font-medium text-ds-subtle">+{hiddenByCol[col]}</span>
+                        ) : null}
+                      </button>
+                    )
+                  })}
+                </div>
+
+                {/* Thanh sự kiện phủ lên các ô */}
+                {segments.length ? (
+                  <div
+                    className="pointer-events-none absolute inset-x-0 top-8 grid grid-cols-7 gap-y-1 px-0.5 sm:top-9"
+                    style={{ gridTemplateRows: `repeat(${laneCount}, 1.2rem)` }}
+                  >
+                    {segments.map((seg) => {
+                      const color = TYPE_COLORS[seg.span.event.type]
+                      const len = seg.endCol - seg.startCol + 1
+                      const peakCol = seg.span.peakKey >= week[0] && seg.span.peakKey <= week[6] ? week.indexOf(seg.span.peakKey) : -1
+                      const peakLeft = peakCol >= 0 ? ((peakCol - seg.startCol) / len) * 100 : null
+                      const single = seg.span.startKey === seg.span.endKey
+                      return (
+                        <button
+                          key={`${seg.span.event.id}-${week[0]}`}
+                          type="button"
+                          onClick={() => onSelectEvent(seg.span.event)}
+                          title={`${seg.span.event.titleVi} — đỉnh ${vnTime(eventPeakIso(seg.span.event))} ${Number(seg.span.peakKey.slice(8, 10))}/${Number(seg.span.peakKey.slice(5, 7))}`}
+                          className={`pointer-events-auto relative mx-0.5 flex h-full min-w-0 items-center gap-1 overflow-hidden px-1.5 text-left text-[10.5px] font-semibold leading-none transition hover:brightness-125 sm:text-[11px] ${
+                            seg.continuesLeft ? 'rounded-l-sm' : 'rounded-l-md'
+                          } ${seg.continuesRight ? 'rounded-r-sm' : 'rounded-r-md'}`}
+                          style={{
+                            gridColumn: `${seg.startCol + 1} / span ${len}`,
+                            gridRow: seg.lane + 1,
+                            background: `color-mix(in srgb, ${color} ${single ? 26 : 18}%, rgba(10,14,30,0.85))`,
+                            boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${color} 38%, transparent)`,
+                            color,
+                          }}
+                        >
+                          {peakLeft != null && !single ? (
+                            // Ngày đỉnh: một ô sáng hơn ngay trên thanh, nằm dưới chữ.
+                            <span
+                              aria-hidden
+                              className="absolute inset-y-0"
+                              style={{
+                                left: `${peakLeft}%`,
+                                width: `${100 / len}%`,
+                                background: `color-mix(in srgb, ${color} 55%, transparent)`,
+                                boxShadow: `0 0 12px color-mix(in srgb, ${color} 60%, transparent)`,
+                              }}
+                            />
+                          ) : null}
+                          <EventTypeIcon type={seg.span.event.type} accent={color} className="relative h-3 w-3 shrink-0" />
+                          <span className="relative hidden truncate sm:inline">
+                            {seg.isHead || seg.continuesLeft ? shortTitle(seg.span.event) : ''}
+                          </span>
+                          {peakLeft != null && !single ? <span className="sr-only">(có ngày đỉnh trong tuần)</span> : null}
+                        </button>
+                      )
+                    })}
+                  </div>
+                ) : null}
+              </div>
+            )
+          })
+        )}
       </div>
 
-      {loading ? (
-        <div className="grid grid-cols-7 gap-1">
-          {Array.from({ length: 35 }).map((_, i) => (
-            <div key={i} className="aspect-square animate-pulse rounded-lg bg-ds-elevated/25 sm:aspect-[4/3]" />
-          ))}
-        </div>
-      ) : (
-        <div className="grid grid-cols-7 gap-1">
-          {Array.from({ length: lead }).map((_, i) => (
-            <div key={`pad-${i}`} aria-hidden />
-          ))}
-          {Array.from({ length: total }).map((_, i) => {
-            const day = i + 1
-            const key = dayKey(year, month, day)
-            const peaks = peaksByDay.get(key) ?? []
-            const active = multiDay.filter((ev) => isActiveOn(ev, key))
-            const moonPeak = peaks.find((e) => e.type === 'moon_phase')
-            const markers = MARKER_TYPES.filter((t) => t !== 'moon_phase' && peaks.some((e) => e.type === t))
-            const isToday = key === todayKey
-            const isSelected = key === selectedDayKey
-            const tooltip = [...peaks.map((e) => `${e.titleVi} — ${vnTime(eventPeakIso(e))}`), ...active.filter((e) => !peaks.includes(e)).map((e) => `${e.titleVi} (đang hoạt động)`)].join('\n')
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => onSelectDay(key)}
-                title={tooltip || undefined}
-                aria-label={`Ngày ${day}${peaks.length ? `: ${peaks.map((e) => e.titleVi).join(', ')}` : ''}`}
-                aria-pressed={isSelected}
-                className={`relative flex aspect-square flex-col items-center rounded-lg border p-1 text-left transition sm:aspect-[4/3] sm:items-stretch sm:p-1.5 ${
-                  isSelected
-                    ? 'border-ds-accent/60 bg-ds-accent/10'
-                    : isToday
-                      ? 'border-ds-accent/30 bg-ds-elevated/30'
-                      : 'border-ds-border/30 bg-ds-elevated/10 hover:border-ds-border/70'
-                }`}
-              >
-                <span className={`text-xs font-semibold tabular-nums sm:text-sm ${isToday ? 'text-ds-accent' : 'text-ds-muted'}`}>{day}</span>
-                <span className="mt-auto flex flex-wrap items-center justify-center gap-0.5 sm:justify-start sm:gap-1">
-                  {moonPeak?.observing?.visual?.kind === 'moon' ? (
-                    <MoonPhaseDisc phaseDeg={moonPeak.observing.visual.phaseDeg} size={16} />
-                  ) : null}
-                  {markers.map((t) => (
-                    <span
-                      key={t}
-                      className="flex h-4 w-4 items-center justify-center rounded-full sm:h-5 sm:w-5"
-                      style={{ background: `color-mix(in srgb, ${TYPE_COLORS[t]} 22%, transparent)` }}
-                    >
-                      <EventTypeIcon type={t} accent={TYPE_COLORS[t]} className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
-                    </span>
-                  ))}
-                </span>
-                {active.length ? (
-                  <span className="absolute inset-x-1 bottom-0.5 flex gap-0.5" aria-hidden>
-                    {active.slice(0, 3).map((e) => (
-                      <span key={e.id} className="h-[2px] flex-1 rounded-full" style={{ background: TYPE_COLORS[e.type], opacity: 0.6 }} />
-                    ))}
-                  </span>
-                ) : null}
-              </button>
-            )
-          })}
-        </div>
-      )}
-
-      <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1.5 border-t border-ds-border/40 pt-3">
-        {MARKER_TYPES.map((t) => (
+      <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1.5 pt-1">
+        {LEGEND_TYPES.map((t) => (
           <span key={t} className="inline-flex items-center gap-1.5 text-[11px] text-ds-muted">
-            <EventTypeIcon type={t} accent={TYPE_COLORS[t]} className="h-3 w-3" />
+            <span className="h-2.5 w-4 rounded-sm" style={{ background: `color-mix(in srgb, ${TYPE_COLORS[t]} 40%, transparent)` }} aria-hidden />
             {TYPE_LABELS[t]}
           </span>
         ))}
         <span className="inline-flex items-center gap-1.5 text-[11px] text-ds-muted">
-          <span className="h-[2px] w-4 rounded-full bg-violet-300/70" aria-hidden />
-          Đang hoạt động
+          <span className="h-2.5 w-4 rounded-sm" style={{ background: 'color-mix(in srgb, #c4b5fd 70%, transparent)', boxShadow: '0 0 8px #c4b5fd' }} aria-hidden />
+          Ngày đỉnh
+        </span>
+        <span className="inline-flex items-center gap-1.5 text-[11px] text-ds-muted">
+          <MoonPhaseDisc phaseDeg={90} size={12} />
+          Pha trăng
         </span>
       </div>
 
@@ -198,7 +337,7 @@ export function MonthEventCalendar({
           )}
         </div>
       ) : (
-        <p className="mt-3 text-center text-xs text-ds-subtle">Chạm vào một ngày để xem sự kiện.</p>
+        <p className="mt-3 text-center text-xs text-ds-subtle">Chạm vào một ngày hoặc một thanh sự kiện để xem chi tiết.</p>
       )}
     </section>
   )

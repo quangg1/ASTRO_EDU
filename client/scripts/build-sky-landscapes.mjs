@@ -8,6 +8,7 @@
  * Cách tách trời: dò từng cột từ thiên đỉnh xuống; điểm ảnh liền mạch về màu với trời phía trên
  * (sáng, xanh hoặc trắng mây) là trời; gặp vật thể (núi, cây, nhà) thì dừng. Đường chân trời
  * (giữa ảnh) trở xuống luôn là đất. Sau đó lọc trung vị đường viền + làm mềm mép 2 px.
+ * Chạy tiếp `node scripts/clean-sky-landscapes.mjs` để xóa mảnh trời bị sót lơ lửng (renderer không còn xén theo độ cao).
  */
 import fs from 'node:fs'
 import path from 'node:path'

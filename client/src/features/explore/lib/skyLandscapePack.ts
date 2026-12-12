@@ -36,8 +36,9 @@ export type SkyLandscapeKind = keyof typeof SKY_LANDSCAPE_PACKS
 
 /** Nơi ngắm → kiểu phong cảnh. Nơi không có trong bảng dùng ảnh biển Cádiz. */
 const SITE_LANDSCAPE: Record<string, SkyLandscapeKind> = {
-  hanoi: 'city',
-  hcmc: 'city',
+  // Thành phố dùng chân trời thấp: ảnh phố (nhà cao ~34°) che mất nửa bầu trời khi ngắm sao.
+  hanoi: 'mountain',
+  hcmc: 'mountain',
   dalat: 'mountain',
   sapa: 'mountain',
   condao: 'beach',
