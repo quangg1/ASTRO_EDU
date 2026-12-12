@@ -6,6 +6,7 @@ import { isResolvableShowcaseAssetUrl } from '@/features/content3d/showcase/lib/
 import type { ShowcaseOrbitEntity } from '@/features/content3d/showcase/lib/showcaseEntities'
 import { ShowcaseDiffuseGlobe } from '@/components/3d/showcase/ShowcaseDiffuseGlobe'
 import { ShowcaseModelEntityMesh } from '@/components/3d/showcase/ShowcaseModelEntityMesh'
+import { ShowcaseGenericSpacecraft } from '@/components/3d/showcase/ShowcaseGenericSpacecraft'
 
 export function ShowcaseEntityMesh({
   entity,
@@ -51,6 +52,11 @@ export function ShowcaseEntityMesh({
   }
 
   const sphereRadius = Math.max(0.14, entity.size * 2.55)
+
+  // Tàu vũ trụ chưa có model: tàu thăm dò chung thay vì quả cầu (nhìn gần trông như lỗi).
+  if (String(entity.id || '').startsWith('sc-')) {
+    return <ShowcaseGenericSpacecraft size={sphereRadius * 0.55} active={active} onSelect={onSelect} />
+  }
 
   return (
     <group
