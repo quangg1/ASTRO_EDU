@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { BookMarked, Clapperboard, HelpCircle, LayoutGrid, Telescope, X } from 'lucide-react'
 import { RelatedRail, urnOf } from '@/features/graph/public'
 import { AnchorList } from '@/features/anchors/public'
@@ -155,6 +155,9 @@ export function ExploreShowcaseOverlay(props: Props) {
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null)
   const [storyPickerOpen, setStoryPickerOpen] = useState(false)
   const [passportOpen, setPassportOpen] = useState(false)
+  // Số trong Sổ thám hiểm đọc từ localStorage → chỉ hiện sau khi mount, tránh lệch hydration (server luôn 0).
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
 
   const activeStory = useMemo(
     () => (activeStoryId ? getShowcaseStoryById(activeStoryId) : null),
@@ -380,7 +383,7 @@ export function ExploreShowcaseOverlay(props: Props) {
             >
               <BookMarked className="h-3.5 w-3.5 text-amber-300" aria-hidden />
               <span className="hidden sm:inline">Sổ thám hiểm</span>
-              <span className="rounded-full bg-amber-400/15 px-1.5 font-mono text-[10px] tabular-nums text-amber-200">{summary.counts.total}</span>
+              <span className="rounded-full bg-amber-400/15 px-1.5 font-mono text-[10px] tabular-nums text-amber-200">{mounted ? summary.counts.total : 0}</span>
             </button>
             <button
               type="button"

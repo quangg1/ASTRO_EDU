@@ -129,9 +129,22 @@ const nextConfig = {
       'https://www.youtube.com',
       'https://www.youtube-nocookie.com',
     ];
+    const scriptSrc = [
+      "'self'",
+      "'unsafe-eval'",
+      "'unsafe-inline'",
+      'https://apis.google.com',
+      'https://www.gstatic.com',
+      'https://www.youtube.com',
+      'https://s.ytimg.com',
+    ];
+    // Live2D Cubism core nằm trên CDN media. Chỉ mở đúng thư mục script này — không mở cả bucket
+    // (bucket có file người dùng upload).
+    const mediaCdn = String(readEnv(ENV.NEXT_PUBLIC_MEDIA_CDN) || '').trim().replace(/\/$/, '');
+    if (/^https:\/\//i.test(mediaCdn)) scriptSrc.push(`${mediaCdn}/live2d/scripts/`);
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://www.youtube.com https://s.ytimg.com",
+      `script-src ${scriptSrc.join(' ')}`,
       // Draco/KTX2 loader (three.js) chạy decoder trong Web Worker tạo từ blob: — thiếu dòng này GLB nén Draco không giải mã được.
       "worker-src 'self' blob:",
       "style-src 'self' 'unsafe-inline' https:",
