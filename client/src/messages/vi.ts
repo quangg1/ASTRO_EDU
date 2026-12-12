@@ -35,7 +35,13 @@ export const viText = {
     creatingAccount: 'Đang tạo tài khoản...',
     createAccount: 'Tạo tài khoản',
     registerFailed: 'Đăng ký thất bại',
-    passwordMinLength: 'Mật khẩu phải có ít nhất 6 ký tự',
+    passwordMinLength: 'Mật khẩu phải có ít nhất 8 ký tự',
+    passwordMismatch: 'Mật khẩu và xác nhận mật khẩu không khớp',
+    oauthFailed: 'Đăng nhập Google thất bại. Thử lại hoặc dùng email.',
+    emailUnverified: 'Email chưa được xác nhận. Đăng nhập bằng email/mật khẩu để nhận mã xác nhận.',
+    forgotPassword: 'Quên mật khẩu?',
+    legacyAccountNotice:
+      'Tài khoản đăng ký bằng email trước đây: mật khẩu cũ không chuyển sang hệ thống đăng nhập mới. Hãy đăng ký lại cùng email (hoặc dùng Google nếu là cùng địa chỉ Gmail) để giữ nguyên dữ liệu — sau đó «Quên mật khẩu» dùng được bình thường.',
   },
   admin: {
     title: 'Bảng quản trị',

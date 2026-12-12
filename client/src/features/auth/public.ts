@@ -32,24 +32,33 @@ export type { AuthUser, AuthResponse } from './api/authApi'
 export { useAuthStore } from './stores/useAuthStore'
 
 // 2. Self-service auth actions -------------------------------------------------
-// Note: app/{login,register,forgot-password,reset-password,auth/callback} still
-// import these from `./api/authApi` directly — DOMAIN_MAP §3 allows that for
-// auth pages. The re-exports below let cross-domain consumers (e.g. profile,
-// AppHeader) avoid deep imports.
+// Danh tính: Neon Auth (Managed Better Auth). Trang app/{login,register,forgot-password,
+// reset-password,auth/callback} dùng các luồng bên dưới; phiên app vẫn là JWT của API
+// (POST /auth/neon). Các endpoint mật khẩu cục bộ cũ của API không còn client gọi.
 export {
-  login,
-  register,
-  verifyRegistrationEmail,
-  resendRegistrationVerification,
   fetchMe,
-  loginWithFirebaseIdToken,
+  loginWithNeonToken,
   updateProfile,
   changePassword,
-  forgotPassword,
-  resetPassword,
   deactivateMyAccount,
 } from './api/authApi'
-export type { RegisterStartResponse } from './api/authApi'
+export type { NeonLoginResponse } from './api/authApi'
+export {
+  getNeonAuthClient,
+  isNeonAuthConfigured,
+  signOutOfNeon,
+  safeRedirectPath,
+  appUrl,
+} from './lib/neonAuthClient'
+export type { NeonAuthClient } from './lib/neonAuthClient'
+export {
+  completeNeonSignIn,
+  describeNeonAuthError,
+  sendEmailVerificationCode,
+  startGoogleSignIn,
+  NEON_NOT_CONFIGURED_MSG,
+} from './lib/neonAuthFlow'
+export type { NeonSignInResult, NeonAuthErrorInfo, NeonErrorKind } from './lib/neonAuthFlow'
 
 // 3. Teacher-application — user-facing side ------------------------------------
 // Admin-side review APIs live in `features/admin/public` to keep the audience
@@ -97,5 +106,6 @@ export {
 } from './ui/AuthFlowShell'
 export { UniversitySearchField } from './ui/UniversitySearchField'
 export { AuthProvider } from './ui/AuthProvider'
-export { FirebaseAuthButtons } from './ui/FirebaseAuthButtons'
+export { GoogleSignInButton } from './ui/GoogleSignInButton'
+export { EmailCodeVerification } from './ui/EmailCodeVerification'
 export { ApplyTeacherForm } from './ui/ApplyTeacherForm'

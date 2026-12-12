@@ -3,8 +3,8 @@ const { sendWelcomeEmail } = require('../../../shared/mailer');
 const { issuePasswordResetForLocalUser } = require('../../../shared/passwordReset');
 const { userRepository } = require('../repositories/userRepository');
 const { issueToken } = require('../lib/jwt');
-const { findOrLinkFirebaseUser } = require('../lib/oauthUser');
-const { getFirebaseAdmin } = require('../lib/firebaseAdmin');
+const { findOrLinkNeonUser } = require('../lib/neonUser');
+const { getDefaultNeonTokenVerifier } = require('../lib/neonAuthToken');
 const {
   isLocalEmailVerified,
   isLocalUserPendingVerification,
@@ -17,10 +17,12 @@ const {
 const MIN_PASSWORD_LENGTH = 6;
 
 const RESET_MESSAGE = 'Nếu email tồn tại, bạn sẽ nhận được link đặt lại mật khẩu.';
+// Các endpoint mật khẩu cục bộ (/auth/register, /auth/login, …) là legacy: UI đã
+// chuyển sang Neon Auth (POST /auth/neon). Giữ lại tạm thời cho client cũ.
 const SOCIAL_ONLY_MESSAGE =
-  'Email đã được dùng với Google/Facebook/Firebase. Đăng nhập bằng tài khoản đó — không đăng ký mật khẩu riêng cho email này.';
+  'Email đã được dùng với Google. Đăng nhập bằng Google — không đăng ký mật khẩu riêng cho email này.';
 const SOCIAL_LOGIN_MESSAGE =
-  'Tài khoản này đăng nhập bằng Google/Facebook (hoặc Firebase). Dùng nút đăng nhập tương ứng.';
+  'Tài khoản này đăng nhập qua Google hoặc Neon Auth. Dùng trang đăng nhập mới.';
 
 const normalizeEmail = (email) => String(email || '').trim().toLowerCase();
 
@@ -119,32 +121,38 @@ async function login({ email, password }) {
   return { user, token: issueToken(user) };
 }
 
-/** Đăng nhập Google/Facebook: client đổi popup lấy idToken rồi gửi lên đây. */
-async function loginWithFirebase(idToken) {
-  const admin = getFirebaseAdmin();
-  if (!admin) {
+/**
+ * Đăng nhập qua Neon Auth (email/mật khẩu hoặc Google): client lấy JWT Neon
+ * (`authClient.getSession()` / `authClient.token()`) rồi gửi lên đây để đổi lấy
+ * phiên của app (cookie `galaxies_session`) — phần còn lại của app không đổi.
+ *
+ * @param {string} neonToken
+ * @param {{ verifyToken?: Function, UserModel?: unknown }} [deps] chỉ dùng cho test
+ */
+async function loginWithNeon(neonToken, deps = {}) {
+  const verify = deps.verifyToken || getDefaultNeonTokenVerifier();
+  if (!verify) {
     throw new AppError(503, 'AUTH_UNAVAILABLE', 'Đăng nhập chưa sẵn sàng. Vui lòng thử lại sau.');
   }
 
-  let decoded;
+  let claims;
   try {
-    decoded = await admin.auth().verifyIdToken(idToken);
+    claims = await verify(neonToken);
   } catch (err) {
-    console.error('Firebase auth:', err);
-    throw new AppError(401, 'FIREBASE_TOKEN_INVALID', 'Token Firebase không hợp lệ hoặc đã hết hạn');
+    console.warn('[auth] neon token rejected:', err?.code || err?.message || err);
+    throw new AppError(401, 'NEON_TOKEN_INVALID', 'Phiên Neon Auth không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập lại.');
+  }
+  if (claims.banned) {
+    throw new AppError(403, 'ACCOUNT_DEACTIVATED', 'Tài khoản đã ngừng hoạt động');
   }
 
-  const user = await findOrLinkFirebaseUser({
-    firebaseUid: decoded.uid,
-    email: decoded.email,
-    identities: decoded.firebase?.identities || {},
-    displayName: decoded.name || decoded.email?.split('@')[0] || 'User',
-    avatar: decoded.picture || null,
-    signInProvider: decoded.firebase?.sign_in_provider || '',
-  });
+  const { user, created, linked } = await findOrLinkNeonUser(
+    claims,
+    deps.UserModel ? { UserModel: deps.UserModel } : undefined,
+  );
   assertActive(user);
 
-  return { user, token: issueToken(user) };
+  return { user, token: issueToken(user), created, linked };
 }
 
 /**
@@ -226,7 +234,7 @@ module.exports = {
   verifyEmail,
   resendVerification,
   login,
-  loginWithFirebase,
+  loginWithNeon,
   loadSession,
   updateProfile,
   deactivateAccount,

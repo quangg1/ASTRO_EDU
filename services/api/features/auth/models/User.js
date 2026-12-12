@@ -26,7 +26,8 @@ const userSchema = new mongoose.Schema(
     },
     provider: {
       type: String,
-      enum: ['local', 'google', 'facebook', 'multi'],
+      /** `neon` = đăng nhập qua Neon Auth (email/mật khẩu hoặc Google). Các giá trị khác là legacy. */
+      enum: ['local', 'google', 'facebook', 'multi', 'neon'],
       default: 'local',
     },
     role: {
@@ -80,8 +81,14 @@ const userSchema = new mongoose.Schema(
       sparse: true,
       unique: true,
     },
-    /** Firebase Auth uid — một user có thể đăng nhập GG/FB qua Firebase cùng email */
+    /** Legacy — Firebase Auth uid (đã bỏ Firebase; giữ để truy vết tài khoản cũ). */
     firebaseUid: {
+      type: String,
+      sparse: true,
+      unique: true,
+    },
+    /** Neon Auth (Managed Better Auth) user id — claim `sub` trong JWT Neon. */
+    neonAuthId: {
       type: String,
       sparse: true,
       unique: true,

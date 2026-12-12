@@ -115,16 +115,19 @@ const nextConfig = {
     const connectSrc = ["'self'", 'https:', 'wss:', 'blob:'];
     if (mediaOrigin) connectSrc.push(mediaOrigin);
     if (apiOrigin) connectSrc.push(apiOrigin);
+    // Neon Auth (Managed Better Auth): browser gọi thẳng Auth URL (fetch, credentials: include).
+    // Google OAuth đi bằng điều hướng toàn trang (hoặc popup khi chạy trong iframe) — không cần frame-src.
+    const neonAuthUrl = readEnv('NEXT_PUBLIC_NEON_AUTH_URL');
+    if (/^https:\/\//i.test(neonAuthUrl)) {
+      try {
+        connectSrc.push(new URL(neonAuthUrl).origin);
+      } catch {
+        /* URL sai — bỏ qua, connect-src đã có https: */
+      }
+    }
     const imgSrc = ["'self'", 'data:', 'blob:', 'https:'];
-    // Firebase signInWithPopup: iframe auth handler + Google/Facebook OAuth (frame-src kế thừa default-src nếu thiếu).
     const frameSrc = [
       "'self'",
-      'https://accounts.google.com',
-      'https://*.google.com',
-      'https://www.facebook.com',
-      'https://*.facebook.com',
-      'https://*.firebaseapp.com',
-      'https://*.web.app',
       // YouTube embed (lesson video + VideoWithTranscriptPanel)
       'https://www.youtube.com',
       'https://www.youtube-nocookie.com',
@@ -133,8 +136,6 @@ const nextConfig = {
       "'self'",
       "'unsafe-eval'",
       "'unsafe-inline'",
-      'https://apis.google.com',
-      'https://www.gstatic.com',
       'https://www.youtube.com',
       'https://s.ytimg.com',
     ];
@@ -157,7 +158,7 @@ const nextConfig = {
       `frame-src ${frameSrc.join(' ')}`,
       "frame-ancestors 'self'",
       "base-uri 'self'",
-      "form-action 'self' https://accounts.google.com https://www.facebook.com",
+      "form-action 'self'",
     ].join('; ');
 
     return [

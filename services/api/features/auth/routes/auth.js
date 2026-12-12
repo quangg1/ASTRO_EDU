@@ -1,12 +1,23 @@
 const express = require('express');
 const { authMiddleware, requireRole } = require('../../../shared/jwtAuth');
 const { validate } = require('../../../shared/http');
+const { authCredentialLimiter } = require('../../../shared/security/rateLimiters');
 const schema = require('../schemas/authSchemas');
 const auth = require('../controllers/authController');
 const teacher = require('../controllers/teacherApplicationController');
 
 const router = express.Router();
 
+// Đăng nhập chính: JWT Neon Auth → phiên app (cookie `galaxies_session`).
+router.post(
+  '/neon',
+  authCredentialLimiter,
+  validate({ body: schema.neonLoginBody }),
+  auth.neonLogin,
+);
+
+// Legacy: email/mật khẩu cục bộ. UI không còn dùng (đã chuyển sang Neon Auth);
+// giữ tạm cho client cũ, sẽ gỡ khi không còn ai gọi.
 router.post('/register', validate({ body: schema.registerBody }), auth.register);
 router.post(
   '/register/verify-email',
@@ -20,7 +31,6 @@ router.post(
 );
 
 router.post('/login', validate({ body: schema.loginBody }), auth.login);
-router.post('/firebase', validate({ body: schema.firebaseLoginBody }), auth.firebaseLogin);
 router.post('/logout', auth.logout);
 
 // `GET /me` tự đọc token vì nó phải phân biệt "chưa đăng nhập" với "phiên hỏng".

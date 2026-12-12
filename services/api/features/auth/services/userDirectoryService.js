@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const User = require('../models/User');
 const TeacherProfile = require('../models/TeacherProfile');
 const { AppError } = require('../../../shared/errors');
@@ -12,6 +13,18 @@ const { AppError } = require('../../../shared/errors');
 
 const DIRECTORY_FIELDS = '_id displayName email';
 
+/**
+ * Tác giả hệ thống (vd. "system-crawler" của tin cào về) không phải ObjectId → bỏ qua thay vì để
+ * Mongoose ném CastError (trang chi tiết tin từng báo 400 "Định danh không hợp lệ").
+ */
+function isUserObjectId(id) {
+  return Boolean(id) && mongoose.isValidObjectId(String(id)) && /^[a-f0-9]{24}$/i.test(String(id));
+}
+
+function validUserIds(userIds) {
+  return [...new Set((userIds || []).filter(Boolean).map(String))].filter(isUserObjectId);
+}
+
 function toDirectoryEntry(user) {
   const id = String(user._id);
   return {
@@ -22,7 +35,7 @@ function toDirectoryEntry(user) {
 }
 
 async function listDirectoryEntries(userIds) {
-  const ids = [...new Set((userIds || []).filter(Boolean).map(String))];
+  const ids = validUserIds(userIds);
   if (!ids.length) return [];
   const users = await User.find({ _id: { $in: ids } })
     .select(DIRECTORY_FIELDS)
@@ -31,14 +44,14 @@ async function listDirectoryEntries(userIds) {
 }
 
 async function findDirectoryEntry(userId) {
-  if (!userId) return null;
+  if (!isUserObjectId(userId)) return null;
   const user = await User.findById(userId).select(DIRECTORY_FIELDS).lean();
   return user ? toDirectoryEntry(user) : null;
 }
 
 /** Thẻ hiển thị trong danh sách/hội thoại: tên + ảnh, không kèm email. */
 async function listProfileCards(userIds) {
-  const ids = [...new Set((userIds || []).filter(Boolean).map(String))];
+  const ids = validUserIds(userIds);
   if (!ids.length) return [];
   const users = await User.find({ _id: { $in: ids } })
     .select('_id displayName avatar')
@@ -52,7 +65,7 @@ async function listProfileCards(userIds) {
 
 /** Author cards for community snippets (active accounts only). */
 async function listPublicAuthorCards(userIds) {
-  const ids = [...new Set((userIds || []).filter(Boolean).map(String))];
+  const ids = validUserIds(userIds);
   if (!ids.length) return [];
   const users = await User.find({
     _id: { $in: ids },
@@ -70,7 +83,7 @@ async function listPublicAuthorCards(userIds) {
 
 /** Public profile page fields. */
 async function findPublicProfileUser(userId) {
-  if (!userId) return null;
+  if (!isUserObjectId(userId)) return null;
   const user = await User.findById(userId)
     .select('displayName avatar role createdAt accountStatus')
     .lean();
@@ -87,7 +100,7 @@ async function findPublicProfileUser(userId) {
 
 /** Trạng thái tài khoản cho các cổng vào realtime/nhắn tin. */
 async function findAccountSummary(userId) {
-  if (!userId) return null;
+  if (!isUserObjectId(userId)) return null;
   const user = await User.findById(userId)
     .select('_id displayName avatar accountStatus')
     .lean();

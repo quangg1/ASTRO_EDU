@@ -51,8 +51,9 @@ module.exports = asyncController({
     return sendSession(req, res, await account.login(req.valid.body));
   },
 
-  async firebaseLogin(req, res) {
-    return sendSession(req, res, await account.loginWithFirebase(req.valid.body.idToken));
+  async neonLogin(req, res) {
+    const { user, token, created, linked } = await account.loginWithNeon(req.valid.body.token);
+    return sendSession(req, res, { user, token }, { created, linked });
   },
 
   async logout(_req, res) {

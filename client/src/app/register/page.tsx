@@ -6,14 +6,13 @@ import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { Eye, EyeOff, Lock, Mail, Sparkles, User } from 'lucide-react'
 import {
-  register,
-  resendRegistrationVerification,
-  useAuthStore,
-  verifyRegistrationEmail,
-  verifyCookieSessionAfterAuth,
-} from '@/features/auth/public'
-import {
-  FirebaseAuthButtons,
+  appUrl,
+  completeNeonSignIn,
+  describeNeonAuthError,
+  EmailCodeVerification,
+  getNeonAuthClient,
+  GoogleSignInButton,
+  NEON_NOT_CONFIGURED_MSG,
   AuthAlert,
   AuthEyebrow,
   AuthHudPanel,
@@ -28,106 +27,86 @@ import { trackEvent } from '@/lib/analytics'
 import { APP_DISPLAY_NAME } from '@/lib/appBrand'
 import { viText } from '@/messages/vi'
 
+/** Better Auth (Neon Auth) mặc định yêu cầu mật khẩu tối thiểu 8 ký tự. */
+const MIN_PASSWORD_LENGTH = 8
+
 export default function RegisterPage() {
   const router = useRouter()
-  const setUser = useAuthStore((s) => s.setUser)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [displayName, setDisplayName] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
-  const [info, setInfo] = useState('')
   const [loading, setLoading] = useState(false)
   const [phase, setPhase] = useState<'form' | 'verify'>('form')
   const [pendingEmail, setPendingEmail] = useState('')
-  const [verifyCode, setVerifyCode] = useState('')
-  const [devCode, setDevCode] = useState<string | null>(null)
+  const [verifyAutoSend, setVerifyAutoSend] = useState(false)
 
-  const goOnboarding = () => router.push('/onboarding')
+  /** User cũ (Google/email trước đây) vừa được liên kết → giữ dữ liệu, vào thẳng dashboard. */
+  const finish = (result: { created: boolean; linked: boolean }) => {
+    trackEvent('register_success', { provider: 'neon', linked: result.linked })
+    router.push(result.linked ? '/dashboard' : '/onboarding')
+  }
+
+  const goVerify = (emailNorm: string, autoSend: boolean) => {
+    setPendingEmail(emailNorm)
+    setVerifyAutoSend(autoSend)
+    setPhase('verify')
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
-    setInfo('')
-    if (password.length < 6) {
+    if (password.length < MIN_PASSWORD_LENGTH) {
       setError(viText.auth.passwordMinLength)
       return
     }
-    setLoading(true)
-    try {
-      const res = await register(email, password, displayName || undefined)
-      if (res.success && 'needsVerification' in res && res.needsVerification) {
-        setPendingEmail(res.email)
-        setPhase('verify')
-        setInfo(
-          res.message ||
-            'Chúng tôi đã gửi mã 6 số tới email của bạn. Nhập mã để hoàn tất đăng ký.',
-        )
-        if (res.devVerificationCode) setDevCode(res.devVerificationCode)
-        return
-      }
-      if (res.success && 'user' in res && res.user) {
-        const session = await verifyCookieSessionAfterAuth(res.user)
-        if (!session.ok || !session.user) {
-          setError(session.error || 'Phiên đăng nhập không lưu được sau đăng ký.')
-          return
-        }
-        trackEvent('register_success', { provider: 'local' })
-        setUser(session.user)
-        goOnboarding()
-        return
-      }
-      setError('error' in res ? res.error || viText.auth.registerFailed : viText.auth.registerFailed)
-    } catch {
-      setError(viText.auth.networkError)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const handleVerify = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError('')
-    setInfo('')
-    const code = verifyCode.trim().replace(/\s/g, '')
-    if (code.length !== 6) {
-      setError('Nhập đủ 6 chữ số trong email.')
+    const neon = await getNeonAuthClient()
+    if (!neon) {
+      setError(NEON_NOT_CONFIGURED_MSG)
       return
     }
+    const emailNorm = email.trim().toLowerCase()
+    const name = displayName.trim() || emailNorm.split('@')[0] || 'User'
     setLoading(true)
     try {
-      const res = await verifyRegistrationEmail(pendingEmail, code)
-      if (res.success && res.user) {
-        const session = await verifyCookieSessionAfterAuth(res.user)
-        if (!session.ok || !session.user) {
-          setError(session.error || 'Xác nhận OK nhưng phiên không lưu được. Đăng nhập lại.')
+      let signedIn = false
+      try {
+        const { data } = await neon.signUp.email({
+          email: emailNorm,
+          password,
+          name,
+          // Chỉ dùng khi Neon gửi LIÊN KẾT xác nhận (SMTP riêng); mã OTP thì nhập ở bước sau.
+          callbackURL: appUrl('/auth/callback?redirect=/onboarding'),
+        })
+        signedIn = Boolean(data?.token)
+      } catch (err) {
+        const info = describeNeonAuthError(err, viText.auth.registerFailed)
+        if (info.kind === 'unverified') {
+          goVerify(emailNorm, true)
           return
         }
-        trackEvent('register_success', { provider: 'local', email_verified: true })
-        setUser(session.user)
-        goOnboarding()
+        setError(info.message)
         return
       }
-      setError(res.error || 'Mã không hợp lệ hoặc đã hết hạn.')
-    } catch {
-      setError(viText.auth.networkError)
-    } finally {
-      setLoading(false)
-    }
-  }
 
-  const handleResend = async () => {
-    setError('')
-    setInfo('')
-    setLoading(true)
-    try {
-      const res = await resendRegistrationVerification(pendingEmail)
-      if (res.success) {
-        setInfo('Đã gửi lại mã — kiểm tra email (cả thư rác).')
-        if (res.devVerificationCode) setDevCode(res.devVerificationCode)
-      } else {
-        setError(res.error || 'Không gửi lại được mã')
+      // `token: null` = Neon bật «Verify email at signup»: mã đã được gửi, chờ nhập.
+      if (!signedIn) {
+        goVerify(emailNorm, false)
+        return
       }
+
+      const result = await completeNeonSignIn(neon)
+      if (result.ok) {
+        finish(result)
+        return
+      }
+      if (result.code === 'NEON_EMAIL_NOT_VERIFIED') {
+        // Neon không bắt xác nhận lúc đăng ký, nhưng app chỉ nhận email đã xác nhận.
+        goVerify(emailNorm, true)
+        return
+      }
+      setError(result.error)
     } catch {
       setError(viText.auth.networkError)
     } finally {
@@ -196,14 +175,14 @@ export default function RegisterPage() {
 
         {phase === 'form' ? (
           <>
-            <FirebaseAuthButtons redirectTo="/onboarding" />
+            <GoogleSignInButton redirectTo="/onboarding" />
             <AuthOrDivider />
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
               {error ? <AuthAlert tone="error">{error}</AuthAlert> : null}
-              {info ? <AuthAlert tone="info">{info}</AuthAlert> : null}
               <AuthTextField label="Tên hiển thị" icon={User}>
                 <input
                   type="text"
+                  autoComplete="nickname"
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="Phi hành gia 007"
@@ -213,6 +192,7 @@ export default function RegisterPage() {
               <AuthTextField label="Email" icon={Mail}>
                 <input
                   type="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Nhập email của bạn"
@@ -235,69 +215,40 @@ export default function RegisterPage() {
               >
                 <input
                   type={showPassword ? 'text' : 'password'}
+                  autoComplete="new-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Ít nhất 6 ký tự"
+                  placeholder={`Ít nhất ${MIN_PASSWORD_LENGTH} ký tự`}
                   required
-                  minLength={6}
+                  minLength={MIN_PASSWORD_LENGTH}
                   className={authInputClass}
                 />
               </AuthTextField>
+              <p className="-mt-2 text-[12px] leading-[1.5] text-ds-subtle">
+                Đã từng đăng ký bằng email trước đây? Đăng ký lại đúng email đó — sau khi xác nhận,
+                tài khoản cũ cùng toàn bộ dữ liệu sẽ được giữ nguyên.
+              </p>
               <AuthPrimaryButton type="submit" disabled={loading}>
                 {loading ? 'Đang tạo…' : viText.nav.signUp}
               </AuthPrimaryButton>
             </form>
           </>
         ) : (
-          <form onSubmit={handleVerify} className="flex flex-col gap-5">
-            {error ? <AuthAlert tone="error">{error}</AuthAlert> : null}
-            {info ? <AuthAlert tone="info">{info}</AuthAlert> : null}
-            <p className="text-sm text-ds-muted">
-              Mã xác nhận đã gửi tới <strong className="text-white">{pendingEmail}</strong>
-            </p>
-            <AuthTextField label="Mã xác nhận" icon={Mail}>
-              <input
-                type="text"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                maxLength={6}
-                value={verifyCode}
-                onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                placeholder="000000"
-                required
-                className={`${authInputClass} text-center tracking-[0.35em] font-mono`}
-              />
-            </AuthTextField>
-            {devCode ? (
-              <p className="text-xs text-ds-accent font-mono border border-ds-accent/30 bg-ds-accent/10 px-3 py-2 rounded-lg">
-                Dev: {devCode}
-              </p>
-            ) : null}
-            <AuthPrimaryButton type="submit" disabled={loading || verifyCode.length !== 6}>
-              {loading ? 'Đang xác nhận…' : 'Xác nhận & tiếp tục'}
-            </AuthPrimaryButton>
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => void handleResend()}
-              className="text-sm text-ds-accent hover:text-white disabled:opacity-50"
-            >
-              Gửi lại mã
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setPhase('form')
-                setVerifyCode('')
-                setDevCode(null)
-                setError('')
-                setInfo('')
-              }}
-              className="text-sm text-ds-subtle hover:text-white"
-            >
-              ← Sửa email
-            </button>
-          </form>
+          <EmailCodeVerification
+            email={pendingEmail}
+            password={password}
+            autoSend={verifyAutoSend}
+            info={
+              verifyAutoSend
+                ? undefined
+                : 'Chúng tôi đã gửi mã 6 số tới email của bạn. Nhập mã để hoàn tất đăng ký.'
+            }
+            onDone={finish}
+            onBack={() => {
+              setPhase('form')
+              setError('')
+            }}
+          />
         )}
 
         <div className="lg:hidden text-center">

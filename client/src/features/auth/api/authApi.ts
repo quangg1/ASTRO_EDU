@@ -1,6 +1,8 @@
 /**
  * Core auth API + token storage.
  *
+ * Danh tính: Neon Auth (xem `../lib/neonAuthClient.ts`, `../lib/neonAuthFlow.ts`).
+ * Phiên app: JWT riêng của API, nhận qua `POST /auth/neon`.
  * Web: HttpOnly cookie `galaxies_session` (không lưu JWT trong localStorage).
  * Native app: Bearer token trong secure storage.
  */
@@ -29,19 +31,6 @@ export interface AuthResponse {
   error?: string
   code?: string
 }
-
-export type RegisterStartResponse =
-  | {
-      success: true
-      needsVerification: true
-      email: string
-      message?: string
-      emailSent?: boolean
-      devVerificationCode?: string
-      devHint?: string
-    }
-  | { success: true; token: string; user: AuthUser }
-  | { success: false; error: string; code?: string }
 
 const TOKEN_KEY = 'galaxies_token'
 
@@ -139,12 +128,16 @@ export function clearToken(): void {
   }
 }
 
+/**
+ * Đăng xuất cả hai phía: phiên Neon Auth (để lần sau không tự đăng nhập lại bằng
+ * phiên Neon cũ) và phiên app (cookie `galaxies_session`). SDK Neon nạp động để
+ * không kéo vào bundle của mọi trang dùng AppHeader.
+ */
 export async function logout(): Promise<void> {
-  try {
-    await authFetch(`${AUTH_BASE}/auth/logout`, { method: 'POST' })
-  } catch {
-    /* ignore */
-  }
+  await Promise.all([
+    import('../lib/neonAuthClient').then((m) => m.signOutOfNeon()).catch(() => {}),
+    authFetch(`${AUTH_BASE}/auth/logout`, { method: 'POST' }).catch(() => {}),
+  ])
   clearToken()
 }
 
@@ -156,82 +149,31 @@ function persistLoginToken(data: { token?: string; user?: AuthUser }): void {
   if (data.token) setToken(data.token)
 }
 
-export async function login(email: string, password: string): Promise<AuthResponse> {
-  const res = await authFetch(`${AUTH_BASE}/auth/login`, {
+export interface NeonLoginResponse extends AuthResponse {
+  /** Lần đầu có user Mongo cho tài khoản Neon này. */
+  created?: boolean
+  /** Vừa liên kết vào user cũ (Google/Firebase hoặc email) cùng email đã xác nhận. */
+  linked?: boolean
+}
+
+/** Đổi JWT Neon Auth lấy phiên app (cookie web / Bearer native) — `POST /auth/neon`. */
+export async function loginWithNeonToken(token: string): Promise<NeonLoginResponse> {
+  const res = await authFetch(`${AUTH_BASE}/auth/neon`, {
     method: 'POST',
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ token }),
   })
-  const data = await res.json()
+  const data = await res.json().catch(() => ({}))
   if (data.success && data.user) {
     persistLoginToken(data)
-    return { success: true, token: data.token, user: data.user }
+    return {
+      success: true,
+      token: data.token,
+      user: data.user,
+      created: Boolean(data.created),
+      linked: Boolean(data.linked),
+    }
   }
   return { success: false, error: data.error || 'Đăng nhập thất bại', code: data.code }
-}
-
-export async function register(
-  email: string,
-  password: string,
-  displayName?: string
-): Promise<RegisterStartResponse> {
-  const res = await authFetch(`${AUTH_BASE}/auth/register`, {
-    method: 'POST',
-    body: JSON.stringify({ email, password, displayName }),
-  })
-  const data = await res.json()
-  if (data.success && data.needsVerification) {
-    return {
-      success: true,
-      needsVerification: true,
-      email: data.email || email.trim().toLowerCase(),
-      message: data.message,
-      emailSent: data.emailSent,
-      devVerificationCode: data.devVerificationCode,
-      devHint: data.devHint,
-    }
-  }
-  if (data.success && data.user) {
-    persistLoginToken(data)
-    return { success: true, token: data.token || '', user: data.user }
-  }
-  return { success: false, error: data.error || 'Đăng ký thất bại', code: data.code }
-}
-
-export async function verifyRegistrationEmail(
-  email: string,
-  code: string
-): Promise<AuthResponse> {
-  const res = await authFetch(`${AUTH_BASE}/auth/register/verify-email`, {
-    method: 'POST',
-    body: JSON.stringify({ email, code }),
-  })
-  const data = await res.json()
-  if (data.success && data.user) {
-    persistLoginToken(data)
-    return { success: true, token: data.token, user: data.user }
-  }
-  return { success: false, error: data.error || 'Mã xác nhận không hợp lệ', code: data.code }
-}
-
-export async function resendRegistrationVerification(email: string): Promise<{
-  success: boolean
-  error?: string
-  devVerificationCode?: string
-  devHint?: string
-}> {
-  const res = await authFetch(`${AUTH_BASE}/auth/register/resend-verification`, {
-    method: 'POST',
-    body: JSON.stringify({ email }),
-  })
-  const data = await res.json()
-  if (data.success) {
-    return {
-      success: true,
-      devVerificationCode: data.devVerificationCode,
-      devHint: data.devHint,
-    }
-  }
-  return { success: false, error: data.error || 'Không gửi lại được mã' }
 }
 
 export async function fetchMe(): Promise<AuthResponse> {
@@ -248,19 +190,6 @@ export async function fetchMe(): Promise<AuthResponse> {
   }
   clearToken()
   return { success: false, error: data.error || 'Session expired' }
-}
-
-export async function loginWithFirebaseIdToken(idToken: string): Promise<AuthResponse> {
-  const res = await authFetch(`${AUTH_BASE}/auth/firebase`, {
-    method: 'POST',
-    body: JSON.stringify({ idToken }),
-  })
-  const data = await res.json()
-  if (data.success && data.user) {
-    persistLoginToken(data)
-    return { success: true, token: data.token, user: data.user }
-  }
-  return { success: false, error: data.error || 'Đăng nhập Firebase thất bại' }
 }
 
 export async function updateProfile(data: { displayName?: string; avatar?: string }): Promise<AuthResponse> {
@@ -283,26 +212,6 @@ export async function changePassword(currentPassword: string, newPassword: strin
   const json = await res.json()
   if (json.success) return { success: true }
   return { success: false, error: json.error || 'Đổi mật khẩu thất bại' }
-}
-
-export async function forgotPassword(email: string): Promise<{ success: boolean; error?: string; resetLink?: string }> {
-  const res = await authFetch(`${AUTH_BASE}/auth/forgot-password`, {
-    method: 'POST',
-    body: JSON.stringify({ email }),
-  })
-  const data = await res.json()
-  if (data.success) return { success: true, resetLink: data.resetLink }
-  return { success: false, error: data.error || 'Gửi yêu cầu thất bại' }
-}
-
-export async function resetPassword(token: string, newPassword: string): Promise<AuthResponse> {
-  const res = await authFetch(`${AUTH_BASE}/auth/reset-password`, {
-    method: 'POST',
-    body: JSON.stringify({ token, newPassword }),
-  })
-  const data = await res.json()
-  if (data.success) return { success: true }
-  return { success: false, error: data.error || 'Đặt lại mật khẩu thất bại' }
 }
 
 export async function deactivateMyAccount(reason?: string): Promise<{ success: boolean; error?: string }> {

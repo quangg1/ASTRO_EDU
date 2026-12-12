@@ -56,15 +56,10 @@ services:
         value: "false"
       - key: SMTP_FAMILY
         value: "4"
-      - key: GOOGLE_CLIENT_ID
+      # Đăng nhập: Neon Auth (Managed Better Auth). Google OAuth client cấu hình trong Neon, không ở API.
+      - key: NEON_AUTH_BASE_URL
         sync: false
-      - key: GOOGLE_CLIENT_SECRET
-        sync: false
-      - key: FACEBOOK_APP_ID
-        sync: false
-      - key: FACEBOOK_APP_SECRET
-        sync: false
-      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+      - key: NEON_AUTH_JWKS_URL
         sync: false
       - key: S3_MEDIA_BUCKET
         sync: false
@@ -164,9 +159,6 @@ services:
           envVarKey: RENDER_EXTERNAL_URL
       - key: NEXT_PUBLIC_MEDIA_CDN
         sync: false
-      - key: NEXT_PUBLIC_FIREBASE_API_KEY
-        sync: false
-      - key: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
-        sync: false
-      - key: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+      # Neon Auth base URL (public, inline lúc build). Phải trùng NEON_AUTH_BASE_URL của API.
+      - key: NEXT_PUBLIC_NEON_AUTH_URL
         sync: false

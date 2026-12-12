@@ -26,8 +26,9 @@ const loginBody = z.object({
   password: required('Mật khẩu'),
 });
 
-const firebaseLoginBody = z.object({
-  idToken: z.string().trim().min(1, 'Thiếu idToken'),
+/** JWT Neon Auth (EdDSA, ~vài trăm byte) — chặn chuỗi rỗng và payload rác quá lớn. */
+const neonLoginBody = z.object({
+  token: z.string().trim().min(1, 'Thiếu token').max(8192, 'Token không hợp lệ'),
 });
 
 /**
@@ -57,7 +58,7 @@ module.exports = {
   verifyEmailBody,
   emailOnlyBody,
   loginBody,
-  firebaseLoginBody,
+  neonLoginBody,
   updateProfileBody,
   deactivateBody,
   changePasswordBody,
