@@ -75,7 +75,7 @@ export type ExploreIconicOrganismContext = {
 export type ExploreSkyContext = {
   pinnedTargetId: string
   pinnedTargetLabel: string
-  pinnedTargetKind: 'body' | 'constellation' | 'star'
+  pinnedTargetKind: 'body' | 'constellation' | 'star' | 'deepsky'
   sceneHighlightId: string | null
   sceneHighlightLabel: string | null
   observerLatDeg: number

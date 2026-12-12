@@ -104,6 +104,8 @@ export function layoutSkyLabels(
       emphasis: c.emphasis,
       selected: false,
       altDeg,
+      // Vật thể sâu không có chấm sao để chạm → giữ cho nhãn bấm được.
+      ...(c.emphasis === 'deepsky' ? { pickId: c.pickId } : {}),
     })
   }
 

@@ -19,6 +19,8 @@ import { useToast } from '@/design-system'
 import type { ExplorePageModel } from '../hooks/useExplorePage'
 import { useExplorePanelLearning } from '../hooks/useExplorePanelLearning'
 import { ExploreShowcaseMenu } from './ExploreShowcaseMenu'
+import { ExploreLiveFacts } from './ExploreLiveFacts'
+import { ExploreSizeCompare } from './ExploreSizeCompare'
 import { ExploreViewToggle } from './ExploreViewToggle'
 import { ExploreSolarOverviewPanel } from './ExploreSolarOverviewPanel'
 import { isSkyOnlyTarget, mergeExplorePreservedParams, completeStoryTour } from '@/features/explore/public'
@@ -162,6 +164,7 @@ export function ExploreShowcaseOverlay(props: Props) {
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null)
   const [storyPickerOpen, setStoryPickerOpen] = useState(false)
   const [passportOpen, setPassportOpen] = useState(false)
+  const [sizeCompareId, setSizeCompareId] = useState<string | null>(null)
   // `?passport=1` (vd. từ dashboard) → mở Sổ thám hiểm ngay khi vào.
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get('passport') === '1') setPassportOpen(true)
@@ -437,6 +440,14 @@ export function ExploreShowcaseOverlay(props: Props) {
         </div>
       </div>
 
+      <ExploreSizeCompare
+        open={sizeCompareId != null}
+        initialId={sizeCompareId ?? 'planet-earth'}
+        resolvedCatalog={resolvedCatalog}
+        showcaseContent={showcaseContent}
+        onClose={() => setSizeCompareId(null)}
+      />
+
       <ExploreShowcaseMenu
         open={showcaseMenuOpen}
         activeEntityId={showcaseActiveItemId}
@@ -511,6 +522,16 @@ export function ExploreShowcaseOverlay(props: Props) {
               anchorCount={bodyAnchors.length}
               preferredTab={selectedSurfaceAnchorId ? 'anchors' : null}
               hideBelowLg={Boolean(selectedSurfaceAnchorId)}
+              liveSlot={
+                activeResolved ? (
+                  <ExploreLiveFacts
+                    entityId={showcaseActiveItemId}
+                    displayName={activeResolved.displayName}
+                    resolveName={(id) => resolvedCatalog.find((c) => c.id === id)?.displayName ?? id}
+                    onCompareSize={setSizeCompareId}
+                  />
+                ) : null
+              }
               crossViewSlot={
                 activeResolved && !isSkyOnlyTarget(showcaseActiveItemId) ? (
                   <button

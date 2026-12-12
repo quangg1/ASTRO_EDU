@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { ChevronDown, Cloud, Compass, GraduationCap, MapPin, Sparkles, Sun, Telescope } from 'lucide-react'
+import { ChevronDown, Cloud, Compass, GraduationCap, MapPin, MoonStar, Sparkles, Sun, Telescope } from 'lucide-react'
 import {
   countSkyHudEvents,
   ExploreSkyCalendarPanel,
@@ -30,6 +30,7 @@ import { ExploreSkyLocationPicker, BortleBadge } from './ExploreSkyLocationPicke
 import { ExploreSkyTargetCard } from './ExploreSkyTargetCard'
 import { useHighlightedStar } from '../hooks/useHighlightedStar'
 import { ExploreSkyWelcome } from './ExploreSkyWelcome'
+import { ExploreSkyTonightPanel } from './ExploreSkyTonightPanel'
 
 type Props = Pick<
   ExplorePageModel,
@@ -44,6 +45,7 @@ type Props = Pick<
   | 'activeSkyTarget'
   | 'constellationTargets'
   | 'bodyTargets'
+  | 'deepSkyTargets'
   | 'effectiveConceptCards'
   | 'effectiveLessonLinks'
   | 'bridgeVisitedLessonsForEntity'
@@ -76,7 +78,7 @@ type Props = Pick<
   | 'clearSkyTarget'
 >
 
-type HudTab = 'none' | 'objects' | 'learn' | 'events'
+type HudTab = 'none' | 'tonight' | 'objects' | 'learn' | 'events'
 
 export function ExploreSkyOverlay(props: Props) {
   const {
@@ -91,6 +93,7 @@ export function ExploreSkyOverlay(props: Props) {
     activeSkyTarget,
     constellationTargets,
     bodyTargets,
+    deepSkyTargets,
     effectiveConceptCards,
     effectiveLessonLinks,
     bridgeVisitedLessonsForEntity,
@@ -256,11 +259,29 @@ export function ExploreSkyOverlay(props: Props) {
           onJumpToEvent={jumpToSkyEvent}
         />
 
+        {hudTab === 'tonight' ? (
+          <ExploreSkyTonightPanel
+            onClose={() => setHudTab('none')}
+            observer={observer}
+            placeLabel={placeLabel}
+            calendarQuery={calendarQuery}
+            deepSkyTargets={deepSkyTargets}
+            skyWeather={skyWeather}
+            events={[...(eventsData?.live ?? []), ...(eventsData?.upcoming ?? [])]}
+            onJump={(ev) => {
+              jumpToSkyEvent(ev)
+              setHudTab('none')
+            }}
+            onOpenEvents={() => setHudTab('events')}
+          />
+        ) : null}
+
         <ExploreSkyCatalogSheet
           open={hudTab === 'objects'}
           onClose={() => setHudTab('none')}
           constellationTargets={constellationTargets}
           bodyTargets={bodyTargets}
+          deepSkyTargets={deepSkyTargets}
           activeId={skyActiveTargetId}
           observer={observer}
           ephemerisBodies={ephemerisBodies}
@@ -299,8 +320,9 @@ export function ExploreSkyOverlay(props: Props) {
           <div className="order-first flex items-center gap-0.5 max-sm:w-full max-sm:justify-around rounded-2xl border border-white/[0.08] bg-black/65 p-1 backdrop-blur-md sm:order-none">
             {(
               [
+                { id: 'tonight' as const, icon: MoonStar, title: 'Tối nay', badge: 0 },
                 { id: 'events' as const, icon: Telescope, title: 'Sự kiện', badge: eventBadge },
-                { id: 'objects' as const, icon: Sparkles, title: 'Chòm sao', badge: 0 },
+                { id: 'objects' as const, icon: Sparkles, title: 'Danh mục', badge: 0 },
                 { id: 'learn' as const, icon: GraduationCap, title: 'Học', badge: 0 },
               ] as const
             ).map(({ id, icon: Icon, title, badge }) => (

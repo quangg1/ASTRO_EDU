@@ -152,3 +152,36 @@ export { WESTERN_CONSTELLATION_BRIDGE_MAP } from './data/westernConstellationBri
 
 export { useExplorePassport } from './hooks/useExplorePassport'
 export { passportRank, PASSPORT_RANKS, type PassportRank } from './lib/passportRank'
+
+export {
+  getDeepSkyTargets,
+  isDeepSkyTargetId,
+  isDeepSkyShowpiece,
+  deepSkyTargetId,
+  formatLightYearsVi,
+  DEEP_SKY_TYPE_VI,
+  DEEP_SKY_EQUIPMENT_VI,
+  type DeepSkyInfo,
+  type DeepSkyEquipment,
+  type DeepSkyType,
+} from './lib/deepSky'
+
+export {
+  tonightWindow,
+  pickTonightDeepSky,
+  rateTonight,
+  deepSkyEquipmentFor,
+  type TonightWindow,
+  type TonightDeepSkyPick,
+  type TonightRating,
+} from './lib/skyTonight'
+
+export {
+  BODY_RADIUS_KM,
+  BODY_TINT,
+  computeLiveDistance,
+  hasLiveDistance,
+  formatLightTimeVi,
+  formatKmVi,
+  type LiveDistance,
+} from './lib/solarLiveFacts'

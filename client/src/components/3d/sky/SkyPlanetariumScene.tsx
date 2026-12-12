@@ -9,8 +9,8 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 
 import type { SkyExploreTarget } from '@/features/explore/public'
-import { milkyWayVisibilityForBortle, skyTargetDisplayNames } from '@/features/explore/public'
-import { ArrowUp, CloudOff, CloudSun, Crosshair, Minus, Plus, Waypoints } from 'lucide-react'
+import { isDeepSkyShowpiece, isDeepSkyTargetId, milkyWayVisibilityForBortle, skyTargetDisplayNames } from '@/features/explore/public'
+import { ArrowUp, CloudOff, CloudSun, Crosshair, Minus, Orbit, Plus, Smartphone, Waypoints, X } from 'lucide-react'
 
 import {
 
@@ -94,6 +94,7 @@ import {
 
 import { SkyLabelsOverlay } from './SkyLabelsOverlay'
 import { useSkyOcclusionStore } from './skyOcclusionStore'
+import { deviceOrientationSupported, useDeviceSkyPointing } from './useDeviceSkyPointing'
 import { layoutSkyLabels, type LabelCandidate } from './skyLabelLayout'
 
 import { SKY_RENDER_ORDER } from './skyLayers'
@@ -657,6 +658,7 @@ const CARDINALS: Array<{ id: string; text: string; azDeg: number }> = [
 ]
 
 const SHOW_ALL_CONSTELLATIONS_KEY = 'cosmo-sky-show-all-constellations'
+const SHOW_DEEP_SKY_KEY = 'cosmo-sky-show-deep-sky'
 
 export function SkyPlanetariumScene(props: Props) {
   const [atmosphereOff, setAtmosphereOff] = useState(false)
@@ -680,6 +682,26 @@ export function SkyPlanetariumScene(props: Props) {
       return next
     })
   }, [])
+  /** Lớp "Thiên hà & tinh vân" (Messier) — người dùng bật/tắt, nhớ lựa chọn. */
+  const [showDeepSky, setShowDeepSky] = useState(false)
+  useEffect(() => {
+    try {
+      setShowDeepSky(localStorage.getItem(SHOW_DEEP_SKY_KEY) === '1')
+    } catch {
+      /* bỏ qua */
+    }
+  }, [])
+  const toggleShowDeepSky = useCallback(() => {
+    setShowDeepSky((v) => {
+      const next = !v
+      try {
+        localStorage.setItem(SHOW_DEEP_SKY_KEY, next ? '1' : '0')
+      } catch {
+        /* bỏ qua */
+      }
+      return next
+    })
+  }, [])
   // Phong cảnh theo nơi ngắm (phố, núi, sa mạc, biển, tuyết) — tải ở đây để cả cảnh 3D lẫn nhãn/chạm dùng chung.
   const landscapePack = useMemo(() => resolveSkyLandscapeForSite(props.observer.siteId), [props.observer.siteId])
   const { texture: landscapeTex, loaded: landscapeLoaded } = useLandscapePanoramaTexture(landscapePack.path)
@@ -697,6 +719,11 @@ export function SkyPlanetariumScene(props: Props) {
   const [view, setView] = useState<SkyViewState>(DEFAULT_SKY_VIEW)
 
   const [fovDeg, setFovDeg] = useState(SKY_FOV_DEFAULT_DEG)
+
+  // "Giơ điện thoại lên trời" — chỉ hiện nút trên máy cảm ứng có cảm biến hướng (kiểm tra sau khi mount).
+  const [canPoint, setCanPoint] = useState(false)
+  useEffect(() => setCanPoint(deviceOrientationSupported()), [])
+  const pointing = useDeviceSkyPointing(setView)
 
   const discRef = useRef<HTMLDivElement>(null)
   const [aspect, setAspect] = useState(1)
@@ -784,11 +811,17 @@ export function SkyPlanetariumScene(props: Props) {
     // Tâm chòm sao — vùng chạm rộng, ưu tiên thấp (sao/hành tinh gần hơn sẽ thắng).
     for (const t of props.targets) {
       if (t.kind === 'body') continue
+      if (t.kind === 'deepsky') {
+        // Vật thể sâu chỉ chạm được khi lớp đang bật (hoặc chính nó đang được chọn).
+        if (!showDeepSky && t.id !== props.pinnedTargetId) continue
+        push({ id: t.id, dir: equatorialToSceneVector(t.raDeg, t.decDeg, props.observer), hitRadiusPx: 18, mag: 5 })
+        continue
+      }
       push({ id: t.id, dir: equatorialToSceneVector(t.raDeg, t.decDeg, props.observer), hitRadiusPx: 40, mag: 6 })
     }
 
     return out
-  }, [props.targets, props.observer, props.ephemerisBodies, catalogLabeled, sunSky, props.constellationTargetId])
+  }, [props.targets, props.observer, props.ephemerisBodies, catalogLabeled, sunSky, props.constellationTargetId, showDeepSky, props.pinnedTargetId])
 
 
 
@@ -969,6 +1002,27 @@ export function SkyPlanetariumScene(props: Props) {
         selected: false,
       })
     }
+    // Thiên hà, tinh vân, cụm sao (Messier): vật đang chọn luôn hiện; khi bật lớp thì hiện vật "đáng xem",
+    // phóng to (FOV < 40°) thì hiện tất cả.
+    for (const t of props.targets) {
+      if (t.kind !== 'deepsky') continue
+      const isActive = t.id === active
+      if (!isActive && !(showDeepSky && (fovDeg < 40 || isDeepSkyShowpiece(t)))) continue
+      const hor = equatorialToHorizontal(t.raDeg, t.decDeg, props.observer)
+      out.push({
+        id: `lbl-${t.id}`,
+        pickId: t.id,
+        text: t.nameVi,
+        dir: equatorialToSceneVector(t.raDeg, t.decDeg, props.observer),
+        emphasis: 'deepsky',
+        altDeg: hor.altDeg,
+        priority: isActive ? 260 : 60 + Math.max(0, 8 - (t.mag ?? 8)) * 6,
+        selected: isActive,
+        pinned: isActive,
+        forceShow: isActive,
+      })
+    }
+
     out.push({
       id: 'lbl-nadir',
       text: 'Thiên để',
@@ -1006,6 +1060,8 @@ export function SkyPlanetariumScene(props: Props) {
     props.targets,
     sunSky,
     showAllConstellations,
+    showDeepSky,
+    fovDeg,
   ])
 
   /**
@@ -1065,8 +1121,17 @@ export function SkyPlanetariumScene(props: Props) {
     dir: [number, number, number]
     sizePct: number
   } | null => {
-    const id = props.sceneHighlightId
+    const id =
+      props.sceneHighlightId ?? (isDeepSkyTargetId(props.pinnedTargetId) ? props.pinnedTargetId : null)
     if (!id || id.startsWith('constellation-')) return null
+
+    if (isDeepSkyTargetId(id)) {
+      const t = props.targets.find((x) => x.id === id)
+      if (!t) return null
+      const hor = equatorialToHorizontal(t.raDeg, t.decDeg, props.observer)
+      if (hor.altDeg <= 0 && viewNadirLookAmount(view) < 0.55) return null
+      return { dir: equatorialToSceneVector(t.raDeg, t.decDeg, props.observer), sizePct: 5 }
+    }
 
     const star = catalogLabeled.find(
       (s) => catalogEntryTargetId(s.id) === id || s.id === id,
@@ -1092,7 +1157,7 @@ export function SkyPlanetariumScene(props: Props) {
       }
     }
     return null
-  }, [catalogLabeled, props.sceneHighlightId, props.ephemerisBodies, props.observer, view])
+  }, [catalogLabeled, props.sceneHighlightId, props.pinnedTargetId, props.targets, props.ephemerisBodies, props.observer, view])
 
 
 
@@ -1219,6 +1284,38 @@ export function SkyPlanetariumScene(props: Props) {
           </div>
         ) : null}
 
+        {pointing.status !== 'off' ? (
+          <div className="pointer-events-none absolute inset-x-0 bottom-[11.5rem] z-30 flex justify-center px-3 sm:bottom-28">
+            <div
+              role="status"
+              className={`pointer-events-auto flex items-center gap-2 rounded-full border py-1.5 pl-3.5 pr-1.5 text-xs shadow-lg backdrop-blur-md ${
+                pointing.status === 'on'
+                  ? 'border-emerald-300/30 bg-emerald-950/80 text-emerald-50'
+                  : 'border-amber-300/30 bg-slate-950/85 text-amber-50'
+              }`}
+            >
+              <Smartphone className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              <span>
+                {pointing.status === 'on'
+                  ? 'Giơ máy lên trời — bầu trời xoay theo hướng camera'
+                  : pointing.status === 'denied'
+                    ? 'Chưa được phép đọc cảm biến hướng. Bật trong cài đặt trình duyệt rồi thử lại.'
+                    : pointing.status === 'no-compass'
+                      ? 'Máy này không có la bàn nên không biết hướng Bắc — kéo màn hình để xoay.'
+                      : 'Trình duyệt này không hỗ trợ cảm biến hướng.'}
+              </span>
+              <button
+                type="button"
+                onClick={pointing.stop}
+                className="rounded-full p-1 transition hover:bg-white/10"
+                aria-label="Tắt"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        ) : null}
+
         <div className="absolute right-2 top-1/2 z-30 flex -translate-y-1/2 flex-col items-center gap-1 rounded-2xl border border-white/10 bg-black/55 p-1 backdrop-blur-md sm:right-3">
           <button
             type="button"
@@ -1264,6 +1361,28 @@ export function SkyPlanetariumScene(props: Props) {
             title={showAllConstellations ? 'Ẩn các chòm sao khác' : 'Hiện mọi chòm sao'}
           >
             <Waypoints className="h-4 w-4" />
+          </button>
+          {canPoint ? (
+            <button
+              type="button"
+              onClick={() => void pointing.toggle()}
+              aria-pressed={pointing.status === 'on'}
+              className={`flex h-9 w-9 items-center justify-center rounded-xl transition hover:bg-white/10 ${pointing.status === 'on' ? 'bg-emerald-400/20 text-emerald-200' : 'text-slate-200'}`}
+              aria-label={pointing.status === 'on' ? 'Tắt chế độ giơ điện thoại' : 'Giơ điện thoại lên trời'}
+              title={pointing.status === 'on' ? 'Tắt chế độ giơ điện thoại' : 'Giơ điện thoại lên trời'}
+            >
+              <Smartphone className="h-4 w-4" />
+            </button>
+          ) : null}
+          <button
+            type="button"
+            onClick={toggleShowDeepSky}
+            aria-pressed={showDeepSky}
+            className={`flex h-9 w-9 items-center justify-center rounded-xl transition hover:bg-white/10 ${showDeepSky ? 'bg-violet-400/20 text-violet-200' : 'text-slate-200'}`}
+            aria-label={showDeepSky ? 'Ẩn thiên hà & tinh vân' : 'Hiện thiên hà & tinh vân (Messier)'}
+            title={showDeepSky ? 'Ẩn thiên hà & tinh vân' : 'Hiện thiên hà & tinh vân (Messier)'}
+          >
+            <Orbit className="h-4 w-4" />
           </button>
           <div className="relative">
             <button

@@ -8,6 +8,7 @@ import {
   equatorialToHorizontal,
   foldVi,
   isFeaturedConstellation,
+  isDeepSkyShowpiece,
   skyTargetDisplayNames,
   type SkyEphemerisBody,
   type SkyExploreTarget,
@@ -21,6 +22,8 @@ type Props = {
   onClose: () => void
   constellationTargets: SkyExploreTarget[]
   bodyTargets: SkyExploreTarget[]
+  /** 110 vật thể Messier. */
+  deepSkyTargets?: SkyExploreTarget[]
   activeId: string
   observer: SkyObserver
   ephemerisBodies: SkyEphemerisBody[]
@@ -58,6 +61,7 @@ export function ExploreSkyCatalogSheet({
   onClose,
   constellationTargets,
   bodyTargets,
+  deepSkyTargets = [],
   activeId,
   observer,
   ephemerisBodies,
@@ -94,6 +98,18 @@ export function ExploreSkyCatalogSheet({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, bodyTargets, ephemerisBodies, minuteKey, observer.latDeg, observer.lonDeg])
 
+  const [allDeepSky, setAllDeepSky] = useState(false)
+  const deepSky = useMemo(() => {
+    if (!open) return []
+    return deepSkyTargets.map((t) => ({
+      t,
+      names: skyTargetDisplayNames(t),
+      alt: altitudeOf(t.raDeg, t.decDeg, observer),
+      showpiece: isDeepSkyShowpiece(t),
+    }))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, deepSkyTargets, minuteKey, observer.latDeg, observer.lonDeg])
+
   const night = computeSunSkyState(observer).altDeg < -6
   const q = foldVi(query.trim())
 
@@ -113,13 +129,28 @@ export function ExploreSkyCatalogSheet({
   }, [rows, q, filter])
 
   const bodyList = q ? bodies.filter((b) => b.names.search.includes(q)) : bodies
+  const deepSkyList = useMemo(() => {
+    const qm = q.replace(/\s+/g, '')
+    const out = q
+      ? deepSky.filter((d) => d.names.search.includes(q) || d.t.id === `dso-${qm}`)
+      : allDeepSky
+        ? deepSky
+        : deepSky.filter((d) => d.showpiece)
+    // Đang ở trên trời trước, rồi sáng trước.
+    return [...out].sort((a, b) => {
+      const av = a.alt > 10 ? 1 : 0
+      const bv = b.alt > 10 ? 1 : 0
+      if (av !== bv) return bv - av
+      return (a.t.mag ?? 99) - (b.t.mag ?? 99)
+    })
+  }, [deepSky, q, allDeepSky])
 
   return (
     <SkyHudSheet
       open={open}
       onClose={onClose}
       subtitle="Danh mục"
-      title="Chòm sao & hành tinh"
+      title="Chòm sao, hành tinh & thiên hà"
       maxHeightClass="max-h-[min(52vh,440px)]"
     >
       <div className="space-y-3">
@@ -128,7 +159,7 @@ export function ExploreSkyCatalogSheet({
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm: Lạp Hộ, Orion, sao Hỏa…"
+            placeholder="Tìm: Lạp Hộ, sao Hỏa, Tiên Nữ, M42…"
             aria-label="Tìm chòm sao hoặc hành tinh"
             className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2 pl-8 pr-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-sky-400/40"
           />
@@ -252,6 +283,50 @@ export function ExploreSkyCatalogSheet({
             </p>
           )}
         </section>
+
+        {deepSkyList.length ? (
+          <section>
+            <div className="mb-1.5 flex items-center justify-between gap-2 px-1">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-violet-300/80">
+                Thiên hà, tinh vân & cụm sao (Messier)
+              </p>
+              {!q ? (
+                <button
+                  type="button"
+                  onClick={() => setAllDeepSky((v) => !v)}
+                  className="rounded-full px-2 py-0.5 text-[10px] font-medium text-slate-400 transition hover:bg-white/[0.06] hover:text-slate-200"
+                >
+                  {allDeepSky ? 'Chỉ vật nổi bật' : `Xem cả ${deepSky.length}`}
+                </button>
+              ) : null}
+            </div>
+            <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+              {deepSkyList.map(({ t, names, alt }) => {
+                const active = t.id === activeId
+                return (
+                  <li key={t.id}>
+                    <button
+                      type="button"
+                      onClick={() => onSelect(t.id)}
+                      aria-current={active ? 'true' : undefined}
+                      className={`flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-left transition ${
+                        active ? 'bg-violet-500/20 ring-1 ring-violet-400/40' : 'hover:bg-white/[0.06]'
+                      }`}
+                    >
+                      <span className="min-w-0">
+                        <span className="block truncate text-[13px] font-medium text-slate-100">{names.primary}</span>
+                        <span className="block truncate text-[10px] text-slate-500">
+                          M{t.deepSky?.messier} · {t.deepSky?.typeVi} · cấp {t.mag?.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}
+                        </span>
+                      </span>
+                      <AltBadge alt={alt} />
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        ) : null}
       </div>
     </SkyHudSheet>
   )

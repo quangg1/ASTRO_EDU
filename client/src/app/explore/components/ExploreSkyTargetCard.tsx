@@ -9,6 +9,9 @@ import {
   type SkyExploreTarget,
   type SkyObserver,
   formatSkyClockVi,
+  DEEP_SKY_EQUIPMENT_VI,
+  deepSkyEquipmentFor,
+  formatLightYearsVi,
 } from '@/features/explore/public'
 import type { SkyTargetVisibilityInfo } from '../hooks/useSkyTargetVisibility'
 import type { HighlightedStarInfo } from '../hooks/useHighlightedStar'
@@ -71,6 +74,8 @@ export function ExploreSkyTargetCard({
       ? target.zodiac
         ? 'Chòm sao hoàng đạo'
         : 'Chòm sao'
+      : target?.kind === 'deepsky' && target.deepSky
+        ? target.deepSky.typeVi
       : target?.kind === 'body'
         ? targetId === 'planet-moon'
           ? 'Vệ tinh'
@@ -219,6 +224,21 @@ export function ExploreSkyTargetCard({
                   Xem bầu trời lúc 21:00 tối nay
                 </button>
               </div>
+            </div>
+          ) : null}
+
+          {target?.deepSky ? (
+            <div className="mx-3.5 mt-2.5 rounded-xl border border-violet-300/20 bg-violet-500/[0.07] px-2.5 py-2 text-[11px] leading-relaxed text-violet-50/90">
+              <p className="flex flex-wrap gap-x-2 gap-y-0.5 text-violet-100">
+                <span>Cấp sáng {target.mag?.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}</span>
+                <span aria-hidden>·</span>
+                <span>Cần: {DEEP_SKY_EQUIPMENT_VI[deepSkyEquipmentFor(target.mag ?? 99, observer.bortle)]}</span>
+                <span aria-hidden>·</span>
+                <span>{formatLightYearsVi(target.deepSky.distLy)}</span>
+              </p>
+              {target.museumBlurbVi ? (
+                <p className="mt-1 text-violet-50/75">{firstSentence(target.museumBlurbVi)}</p>
+              ) : null}
             </div>
           ) : null}
 

@@ -12,6 +12,7 @@ import {
   getHipCatalogIndexSync,
   preloadHipCatalogIndex,
   type HipCatalogEntry,
+  getDeepSkyTargets,
 } from '@/features/explore/public'
 
 function mergeSkyTargets(
@@ -23,7 +24,7 @@ function mergeSkyTargets(
     western.length > 0
       ? western
       : base.filter((t) => t.kind === 'constellation')
-  return [...constellations, ...bodies]
+  return [...constellations, ...bodies, ...getDeepSkyTargets()]
 }
 
 export function useExploreSkyCatalog(skyActiveTargetId: string) {
@@ -96,12 +97,14 @@ export function useExploreSkyCatalog(skyActiveTargetId: string) {
   )
 
   const bodyTargets = useMemo(() => skyTargets.filter((t) => t.kind === 'body'), [skyTargets])
+  const deepSkyTargets = useMemo(() => skyTargets.filter((t) => t.kind === 'deepsky'), [skyTargets])
 
   return {
     skyTargets,
     activeSkyTarget,
     constellationTargets,
     bodyTargets,
+    deepSkyTargets,
     skyDataSource: dataSource,
     westernCultureReady: cultureReady,
     westernCultureFailed: cultureFailed,

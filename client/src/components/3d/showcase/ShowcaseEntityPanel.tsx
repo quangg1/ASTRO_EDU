@@ -108,6 +108,7 @@ export function ShowcaseEntityPanel({
   learningStepsSlot,
   conceptChipsSlot,
   crossViewSlot,
+  liveSlot,
   relatedSlot,
   anchorsSlot,
   anchorCount = 0,
@@ -135,6 +136,8 @@ export function ShowcaseEntityPanel({
   conceptChipsSlot?: ReactNode
   /** Explore: chuyển sang La bàn chòm sao / hệ Mặt Trời. */
   crossViewSlot?: ReactNode
+  /** Explore: số liệu trực tiếp (khoảng cách tới Trái Đất…) + công cụ so sánh kích thước. */
+  liveSlot?: ReactNode
   /** Explore: "Liên quan" từ đồ thị tri thức (bài học, khái niệm, thiên thể lân cận). */
   relatedSlot?: ReactNode
   /** Explore: danh sách địa danh bề mặt (tab riêng). */
@@ -302,6 +305,7 @@ export function ShowcaseEntityPanel({
       <section className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-4" role="tabpanel">
         {safeTab === 'overview' ? (
           <>
+            {liveSlot ? <div>{liveSlot}</div> : null}
             {learningStepsSlot ? <div>{learningStepsSlot}</div> : null}
             {description ? <p className="text-[15px] leading-[1.7] text-ds-text/85">{description}</p> : null}
             {overviewBlocks.length ? (

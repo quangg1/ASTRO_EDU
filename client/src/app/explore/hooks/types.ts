@@ -59,6 +59,7 @@ export type ExploreSkySlice = {
   activeSkyTarget: SkyExploreTarget | null
   constellationTargets: SkyExploreTarget[]
   bodyTargets: SkyExploreTarget[]
+  deepSkyTargets: SkyExploreTarget[]
   skyDataSource: 'api' | 'bundled' | 'loading'
   westernCultureReady: boolean
   westernCultureFailed: boolean

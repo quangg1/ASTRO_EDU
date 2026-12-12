@@ -8,7 +8,7 @@ export type SkyLabel = {
   id: string
   text: string
   dir: [number, number, number]
-  emphasis?: 'star' | 'body' | 'cardinal' | 'constellation'
+  emphasis?: 'star' | 'body' | 'cardinal' | 'constellation' | 'deepsky'
   selected?: boolean
   /** Luôn hiện nhãn (vd. sao thuộc chòm sao đang chọn) — bỏ lọc độ sáng / chồng lấn. */
   forceShow?: boolean
@@ -65,6 +65,36 @@ export function SkyLabelsOverlay({
         const fade = isCardinal
           ? 0.95
           : (nearHorizon && lb.altDeg != null ? Math.max(0.15, lb.altDeg / 12) : 1) * belowFade * vis
+        if (lb.emphasis === 'deepsky') {
+          // Vật thể sâu không có chấm sao riêng → vẽ vòng tròn đánh dấu ngay tại vị trí, tên nằm bên phải.
+          return (
+            <span
+              key={lb.id}
+              role={lb.pickId ? 'button' : undefined}
+              tabIndex={lb.pickId ? -1 : undefined}
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={lb.pickId && onPick ? () => onPick(lb.pickId!) : undefined}
+              className="pointer-events-auto absolute flex cursor-pointer select-none items-center hover:brightness-125"
+              style={{
+                left: `${p.leftPct}%`,
+                top: `${p.topPct}%`,
+                opacity: Math.max(fade, selected ? 0.9 : 0),
+                zIndex: selected ? 22 : 15,
+                transform: 'translate(-7px, -50%)',
+              }}
+            >
+              <span
+                aria-hidden
+                className={`h-3.5 w-3.5 shrink-0 rounded-full border ${selected ? 'border-violet-200 bg-violet-300/25' : 'border-dashed border-violet-300/80'}`}
+              />
+              <span
+                className={`ml-1.5 whitespace-nowrap drop-shadow-[0_1px_4px_rgba(0,0,0,1)] ${selected ? 'text-[11px] font-semibold text-violet-50' : 'text-[10px] font-medium text-violet-200/90'}`}
+              >
+                {lb.text}
+              </span>
+            </span>
+          )
+        }
         return (
           <span
             key={lb.id}

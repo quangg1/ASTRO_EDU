@@ -1,11 +1,12 @@
 import type { ShowcasePanelConfigDTO } from '@/features/content3d/showcase/public'
 import { getConstellationNameVi } from '../data/constellationGuideVi'
+import type { DeepSkyInfo } from './deepSky'
 
 /** Explore hub: solar 3D entities vs sky dome targets share `entityId` where possible. */
 
 export type ExploreView = 'solar' | 'sky'
 
-export type ExploreTargetKind = 'body' | 'constellation' | 'star'
+export type ExploreTargetKind = 'body' | 'constellation' | 'star' | 'deepsky'
 
 export type SkyStarNode = {
   id: string
@@ -33,6 +34,8 @@ export type SkyExploreTarget = {
   /** CMS copy — panel học tập la bàn chòm sao (Studio → Sky Targets). */
   museumBlurbVi?: string
   panelConfig?: ShowcasePanelConfigDTO
+  /** Vật thể Messier (kind 'deepsky'). */
+  deepSky?: DeepSkyInfo
 }
 
 export function parseExploreView(raw: string | null | undefined): ExploreView {
@@ -45,7 +48,8 @@ export function isConstellationTargetId(id: string): boolean {
 }
 
 export function isSkyOnlyTarget(id: string): boolean {
-  return isConstellationTargetId(id) || String(id || '').trim().startsWith('star-hip-')
+  const t = String(id || '').trim()
+  return isConstellationTargetId(t) || t.startsWith('star-hip-') || t.startsWith('dso-')
 }
 
 export function resolveSolarEntityIdForTarget(target: SkyExploreTarget | null): string | null {
