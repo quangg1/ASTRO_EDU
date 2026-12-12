@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { BookMarked, Clapperboard, HelpCircle, LayoutGrid, Telescope, X } from 'lucide-react'
+import { BookMarked, Clapperboard, HelpCircle, LayoutGrid, Telescope, X, ZoomOut } from 'lucide-react'
 import { RelatedRail, urnOf } from '@/features/graph/public'
 import { AnchorList } from '@/features/anchors/public'
 import { FEATURE_COURSES } from '@/lib/featureFlags'
@@ -19,6 +19,7 @@ import type { ExplorePageModel } from '../hooks/useExplorePage'
 import { useExplorePanelLearning } from '../hooks/useExplorePanelLearning'
 import { ExploreShowcaseMenu } from './ExploreShowcaseMenu'
 import { ExploreViewToggle } from './ExploreViewToggle'
+import { ExploreSolarOverviewPanel } from './ExploreSolarOverviewPanel'
 import { isSkyOnlyTarget, mergeExplorePreservedParams, completeStoryTour } from '@/features/explore/public'
 import { ExploreBridgeQuiz } from './ExploreBridgeQuiz'
 import { ExploreLearningSteps } from './ExploreLearningSteps'
@@ -86,6 +87,8 @@ type Props = Pick<
   | 'surfaceAnchorList'
   | 'selectedSurfaceAnchorId'
   | 'selectSurfaceAnchor'
+  | 'solarOverviewActive'
+  | 'openSolarOverview'
 > & {
   tourOpen: boolean
   onOpenTour?: () => void
@@ -147,6 +150,8 @@ export function ExploreShowcaseOverlay(props: Props) {
     surfaceAnchorList,
     selectedSurfaceAnchorId,
     selectSurfaceAnchor,
+    solarOverviewActive,
+    openSolarOverview,
   } = props
   /** Danh sách địa danh chỉ hợp lệ khi đúng thiên thể đang focus (lúc đổi thiên thể list cũ còn trễ). */
   const bodyAnchors = surfaceAnchorList[0]?.bodyId === showcaseActiveItemId ? surfaceAnchorList : []
@@ -306,6 +311,28 @@ export function ExploreShowcaseOverlay(props: Props) {
     [router, searchParams],
   )
 
+  /** Khoảng cách quỹ đạo trong cảnh theo tỉ lệ AU thật chỉ khi catalog có quỹ đạo `planet-*` (xem ShowcaseScene). */
+  const overviewDistancesToScale = useMemo(
+    () => visibleOrbitEntities.some((e) => String(e.id || '').startsWith('planet-')),
+    [visibleOrbitEntities],
+  )
+
+  // Phím tắt O: Toàn cảnh Hệ Mặt Trời (bỏ qua khi đang gõ chữ / có phím bổ trợ / đang chạy story tour).
+  const storyTourRunning = Boolean(activeStoryId)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'o' && e.key !== 'O') return
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return
+      const t = e.target as HTMLElement | null
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return
+      if (storyTourRunning) return
+      e.preventDefault()
+      openSolarOverview()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [openSolarOverview, storyTourRunning])
+
   const handleStoryPickerUnlock = useCallback(
     async (unlockEntityId: string) => {
       const res = await unlockStory(unlockEntityId)
@@ -327,19 +354,35 @@ export function ExploreShowcaseOverlay(props: Props) {
         }`}
       >
         <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-2 px-3 py-2 text-[11px] sm:px-4">
-          <ExploreViewToggle
-            exploreView={exploreView}
-            onSelectView={(v) =>
-              navigateExploreView(
-                v,
-                v === 'sky'
-                  ? isSkyOnlyTarget(showcaseActiveItemId)
-                    ? 'constellation-western-orion'
-                    : showcaseActiveItemId
-                  : skyActiveTargetId,
-              )
-            }
-          />
+          <div className="flex shrink-0 items-center gap-1.5">
+            <ExploreViewToggle
+              exploreView={exploreView}
+              onSelectView={(v) =>
+                navigateExploreView(
+                  v,
+                  v === 'sky'
+                    ? isSkyOnlyTarget(showcaseActiveItemId) || solarOverviewActive
+                      ? skyActiveTargetId
+                      : showcaseActiveItemId
+                    : skyActiveTargetId,
+                )
+              }
+            />
+            <button
+              type="button"
+              data-explore-tour="explore-overview-btn"
+              onClick={openSolarOverview}
+              disabled={storyTourRunning}
+              aria-pressed={solarOverviewActive}
+              title="Toàn cảnh Hệ Mặt Trời — thấy cả 8 hành tinh (phím O)"
+              className={`${HUD_BTN} disabled:opacity-40 ${
+                solarOverviewActive ? '!border-amber-300/45 !bg-amber-400/15 !text-amber-50' : ''
+              }`}
+            >
+              <ZoomOut className="h-3.5 w-3.5 text-amber-300" aria-hidden />
+              <span className="hidden sm:inline">Toàn cảnh</span>
+            </button>
+          </div>
           <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none]">
             {(user || effectiveLessonLinks.length > 0) && (
               <div
@@ -441,68 +484,75 @@ export function ExploreShowcaseOverlay(props: Props) {
               exploreHref={`/explore?view=solar&entity=${encodeURIComponent(showcaseActiveItemId)}`}
             />
           ) : null}
-          <ShowcaseEntityPanel
-            item={activeResolved}
-            orbit={activeOrbitEntity}
-            museumLabelVi={museumLabelVi}
-            conceptChips={effectiveConceptCards}
-            learningLinks={effectiveLessonLinks}
-            courseLessonLinks={FEATURE_COURSES ? courseLessonLinks : []}
-            panelConfig={effectivePanelConfig ?? undefined}
-            gamification={enrichedGamification}
-            hasDeepHistory={Boolean(activeResolved && activeEntityHasDeepHistory)}
-            onOpenDeepHistory={
-              activeResolved && activeEntityHasDeepHistory
-                ? () => openPlanetHistory(activeResolved.id)
-                : undefined
-            }
-            hostPlanetName={hostPlanetName}
-            satelliteChildren={satelliteChildren}
-            activeEntityId={showcaseActiveItemId}
-            onSelectSatellite={(entityId) => onMenuSelect(entityId, 'panel-satellite', false)}
-            anchorsSlot={
-              bodyAnchors.length > 0 ? (
-                <AnchorList anchors={bodyAnchors} activeId={selectedSurfaceAnchorId} onSelect={selectSurfaceAnchor} />
-              ) : null
-            }
-            anchorCount={bodyAnchors.length}
-            preferredTab={selectedSurfaceAnchorId ? 'anchors' : null}
-            hideBelowLg={Boolean(selectedSurfaceAnchorId)}
-            crossViewSlot={
-              activeResolved && !isSkyOnlyTarget(showcaseActiveItemId) ? (
-                <button
-                  type="button"
-                  onClick={() => openSkyForEntity(showcaseActiveItemId)}
-                  className="group flex w-full items-center gap-3 rounded-xl border border-violet-400/25 bg-violet-500/[0.08] px-3.5 py-3 text-left text-[13.5px] text-violet-100 transition hover:border-violet-300/45 hover:bg-violet-500/15"
-                >
-                  <Telescope className="h-5 w-5 shrink-0 text-violet-300" aria-hidden />
-                  <span className="flex-1">Xem trên bầu trời đêm (La bàn chòm sao)</span>
-                  <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-                </button>
-              ) : null
-            }
-            learningStepsSlot={
-              <ExploreLearningSteps
-                steps={panelLearning.steps}
-                onStepAction={panelLearning.onStepAction}
-                loggedIn={Boolean(user)}
-              />
-            }
-            relatedSlot={
-              activeResolved ? (
-                <RelatedRail urn={urnOf('entity', showcaseActiveItemId)} variant="panel" exclude={['path', 'anchor']} />
-              ) : null
-            }
-            conceptChipsSlot={
-              <ExploreConceptChips
-                chips={panelLearning.chipViews}
-                loading={panelLearning.conceptsLoading}
-                quizLoadingId={panelLearning.conceptQuizLoadingId}
-                loggedIn={Boolean(user)}
-                onChipClick={panelLearning.onConceptChipClick}
-              />
-            }
-          />
+          {solarOverviewActive ? (
+            <ExploreSolarOverviewPanel
+              distancesToScale={overviewDistancesToScale}
+              onSelectPlanet={(entityId) => onMenuSelect(entityId, 'overview-panel', true)}
+            />
+          ) : (
+            <ShowcaseEntityPanel
+              item={activeResolved}
+              orbit={activeOrbitEntity}
+              museumLabelVi={museumLabelVi}
+              conceptChips={effectiveConceptCards}
+              learningLinks={effectiveLessonLinks}
+              courseLessonLinks={FEATURE_COURSES ? courseLessonLinks : []}
+              panelConfig={effectivePanelConfig ?? undefined}
+              gamification={enrichedGamification}
+              hasDeepHistory={Boolean(activeResolved && activeEntityHasDeepHistory)}
+              onOpenDeepHistory={
+                activeResolved && activeEntityHasDeepHistory
+                  ? () => openPlanetHistory(activeResolved.id)
+                  : undefined
+              }
+              hostPlanetName={hostPlanetName}
+              satelliteChildren={satelliteChildren}
+              activeEntityId={showcaseActiveItemId}
+              onSelectSatellite={(entityId) => onMenuSelect(entityId, 'panel-satellite', false)}
+              anchorsSlot={
+                bodyAnchors.length > 0 ? (
+                  <AnchorList anchors={bodyAnchors} activeId={selectedSurfaceAnchorId} onSelect={selectSurfaceAnchor} />
+                ) : null
+              }
+              anchorCount={bodyAnchors.length}
+              preferredTab={selectedSurfaceAnchorId ? 'anchors' : null}
+              hideBelowLg={Boolean(selectedSurfaceAnchorId)}
+              crossViewSlot={
+                activeResolved && !isSkyOnlyTarget(showcaseActiveItemId) ? (
+                  <button
+                    type="button"
+                    onClick={() => openSkyForEntity(showcaseActiveItemId)}
+                    className="group flex w-full items-center gap-3 rounded-xl border border-violet-400/25 bg-violet-500/[0.08] px-3.5 py-3 text-left text-[13.5px] text-violet-100 transition hover:border-violet-300/45 hover:bg-violet-500/15"
+                  >
+                    <Telescope className="h-5 w-5 shrink-0 text-violet-300" aria-hidden />
+                    <span className="flex-1">Xem trên bầu trời đêm (La bàn chòm sao)</span>
+                    <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+                  </button>
+                ) : null
+              }
+              learningStepsSlot={
+                <ExploreLearningSteps
+                  steps={panelLearning.steps}
+                  onStepAction={panelLearning.onStepAction}
+                  loggedIn={Boolean(user)}
+                />
+              }
+              relatedSlot={
+                activeResolved ? (
+                  <RelatedRail urn={urnOf('entity', showcaseActiveItemId)} variant="panel" exclude={['path', 'anchor']} />
+                ) : null
+              }
+              conceptChipsSlot={
+                <ExploreConceptChips
+                  chips={panelLearning.chipViews}
+                  loading={panelLearning.conceptsLoading}
+                  quizLoadingId={panelLearning.conceptQuizLoadingId}
+                  loggedIn={Boolean(user)}
+                  onChipClick={panelLearning.onConceptChipClick}
+                />
+              }
+            />
+          )}
         </>
       ) : null}
 

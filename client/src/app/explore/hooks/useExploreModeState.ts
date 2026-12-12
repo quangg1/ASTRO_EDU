@@ -2,7 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { parseExploreView, buildExploreHref, mergeExplorePreservedParams, normalizeSkyTargetId } from '@/features/explore/public'
+import {
+  parseExploreView,
+  buildExploreHref,
+  mergeExplorePreservedParams,
+  normalizeSkyTargetId,
+  EXPLORE_SOLAR_OVERVIEW_ENTITY_ID,
+  isSolarOverviewEntityId,
+} from '@/features/explore/public'
 import { useShowcaseStore } from '@/features/content3d/showcase/public'
 import { DEFAULT_WESTERN_SKY_TARGET_ID } from '@/features/explore/public'
 import type { ExploreSceneMode } from './types'
@@ -44,7 +51,14 @@ export function useExploreModeState() {
     return normalizeSkyTargetId(searchParams.get('target'))
   }, [searchParams, exploreView])
 
-  const entityFromUrl = useMemo(() => searchParams.get('entity')?.trim() || null, [searchParams])
+  const entityFromUrl = useMemo(() => {
+    const e = searchParams.get('entity')?.trim() || null
+    // Chuẩn hoá biến thể chữ hoa (`?entity=Overview`) về mã toàn cảnh chuẩn.
+    return e && isSolarOverviewEntityId(e) ? EXPLORE_SOLAR_OVERVIEW_ENTITY_ID : e
+  }, [searchParams])
+
+  /** Mở trang thẳng vào Toàn cảnh (reload / link chia sẻ): khởi tạo state đúng ngay khung đầu, khỏi bay qua Trái Đất. */
+  const openedInOverview = exploreView === 'solar' && isSolarOverviewEntityId(searchParams.get('entity'))
 
   /**
    * Chế độ Earth cũ (`?stage=` → ExploreEarthOverlay) đã gộp vào Lịch sử sâu Trái Đất:
@@ -53,11 +67,15 @@ export function useExploreModeState() {
    */
   const [earthHistoryOpen, setEarthHistoryOpen] = useState(false)
   const [showcaseMenuOpen, setShowcaseMenuOpen] = useState(false)
-  const [showcaseActiveItemId, setShowcaseActiveItemId] = useState('planet-earth')
+  const [showcaseActiveItemId, setShowcaseActiveItemId] = useState(() =>
+    openedInOverview ? EXPLORE_SOLAR_OVERVIEW_ENTITY_ID : 'planet-earth',
+  )
   const [skyActiveTargetId, setSkyActiveTargetId] = useState(DEFAULT_SKY_TARGET)
   /** Sao/hành tinh chọn tạm trên canvas — không thay chòm đang ghim từ HUD. */
   const [skySceneHighlightId, setSkySceneHighlightId] = useState<string | null>(null)
-  const [selectedSolarPlanetIndex, setSelectedSolarPlanetIndex] = useState<number | null>(2)
+  const [selectedSolarPlanetIndex, setSelectedSolarPlanetIndex] = useState<number | null>(() =>
+    openedInOverview ? null : 2,
+  )
 
   /** `?stage=` (link cũ, agent tool, bài học) → mở Lịch sử sâu Trái Đất tại mốc gần nhất. */
   const legacyStageRedirect =
@@ -125,6 +143,10 @@ export function useExploreModeState() {
 
   const activeTargetId = exploreView === 'sky' ? skyActiveTargetId : showcaseActiveItemId
 
+  /** Toàn cảnh Hệ Mặt Trời (`?entity=overview`): cảnh không focus thiên thể, panel trái hiện tổng quan. */
+  const solarOverviewActive =
+    exploreView === 'solar' && !planetHistoryOpen && isSolarOverviewEntityId(showcaseActiveItemId)
+
   const openPlanetHistory = useCallback(
     (entityId: string, focus?: { beatId?: number; pinId?: string }) => {
       const id = String(entityId || '').trim()
@@ -191,6 +213,7 @@ export function useExploreModeState() {
     selectedSolarPlanetIndex,
     setSelectedSolarPlanetIndex,
     sceneMode,
+    solarOverviewActive,
     openPlanetHistory,
     closePlanetHistory,
   }

@@ -39,6 +39,9 @@ type ShowcaseStoreState = {
   /** Entity ids hiện trong story tour — tạm hiện quỹ đạo dù chưa unlock orbit. */
   storyTourAllowOrbitIds: string[]
   setStoryTourAllowOrbitIds: (ids: string[]) => void
+  /** Tăng mỗi lần yêu cầu khung lại Toàn cảnh Hệ Mặt Trời (bấm "Toàn cảnh" / phím O khi đang ở toàn cảnh). */
+  overviewReframeKey: number
+  requestOverviewReframe: () => void
 }
 
 export const useShowcaseStore = create<ShowcaseStoreState>((set) => ({
@@ -62,4 +65,7 @@ export const useShowcaseStore = create<ShowcaseStoreState>((set) => ({
   setStoryTourStepKey: (k) => set({ storyTourStepKey: k }),
   storyTourAllowOrbitIds: [],
   setStoryTourAllowOrbitIds: (ids) => set({ storyTourAllowOrbitIds: ids }),
+  overviewReframeKey: 0,
+  requestOverviewReframe: () =>
+    set((s) => ({ overviewReframeKey: s.overviewReframeKey + 1, showcaseCameraUserOverride: false })),
 }))

@@ -5,6 +5,7 @@ import { planetsData } from '@/features/content3d/showcase/public'
 import { getNasaCatalogItemById } from '@/features/content3d/showcase/public'
 import { resolvePlanetAccent, useShowcaseStore } from '@/features/content3d/showcase/public'
 import { trackLearningPathBehavior } from '@/features/learning-path/public'
+import { EXPLORE_SOLAR_OVERVIEW_ENTITY_ID, isSolarOverviewEntityId } from '@/features/explore/public'
 import type { ShowcaseCameraSpherical } from '@/components/3d/showcase/ShowcaseCameraManager'
 import type { ResolvedNasaCatalogItem } from '@/features/content3d/showcase/public'
 import type { ReadonlyURLSearchParams } from 'next/navigation'
@@ -147,6 +148,35 @@ export function useExploreShowcaseNav({
     ],
   )
 
+  /**
+   * Toàn cảnh Hệ Mặt Trời: bỏ focus thiên thể (cảnh tự bay camera ra khung cả 8 quỹ đạo).
+   * Thoát bằng cách chọn một thiên thể bất kỳ (nhãn / thân hành tinh, Danh mục, panel tổng quan).
+   */
+  const openSolarOverview = useCallback(() => {
+    if (useShowcaseStore.getState().storyTourActive) return
+    if (isSolarOverviewEntityId(showcaseActiveItemId) && !planetHistoryOpen) {
+      // Đang ở toàn cảnh (có thể đã xoay / zoom) → chỉ bay lại khung chuẩn.
+      useShowcaseStore.getState().requestOverviewReframe()
+      return
+    }
+    setEarthHistoryOpen(false)
+    if (planetHistoryOpen) closePlanetHistory()
+    setShowcaseActiveItemId(EXPLORE_SOLAR_OVERVIEW_ENTITY_ID)
+    activeEntityUrlRef.current = EXPLORE_SOLAR_OVERVIEW_ENTITY_ID
+    setSelectedSolarPlanetIndex(null)
+    syncShowcaseEntityUrl(EXPLORE_SOLAR_OVERVIEW_ENTITY_ID)
+    pushBridgeDebug('open solar overview')
+  }, [
+    showcaseActiveItemId,
+    setEarthHistoryOpen,
+    planetHistoryOpen,
+    closePlanetHistory,
+    setShowcaseActiveItemId,
+    setSelectedSolarPlanetIndex,
+    syncShowcaseEntityUrl,
+    pushBridgeDebug,
+  ])
+
   const handleShowcaseCameraSettled = useCallback(
     (sph: ShowcaseCameraSpherical) => {
       if (useShowcaseStore.getState().storyTourActive) return
@@ -202,6 +232,8 @@ export function useExploreShowcaseNav({
       next.set('entity', showcaseActiveItemId)
       const item = getNasaCatalogItemById(showcaseActiveItemId)
       if (item?.group) next.set('group', item.group)
+      // Toàn cảnh không thuộc nhóm danh mục nào — bỏ `group` của thiên thể trước.
+      else if (isSolarOverviewEntityId(showcaseActiveItemId)) next.delete('group')
     }
     next.delete('stage')
     next.delete('target')
@@ -220,5 +252,6 @@ export function useExploreShowcaseNav({
     syncSelectedPlanetFromItem,
     handleShowcaseEntityClicked,
     handleShowcaseCameraSettled,
+    openSolarOverview,
   }
 }

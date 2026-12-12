@@ -30,6 +30,12 @@ const EXPLORE_ICON_SCALE_MAX = 2.6
 /** Chấm planet xa khi focus hệ — cố định nhỏ, không phóng theo camera. */
 const DISTANT_PLANET_ICON_MIN = 0.045
 const DISTANT_PLANET_ICON_MAX = 0.14
+/**
+ * Toàn cảnh Hệ Mặt Trời: chấm hành tinh giữ cỡ ~7 px trên màn hình ở mọi khoảng cách (không bị kẹp
+ * EXPLORE_ICON_SCALE_MAX — camera ở xa vài trăm đơn vị thì chấm thường chỉ còn 1–2 px, khó bấm).
+ */
+const OVERVIEW_ICON_ANGULAR_SCALE = 0.011
+const OVERVIEW_ICON_SCALE_MAX = 80
 
 type PlanetLabelCollisionEntry = {
   x: number
@@ -144,6 +150,8 @@ export function PlanetLabel({
   position: labelPosition,
   /** HUD kiểu NASA Eyes — chữ HOA, viền, tương phản cao. */
   nasaHud = false,
+  /** Đặt nhãn cách điểm neo N px sang phải, canh giữa theo chiều dọc (neo đặt ở tâm chấm hành tinh). */
+  hudOffsetPx,
   onSelect,
 }: {
   name: string
@@ -157,6 +165,7 @@ export function PlanetLabel({
   /** Vị tré local; mặc định cạnh tâm cầu. */
   position?: [number, number, number]
   nasaHud?: boolean
+  hudOffsetPx?: number
   onSelect?: () => void
 }) {
   if (!visible) return null
@@ -240,6 +249,7 @@ export function PlanetLabel({
           className={nasaHud ? nasaCls : defaultCls}
           style={{
             opacity: 1,
+            transform: hudOffsetPx != null ? `translate(${hudOffsetPx}px, -50%)` : undefined,
             textShadow: nasaHud
               ? '0 0 10px rgba(0,0,0,1), 0 0 18px rgba(0,0,0,0.92), 0 0 30px rgba(0,0,0,0.7)'
               : compact
@@ -585,6 +595,8 @@ export function Planet({
   forceFullBody = false,
   /** Hệ số nhỏ hơn cho chấm planet xa (NASA Eyes). */
   distantIconScale = 0.42,
+  /** Toàn cảnh Hệ Mặt Trời: nhãn không mờ theo khoảng cách, chấm giữ cỡ cố định trên màn hình. */
+  overviewHud = false,
   onHoverChange,
   showcaseOrbitEntity = null,
   surfaceSlot,
@@ -608,6 +620,7 @@ export function Planet({
   forceIconMode?: boolean
   forceFullBody?: boolean
   distantIconScale?: number
+  overviewHud?: boolean
   onHoverChange?: (hovered: boolean) => void
   /** Merge orbit entity (planet-*) — khi có diffuse/normal/spec/cloud từ Studio thì thay texture `planetsData`. */
   showcaseOrbitEntity?: ShowcaseOrbitEntity | null
@@ -696,10 +709,9 @@ export function Planet({
             DISTANT_PLANET_ICON_MIN,
             DISTANT_PLANET_ICON_MAX,
           )
-        : THREE.MathUtils.clamp(
-            dCam * EXPLORE_ICON_ANGULAR_SCALE,
-            EXPLORE_ICON_SCALE_MIN,
-            EXPLORE_ICON_SCALE_MAX,
+        : Math.max(
+            THREE.MathUtils.clamp(dCam * EXPLORE_ICON_ANGULAR_SCALE, EXPLORE_ICON_SCALE_MIN, EXPLORE_ICON_SCALE_MAX),
+            overviewHud ? Math.min(dCam * OVERVIEW_ICON_ANGULAR_SCALE, OVERVIEW_ICON_SCALE_MAX) : 0,
           )
       iconScaleRef.current.scale.setScalar(s)
     }
@@ -714,7 +726,7 @@ export function Planet({
       setIconMode(useIcon)
     }
     const sunD = useShowcaseStore.getState().cameraDistanceToSun
-    const op = labelFadeFromCameraZoom(sunD, isSelected)
+    const op = labelFadeFromCameraZoom(sunD, isSelected || overviewHud)
     if (Math.abs(op - lastLabelOpRef.current) > 0.04) {
       lastLabelOpRef.current = op
       setLabelOpacity(op)
@@ -856,7 +868,10 @@ export function Planet({
           compact={exploreStyleLod ? false : compactPlanetLabel}
           distanceFactor={undefined}
           opacity={labelOpacity}
-          position={exploreStyleLod && iconMode ? [0.85, 0, 0] : undefined}
+          position={
+            exploreStyleLod && iconMode ? (overviewHud ? [0, 0, 0] : [0.85, 0, 0]) : undefined
+          }
+          hudOffsetPx={exploreStyleLod && iconMode && overviewHud ? 16 : undefined}
           interactive={interactive}
           onSelect={handlePlanetPick}
         />

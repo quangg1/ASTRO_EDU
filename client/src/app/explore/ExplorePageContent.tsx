@@ -80,7 +80,8 @@ function ExplorePageInner() {
         earthHistoryOpen: explore.earthHistoryOpen,
         planetHistoryOpen: explore.planetHistoryOpen,
         planetHistoryEntityId: explore.planetHistoryEntityId,
-        showcaseActiveItemId: explore.showcaseActiveItemId,
+        // Toàn cảnh không phải thiên thể — agent thấy "đang xem Hệ Mặt Trời" (không có entityId).
+        showcaseActiveItemId: explore.solarOverviewActive ? '' : explore.showcaseActiveItemId,
         stageTimeFromUrl: explore.stageTime,
         skyActiveTargetId: explore.skyActiveTargetId,
         skySceneHighlightId: explore.skySceneHighlightId,
@@ -105,6 +106,7 @@ function ExplorePageInner() {
       explore.planetHistoryOpen,
       explore.planetHistoryEntityId,
       explore.showcaseActiveItemId,
+      explore.solarOverviewActive,
       explore.stageTime,
       explore.skyActiveTargetId,
       explore.skySceneHighlightId,
@@ -148,6 +150,7 @@ function ExplorePageInner() {
         mergedOrbitEntities={explore.visibleOrbitEntities}
         showcaseContent={explore.showcaseContent}
         showcaseActiveItemId={explore.showcaseActiveItemId}
+        solarOverviewActive={explore.solarOverviewActive}
         selectedSolarPlanetIndex={explore.selectedSolarPlanetIndex}
         setSelectedSolarPlanetIndex={explore.setSelectedSolarPlanetIndex}
         initialShowcaseSpherical={explore.initialShowcaseSpherical}

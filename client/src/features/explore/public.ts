@@ -7,7 +7,15 @@ export {
   getSkyTargetLabel,
   raDecToUnitVector,
 } from './lib/exploreTargets'
-export { buildExploreHref, mergeExplorePreservedParams, normalizeSkyTargetId, EXPLORE_SOLAR_ONLY_PARAMS, EXPLORE_SKY_ONLY_PARAMS } from './lib/exploreViewUrl'
+export {
+  buildExploreHref,
+  mergeExplorePreservedParams,
+  normalizeSkyTargetId,
+  EXPLORE_SOLAR_ONLY_PARAMS,
+  EXPLORE_SKY_ONLY_PARAMS,
+  EXPLORE_SOLAR_OVERVIEW_ENTITY_ID,
+  isSolarOverviewEntityId,
+} from './lib/exploreViewUrl'
 export { fetchSkyExploreTargets, getBundledSkyExploreTargets, type SkyTargetsResponse } from './api/skyTargetsApi'
 export {
   fetchEditorSkyTargets,

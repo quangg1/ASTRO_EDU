@@ -24,6 +24,7 @@ import {
   parseObserverTimeParam,
   preloadHipBrightCatalog,
   EXPLORE_SOLAR_ONLY_PARAMS,
+  EXPLORE_SOLAR_OVERVIEW_ENTITY_ID,
   isConstellationTargetId,
   resolveSolarEntityIdForTarget,
   skyLocationToParams,
@@ -116,8 +117,16 @@ export function useExplorePage() {
       const solar = resolveSolarEntityIdForTarget(sky.activeSkyTarget)
       return solar || mode.skyActiveTargetId
     }
+    // Toàn cảnh không phải thiên thể: không tải liên kết bài học / quiz, không ghi "Khám phá mới".
+    if (mode.solarOverviewActive) return ''
     return mode.showcaseActiveItemId
-  }, [mode.exploreView, mode.showcaseActiveItemId, mode.skyActiveTargetId, sky.activeSkyTarget])
+  }, [
+    mode.exploreView,
+    mode.showcaseActiveItemId,
+    mode.skyActiveTargetId,
+    mode.solarOverviewActive,
+    sky.activeSkyTarget,
+  ])
 
   const activeResolved = useMemo(
     () => catalog.resolvedCatalog.find((i) => i.id === bridgeEntityId) ?? null,
@@ -170,7 +179,7 @@ export function useExplorePage() {
     earthHistoryOpen: mode.earthHistoryOpen,
     planetHistoryOpen: mode.planetHistoryOpen,
     exploreView: mode.exploreView,
-    activeTargetId: mode.activeTargetId,
+    activeTargetId: mode.solarOverviewActive ? '' : mode.activeTargetId,
     bridgeEntityId,
     activeSkyTarget: sky.activeSkyTarget,
     skyTargets: sky.skyTargets,
@@ -186,7 +195,9 @@ export function useExplorePage() {
   const showcaseGamification = useExploreShowcaseGamification(userId)
   const explorePassport = useExplorePassport(userId)
   const storyTourAllowOrbitIds = useShowcaseStore((s) => s.storyTourAllowOrbitIds)
-  const activeEntityHasDeepHistory = useActiveEntityDeepHistoryAvailable(mode.showcaseActiveItemId)
+  const activeEntityHasDeepHistory = useActiveEntityDeepHistoryAvailable(
+    mode.solarOverviewActive ? '' : mode.showcaseActiveItemId,
+  )
 
   const visibleOrbitEntities = useMemo(() => {
     const gated = showcaseGamification.filterOrbits(catalog.mergedOrbitEntities)
@@ -218,12 +229,33 @@ export function useExplorePage() {
   })
 
   const surfaceAnchors = useExploreSurfaceAnchors({
-    enabled: mode.exploreView === 'solar' && !mode.planetHistoryOpen && !mode.earthHistoryOpen,
+    enabled:
+      mode.exploreView === 'solar' &&
+      !mode.planetHistoryOpen &&
+      !mode.earthHistoryOpen &&
+      !mode.solarOverviewActive,
     bodyId: mode.showcaseActiveItemId,
     searchParams: mode.searchParams,
     pathname: mode.pathname,
     router: mode.router,
   })
+
+  // Vào Toàn cảnh bằng bất kỳ đường nào (URL, chuyển từ La bàn chòm sao…) → bỏ chọn hành tinh (accent, cảnh).
+  const { solarOverviewActive, setSelectedSolarPlanetIndex } = mode
+  useEffect(() => {
+    if (solarOverviewActive) setSelectedSolarPlanetIndex(null)
+  }, [solarOverviewActive, setSelectedSolarPlanetIndex])
+
+  const { openSolarOverview: openSolarOverviewInSolar } = nav
+  const { navigateExploreView } = viewNav
+  /** Nút "Toàn cảnh" / phím O. Đang ở La bàn chòm sao thì chuyển view rồi vào toàn cảnh. */
+  const openSolarOverview = useCallback(() => {
+    if (mode.exploreView !== 'solar') {
+      navigateExploreView('solar', EXPLORE_SOLAR_OVERVIEW_ENTITY_ID)
+      return
+    }
+    openSolarOverviewInSolar()
+  }, [mode.exploreView, navigateExploreView, openSolarOverviewInSolar])
 
   return {
     user,
@@ -246,6 +278,7 @@ export function useExplorePage() {
     ...explorePassport,
     visibleOrbitEntities,
     ...nav,
+    openSolarOverview,
     bridgeEntityId,
     activeResolved,
     activeOrbitEntity,

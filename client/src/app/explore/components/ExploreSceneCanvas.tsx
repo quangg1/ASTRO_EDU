@@ -50,6 +50,7 @@ type Props = Pick<
   | 'mergedOrbitEntities'
   | 'showcaseContent'
   | 'showcaseActiveItemId'
+  | 'solarOverviewActive'
   | 'selectedSolarPlanetIndex'
   | 'setSelectedSolarPlanetIndex'
   | 'initialShowcaseSpherical'
@@ -82,6 +83,7 @@ export function ExploreSceneCanvas({
   mergedOrbitEntities,
   showcaseContent,
   showcaseActiveItemId,
+  solarOverviewActive,
   selectedSolarPlanetIndex,
   setSelectedSolarPlanetIndex,
   initialShowcaseSpherical,
@@ -133,12 +135,14 @@ export function ExploreSceneCanvas({
             <ShowcaseSceneRoot
               orbitEntities={mergedOrbitEntities}
               showcaseContent={showcaseContent}
-              showcaseActiveItemId={showcaseActiveItemId}
+              // Toàn cảnh: không focus thiên thể nào — cảnh hiện Mặt Trời + cả 8 quỹ đạo, camera khung toàn hệ.
+              showcaseActiveItemId={solarOverviewActive ? null : showcaseActiveItemId}
+              overviewMode={solarOverviewActive}
               onShowcaseItemSelect={(id) => {
                 handleShowcaseEntityClicked(id, 'scene')
                 syncSelectedPlanetFromItem(id)
               }}
-              flightTargetIndex={selectedSolarPlanetIndex}
+              flightTargetIndex={solarOverviewActive ? null : selectedSolarPlanetIndex}
               onPlanetSelect={(idx) => {
                 setSelectedSolarPlanetIndex(idx)
                 if (idx === null) return

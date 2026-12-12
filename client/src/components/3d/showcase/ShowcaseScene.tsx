@@ -32,6 +32,7 @@ import {
   ShowcaseCameraManager,
   type ShowcaseCameraSpherical,
 } from '@/components/3d/showcase/ShowcaseCameraManager'
+import { ShowcaseOverviewCamera } from '@/components/3d/showcase/ShowcaseOverviewCamera'
 import {
   resolveHeliocentricAuToSceneScale,
   resolvePlanetHeliocentricDistance,
@@ -113,6 +114,18 @@ function IdleFrameDriver() {
   return null
 }
 
+/**
+ * Nền sao bám theo vị trí camera (kiểu skybox). Trước đây các lớp sao (bán kính 180–540) đặt cố định ở gốc:
+ * Toàn cảnh Hệ Mặt Trời lùi camera ra ~300 đơn vị → camera nằm giữa / ngoài các lớp sao, sao chắn trước hệ.
+ */
+function StarfieldFollowCamera({ children }: { children: React.ReactNode }) {
+  const groupRef = useRef<THREE.Group>(null)
+  useFrame(({ camera }) => {
+    groupRef.current?.position.copy(camera.position)
+  })
+  return <group ref={groupRef}>{children}</group>
+}
+
 function sanitizeControlsCamera(c: OrbitControlsImpl) {
   const p = c.object.position
   const t = c.target
@@ -149,6 +162,7 @@ function ShowcaseSceneContent({
   surfaceAnchors,
   selectedSurfaceAnchorId = null,
   onSelectSurfaceAnchor,
+  overviewMode = false,
 }: ShowcaseSceneProps) {
   const surfaceRegistry = useRef<Map<string, THREE.Object3D>>(new Map())
   /** Marker địa danh chỉ gắn lên đúng thiên thể đang focus. */
@@ -205,7 +219,9 @@ function ShowcaseSceneContent({
       const nextDistance = resolvePlanetHeliocentricDistance(p, o, auToSceneUnits)
       return {
         ...p,
-        distance: nextDistance,
+        // Toàn cảnh: khoảng cách AU thật dồn 4 hành tinh trong vào sát Mặt Trời (Sao Hải Vương ~30 AU)
+        // → dùng bố cục nén sẵn có (Sao Thủy 14 … Sao Hải Vương 96) để thấy rõ cả 8 quỹ đạo.
+        distance: overviewMode ? p.distance : nextDistance,
         period: Number.isFinite(periodDays) && periodDays > 0 ? periodDays : p.period,
         orbitColor: o.orbitColor || p.orbitColor,
         orbitEccentricity:
@@ -217,7 +233,7 @@ function ShowcaseSceneContent({
         orbitPhaseDeg: Number.isFinite(Number(o.orbitalElements?.m)) ? Number(o.orbitalElements?.m) : p.orbitPhaseDeg,
       }
     })
-  }, [orbitEntities])
+  }, [orbitEntities, overviewMode])
   /** Đường quỹ đạo hành tinh lấy mẫu từ cùng ephemeris với vị trí hành tinh → hành tinh luôn nằm trên đường. */
   const planetOrbitPositions = useMemo(() => {
     const centerMs = getSimTimeMs()
@@ -317,6 +333,35 @@ function ShowcaseSceneContent({
   const sceneRadius = Math.max(90, maxOrbitDistance)
   const overviewDistance = THREE.MathUtils.clamp(sceneRadius * 1.85, 110, 1300)
   const dynamicMaxDistance = THREE.MathUtils.clamp(sceneRadius * 4, SHOWCASE_MAX_DISTANCE_FLOOR, SHOWCASE_MAX_DISTANCE_CEIL)
+  /** Toàn cảnh: khung tới viễn điểm quỹ đạo xa nhất (Sao Hải Vương) — gồm cả độ lệch tâm. */
+  const solarSystemFrameRadius = useMemo(
+    () =>
+      runtimePlanetsData.reduce((m, p) => {
+        const a = Number.isFinite(p.distance) ? p.distance : 0
+        const e = THREE.MathUtils.clamp(Number(p.orbitEccentricity ?? 0), 0, 0.95)
+        return Math.max(m, a * (1 + e))
+      }, 0),
+    [runtimePlanetsData],
+  )
+  /**
+   * Toàn cảnh cần lùi xa hơn trần thường (màn hẹp / tỉ lệ AU thật) — không để controls kẹp mất khung.
+   * Trần đặt trực tiếp lên controls mỗi khung (không qua prop): rời toàn cảnh thì trần hạ dần theo camera
+   * đang bay vào thiên thể, tránh controls kẹp giật camera về `dynamicMaxDistance` ngay khung đầu.
+   */
+  const controlsMaxDistance = overviewMode
+    ? Math.max(dynamicMaxDistance, solarSystemFrameRadius * 8)
+    : dynamicMaxDistance
+  useFrame(() => {
+    const c = controlsRef.current
+    if (!c) return
+    if (overviewMode) {
+      c.maxDistance = controlsMaxDistance
+      return
+    }
+    const d = c.object.position.distanceTo(c.target)
+    const relaxed = Number.isFinite(d) ? Math.min(c.maxDistance, d * 1.02) : controlsMaxDistance
+    c.maxDistance = Math.max(controlsMaxDistance, relaxed)
+  })
 
   useFrame(() => {
     const solarRatio = readCameraDistanceToSun() / Math.max(1, sceneRadius)
@@ -367,14 +412,15 @@ function ShowcaseSceneContent({
 
   useEffect(() => {
     // Chỉ reset overview khi chưa chọn entity — tránh ghi đè camera focus (Earth/Mars…).
-    if (systemFocusMode) return
+    // Toàn cảnh Explore có camera riêng (ShowcaseOverviewCamera, bay êm) — không snap ở đây.
+    if (systemFocusMode || overviewMode) return
     const c = controlsRef.current
     if (!c) return
     c.target.set(0, 0, 0)
     c.object.position.set(0, overviewDistance * 0.4, overviewDistance)
     sanitizeControlsCamera(c)
     c.update()
-  }, [overviewDistance, systemFocusMode])
+  }, [overviewDistance, systemFocusMode, overviewMode])
 
   return (
     <>
@@ -456,6 +502,7 @@ function ShowcaseSceneContent({
           showLabel
           compactPlanetLabel
           exploreStyleLod
+          overviewHud={overviewMode}
           isSelected={isFocusPlanet}
           interactive
           showcaseOrbitEntity={planetShowcaseByName.get(data.name) ?? orbitById.get(planetEntityId(data.name)) ?? null}
@@ -496,7 +543,8 @@ function ShowcaseSceneContent({
         activeSurfaceSlot={surfaceSlot}
       />
 
-      <SmallBodyLayer planets={runtimePlanetsData} dimmed={systemFocusMode} />
+      {/* Toàn cảnh: vành đai tiểu hành tinh / Troia mờ đi để không che quỹ đạo các hành tinh trong. */}
+      <SmallBodyLayer planets={runtimePlanetsData} dimmed={systemFocusMode || overviewMode} />
 
       <ShowcaseCameraManager
         controlsRef={controlsRef}
@@ -513,6 +561,15 @@ function ShowcaseSceneContent({
           programmaticMoveRef.current = v
         }}
       />
+      {/* Sau camera manager (manager đứng yên khi không focus): bay / khung Toàn cảnh Hệ Mặt Trời. */}
+      <ShowcaseOverviewCamera
+        active={overviewMode}
+        controlsRef={controlsRef}
+        systemRadius={solarSystemFrameRadius}
+        maxDistance={controlsMaxDistance}
+        initialSpherical={initialSpherical ?? null}
+        onCameraSettled={onCameraSettled}
+      />
       {/* Sau camera manager: khung nào đang bay tới địa danh thì ghi đè camera của manager. */}
       <ShowcaseAnchorFlyTo
         selectedId={surfaceSlot ? selectedSurfaceAnchorId : null}
@@ -522,9 +579,11 @@ function ShowcaseSceneContent({
         programmaticMoveRef={programmaticMoveRef}
       />
 
-      <Stars radius={260} depth={120} count={9000} factor={3.6} saturation={0.85} fade speed={0.45} />
-      <Stars radius={180} depth={70} count={4500} factor={5.2} saturation={1} fade speed={0.65} />
-      <Stars radius={360} depth={180} count={12000} factor={2.3} saturation={0.9} fade speed={0.28} />
+      <StarfieldFollowCamera>
+        <Stars radius={260} depth={120} count={9000} factor={3.6} saturation={0.85} fade speed={0.45} />
+        <Stars radius={180} depth={70} count={4500} factor={5.2} saturation={1} fade speed={0.65} />
+        <Stars radius={360} depth={180} count={12000} factor={2.3} saturation={0.9} fade speed={0.28} />
+      </StarfieldFollowCamera>
 
       <ShowcasePanelViewOffset />
 
@@ -534,7 +593,6 @@ function ShowcaseSceneContent({
         enableZoom={!storyTourActive}
         enableRotate={!storyTourActive}
         minDistance={0.2}
-        maxDistance={dynamicMaxDistance}
         target={controlsTargetRef.current}
         panSpeed={0.8}
         zoomSpeed={1.2}
@@ -566,6 +624,12 @@ export type ShowcaseSceneProps = {
   surfaceAnchors?: { bodyId: string; anchors: Array<SurfaceMarker & { viewDistance?: number }> } | null
   selectedSurfaceAnchorId?: string | null
   onSelectSurfaceAnchor?: (anchorId: string) => void
+  /**
+   * Toàn cảnh Hệ Mặt Trời (Explore `?entity=overview`): không focus thiên thể (truyền
+   * `showcaseActiveItemId={null}`, `flightTargetIndex={null}`), camera khung cả 8 quỹ đạo,
+   * chấm + nhãn hành tinh luôn đọc được ở khoảng cách xa.
+   */
+  overviewMode?: boolean
 }
 
 /**

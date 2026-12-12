@@ -4,6 +4,17 @@ import {
   resolveWesternConstellationTargetId,
 } from './westernSkyCulture'
 
+/**
+ * `?view=solar&entity=overview` — Toàn cảnh Hệ Mặt Trời: không focus thiên thể nào, camera nhìn xiên
+ * từ trên xuống thấy quỹ đạo cả 8 hành tinh. Dùng lại tham số `entity` (không thêm khoá mới) để mọi luồng
+ * chuẩn hoá URL hiện có (xoá tham số solar khi sang sky, giữ `entity` khi reload, link chia sẻ) tự hoạt động.
+ */
+export const EXPLORE_SOLAR_OVERVIEW_ENTITY_ID = 'overview'
+
+export function isSolarOverviewEntityId(id: string | null | undefined): boolean {
+  return String(id || '').trim().toLowerCase() === EXPLORE_SOLAR_OVERVIEW_ENTITY_ID
+}
+
 /** Tham số chỉ dùng cho view solar — xóa khi vào sky. */
 export const EXPLORE_SOLAR_ONLY_PARAMS = [
   'entity',
@@ -24,6 +35,8 @@ export const EXPLORE_SKY_ONLY_PARAMS = ['target', 'lat', 'lon', 'time', 'site', 
 export function normalizeSkyTargetId(raw: string | null | undefined): string {
   const t = String(raw || '').trim()
   if (!t) return DEFAULT_WESTERN_SKY_TARGET_ID
+  // Toàn cảnh Hệ Mặt Trời không có mục tiêu tương ứng trên bầu trời.
+  if (isSolarOverviewEntityId(t)) return DEFAULT_WESTERN_SKY_TARGET_ID
   if (t === 'earth') return 'planet-earth'
   // Mã thiên thể bên Khám phá 3D (moon-luna) ≠ mã bầu trời (planet-moon) — trước đây thẻ kẹt "Đang tải…".
   if (t === 'moon-luna' || t === 'moon' || t === 'luna' || t === 'moon-moon') return 'planet-moon'
@@ -58,7 +71,8 @@ export function buildExploreHref(input: {
     params.set('target', target)
   } else {
     params.set('view', 'solar')
-    const entity = String(input.entityId || input.targetId || '').trim()
+    const rawEntity = String(input.entityId || input.targetId || '').trim()
+    const entity = isSolarOverviewEntityId(rawEntity) ? EXPLORE_SOLAR_OVERVIEW_ENTITY_ID : rawEntity
     if (entity) params.set('entity', entity)
     if (input.history) params.set('history', '1')
     if (input.stage != null && input.stage !== '') params.set('stage', String(input.stage))

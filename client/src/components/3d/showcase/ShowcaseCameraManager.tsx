@@ -52,10 +52,16 @@ function isFiniteVec(v: THREE.Vector3) {
 
 /** Scripted framing stops after this long even if the focus point keeps moving (orbits). */
 const MAX_TRANSITION_SEC = 0.9
+/**
+ * Bay vào thiên thể từ rất xa (vd. từ Toàn cảnh Hệ Mặt Trời, camera cách hàng trăm đơn vị):
+ * 0.9 s chưa đủ để lerp hội tụ → khung cuối bị "giật" (snap). Cho thêm thời gian khi khởi đầu xa.
+ */
+const FAR_START_DISTANCE = 60
+const MAX_TRANSITION_FAR_SEC = 1.9
 const CAMERA_URL_MIN_DIST = 0.35
 const CAMERA_URL_MAX_DIST = 2600
 
-function validateInitialSpherical(
+export function validateInitialSpherical(
   v: { distance: number; az: number; el: number } | null | undefined,
 ): { distance: number; az: number; el: number } | null {
   if (!v) return null
@@ -128,6 +134,7 @@ export function ShowcaseCameraManager({
   const phaseRef = useRef<'transitioning' | 'focused' | 'recovering' | 'free' | 'idle'>('transitioning')
   const prevPhaseRef = useRef<'transitioning' | 'focused' | 'recovering' | 'free' | 'idle'>('transitioning')
   const transitionStartRef = useRef(performance.now())
+  const transitionMaxSecRef = useRef(MAX_TRANSITION_SEC)
   const catalogById = useMemo(
     () => new Map(NASA_SHOWCASE_ITEMS.map((i) => [String(i.id || '').trim(), i] as const)),
     [],
@@ -166,6 +173,9 @@ export function ShowcaseCameraManager({
       phaseRef.current = 'transitioning'
       prevPhaseRef.current = 'transitioning'
       transitionStartRef.current = performance.now()
+      const startDist = c.object.position.distanceTo(c.target)
+      transitionMaxSecRef.current =
+        Number.isFinite(startDist) && startDist > FAR_START_DISTANCE ? MAX_TRANSITION_FAR_SEC : MAX_TRANSITION_SEC
       setShowcaseCameraUserOverride(false)
       hasPrevFocusRef.current = false
     }
@@ -341,7 +351,7 @@ export function ShowcaseCameraManager({
     }
 
     const elapsed = (performance.now() - transitionStartRef.current) / 1000
-    const timedOut = elapsed >= MAX_TRANSITION_SEC
+    const timedOut = elapsed >= transitionMaxSecRef.current
 
     const safeInitial =
       storyTourActive || tourSpherical
@@ -374,6 +384,8 @@ export function ShowcaseCameraManager({
       c.object.position.copy(desiredScratchRef.current.copy(focus).add(offset))
       c.update()
       phaseRef.current = 'focused'
+      prevFocusPosRef.current.copy(focus)
+      hasPrevFocusRef.current = true
       sanitizeControlsCamera(c)
     } else if (phaseRef.current === 'transitioning') {
       onProgrammaticMoveChange?.(true)
@@ -393,6 +405,10 @@ export function ShowcaseCameraManager({
         const dir = safeCameraRadialDir(c.object.position, c.target, dirScratchRef.current)
         c.object.position.copy(desiredScratchRef.current.copy(c.target).add(dir.multiplyScalar(wantDist)))
         phaseRef.current = 'focused'
+        // Mốc bám theo = vị trí hiện tại. Nếu không, độ dời (focus − mốc lúc bắt đầu bay) bị cộng vào camera
+        // ngay khung sau → lệch khỏi mục tiêu khi nó dịch xa trong lúc bay (vd. rời Toàn cảnh: nén → AU thật).
+        prevFocusPosRef.current.copy(focus)
+        hasPrevFocusRef.current = true
       }
     } else if (phaseRef.current === 'recovering') {
       onProgrammaticMoveChange?.(true)
@@ -406,6 +422,8 @@ export function ShowcaseCameraManager({
         c.target.copy(focus)
         c.object.position.copy(desiredScratchRef.current.copy(c.target).add(dir.multiplyScalar(wantDist)))
         phaseRef.current = 'focused'
+        prevFocusPosRef.current.copy(focus)
+        hasPrevFocusRef.current = true
       }
     }
 

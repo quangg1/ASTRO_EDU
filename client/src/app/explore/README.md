@@ -26,6 +26,13 @@ Một route, hai **tầng nhìn** (`?view=solar` | `?view=sky`) và ba engine sc
 | `@/features/explore` | Target types, URL helpers, sky API client |
 | `@/components/3d/sky/SkyPlanetariumScene.tsx` | Vòm Three.js (MVP) |
 
+## Toàn cảnh Hệ Mặt Trời (`?view=solar&entity=overview`)
+
+- Mã sentinel `EXPLORE_SOLAR_OVERVIEW_ENTITY_ID` (`@/features/explore`) dùng lại tham số `entity` nên mọi luồng chuẩn hoá URL giữ nguyên; `mode.solarOverviewActive` là cờ dẫn xuất.
+- Vào: nút **Toàn cảnh** cạnh tab Hệ Mặt Trời / La bàn chòm sao, hoặc phím `O` (bấm lại = khung lại). Ra: chọn bất kỳ thiên thể nào (nhãn / thân hành tinh trong cảnh, danh sách trong panel, Danh mục).
+- Cảnh: `ShowcaseScene` nhận `showcaseActiveItemId={null}` + `overviewMode`; `ShowcaseOverviewCamera` bay êm tới góc xiên 42° và khung tới viễn điểm quỹ đạo xa nhất (trừ panel trái / thanh trên-dưới). Learning bridge, địa danh, Lịch sử sâu bị tắt (không phải thiên thể).
+- Panel trái: `components/ExploreSolarOverviewPanel.tsx`.
+
 ## Onboarding tour
 
 - Steps: `lib/exploreTourSteps.ts` (spotlight targets via `data-explore-tour` on panel, scene, catalog, quiz zone).
