@@ -125,7 +125,7 @@ function configureLandscapeTexture(tex: THREE.Texture) {
 }
 
 /** Panorama Stellarium — không dùng procedural (tránh dải răng cưa). */
-export function useLandscapePanoramaTexture(): {
+export function useLandscapePanoramaTexture(landscapePath?: string): {
   texture: THREE.Texture | null
   loaded: boolean
   sourceUrl: string | null
@@ -142,7 +142,7 @@ export function useLandscapePanoramaTexture(): {
     let urlIndex = 0
 
     const tryNext = () => {
-      const landscapeUrls = getSkyLandscapeUrls()
+      const landscapeUrls = getSkyLandscapeUrls(landscapePath)
       if (cancelled || urlIndex >= landscapeUrls.length) return
       const url = landscapeUrls[urlIndex]
       urlIndex += 1
@@ -165,7 +165,7 @@ export function useLandscapePanoramaTexture(): {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [landscapePath])
 
   return state
 }

@@ -144,3 +144,22 @@ Mặc định: gần TP.HCM, giờ hiện tại.
 4. **`milkyway.webp`** — tinh vân Ngân Hà.
 
 Sau khi copy file → reload `/explore?view=sky` (không cần WASM).
+
+## Phong cảnh theo nơi ngắm (`/sky/landscapes/`)
+
+Ảnh toàn cảnh 360° từ [Poly Haven](https://polyhaven.com) — giấy phép **CC0** (không bắt buộc ghi công).
+Bầu trời được tách thành trong suốt bằng `node scripts/build-sky-landscapes.mjs <jpg-vào> <thư-mục-ra>`
+(ảnh vào: bản "Tonemapped JPG" 8K của Poly Haven), xuất WebP 4096×2048 có alpha.
+
+| File | Nguồn | Dùng cho (`skyLandscapePack.ts`) |
+|---|---|---|
+| `goegap.webp` | polyhaven.com/a/goegap | Atacama, NamibRand, Uluru |
+| `qwantani.webp` | polyhaven.com/a/qwantani | Mauna Kea, La Palma, Aoraki, Đà Lạt, Sa Pa, Xích đạo |
+| `spiaggia_di_mondello.webp` | polyhaven.com/a/spiaggia_di_mondello | Côn Đảo |
+| `wide_street_01.webp` | polyhaven.com/a/wide_street_01 | Hà Nội, TP.HCM |
+| `snowy_field.webp` | polyhaven.com/a/snowy_field | Bắc Cực, Nam Cực, Tromsø |
+
+Đồng bộ lên CDN (bucket media):
+
+    aws s3 cp client/public/sky/landscapes/ s3://astro-edu-media/sky/landscapes/ --recursive \
+      --content-type image/webp --cache-control "public, max-age=31536000, immutable"

@@ -96,7 +96,7 @@ import {
   type SkyViewState,
 } from './skyViewState'
 import { appendGreatCircleArcSegments } from './skyStereographic'
-import { SKY_ACTIVE_LANDSCAPE } from '@/features/explore/lib/skyLandscapePack'
+import { resolveSkyLandscapeForSite } from '@/features/explore/lib/skyLandscapePack'
 
 import { pickNearestSkyObject, type SkyPickCandidate } from './skyPick'
 import {
@@ -221,7 +221,9 @@ function FisheyeSky({
 
   const milkyWay = useMilkyWayTexture()
 
-  const { texture: landscapeTex, loaded: landscapeLoaded } = useLandscapePanoramaTexture()
+  // Phong cảnh theo nơi ngắm (phố, núi, sa mạc, biển, tuyết).
+  const landscapePack = useMemo(() => resolveSkyLandscapeForSite(observer.siteId), [observer.siteId])
+  const { texture: landscapeTex, loaded: landscapeLoaded } = useLandscapePanoramaTexture(landscapePack.path)
 
   const { gl } = useThree()
 
@@ -468,7 +470,7 @@ function FisheyeSky({
       {landscapeLoaded && landscapeTex ? (
         <LandscapePlane
           texture={landscapeTex}
-          pack={SKY_ACTIVE_LANDSCAPE}
+          pack={landscapePack}
           view={view}
           sun={sunSky}
           constellationActive={!!activeConstellationId}

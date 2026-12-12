@@ -34,8 +34,12 @@ export function getSkyAssetUrl(path: string): string {
   return getStaticAssetUrl(normalized)
 }
 
-export function getSkyLandscapeUrls(): string[] {
-  return [getSkyAssetUrl(SKY_BAHIA_CADIZ_LANDSCAPE_PATH)]
+/**
+ * Thứ tự thử tải panorama: CDN → cùng server (`public/sky`, khi CDN chưa có file) → ảnh Cádiz dự phòng.
+ */
+export function getSkyLandscapeUrls(path: string = SKY_BAHIA_CADIZ_LANDSCAPE_PATH): string[] {
+  const urls = [getSkyAssetUrl(path), path, getSkyAssetUrl(SKY_BAHIA_CADIZ_LANDSCAPE_PATH)]
+  return urls.filter((u, i) => u && urls.indexOf(u) === i)
 }
 
 export function getSkyMilkywayUrls(): string[] {
