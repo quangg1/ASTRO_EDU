@@ -41,13 +41,14 @@ export function loadGemWallet(userId?: string | null): GemWalletState {
     const parsed = JSON.parse(raw) as Partial<GemWalletState>
     const tx = Array.isArray(parsed?.transactions) ? parsed.transactions : []
     const balance = typeof parsed?.balance === 'number' ? parsed.balance : 0
-    const level = typeof parsed?.level === 'number' ? parsed.level : undefined
+    const streak =
+      parsed?.streak && typeof parsed.streak.days === 'number' ? parsed.streak : undefined
     const totalGemsEarned =
       typeof parsed?.totalGemsEarned === 'number' ? parsed.totalGemsEarned : undefined
     const learnerTier = parsed?.learnerTier
     return {
       balance,
-      level,
+      streak,
       totalGemsEarned,
       learnerTier,
       transactions: tx
@@ -80,7 +81,7 @@ export function addGemTransaction(
   }
   const next: GemWalletState = {
     balance: Math.max(0, current.balance + nextTx.amount),
-    level: current.level,
+    streak: current.streak,
     transactions: [nextTx, ...current.transactions],
   }
   saveGemWallet(next, userId)

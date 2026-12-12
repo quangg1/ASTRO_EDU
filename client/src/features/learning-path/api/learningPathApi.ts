@@ -127,6 +127,8 @@ export type RecallQuizSubmitResult = {
     explanation: string | null
   }>
   lessonId: string
+  /** Gem server cộng khi chấm đạt (cùng dạng với phần thưởng của sự kiện lộ trình). */
+  rewards?: { gemsEarned?: number; newBalance?: number | null; labels?: string[] } | null
 }
 
 export async function fetchRecallQuizDelivery(
@@ -168,7 +170,13 @@ export async function submitRecallQuizAnswers(
     })
     const data = await res.json()
     if (data.success && data.data) {
-      return { ok: true, data: data.data as RecallQuizSubmitResult }
+      const result = data.data as RecallQuizSubmitResult
+      // Gem quiz ghi nhớ do server cộng lúc chấm — báo cho toast và ví như phần thưởng lộ trình.
+      if (result.rewards?.gemsEarned && result.rewards.gemsEarned > 0 && typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('learning-path-rewards', { detail: result.rewards }))
+        window.dispatchEvent(new CustomEvent('gem-wallet-changed'))
+      }
+      return { ok: true, data: result }
     }
     return {
       ok: false,

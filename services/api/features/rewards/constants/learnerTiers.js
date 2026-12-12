@@ -3,35 +3,41 @@
  * Perk checkout: một nguồn giảm / đơn (coupon | gem voucher | learner_tier).
  */
 
+/**
+ * `freeShowcase`: loại nội dung Khám phá được mở miễn phí ở hạng này.
+ * Perk có `coursesOnly` chỉ có ý nghĩa khi bật Khóa học — client ẩn khi tắt.
+ */
 const LEARNER_TIERS = [
   {
     id: 'observer',
     order: 0,
     emoji: '🌑',
-    nameVi: 'Observer',
+    nameVi: 'Người quan sát',
     taglineVi: 'Bắt đầu khám phá vũ trụ tri thức.',
     minGemsEarned: 0,
     maxGemsEarned: 99,
     checkoutDiscountPct: 0,
+    freeShowcase: [],
     /** SKU trang trí tự unlock khi lên hạng (để trống nếu chưa seed). */
     decorationSkus: [],
     perks: [
-      { id: 'baseline', labelVi: 'Truy cập lộ trình & khóa miễn phí', highlight: false },
-      { id: 'gem_earn', labelVi: 'Kiếm gem khi học tích cực', highlight: false },
+      { id: 'baseline', labelVi: 'Học toàn bộ lộ trình và Khám phá 3D', highlight: false },
+      { id: 'lesson_unlock', labelVi: 'Học bài về một thiên thể là mở luôn story và quỹ đạo của nó', highlight: false },
     ],
   },
   {
     id: 'navigator',
     order: 1,
     emoji: '🔭',
-    nameVi: 'Navigator',
-    taglineVi: 'Đã có thói quen học — ước ~5–25 ngày tích cực.',
+    nameVi: 'Hoa tiêu',
+    taglineVi: 'Đã có thói quen học — khoảng 1–2 tuần học đều.',
     minGemsEarned: 100,
     maxGemsEarned: 499,
     checkoutDiscountPct: 0,
+    freeShowcase: [],
     decorationSkus: ['tier_navigator_trail'],
     perks: [
-      { id: 'badge', labelVi: 'Huy hiệu Navigator trên hồ sơ', highlight: true },
+      { id: 'badge', labelVi: 'Huy hiệu Hoa tiêu trên hồ sơ', highlight: true },
       { id: 'trail', labelVi: 'Mở khóa 1 hiệu ứng trail avatar', highlight: true },
     ],
   },
@@ -39,59 +45,52 @@ const LEARNER_TIERS = [
     id: 'astronomer',
     order: 2,
     emoji: '🌟',
-    nameVi: 'Astronomer',
-    taglineVi: 'Học viên cam kết — sweet spot đa số người học.',
+    nameVi: 'Nhà thiên văn',
+    taglineVi: 'Người học bền bỉ — đã đi qua phần lớn lộ trình cơ bản.',
     minGemsEarned: 500,
     maxGemsEarned: 1499,
     checkoutDiscountPct: 5,
+    freeShowcase: ['story'],
     decorationSkus: ['tier_astronomer_frame'],
     perks: [
-      { id: 'frame', labelVi: 'Khung avatar Astronomer', highlight: true },
-      {
-        id: 'checkout_5',
-        labelVi: 'Giảm 5% khóa trả phí (hạng — không trừ gem)',
-        highlight: true,
-      },
+      { id: 'free_story', labelVi: 'Mở miễn phí mọi story tour trong Khám phá', highlight: true },
+      { id: 'frame', labelVi: 'Khung avatar Nhà thiên văn', highlight: true },
+      { id: 'checkout_5', labelVi: 'Giảm 5% khóa trả phí (theo hạng, không trừ gem)', highlight: false, coursesOnly: true },
     ],
   },
   {
     id: 'pioneer',
     order: 3,
     emoji: '🚀',
-    nameVi: 'Pioneer',
-    taglineVi: 'Power user — ~75–200 ngày học tích cực.',
+    nameVi: 'Người tiên phong',
+    taglineVi: 'Đã học sâu nhiều chủ đề, cả độ sâu Chuyên sâu.',
     minGemsEarned: 1500,
     maxGemsEarned: 3999,
     checkoutDiscountPct: 10,
+    freeShowcase: ['story', 'orbit'],
     decorationSkus: ['tier_pioneer_cosmetic'],
     perks: [
-      { id: 'cosmetic', labelVi: 'Trang trí Pioneer độc quyền', highlight: true },
-      {
-        id: 'checkout_10',
-        labelVi: 'Giảm 10% khóa trả phí (hạng — không trừ gem)',
-        highlight: true,
-      },
-      { id: 'beta', labelVi: 'Ưu tiên tính năng beta (theo đợt mời)', highlight: false },
+      { id: 'free_orbit', labelVi: 'Mở miễn phí mọi quỹ đạo trong Khám phá', highlight: true },
+      { id: 'cosmetic', labelVi: 'Trang trí Người tiên phong độc quyền', highlight: true },
+      { id: 'beta', labelVi: 'Ưu tiên dùng thử tính năng mới (theo đợt mời)', highlight: false },
+      { id: 'checkout_10', labelVi: 'Giảm 10% khóa trả phí (theo hạng, không trừ gem)', highlight: false, coursesOnly: true },
     ],
   },
   {
     id: 'voyager',
     order: 4,
     emoji: '✨',
-    nameVi: 'Voyager',
-    taglineVi: 'Cộng đồng hạt nhân — 200+ ngày học tích cực.',
+    nameVi: 'Nhà du hành',
+    taglineVi: 'Gần như hoàn thành toàn bộ lộ trình — hạt nhân của cộng đồng.',
     minGemsEarned: 4000,
     maxGemsEarned: null,
     checkoutDiscountPct: 15,
+    freeShowcase: ['story', 'orbit'],
     decorationSkus: ['tier_voyager_badge'],
     perks: [
-      { id: 'badge_v', labelVi: 'Huy hiệu Voyager độc quyền', highlight: true },
-      {
-        id: 'checkout_15',
-        labelVi: 'Giảm 15% khóa trả phí (hạng — không trừ gem)',
-        highlight: true,
-      },
-      { id: 'featured', labelVi: 'Cơ hội nổi bật trên cộng đồng', highlight: false },
+      { id: 'badge_v', labelVi: 'Huy hiệu Nhà du hành độc quyền', highlight: true },
+      { id: 'featured', labelVi: 'Cơ hội được giới thiệu trên Cộng đồng', highlight: false },
+      { id: 'checkout_15', labelVi: 'Giảm 15% khóa trả phí (theo hạng, không trừ gem)', highlight: false, coursesOnly: true },
     ],
   },
 ];
@@ -146,6 +145,7 @@ function formatTierPublic(tier) {
     minGemsEarned: tier.minGemsEarned,
     maxGemsEarned: tier.maxGemsEarned,
     checkoutDiscountPct: tier.checkoutDiscountPct,
+    freeShowcase: tier.freeShowcase || [],
     perks: tier.perks,
   };
 }

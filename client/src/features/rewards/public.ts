@@ -16,6 +16,8 @@ export {
   fetchLearnerTiersCatalog,
   fetchLearnerTiersWithProgress,
   formatGemsEarnedRange,
+  visibleTierPerks,
+  tierCheckoutDiscountPct,
 } from './api/learnerTiersApi'
 export type {
   LearnerTierPublic,

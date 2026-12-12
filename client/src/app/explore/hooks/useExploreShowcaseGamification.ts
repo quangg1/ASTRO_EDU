@@ -27,6 +27,20 @@ export type ShowcaseStoryViewModel = ShowcaseStoryCampaign & {
   hasWaypoints: boolean
 }
 
+/** Giá server tính cho từng người (0 khi đã học bài liên quan hoặc hạng cho phép). */
+function buildCostMap(catalog: ShowcaseCatalogEntryWithUnlocks[]): Map<string, { story: number; orbit: number }> {
+  const map = new Map<string, { story: number; orbit: number }>()
+  for (const row of catalog) {
+    const id = String(row.id || '').trim()
+    if (!id) continue
+    map.set(id, {
+      story: typeof row.storyCost === 'number' ? row.storyCost : STORY_COST_GEM,
+      orbit: typeof row.orbitCost === 'number' ? row.orbitCost : ORBIT_COST_GEM,
+    })
+  }
+  return map
+}
+
 function buildUnlockMap(catalog: ShowcaseCatalogEntryWithUnlocks[]): Map<string, ShowcaseUnlockFlags> {
   const map = new Map<string, ShowcaseUnlockFlags>()
   for (const row of catalog) {
@@ -43,6 +57,7 @@ function buildUnlockMap(catalog: ShowcaseCatalogEntryWithUnlocks[]): Map<string,
 function toStoryViewModel(
   story: NasaStory,
   unlockMap: Map<string, ShowcaseUnlockFlags>,
+  costMap: Map<string, { story: number; orbit: number }>,
 ): ShowcaseStoryViewModel {
   const unlockEntityId = resolveStoryUnlockEntityId(story)
   const unlocked = unlockMap.get(unlockEntityId)?.story === true
@@ -50,7 +65,7 @@ function toStoryViewModel(
     ...story,
     unlockEntityId,
     storyUnlocked: unlocked,
-    storyCost: unlocked ? 0 : STORY_COST_GEM,
+    storyCost: unlocked ? 0 : (costMap.get(unlockEntityId)?.story ?? STORY_COST_GEM),
     hasWaypoints: Array.isArray(story.waypoints) && story.waypoints.length > 0,
   }
 }
@@ -79,10 +94,11 @@ export function useExploreShowcaseGamification(userId: string | undefined) {
   }, [refresh])
 
   const unlockMap = useMemo(() => buildUnlockMap(catalogRows), [catalogRows])
+  const costMap = useMemo(() => buildCostMap(catalogRows), [catalogRows])
 
   const storyViewModels = useMemo(
-    () => NASA_SHOWCASE_STORIES.map((s) => toStoryViewModel(s, unlockMap)),
-    [unlockMap],
+    () => NASA_SHOWCASE_STORIES.map((s) => toStoryViewModel(s, unlockMap, costMap)),
+    [unlockMap, costMap],
   )
 
   const filterOrbits = useCallback(
@@ -98,6 +114,11 @@ export function useExploreShowcaseGamification(userId: string | undefined) {
       return unlockMap.get(entityId)?.orbit === true
     },
     [unlockMap, userId],
+  )
+
+  const orbitCostFor = useCallback(
+    (entityId: string) => costMap.get(entityId)?.orbit ?? ORBIT_COST_GEM,
+    [costMap],
   )
 
   const unlockStory = useCallback(
@@ -153,6 +174,7 @@ export function useExploreShowcaseGamification(userId: string | undefined) {
     unlockOrbit,
     refreshGamification: refresh,
     orbitCost: ORBIT_COST_GEM,
+    orbitCostFor,
     storyCost: STORY_COST_GEM,
   }
 }

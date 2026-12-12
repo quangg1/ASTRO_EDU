@@ -6,7 +6,7 @@ const { listVisiblePublic } = require('./shopCatalogService');
 const { listLearnerTiersPublic } = require('../constants/learnerTiers');
 
 const LEARNER_TIER_POLICY_VI =
-  'Hạng tính trên tổng gem bạn đã kiếm (không giảm khi tiêu). Mỗi đơn khóa trả phí chỉ một ưu đãi: coupon, voucher gem, hoặc giảm giá hạng.';
+  'Hạng tính trên tổng gem bạn đã kiếm (không giảm khi tiêu). Gem từ học và khám phá tối đa 200 mỗi ngày, mỗi bài chỉ thưởng một lần.';
 
 function getLearnerTiers() {
   return { tiers: listLearnerTiersPublic(), policyVi: LEARNER_TIER_POLICY_VI };

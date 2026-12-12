@@ -7,7 +7,8 @@ const API = `${getApiPathBase()}/gems`
 
 export interface GemWalletState {
   balance: number
-  level?: number
+  /** Chuỗi ngày học (giờ Việt Nam). */
+  streak?: { days: number; activeToday: boolean }
   totalGemsEarned?: number
   learnerTier?: LearnerTierProgress
   transactions: GemTransaction[]
@@ -26,7 +27,7 @@ export async function fetchGemWalletFromServer(): Promise<GemWalletState | null>
     const parsed = parseGemWalletResponse(data)
     return {
       balance: parsed.balance,
-      level: parsed.level,
+      streak: parsed.streak,
       totalGemsEarned: parsed.totalGemsEarned,
       learnerTier: parsed.learnerTier as LearnerTierProgress | undefined,
       transactions: parsed.transactions,

@@ -4,6 +4,19 @@
 const { userRewardRepository } = require('../repositories/userRewardRepository');
 const gemTransactionRepository = require('../repositories/gemTransactionRepository');
 const { getWalletLearnerMeta } = require('./learnerTierService');
+const { calendarDayKeyVi } = require('../../../shared/calendarDayKey');
+
+/**
+ * Chuỗi ngày học (giờ Việt Nam). Ngày cuối có hoạt động phải là hôm nay hoặc hôm qua,
+ * không thì chuỗi đã đứt và hiển thị 0.
+ */
+function currentStreak(reward) {
+  const last = String(reward?.lastStreakDay || '');
+  const today = calendarDayKeyVi();
+  const yesterday = calendarDayKeyVi(new Date(Date.now() - 86400_000));
+  const days = last === today || last === yesterday ? Number(reward?.streakDays) || 0 : 0;
+  return { days, activeToday: last === today };
+}
 
 /** Lịch sử ví chỉ để người học đối chiếu gần đây, không phải sổ cái đầy đủ. */
 const WALLET_HISTORY_LIMIT = 40;
@@ -34,7 +47,7 @@ async function getWallet(userId) {
   const totalGemsEarned = reward?.totalGemsEarned ?? 0;
   return {
     balance: reward?.gemBalance ?? 0,
-    level: reward?.level ?? 1,
+    streak: currentStreak(reward),
     totalGemsEarned,
     learnerTier: getWalletLearnerMeta(totalGemsEarned),
     transactions: transactions.map(toTransactionView),

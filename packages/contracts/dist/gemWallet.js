@@ -19,7 +19,10 @@ exports.GemTransactionSchema = zod_1.z.object({
 });
 exports.GemWalletDataSchema = zod_1.z.object({
     balance: zod_1.z.number().finite(),
+    /** @deprecated Cấp 1–50 cũ, không còn hiển thị — dùng learnerTier. */
     level: zod_1.z.number().int().optional(),
+    /** Chuỗi ngày học theo giờ Việt Nam. */
+    streak: zod_1.z.object({ days: zod_1.z.number().int().nonnegative(), activeToday: zod_1.z.boolean() }).optional(),
     totalGemsEarned: zod_1.z.number().finite().optional(),
     /** Learner tier progress — shape from learnerTierService (client-only display). */
     learnerTier: zod_1.z.unknown().optional(),

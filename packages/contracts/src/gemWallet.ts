@@ -19,7 +19,10 @@ export type GemTransaction = z.infer<typeof GemTransactionSchema>
 
 export const GemWalletDataSchema = z.object({
   balance: z.number().finite(),
+  /** @deprecated Cấp 1–50 cũ, không còn hiển thị — dùng learnerTier. */
   level: z.number().int().optional(),
+  /** Chuỗi ngày học theo giờ Việt Nam. */
+  streak: z.object({ days: z.number().int().nonnegative(), activeToday: z.boolean() }).optional(),
   totalGemsEarned: z.number().finite().optional(),
   /** Learner tier progress — shape from learnerTierService (client-only display). */
   learnerTier: z.unknown().optional(),

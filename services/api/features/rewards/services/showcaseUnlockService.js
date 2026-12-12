@@ -4,27 +4,66 @@ const { userRewardRepository } = require('../repositories/userRewardRepository')
 const { showcaseUnlockRepository } = require('../repositories/showcaseUnlockRepository');
 const gemTransactionRepository = require('../repositories/gemTransactionRepository');
 const { GEM_SPEND_SHOWCASE } = require('../constants/gemEarn');
+const { getLearnerTierByEarned } = require('../constants/learnerTiers');
+const {
+  getLearnerProgress,
+  getLessonRewardIndex,
+} = require('../../learning-path/services/learningPathQueryService');
 
 const unlockKey = (entityId, contentType) => `${entityId}:${contentType}`;
+
+/**
+ * Nội dung kiến thức không nên bị khóa sau gem: mở miễn phí khi người học đã
+ * hoàn thành một bài gắn với thiên thể đó, hoặc khi hạng hiện tại có quyền lợi
+ * này. Còn lại vẫn có thể trả gem để mở sớm.
+ */
+async function loadFreeUnlockContext(userId) {
+  const [reward, progress, index] = await Promise.all([
+    userRewardRepository.findForUser(userId),
+    getLearnerProgress(userId),
+    getLessonRewardIndex().catch(() => null),
+  ]);
+  const tier = getLearnerTierByEarned(reward?.totalGemsEarned ?? 0);
+  return {
+    tierFree: new Set(tier.freeShowcase || []),
+    completed: new Set((progress?.learningPathCompletedLessonIds || []).map(String)),
+    lessonIdsByEntity: index?.lessonIdsByEntity || new Map(),
+  };
+}
+
+/** @returns {'tier'|'lesson'|null} */
+function freeUnlockReason(ctx, entityId, contentType) {
+  if (ctx.tierFree.has(contentType)) return 'tier';
+  const linked = ctx.lessonIdsByEntity.get(entityId) || [];
+  if (linked.some((id) => ctx.completed.has(id))) return 'lesson';
+  return null;
+}
 
 /** Catalog kèm trạng thái mở khóa: đã mở thì hiển thị giá 0. */
 async function getCatalogForUser(userId) {
   const bundle = await showcaseContent.getCatalogBundle();
   if (!bundle) return null;
 
-  const unlocks = await showcaseUnlockRepository.listForUser(userId);
+  const [unlocks, freeCtx] = await Promise.all([
+    showcaseUnlockRepository.listForUser(userId),
+    loadFreeUnlockContext(userId),
+  ]);
   const unlocked = new Set(unlocks.map((row) => unlockKey(row.entityId, row.contentType)));
 
   const catalog = bundle.catalog.map((entry) => {
     const id = String(entry.id || '').trim();
     const storyUnlocked = unlocked.has(unlockKey(id, 'story'));
     const orbitUnlocked = unlocked.has(unlockKey(id, 'orbit'));
+    const storyFree = storyUnlocked ? null : freeUnlockReason(freeCtx, id, 'story');
+    const orbitFree = orbitUnlocked ? null : freeUnlockReason(freeCtx, id, 'orbit');
     return {
       ...entry,
       storyUnlocked,
       orbitUnlocked,
-      storyCost: storyUnlocked ? 0 : GEM_SPEND_SHOWCASE.story,
-      orbitCost: orbitUnlocked ? 0 : GEM_SPEND_SHOWCASE.orbit,
+      storyCost: storyUnlocked || storyFree ? 0 : GEM_SPEND_SHOWCASE.story,
+      orbitCost: orbitUnlocked || orbitFree ? 0 : GEM_SPEND_SHOWCASE.orbit,
+      storyFreeReason: storyFree,
+      orbitFreeReason: orbitFree,
     };
   });
 
@@ -80,6 +119,19 @@ async function unlock(userId, { entityId, contentType }) {
       contentType,
       gemBalance: reward?.gemBalance ?? 0,
       content,
+    };
+  }
+
+  const freeReason = freeUnlockReason(await loadFreeUnlockContext(userId), entityId, contentType);
+  if (freeReason) {
+    await showcaseUnlockRepository.createUnlock({ userId, entityId, contentType, gemCost: 0 });
+    const reward = await userRewardRepository.findForUser(userId);
+    return {
+      entityId,
+      contentType,
+      gemBalance: reward?.gemBalance ?? 0,
+      freeReason,
+      content: await showcaseContent.getEntityContent(entityId),
     };
   }
 

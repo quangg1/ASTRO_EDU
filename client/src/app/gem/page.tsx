@@ -65,19 +65,19 @@ const NODE_CONFIGS = [
 
 const GEM_PATH_WAYS = [
   {
-    label: 'Hoàn thành bài lộ trình (đủ thời gian đọc)',
+    label: 'Hoàn thành bài lộ trình (đọc ít nhất 1 phút, mỗi bài một lần)',
     reward: `+${GEM_REWARD_LEARNING_PATH_LESSON}`,
   },
   {
-    label: 'Độ sâu bài học lần đầu (Cơ bản / Cơ chế / Chuyên sâu)',
+    label: 'Theo độ sâu của bài (Cơ bản / Cơ chế / Chuyên sâu)',
     reward: '+8 / +14 / +20',
   },
   {
-    label: 'Quiz nhớ đạt (lần đầu / ôn lại)',
+    label: 'Quiz ghi nhớ đạt (lần đầu / ôn lại, tối đa 1 lần/ngày)',
     reward: '+8 / +3',
   },
   {
-    label: 'Khám phá thể 3D mới · Quiz ngữ cảnh Explore',
+    label: 'Khám phá thiên thể mới · Quiz ngữ cảnh Explore',
     reward: '+5 / +3',
   },
   {
@@ -263,7 +263,7 @@ export default function GemPage() {
             <Link href="/calendar" className="text-ds-accent hover:underline">
               Lịch thiên văn
             </Link>{' '}
-            và cộng đồng. Đổi thưởng tại Cửa hàng Gem khi đã sẵn sàng.
+            và cộng đồng. Gem từ học và khám phá tối đa 200 mỗi ngày.
           </p>
 
           {guestMode ? (
@@ -424,7 +424,7 @@ export default function GemPage() {
         <div className="cosmo-dark-panel relative mt-4 rounded-2xl p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p style={{ fontSize: 13, color: 'var(--color-text-muted)', lineHeight: 1.5 }}>
-              {tierPolicy || 'Hạng Learner tăng theo tổng gem đã kiếm, không giảm khi tiêu gem.'}
+              {tierPolicy || 'Hạng người học tăng theo tổng gem đã kiếm, không giảm khi tiêu gem.'}
             </p>
             {tierProgress?.next ? (
               <span style={{ ...mono, fontSize: 10, color: 'var(--color-accent)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>

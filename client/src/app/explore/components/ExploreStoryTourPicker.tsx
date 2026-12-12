@@ -105,7 +105,7 @@ export function ExploreStoryTourPicker({
                       className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/30 bg-amber-950/30 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-amber-100 hover:bg-amber-900/35 disabled:opacity-40"
                     >
                       <Sparkles className="h-3 w-3" />
-                      Mở · {story.storyCost} gem
+                      {story.storyCost > 0 ? `Mở · ${story.storyCost} gem` : 'Mở miễn phí'}
                     </button>
                   ) : (
                     <span className="inline-flex items-center gap-1 text-[10px] text-white/40">

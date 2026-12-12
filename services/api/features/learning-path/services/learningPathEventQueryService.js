@@ -6,19 +6,23 @@ const {
   learningPathEventRepository,
 } = require('../repositories/learningPathRepository');
 
-async function findLessonOpenTimestamp(userId, lessonId, sessionId, beforeTs) {
-  if (!lessonId || !sessionId) return null;
+/**
+ * Lần mở bài gần nhất trước `before`, theo giờ server nhận (`receivedAt`).
+ * Không dùng `timestamp` của client: client có thể lùi giờ để giả thời gian đọc.
+ */
+async function findLessonOpenReceivedAt(userId, lessonId, sessionId, before) {
+  if (!lessonId || !sessionId || !before) return null;
   const row = await learningPathEventRepository.findOne(
     {
       userId,
       lessonId,
       sessionId,
       eventName: 'lp_lesson_opened',
-      timestamp: { $lt: beforeTs },
+      receivedAt: { $ne: null, $lt: before },
     },
-    { projection: 'timestamp', sort: { timestamp: -1 } },
+    { projection: 'receivedAt', sort: { receivedAt: -1 } },
   );
-  return row?.timestamp || null;
+  return row?.receivedAt || null;
 }
 
 /**
@@ -96,7 +100,7 @@ async function recordLessonFavoriteEvent({
 }
 
 module.exports = {
-  findLessonOpenTimestamp,
+  findLessonOpenReceivedAt,
   listEventsForUserByNames,
   aggregateHighDwellLessons,
   recordLessonFavoriteEvent,

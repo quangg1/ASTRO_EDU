@@ -34,6 +34,34 @@ const GEM_EARN = Object.freeze({
   astronomy_event_observed: 20,
 });
 
+/**
+ * Trần tổng gem từ hoạt động học/khám phá trong một ngày (giờ Việt Nam).
+ * Người học rất chăm (~8–10 bài/ngày) chạm khoảng mức này; check-in Lịch và
+ * cộng đồng có trần riêng nên không tính vào đây.
+ */
+const DAILY_ACTIVITY_EARN_CAP = 200;
+
+/** Lý do thưởng bị tính vào trần ngày ở trên. */
+const DAILY_CAPPED_REASONS = Object.freeze([
+  'lp_complete_dwell',
+  'depth_complete',
+  'recall_quiz_first',
+  'recall_quiz_retry',
+  'scene_entity_discovered',
+  'scene_contextual_quiz_passed',
+  'dh_beat_dwell',
+  'dh_site_opened',
+]);
+
+/** Số lần tối đa mỗi ngày cho các thưởng mà server không tự chấm được. */
+const DAILY_COUNT_CAP = Object.freeze({
+  scene_entity_discovered: 15,
+  scene_contextual_quiz_passed: 10,
+});
+
+/** Mở bài cách lúc đánh dấu xong quá lâu thì không coi là một lượt đọc. */
+const DWELL_MAX_WINDOW_MS = 6 * 60 * 60 * 1000;
+
 /** Tối thiểu ký tự (title + nội dung plain) để thưởng đăng bài thảo luận */
 const COMMUNITY_POST_MIN_CHARS = 80;
 
@@ -101,6 +129,10 @@ module.exports = {
   COMMUNITY_POST_COOLDOWN_MS,
   COMMUNITY_CAP,
   GEM_EARN,
+  DAILY_ACTIVITY_EARN_CAP,
+  DAILY_CAPPED_REASONS,
+  DAILY_COUNT_CAP,
+  DWELL_MAX_WINDOW_MS,
   DEPTH_TO_EARN_FIELD,
   depthGemsMap,
   GEM_SPEND_SHOWCASE,

@@ -37,13 +37,13 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 | `/courses/[slug]` | 44 | courses | /api/courses, /api/tutorials | — |
 | `/courses` | 536 | courses | /api/courses, /api/tutorials | MISSING |
 | `/dashboard/moderate` | 414 | auth | /api/admin | MISSING |
-| `/dashboard` | 548 | astronomy-calendar, auth, learning-path, onboarding, rewards | /api/admin, /api/astronomy-calendar, /api/concepts, /api/gems, /api/learning-path, /api/onboarding, /api/showcase | MISSING |
+| `/dashboard` | 556 | astronomy-calendar, auth, learning-path, onboarding, rewards | /api/admin, /api/astronomy-calendar, /api/concepts, /api/gems, /api/learning-path, /api/onboarding, /api/showcase | MISSING |
 | `/dashboard/saved` | 10 | saved | /api/users | — |
 | `/explore` | 20 | — | — | yes |
 | `/forgot-password` | 253 | auth | /api/admin | — |
 | `/gem-shop` | 397 | auth, rewards | /api/admin, /api/gems, /api/showcase | — |
 | `/gem` | 599 | auth, content3d/showcase, learning-path, rewards | /api/admin, /api/concepts, /api/explore/contextual-quiz, /api/explore/learning-links, /api/gems, /api/learning-path, /api/showcase, /api/showcase-catalog, /api/showcase-entities, /api/showcase-orbits | MISSING |
-| `/gem/tiers` | 296 | rewards, users | /api/gems, /api/showcase, /api/users | — |
+| `/gem/tiers` | 315 | rewards, users | /api/gems, /api/showcase, /api/users | — |
 | `/login` | 292 | auth | /api/admin | — |
 | `/messages/[conversationId]` | 168 | auth, messages, users | /api/admin, /api/messages, /api/users | — |
 | `/messages` | 120 | auth, messages, users | /api/admin, /api/messages, /api/users | — |
@@ -339,7 +339,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 ### `/dashboard`
 
-- **page:** `src/app/dashboard/page.tsx` (548 lines)
+- **page:** `src/app/dashboard/page.tsx` (556 lines)
 - **features:** `astronomy-calendar`, `auth`, `learning-path`, `onboarding`, `rewards`
 - **entry:** `@/features/astronomy-calendar/public`, `@/features/auth/public`, `@/features/learning-path/public`, `@/features/onboarding/public`, `@/features/rewards/public`
 - **api paths (sampled):** `/api/admin/teacher-applications`, `/api/admin/teacher-applications/`, `/astronomy-calendar`, `/auth/change-password`, `/auth/logout`, `/auth/me`, `/auth/neon`, `/auth/teacher-application`, `/auth/teacher-application/me`, `/auth/teacher-profile/me`, `/catalog`, `/check-in`
@@ -388,7 +388,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 ### `/gem/tiers`
 
-- **page:** `src/app/gem/tiers/page.tsx` (296 lines)
+- **page:** `src/app/gem/tiers/page.tsx` (315 lines)
 - **features:** `rewards`, `users`
 - **entry:** `@/features/rewards/public`, `@/features/users/public`
 - **api paths (sampled):** `/catalog`, `/decorations/catalog`, `/decorations/equip`, `/decorations/me`, `/decorations/purchase`, `/gems`, `/gems/shop/bootstrap`, `/gems/shop/catalog`, `/learner-tiers`, `/me/learner-profile`, `/public`, `/showcase`

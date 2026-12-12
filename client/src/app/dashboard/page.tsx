@@ -7,6 +7,7 @@ import {
   BookOpenCheck,
   CalendarDays,
   Compass,
+  Flame,
   Gem,
   Globe2,
   LogIn,
@@ -30,10 +31,8 @@ import {
 import { getLessonById, getLessonNeighbors, type LearningModule } from '@/data/learningPathCurriculum'
 import {
   fetchLearnerTiersWithProgress,
-  loadCompletedMilestoneIds,
   loadGemWallet,
   syncGemWallet,
-  syncSolarJourneyProgress,
   type LearnerTierProgress,
 } from '@/features/rewards/public'
 import { DashboardForYouPanel, DashboardOnboardingWelcome } from '@/features/onboarding/public'
@@ -140,7 +139,7 @@ export default function DashboardOverviewPage() {
   const { modules } = useLearningPath()
   const [done, setDone] = useState<LessonCompletionMap>({})
   const [lastLessonId, setLastLessonId] = useState<string | null>(null)
-  const [solarDoneCount, setSolarDoneCount] = useState(0)
+  const [streak, setStreak] = useState<{ days: number; activeToday: boolean } | null>(null)
   const [gemBalance, setGemBalance] = useState(0)
   const [tierProgress, setTierProgress] = useState<LearnerTierProgress | null>(null)
   const [now, setNow] = useState(() => new Date())
@@ -153,7 +152,10 @@ export default function DashboardOverviewPage() {
   useEffect(() => {
     const refreshGems = () => setGemBalance(loadGemWallet(userId).balance)
     refreshGems()
-    void syncGemWallet(userId).then((w) => setGemBalance(w.balance))
+    void syncGemWallet(userId).then((w) => {
+      setGemBalance(w.balance)
+      setStreak(w.streak ?? null)
+    })
     window.addEventListener('gem-wallet-changed', refreshGems)
     return () => window.removeEventListener('gem-wallet-changed', refreshGems)
   }, [userId])
@@ -179,8 +181,6 @@ export default function DashboardOverviewPage() {
       setDone(synced)
       setLastLessonId(loadLastLearningPathLessonId(userId))
     })
-    setSolarDoneCount(loadCompletedMilestoneIds(userId).size)
-    void syncSolarJourneyProgress(userId).then((synced) => setSolarDoneCount(synced.size))
   }, [userId])
 
   const doneCount = useMemo(() => Object.values(done).filter(Boolean).length, [done])
@@ -270,12 +270,20 @@ export default function DashboardOverviewPage() {
         />
         <TierTile tier={tierProgress} signedIn={Boolean(user)} />
         <StatTile
-          icon={Orbit}
+          icon={Flame}
           tone="amber"
-          label="Mốc khám phá"
-          value={String(solarDoneCount)}
-          hint="Hành trình Hệ Mặt Trời"
-          href="/explore"
+          label="Chuỗi ngày học"
+          value={user ? `${streak?.days ?? 0} ngày` : '—'}
+          hint={
+            !user
+              ? 'Đăng nhập để giữ chuỗi'
+              : streak?.activeToday
+                ? 'Hôm nay đã học — giữ vững nhé!'
+                : streak?.days
+                  ? 'Học một bài hôm nay để giữ chuỗi'
+                  : 'Học một bài để bắt đầu chuỗi'
+          }
+          href="/tutorial"
         />
       </section>
 
@@ -522,7 +530,7 @@ function TierTile({ tier, signedIn }: { tier: LearnerTierProgress | null; signed
     <Link href="/gem/tiers" className={cn(panel, 'group block p-4 transition hover:border-white/15 sm:p-5')}>
       <div className="flex items-center gap-2 text-xs text-ds-subtle">
         <Medal className="h-4 w-4 text-ds-brand-amber" />
-        Cấp độ
+        Hạng người học
       </div>
       {signedIn && current ? (
         <>

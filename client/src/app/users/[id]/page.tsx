@@ -20,7 +20,7 @@ import {
   fetchPublicUserProfile,
   type PublicUserProfile,
 } from '@/features/users/public'
-import { formatGemsEarnedRange } from '@/features/rewards/public'
+import { formatGemsEarnedRange, tierCheckoutDiscountPct, visibleTierPerks } from '@/features/rewards/public'
 import { useT } from '@/i18n/public'
 
 function formatMemberSince(iso: string | null): string {
@@ -291,16 +291,16 @@ export default function PublicUserProfilePage() {
             {t('publicUser.tierPerks', { tier: tier.nameVi })}
           </h2>
           <ul className="space-y-2 text-sm text-ds-muted">
-            {tier.perks.map((p) => (
+            {visibleTierPerks(tier).map((p) => (
               <li key={p.id} className="flex gap-2 rounded-lg border border-white/5 px-3 py-2">
                 <span className="text-cyan-400 shrink-0">✓</span>
                 <span className={p.highlight ? 'text-slate-100' : ''}>{p.labelVi}</span>
               </li>
             ))}
           </ul>
-          {tier.checkoutDiscountPct > 0 && (
+          {tierCheckoutDiscountPct(tier) > 0 && (
             <p className="mt-4 text-xs text-cyan-200/80">
-              {t('publicUser.checkoutDiscount', { pct: tier.checkoutDiscountPct })}
+              {t('publicUser.checkoutDiscount', { pct: tierCheckoutDiscountPct(tier) })}
             </p>
           )}
         </section>

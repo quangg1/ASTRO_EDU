@@ -1,6 +1,7 @@
 import { hasClientSession } from '@/features/auth/public'
 import { getApiPathBase } from '@/lib/apiConfig'
 import { fetchGemWalletFromServer } from './gemsWalletApi'
+import { FEATURE_COURSES } from '@/lib/featureFlags'
 
 const API = `${getApiPathBase()}/gems`
 
@@ -8,6 +9,8 @@ export interface LearnerTierPerk {
   id: string
   labelVi: string
   highlight: boolean
+  /** Chỉ có nghĩa khi bật Khóa học (giảm giá khi mua khóa). */
+  coursesOnly?: boolean
 }
 
 export interface LearnerTierPublic {
@@ -19,7 +22,19 @@ export interface LearnerTierPublic {
   minGemsEarned: number
   maxGemsEarned: number | null
   checkoutDiscountPct: number
+  /** Nội dung Khám phá được mở miễn phí ở hạng này. */
+  freeShowcase?: Array<'story' | 'orbit'>
   perks: LearnerTierPerk[]
+}
+
+/** Quyền lợi hiển thị được lúc này — ẩn giảm giá khóa học khi Khóa học đang tắt. */
+export function visibleTierPerks(tier: Pick<LearnerTierPublic, 'perks'>): LearnerTierPerk[] {
+  return tier.perks.filter((perk) => FEATURE_COURSES || !perk.coursesOnly)
+}
+
+/** % giảm khi mua khóa — 0 khi Khóa học đang tắt. */
+export function tierCheckoutDiscountPct(tier: Pick<LearnerTierPublic, 'checkoutDiscountPct'>): number {
+  return FEATURE_COURSES ? tier.checkoutDiscountPct : 0
 }
 
 export interface LearnerTierProgress {

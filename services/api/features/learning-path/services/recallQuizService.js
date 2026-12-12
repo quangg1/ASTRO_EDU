@@ -8,6 +8,8 @@ const { normalizeQuizList } = require('../../../shared/quizQuestion');
 const { sanitizeQuizQuestionForDelivery } = require('../../courses/services/courseContentRedact');
 const { gradeAnswers } = require('../../courses/services/quizExamService');
 const { recordRecallQuizSubmit } = require('../../learning-state/services/learningStateEngine');
+const { emitAsync } = require('../../../services/eventBus');
+const { mergeRewardSegments } = require('./learningPathRewards');
 
 let recallGatedLessonIdsCache = null;
 let recallGatedCacheAt = 0;
@@ -114,6 +116,19 @@ async function submitRecallQuiz(userId, lessonId, answers) {
 
   await recordRecallQuizSubmit(userId, String(hit.lesson.id).trim(), graded);
 
+  // Gem cho quiz ghi nhớ chỉ đến từ đây — kết quả server tự chấm.
+  const gatedIds = await getRecallGatedLessonIdSet();
+  const segments = passed
+    ? (
+        await emitAsync('learning.recall_quiz.graded', {
+          userId,
+          lessonId: String(hit.lesson.id).trim(),
+          passed,
+          gated: gatedIds.has(String(hit.lesson.id).trim()),
+        })
+      ).filter((r) => r && r.gemsEarned > 0)
+    : [];
+
   return {
     passed,
     score: graded.score,
@@ -127,6 +142,7 @@ async function submitRecallQuiz(userId, lessonId, answers) {
     })),
     lessonId: String(hit.lesson.id).trim(),
     alreadyMastered: false,
+    rewards: mergeRewardSegments(segments),
   };
 }
 

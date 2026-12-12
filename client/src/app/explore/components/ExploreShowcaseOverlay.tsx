@@ -63,6 +63,7 @@ type Props = Pick<
   | 'isOrbitUnlocked'
   | 'unlockPending'
   | 'orbitCost'
+  | 'orbitCostFor'
   | 'storyCost'
   | 'refreshGemBalance'
   | 'visibleOrbitEntities'
@@ -123,7 +124,7 @@ export function ExploreShowcaseOverlay(props: Props) {
     unlockOrbit,
     isOrbitUnlocked,
     unlockPending,
-    orbitCost,
+    orbitCostFor,
     storyCost,
     refreshGemBalance,
     visibleOrbitEntities,
@@ -260,7 +261,7 @@ export function ExploreShowcaseOverlay(props: Props) {
     return {
       ...gamificationStrip,
       storyCost,
-      orbitCost,
+      orbitCost: orbitCostFor(activeResolved.id),
       orbitUnlocked: isOrbitUnlocked(activeResolved.id),
       showOrbitUnlock: entityNeedsOrbitUnlock(activeResolved.id),
       planetStories,
@@ -291,7 +292,7 @@ export function ExploreShowcaseOverlay(props: Props) {
     gamificationStrip,
     activeResolved,
     storyCost,
-    orbitCost,
+    orbitCostFor,
     isOrbitUnlocked,
     planetStories,
     unlockPending,

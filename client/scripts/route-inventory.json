@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T11:16:45.604Z",
+  "generatedAt": "2026-12-12T11:37:00.111Z",
   "routes": [
     {
       "route": "/admin/astronomy-calendar",
@@ -2688,7 +2688,7 @@
     {
       "route": "/dashboard",
       "page": "src/app/dashboard/page.tsx",
-      "lineCount": 548,
+      "lineCount": 556,
       "hasTrace": false,
       "features": [
         "astronomy-calendar",
@@ -3029,7 +3029,7 @@
     {
       "route": "/gem/tiers",
       "page": "src/app/gem/tiers/page.tsx",
-      "lineCount": 296,
+      "lineCount": 315,
       "hasTrace": false,
       "features": [
         "rewards",

@@ -1,23 +1,37 @@
 const {
-  findLessonOpenTimestamp,
+  findLessonOpenReceivedAt,
 } = require('../../learning-path/services/learningPathEventQueryService');
 const {
   getLearnerProgress,
+  getLessonRewardIndex,
 } = require('../../learning-path/services/learningPathQueryService');
+const { getRecentQuestionIds } = require('../../learning-path/services/exploreQuizProgressService');
+const { getRewardableEntityIdSet } = require('../../content3d/services/showcaseContentService');
+const { calendarDayKeyVi, startOfCalendarDayVi } = require('../../../shared/calendarDayKey');
+const { getLearnerTierByEarned } = require('../constants/learnerTiers');
 const UserReward = require('../models/UserReward');
 const GemTransaction = require('../models/GemTransaction');
 const Achievement = require('../models/Achievement');
 const UserAchievement = require('../models/UserAchievement');
-const { DWELL_SEC_MIN, DH_BEAT_DWELL_SEC_MIN, DH_MAX_BEAT_REWARDS_PER_SESSION, DH_EARN_REASONS, GEM_EARN, depthGemsMap } = require('../constants/gemEarn');
+const {
+  DWELL_SEC_MIN,
+  DWELL_MAX_WINDOW_MS,
+  DH_BEAT_DWELL_SEC_MIN,
+  DH_MAX_BEAT_REWARDS_PER_SESSION,
+  DH_EARN_REASONS,
+  DAILY_ACTIVITY_EARN_CAP,
+  DAILY_CAPPED_REASONS,
+  DAILY_COUNT_CAP,
+  GEM_EARN,
+  depthGemsMap,
+} = require('../constants/gemEarn');
 const { getCachedSeasonalMultiplier, getWeeklyDeepHistoryCap, scaleEarn } = require('./gemRuntimeConfigService');
 const { handleLearnerTierProgression } = require('./learnerTierService');
 
 const DEPTH_GEMS = depthGemsMap();
+const DEPTH_LABEL_VI = { beginner: 'Cơ bản', explorer: 'Cơ chế', researcher: 'Chuyên sâu' };
 
-function computeLevel(totalGemsEarned) {
-  const t = Math.max(0, Number(totalGemsEarned) || 0);
-  return Math.max(1, Math.min(50, Math.floor(Math.sqrt(t / 25)) + 1));
-}
+const CAPPED_REASON_SET = new Set(DAILY_CAPPED_REASONS);
 
 function utcDayBounds(d) {
   const x = d instanceof Date ? d : new Date(d);
@@ -29,11 +43,43 @@ function utcDayBounds(d) {
   return { start, end, key: `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}` };
 }
 
-async function applyGemEarn(userId, amount, txBase) {
-  if (!amount || amount <= 0) return null;
+/** Ngày theo giờ Việt Nam — giới hạn theo ngày và chuỗi ngày đều tính theo đây. */
+function vnDayBounds(now = new Date()) {
+  const start = startOfCalendarDayVi(now);
+  return { start, end: new Date(start.getTime() + 86400_000), key: calendarDayKeyVi(now) };
+}
+
+/** Gem từ hoạt động học/khám phá đã nhận hôm nay (giờ VN) — để áp trần ngày. */
+async function cappedGemsEarnedToday(userId) {
+  const agg = await GemTransaction.aggregate([
+    {
+      $match: {
+        userId,
+        reason: { $in: [...DAILY_CAPPED_REASONS] },
+        createdAt: { $gte: vnDayBounds().start },
+        delta: { $gt: 0 },
+      },
+    },
+    { $group: { _id: null, total: { $sum: '$delta' } } },
+  ]);
+  return Number(agg[0]?.total) || 0;
+}
+
+function countReasonToday(userId, reason) {
+  return GemTransaction.countDocuments({ userId, reason, createdAt: { $gte: vnDayBounds().start } });
+}
+
+async function applyGemEarn(userId, requested, txBase) {
+  let amount = Math.round(Number(requested) || 0);
+  if (amount <= 0) return null;
+  // Trần ngày: chạm trần thì chỉ cộng phần còn lại, hết thì thôi.
+  if (CAPPED_REASON_SET.has(txBase?.reason)) {
+    const remaining = DAILY_ACTIVITY_EARN_CAP - (await cappedGemsEarnedToday(userId));
+    amount = Math.min(amount, remaining);
+    if (amount <= 0) return null;
+  }
   const prev = await UserReward.findOne({ userId }).lean();
   const prevTotal = prev?.totalGemsEarned ?? 0;
-  const prevLevel = computeLevel(prevTotal);
   const updated = await UserReward.findOneAndUpdate(
     { userId },
     {
@@ -49,11 +95,8 @@ async function applyGemEarn(userId, amount, txBase) {
     { upsert: true, new: true, setDefaultsOnInsert: true },
   ).lean();
   const nextTotal = updated.totalGemsEarned ?? 0;
-  const nextLevel = computeLevel(nextTotal);
-  const levelUp = nextLevel > prevLevel;
-  if (nextLevel !== (updated.level ?? 1)) {
-    await UserReward.updateOne({ userId }, { $set: { level: nextLevel } });
-  }
+  // "Lên cấp" giờ chỉ có một nghĩa: lên hạng người học.
+  const levelUp = getLearnerTierByEarned(nextTotal).id !== getLearnerTierByEarned(prevTotal).id;
   void handleLearnerTierProgression(userId, prevTotal, nextTotal).catch((err) => {
     console.error('[rewards] learner tier progression failed:', err?.message || err);
   });
@@ -63,18 +106,16 @@ async function applyGemEarn(userId, amount, txBase) {
     delta: amount,
     balanceAfter: updated.gemBalance,
   });
-  return { updated, levelUp, prevLevel, nextLevel };
+  return { updated, levelUp, amount };
 }
 
 async function updateStreak(userId, rewardDoc) {
-  const { key } = utcDayBounds(new Date());
+  const { key } = vnDayBounds();
   const last = String(rewardDoc?.lastStreakDay || '');
   if (last === key) {
     return { streakDays: rewardDoc.streakDays ?? 0, bumped: false };
   }
-  const yesterday = new Date();
-  yesterday.setUTCDate(yesterday.getUTCDate() - 1);
-  const yKey = utcDayBounds(yesterday).key;
+  const yKey = calendarDayKeyVi(new Date(Date.now() - 86400_000));
   let nextStreak = 1;
   if (last === yKey) nextStreak = (rewardDoc.streakDays ?? 0) + 1;
   await UserReward.updateOne({ userId }, { $set: { lastStreakDay: key, streakDays: nextStreak } });
@@ -121,30 +162,15 @@ async function checkAchievements(userId) {
   return unlocked;
 }
 
-async function findOpenTimestamp(userId, lessonId, sessionId, beforeTs) {
-  return findLessonOpenTimestamp(userId, lessonId, sessionId, beforeTs);
+/** Mỗi bài chỉ thưởng mỗi loại một lần — bỏ tick rồi tick lại không sinh thêm gem. */
+async function lessonRewarded(userId, lessonId, reason) {
+  return Boolean(await GemTransaction.exists({ userId, lessonId, reason }));
 }
 
-async function lessonDwellRewardedToday(userId, lessonId) {
-  const { start, end } = utcDayBounds(new Date());
-  const c = await GemTransaction.countDocuments({
-    userId,
-    lessonId,
-    reason: 'lp_complete_dwell',
-    createdAt: { $gte: start, $lt: end },
-  });
-  return c > 0;
-}
-
-async function hasDepthComplete(userId, lessonId, depth) {
-  if (!depth) return true;
-  const c = await GemTransaction.countDocuments({
-    userId,
-    lessonId,
-    depth,
-    reason: 'depth_complete',
-  });
-  return c > 0;
+async function isRewardableEntity(entityId) {
+  if (!entityId || entityId.length > 120) return false;
+  const known = await getRewardableEntityIdSet();
+  return known.has(entityId);
 }
 
 async function sceneDiscoveryRewarded(userId, entityId) {
@@ -155,8 +181,6 @@ async function sceneDiscoveryRewarded(userId, entityId) {
   });
   return c > 0;
 }
-
-const { startOfCalendarDayVi } = require('../../../shared/calendarDayKey');
 
 async function contextualQuizPassedRewardedToday(userId, entityId) {
   const since = startOfCalendarDayVi();
@@ -212,6 +236,60 @@ async function deepHistorySiteRewarded(userId, entityId, siteId) {
   });
 }
 
+async function finishSegment(userId, agg, label) {
+  if (!agg) return null;
+  const urAfter = await UserReward.findOne({ userId }).lean();
+  const streakResult = await updateStreak(userId, urAfter);
+  const newAchievements = await checkAchievements(userId);
+  return {
+    gemsEarned: agg.amount,
+    newBalance: urAfter?.gemBalance ?? agg.updated.gemBalance,
+    levelUp: Boolean(agg.levelUp),
+    newAchievements,
+    streakResult,
+    label,
+  };
+}
+
+/**
+ * Quiz ghi nhớ do server chấm (không phải sự kiện client) — nguồn duy nhất của
+ * thưởng recall. Lần đầu đạt: thưởng đầy đủ; ôn lại đạt: tối đa một lần/bài/ngày.
+ * @param {string} userId
+ * @param {{ lessonId: string, passed: boolean, gated: boolean }} result
+ */
+async function processRecallQuizGraded(userId, { lessonId, passed, gated }) {
+  if (!userId || !lessonId || !passed || !gated) return null;
+  const lid = String(lessonId).trim();
+  const seasonalMult = await getCachedSeasonalMultiplier();
+  const { lessons } = await getLessonRewardIndex();
+  const meta = lessons.get(lid);
+  if (!meta) return null;
+
+  let reason = 'recall_quiz_first';
+  if (await lessonRewarded(userId, lid, 'recall_quiz_first')) {
+    reason = 'recall_quiz_retry';
+    const retriedToday = await GemTransaction.exists({
+      userId,
+      lessonId: lid,
+      reason,
+      createdAt: { $gte: vnDayBounds().start },
+    });
+    if (retriedToday) return null;
+  }
+  const agg = await applyGemEarn(userId, scaleEarn(GEM_EARN[reason], seasonalMult), {
+    reason,
+    lessonId: lid,
+    nodeId: meta.nodeId || null,
+    depth: meta.depth,
+    metadata: { seasonalMultiplier: seasonalMult },
+  });
+  return finishSegment(
+    userId,
+    agg,
+    reason === 'recall_quiz_first' ? 'Quiz ghi nhớ — lần đầu đạt' : 'Quiz ghi nhớ — ôn lại đạt',
+  );
+}
+
 /**
  * @returns {Promise<null|{ gemsEarned: number, newBalance: number, levelUp: boolean, newAchievements: any[], streakResult: any, label: string }>}
  */
@@ -221,121 +299,58 @@ async function processLearningPathRewardEvent(userId, ev) {
   const seasonalMult = await getCachedSeasonalMultiplier();
 
   if (ev.eventName === 'lp_lesson_completed_toggled' && ev.completed === true && ev.lessonId) {
-    const lessonId = String(ev.lessonId);
+    const lessonId = String(ev.lessonId).trim();
     const sessionId = String(ev.sessionId || '');
-    const depth = ev.depth && DEPTH_GEMS[ev.depth] != null ? ev.depth : null;
-    const openedAt = await findOpenTimestamp(userId, lessonId, sessionId, ev.timestamp);
-    let dwellSec = 0;
-    if (openedAt) dwellSec = (ev.timestamp.getTime() - new Date(openedAt).getTime()) / 1000;
+    // Mã bài và độ sâu lấy từ giáo trình trên server, không lấy từ client.
+    const { lessons } = await getLessonRewardIndex();
+    const meta = lessons.get(lessonId);
+    if (!meta) return null;
+    const depth = meta.depth && DEPTH_GEMS[meta.depth] != null ? meta.depth : null;
 
-    let total = 0;
-    const parts = [];
-    const labels = [];
+    // Thời gian đọc đo bằng giờ server nhận hai sự kiện (client gửi theo lô ~12 s).
+    const receivedAt = ev.receivedAt instanceof Date ? ev.receivedAt : new Date();
+    const openedAt = await findLessonOpenReceivedAt(userId, lessonId, sessionId, receivedAt);
+    const dwellMs = openedAt ? receivedAt.getTime() - new Date(openedAt).getTime() : 0;
+    if (dwellMs < DWELL_SEC_MIN * 1000 || dwellMs > DWELL_MAX_WINDOW_MS) return null;
+    const dwellSec = Math.round(dwellMs / 1000);
 
-    if (dwellSec >= DWELL_SEC_MIN) {
-      const already = await lessonDwellRewardedToday(userId, lessonId);
-      if (!already) {
-        total += GEM_EARN.lp_complete_dwell;
-        parts.push('complete_lesson');
-        labels.push('Hoàn thành bài (đủ thời gian đọc)');
-      }
-    }
+    const segments = [];
+    const txBase = { lessonId, nodeId: meta.nodeId || null, depth, sessionId: sessionId || null };
 
-    if (depth) {
-      const hadDepth = await hasDepthComplete(userId, lessonId, depth);
-      if (!hadDepth) {
-        total += DEPTH_GEMS[depth];
-        parts.push(`depth_${depth}`);
-        labels.push(`Độ sâu ${depth}`);
-      }
-    }
-
-    if (total <= 0) return null;
-
-    let gemsEarned = 0;
-    let agg = null;
-    let levelUpAny = false;
-    if (parts.includes('complete_lesson')) {
-      const amt = scaleEarn(GEM_EARN.lp_complete_dwell, seasonalMult);
-      gemsEarned += amt;
-      agg = await applyGemEarn(userId, amt, {
+    if (!(await lessonRewarded(userId, lessonId, 'lp_complete_dwell'))) {
+      const agg = await applyGemEarn(userId, scaleEarn(GEM_EARN.lp_complete_dwell, seasonalMult), {
+        ...txBase,
         reason: 'lp_complete_dwell',
-        lessonId,
-        nodeId: ev.nodeId || null,
-        depth,
-        sessionId: sessionId || null,
         metadata: { dwellSec, seasonalMultiplier: seasonalMult },
       });
-      if (agg?.levelUp) levelUpAny = true;
+      if (agg) segments.push({ agg, label: 'Hoàn thành bài' });
     }
-    if (depth && parts.includes(`depth_${depth}`)) {
-      const baseDepth = DEPTH_GEMS[depth];
-      const amt = scaleEarn(baseDepth, seasonalMult);
-      gemsEarned += amt;
-      const r2 = await applyGemEarn(userId, amt, {
+    if (depth && !(await lessonRewarded(userId, lessonId, 'depth_complete'))) {
+      const agg = await applyGemEarn(userId, scaleEarn(DEPTH_GEMS[depth], seasonalMult), {
+        ...txBase,
         reason: 'depth_complete',
-        lessonId,
-        nodeId: ev.nodeId || null,
-        depth,
-        sessionId: sessionId || null,
         metadata: { seasonalMultiplier: seasonalMult },
       });
-      if (r2) {
-        agg = r2;
-        if (r2.levelUp) levelUpAny = true;
-      }
+      if (agg) segments.push({ agg, label: `Độ sâu ${DEPTH_LABEL_VI[depth] || depth}` });
     }
+    if (!segments.length) return null;
 
-    const urAfter = await UserReward.findOne({ userId }).lean();
-    const streakResult = await updateStreak(userId, urAfter);
-    const newAchievements = await checkAchievements(userId);
+    const last = segments[segments.length - 1].agg;
+    const result = await finishSegment(userId, last, segments.map((x) => x.label).join(' · '));
     return {
-      gemsEarned,
-      newBalance: urAfter?.gemBalance ?? agg?.updated?.gemBalance ?? 0,
-      levelUp: levelUpAny,
-      newAchievements,
-      streakResult,
-      label: labels.join(' · ') || 'Lộ trình',
+      ...result,
+      gemsEarned: segments.reduce((sum, x) => sum + x.agg.amount, 0),
+      levelUp: segments.some((x) => x.agg.levelUp),
     };
   }
 
-  if (ev.eventName === 'lp_lesson_mastered' && ev.lessonId) {
-    const lessonId = String(ev.lessonId);
-    const meta = ev.metadata && typeof ev.metadata === 'object' ? ev.metadata : {};
-    const firstRecall = meta.firstRecallPass !== false;
-    let base = firstRecall ? GEM_EARN.recall_quiz_first : GEM_EARN.recall_quiz_retry;
-    if (firstRecall) {
-      const existed = await GemTransaction.exists({ userId, lessonId, reason: 'recall_quiz_first' });
-      if (existed) base = GEM_EARN.recall_quiz_retry;
-    }
-    const gems = scaleEarn(base, seasonalMult);
-    const reason = base === GEM_EARN.recall_quiz_first ? 'recall_quiz_first' : 'recall_quiz_retry';
-    const agg = await applyGemEarn(userId, gems, {
-      reason,
-      lessonId,
-      nodeId: ev.nodeId || null,
-      depth: ev.depth || null,
-      sessionId: ev.sessionId || null,
-      metadata: { firstRecall, seasonalMultiplier: seasonalMult },
-    });
-    if (!agg) return null;
-    const urAfter = await UserReward.findOne({ userId }).lean();
-    const streakResult = await updateStreak(userId, urAfter);
-    const newAchievements = await checkAchievements(userId);
-    return {
-      gemsEarned: gems,
-      newBalance: agg.updated.gemBalance,
-      levelUp: agg.levelUp,
-      newAchievements,
-      streakResult,
-      label: reason === 'recall_quiz_first' ? 'Quiz nhớ — lần đầu đạt' : 'Quiz nhớ — ôn lại đạt',
-    };
-  }
+  // Thưởng quiz ghi nhớ đi qua processRecallQuizGraded (server chấm), không qua sự kiện client.
+  if (ev.eventName === 'lp_lesson_mastered') return null;
 
   if (ev.eventName === 'scene_entity_discovered') {
     const meta = ev.metadata && typeof ev.metadata === 'object' ? ev.metadata : {};
     const entityId = String(meta.entityId || '').trim();
-    if (!entityId) return null;
+    if (!(await isRewardableEntity(entityId))) return null;
 
     const up = await getLearnerProgress(userId);
     const completed = up?.learningPathCompletedLessonIds || [];
@@ -343,6 +358,9 @@ async function processLearningPathRewardEvent(userId, ev) {
 
     const rewarded = await sceneDiscoveryRewarded(userId, entityId);
     if (rewarded) return null;
+    if ((await countReasonToday(userId, 'scene_entity_discovered')) >= DAILY_COUNT_CAP.scene_entity_discovered) {
+      return null;
+    }
 
     const amt = scaleEarn(GEM_EARN.scene_entity_discovered, seasonalMult);
     const agg = await applyGemEarn(userId, amt, {
@@ -351,18 +369,7 @@ async function processLearningPathRewardEvent(userId, ev) {
       sessionId: ev.sessionId || null,
       metadata: { rarity: meta.rarity || null, seasonalMultiplier: seasonalMult },
     });
-    if (!agg) return null;
-    const urAfter = await UserReward.findOne({ userId }).lean();
-    const streakResult = await updateStreak(userId, urAfter);
-    const newAchievements = await checkAchievements(userId);
-    return {
-      gemsEarned: amt,
-      newBalance: agg.updated.gemBalance,
-      levelUp: agg.levelUp,
-      newAchievements,
-      streakResult,
-      label: 'Khám phá 3D',
-    };
+    return finishSegment(userId, agg, 'Khám phá 3D');
   }
 
   if (ev.eventName === 'scene_contextual_quiz_passed') {
@@ -370,7 +377,17 @@ async function processLearningPathRewardEvent(userId, ev) {
     const entityId = String(meta.entityId || '').trim();
     const correctCount = Number(meta.correctCount ?? 0);
     const totalCount = Number(meta.totalCount ?? 0);
-    if (!entityId || totalCount < 1 || correctCount < totalCount) return null;
+    if (totalCount < 1 || correctCount < totalCount) return null;
+    if (!(await isRewardableEntity(entityId))) return null;
+    // Chỉ thưởng khi hôm nay server thực sự đã phát bộ câu hỏi cho thiên thể này.
+    const delivered = await getRecentQuestionIds(userId, entityId);
+    if (!delivered.length) return null;
+    if (
+      (await countReasonToday(userId, 'scene_contextual_quiz_passed')) >=
+      DAILY_COUNT_CAP.scene_contextual_quiz_passed
+    ) {
+      return null;
+    }
 
     const up = await getLearnerProgress(userId);
     const completed = up?.learningPathCompletedLessonIds || [];
@@ -385,18 +402,7 @@ async function processLearningPathRewardEvent(userId, ev) {
       sessionId: ev.sessionId || null,
       metadata: { correctCount, totalCount, seasonalMultiplier: seasonalMult },
     });
-    if (!agg) return null;
-    const urAfter = await UserReward.findOne({ userId }).lean();
-    const streakResult = await updateStreak(userId, urAfter);
-    const newAchievements = await checkAchievements(userId);
-    return {
-      gemsEarned: amt,
-      newBalance: agg.updated.gemBalance,
-      levelUp: agg.levelUp,
-      newAchievements,
-      streakResult,
-      label: 'Quiz ngữ cảnh Explore',
-    };
+    return finishSegment(userId, agg, 'Quiz ngữ cảnh Explore');
   }
 
   if (ev.eventName === 'deep_history_beat_dwell') {
@@ -405,7 +411,7 @@ async function processLearningPathRewardEvent(userId, ev) {
     const beatId = Number(meta.beatId);
     const dwellSec = Number(meta.dwellSec ?? ev.durationSec ?? 0);
     const sessionId = String(ev.sessionId || '');
-    if (!entityId || !Number.isFinite(beatId)) return null;
+    if (!entityId || entityId.length > 120 || !Number.isInteger(beatId) || beatId < 0 || beatId > 500) return null;
     if (dwellSec < DH_BEAT_DWELL_SEC_MIN) return null;
 
     const beatSessionCount = await deepHistoryBeatRewardsInSession(userId, sessionId);
@@ -423,18 +429,7 @@ async function processLearningPathRewardEvent(userId, ev) {
       sessionId: sessionId || null,
       metadata: { beatId, dwellSec, seasonalMultiplier: seasonalMult },
     });
-    if (!agg) return null;
-    const urAfter = await UserReward.findOne({ userId }).lean();
-    const streakResult = await updateStreak(userId, urAfter);
-    const newAchievements = await checkAchievements(userId);
-    return {
-      gemsEarned: amt,
-      newBalance: agg.updated.gemBalance,
-      levelUp: agg.levelUp,
-      newAchievements,
-      streakResult,
-      label: 'Deep History — xem giai đoạn',
-    };
+    return finishSegment(userId, agg, 'Deep History — xem giai đoạn');
   }
 
   if (ev.eventName === 'deep_history_site_opened') {
@@ -442,7 +437,7 @@ async function processLearningPathRewardEvent(userId, ev) {
     const entityId = String(meta.entityId || '').trim();
     const siteId = String(meta.siteId || '').trim();
     const sessionId = String(ev.sessionId || '');
-    if (!entityId || !siteId) return null;
+    if (!entityId || !siteId || entityId.length > 120 || siteId.length > 120) return null;
     if (await deepHistorySiteRewarded(userId, entityId, siteId)) return null;
 
     const weeklyCap = await getWeeklyDeepHistoryCap();
@@ -456,18 +451,7 @@ async function processLearningPathRewardEvent(userId, ev) {
       sessionId: sessionId || null,
       metadata: { siteId, seasonalMultiplier: seasonalMult },
     });
-    if (!agg) return null;
-    const urAfter = await UserReward.findOne({ userId }).lean();
-    const streakResult = await updateStreak(userId, urAfter);
-    const newAchievements = await checkAchievements(userId);
-    return {
-      gemsEarned: amt,
-      newBalance: agg.updated.gemBalance,
-      levelUp: agg.levelUp,
-      newAchievements,
-      streakResult,
-      label: 'Deep History — mở điểm',
-    };
+    return finishSegment(userId, agg, 'Deep History — mở điểm');
   }
 
   return null;
@@ -503,9 +487,10 @@ function mergeRewardSegments(segments) {
 }
 
 module.exports = {
-  computeLevel,
   utcDayBounds,
+  vnDayBounds,
   applyGemEarn,
   processLearningPathRewardEvent,
+  processRecallQuizGraded,
   mergeRewardSegments,
 };

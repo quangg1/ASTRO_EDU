@@ -317,6 +317,8 @@ export const viMessages = {
     showcaseTabSky: "bầu trời",
     showcaseUnlockOrbit: "Mở quỹ đạo ({cost} gem)",
     showcaseUnlockStory: "Mở tour ({cost} gem)",
+    showcaseUnlockStoryFree: "Mở tour miễn phí",
+    showcaseUnlockOrbitFree: "Mở quỹ đạo miễn phí",
     showcaseYourGems: "Gem của bạn",
   },
   landing: {

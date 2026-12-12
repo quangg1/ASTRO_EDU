@@ -44,7 +44,19 @@ export declare const GemTransactionSchema: z.ZodObject<{
 export type GemTransaction = z.infer<typeof GemTransactionSchema>;
 export declare const GemWalletDataSchema: z.ZodObject<{
     balance: z.ZodNumber;
+    /** @deprecated Cấp 1–50 cũ, không còn hiển thị — dùng learnerTier. */
     level: z.ZodOptional<z.ZodNumber>;
+    /** Chuỗi ngày học theo giờ Việt Nam. */
+    streak: z.ZodOptional<z.ZodObject<{
+        days: z.ZodNumber;
+        activeToday: z.ZodBoolean;
+    }, "strip", z.ZodTypeAny, {
+        days: number;
+        activeToday: boolean;
+    }, {
+        days: number;
+        activeToday: boolean;
+    }>>;
     totalGemsEarned: z.ZodOptional<z.ZodNumber>;
     /** Learner tier progress — shape from learnerTierService (client-only display). */
     learnerTier: z.ZodOptional<z.ZodUnknown>;
@@ -105,6 +117,10 @@ export declare const GemWalletDataSchema: z.ZodObject<{
         } | undefined;
     }[];
     level?: number | undefined;
+    streak?: {
+        days: number;
+        activeToday: boolean;
+    } | undefined;
     totalGemsEarned?: number | undefined;
     learnerTier?: unknown;
 }, {
@@ -122,6 +138,10 @@ export declare const GemWalletDataSchema: z.ZodObject<{
         } | undefined;
     }[];
     level?: number | undefined;
+    streak?: {
+        days: number;
+        activeToday: boolean;
+    } | undefined;
     totalGemsEarned?: number | undefined;
     learnerTier?: unknown;
 }>;
@@ -130,7 +150,19 @@ export declare const GemWalletResponseSchema: z.ZodObject<{
     success: z.ZodLiteral<true>;
     data: z.ZodObject<{
         balance: z.ZodNumber;
+        /** @deprecated Cấp 1–50 cũ, không còn hiển thị — dùng learnerTier. */
         level: z.ZodOptional<z.ZodNumber>;
+        /** Chuỗi ngày học theo giờ Việt Nam. */
+        streak: z.ZodOptional<z.ZodObject<{
+            days: z.ZodNumber;
+            activeToday: z.ZodBoolean;
+        }, "strip", z.ZodTypeAny, {
+            days: number;
+            activeToday: boolean;
+        }, {
+            days: number;
+            activeToday: boolean;
+        }>>;
         totalGemsEarned: z.ZodOptional<z.ZodNumber>;
         /** Learner tier progress — shape from learnerTierService (client-only display). */
         learnerTier: z.ZodOptional<z.ZodUnknown>;
@@ -191,6 +223,10 @@ export declare const GemWalletResponseSchema: z.ZodObject<{
             } | undefined;
         }[];
         level?: number | undefined;
+        streak?: {
+            days: number;
+            activeToday: boolean;
+        } | undefined;
         totalGemsEarned?: number | undefined;
         learnerTier?: unknown;
     }, {
@@ -208,6 +244,10 @@ export declare const GemWalletResponseSchema: z.ZodObject<{
             } | undefined;
         }[];
         level?: number | undefined;
+        streak?: {
+            days: number;
+            activeToday: boolean;
+        } | undefined;
         totalGemsEarned?: number | undefined;
         learnerTier?: unknown;
     }>;
@@ -228,6 +268,10 @@ export declare const GemWalletResponseSchema: z.ZodObject<{
             } | undefined;
         }[];
         level?: number | undefined;
+        streak?: {
+            days: number;
+            activeToday: boolean;
+        } | undefined;
         totalGemsEarned?: number | undefined;
         learnerTier?: unknown;
     };
@@ -248,6 +292,10 @@ export declare const GemWalletResponseSchema: z.ZodObject<{
             } | undefined;
         }[];
         level?: number | undefined;
+        streak?: {
+            days: number;
+            activeToday: boolean;
+        } | undefined;
         totalGemsEarned?: number | undefined;
         learnerTier?: unknown;
     };

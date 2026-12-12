@@ -5,7 +5,7 @@
  * Chỉ đọc — muốn cộng gem thì dùng `applyGemEarn` trong `rewardEngine`.
  */
 const gemTransactionRepository = require('../repositories/gemTransactionRepository');
-const { utcDayBounds } = require('./rewardEngine');
+const { vnDayBounds } = require('./rewardEngine');
 
 /** Metadata lồng nhau được phẳng hóa thành `metadata.<key>` cho truy vấn Mongo. */
 function withMetadata(filter, metadata) {
@@ -29,9 +29,9 @@ function hasEarnedReason({ userId, reason }) {
   return gemTransactionRepository.exists({ userId, reason });
 }
 
-/** Đã nhận `reason` trong ngày UTC hôm nay chưa (giới hạn theo ngày). */
+/** Đã nhận `reason` trong hôm nay (giờ Việt Nam) chưa (giới hạn theo ngày). */
 function hasEarnedToday({ userId, reason, now = new Date() }) {
-  return gemTransactionRepository.existsInRange({ userId, reason }, utcDayBounds(now));
+  return gemTransactionRepository.existsInRange({ userId, reason }, vnDayBounds(now));
 }
 
 /** Đếm số lần nhận `reason` trong `days` ngày gần nhất (giới hạn theo tuần). */

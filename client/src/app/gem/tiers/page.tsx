@@ -8,15 +8,23 @@ import { LearnerTierBadge } from '@/features/users/public'
 import {
   fetchLearnerTiersWithProgress,
   formatGemsEarnedRange,
+  tierCheckoutDiscountPct,
+  visibleTierPerks,
   type LearnerTierPublic,
   type LearnerTierProgress,
 } from '@/features/rewards/public'
+import { FEATURE_COURSES } from '@/lib/featureFlags'
 
 const COMPARE_ROWS: { key: string; label: string; value: (t: LearnerTierPublic) => string | boolean }[] = [
   {
-    key: 'checkout',
-    label: 'Giảm giá khóa trả phí (không trừ gem)',
-    value: (t) => (t.checkoutDiscountPct > 0 ? `${t.checkoutDiscountPct}%` : '—'),
+    key: 'free_story',
+    label: 'Mở miễn phí mọi story tour',
+    value: (t) => Boolean(t.freeShowcase?.includes('story')),
+  },
+  {
+    key: 'free_orbit',
+    label: 'Mở miễn phí mọi quỹ đạo',
+    value: (t) => Boolean(t.freeShowcase?.includes('orbit')),
   },
   {
     key: 'badge',
@@ -30,14 +38,18 @@ const COMPARE_ROWS: { key: string; label: string; value: (t: LearnerTierPublic) 
   },
   {
     key: 'beta',
-    label: 'Ưu tiên beta',
+    label: 'Ưu tiên dùng thử tính năng mới',
     value: (t) => t.id === 'pioneer' || t.id === 'voyager',
   },
-  {
-    key: 'featured',
-    label: 'Nổi bật cộng đồng',
-    value: (t) => t.id === 'voyager',
-  },
+  ...(FEATURE_COURSES
+    ? [
+        {
+          key: 'checkout',
+          label: 'Giảm giá khóa trả phí (không trừ gem)',
+          value: (t: LearnerTierPublic) => (t.checkoutDiscountPct > 0 ? `${t.checkoutDiscountPct}%` : '—'),
+        },
+      ]
+    : []),
 ]
 
 function TierColumn({
@@ -80,14 +92,14 @@ function TierColumn({
           {tier.emoji} {tier.nameVi}
         </h2>
         <p className="mt-1 text-xs text-ds-muted">{formatGemsEarnedRange(tier)}</p>
-        {tier.checkoutDiscountPct > 0 && (
+        {tierCheckoutDiscountPct(tier) > 0 && (
           <p className="mt-3 text-sm font-medium text-cyan-200">
-            Giảm {tier.checkoutDiscountPct}% khi mua khóa
+            Giảm {tierCheckoutDiscountPct(tier)}% khi mua khóa
           </p>
         )}
       </div>
       <ul className="mt-5 flex-1 space-y-2.5 text-sm">
-        {tier.perks.map((perk) => (
+        {visibleTierPerks(tier).map((perk) => (
           <li key={perk.id} className="flex gap-2 text-ds-muted">
             <Check
               className={`mt-0.5 h-4 w-4 shrink-0 ${perk.highlight ? 'text-cyan-400' : 'text-ds-subtle'}`}
@@ -184,7 +196,7 @@ export default function LearnerTiersPage() {
           Về Gem
         </Link>
         <h1 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
-          Hạng Learner
+          Hạng người học
         </h1>
         <p className="mt-2 text-sm text-ds-muted max-w-2xl leading-relaxed">
           {policyVi ||
@@ -269,13 +281,20 @@ export default function LearnerTiersPage() {
 
       <section className="rounded-2xl border border-ds-border bg-ds-elevated p-5 text-sm text-ds-muted space-y-2">
         <p>
-          <strong className="text-slate-200">Thanh toán:</strong> Coupon, voucher gem (đốt gem), hoặc giảm giá hạng —
-          chỉ một loại mỗi đơn. Nếu hạng của bạn đã cho % cao hơn voucher, hệ thống tự áp ưu đãi hạng.
+          <strong className="text-slate-200">Kiếm gem:</strong> mỗi bài thưởng một lần khi đọc đủ ít nhất 1 phút; quiz
+          ghi nhớ do hệ thống chấm. Gem từ học và khám phá tối đa 200 mỗi ngày.
         </p>
         <p>
-          <strong className="text-slate-200">Pioneer trở lên:</strong> Giảm 10–15%, trang trí độc quyền, và ưu tiên
-          mời thử tính năng beta theo từng đợt.
+          <strong className="text-slate-200">Mở nội dung Khám phá:</strong> học xong một bài về thiên thể nào là mở
+          miễn phí story và quỹ đạo của thiên thể đó; từ hạng Nhà thiên văn mở miễn phí mọi story, từ Người tiên phong
+          mở miễn phí mọi quỹ đạo.
         </p>
+        {FEATURE_COURSES ? (
+          <p>
+            <strong className="text-slate-200">Thanh toán khóa học:</strong> Coupon, voucher gem (đốt gem), hoặc giảm
+            giá hạng — chỉ một loại mỗi đơn. Nếu hạng của bạn đã cho % cao hơn voucher, hệ thống tự áp ưu đãi hạng.
+          </p>
+        ) : null}
       </section>
 
       <div className="flex flex-wrap gap-3">
@@ -284,9 +303,9 @@ export default function LearnerTiersPage() {
             Xem ví Gem
           </Button>
         </Link>
-        <Link href="/courses">
+        <Link href={FEATURE_COURSES ? '/courses' : '/tutorial'}>
           <Button type="button" variant="ghost">
-            Khám phá khóa học
+            {FEATURE_COURSES ? 'Khám phá khóa học' : 'Vào lộ trình học'}
           </Button>
         </Link>
       </div>

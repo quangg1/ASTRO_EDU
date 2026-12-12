@@ -71,6 +71,8 @@ function normalizeLearningPathEvent(rawEvent, userId) {
     sessionId,
     eventName,
     timestamp,
+    /** Giờ server nhận sự kiện — dùng cho thưởng, vì `timestamp` do client tự ghi. */
+    receivedAt: new Date(),
     moduleId: rawEvent?.moduleId ? String(rawEvent.moduleId).trim() : null,
     nodeId: rawEvent?.nodeId ? String(rawEvent.nodeId).trim() : null,
     lessonId: rawEvent?.lessonId ? String(rawEvent.lessonId).trim() : null,

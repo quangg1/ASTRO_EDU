@@ -36,6 +36,7 @@ const learningPathEventSchema = new mongoose.Schema(
       index: true,
     },
     timestamp: { type: Date, required: true, index: true },
+    receivedAt: { type: Date, default: null },
     moduleId: { type: String, default: null, index: true },
     nodeId: { type: String, default: null, index: true },
     lessonId: { type: String, default: null, index: true },
