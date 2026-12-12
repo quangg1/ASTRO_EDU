@@ -11,9 +11,9 @@ const PRESETS: ReadonlyArray<{
   title: string
 }> = [
   { id: 'live', label: 'Bây giờ', title: 'Giờ thực — đồng hồ chạy theo giây' },
-  { id: 'morning', label: 'Sáng', title: '6:00 giờ địa phương — bình minh' },
+  { id: 'morning', label: 'Sáng', title: 'Sau khi mặt trời mọc ~1,5 giờ ở nơi ngắm — trời đã sáng' },
   { id: 'afternoon', label: 'Chiều', title: '14:00 giờ địa phương — ban ngày' },
-  { id: 'evening', label: 'Tối', title: '21:00 giờ địa phương — bầu trời đêm, sao' },
+  { id: 'evening', label: 'Tối', title: '21:00 (hoặc sau lặn ~1,5 giờ nếu trời còn sáng) — bầu trời đêm, sao' },
 ]
 
 type Props = {

@@ -64,7 +64,7 @@ export function ExploreSkyTargetCard({
         : 'Thiên thể'
 
   const v = info?.visibility
-  const status = v ? describeVisibilityVi(v, observer) : 'Đang tính vị trí…'
+  const status = v ? describeVisibilityVi(v, observer) : target ? 'Đang tính vị trí…' : 'Đang tải dữ liệu chòm sao…'
   const dot = !v
     ? 'bg-slate-500'
     : v.kind === 'never'

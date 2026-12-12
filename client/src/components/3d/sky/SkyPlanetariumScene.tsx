@@ -704,6 +704,7 @@ export function SkyPlanetariumScene(props: Props) {
           altDeg,
           priority: (proper ? 160 : 90) + Math.max(0, 4 - node.mag) * 10 + (isStarPicked ? 200 : 0),
           selected: isStarPicked,
+          pinned: true,
           forceShow: isStarPicked || (proper && node.mag <= 3.5),
         })
       }
@@ -774,6 +775,7 @@ export function SkyPlanetariumScene(props: Props) {
           altDeg: hor.altDeg,
           priority: 250,
           selected: !props.sceneHighlightId,
+          pinned: true,
         })
       }
     }
@@ -837,10 +839,14 @@ export function SkyPlanetariumScene(props: Props) {
   const groundReveal = viewNadirLookAmount(view)
   const allowBelowHorizon = !!props.constellationTargetId || groundReveal > 0.3
 
-  const screenLabels = useMemo(
-    () => layoutSkyLabels(labelCandidates, view, fovDeg, aspect, allowBelowHorizon),
-    [labelCandidates, view, fovDeg, aspect, allowBelowHorizon],
-  )
+  const screenLabels = useMemo(() => {
+    // Mặt đất còn đục: dưới chân trời chỉ hiện nhãn của chòm đang ghim (không dán chữ lên ảnh đất).
+    const seeThrough = groundReveal > 0.3
+    const visible = seeThrough
+      ? labelCandidates
+      : labelCandidates.filter((c) => c.altDeg == null || c.altDeg >= 0 || c.pinned || c.forceShow && c.altDeg > -1)
+    return layoutSkyLabels(visible, view, fovDeg, aspect, allowBelowHorizon)
+  }, [labelCandidates, view, fovDeg, aspect, allowBelowHorizon, groundReveal])
 
   const selectionRing = useMemo((): {
     dir: [number, number, number]

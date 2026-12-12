@@ -9,8 +9,25 @@ import {
   Horizon,
   MakeTime,
   Observer,
+  SearchRiseSet,
 } from 'astronomy-engine'
 import type { SkyObserver } from './skyObserver'
+
+/** Lần mọc (+1) / lặn (−1) đầu tiên của Mặt Trời sau `from`, trong vòng `limitDays`; null nếu không có (vùng cực). */
+export function nextSunEvent(
+  direction: 1 | -1,
+  from: Date,
+  latDeg: number,
+  lonDeg: number,
+  limitDays = 1,
+): Date | null {
+  try {
+    const t = SearchRiseSet(Body.Sun, new Observer(latDeg, lonDeg, 0), direction, MakeTime(from), limitDays)
+    return t ? t.date : null
+  } catch {
+    return null
+  }
+}
 
 export type HorizontalCoords = { altDeg: number; azDeg: number; altRad: number; azRad: number }
 

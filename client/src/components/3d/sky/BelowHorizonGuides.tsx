@@ -112,7 +112,7 @@ export function BelowHorizonGuides({ targets, observer, radius, reveal }: Props)
       <StereographicLineSegments
         geometry={horizon}
         color="#e0a46a"
-        opacity={0.32 + 0.38 * r}
+        opacity={0.6 * r}
         renderOrder={SKY_RENDER_ORDER.landscape + 1}
       />
       {r > 0 ? (

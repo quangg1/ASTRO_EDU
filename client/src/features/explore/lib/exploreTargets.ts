@@ -1,4 +1,5 @@
 import type { ShowcasePanelConfigDTO } from '@/features/content3d/showcase/public'
+import { getConstellationNameVi } from '../data/constellationGuideVi'
 
 /** Explore hub: solar 3D entities vs sky dome targets share `entityId` where possible. */
 
@@ -55,8 +56,22 @@ export function resolveSolarEntityIdForTarget(target: SkyExploreTarget | null): 
   return null
 }
 
+/** Mã kiểu `constellation-western-ursa-major` → "Ursa Major" (khi chưa có tên tiếng Việt). */
+function prettifyTargetId(id: string): string {
+  const slug = id.replace(/^constellation-(western-)?/, '').replace(/^(planet|moon|star)-/, '')
+  return slug
+    .split('-')
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ')
+}
+
 export function getSkyTargetLabel(target: SkyExploreTarget | null, fallbackId = ''): string {
-  if (!target) return fallbackId || 'Mục tiêu'
+  if (!target) {
+    // Dữ liệu chòm sao đang tải → vẫn hiện tên người đọc được, không hiện mã thô.
+    if (!fallbackId) return 'Mục tiêu'
+    return getConstellationNameVi(fallbackId) ?? prettifyTargetId(fallbackId)
+  }
   return target.nameVi || target.nameEn || target.id
 }
 

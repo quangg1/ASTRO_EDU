@@ -6,6 +6,8 @@ export type LabelCandidate = SkyLabel & {
   priority: number
   mag?: number
   altDeg?: number
+  /** Thuộc chòm đang ghim — được hiện xuyên đất ngay cả khi mặt đất chưa mờ. */
+  pinned?: boolean
 }
 
 type Box = { left: number; top: number; right: number; bottom: number }

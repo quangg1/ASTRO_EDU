@@ -16,6 +16,7 @@ import {
   type SkyTimePreset,
   normalizeSkyTargetId,
   resolveObserverTimeZoneFromParams,
+  resolveSkyLocationFromParams,
   resolveSkyTimePreset,
   saveSkyLocation,
   skyLocationToParams,
@@ -129,7 +130,8 @@ export function useExploreViewNavigation({
         next.delete('time')
       } else {
         const tz = resolveObserverTimeZoneFromParams(searchParams)
-        next.set('time', formatObserverTimeParam(skyTimeForPreset(preset, new Date(), tz)))
+        const place = resolveSkyLocationFromParams(searchParams)
+        next.set('time', formatObserverTimeParam(skyTimeForPreset(preset, new Date(), tz, place)))
       }
       const qs = next.toString()
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
@@ -147,7 +149,7 @@ export function useExploreViewNavigation({
       next.set('view', 'sky')
       const preset = resolveSkyTimePreset(searchParams)
       if (preset !== 'live') {
-        next.set('time', formatObserverTimeParam(skyTimeForPreset(preset, new Date(), loc.timeZone)))
+        next.set('time', formatObserverTimeParam(skyTimeForPreset(preset, new Date(), loc.timeZone, loc)))
       }
       for (const k of EXPLORE_SOLAR_ONLY_PARAMS) next.delete(k)
       const qs = next.toString()

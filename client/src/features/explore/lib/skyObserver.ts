@@ -1,6 +1,6 @@
 /** Observer location & time — Alt/Az qua astronomy-engine. */
 
-import { equatorialToHorizontalAe } from './skyAstronomy'
+import { equatorialToHorizontalAe, nextSunEvent } from './skyAstronomy'
 import type { SkyLightPollution } from './skyStarStyle'
 import {
   bortleToLightPollution,
@@ -87,11 +87,16 @@ export function formatObserverTimeParam(at: Date): string {
 /** Preset thời gian quan sát trên La bàn chòm sao. */
 export type SkyTimePreset = 'live' | 'morning' | 'afternoon' | 'evening'
 
+/** Giờ dự phòng khi không biết toạ độ / không có mọc–lặn (vùng cực). */
 const SKY_TIME_PRESET_HOURS: Record<Exclude<SkyTimePreset, 'live'>, number> = {
-  morning: 6,
+  morning: 8,
   afternoon: 14,
   evening: 21,
 }
+
+/** Sáng = mặt trời mọc + 90 phút (đã sáng hẳn, Mặt Trời ~15–20°); Tối = muộn hơn lặn + 90 phút. */
+const MORNING_AFTER_SUNRISE_MS = 90 * 60 * 1000
+const EVENING_AFTER_SUNSET_MS = 90 * 60 * 1000
 
 /**
  * Giờ địa phương cho preset sáng / chiều / tối — theo múi giờ nơi quan sát
@@ -101,6 +106,8 @@ export function skyTimeForPreset(
   preset: Exclude<SkyTimePreset, 'live'>,
   now = new Date(),
   timeZone?: string | null,
+  /** Có toạ độ → Sáng/Tối tính theo mặt trời mọc/lặn thật ở nơi ngắm (không gán cứng 6:00). */
+  place?: { latDeg: number; lonDeg: number } | null,
 ): Date {
   const tz = isValidTimeZone(timeZone) ? timeZone : deviceTimeZone()
   const p = zonedParts(now, tz)
@@ -111,7 +118,22 @@ export function skyTimeForPreset(
     month = prev.getUTCMonth() + 1
     day = prev.getUTCDate()
   }
-  return zonedWallTimeToDate(year, month, day, SKY_TIME_PRESET_HOURS[preset], 0, tz)
+  const fallback = zonedWallTimeToDate(year, month, day, SKY_TIME_PRESET_HOURS[preset], 0, tz)
+  if (!place || !Number.isFinite(place.latDeg) || !Number.isFinite(place.lonDeg)) return fallback
+
+  const localMidnight = zonedWallTimeToDate(year, month, day, 0, 0, tz)
+  if (preset === 'morning') {
+    const rise = nextSunEvent(1, localMidnight, place.latDeg, place.lonDeg)
+    return rise ? new Date(rise.getTime() + MORNING_AFTER_SUNRISE_MS) : fallback
+  }
+  if (preset === 'evening') {
+    const noon = zonedWallTimeToDate(year, month, day, 12, 0, tz)
+    const set = nextSunEvent(-1, noon, place.latDeg, place.lonDeg)
+    if (!set) return fallback
+    const dark = new Date(set.getTime() + EVENING_AFTER_SUNSET_MS)
+    return dark.getTime() > fallback.getTime() ? dark : fallback
+  }
+  return fallback
 }
 
 /** @deprecated Dùng `skyTimeForPreset('evening')`. */

@@ -89,16 +89,24 @@ export function LandscapePlane({ texture, pack, view, sun, constellationActive =
             float alpha = tex.a * discEdgeFade(vNdc) * uGroundOpacity;
             // Dưới chân trời luôn còn một lớp màu đất rất nhẹ — biết mình đang "nhìn xuyên đất".
             float below = 1.0 - smoothstep(-0.004, 0.006, alt);
-            float tintA = below * 0.14 * (1.0 - uGroundOpacity);
+            // "Kính màu đất": đậm sát chân trời, nhạt dần về thiên để; thêm dải sương mỏng ở chân trời.
+            float depth = smoothstep(0.0, 1.25, -alt);
+            float glass = mix(0.30, 0.07, depth);
+            float haze = exp(-pow(alt / 0.05, 2.0)) * 0.22;
+            float tintA = (below * glass + haze) * (1.0 - uGroundOpacity);
             if (alpha + tintA < 0.003) discard;
             float dim = 0.5 + 0.5 * uGroundOpacity;
-            float dayBoost = mix(0.32, 2.85, uDay);
+            float dayBoost = mix(0.46, 2.85, uDay);
             float dayLift = mix(0.0, 0.14, uDay);
             vec3 rgb = tex.rgb * uDim * dim * dayBoost + vec3(dayLift);
             rgb = mix(rgb, pow(max(rgb, vec3(0.0)), vec3(0.82)), uDay * 0.65);
             rgb *= mix(vec3(0.5, 0.53, 0.68), vec3(1.04, 1.06, 1.1), uDay);
-            rgb *= mix(0.38, 1.0, 1.0 - uNightVis);
-            vec3 tint = mix(vec3(0.20, 0.13, 0.08), vec3(0.42, 0.33, 0.24), uDay);
+            // Đêm: vẫn đọc được bóng mái nhà / cây (không đen kịt).
+            rgb *= mix(0.55, 1.0, 1.0 - uNightVis);
+            vec3 earth = mix(vec3(0.16, 0.10, 0.07), vec3(0.40, 0.31, 0.22), uDay);
+            vec3 fog = mix(vec3(0.30, 0.26, 0.34), vec3(0.75, 0.80, 0.88), uDay);
+            float fogMix = clamp(haze / max(tintA / max(1.0 - uGroundOpacity, 1e-3), 1e-3), 0.0, 1.0);
+            vec3 tint = mix(earth, fog, fogMix);
             float outA = alpha + tintA * (1.0 - alpha);
             vec3 outRgb = (rgb * alpha + tint * tintA * (1.0 - alpha)) / max(outA, 1e-4);
             gl_FragColor = vec4(outRgb, outA);
