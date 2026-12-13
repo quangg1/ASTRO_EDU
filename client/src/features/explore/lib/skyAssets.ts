@@ -69,11 +69,19 @@ export function getSkyWesternIllustrationUrl(file: string | undefined): string |
  * Lý do: nếu trình duyệt từng lưu bản đệm KHÔNG có header CORS (file từng tải không qua fetch/CORS),
  * fetch sau bị chặn mãi → danh mục kẹt "Không tải được". Mỗi đường lỗi đều ghi cảnh báo console.
  */
+/** Bucket media gốc (đứng sau CDN). Đổi bằng NEXT_PUBLIC_MEDIA_ORIGIN nếu chuyển bucket. */
+const MEDIA_ORIGIN_FALLBACK = (process.env.NEXT_PUBLIC_MEDIA_ORIGIN || 'https://astro-edu-media.s3.ap-southeast-1.amazonaws.com').replace(/\/$/, '')
+
 export async function fetchSkyJson<T = unknown>(path: string): Promise<T | null> {
   const cdn = getSkyAssetUrl(path)
   const attempts: Array<{ url: string; init?: RequestInit }> = [{ url: cdn }]
   if (/^https?:\/\//i.test(cdn)) {
     attempts.push({ url: `${cdn}${cdn.includes('?') ? '&' : '?'}cors=1`, init: { cache: 'reload', mode: 'cors' } })
+  }
+  // CDN (CloudFront) trả một số file KHÔNG kèm header CORS (bản đệm tạo từ yêu cầu không có Origin) → fetch bị
+  // chặn dù file có thật. Bucket S3 gốc luôn trả `Access-Control-Allow-Origin: *` → thử thẳng bucket.
+  if (/^https?:\/\//i.test(cdn) && !cdn.startsWith(MEDIA_ORIGIN_FALLBACK)) {
+    attempts.push({ url: `${MEDIA_ORIGIN_FALLBACK}${path}`, init: { mode: 'cors' } })
   }
   if (cdn !== path) attempts.push({ url: path })
   for (const { url, init } of attempts) {

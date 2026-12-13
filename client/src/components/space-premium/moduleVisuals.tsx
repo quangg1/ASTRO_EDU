@@ -7,6 +7,8 @@ export type ModuleVisualId =
   | 'solar-system'
   | 'stars-evolution'
   | 'universe-cosmology'
+  | 'exoplanets-worlds'
+  | 'space-exploration'
 
 export type ModuleVisualMeta = {
   accent: string
@@ -52,6 +54,18 @@ const META: Record<ModuleVisualId, ModuleVisualMeta> = {
     accentRgb: '129,140,248',
     glow: 'rgba(129,140,248,0.35)',
     label: 'Vũ trụ học',
+  },
+  'exoplanets-worlds': {
+    accent: '#34d399',
+    accentRgb: '52,211,153',
+    glow: 'rgba(52,211,153,0.35)',
+    label: 'Hành tinh ngoài',
+  },
+  'space-exploration': {
+    accent: '#fb7185',
+    accentRgb: '251,113,133',
+    glow: 'rgba(251,113,133,0.35)',
+    label: 'Du hành vũ trụ',
   },
 }
 

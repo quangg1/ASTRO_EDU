@@ -131,7 +131,7 @@ export default function LearningNodeView({ module, node }: Props) {
             onMouseEnter={e => (e.currentTarget.style.color = CYAN)}
             onMouseLeave={e => (e.currentTarget.style.color = '#8a9bb8')}
           >
-            Learning Path
+            Lộ trình học
           </Link>
           <span style={{ color: '#263042', margin: '0 2px' }}>—</span>
           <Link

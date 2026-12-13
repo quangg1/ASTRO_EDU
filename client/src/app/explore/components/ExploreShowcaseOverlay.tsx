@@ -183,7 +183,7 @@ export function ExploreShowcaseOverlay(props: Props) {
 
   const onOpenBridgeQuiz = useCallback(() => {
     if (!panelReadComplete) {
-      toast.show('Đọc panel và bấm «Xong» ở bước «Đọc panel» trước', { tone: 'info' })
+      toast.show('Đọc phần giới thiệu và bấm «Đánh dấu đã đọc» trước', { tone: 'info' })
       return
     }
     if (openBridgeQuiz()) return

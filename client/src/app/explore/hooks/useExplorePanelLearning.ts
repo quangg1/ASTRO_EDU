@@ -128,7 +128,7 @@ export function useExplorePanelLearning({
     const raw: Array<Omit<ExploreStepView, 'status'> & { done: boolean }> = [
       {
         id: 'read',
-        label: 'Đọc panel',
+        label: 'Đọc giới thiệu',
         hint: readDone
           ? 'Đã xác nhận đọc nội dung panel'
           : 'Đọc tổng quan và các tab, rồi bấm «Đánh dấu đã đọc»',

@@ -2,7 +2,7 @@ import { LearningPathHub, TutorialJourneyGuide } from '@/features/learning-path/
 
 export const metadata = {
   title: 'Lộ trình học',
-  description: 'Lộ trình học thiên văn 6 module — từ quy mô vũ trụ đến vũ trụ học.',
+  description: 'Lộ trình học thiên văn 8 module — từ quy mô vũ trụ đến vũ trụ học.',
 }
 
 export default function TutorialPage() {

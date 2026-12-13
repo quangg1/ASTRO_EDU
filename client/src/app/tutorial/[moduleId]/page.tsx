@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: Props) {
   const mod = modules.find((m) => m.id === params.moduleId)
   if (!mod) return { title: 'Module' }
   return {
-    title: `${mod.titleVi} | Learning Path`,
+    title: `${mod.titleVi} | Lộ trình học`,
     description: mod.goalVi,
   }
 }

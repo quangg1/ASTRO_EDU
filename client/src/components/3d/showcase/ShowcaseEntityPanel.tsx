@@ -166,6 +166,11 @@ export function ShowcaseEntityPanel({
 
   const [activeTab, setActiveTab] = useState<ShowcasePanelTabId>('overview')
   const [panelCollapsed, setPanelCollapsed] = useState(false)
+  // Điện thoại: khung mở sẵn sẽ che kín thiên thể (mở Sao Thổ mà không thấy Sao Thổ) → thu gọn lúc đầu,
+  // người dùng bấm vào tên để mở.
+  useEffect(() => {
+    if (window.matchMedia('(max-width: 767px)').matches) setPanelCollapsed(true)
+  }, [])
   const safeTab = tabs.some((x) => x.id === activeTab) ? activeTab : 'overview'
 
   const tabCounts: Partial<Record<ShowcasePanelTabId, number>> = {

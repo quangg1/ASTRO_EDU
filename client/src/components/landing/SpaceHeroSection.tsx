@@ -23,7 +23,7 @@ const FACTS = [
   { value: '8', label: 'hành tinh 3D thời gian thực' },
   { value: '88', label: 'chòm sao IAU' },
   { value: String(SKY_OBSERVING_SITES.length), label: 'điểm ngắm sao' },
-  { value: '6', label: 'module lộ trình học' },
+  { value: '8', label: 'module lộ trình học' },
 ]
 
 const EASE = [0.22, 1, 0.36, 1] as const

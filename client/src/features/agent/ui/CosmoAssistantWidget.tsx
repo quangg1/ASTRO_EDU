@@ -135,6 +135,15 @@ function CosmoAssistantInner() {
   const quizLocked = isAgentQuizLocked(sessionContext)
   const isContextual = chat.isContextual
   const canUseAI = !!user && !quizLocked
+  // Điện thoại: robot 112 px đè lên chữ bài học / thanh thời gian → thu nhỏ khi chat đang đóng.
+  const [narrowScreen, setNarrowScreen] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)')
+    const sync = () => setNarrowScreen(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
   const messages = canUseAI ? chat.messages : guestMessages
   const input = canUseAI ? chat.input : guestInput
   const setInput = canUseAI ? chat.setInput : setGuestInput
@@ -316,7 +325,7 @@ function CosmoAssistantInner() {
 
   const welcomeMessage = useMemo(() => {
     if (!canUseAI) {
-      return 'Mình là Cosmo — robot trợ lý CosmoLearn AI. Đăng nhập để hỏi bài và lưu hội thoại nhé!'
+      return 'Mình là Cosmo — trợ lý thiên văn. Bạn hỏi thử vài câu ngay được; đăng nhập để hỏi nhiều hơn và lưu hội thoại.'
     }
     if (sessionContext.coachTrigger === 'quiz_failed') {
       return 'Bạn vừa chưa đạt quiz ôn — hỏi mình theo hướng gợi mở, mình sẽ giúp!'
@@ -407,7 +416,7 @@ function CosmoAssistantInner() {
               ? attachmentImage
                 ? 'Hỏi về ảnh này…'
                 : 'Hỏi CosmoLearn AI…'
-              : 'Đăng nhập để chat đầy đủ'
+              : 'Hỏi thử Cosmo một câu…'
           }
           className="max-h-28 min-h-[44px] flex-1 resize-none bg-transparent px-1 py-2.5 text-sm text-white placeholder:text-ds-subtle focus:outline-none"
           disabled={loading}
@@ -444,7 +453,7 @@ function CosmoAssistantInner() {
             interactive
             state={robot.state}
             onClick={() => setOpen(true)}
-            size={COSMO_ROBOT_SIZE.peek}
+            size={narrowScreen ? 64 : COSMO_ROBOT_SIZE.peek}
             title={tag ?? 'Mở CosmoLearn AI'}
             className="mb-1 mr-1 animate-slide-up-fade md:mb-2 md:mr-2"
           />
@@ -551,9 +560,9 @@ function CosmoAssistantInner() {
                   {!canUseAI && (
                     <Link
                       href={`/login?redirect=${encodeURIComponent(pathname || '/')}`}
-                      className="mt-4 inline-block rounded-full bg-cyan-500 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-cyan-400"
+                      className="mt-3 inline-block text-xs font-medium text-cyan-300 underline-offset-2 hover:underline"
                     >
-                      Đăng nhập
+                      Đăng nhập để hỏi nhiều hơn
                     </Link>
                   )}
 
@@ -604,17 +613,13 @@ function CosmoAssistantInner() {
                   <div className="min-h-0 flex-1 overflow-y-auto">
                     <div className="space-y-3 p-3 sm:p-4">
                 {!canUseAI && (
-                  <div className="px-2 py-6 text-center">
-                    <p className="mb-2 text-sm text-gray-300">
-                      Đăng nhập để dùng CosmoLearn AI và lưu hội thoại.
-                    </p>
-                    <Link
-                      href={`/login?redirect=${encodeURIComponent(pathname || '/')}`}
-                      className="inline-block rounded-xl bg-cyan-500 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-cyan-400"
-                    >
+                  <p className="px-2 pb-1 text-center text-[11px] text-gray-400">
+                    Bản dùng thử — vài câu hỏi miễn phí.{' '}
+                    <Link href={`/login?redirect=${encodeURIComponent(pathname || '/')}`} className="text-cyan-300 hover:underline">
                       Đăng nhập
-                    </Link>
-                  </div>
+                    </Link>{' '}
+                    để hỏi nhiều hơn và lưu hội thoại.
+                  </p>
                 )}
 
                 {canUseAI && chat.depthBanner && (

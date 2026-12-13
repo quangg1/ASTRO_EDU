@@ -39,7 +39,7 @@ export function buildExploreTourSteps(ctx: ExploreTourContext): ExploreTourStep[
     {
       id: 'welcome',
       title: 'Khám phá 3D',
-      body: 'Chọn một thiên thể, đọc panel bên trái, rồi dùng nút “Học bài liên quan” / “Tiếp tục lộ trình” góc dưới để quay về Learning Path.',
+      body: 'Chọn một thiên thể, đọc khung thông tin bên trái, rồi bấm “Học bài liên quan” ở góc dưới để vào bài học trong Lộ trình.',
       placement: 'center',
     },
     {
@@ -55,7 +55,7 @@ export function buildExploreTourSteps(ctx: ExploreTourContext): ExploreTourStep[
     compact.push({
       id: 'panel-lessons',
       title: 'Nối sang lộ trình',
-      body: 'Link bài học trên panel mở Learning Path. Nút sticky phía dưới luôn dẫn về bước tiếp theo trên lộ trình.',
+      body: 'Các bài học trong khung thông tin mở thẳng Lộ trình. Nút ở góc dưới luôn dẫn tới bài tiếp theo của bạn.',
       anchor: EXPLORE_TOUR_ANCHOR.panelLessons,
       placement: 'right',
       optionalAnchor: true,

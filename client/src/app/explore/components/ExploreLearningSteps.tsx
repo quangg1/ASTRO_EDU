@@ -65,7 +65,7 @@ export function ExploreLearningSteps({ steps, onStepAction, loggedIn }: Props) {
         <div className="mt-1 space-y-1">
           <p className="truncate text-[12.5px] text-white/50">
             Tiếp theo: <span className="text-white/75">{current.label}</span>
-            {!loggedIn ? <span className="text-white/35"> · đăng nhập để lưu mastery</span> : null}
+            {!loggedIn ? <span className="text-white/35"> · đăng nhập để lưu tiến độ</span> : null}
           </p>
           {current.id === 'read' && current.status === 'current' ? (
             <button
@@ -73,7 +73,7 @@ export function ExploreLearningSteps({ steps, onStepAction, loggedIn }: Props) {
               onClick={() => onStepAction('read')}
               className="w-full rounded-lg border border-ds-accent-strong/45 bg-ds-accent-soft/80 px-2 py-1.5 text-[12.5px] font-semibold text-ds-accent transition hover:bg-ds-accent-soft"
             >
-              Đánh dấu đã đọc panel
+              Đánh dấu đã đọc
             </button>
           ) : null}
         </div>

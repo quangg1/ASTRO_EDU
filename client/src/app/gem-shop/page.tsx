@@ -268,8 +268,8 @@ export default function GemShopPage() {
               <em style={{ fontStyle: 'italic', fontWeight: 300, color: 'var(--color-brand-amber)' }}>thực sự.</em>
             </h1>
             <p style={{ fontSize: 15, color: 'var(--color-text-muted)', lineHeight: 1.65, maxWidth: 500 }}>
-              Cửa hàng Gem đang trong quá trình xây dựng. Tích lũy GEM ngay hôm nay
-              để sẵn sàng đổi thưởng khi hệ thống khai trương.
+              Dùng Gem kiếm được khi học để đổi khung trang trí cho ảnh đại diện. Các quyền lợi khác
+              (bảo vệ chuỗi học, mở khóa nội dung) sẽ mở dần.
             </p>
           </div>
 
@@ -289,7 +289,7 @@ export default function GemShopPage() {
               {categories.length > 0 ? '● LIVE DECORATIONS' : '● COMING SOON'}
             </div>
             <div style={{ ...mono, fontSize: 9, color: 'var(--color-text-subtle)', marginTop: 6, letterSpacing: '0.1em' }}>
-              {bootstrap?.seasonalEndsAt ? `SEASON ENDS · ${new Date(bootstrap.seasonalEndsAt).toLocaleDateString('vi-VN')}` : 'Q3 / 2025'}
+              {bootstrap?.seasonalEndsAt ? `SEASON ENDS · ${new Date(bootstrap.seasonalEndsAt).toLocaleDateString('vi-VN')}` : 'Đang mở'}
             </div>
           </div>
         </div>

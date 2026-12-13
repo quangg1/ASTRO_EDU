@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, Cloud, Compass, GraduationCap, MapPin, MoonStar, Sparkles, Sun, Telescope } from 'lucide-react'
 import {
   countSkyHudEvents,
@@ -9,6 +9,8 @@ import {
 import { useUpcomingAstronomyCalendar } from '@/features/astronomy-calendar/public'
 import {
   computeSunSkyState,
+  equatorialToHorizontal,
+  isFeaturedConstellation,
   showScreenWeatherLayers,
   getSkyTargetLabel,
   resolveSolarEntityIdForTarget,
@@ -129,6 +131,33 @@ export function ExploreSkyOverlay(props: Props) {
   const highlightStar = useHighlightedStar(skySceneHighlightId, observer)
 
   const [hudTab, setHudTab] = useState<HudTab>('none')
+
+  // Vào Bầu trời mà không chỉ định mục tiêu: nếu chòm mặc định (Lạp Hộ) đang thấp / khuất thì chọn chòm nổi tiếng
+  // đang lên cao nhất — ấn tượng đầu không phải là một chòm sao nấp sau hàng cây.
+  const [cameWithoutTarget] = useState(
+    () => typeof window !== 'undefined' && !new URLSearchParams(window.location.search).has('target'),
+  )
+  const autoPickedRef = useRef(false)
+  useEffect(() => {
+    if (!cameWithoutTarget || autoPickedRef.current || !westernCultureReady) return
+    autoPickedRef.current = true
+    const altOf = (t: { raDeg: number; decDeg: number }) => equatorialToHorizontal(t.raDeg, t.decDeg, observer).altDeg
+    const current = constellationTargets.find((t) => t.id === skyActiveTargetId)
+    if (!current || altOf(current) >= 35) return
+    let best: (typeof constellationTargets)[number] | null = null
+    let bestAlt = 35
+    for (const t of constellationTargets) {
+      if (!isFeaturedConstellation(t.id)) continue
+      const alt = altOf(t)
+      if (alt > bestAlt && alt < 80) {
+        best = t
+        bestAlt = alt
+      }
+    }
+    if (best) selectSkyTarget(best.id)
+    // Chỉ chạy một lần khi dữ liệu chòm sao sẵn sàng.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cameWithoutTarget, westernCultureReady])
   const [locationOpen, setLocationOpen] = useState(false)
   const sunSky = computeSunSkyState(observer)
   const showWeatherClouds = showScreenWeatherLayers(sunSky)

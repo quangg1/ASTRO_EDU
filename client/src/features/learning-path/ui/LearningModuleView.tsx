@@ -251,7 +251,7 @@ export default function LearningModuleView({ module }: Props) {
             onMouseEnter={e => (e.currentTarget.style.color = CYAN)}
             onMouseLeave={e => (e.currentTarget.style.color = '#8a9bb8')}
           >
-            Learning Path
+            Lộ trình học
           </Link>
           <span style={{ color: '#263042' }}>/</span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: ac }}>

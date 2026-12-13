@@ -15,7 +15,6 @@ import { ArrowRight, Network } from 'lucide-react'
 import { SpaceMissionCard } from '@/components/space-premium'
 import { CosmicBackdrop } from '@/design-system'
 
-const MISSION_BADGES = ['Cơ bản', 'Cơ chế', 'Chuyên sâu', 'Cơ bản', 'Cơ chế', 'Nâng cao']
 
 // ── Main component ──────────────────────────────────────
 export default function LearningPathHub() {
@@ -167,7 +166,7 @@ export default function LearningPathHub() {
           animate="show"
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
         >
-          {modules.map((m, i) => {
+          {modules.map((m) => {
             const mp = modulePcts[m.id] ?? 0
             return (
               <motion.li
@@ -178,7 +177,8 @@ export default function LearningPathHub() {
                   title={m.titleVi}
                   metaPrimary={`${m.nodes.length} chủ đề`}
                   metaSecondary={`Module ${m.order}`}
-                  badge={MISSION_BADGES[i % MISSION_BADGES.length]}
+                  // Mỗi module đều có đủ 3 tầng → nhãn là số bài, không gán một tầng cho cả module.
+                  badge={`${m.nodes.reduce((n, node) => n + Object.values(node.depths).reduce((k, arr) => k + (arr?.length ?? 0), 0), 0)} bài`}
                   progressLabel={mp > 0 ? `${mp}% hoàn thành` : 'Bắt đầu'}
                   href={`/tutorial/${m.id}`}
                   moduleId={m.id}

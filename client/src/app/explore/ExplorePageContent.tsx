@@ -67,8 +67,10 @@ function ExplorePageInner() {
 
   const handleTourFinished = useCallback(() => {
     setTourOpen(false)
-    focusEarthShowcase()
-  }, [focusEarthShowcase])
+    // Chỉ đưa về Trái Đất khi tour đã rời cảnh Hệ Mặt Trời. Trước đây luôn gọi → người mở link tới Sao Hỏa
+    // bấm "Bỏ qua tour" là bị đổi sang Trái Đất.
+    if (explore.sceneMode !== 'showcase') focusEarthShowcase()
+  }, [focusEarthShowcase, explore.sceneMode])
   const earthHistoryScene = usePlanetHistoryEarthScene(
     explore.planetHistoryOpen,
     explore.planetHistoryEntityId,

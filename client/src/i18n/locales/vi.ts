@@ -351,7 +351,7 @@ export const viMessages = {
     pillarLearnTitle: "Chương trình học không gian",
     pillarPathBody:
       "Từ quy mô vũ trụ đến vũ trụ học — mỗi chủ đề có ba tầng Cơ bản, Cơ chế, Chuyên sâu. Tiến độ lưu theo từng bài học.",
-    pillarPathTitle: "Lộ trình 6 module",
+    pillarPathTitle: "Lộ trình 8 module",
     pillarsAbout: "Về Cosmo Learn",
     pillarsEnterExplore: "Vào Khám phá",
     pillarsOpenPath: "Mở lộ trình",
