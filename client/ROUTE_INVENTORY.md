@@ -70,7 +70,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 | `/tutorial/[moduleId]/[nodeId]/[lessonId]` | 36 | learning-path | /api/concepts, /api/learning-path | — |
 | `/tutorial/[moduleId]/[nodeId]` | 25 | learning-path | /api/concepts, /api/learning-path | — |
 | `/tutorial/[moduleId]` | 23 | learning-path | /api/concepts, /api/learning-path | — |
-| `/tutorial/knowledge-map` | 31 | — | — | — |
+| `/tutorial/knowledge-map` | 40 | — | — | — |
 | `/tutorial` | 19 | learning-path | /api/concepts, /api/learning-path | — |
 | `/users/[id]` | 326 | auth, messages, rewards, users | /api/admin, /api/gems, /api/messages, /api/showcase, /api/users | — |
 
@@ -609,7 +609,7 @@ Page → features → API paths → backend mounts. Regenerate: `node scripts/ge
 
 ### `/tutorial/knowledge-map`
 
-- **page:** `src/app/tutorial/knowledge-map/page.tsx` (31 lines)
+- **page:** `src/app/tutorial/knowledge-map/page.tsx` (40 lines)
 - **features:** —
 - **entry:** —
 

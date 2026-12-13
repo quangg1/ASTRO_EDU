@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T16:36:29.908Z",
+  "generatedAt": "2026-12-13T12:51:08.827Z",
   "routes": [
     {
       "route": "/admin/astronomy-calendar",
@@ -4434,7 +4434,7 @@
     {
       "route": "/tutorial/knowledge-map",
       "page": "src/app/tutorial/knowledge-map/page.tsx",
-      "lineCount": 31,
+      "lineCount": 40,
       "hasTrace": false,
       "features": [],
       "entryPoints": [],

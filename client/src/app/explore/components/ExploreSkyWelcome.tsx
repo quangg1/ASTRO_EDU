@@ -27,6 +27,7 @@ export function ExploreSkyWelcome({ placeLabel, onPickLocation, onOpenCatalog }:
     setOpen(false)
     try {
       window.localStorage.setItem(STORAGE_KEY, '1')
+      window.dispatchEvent(new Event('cosmo:sky-welcome-dismissed'))
     } catch {
       /* ignore */
     }

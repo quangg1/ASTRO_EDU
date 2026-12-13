@@ -5,6 +5,8 @@ import { Hand, MousePointerClick, Telescope, X } from 'lucide-react'
 import { useHideCosmoWhile } from '@/features/agent/cosmoVisibility'
 
 const STORAGE_KEY = 'cosmo-sky-guide-v1-done'
+const SKY_WELCOME_KEY = 'cosmo.sky.welcome.v1'
+export const SKY_WELCOME_DISMISSED_EVENT = 'cosmo:sky-welcome-dismissed'
 
 const STEPS = [
   {
@@ -29,12 +31,21 @@ export function SkyFirstRunGuide() {
   const [open, setOpen] = useState(false)
   const [step, setStep] = useState(0)
 
+  // Người mới hoàn toàn thấy hộp chào mừng trước (ExploreSkyWelcome) — hướng dẫn chỉ mở sau khi hộp đó đóng,
+  // không chồng hai hộp thoại lên nhau.
   useEffect(() => {
-    try {
-      if (!localStorage.getItem(STORAGE_KEY)) setOpen(true)
-    } catch {
-      /* bỏ qua */
+    const tryOpen = () => {
+      try {
+        if (localStorage.getItem(STORAGE_KEY)) return
+        if (!localStorage.getItem(SKY_WELCOME_KEY)) return
+        setOpen(true)
+      } catch {
+        /* bỏ qua */
+      }
     }
+    tryOpen()
+    window.addEventListener(SKY_WELCOME_DISMISSED_EVENT, tryOpen)
+    return () => window.removeEventListener(SKY_WELCOME_DISMISSED_EVENT, tryOpen)
   }, [])
 
   const close = () => {
